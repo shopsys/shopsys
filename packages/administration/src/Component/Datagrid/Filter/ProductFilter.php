@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Shopsys\AdministrationBundle\Component\Datagrid\Filter;
 
 use Override;
-use Shopsys\AdministrationBundle\Component\Datagrid\Exception\FilterNotApplicableException;
+use Shopsys\AdministrationBundle\Component\Datagrid\Exception\InvalidDatagridDeclarationException;
 use Shopsys\AdministrationBundle\Component\Datagrid\Expression\ExpressionOperatorEnum;
+use Shopsys\AdministrationBundle\Component\Datagrid\Expression\ExpressionValueArityEnum;
 use Shopsys\FrameworkBundle\Form\ProductType;
 use Shopsys\FrameworkBundle\Model\Product\Product;
 
@@ -32,37 +33,40 @@ class ProductFilter extends EntityFilter
      * {@inheritdoc}
      */
     #[Override]
-    public function getValueFormType(string $arity): string
+    public function getValueFormType(ExpressionValueArityEnum $arity): string
     {
         return ProductType::class;
     }
 
     /**
-     * {@inheritdoc}
-     */
-    #[Override]
-    protected function getDefaultValueFormOptions(string $arity): array
-    {
-        return [
-            'enable_remove' => true,
-        ];
-    }
-
-    /**
-     * The picker picks a product, compared by its identifier with whatever the path leads to — so it has to lead
-     * to a product.
+     * The picker has no button removing the picked product:
+     * - another product is picked in the picker;
+     * - a rule without a product narrows nothing, it is removed by its own button.
      *
      * {@inheritdoc}
      */
     #[Override]
-    protected function assertApplicable(FilterEnvironment $environment): void
+    protected function getDefaultValueFormOptions(ExpressionValueArityEnum $arity): array
     {
-        parent::assertApplicable($environment);
+        return [
+            'enable_remove' => false,
+        ];
+    }
+
+    /**
+     * The picked product is compared by its identifier with the path, so the path has to lead to a product.
+     *
+     * {@inheritdoc}
+     */
+    #[Override]
+    protected function assertApplicable(): void
+    {
+        parent::assertApplicable();
 
         $entityClass = (string)$this->getEntityClass();
 
         if (is_a($entityClass, Product::class, true) === false) {
-            throw new FilterNotApplicableException($this->getName(), sprintf('the path "%s" has to lead to a product, it leads to "%s".', $this->path, $entityClass));
+            throw InvalidDatagridDeclarationException::filterNotApplicable($this->getName(), sprintf('the path "%s" has to lead to a product, it leads to "%s".', $this->path, $entityClass));
         }
     }
 }

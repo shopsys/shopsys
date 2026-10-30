@@ -7,7 +7,6 @@ namespace Shopsys\AdministrationBundle\Component\Datagrid;
 use Doctrine\Common\Collections\ArrayCollection;
 use InvalidArgumentException;
 use LogicException;
-use phpDocumentor\Reflection\DocBlock\Tags\Param;
 use Shopsys\AdministrationBundle\Component\Action\RowAction;
 use Shopsys\AdministrationBundle\Component\Config\ActionType;
 use Shopsys\AdministrationBundle\Component\Crud\Definition;
@@ -15,13 +14,12 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\AdapterInterface;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\DatasourceRequest;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\EntityClassAwareAdapterInterface;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\DatagridDataSource;
-use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\PathDescribingAdapterInterface;
-use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlScope;
+use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlConfig;
 use Shopsys\AdministrationBundle\Component\Datagrid\Field\FieldDescriptor;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\FilterCollection;
-use Shopsys\AdministrationBundle\Component\Datagrid\Narrowing\DatagridNarrowing;
-use Shopsys\AdministrationBundle\Component\Datagrid\Narrowing\DatagridNarrowingResolver;
-use Shopsys\AdministrationBundle\Component\Datagrid\Request\DatagridRequestState;
+use Shopsys\AdministrationBundle\Component\Datagrid\Filter\GuessedFilter;
+use Shopsys\AdministrationBundle\Component\Datagrid\Filter\HiddenFieldFilterGuard;
+use Shopsys\AdministrationBundle\Component\Datagrid\State\DatagridState;
 use Shopsys\FrameworkBundle\Component\Grid\DataSourceInterface;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -35,6 +33,7 @@ use Shopsys\FrameworkBundle\Model\Administrator\AdministratorGridFacade;
 use SortDirection;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Webmozart\Assert\Assert;
 
 /**
  * @phpstan-import-type DatagridOptions from \Shopsys\AdministrationBundle\Component\Datagrid\DatagridFactory
@@ -51,7 +50,7 @@ final class Datagrid
 
     private FilterCollection $filters;
 
-    private ?DatagridNarrowing $narrowing = null;
+    private ?DatagridConfig $config = null;
 
     private string $identificationName = 'id';
 
@@ -84,9 +83,6 @@ final class Datagrid
         private readonly AccessCheckerInterface $accessChecker,
         private readonly AdministratorGridFacade $administratorGridFacade,
         private readonly Security $security,
-        private readonly DatagridNarrowingResolver $narrowingResolver,
-        private readonly DatagridRequestState $requestState,
-        private readonly ?DomainControlScope $domainControlScope,
         array $options,
     ) {
         $this->fields = new ArrayCollection();
@@ -98,32 +94,18 @@ final class Datagrid
     }
 
     /**
-     * The domains the datagrid works with, null when it has no domain control. Known already while the datagrid
-     * is configured, so it can decide about the fields.
+     * The configuration as the current administrator sees it, frozen on the first call — ask once the datagrid
+     * is configured; the fields and the filters cannot be changed after that, the change would never reach
+     * the state created from the configuration (see `DatagridStateFactory`).
      */
-    public function getDomainControlScope(): ?DomainControlScope
+    public function getConfig(): DatagridConfig
     {
-        return $this->domainControlScope;
-    }
-
-    /**
-     * What narrows the records on behalf of the administrator — the domain control, the quick search and the filter
-     * panel. Resolved from the fields and the filters on the first call (`createView()` makes one), so ask once
-     * the datagrid is configured; the fields and the filters cannot be changed after that, the change would never
-     * reach the narrowing.
-     *
-     * @throws \Shopsys\AdministrationBundle\Component\Datagrid\Exception\FieldNotSearchableException
-     * @throws \Shopsys\AdministrationBundle\Component\Datagrid\Exception\FieldNotFilterableException
-     * @throws \Shopsys\AdministrationBundle\Component\Datagrid\Exception\FilterNotApplicableException
-     */
-    public function getNarrowing(): DatagridNarrowing
-    {
-        return $this->narrowing ??= $this->narrowingResolver->resolve(
+        return $this->config ??= new DatagridConfig(
+            $this->options['name'],
             $this->adapter,
             $this->getAccessibleFields(),
             $this->getAccessibleFilters(),
-            $this->requestState,
-            $this->domainControlScope,
+            $this->getDomainControlConfig(),
         );
     }
 
@@ -138,6 +120,7 @@ final class Datagrid
             'name' => 'datagrid',
             'crudDefinition' => null,
             'pagination' => true,
+            'domainControl' => null,
         ]);
 
         $resolver->setRequired('roleConstant');
@@ -146,6 +129,7 @@ final class Datagrid
         $resolver->setAllowedTypes('crudDefinition', [Definition::class, 'null']);
         $resolver->setAllowedTypes('pagination', 'bool');
         $resolver->setAllowedTypes('roleConstant', 'string');
+        $resolver->setAllowedTypes('domainControl', [DomainControlConfig::class, 'null']);
 
         return $resolver->resolve($options);
     }
@@ -266,20 +250,25 @@ final class Datagrid
      *       role?: string|null,
      *       permission?: \Shopsys\FrameworkBundle\Component\Security\Role\Permission|null,
      *       class?: string|null,
-     *       searchable?: bool,
+     *       searchable?: bool|\Shopsys\AdministrationBundle\Component\Datagrid\Search\Searchable,
      *       filterable?: bool
      *   } $options
      * @phpstan-param FieldOptions $options
      */
     public function add(string $name, array $options = []): self
     {
-        $this->assertNotNarrowedYet();
+        $this->assertNotFrozen();
 
         if ($this->fields->containsKey($name)) {
             throw new InvalidArgumentException(sprintf('Field with name "%s" already exists.', $name));
         }
 
-        $this->fields->set($name, new FieldDescriptor($name, $options));
+        $field = new FieldDescriptor($name, $options);
+        $this->fields->set($name, $field);
+
+        if ($field->isFilterable()) {
+            $this->addGuessedFilter($field);
+        }
 
         return $this;
     }
@@ -299,20 +288,29 @@ final class Datagrid
      *      role?: string|null,
      *      permission?: \Shopsys\FrameworkBundle\Component\Security\Role\Permission|null,
      *      class?: string|null,
-     *      searchable?: bool,
+     *      searchable?: bool|\Shopsys\AdministrationBundle\Component\Datagrid\Search\Searchable,
      *      filterable?: bool
      *  } $options
      * @phpstan-param FieldOptions $options
      */
     public function update(string $name, array $options): self
     {
-        $this->assertNotNarrowedYet();
+        $this->assertNotFrozen();
 
         if (!$this->fields->containsKey($name)) {
             throw new InvalidArgumentException(sprintf('Field with name "%s" does not exist.', $name));
         }
 
-        $this->fields->get($name)->update($options);
+        $field = $this->fields->get($name);
+        $field->update($options);
+
+        // only the option itself switches the filter, so a filter removed by filters()->remove() stays removed
+        // when another option of the field changes
+        if (($options['filterable'] ?? null) === true) {
+            $this->addGuessedFilter($field);
+        } elseif (($options['filterable'] ?? null) === false) {
+            $this->removeGuessedFilter($field);
+        }
 
         return $this;
     }
@@ -322,7 +320,7 @@ final class Datagrid
      */
     public function remove(string $name): self
     {
-        $this->assertNotNarrowedYet();
+        $this->assertNotFrozen();
 
         if (!$this->fields->containsKey($name)) {
             throw new InvalidArgumentException(sprintf('Field with name "%s" does not exist.', $name));
@@ -335,23 +333,25 @@ final class Datagrid
             ));
         }
 
+        $this->removeGuessedFilter($this->fields->get($name));
         $this->fields->remove($name);
 
         return $this;
     }
 
     /**
-     * The filters the administrator composes rules from, declared explicitly —
-     * `$datagrid->filters()->add(TextFilter::new('name'))`.
+     * The filters the administrator composes rules from — `$datagrid->filters()->add(TextFilter::new('name'))`:
      *
-     * A field declared `'filterable' => true` gets a filter picked by the kind of value its path leads to; a filter
-     * declared here under the name of that field (see `FieldDescriptor::getFilterName()`) replaces the picked one.
-     * The filters are offered in the alphabetical order of their labels. Declare them while configuring the datagrid,
-     * they are adapted to the adapter once the narrowing is resolved (see `getNarrowing()`).
+     * - a field declared `'filterable' => true` adds a `GuessedFilter` under its filter name (see
+     *   `FieldDescriptor::getFilterName()`), the filter is picked by the kind of value the path of the field leads to;
+     * - a filter added here under that name replaces the `GuessedFilter`, and `remove()` removes either;
+     * - the filters are offered in the alphabetical order of their labels.
+     *
+     * They are resolved against the adapter when the state of the datagrid is created (see `DatagridStateFactory`).
      */
     public function filters(): FilterCollection
     {
-        $this->assertNotNarrowedYet();
+        $this->assertNotFrozen();
 
         return $this->filters;
     }
@@ -364,17 +364,21 @@ final class Datagrid
         return $this->actions;
     }
 
-    public function createView(): GridView
+    /**
+     * Lists the records the state narrows the datagrid to. The state is required, so that the domain control
+     * of the datagrid is never left out by mistake — create it from the configuration by `DatagridStateFactory`.
+     */
+    public function createView(DatagridState $state): GridView
     {
-        $this->addDomainFieldIfWorthDisplaying();
+        Assert::true($state->isCreatedFor($this->getConfig()), 'The state was created for the configuration of another datagrid.');
 
         // fields the administrator is not allowed to see are neither fetched nor displayed
-        $accessibleFields = $this->getAccessibleFields();
+        $accessibleFields = [...$this->getConfig()->fields, ...$this->getAdditionalFields($state)];
 
         $datasource = $this->adapter->getDatasource(new DatasourceRequest(
             $this->identificationName,
             $accessibleFields,
-            $this->getNarrowing()->condition,
+            $state->condition,
         ));
 
         if ($this->dragAndDropEntityClass !== null && $this->defaultOrder !== null) {
@@ -394,7 +398,7 @@ final class Datagrid
             // Pagination is intentionally left disabled - reordering and saving positions must work
             // over the whole list, not just the current page. Saving renumbers the listed records, so the records
             // narrowed by the administrator are only listed in their order, a part of them is never reordered.
-            if ($this->getNarrowing()->isNarrowedByAdministrator() === false) {
+            if ($state->isNarrowedByAdministrator() === false) {
                 $grid->enableDragAndDrop($this->dragAndDropEntityClass, $this->defaultOrder['field']);
             }
         } elseif ($this->options['pagination'] === true) {
@@ -480,26 +484,54 @@ final class Datagrid
     }
 
     /**
-     * The declared filters the current administrator is allowed to use — a filter declared under the name of a field
-     * hidden from the administrator, or over a path overlapping one of its properties (the property itself, a path
-     * under it or the association it lies under), would tell what the field holds.
+     * A filter declared under the name of the field takes precedence, whether it was declared before the field
+     * or after it (see `FilterCollection::add()`).
+     */
+    private function addGuessedFilter(FieldDescriptor $field): void
+    {
+        $filterName = $field->getFilterName();
+        $filter = $this->filters->has($filterName) ? $this->filters->get($filterName) : null;
+
+        if ($filter instanceof GuessedFilter && $filter->field !== $field) {
+            throw new InvalidArgumentException(sprintf(
+                'Fields "%s" and "%s" cannot both be filterable, the name of their filter "%s" is the same. Declare the filter of one of them by filters()->add() under another name.',
+                $filter->field->getName(),
+                $field->getName(),
+                $filterName,
+            ));
+        }
+
+        if ($filter === null) {
+            $this->filters->add(new GuessedFilter($field));
+        }
+    }
+
+    /**
+     * A filter declared under the name of the field stays.
+     */
+    private function removeGuessedFilter(FieldDescriptor $field): void
+    {
+        $filterName = $field->getFilterName();
+        $filter = $this->filters->has($filterName) ? $this->filters->get($filterName) : null;
+
+        if ($filter instanceof GuessedFilter && $filter->field === $field) {
+            $this->filters->remove($filterName);
+        }
+    }
+
+    /**
+     * The filters the current administrator is allowed to use, see `HiddenFieldFilterGuard`.
      */
     private function getAccessibleFilters(): FilterCollection
     {
-        $hiddenFilterNames = [];
-        $hiddenPaths = [];
-
-        foreach ($this->fields as $field) {
-            if ($this->isAccessible($field) === false) {
-                $hiddenFilterNames[] = $field->getFilterName();
-                array_push($hiddenPaths, ...$field->getProperties());
-            }
-        }
-
+        $hiddenFieldFilterGuard = new HiddenFieldFilterGuard(array_filter(
+            $this->fields->getValues(),
+            fn (FieldDescriptor $field): bool => $this->isAccessible($field) === false,
+        ));
         $accessibleFilters = new FilterCollection();
 
         foreach ($this->filters as $filter) {
-            if (in_array($filter->getName(), $hiddenFilterNames, true) === false && $this->overlapsAnyPath($filter->getPath(), $hiddenPaths) === false) {
+            if ($hiddenFieldFilterGuard->hides($filter) === false) {
                 $accessibleFilters->add($filter);
             }
         }
@@ -508,57 +540,35 @@ final class Datagrid
     }
 
     /**
-     * Whether the path is one of the paths, leads under one of them or lies above one of them, by whole segments.
+     * The fields the state adds to the listing (see `DatagridStateEvent::addField()`). A field declared on the datagrid
+     * under the same name wins, even one the administrator is not allowed to see.
      *
-     * @param string[] $paths
+     * @return \Shopsys\AdministrationBundle\Component\Datagrid\Field\FieldDescriptor[]
      */
-    private function overlapsAnyPath(string $path, array $paths): bool
+    private function getAdditionalFields(DatagridState $state): array
     {
-        foreach ($paths as $otherPath) {
-            if ($path === $otherPath || str_starts_with($path, $otherPath . '.') || str_starts_with($otherPath, $path . '.')) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_values(array_filter(
+            $state->additionalFields,
+            fn (FieldDescriptor $field): bool => $this->fields->containsKey($field->getName()) === false && $this->isAccessible($field),
+        ));
     }
 
-    /**
-     * Displays the domain of every record when the domain control works with several domains.
-     *
-     * Displaying the domain and limiting the records to the domains of the control are independent —
-     * the limit is a part of every request the datagrid sends to its adapter, so hiding or removing the
-     * field never widens the listed records. Adding the field manually takes precedence. A record related
-     * to several domains (the path leads through a collection) has no single domain to display.
-     */
-    private function addDomainFieldIfWorthDisplaying(): void
+    private function getDomainControlConfig(): DomainControlConfig
     {
-        $domainControlScope = $this->getDomainControlScope();
-
-        if ($domainControlScope === null || $domainControlScope->isDomainWorthDisplaying() === false) {
-            return;
+        if ($this->options['domainControl'] !== null) {
+            return $this->options['domainControl'];
         }
 
-        if ($this->fields->containsKey($domainControlScope->domainIdPath) || $this->leadsThroughCollection($domainControlScope->domainIdPath)) {
-            return;
-        }
+        /** @var \Shopsys\AdministrationBundle\Component\Crud\Definition|null $crudDefinition */
+        $crudDefinition = $this->options['crudDefinition'];
 
-        // the field narrows nothing, so it is added even once the narrowing is resolved
-        $this->fields->set($domainControlScope->domainIdPath, new FieldDescriptor($domainControlScope->domainIdPath, [
-            'label' => t('Domain'),
-            'template' => '@ShopsysAdministration/datagrid/cell/domain_icon.html.twig',
-        ]));
+        return $crudDefinition?->getConfig()->getDomainControlConfig() ?? new DomainControlConfig();
     }
 
-    private function leadsThroughCollection(string $path): bool
+    private function assertNotFrozen(): void
     {
-        return $this->adapter instanceof PathDescribingAdapterInterface && $this->adapter->describePath($path)->isToMany();
-    }
-
-    private function assertNotNarrowedYet(): void
-    {
-        if ($this->narrowing !== null) {
-            throw new LogicException('The narrowing of the datagrid is already resolved (by getNarrowing() or createView()), so a change of its configuration would never reach it - configure the datagrid first.');
+        if ($this->config !== null) {
+            throw new LogicException('The configuration of the datagrid is already frozen (by getConfig()), so a change of it would never reach the state of the datagrid - configure the datagrid first.');
         }
     }
 

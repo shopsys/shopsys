@@ -4,26 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\App\Functional\Component\Datagrid;
 
-use App\DataFixtures\Demo\AdministratorDataFixture;
-use App\Model\Administrator\Administrator;
-use Shopsys\FrameworkBundle\Model\Administrator\Activity\AdministratorActivityFacade;
-use Shopsys\FrameworkBundle\Model\Administrator\AdministratorFacade;
+use App\DataFixtures\Demo\ProductReviewDataFixture;
+use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Model\ProductReview\ProductReview;
-use Symfony\Component\DomCrawler\Crawler;
-use Tests\App\Test\Client;
 use Tests\App\Test\TransactionFunctionalTestCase;
 
-/**
- * The quick search of a CRUD list from the URL down to the rows — the searched text arrives in the form
- * named after the datagrid, narrows the listed product reviews and stays in the rendered input.
- */
 class QuickSearchListTest extends TransactionFunctionalTestCase
 {
-    private const string LIST_ROUTE = 'admin_crud_product_review_list';
+    use ProductReviewListTrait;
 
-    /**
-     * The datagrid of a CRUD controller is named after its entity, so its quick search form is `ProductReview_search`.
-     */
     private const string SEARCH_PARAMETER = 'ProductReview_search';
 
     public function testTypedTextNarrowsTheListedReviewsIgnoringCase(): void
@@ -38,6 +27,24 @@ class QuickSearchListTest extends TransactionFunctionalTestCase
         $this->assertLessThan($allRows->count(), $foundRows->count());
     }
 
+    /**
+     * The reviewer column shows the last name and the first name, which are two searched paths.
+     */
+    public function testReviewIsFoundByTheNameOfReviewerAsTheListShowsIt(): void
+    {
+        $client = $this->createLoggedInClient();
+        $review = $this->getReferenceForDomain(ProductReviewDataFixture::PRODUCT_REVIEW_PENDING_GUEST, Domain::FIRST_DOMAIN_ID, ProductReview::class);
+        $reviewerName = $review->getLastName() . ' ' . $review->getFirstName();
+
+        $foundRows = $this->listRows($client, [self::SEARCH_PARAMETER => ['text' => $reviewerName]]);
+
+        $this->assertCount(1, $foundRows->filter(sprintf('a[href="%s"]', $this->generateEditPath($client, $review))));
+
+        foreach ($foundRows as $foundRow) {
+            $this->assertStringContainsString($reviewerName, $foundRow->textContent);
+        }
+    }
+
     public function testSearchedTextStaysInTheInput(): void
     {
         $client = $this->createLoggedInClient();
@@ -46,6 +53,19 @@ class QuickSearchListTest extends TransactionFunctionalTestCase
 
         $this->assertResponseStatusCodeSame(200);
         $this->assertSame('hrnek', $crawler->filter(sprintf('input[name="%s[text]"]', self::SEARCH_PARAMETER))->attr('value'));
+    }
+
+    public function testPlaceholderNamesWhatIsSearchedIn(): void
+    {
+        $client = $this->createLoggedInClient();
+
+        $crawler = $client->request('GET', $this->generateListPath($client));
+
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertSame(
+            'Search in: Product name or catalog number, Reviewer name',
+            $crawler->filter(sprintf('input[name="%s[text]"]', self::SEARCH_PARAMETER))->attr('placeholder'),
+        );
     }
 
     /**
@@ -66,38 +86,5 @@ class QuickSearchListTest extends TransactionFunctionalTestCase
         $this->assertGreaterThan(1, count($reviewCountsByCatnum), 'The demo data have to contain reviews of several products.');
 
         return (string)array_key_first($reviewCountsByCatnum);
-    }
-
-    /**
-     * @param array<string, mixed> $query
-     */
-    private function listRows(Client $client, array $query): Crawler
-    {
-        $crawler = $client->request('GET', $this->generateListPath($client), $query);
-        $this->assertResponseStatusCodeSame(200);
-
-        return $crawler->filter('tr.js-grid-row');
-    }
-
-    private function createLoggedInClient(): Client
-    {
-        self::ensureKernelShutdown();
-        $client = static::createClient([], ['HTTP_HOST' => '127.0.0.1:8000']);
-        $client->catchExceptions(false);
-
-        $administrator = $this->getReference(AdministratorDataFixture::SUPERADMINISTRATOR, Administrator::class);
-        $administrator = $client->getContainer()->get(AdministratorFacade::class)->getById($administrator->getId());
-        $client->getContainer()->get(AdministratorActivityFacade::class)->create($administrator, '127.0.0.1');
-        $client->loginUser($administrator, 'administration');
-
-        return $client;
-    }
-
-    private function generateListPath(Client $client): string
-    {
-        /** @var \Symfony\Component\Routing\RouterInterface $router */
-        $router = $client->getContainer()->get('router');
-
-        return $router->generate(self::LIST_ROUTE);
     }
 }

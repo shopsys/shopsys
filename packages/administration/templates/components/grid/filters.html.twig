@@ -1,4 +1,4 @@
-{% set form = filterForm %}
+{% set form = this.formView %}
 
 {% macro ruleFields(fieldsForm) %}
     <div class="datagrid-filter__select">
@@ -31,11 +31,11 @@
     </div>
 {% endmacro %}
 
-{% macro group(groupForm) %}
+{% macro group(groupForm, removable) %}
     <div class="border rounded p-2 mb-2" data-datagrid-filter-target="group">
         <div class="d-flex justify-content-between align-items-center mb-2">
-            {{ form_widget(groupForm.operator, { attr: { class: 'form-select form-select-sm w-auto' } }) }}
-            <button type="button" class="btn btn-icon btn-ghost-secondary btn-sm" data-action="datagrid-filter#removeGroup" title="{{ 'Remove group'|trans }}">
+            {{ form_widget(groupForm.operator, { attr: { class: 'form-select form-select-sm w-auto', 'data-no-select-search': '' } }) }}
+            <button type="button" class="btn btn-icon btn-ghost-secondary btn-sm" data-datagrid-filter-target="removeGroupButton" data-action="datagrid-filter#removeGroup" title="{{ 'Remove group'|trans }}"{% if not removable %} hidden{% endif %}>
                 {{ ux_icon('trash') }}
             </button>
         </div>
@@ -64,7 +64,7 @@
         {% if not embedded %}
             <div class="card-header card-header-no-bg d-flex align-items-center gap-2">
                 <h2 class="card-title text-secondary">{{ 'Filter'|trans }}</h2>
-                {% if this.active %}
+                {% if this.filter.active %}
                     <span class="badge bg-blue-lt text-blue-lt-fg">{{ 'Active'|trans }}</span>
                 {% endif %}
             </div>
@@ -73,13 +73,14 @@
         <div class="{{ embedded ? '' : 'card-body' }}">
             {{ form_errors(form) }}
 
-            <div class="mb-2" data-datagrid-filter-target="groupsOperator" {% if form.groups|length < 2 %}hidden{% endif %}>
-                {{ form_widget(form.operator, { attr: { class: 'form-select form-select-sm w-auto' } }) }}
+            {% set hasMoreGroups = form.groups|length >= 2 %}
+            <div class="mb-2" data-datagrid-filter-target="groupsOperator" {% if not hasMoreGroups %}hidden{% endif %}>
+                {{ form_widget(form.operator, { attr: { class: 'form-select form-select-sm w-auto', 'data-no-select-search': '' } }) }}
             </div>
 
             <div data-datagrid-filter-target="groups">
                 {% for groupForm in form.groups %}
-                    {{ _self.group(groupForm) }}
+                    {{ _self.group(groupForm, hasMoreGroups) }}
                 {% endfor %}
             </div>
 
@@ -103,10 +104,9 @@
         {{ gridView.renderHiddenInputs('page') }}
     </form>
 
-    {# the prototypes are kept out of the form, so they are never submitted #}
-    <template data-datagrid-filter-target="groupTemplate">{{ _self.group(form.groups.vars.prototype) }}</template>
+    <template data-datagrid-filter-target="groupTemplate">{{ _self.group(form.groups.vars.prototype, true) }}</template>
     <template data-datagrid-filter-target="ruleTemplate">{{ _self.rule(form.groups.vars.prototype.rules.vars.prototype) }}</template>
-    {% for filterPrototypes in prototypesForm.prototypes %}
+    {% for filterPrototypes in this.prototypesFormView.prototypes %}
         {% for arityPrototype in filterPrototypes %}
             <template data-datagrid-filter-target="prototype" data-filter="{{ filterPrototypes.vars.name }}" data-arity="{{ arityPrototype.vars.name }}">{{ _self.ruleFields(arityPrototype) }}</template>
         {% endfor %}

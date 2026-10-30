@@ -19,6 +19,7 @@ export default class extends Controller {
         'ruleTemplate',
         'prototype',
         'groupsOperator',
+        'removeGroupButton',
     ];
 
     static values = {
@@ -42,7 +43,7 @@ export default class extends Controller {
         this.groupsTarget.appendChild(group);
         this.appendRule(group);
         this.registerContent(group);
-        this.updateGroupsOperatorVisibility();
+        this.updateGroupControlsVisibility();
     }
 
     removeGroup(event) {
@@ -50,7 +51,7 @@ export default class extends Controller {
 
         this.disposeContent(group);
         group.remove();
-        this.updateGroupsOperatorVisibility();
+        this.updateGroupControlsVisibility();
     }
 
     addRule(event) {
@@ -164,8 +165,17 @@ export default class extends Controller {
         return indexes.length > 0 ? Math.max(...indexes) + 1 : 0;
     }
 
-    updateGroupsOperatorVisibility() {
-        this.groupsOperatorTarget.hidden = this.groupTargets.length < 2;
+    /**
+     * The operator between the groups is of use only with more groups. The button removing the only group would be
+     * mistaken for the one removing a rule, so the buttons are shown only with more groups as well.
+     */
+    updateGroupControlsVisibility() {
+        const hasMoreGroups = this.groupTargets.length >= 2;
+
+        this.groupsOperatorTarget.hidden = !hasMoreGroups;
+        this.removeGroupButtonTargets.forEach(button => {
+            button.hidden = !hasMoreGroups;
+        });
     }
 
     createElement(html) {

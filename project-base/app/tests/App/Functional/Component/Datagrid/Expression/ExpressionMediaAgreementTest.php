@@ -18,6 +18,9 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\ProxyQuery;
 use Shopsys\AdministrationBundle\Component\Datagrid\Condition\Condition;
 use Shopsys\AdministrationBundle\Component\Datagrid\Condition\ConditionInterface;
 use Shopsys\AdministrationBundle\Component\Datagrid\Expression\ExpressionOperatorEnum;
+use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathValueTypeEnum;
+use Shopsys\AdministrationBundle\Component\Datagrid\Search\QuickSearch;
+use Shopsys\AdministrationBundle\Component\Datagrid\Search\SearchedPath;
 use Shopsys\FrameworkBundle\Component\Money\Money;
 use Tests\App\Test\TransactionFunctionalTestCase;
 
@@ -91,7 +94,7 @@ class ExpressionMediaAgreementTest extends TransactionFunctionalTestCase
     }
 
     #[DataProvider('conditionProvider')]
-    public function testBothMediaMatchTheSameOrders(ConditionInterface $condition): void
+    public function testBothBuildersMatchTheSameOrders(ConditionInterface $condition): void
     {
         $orderRows = $this->getOrderRows();
         $this->assertNotEmpty($orderRows, 'The demo data have to contain orders for the comparison to mean anything.');
@@ -103,11 +106,10 @@ class ExpressionMediaAgreementTest extends TransactionFunctionalTestCase
     }
 
     /**
-     * A moment given in another time zone than the one the database stores the time in is the same moment in both
-     * media. The boundary is a second before the creation of an order, given in a time zone 14 hours ahead — compared
-     * as written, the order would fall behind it.
+     * The boundary is a second before the creation of an order, given in a time zone 14 hours ahead. Compared
+     * as written, without converting the time zone, the order would fall behind it.
      */
-    public function testMomentInAnotherTimeZoneIsTheSameMomentInBothMedia(): void
+    public function testMomentInAnotherTimeZoneIsTheSameMomentInBothBuilders(): void
     {
         $orderRows = $this->getOrderRows();
         $creations = array_map(static fn (array $row): DateTimeImmutable => DateTimeImmutable::createFromInterface($row['createdAt']), $orderRows);
@@ -119,6 +121,53 @@ class ExpressionMediaAgreementTest extends TransactionFunctionalTestCase
             $this->getIdsMatchedByQuery($condition),
             $this->getIdsMatchedInMemory($condition, $orderRows),
         );
+    }
+
+    /**
+     * The quick search splits the text into words, each found in some of its paths — here the last name and the first
+     * name of the customer.
+     */
+    public function testQuickSearchOfWordsInSeveralPathsFindsTheSameOrdersInBothBuilders(): void
+    {
+        $orderRows = $this->getOrderRows();
+        $orderRow = array_first($orderRows);
+        $this->assertNotNull($orderRow, 'The demo data have to contain orders for the comparison to mean anything.');
+        $condition = (new QuickSearch('Order_search', $orderRow['lastName'] . ' ' . $orderRow['firstName'], [
+            new SearchedPath('lastName', 'Customer name', PathValueTypeEnum::STRING),
+            new SearchedPath('firstName', 'Customer name', PathValueTypeEnum::STRING),
+        ]))->createCondition();
+        $this->assertNotNull($condition);
+
+        $idsMatchedByQuery = $this->getIdsMatchedByQuery($condition);
+
+        $this->assertContains($orderRow['id'], $idsMatchedByQuery);
+        $this->assertSame($idsMatchedByQuery, $this->getIdsMatchedInMemory($condition, $orderRows));
+    }
+
+    /**
+     * The database tells an empty text from a missing one the same way PHP does: `equals` with the empty text matches
+     * the order with the empty company name only, `notEquals` every other order, those without any company name
+     * included.
+     */
+    public function testEmptyTextIsComparedExactlyInBothBuilders(): void
+    {
+        $orderWithCompany = array_find(
+            $this->em->getRepository(Order::class)->findAll(),
+            static fn (Order $order): bool => $order->getCompanyName() !== null,
+        );
+        $this->assertNotNull($orderWithCompany, 'The demo data have to contain an order with a company name.');
+        $orderWithCompany->setCompanyInfo('', $orderWithCompany->getCompanyNumber(), $orderWithCompany->getCompanyTaxNumber());
+        $this->em->flush();
+        $orderRows = $this->getOrderRows();
+        $this->assertContains(null, array_column($orderRows, 'companyName'), 'The demo data have to contain an order without a company name.');
+
+        $equalsIds = $this->getIdsMatchedByQuery(Condition::equals('companyName', ''));
+        $notEqualsIds = $this->getIdsMatchedByQuery(Condition::notEquals('companyName', ''));
+
+        $this->assertSame([$orderWithCompany->getId()], $equalsIds);
+        $this->assertSame($equalsIds, $this->getIdsMatchedInMemory(Condition::equals('companyName', ''), $orderRows));
+        $this->assertCount(count($orderRows) - 1, $notEqualsIds);
+        $this->assertSame($notEqualsIds, $this->getIdsMatchedInMemory(Condition::notEquals('companyName', ''), $orderRows));
     }
 
     /**
@@ -173,6 +222,8 @@ class ExpressionMediaAgreementTest extends TransactionFunctionalTestCase
                 'id' => $order->getId(),
                 'number' => $order->getNumber(),
                 'email' => $order->getEmail(),
+                'lastName' => $order->getLastName(),
+                'firstName' => $order->getFirstName(),
                 'city' => $order->getCity(),
                 'companyName' => $order->getCompanyName(),
                 'createdAt' => $order->getCreatedAt(),

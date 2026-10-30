@@ -10,7 +10,6 @@ use PHPUnit\Framework\TestCase;
 use Shopsys\AdministrationBundle\Component\Datagrid\Condition\Condition;
 use Shopsys\AdministrationBundle\Component\Datagrid\Expression\ExpressionOperatorEnum;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\FilterEnvironment;
-use Shopsys\AdministrationBundle\Component\Datagrid\Filter\Form\Data\FilterRuleData;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\TextFilter;
 use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathCardinalityEnum;
 use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathDescription;
@@ -20,6 +19,8 @@ use Tests\AdministrationBundle\Unit\Component\Datagrid\Fixture\CapturingAdapter;
 
 final class TextFilterTest extends TestCase
 {
+    use FilterRuleTrait;
+
     /**
      * An empty text is a value, "is (not) filled" tells only whether the text is missing.
      */
@@ -89,14 +90,5 @@ final class TextFilterTest extends TestCase
         ));
 
         return $filter;
-    }
-
-    private function createRule(string $operator, mixed $value): FilterRuleData
-    {
-        $rule = new FilterRuleData();
-        $rule->operator = $operator;
-        $rule->value = $value;
-
-        return $rule;
     }
 }

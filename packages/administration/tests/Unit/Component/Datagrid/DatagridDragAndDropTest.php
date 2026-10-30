@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Tests\AdministrationBundle\Unit\Component\Datagrid;
 
 use Override;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\DatasourceRequest;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\EntityClassAwareAdapterInterface;
 use Shopsys\AdministrationBundle\Component\Datagrid\Datagrid;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\TextFilter;
+use Shopsys\AdministrationBundle\Component\Datagrid\State\DatagridState;
 use Shopsys\FrameworkBundle\Component\Grid\Column;
 use Shopsys\FrameworkBundle\Component\Grid\DataSourceInterface;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
@@ -18,59 +20,63 @@ use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\GridView;
 use Shopsys\FrameworkBundle\Component\Paginator\PaginationResult;
 use Shopsys\FrameworkBundle\Component\Security\AccessControl\AccessCheckerInterface;
-use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Administrator\AdministratorGridFacade;
 use Symfony\Bundle\SecurityBundle\Security;
-use Tests\AdministrationBundle\Unit\Component\Datagrid\Fixture\DatagridNarrowingResolverFactory;
+use Tests\AdministrationBundle\Unit\Component\Datagrid\Fixture\DatagridStateFactoryFixture;
 use Tests\AdministrationBundle\Unit\Component\Datagrid\Fixture\OrderableDummy;
+use Tests\FrameworkBundle\Test\SetTranslatorTrait;
 
 /**
- * Saving the order renumbers the listed records, so the records narrowed by the administrator are only listed
- * in their order — reordering a part of them would mix up the positions of the rest.
+ * Saving the order renumbers the listed records, so reordering only the searched or filtered ones would mix up
+ * the positions of the rest.
  */
 final class DatagridDragAndDropTest extends TestCase
 {
     private ?DataSourceInterface $gridDataSource = null;
 
+    use SetTranslatorTrait;
+
     #[Override]
     protected function setUp(): void
     {
-        $translatorStub = $this->createStub(Translator::class);
-        $translatorStub->method('trans')->willReturnArgument(0);
-
-        Translator::injectSelf($translatorStub);
+        $this->setTranslator();
     }
 
-    public function testWholeListIsReorderedByDragAndDrop(): void
+    public function testDragAndDropIsEnabledWhenTheListIsNotNarrowed(): void
     {
         $gridMock = $this->createGridMock();
         $gridMock->expects($this->once())->method('enableDragAndDrop')->with(OrderableDummy::class, 'position');
-        $datagrid = $this->createDatagrid($gridMock, $this->createStub(DataSourceInterface::class), null);
+        $datagrid = $this->createDatagrid($gridMock, $this->createStub(DataSourceInterface::class));
 
-        $datagrid->createView();
+        $datagrid->createView($this->createState($datagrid));
     }
 
-    public function testSearchedRecordsAreListedByTheirPositionWithoutDragAndDrop(): void
-    {
+    /**
+     * @param array<string, mixed>|null $quickSearchQuery
+     * @param array<string, mixed>|null $filterQuery
+     */
+    #[DataProvider('provideNarrowingQueries')]
+    public function testNarrowedRecordsAreListedByTheirPositionWithoutDragAndDrop(
+        ?array $quickSearchQuery,
+        ?array $filterQuery,
+    ): void {
         $gridMock = $this->createGridMock();
         $gridMock->expects($this->never())->method('enableDragAndDrop');
-        $datagrid = $this->createDatagrid($gridMock, $this->createDataSourceExpectingOrderByPosition(), ['text' => 'hrnek']);
-
-        $datagrid->createView();
-        $this->gridDataSource?->getPaginatedRows();
-    }
-
-    public function testFilteredRecordsAreListedByTheirPositionWithoutDragAndDrop(): void
-    {
-        $gridMock = $this->createGridMock();
-        $gridMock->expects($this->never())->method('enableDragAndDrop');
-        $datagrid = $this->createDatagrid($gridMock, $this->createDataSourceExpectingOrderByPosition(), null, [
-            'groups' => [['rules' => [['filter' => 'name', 'operator' => 'contains', 'value' => 'hrnek']]]],
-        ]);
+        $datagrid = $this->createDatagrid($gridMock, $this->createDataSourceExpectingOrderByPosition());
         $datagrid->filters()->add(TextFilter::new('name'));
 
-        $datagrid->createView();
+        $datagrid->createView($this->createState($datagrid, $quickSearchQuery, $filterQuery));
         $this->gridDataSource?->getPaginatedRows();
+    }
+
+    /**
+     * @return iterable<string, array{array<string, mixed>|null, array<string, mixed>|null}>
+     */
+    public static function provideNarrowingQueries(): iterable
+    {
+        yield 'searched' => [['text' => 'hrnek'], null];
+
+        yield 'filtered' => [null, ['groups' => [['rules' => [['filter' => 'name', 'operator' => 'contains', 'value' => 'hrnek']]]]]];
     }
 
     private function createGridMock(): Grid&MockObject
@@ -101,12 +107,16 @@ final class DatagridDragAndDropTest extends TestCase
      * @param array<string, mixed>|null $quickSearchQuery
      * @param array<string, mixed>|null $filterQuery
      */
-    private function createDatagrid(
-        Grid $grid,
-        DataSourceInterface $dataSource,
-        ?array $quickSearchQuery,
+    private function createState(
+        Datagrid $datagrid,
+        ?array $quickSearchQuery = null,
         ?array $filterQuery = null,
-    ): Datagrid {
+    ): DatagridState {
+        return DatagridStateFactoryFixture::createState($datagrid, DatagridStateFactoryFixture::createRequest($quickSearchQuery, $filterQuery));
+    }
+
+    private function createDatagrid(Grid $grid, DataSourceInterface $dataSource): Datagrid
+    {
         $gridFactoryStub = $this->createStub(GridFactory::class);
         $gridFactoryStub->method('create')->willReturnCallback(function (string $name, DataSourceInterface $gridDataSource) use ($grid): Grid {
             $this->gridDataSource = $gridDataSource;
@@ -133,20 +143,10 @@ final class DatagridDragAndDropTest extends TestCase
             }
         };
 
-        $datagrid = new Datagrid(
-            $adapter,
-            $gridFactoryStub,
-            $this->createStub(AccessCheckerInterface::class),
-            $this->createStub(AdministratorGridFacade::class),
-            $this->createStub(Security::class),
-            DatagridNarrowingResolverFactory::create(),
-            DatagridNarrowingResolverFactory::createRequestState($quickSearchQuery, $filterQuery),
-            null,
-            [
-                'name' => DatagridNarrowingResolverFactory::GRID_ID,
-                'roleConstant' => 'ROLE_CRUD_TEST',
-            ],
-        );
+        $datagrid = new Datagrid($adapter, $gridFactoryStub, $this->createStub(AccessCheckerInterface::class), $this->createStub(AdministratorGridFacade::class), $this->createStub(Security::class), [
+            'name' => DatagridStateFactoryFixture::GRID_ID,
+            'roleConstant' => 'ROLE_CRUD_TEST',
+        ]);
         $datagrid
             ->add('name', ['searchable' => true])
             ->enableDragAndDrop('position');
