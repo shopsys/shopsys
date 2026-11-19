@@ -9,6 +9,15 @@ import {
     getDatePickerLabels,
     parseDatePickerValue,
 } from 'components/Forms/DatePicker/datePickerUtils';
+import {
+    FIELD_HEIGHT_CLASS_NAME,
+    FIELD_LABEL_CLASS_NAME,
+    FIELD_LABEL_RAISED_CLASS_NAME,
+    FIELD_LABEL_RESTING_CLASS_NAME,
+    FIELD_OPEN_CLASS_NAME,
+    FIELD_VALUE_PADDING_CLASS_NAME,
+    getFieldStateClassName,
+} from 'components/Forms/Lib/fieldUtils';
 import { useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import { twJoin } from 'tailwind-merge';
@@ -40,6 +49,16 @@ export const DatePicker: FC<DatePickerProps> = ({ id, label, name, value, onChan
         setIsOpen(false);
     };
 
+    const clearDate = () => {
+        onChange('');
+        setIsOpen(false);
+    };
+
+    const selectToday = () => {
+        onChange(formatDatePickerValue(new Date()));
+        setIsOpen(false);
+    };
+
     return (
         <Popover.Root open={isOpen} onOpenChange={setIsOpen}>
             <div className={twMergeCustom('font-secondary relative w-full', className)}>
@@ -49,8 +68,11 @@ export const DatePicker: FC<DatePickerProps> = ({ id, label, name, value, onChan
                     <button
                         aria-label={label}
                         className={twMergeCustom(
-                            'group rounded-input border-input-border-default bg-input-bg-default text-input-text-default hover:border-input-border-hovered hover:text-input-text-hovered focus:border-input-border-active focus:text-input-text-active flex h-14 w-full cursor-pointer items-center border-2 px-3 pt-5 text-left font-semibold transition focus:outline-hidden',
-                            isOpen && 'border-input-border-active text-input-text-active',
+                            'group rounded-input flex w-full cursor-pointer items-center px-3 text-left font-medium focus:outline-hidden',
+                            FIELD_VALUE_PADDING_CLASS_NAME,
+                            getFieldStateClassName(),
+                            FIELD_HEIGHT_CLASS_NAME,
+                            isOpen && FIELD_OPEN_CLASS_NAME,
                         )}
                         id={id}
                         name={name}
@@ -58,10 +80,9 @@ export const DatePicker: FC<DatePickerProps> = ({ id, label, name, value, onChan
                     >
                         <span
                             className={twJoin(
-                                'text-input-placeholder-default group-hover:text-input-placeholder-hovered group-focus:text-input-placeholder-active pointer-events-none absolute left-3 block max-w-[calc(100%-3rem)] truncate transition-all',
-                                isOpen || value !== ''
-                                    ? 'top-2 text-sm'
-                                    : 'top-1/2 -translate-y-1/2 text-base font-semibold',
+                                FIELD_LABEL_CLASS_NAME,
+                                'group-hover:text-input-placeholder-hovered group-focus:text-input-placeholder-active',
+                                isOpen || value !== '' ? FIELD_LABEL_RAISED_CLASS_NAME : FIELD_LABEL_RESTING_CLASS_NAME,
                             )}
                         >
                             {label}
@@ -95,24 +116,12 @@ export const DatePicker: FC<DatePickerProps> = ({ id, label, name, value, onChan
 
                     <div className="flex items-center justify-between gap-4">
                         {value !== '' && (
-                            <TextButton
-                                className="rounded-button px-2 py-1"
-                                onClick={() => {
-                                    onChange('');
-                                    setIsOpen(false);
-                                }}
-                            >
+                            <TextButton className="rounded-button px-2 py-1" onClick={clearDate}>
                                 {t('Clear')}
                             </TextButton>
                         )}
 
-                        <TextButton
-                            className="rounded-button ml-auto px-2 py-1"
-                            onClick={() => {
-                                onChange(formatDatePickerValue(new Date()));
-                                setIsOpen(false);
-                            }}
-                        >
+                        <TextButton className="rounded-button ml-auto px-2 py-1" onClick={selectToday}>
                             {t('Today')}
                         </TextButton>
                     </div>

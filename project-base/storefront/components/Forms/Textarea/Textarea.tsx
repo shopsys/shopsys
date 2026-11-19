@@ -1,3 +1,4 @@
+import { getFieldStateClassName } from 'components/Forms/Lib/fieldUtils';
 import { LabelWrapper } from 'components/Forms/Lib/LabelWrapper';
 import { forwardRef, ReactNode, TextareaHTMLAttributes } from 'react';
 import { twJoin } from 'tailwind-merge';
@@ -29,9 +30,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
                     value={value}
                     // class "peer" is used for styling in LabelWrapper
                     className={twJoin(
-                        'peer rounded-input border-input-border-default bg-input-bg-default text-input-text-default hover:border-input-border-hovered focus:border-input-fill w-full resize-y appearance-none border-2 px-2.5 py-5 font-bold placeholder:opacity-0 focus:outline-hidden disabled:pointer-events-none disabled:cursor-no-drop disabled:opacity-50',
-                        '[&:-internal-autofill-selected]:bg-input-bg-default! [&:-webkit-autofill]:bg-input-bg-default! [&:-webkit-autofill]:hover:bg-input-bg-hovered! [&:-webkit-autofill]:focus:bg-input-fill! [&:-internal-autofill-selected]:shadow-inner! [&:-webkit-autofill]:shadow-inner! [&:-webkit-autofill]:hover:shadow-inner! [&:-webkit-autofill]:focus:shadow-inner!',
-                        hasError && 'border-input-border-error shadow-none',
+                        'peer rounded-input w-full resize-y appearance-none px-3 py-5 font-medium placeholder:opacity-0 focus:outline-hidden disabled:pointer-events-none disabled:cursor-no-drop',
+                        getFieldStateClassName({ hasError }),
+                        '[&:-internal-autofill-selected]:bg-input-bg-default! [&:-webkit-autofill]:bg-input-bg-default! [&:-webkit-autofill]:hover:bg-input-bg-hovered! [&:-webkit-autofill]:focus:bg-input-bg-default! [&:-internal-autofill-selected]:shadow-inner! [&:-webkit-autofill]:shadow-inner! [&:-webkit-autofill]:hover:shadow-inner! [&:-webkit-autofill]:focus:shadow-inner!',
                     )}
                     onBlur={onBlur}
                     onChange={onChange}
