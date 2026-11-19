@@ -34,6 +34,9 @@ export const CountrySelectControlled: FC<CountrySelectControlledProps> = ({
         fieldState: { error },
     } = useController({ name, control: formProviderMethods.control });
 
+    const selectId = `${formName}-${name}`;
+    const errorId = `${selectId}-error`;
+
     const activeOption = field.value && countriesAsSelectOptions.find((option) => option.value === field.value.value);
 
     const onSelectOption = useCallback(
@@ -69,15 +72,17 @@ export const CountrySelectControlled: FC<CountrySelectControlledProps> = ({
             <FormLine width="wide">
                 <Select
                     activeOption={activeOption}
+                    ariaDescribedBy={error ? errorId : undefined}
+                    ariaInvalid={!!error}
                     ariaLabel={t('Select country', { ns: 'accessibility' })}
                     isDisabled={isDisabled}
                     isRequired={isRequired}
                     label={label}
                     options={countriesAsSelectOptions}
-                    tid={`${formName}-${name}`}
+                    tid={selectId}
                     onSelectOption={onSelectOption}
                 />
-                <FormLineError error={error} inputType="select" />
+                <FormLineError error={error} id={errorId} inputType="select" />
             </FormLine>
         </FormColumn>
     );

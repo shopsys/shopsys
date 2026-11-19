@@ -61,6 +61,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
     const isSubmitting = formProviderMethods.formState.isSubmitting;
     const { setValue } = formProviderMethods;
     const formMeta = useComplaintFormMeta();
+    const preferredResolutionErrorId = `${formMeta.formName}-${formMeta.fields.preferredResolution.name}-error`;
     const formatPrice = useFormatPrice();
     const additionalServiceLines = mapOrderItemAdditionalServiceSummaryLines(
         orderItem?.relatedItems ?? [],
@@ -293,6 +294,8 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                                     <FormLine>
                                         <Select
                                             isRequired
+                                            ariaDescribedBy={error ? preferredResolutionErrorId : undefined}
+                                            ariaInvalid={!!error}
                                             ariaLabel={t('Select resolution', { ns: 'accessibility' })}
                                             isDisabled={isSubmitting}
                                             label={formMeta.fields.preferredResolution.label}
@@ -303,7 +306,11 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                                             )}
                                             onSelectOption={field.onChange}
                                         />
-                                        <FormLineError error={error} inputType="select" />
+                                        <FormLineError
+                                            error={error}
+                                            id={preferredResolutionErrorId}
+                                            inputType="select"
+                                        />
                                     </FormLine>
                                 )}
                             />

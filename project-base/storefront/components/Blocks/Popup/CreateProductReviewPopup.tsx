@@ -59,6 +59,7 @@ export const CreateProductReviewPopup: FC<CreateProductReviewPopupProps> = ({
         isUserLoggedIn,
     );
     const formMeta = useCreateProductReviewFormMeta();
+    const productUuidErrorId = `${formMeta.formName}-${formMeta.fields.productUuid.name}-error`;
     const isSubmitting = formProviderMethods.formState.isSubmitting;
     // no customMessage on purpose — specific review error codes (e.g. duplicate review) map to their own messages
     const handleError = useErrorHandler({
@@ -125,6 +126,8 @@ export const CreateProductReviewPopup: FC<CreateProductReviewPopupProps> = ({
                                         <FormLine>
                                             <Select
                                                 isRequired
+                                                ariaDescribedBy={error ? productUuidErrorId : undefined}
+                                                ariaInvalid={!!error}
                                                 ariaLabel={t('Select a product variant', { ns: 'accessibility' })}
                                                 isDisabled={isSubmitting}
                                                 label={formMeta.fields.productUuid.label}
@@ -135,7 +138,7 @@ export const CreateProductReviewPopup: FC<CreateProductReviewPopupProps> = ({
                                                 )}
                                                 onSelectOption={(option) => field.onChange(option.value)}
                                             />
-                                            <FormLineError error={error} inputType="select" />
+                                            <FormLineError error={error} id={productUuidErrorId} inputType="select" />
                                         </FormLine>
                                     )}
                                 />

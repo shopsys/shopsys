@@ -377,7 +377,7 @@
     --color-input-border-hovered: var(--color-border-active);
     --color-input-border-active: var(--color-primary-500);
     --color-input-border-disabled: var(--color-border-disabled);
-    --color-input-border-warning: var(--color-orange-500);
+    --color-input-border-warning: var(--color-orange-700);
     --color-input-border-error: var(--color-border-error);
     --color-input-text-default: var(--color-text-default);
     --color-input-text-hovered: var(--color-text-default);
@@ -395,6 +395,7 @@
     --color-tag-bg-hovered: var(--color-neutral-200);
     --color-tag-bg-active: var(--color-background-brand-less);
     --color-tag-bg-disabled: var(--color-neutral-100);
+    --color-tag-border-default: var(--color-neutral-400);
     --color-tag-text-default: var(--color-text-default);
     --color-tag-text-hovered: var(--color-text-default);
     --color-tag-text-active: var(--color-text-inverted);

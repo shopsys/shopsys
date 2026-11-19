@@ -1,3 +1,8 @@
+/* Matches a focused element only while the customer navigates with the keyboard (see utils/accessibility/useFocusSource.ts). */
+@custom-variant focus-keyboard (html[data-focus-source="keyboard"] &:focus);
+/* The same for an element that contains the focused one, e.g. a select focused through its button or search input. */
+@custom-variant focus-within-keyboard (html[data-focus-source="keyboard"] &:focus-within);
+
 @layer base {
     /* Pages with a focusable route title announce it when their data is ready. */
     body:has([data-route-title]) next-route-announcer {
@@ -46,6 +51,16 @@
     th,
     textarea {
         @apply font-default text-text-default;
+    }
+
+    /* iOS Safari zooms into a focused field whose text is smaller than 16px. On touch screens a field keeps the
+    inherited size but never goes below 16px; a size class on the field still wins, so it has to stay 16px or more there. */
+    @media (pointer: coarse) {
+        input,
+        select,
+        textarea {
+            font-size: max(1rem, 1em);
+        }
     }
 
     h1,

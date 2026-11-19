@@ -103,7 +103,7 @@ export const SelectedParametersListItem: FC<{ onClick: () => void; ariaLabel: st
 }) => (
     <Tag
         ariaLabel={ariaLabel}
-        className="group bg-background-accent-less text-text-default last-of-type:mr-6"
+        className="group rounded-tag border-tag-border-default bg-tag-bg-default text-tag-text-default hover:bg-tag-bg-hovered hover:text-tag-text-hovered border py-1.25 last-of-type:mr-6"
         onClick={onClick}
     >
         {children}
