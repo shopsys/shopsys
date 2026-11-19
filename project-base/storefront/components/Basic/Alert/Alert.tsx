@@ -1,4 +1,7 @@
+import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
+import { IconButton } from 'components/Forms/Button/IconButton';
 import { ReactNode } from 'react';
+import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
 
 export type AlertVariant = 'error' | 'info' | 'success' | 'warning';
@@ -10,9 +13,23 @@ type AlertProps = {
     tid?: string;
     role?: 'alert' | 'status';
     children?: ReactNode;
+    onClose?: () => void;
+    closeButtonTid?: string;
 };
 
-export const Alert: FC<AlertProps> = ({ icon: Icon, title, variant, tid, role, children, className }) => {
+export const Alert: FC<AlertProps> = ({
+    icon: Icon,
+    title,
+    variant,
+    tid,
+    role,
+    children,
+    className,
+    onClose,
+    closeButtonTid,
+}) => {
+    const { t } = useTranslation();
+
     const alertVariantClasses: Record<AlertVariant, string> = {
         error: 'border-alert-border-error bg-alert-bg-error text-alert-text-error',
         info: 'border-alert-border-info bg-alert-bg-info text-alert-text-info',
@@ -51,6 +68,19 @@ export const Alert: FC<AlertProps> = ({ icon: Icon, title, variant, tid, role, c
                 {title && <span className="font-semibold">{title}</span>}
                 {children}
             </div>
+
+            {onClose && (
+                <IconButton
+                    className="ml-auto shrink-0"
+                    Icon={CloseIcon}
+                    shape="rounded"
+                    size="small"
+                    tid={closeButtonTid}
+                    title={t('Close')}
+                    variant="ghost"
+                    onClick={onClose}
+                />
+            )}
         </div>
     );
 };
