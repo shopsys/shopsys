@@ -137,8 +137,9 @@ export const SelectList = <T extends string | number | undefined | Record<any, a
             role="option"
             tabIndex={option.isDisabled ? -1 : 0}
             className={twMergeCustom(
-                'list-none font-semibold outline-hidden hover:bg-input-bg-hovered',
-                option.value === activeOption?.value && 'bg-fill-accent-less',
+                'list-none outline-hidden hover:bg-input-bg-hovered',
+                // only the selected option is semibold, like the options of a sorting dropdown
+                option.value === activeOption?.value && 'bg-fill-accent-less font-semibold',
                 option.isDisabled && 'pointer-events-none cursor-no-drop bg-input-bg-disabled text-input-text-disabled',
                 'focus-visible:bg-focus-background focus-visible:text-text-default',
             )}
@@ -190,8 +191,8 @@ export const SelectList = <T extends string | number | undefined | Record<any, a
             keyName={tid}
             className={twMergeCustom(
                 'overflow-y-auto!',
-                'block! absolute right-0 left-0 z-above max-h-36 rounded-b-md bg-background-default lg:max-h-50',
-                'border-2 border-input-border-default border-t-0 hover:border-input-border-hovered',
+                'block! absolute right-0 left-0 z-above mt-1 max-h-36 rounded-input bg-background-default shadow-lg lg:max-h-50',
+                'border border-input-border-default',
                 '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-input-placeholder-default [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-2',
                 listClassName,
             )}
