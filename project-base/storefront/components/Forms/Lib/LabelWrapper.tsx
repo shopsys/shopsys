@@ -1,4 +1,5 @@
 import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
+import { FIELD_LABEL_CLASS_NAME, FIELD_LABEL_RAISED_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
 import { LabelHTMLAttributes, ReactNode } from 'react';
 import { ExtractNativePropsFromDefault } from 'types/ExtractNativePropsFromDefault';
 import { twMergeCustom } from 'utils/twMerge';
@@ -10,18 +11,23 @@ type LabelWrapperProps = NativeProps & {
     count?: number;
     isCountAbsolute?: boolean;
     inputType: 'textarea' | 'text-input' | 'checkbox' | 'radio' | 'selectbox';
-    inputSize?: 'small' | 'default';
     required?: boolean;
     checked?: boolean;
     disabled?: boolean;
 };
+
+/**
+ * The label of a text field is raised (FIELD_LABEL_RAISED_CLASS_NAME) unless the field is empty and not focused,
+ * then it rests in the middle of the field (FIELD_LABEL_RESTING_CLASS_NAME).
+ */
+const PEER_RESTING_LABEL_CLASS_NAME =
+    'peer-placeholder-shown:max-w-[calc(100%-1.5rem)] peer-placeholder-shown:translate-y-2.5 peer-placeholder-shown:scale-100 peer-focus:max-w-[calc((100%-1.5rem)*4/3)] peer-focus:translate-y-0 peer-focus:scale-75';
 
 export const LabelWrapper: FC<LabelWrapperProps> = ({
     label,
     count,
     isCountAbsolute = true,
     inputType,
-    inputSize,
     required,
     checked,
     disabled,
@@ -37,14 +43,15 @@ export const LabelWrapper: FC<LabelWrapperProps> = ({
                 // "peer" here is input passed from parent component
                 // see https://tailwindcss.com/docs/hover-focus-and-other-states#styling-based-on-sibling-state
                 className={twMergeCustom(
-                    inputType === 'text-input' && [
-                        'pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:font-semibold peer-placeholder-shown:text-md peer-focus:font-normal',
-                        inputSize === 'small'
-                            ? 'top-1.5 text-xs peer-focus:top-1.5 peer-focus:text-xs'
-                            : 'top-2 text-sm peer-focus:top-2 peer-focus:text-sm',
+                    (inputType === 'text-input' || inputType === 'selectbox' || inputType === 'textarea') && [
+                        FIELD_LABEL_CLASS_NAME,
+                        'z-2 block peer-hover:text-input-placeholder-hovered peer-focus:text-input-placeholder-active peer-disabled:text-input-placeholder-disabled',
                     ],
-                    (inputType === 'text-input' || inputType === 'selectbox' || inputType === 'textarea') &&
-                        'peer-focus:translate-none absolute left-3 z-2 block transform-none text-input-placeholder-default peer-placeholder-shown:-translate-y-1/2 peer-hover:text-input-placeholder-hovered peer-focus:text-input-placeholder-active peer-disabled:text-input-placeholder-disabled motion-safe:transition-all',
+                    (inputType === 'text-input' || inputType === 'textarea') && [
+                        FIELD_LABEL_RAISED_CLASS_NAME,
+                        PEER_RESTING_LABEL_CLASS_NAME,
+                        'peer-placeholder-shown:font-semibold peer-focus:font-normal',
+                    ],
                     (inputType === 'checkbox' || inputType === 'radio') && [
                         'group relative flex w-full cursor-pointer items-center gap-2 font-semibold text-sm',
                         checked
@@ -59,8 +66,9 @@ export const LabelWrapper: FC<LabelWrapperProps> = ({
                         'top-1/2 -translate-y-1/2',
                         disabled && 'text-input-placeholder-disabled!',
                     ],
+                    // The raised label covers the scrolled text of the textarea.
                     inputType === 'textarea' &&
-                        'top-1 bg-background-default pr-1 text-sm peer-placeholder-shown:top-6 peer-placeholder-shown:font-semibold peer-placeholder-shown:text-md peer-focus:top-1 peer-focus:font-normal peer-focus:text-sm',
+                        'top-1.5 bg-background-default pr-1 peer-placeholder-shown:translate-y-2 peer-focus-keyboard:bg-focus-background peer-disabled:bg-input-bg-disabled',
                     disabled && 'text-input-text-disabled',
                     className,
                 )}
