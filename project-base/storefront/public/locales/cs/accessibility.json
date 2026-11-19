@@ -209,7 +209,6 @@
     "Skip to search": "Přeskočit na vyhledávání",
     "Sort by {{ sortOption }}": "Seřadit podle {{ sortOption }}",
     "Sort options": "Možnosti seřazení",
-    "Sort products by {{ currentSort }}. Click to change sort order.": "Seřadit produkty podle {{ currentSort }}. Klikněte pro změnu pořadí.",
     "Sorted by {{ sortOption }}": "Seřazeno podle {{ sortOption }}",
     "Store detail for {{storeName}}": "Detail prodejny pro {{storeName}}",
     "Store info": "Informace o prodejně",

@@ -1,6 +1,59 @@
 import { TypeProductOrderingModeEnum } from 'graphql/types';
 import { DefaultProductFiltersMapType } from 'store/slices/createSeoCategorySlice';
+import { twJoin } from 'tailwind-merge';
 import { FilterOptionsUrlQueryType } from 'types/productFilter';
+
+/**
+ * A fixed limit instead of measuring the available width, so the bar does not shift after hydration.
+ */
+const MAX_VISIBLE_SORT_TABS = 4;
+
+/**
+ * Tabs shared by the product list sorting and the review sorting, so they look the same: the active option has
+ * a darker text and the row's TabIndicator under it, hover only darkens the text. Both states keep one weight, so
+ * switching the active tab never changes the width of the row.
+ */
+export const getSortingTabClassName = ({ isActive }: { isActive: boolean }) =>
+    twJoin(
+        'relative inline-flex min-h-11 cursor-pointer items-center rounded-detail px-1 font-secondary text-md no-underline transition-colors hover:no-underline',
+        isActive ? 'font-bold text-text-default' : 'font-semibold text-text-less hover:text-text-default',
+    );
+
+/**
+ * An option of a sorting dropdown on a phone (the product list, the reviews). Only the chosen option is semibold on the
+ * accent background and has a checkmark, so the list reads as options and the choice stands out.
+ */
+export const getSortingOptionClassName = ({ isActive }: { isActive: boolean }) =>
+    twJoin(
+        'flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-none px-4 py-3 text-left font-secondary text-sm text-text-default no-underline hover:bg-background-more hover:text-text-default hover:no-underline',
+        isActive && 'bg-background-accent-less font-semibold',
+    );
+
+/**
+ * Splits the options into the visible tabs and the rest shown under "More".
+ * The selected option always stays visible, it takes the place of the last visible tab.
+ */
+export const splitSortOptions = (
+    sortOptions: TypeProductOrderingModeEnum[],
+    selectedSortOption: TypeProductOrderingModeEnum,
+) => {
+    if (sortOptions.length <= MAX_VISIBLE_SORT_TABS) {
+        return { visibleSortOptions: sortOptions, moreSortOptions: [] };
+    }
+
+    const visibleSortOptions = sortOptions.slice(0, MAX_VISIBLE_SORT_TABS);
+    const isSelectedSortOptionHidden =
+        sortOptions.includes(selectedSortOption) && !visibleSortOptions.includes(selectedSortOption);
+
+    if (isSelectedSortOptionHidden) {
+        visibleSortOptions[MAX_VISIBLE_SORT_TABS - 1] = selectedSortOption;
+    }
+
+    return {
+        visibleSortOptions,
+        moreSortOptions: sortOptions.filter((sortOption) => !visibleSortOptions.includes(sortOption)),
+    };
+};
 
 export const getIsPriceRelatedSortOption = (sortOption: TypeProductOrderingModeEnum) =>
     sortOption === TypeProductOrderingModeEnum.PriceAsc || sortOption === TypeProductOrderingModeEnum.PriceDesc;
