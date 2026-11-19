@@ -209,7 +209,6 @@
     "Skip to search": "Preskočiť na vyhľadávanie",
     "Sort by {{ sortOption }}": "Zoradiť podľa {{ sortOption }}",
     "Sort options": "Možnosti zoradenia",
-    "Sort products by {{ currentSort }}. Click to change sort order.": "Zoradiť produkty podľa {{ currentSort }}. Kliknite pre zmenu poradia.",
     "Sorted by {{ sortOption }}": "Zoradené podľa {{ sortOption }}",
     "Store detail for {{storeName}}": "Detail predajne pre {{storeName}}",
     "Store info": "Informácie o predajni",

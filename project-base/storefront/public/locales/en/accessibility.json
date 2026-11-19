@@ -203,7 +203,6 @@
     "Skip to search": "Skip to search",
     "Sort by {{ sortOption }}": "Sort by {{ sortOption }}",
     "Sort options": "Sort options",
-    "Sort products by {{ currentSort }}. Click to change sort order.": "Sort products by {{ currentSort }}. Click to change sort order.",
     "Sorted by {{ sortOption }}": "Sorted by {{ sortOption }}",
     "Store detail for {{storeName}}": "Store detail for {{storeName}}",
     "Store info": "Store info",
