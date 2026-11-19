@@ -11,6 +11,8 @@ export type PageLoadingStateSlice = {
     shouldFocusPageTitle: boolean;
     titleBeforeShallowNavigation: string | null;
     shallowNavigationAnnouncement: string;
+    // Kept outside the contact information page, which unmounts and can be visited again while the order is created
+    isOrderBeingCreated: boolean;
     isProductListHydrated: boolean;
     redirectPageType: PageType | undefined;
 
@@ -24,6 +26,7 @@ export const createPageLoadingStateSlice: StateCreator<PageLoadingStateSlice> = 
     shouldFocusPageTitle: false,
     titleBeforeShallowNavigation: null,
     shallowNavigationAnnouncement: '',
+    isOrderBeingCreated: false,
     isProductListHydrated: false,
     redirectPageType: undefined,
 

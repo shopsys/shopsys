@@ -26,6 +26,7 @@ export const ContactInformationContent: FC = () => {
     const { createOrder } = useCreateOrder(formProviderMethods, formMeta);
     const router = useRouter();
     const isOrderRejectedByCartModifications = useSessionStore((s) => s.isOrderRejectedByCartModifications);
+    const isOrderBeingCreated = useSessionStore((s) => s.isOrderBeingCreated);
     const setIsOrderRejectedByCartModifications = useSessionStore((s) => s.setIsOrderRejectedByCartModifications);
     const { cart } = useCurrentCart();
     const giftVouchersExceedPayableAmount = !!cart?.giftVouchersExceedPayableAmount;
@@ -78,7 +79,8 @@ export const ContactInformationContent: FC = () => {
                             backStepClickHandler={goToPreviousStepFromContactInformationPage}
                             buttonBack={t('Back')}
                             buttonNext={t('Submit order')}
-                            isDisabled={giftVouchersExceedPayableAmount}
+                            isDisabled={giftVouchersExceedPayableAmount || isOrderBeingCreated}
+                            shouldShowSpinnerOnNextStepButton={isOrderBeingCreated}
                         />
                     </FormContentWrapper>
                 </Form>
