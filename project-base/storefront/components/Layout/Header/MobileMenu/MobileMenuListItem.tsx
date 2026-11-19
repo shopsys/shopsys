@@ -42,7 +42,7 @@ export const DropdownMenuListItem: FC<DropdownMenuListProps> = ({ isHidden, navi
                 href={navigationItem.link}
                 skeletonType={DEFAULT_SKELETON_TYPE}
                 tabIndex={isHidden ? -1 : undefined}
-                onClick={onNavigate}
+                onNavigate={onNavigate}
             >
                 <span>{navigationItem.name}</span>
                 <ArrowIcon className="size-4 -rotate-90" />
@@ -56,7 +56,7 @@ export const DropdownMenuListItem: FC<DropdownMenuListProps> = ({ isHidden, navi
             href={navigationItem.link}
             skeletonType={DEFAULT_SKELETON_TYPE}
             tabIndex={isHidden ? -1 : undefined}
-            onClick={onNavigate}
+            onNavigate={onNavigate}
         >
             {navigationItem.name}
         </ExtendedNextLink>
