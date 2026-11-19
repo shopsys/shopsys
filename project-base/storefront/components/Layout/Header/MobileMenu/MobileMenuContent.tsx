@@ -181,7 +181,7 @@ const MenuItems: FC<{
                         href={viewAllItem.link}
                         skeletonType={DEFAULT_SKELETON_TYPE}
                         tabIndex={isHidden ? -1 : undefined}
-                        onClick={onNavigate}
+                        onNavigate={onNavigate}
                     >
                         <span>{t('View all')}</span>
                         <ArrowIcon className="size-4 -rotate-90" />

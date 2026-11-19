@@ -158,9 +158,17 @@ export const SearchResultSectionTitle: FC = ({ children }) => {
 
 export const SearchResultSectionGroup: FC = ({ children }) => <ul className="flex flex-wrap gap-2">{children}</ul>;
 
-export const SearchResultLink: FC<{ onClick: () => void; href: string; type: FriendlyPagesTypesKey }> = forwardRef(
-    ({ children, onClick, href, type }, _) => (
-        <Tag href={href} type={type} onClick={onClick}>
+type SearchResultLinkProps = {
+    href: string;
+    type: FriendlyPagesTypesKey;
+    onClick?: () => void;
+    /** Closes the popup only when the result opens in this tab, a result opened in a new tab keeps it open. */
+    onNavigate: () => void;
+};
+
+export const SearchResultLink: FC<SearchResultLinkProps> = forwardRef(
+    ({ children, onClick, onNavigate, href, type }, _) => (
+        <Tag href={href} type={type} onClick={onClick} onNavigate={onNavigate}>
             {children}
         </Tag>
     ),

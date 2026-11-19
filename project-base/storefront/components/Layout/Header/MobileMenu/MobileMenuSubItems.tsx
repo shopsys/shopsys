@@ -35,7 +35,7 @@ export const SubMenu: FC<SubMenuProps> = ({ onNavigate }) => {
                         icon={StoreIcon}
                         label={t('Stores')}
                         type="stores"
-                        onClick={onNavigate}
+                        onNavigate={onNavigate}
                     />
 
                     <SubMenuItem
@@ -44,7 +44,7 @@ export const SubMenu: FC<SubMenuProps> = ({ onNavigate }) => {
                         icon={CompareIcon}
                         label={t('Comparison')}
                         type="comparison"
-                        onClick={onNavigate}
+                        onNavigate={onNavigate}
                     />
 
                     <SubMenuItem
@@ -53,7 +53,7 @@ export const SubMenu: FC<SubMenuProps> = ({ onNavigate }) => {
                         icon={HeartIcon}
                         label={t('Wishlist')}
                         type="wishlist"
-                        onClick={onNavigate}
+                        onNavigate={onNavigate}
                     />
                 </div>
             </div>
@@ -67,10 +67,10 @@ type SubMenuItemProps = {
     icon: SvgFC;
     label: string;
     type: PageType;
-    onClick: () => void;
+    onNavigate: () => void;
 };
 
-const SubMenuItem: FC<SubMenuItemProps> = ({ count, href, icon: Icon, label, onClick, type }) => {
+const SubMenuItem: FC<SubMenuItemProps> = ({ count, href, icon: Icon, label, onNavigate, type }) => {
     return (
         <ExtendedNextLink
             passHref
@@ -78,7 +78,7 @@ const SubMenuItem: FC<SubMenuItemProps> = ({ count, href, icon: Icon, label, onC
             className="bg-background-more font-secondary text-text-default hover:bg-background-most hover:text-text-default active:bg-background-most flex min-h-12 items-center gap-3 rounded-md px-3 py-3 text-left text-base font-semibold no-underline transition-colors hover:no-underline"
             href={href}
             type={type}
-            onClick={onClick}
+            onNavigate={onNavigate}
         >
             <span className="relative shrink-0">
                 <Icon className="size-6" />

@@ -41,8 +41,8 @@ export const AutocompleteSearchBrandsResult: FC<AutocompleteSearchBrandsResultPr
                                     GtmSectionType.brand,
                                     brand.name,
                                 );
-                                onClosePopupCallback();
                             }}
+                            onNavigate={onClosePopupCallback}
                         >
                             {brand.name}
                         </SearchResultLink>
