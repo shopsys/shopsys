@@ -13,9 +13,10 @@ use Shopsys\FrameworkBundle\Model\Blog\Article\BlogArticle;
 use Shopsys\FrameworkBundle\Model\Blog\Article\BlogArticleDataFactory;
 use Shopsys\FrameworkBundle\Model\Blog\Article\BlogArticleFacade;
 use Shopsys\FrameworkBundle\Model\Blog\Article\BlogArticleStatusEnum;
+use Shopsys\McpBundle\Tool\Blog\BlogArticleChangeLabel;
 use Shopsys\McpBundle\Tool\Blog\BlogArticleMcpFacade;
 use Shopsys\McpBundle\Tool\Blog\EditBlogArticleArguments;
-use Shopsys\McpBundle\Tool\Blog\EditUnpublishedBlogArticleTool;
+use Shopsys\McpBundle\Tool\Blog\EditBlogArticleTool;
 use Tests\App\Test\TransactionFunctionalTestCase;
 
 class BlogArticleMcpFacadeTest extends TransactionFunctionalTestCase
@@ -30,7 +31,7 @@ class BlogArticleMcpFacadeTest extends TransactionFunctionalTestCase
     /**
      * @inject
      */
-    private EditUnpublishedBlogArticleTool $editUnpublishedBlogArticleTool;
+    private EditBlogArticleTool $editBlogArticleTool;
 
     /**
      * @inject
@@ -46,6 +47,73 @@ class BlogArticleMcpFacadeTest extends TransactionFunctionalTestCase
      * @inject
      */
     private BlogArticleDataFactory $blogArticleDataFactory;
+
+    public function testDescribeEditListsOnlyChangedFields(): void
+    {
+        $blogArticle = $this->getPublishedBlogArticle();
+        $locale = $this->getFirstDomainLocale();
+        $currentName = $blogArticle->getName($locale);
+
+        $change = $this->blogArticleMcpFacade->previewEdit(new EditBlogArticleArguments(
+            blogArticleId: $blogArticle->getId(),
+            names: [$locale => $currentName],
+            perexes: [$locale => 'New perex'],
+        ))->toArray();
+
+        $this->assertCount(1, $change['fields']);
+        $this->assertSame(BlogArticleChangeLabel::PEREX, $change['fields'][0]['label']);
+        $this->assertSame(['%locale%' => $locale], $change['fields'][0]['labelParameters']);
+        $this->assertSame('New perex', $change['fields'][0]['after']);
+    }
+
+    public function testPreviewEditFailsWhenInputDoesNotChangeArticle(): void
+    {
+        $blogArticle = $this->getPublishedBlogArticle();
+        $locale = $this->getFirstDomainLocale();
+
+        $this->expectException(ToolCallException::class);
+        $this->expectExceptionMessage('The input does not change the blog article.');
+
+        $this->blogArticleMcpFacade->previewEdit(new EditBlogArticleArguments(
+            blogArticleId: $blogArticle->getId(),
+            names: [$locale => $blogArticle->getName($locale)],
+        ));
+    }
+
+    public function testPreviewEditShowsSlugChange(): void
+    {
+        $blogArticle = $this->getPublishedBlogArticle();
+        $currentSlug = $this->friendlyUrlFacade->getMainFriendlyUrlSlug(Domain::FIRST_DOMAIN_ID, 'front_blogarticle_detail', $blogArticle->getId());
+
+        $change = $this->blogArticleMcpFacade->previewEdit(new EditBlogArticleArguments(
+            blogArticleId: $blogArticle->getId(),
+            slugsByDomainId: [Domain::FIRST_DOMAIN_ID => 'new-slug'],
+        ))->toArray();
+
+        $this->assertSame(BlogArticleChangeLabel::SLUG, $change['fields'][0]['label']);
+        $this->assertSame($currentSlug, $change['fields'][0]['before']);
+        $this->assertSame('new-slug', $change['fields'][0]['after']);
+    }
+
+    public function testPreviewEditShowsReplacementWithItsContext(): void
+    {
+        $blogArticle = $this->getPublishedBlogArticleWithDescription();
+        $locale = $this->getFirstDomainLocale();
+
+        $change = $this->blogArticleMcpFacade->previewEdit(new EditBlogArticleArguments(
+            blogArticleId: $blogArticle->getId(),
+            descriptionReplacements: [$locale => [['find' => '<p>Old sentence.</p>', 'replace' => '<p>New sentence.</p>']]],
+        ))->toArray();
+
+        $this->assertSame([
+            'label' => BlogArticleChangeLabel::CONTENT,
+            'labelParameters' => ['%locale%' => $locale],
+            'before' => '<p>Old sentence.</p>',
+            'after' => '<p>New sentence.</p>',
+            'contextBefore' => '<p>Intro sentence.</p>',
+            'contextAfter' => '<p>Outro.</p>',
+        ], $change['fields'][0]);
+    }
 
     public function testEditReplacesOnlyGivenPartsOfDescriptionInOrder(): void
     {
@@ -117,22 +185,13 @@ class BlogArticleMcpFacadeTest extends TransactionFunctionalTestCase
         ));
     }
 
-    public function testEditUnpublishedToolRejectsPublishedArticle(): void
-    {
-        $blogArticle = $this->getPublishedBlogArticle();
-
-        $this->expectException(ToolCallException::class);
-        $this->expectExceptionMessage('edit it with the tool editPublishedBlogArticle');
-
-        $this->editUnpublishedBlogArticleTool->editUnpublishedBlogArticle($blogArticle->getId(), perexes: [$this->getFirstDomainLocale() => 'New perex']);
-    }
-
-    public function testEditUnpublishedToolMakesSlugMainUrl(): void
+    public function testEditToolAppliesChangeOfDraftImmediatelyAndMakesSlugMainUrl(): void
     {
         $blogArticle = $this->getReference(BlogArticleDataFixture::BLOG_ARTICLE_DRAFT, BlogArticle::class);
 
-        $this->editUnpublishedBlogArticleTool->editUnpublishedBlogArticle($blogArticle->getId(), slugsByDomainId: [Domain::FIRST_DOMAIN_ID => 'new-draft-slug']);
+        $result = $this->editBlogArticleTool->editBlogArticle($blogArticle->getId(), slugsByDomainId: [Domain::FIRST_DOMAIN_ID => 'new-draft-slug']);
 
+        $this->assertSame('applied', $result['status']);
         $this->assertSame('new-draft-slug', $this->friendlyUrlFacade->getMainFriendlyUrlSlug(Domain::FIRST_DOMAIN_ID, 'front_blogarticle_detail', $blogArticle->getId()));
     }
 
