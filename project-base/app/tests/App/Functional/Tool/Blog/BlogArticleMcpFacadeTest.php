@@ -48,7 +48,18 @@ class BlogArticleMcpFacadeTest extends TransactionFunctionalTestCase
      */
     private BlogArticleDataFactory $blogArticleDataFactory;
 
-    public function testDescribeEditListsOnlyChangedFields(): void
+    public function testCreatedArticleIsDraftOnAllDomains(): void
+    {
+        $blogArticle = $this->blogArticleMcpFacade->create([$this->getFirstDomainLocale() => 'New article']);
+
+        $this->assertSame('New article', $blogArticle->getName($this->getFirstDomainLocale()));
+
+        foreach ($this->domain->getAllIds() as $domainId) {
+            $this->assertSame(BlogArticleStatusEnum::STATUS_DRAFT, $blogArticle->getStatus($domainId));
+        }
+    }
+
+    public function testPreviewEditListsOnlyChangedFields(): void
     {
         $blogArticle = $this->getPublishedBlogArticle();
         $locale = $this->getFirstDomainLocale();
