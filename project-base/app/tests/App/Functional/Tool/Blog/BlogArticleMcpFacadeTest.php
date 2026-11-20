@@ -34,7 +34,15 @@ class BlogArticleMcpFacadeTest extends TransactionFunctionalTestCase
      */
     private FriendlyUrlFacade $friendlyUrlFacade;
 
-    public function testDescribeEditListsOnlyChangedFields(): void
+    public function testCreatedArticleIsDraftOnAllDomains(): void
+    {
+        $blogArticle = $this->blogArticleMcpFacade->create([$this->getFirstDomainLocale() => 'New article']);
+
+        $this->assertSame('New article', $blogArticle->getName($this->getFirstDomainLocale()));
+        $this->assertTrue($blogArticle->isDraftOnAllDomains());
+    }
+
+    public function testPreviewEditListsOnlyChangedFields(): void
     {
         $blogArticle = $this->getPublishedBlogArticle();
         $locale = $this->getFirstDomainLocale();
