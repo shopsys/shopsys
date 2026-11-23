@@ -41,12 +41,16 @@ export const ProductReviewsSummaryPanel: FC<ProductReviewsSummaryPanelProps> = (
                         <li key={ratingCount.rating} className="flex items-center gap-3 text-sm">
                             <span className="flex w-8 shrink-0 items-center justify-end gap-1 whitespace-nowrap">
                                 {ratingCount.rating}
-                                <StarIcon aria-hidden="true" className="size-3.5 text-orange-500" fill="currentColor" />
+                                <StarIcon
+                                    aria-hidden="true"
+                                    className="text-rating-fill size-3.5"
+                                    fill="currentColor"
+                                />
                             </span>
 
                             <span className="bg-background-most h-2 flex-1 overflow-hidden rounded-full">
                                 <span
-                                    className="block h-full rounded-full bg-orange-500"
+                                    className="bg-rating-fill block h-full rounded-full"
                                     style={{
                                         width:
                                             summary.totalCount > 0

@@ -186,7 +186,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                 >
                                     {label}
 
-                                    {isRequired && <span className="text-text-error ml-1">*</span>}
+                                    {isRequired && <span className="text-input-required-star ml-1">*</span>}
                                 </span>
                             )}
 
@@ -233,7 +233,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                     >
                                         {label}
 
-                                        {isRequired && <span className="text-text-error ml-1">*</span>}
+                                        {isRequired && <span className="text-input-required-star ml-1">*</span>}
                                     </span>
 
                                     {activeOption?.label && (
