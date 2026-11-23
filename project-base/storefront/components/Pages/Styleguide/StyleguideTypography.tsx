@@ -1,84 +1,42 @@
-import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
-import { Link } from 'components/Basic/Link/Link';
-import { ShowMoreButton } from 'components/Basic/ShowMoreButton/ShowMoreButton';
-import { TextButton } from 'components/Basic/TextButton/TextButton';
-import { TIDs } from 'cypress/tids';
-import { StyleguideSection, StyleguideSubSection } from './StyleguideElements';
+import { StyleguideMatrix, StyleguideMatrixLabel, StyleguidePreview, StyleguideSubSection } from './StyleguideElements';
 
-export const StyleguideTypography: FC = () => {
-    return (
-        <StyleguideSection className="flex flex-col flex-wrap gap-3" title="Typography">
-            <h1>H1 title</h1>
-            <div className="h1">H1 className</div>
-            <h2>H2 title</h2>
-            <div className="h2">H2 className</div>
-            <h3>H3 title</h3>
-            <div className="h3">H3 className</div>
-            <h4>H4 title</h4>
-            <div className="h4">H4 className</div>
-            <h5>H5 title</h5>
-            <div className="h5">H5 className</div>
+const HEADING_LEVELS = ['h1', 'h2', 'h3', 'h4', 'h5'] as const;
 
-            <p>
-                Example paragraph. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Tempora consectetur at
-                necessitatibus obcaecati optio quas dicta debitis et quod provident harum, voluptatem perferendis ullam
-                soluta temporibus corrupti, alias velit nobis.
-            </p>
+const getHeadingRow = (HeadingTag: (typeof HEADING_LEVELS)[number]) => ({
+    label: <StyleguideMatrixLabel name={HeadingTag} />,
+    cells: [
+        // a specimen, not part of the outline of the page, so screen readers skip it
+        <HeadingTag key="tag" aria-hidden>
+            Heading {HeadingTag}
+        </HeadingTag>,
+        <div key="class" className={HeadingTag}>
+            Heading .{HeadingTag}
+        </div>,
+    ],
+});
 
-            <StyleguideSubSection className="flex flex-col items-start gap-4" title="Links and text actions">
-                <p className="text-sm">
-                    Pick the component by two questions: does it navigate (Link, LinkButton) or run an action (Button,
-                    TextButton, IconButton), and should it look like a button or like text? Text links and text actions
-                    share two props. Variant: text (inside a sentence, keeps the font of the text, always underlined),
-                    action (a text action on its own, one fixed typography and a 16px trailing icon, always underlined)
-                    or navigation (among similar links in a menu, footer column or breadcrumbs, underlined on hover).
-                    Tone: accent, default, subtle (always underlined) or inverted. Cards underline only their title
-                    through a named group. Exceptions: the main menu in the header responds with color only, and the
-                    icon actions on a product (wishlist, compare, ask a question) stay muted until hover. Focus keeps
-                    the orange background. Do not style links with underline or text-link classes by hand.
-                </p>
+const headingRows = HEADING_LEVELS.map(getHeadingRow);
+
+export const StyleguideTypography: FC = () => (
+    <>
+        <StyleguideSubSection
+            description="Use the tag for the document outline and the class when the text only looks like a heading."
+            title="Headings"
+        >
+            <StyleguideMatrix columns={['Level', 'Tag', 'Class']} rows={headingRows} />
+        </StyleguideSubSection>
+
+        <StyleguideSubSection title="Body text">
+            <StyleguidePreview className="flex max-w-3xl flex-col gap-3">
                 <p>
-                    By submitting, you agree with the{' '}
-                    <Link href="/styleguide" tid={TIDs.styleguide_content_link}>
-                        terms and conditions
-                    </Link>{' '}
-                    and the{' '}
-                    <Link href="/styleguide" target="_blank" tid={TIDs.styleguide_new_tab_link}>
-                        privacy policy
-                    </Link>
-                    .
+                    Regular paragraph. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Tempora consectetur at
+                    necessitatibus obcaecati optio quas dicta debitis et quod provident harum, voluptatem perferendis
+                    ullam soluta temporibus corrupti, alias velit nobis.
                 </p>
-                <TextButton tid={TIDs.styleguide_text_action}>Edit details (text action)</TextButton>
-                <ShowMoreButton isExpanded={false}>Show 2 more products</ShowMoreButton>
-                <Link href="/styleguide" variant="action" target="_blank" tone="subtle">
-                    How we process and verify reviews
-                </Link>
-                <Link href="/styleguide" variant="navigation" tid={TIDs.styleguide_navigation_link}>
-                    About us (navigation link)
-                </Link>
-                <Link href="/styleguide" variant="navigation" tone="accent">
-                    All categories (accent navigation link)
-                </Link>
-                <div className="bg-background-brand rounded-lg p-4">
-                    <Link href="/styleguide" tid={TIDs.styleguide_inverted_link} tone="inverted">
-                        Personal data processing
-                    </Link>
-                </div>
-                <ExtendedNextLink
-                    className="group/card-link bg-background-more text-text-default hover:text-text-default rounded-lg p-4 no-underline hover:no-underline"
-                    href="/styleguide"
-                    tid={TIDs.styleguide_card_link}
-                >
-                    <span
-                        className="font-semibold group-hover/card-link:underline"
-                        data-tid={TIDs.styleguide_card_title}
-                    >
-                        Product title
-                    </span>
-                    <p data-tid={TIDs.styleguide_card_text}>Supporting card text keeps its decoration.</p>
-                </ExtendedNextLink>
-                <span>Consent text without a destination stays ordinary text.</span>
-            </StyleguideSubSection>
-        </StyleguideSection>
-    );
-};
+                <p className="text-sm">
+                    Small text (text-sm) for supporting information, hints and dense layouts such as tables or cards.
+                </p>
+            </StyleguidePreview>
+        </StyleguideSubSection>
+    </>
+);
