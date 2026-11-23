@@ -6,6 +6,6 @@ export const SkeletonModuleCustomerChangePassword: FC = () => (
     <SkeletonModuleCustomer>
         <SkeletonModulePageHero />
 
-        <Skeleton className="h-62.5 rounded-xl" />
+        <Skeleton className="rounded-card h-62.5" />
     </SkeletonModuleCustomer>
 );

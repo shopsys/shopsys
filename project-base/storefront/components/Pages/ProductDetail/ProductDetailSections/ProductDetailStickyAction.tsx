@@ -20,7 +20,7 @@ export const ProductDetailStickyAction = ({ isVisible, placement, product }: Pro
                 'vl:gap-3 xs:gap-2 flex min-w-0 items-center gap-1.5',
                 placement === 'inline' && 'w-auto shrink-0',
                 placement === 'floating' &&
-                    'z-floatingAction border-border-less bg-background-default fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 mx-auto max-w-120 rounded-xl border p-2 shadow-[0_8px_24px_rgba(0,0,0,0.24)]',
+                    'z-floatingAction rounded-card border-border-less bg-background-default fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 mx-auto max-w-120 border p-2 shadow-[0_8px_24px_rgba(0,0,0,0.24)]',
                 !isVisible && 'hidden',
             )}
             data-tid={TIDs.product_detail_sticky_action}

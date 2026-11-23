@@ -90,7 +90,7 @@ export const OrdersFilter: FC<OrdersFilterProps> = ({ orderStatusCounts }) => {
 
     return (
         <>
-            <div className="bg-background-more rounded-xl p-4">
+            <div className="rounded-card bg-background-more p-4">
                 <div className="vl:grid-cols-2 grid gap-3 xl:grid-cols-[2fr_1fr_1fr]">
                     <TextInput
                         id="order-search"

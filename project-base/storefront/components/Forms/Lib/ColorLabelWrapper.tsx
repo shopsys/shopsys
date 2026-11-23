@@ -35,7 +35,7 @@ export const ColorLabelWrapper: FC<ColorLabelWrapperProps> = ({
             className={twMergeCustom(
                 'group text-input-text-default relative flex w-full cursor-pointer items-center gap-2 text-sm font-semibold',
                 disabled && 'text-input-text-disabled cursor-no-drop opacity-60',
-                'rounded-sm outline-hidden',
+                'rounded-detail outline-hidden',
             )}
         >
             <ColorPreview

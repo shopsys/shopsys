@@ -50,7 +50,7 @@ const StyleguideNavigationLink: FC<StyleguideNavigationLinkProps> = ({ id, isAct
             href={`#${id}`}
             className={twJoin(
                 // the section in view gets a quiet fill, so the list reads as an outline of the page without lines
-                'hover:bg-background-more block rounded-md px-3 py-1.5 text-sm no-underline transition-colors hover:no-underline',
+                'rounded-detail hover:bg-background-more block px-3 py-1.5 text-sm no-underline transition-colors hover:no-underline',
                 isActive
                     ? 'bg-background-more text-text-accent hover:text-text-accent font-semibold'
                     : 'text-text-less hover:text-text-default',

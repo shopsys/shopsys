@@ -99,7 +99,7 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
 
                         {product.usps.length > 0 && <ProductDetailUsps usps={product.usps} />}
 
-                        <div className="bg-background-more flex min-w-0 flex-col gap-6 rounded-xl p-4 sm:p-5">
+                        <div className="rounded-surface bg-background-more flex min-w-0 flex-col gap-6 p-4 sm:p-5">
                             <div className="flex flex-col gap-2">
                                 <ProductDetailPrice productPrice={product.price} />
                                 <ProductDetailAvailability product={product} />
@@ -133,7 +133,7 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
                         </div>
 
                         {product.promotionBuyQuantity !== null && product.promotionFreeQuantity !== null && (
-                            <div className="bg-background-more flex flex-col gap-4 rounded-xl p-3 sm:p-6">
+                            <div className="rounded-surface bg-background-more flex flex-col gap-4 p-3 sm:p-6">
                                 <div className="text-text-accent text-sm font-semibold">
                                     {t('Buy {{ count }} pieces', { count: product.promotionBuyQuantity })}{' '}
                                     {t('and receive {{ count }} pieces for free.', {

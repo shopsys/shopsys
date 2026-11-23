@@ -31,14 +31,14 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
         return (
             <li
                 className={twMergeCustom(
-                    'group border-background-more bg-background-more relative grid gap-4 rounded-xl border p-3 text-left transition select-none',
+                    'group rounded-card border-background-more bg-background-more relative grid gap-4 border p-3 text-left transition select-none',
                     'hover:border-border-less hover:bg-background-default',
                     'sm:p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center',
                     className,
                 )}
             >
                 <ExtendedNextLink
-                    className="text-text-default hover:text-text-default grid min-w-0 grid-cols-[80px_minmax(0,1fr)] gap-3 rounded-xl no-underline hover:no-underline min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content] sm:gap-4 xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,280px)] xl:items-center"
+                    className="rounded-card text-text-default hover:text-text-default grid min-w-0 grid-cols-[80px_minmax(0,1fr)] gap-3 no-underline hover:no-underline min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content] sm:gap-4 xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,280px)] xl:items-center"
                     draggable={false}
                     href={product.slug}
                     type={product.isMainVariant ? 'productMainVariant' : 'product'}
@@ -104,7 +104,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
     return (
         <li
             className={twMergeCustom(
-                'group border-background-more bg-background-more relative flex flex-col gap-2.5 rounded-xl border px-2.5 py-5 text-left transition select-none sm:px-5',
+                'group rounded-card border-background-more bg-background-more relative flex flex-col gap-2.5 border px-2.5 py-5 text-left transition select-none sm:px-5',
                 size === 'small' && 'p-5',
                 'hover:border-border-less hover:bg-background-default',
                 className,

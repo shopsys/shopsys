@@ -171,7 +171,7 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
                     className="font-secondary row-start-3 mb-3 line-clamp-3 text-sm leading-6 font-semibold md:line-clamp-2"
                     id={stickyTriggerId}
                 >
-                    <span className="group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1">
+                    <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1">
                         {product.fullName}
                     </span>
                 </span>

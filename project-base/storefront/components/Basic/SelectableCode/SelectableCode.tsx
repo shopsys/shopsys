@@ -25,7 +25,7 @@ export const SelectableCode: FC<SelectableCodeProps> = ({ value, label, classNam
             {label && `${label}: `}
             <button
                 aria-label={`${t('Select code')}: ${value}`}
-                className="text-text-less cursor-text rounded-sm text-left select-text focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="rounded-detail text-text-less cursor-text text-left select-text focus-visible:outline-2 focus-visible:outline-offset-2"
                 tabIndex={tabIndex}
                 type="button"
                 onClick={selectCode}

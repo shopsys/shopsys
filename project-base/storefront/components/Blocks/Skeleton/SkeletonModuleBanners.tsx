@@ -3,6 +3,6 @@ import { Webline } from 'components/Layout/Webline/Webline';
 
 export const SkeletonModuleBanners: FC = () => (
     <Webline>
-        <Skeleton className="vl:h-114 h-80 rounded-xl" />
+        <Skeleton className="vl:h-114 rounded-surface h-80" />
     </Webline>
 );

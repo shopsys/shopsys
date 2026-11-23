@@ -62,7 +62,7 @@ export const AddressCard: FC<AddressCardProps> = ({
                     : undefined
             }
             className={twMergeCustom(
-                'relative flex w-full justify-between rounded-md border-2 p-4 text-left',
+                'rounded-card relative flex w-full justify-between border-2 p-4 text-left',
                 'border-border-less bg-background-default',
                 orderSelectedAddress && 'border-border-brand',
                 orderSelectionMode && 'hover:border-link-hovered focus-visible:bg-focus-background cursor-pointer',

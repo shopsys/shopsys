@@ -8,17 +8,17 @@ export const SkeletonPageTransportAndPayment: FC = () => {
 
     return (
         <Webline width="xl">
-            <Skeleton className="vl:h-11 mx-auto mt-1 mb-5 flex h-16 w-full max-w-210 rounded-xl lg:mt-6 lg:mb-10" />
+            <Skeleton className="vl:h-11 rounded-card mx-auto mt-1 mb-5 flex h-16 w-full max-w-210 lg:mt-6 lg:mb-10" />
 
             <div className="vl:grid-cols-3 vl:gap-10 grid">
                 <div className="vl:col-span-2">
-                    <Skeleton className="h-80 rounded-xl" />
+                    <Skeleton className="rounded-surface h-80" />
 
                     <SkeletonModuleOrderAction buttonNext={t('Contact information')} />
                 </div>
 
                 <div className="vl:col-span-1">
-                    <Skeleton className="h-96 rounded-xl" />
+                    <Skeleton className="rounded-surface h-96" />
                 </div>
             </div>
         </Webline>

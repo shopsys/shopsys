@@ -11,8 +11,8 @@ export const SkeletonPageArticle: FC = () => (
         <Webline width="vl">
             <VerticalStack gap="sm">
                 <Skeleton className="h-10 w-1/2" />
-                <Skeleton className="h-5 w-28 rounded-sm" />
-                <Skeleton className="h-96" />
+                <Skeleton className="rounded-detail h-5 w-28" />
+                <Skeleton className="rounded-card h-96" />
                 <SkeletonModuleArticleParagraphs />
             </VerticalStack>
         </Webline>

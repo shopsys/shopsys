@@ -22,7 +22,7 @@ export const BlogSignpostCategoryLink: FC<BlogSignpostCategoryLinkProps> = ({
         className={twMergeCustom(
             'font-secondary text-text-default flex w-full items-center text-sm no-underline transition-colors',
             variant === 'item' &&
-                'bg-background-more hover:bg-background-most hover:text-text-default focus-visible:outline-input-border-active active:bg-background-most rounded-md px-3 py-2 font-semibold hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2',
+                'rounded-control bg-background-more hover:bg-background-most hover:text-text-default focus-visible:outline-input-border-active active:bg-background-most px-3 py-2 font-semibold hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2',
             variant === 'overview' && 'text-link-default w-fit px-2 py-1 underline-offset-2 hover:underline',
             isCurrent && 'text-text-accent',
             isCurrent &&

@@ -156,7 +156,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
         >
             <div
                 {...handlers}
-                className="vl:hover:shadow-lg vl:motion-safe:transition-shadow vl:motion-safe:duration-300 overflow-clip rounded-xl"
+                className="rounded-surface vl:hover:shadow-lg vl:motion-safe:transition-shadow vl:motion-safe:duration-300 overflow-clip"
             >
                 <div
                     ref={trackRef}
@@ -176,7 +176,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                                 key={item.uuid}
                                 preventRedirectOnTextSelection
                                 aria-hidden={!isActive || undefined}
-                                className="group focus-visible:outline-focus-ring grid min-w-0 flex-[0_0_100%] snap-start rounded-xl no-underline! select-none focus-visible:outline-2 focus-visible:-outline-offset-2"
+                                className="group rounded-surface focus-visible:outline-focus-ring grid min-w-0 flex-[0_0_100%] snap-start no-underline! select-none focus-visible:outline-2 focus-visible:-outline-offset-2"
                                 data-focus-color="preserve"
                                 draggable={false}
                                 href={item.link}

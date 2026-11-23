@@ -62,7 +62,7 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
                             {shouldShowDebugInfo && formattedError && (
                                 <div
                                     className={twMergeCustom(
-                                        'border-border-default bg-background-more mx-auto w-full max-w-2xl rounded-md border p-4 text-left',
+                                        'rounded-card border-border-default bg-background-more mx-auto w-full max-w-2xl border p-4 text-left',
                                         'text-text-less font-mono text-xs break-all whitespace-pre-wrap',
                                     )}
                                 >

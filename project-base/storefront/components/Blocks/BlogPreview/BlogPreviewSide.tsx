@@ -32,7 +32,7 @@ export const BlogPreviewSide: FC<SideProps> = ({ articles, isPlaceholder = false
                     key={article.uuid}
                     title={t('Blog article')}
                 >
-                    <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl xl:h-24 xl:w-36">
+                    <div className="rounded-card relative aspect-video w-full shrink-0 overflow-hidden xl:h-24 xl:w-36">
                         <Image
                             fill
                             alt={getImageAlt(article.mainImage?.name, article.name)}
@@ -74,7 +74,7 @@ export const BlogPreviewSide: FC<SideProps> = ({ articles, isPlaceholder = false
                         </div>
 
                         <h3 className="h5 text-text-inverted">
-                            <span className="group-focus-visible:bg-focus-background group-focus-visible:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1">
+                            <span className="rounded-detail group-focus-visible:bg-focus-background group-focus-visible:text-text-default! -mx-1 box-decoration-clone px-1">
                                 {article.name}
                             </span>
                         </h3>

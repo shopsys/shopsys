@@ -68,7 +68,7 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                         <div className="row-span-2">{leadingContent}</div>
 
                         <span className="w-fit min-w-0 font-semibold">
-                            <span className="group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-hover/product-link:underline">
+                            <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1 group-hover/product-link:underline">
                                 {reviewTitle}
                             </span>
                         </span>
@@ -126,7 +126,7 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                     />
 
                     {productReview.responseText && (
-                        <div className="bg-background-more flex flex-col gap-1 rounded-md p-4">
+                        <div className="rounded-card bg-background-more flex flex-col gap-1 p-4">
                             <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                                 <div className="flex items-center gap-1">
                                     <WriteIcon aria-hidden className="size-4" focusable="false" />

@@ -42,7 +42,7 @@ type ParameterTableProps = {
 
 const ParameterTable = ({ parameters }: ParameterTableProps) => (
     <Table
-        className="border-border-less bg-background-more overflow-hidden rounded-xl border"
+        className="rounded-card border-border-less bg-background-more overflow-hidden border"
         tableClassName="md:table-fixed"
     >
         {parameters.map((parameter) => (

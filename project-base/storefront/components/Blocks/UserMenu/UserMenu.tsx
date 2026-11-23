@@ -86,7 +86,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
             className={twMergeCustom('flex flex-col gap-3', className)}
             ref={contentRef}
         >
-            <div className="bg-background-accent-less flex flex-col gap-1 rounded-xl px-3 py-4">
+            <div className="rounded-card bg-background-accent-less flex flex-col gap-1 px-3 py-4">
                 <span className="h5">
                     {user?.firstName} {user?.lastName}
                 </span>

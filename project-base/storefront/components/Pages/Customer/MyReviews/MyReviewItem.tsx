@@ -1,3 +1,4 @@
+import { Alert } from 'components/Basic/Alert/Alert';
 import { InfoIcon } from 'components/Basic/Icon/InfoIcon';
 import { Link } from 'components/Basic/Link/Link';
 import { ProductReviewItem } from 'components/Blocks/ProductReviews/ProductReviewItem';
@@ -41,19 +42,15 @@ export const MyReviewItem: FC<MyReviewItemProps> = ({ productReview }) => {
             status={productReview.isVerifiedPurchase ? 'verifiedPurchase' : undefined}
         >
             {productReview.rejectedImagesCount > 0 && (
-                <div className="border-toast-border-warning bg-toast-bg-warning flex items-center gap-2 rounded-md border p-3">
-                    <InfoIcon className="text-icon-warning size-5 shrink-0" />
-                    <p className="m-0 text-sm">
-                        {t('{{ count }} attached photos were rejected during moderation.', {
-                            count: productReview.rejectedImagesCount,
-                        })}
-                    </p>
-                </div>
+                <Alert icon={InfoIcon} variant="warning">
+                    {t('{{ count }} attached photos were rejected during moderation.', {
+                        count: productReview.rejectedImagesCount,
+                    })}
+                </Alert>
             )}
             {productReview.status === TypeProductReviewStatusEnum.Rejected && productReview.rejectionReason && (
-                <div className="border-toast-border-error bg-toast-bg-error flex flex-col gap-1 rounded-md border p-3">
-                    <p className="text-toast-text-error m-0 text-sm font-semibold">{t('Rejection reason')}</p>
-                    <p className="m-0 text-sm whitespace-pre-line">{productReview.rejectionReason}</p>
+                <Alert title={t('Rejection reason')} variant="error">
+                    <p className="m-0 whitespace-pre-line">{productReview.rejectionReason}</p>
 
                     <p className="text-text-less m-0 text-xs">
                         {t('If you have any comments or questions about reviews, contact us at')}{' '}
@@ -62,7 +59,7 @@ export const MyReviewItem: FC<MyReviewItemProps> = ({ productReview }) => {
                         </Link>
                         .
                     </p>
-                </div>
+                </Alert>
             )}
         </ProductReviewItem>
     );

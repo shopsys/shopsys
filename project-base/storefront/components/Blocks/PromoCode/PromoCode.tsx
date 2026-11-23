@@ -27,14 +27,14 @@ export const PromoCode: FC = () => {
     };
 
     return (
-        <div className="bg-background-more hover:bg-background-most flex w-full flex-col overflow-hidden rounded-xl transition-colors">
+        <div className="rounded-card bg-background-more hover:bg-background-most flex w-full flex-col overflow-hidden transition-colors">
             <button
                 aria-expanded={isContentVisible}
                 aria-controls="apply-code-form"
                 aria-label={t('Toggle promo code', { ns: 'accessibility' })}
                 className={twJoin(
                     'font-secondary text-text-default hover:text-link-default focus-visible:outline-input-border-active flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold outline-hidden transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2',
-                    isContentVisible ? 'rounded-t-xl' : 'rounded-xl',
+                    isContentVisible ? 'rounded-t-card' : 'rounded-card',
                 )}
                 data-tid={TIDs.blocks_promocode_add_button}
                 type="button"

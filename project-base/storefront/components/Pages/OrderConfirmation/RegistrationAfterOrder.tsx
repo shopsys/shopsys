@@ -92,7 +92,7 @@ export const RegistrationAfterOrder: FC<RegistrationAfterOrderProps> = ({
     ];
 
     return (
-        <div className="bg-background-more flex flex-col rounded-xl p-5">
+        <div className="rounded-surface bg-background-more flex flex-col p-5">
             <h2>{t('Finish registration to loyalty program.')}</h2>
 
             <p className="sr-only" id="registration-after-order-password-label">

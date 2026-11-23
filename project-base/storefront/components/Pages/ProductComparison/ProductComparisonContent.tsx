@@ -131,7 +131,7 @@ export const ProductComparisonContent: FC<ProductComparisonContentProps> = ({
                 <m.section
                     layoutScroll
                     aria-label={t('Compared products and parameters')}
-                    className="border-border-less relative overflow-x-auto overscroll-x-contain rounded-lg border"
+                    className="rounded-card border-border-less relative overflow-x-auto overscroll-x-contain border"
                     ref={table.scrollRef}
                     onScroll={table.calcMaxMarginLeft}
                 >

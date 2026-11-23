@@ -17,13 +17,13 @@ const ErrorPageNavigationLink: FC<{ item: ErrorPageNavigationItem }> = ({ item }
             href={item.href}
             skeletonType={item.skeletonType}
             className={twMergeCustom(
-                'group border-background-more bg-background-more text-text-default flex h-full items-center gap-4 rounded-lg border p-4 no-underline transition-[transform,box-shadow,border-color,background-color,color] duration-200 ease-out hover:no-underline',
+                'group rounded-card border-background-more bg-background-more text-text-default flex h-full items-center gap-4 border p-4 no-underline transition-[transform,box-shadow,border-color,background-color,color] duration-200 ease-out hover:no-underline',
                 'hover:border-border-less hover:bg-background-default hover:text-text-default',
                 'motion-reduce:duration-0 pointer-fine:hover:-translate-y-0.5 pointer-fine:hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)] motion-reduce:pointer-fine:hover:translate-y-0',
                 'focus-visible:outline-border-default focus-visible:outline-2 focus-visible:-outline-offset-2',
             )}
         >
-            <span className="bg-background-default text-text-accent flex size-10 shrink-0 items-center justify-center rounded-md">
+            <span className="rounded-detail bg-background-default text-text-accent flex size-10 shrink-0 items-center justify-center">
                 <Icon className="size-5" />
             </span>
 
