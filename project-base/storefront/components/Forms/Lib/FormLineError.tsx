@@ -27,12 +27,7 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id }) 
             <div className="mt-1 flex items-start gap-1.5 pl-7">
                 <WarningIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-text-error" />
                 {error.message !== undefined && (
-                    <span
-                        id={id}
-                        role="alert"
-                        className="font-secondary text-sm text-text-error"
-                        data-tid={TIDs.form_line_error}
-                    >
+                    <span id={id} role="alert" className="text-sm text-text-error" data-tid={TIDs.form_line_error}>
                         {error.message}
                     </span>
                 )}
@@ -54,12 +49,7 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id }) 
                 )}
             />
             {error.message !== undefined && (
-                <span
-                    id={id}
-                    role="alert"
-                    className="font-secondary text-sm text-text-error"
-                    data-tid={TIDs.form_line_error}
-                >
+                <span id={id} role="alert" className="text-sm text-text-error" data-tid={TIDs.form_line_error}>
                     {error.message}
                 </span>
             )}

@@ -72,7 +72,7 @@ export const FilterGroupHiddenItems: FC<{ keyName: string }> = ({ children, keyN
 );
 
 const SelectedParametersName: FC = ({ children }) => (
-    <p className="font-secondary font-semibold text-input-placeholder-default text-xs">{children}</p>
+    <p className="font-semibold text-input-placeholder-default text-xs">{children}</p>
 );
 
 // selected filters only fade in and out: nothing slides, so a removed group or value never moves over its neighbours

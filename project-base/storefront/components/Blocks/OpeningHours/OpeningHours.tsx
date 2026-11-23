@@ -104,7 +104,7 @@ export const OpeningHours: FC<{
                                 isHighlighted && 'bg-background-default ring-1 ring-border-less ring-inset',
                             )}
                         >
-                            <span aria-hidden="true" className="w-44 font-secondary font-semibold">
+                            <span aria-hidden="true" className="w-44 font-ui">
                                 {dayLabel}
                             </span>
 
