@@ -52,7 +52,7 @@ export const ComplaintDetailBasicInfo: FC<ComplaintDetailBasicInfoProps> = ({ co
                     >
                         {complaintOrder && hasAccessToOrder ? (
                             <ExtendedNextLink
-                                className="text-sm font-semibold"
+                                className="font-semibold"
                                 type="orderDetail"
                                 href={{
                                     pathname: customerOrderDetailUrl,

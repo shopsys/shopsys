@@ -59,7 +59,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                             visibleItemsConfig={visibleItemsConfig}
                         />
 
-                        <div className="font-secondary group-hover:text-text-default overflow-hidden text-sm font-semibold wrap-break-word group-hover:underline xl:max-w-70">
+                        <div className="font-secondary group-hover:text-text-default overflow-hidden text-sm font-semibold wrap-break-word xl:max-w-70">
                             {product.fullName}
                         </div>
 
@@ -118,7 +118,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
             >
                 <ProductListItemImage product={product} size={size} visibleItemsConfig={visibleItemsConfig} />
 
-                <div className="font-secondary group-hover:text-text-default line-clamp-3 min-h-15 text-sm font-semibold group-hover:underline">
+                <div className="font-secondary group-hover:text-text-default line-clamp-3 min-h-15 text-sm font-semibold">
                     {product.fullName}
                 </div>
 

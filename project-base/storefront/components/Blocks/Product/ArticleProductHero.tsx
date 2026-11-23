@@ -111,7 +111,7 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
                         />
                     </div>
 
-                    <h3 className="font-secondary group-hover:text-text-default col-span-2 col-start-1 row-start-2 mb-2 overflow-hidden text-lg leading-tight font-semibold wrap-break-word group-hover:underline sm:text-xl">
+                    <h3 className="font-secondary group-hover/product-link:text-text-default col-span-2 col-start-1 row-start-2 mb-2 overflow-hidden text-lg leading-tight font-semibold wrap-break-word sm:text-xl">
                         <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                             {product.fullName}
                         </span>

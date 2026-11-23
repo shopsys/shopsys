@@ -1,3 +1,4 @@
+import { TextButton } from 'components/Basic/TextButton/TextButton';
 import { DatePicker } from 'components/Forms/DatePicker/DatePicker';
 import { TextInput } from 'components/Forms/TextInput/TextInput';
 import { ComplaintsStatusTabs } from 'components/Pages/Customer/Complaints/ComplaintsStatusTabs';
@@ -125,13 +126,9 @@ export const ComplaintsFilter: FC<ComplaintsFilterProps> = ({ complaintStatusCou
                 </div>
 
                 {hasActiveFilters && (
-                    <button
-                        className="font-secondary text-link-default hover:text-link-hovered shrink-0 cursor-pointer rounded-sm text-sm font-semibold underline"
-                        type="button"
-                        onClick={clearFilters}
-                    >
+                    <TextButton className="shrink-0" onClick={clearFilters}>
                         {t('Clear filters')}
-                    </button>
+                    </TextButton>
                 )}
             </div>
         </>

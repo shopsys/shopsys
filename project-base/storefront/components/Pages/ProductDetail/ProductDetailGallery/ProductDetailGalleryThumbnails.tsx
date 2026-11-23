@@ -111,7 +111,7 @@ export const ProductDetailGalleryThumbnails: FC<ProductDetailGalleryThumbnailsPr
                             count: hiddenGalleryItemsCount,
                         })}
                         data-focus-style="ring"
-                        className="bg-background-more text-link-default hover:text-link-hovered focus-visible:outline-border-default flex size-12 cursor-pointer items-center justify-center rounded-lg px-1 font-semibold outline-hidden transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:size-16"
+                        className="bg-background-more text-text-accent hover:text-link-hovered focus-visible:outline-border-default flex size-12 cursor-pointer items-center justify-center rounded-lg px-1 font-semibold outline-hidden transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:size-16"
                         title={t('More')}
                         type="button"
                         onClick={() => onOpenGallery(VISIBLE_THUMBNAIL_COUNT)}

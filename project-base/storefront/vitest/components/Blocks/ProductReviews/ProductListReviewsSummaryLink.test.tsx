@@ -62,6 +62,12 @@ describe('ProductListReviewsSummaryLink', () => {
         expect(screen.getByRole('link')).toHaveAttribute('href', '/reviewed-variant#reviews');
     });
 
+    test('underlines the review count also without hover', () => {
+        render(<ProductListReviewsSummaryLink product={variantProduct} />);
+
+        expect(screen.getByText('2 reviews')).toHaveClass('underline');
+    });
+
     test('wraps the review count on mobile when requested', () => {
         render(<ProductListReviewsSummaryLink isReviewCountWrappedOnMobile product={variantProduct} />);
 

@@ -192,11 +192,11 @@ export const CartListItem: FC<CartListItemProps> = ({
             </div>
 
             <h3
-                className="font-secondary w-fit max-w-full text-sm font-semibold group-hover/product-link:underline lg:text-sm"
+                className="font-secondary w-fit max-w-full text-sm font-semibold lg:text-sm"
                 data-tid={TIDs.pages_cart_list_item_name}
                 id={`product-${uuid}-name`}
             >
-                <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
+                <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-hover/product-link:underline group-focus-visible/product-link:bg-orange-500">
                     {product.fullName}
                 </span>
             </h3>

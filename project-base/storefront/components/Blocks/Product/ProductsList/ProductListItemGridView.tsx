@@ -130,7 +130,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
 
                     <h3
                         className={twJoin(
-                            'font-secondary group-hover:text-text-default row-start-3 mt-2.5 overflow-hidden font-semibold wrap-break-word group-hover:underline',
+                            'font-secondary group-hover/product-link:text-text-default row-start-3 mt-2.5 overflow-hidden font-semibold wrap-break-word',
                             textSize === 'xs' ? 'text-xs lg:text-xs' : 'text-sm lg:text-sm',
                         )}
                     >
