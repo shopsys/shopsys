@@ -34,14 +34,14 @@ describe('showMessage', () => {
         render(<ToastContainerWrapper />);
 
         act(() => {
-            showMessage(maliciousMessage, 'info');
+            showMessage(maliciousMessage, 'warning');
         });
 
         expect(await screen.findByText(maliciousMessage)).toBeInTheDocument();
         expect(document.querySelector('img')).not.toBeInTheDocument();
     });
 
-    test.each(['success', 'info', 'error'] as const)(
+    test.each(['success', 'warning', 'error'] as const)(
         'renders a %s message inside the single notifications live region',
         async (type) => {
             render(<ToastContainerWrapper />);
@@ -107,7 +107,7 @@ describe('showMessage', () => {
 
         act(() => {
             showMessage('Saved', 'success');
-            showMessage('Added to comparison', 'info');
+            showMessage('Added to comparison', 'warning');
         });
 
         await screen.findByText('Added to comparison');
@@ -128,7 +128,7 @@ describe('showMessage', () => {
         render(<ToastContainerWrapper />);
 
         act(() => {
-            showMessage('Saved', 'info');
+            showMessage('Saved', 'warning');
         });
 
         await user.click(await screen.findByText('Saved'));

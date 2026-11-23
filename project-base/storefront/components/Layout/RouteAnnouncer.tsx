@@ -52,7 +52,7 @@ export const RouteAnnouncer: FC = () => {
             url,
         );
         const toast = document.querySelector<HTMLElement>(
-            '[data-tid="toast_success"], [data-tid="toast_error"], [data-tid="toast_info"]',
+            '[data-tid="toast_success"], [data-tid="toast_error"], [data-tid="toast_warning"]',
         );
 
         if (toast) {
