@@ -193,7 +193,7 @@
         }
     }
 
-    .Toastify__toast--info {
+    .Toastify__toast--warning {
         @apply bg-toast-bg-warning! border-toast-border-warning! text-toast-text-warning!;
 
         svg {
@@ -239,6 +239,12 @@
         svg {
             @apply size-6!;
         }
+    }
+
+    /* The timer runs along the bottom edge of the toast, a little thicker than the library one, so it is noticed;
+       its corners follow the rounded toast from the md breakpoint. */
+    .Toastify__progress-bar--wrp {
+        @apply h-1.5! rounded-b-none! md:rounded-b-toast!;
     }
 
     /* Keep the visual timer visible while it remains hidden from assistive technologies. */
