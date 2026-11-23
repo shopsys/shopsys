@@ -196,7 +196,7 @@ describe('Styleguide Tests (SSP-4301)', () => {
         assertButtonScalesAcrossViewports(VIEWPORT_SCALES);
     });
 
-    it('[Link hover] should keep content underlines, add navigation underlines on hover and never underline cards', () => {
+    it('[Link hover] should keep content underlines, add navigation underlines on hover, never underline cards and underline only the name of a row link', () => {
         assertDesktopPointer();
         [TIDs.styleguide_content_link, TIDs.styleguide_text_action, TIDs.styleguide_inverted_link].forEach(
             assertContentLinkHover,
@@ -209,10 +209,15 @@ describe('Styleguide Tests (SSP-4301)', () => {
         cy.getByTID([TIDs.styleguide_card_link]).realHover();
         cy.getByTID([TIDs.styleguide_card_title]).should('have.css', 'text-decoration-line', 'none');
         cy.getByTID([TIDs.styleguide_card_text]).should('have.css', 'text-decoration-line', 'none');
+
+        cy.getByTID([TIDs.styleguide_row_link_name]).should('have.css', 'text-decoration-line', 'none');
+        cy.getByTID([TIDs.styleguide_row_link]).realHover();
+        cy.getByTID([TIDs.styleguide_row_link_name]).should('have.css', 'text-decoration-line', 'underline');
     });
 
     it('[Keyboard focus] should keep the orange focus without changing layout and keep native disabled states', () => {
-        cy.getByTID([TIDs.styleguide_content_link]).focus();
+        // the subtle link is the last focusable element before the text action
+        cy.getByTID([TIDs.styleguide_subtle_link]).focus();
         cy.realPress('Tab');
         cy.getByTID([TIDs.styleguide_text_action])
             .should('be.focused')
