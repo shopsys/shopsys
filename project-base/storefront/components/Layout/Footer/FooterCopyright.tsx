@@ -68,7 +68,7 @@ export const FooterCopyright: FC = () => {
                 <Button
                     aria-label={t('Go to top of the page', { ns: 'accessibility' })}
                     className="vl:hidden w-auto"
-                    variant={FOOTER_THEME === 'dark' ? 'inverted' : 'tertiary'}
+                    variant={FOOTER_THEME === 'dark' ? 'inverted' : 'ghost'}
                     onClick={handleBackToTop}
                 >
                     {t('Back to top')}
