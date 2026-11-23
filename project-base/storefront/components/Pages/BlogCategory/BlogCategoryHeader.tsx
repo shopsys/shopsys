@@ -12,7 +12,7 @@ type BlogCategoryHeaderProps = {
 export const BlogCategoryHeader: FC<BlogCategoryHeaderProps> = ({ heading, description, image, imageAlt }) => {
     return (
         <Webline>
-            <div className="relative overflow-hidden rounded-xl bg-blog-background after:absolute after:inset-0 after:block after:bg-blog-background/75 after:content-['']">
+            <div className="relative overflow-hidden rounded-card bg-blog-background after:absolute after:inset-0 after:block after:bg-blog-background/75 after:content-['']">
                 {image && (
                     <Image
                         fill
