@@ -25,7 +25,7 @@ export const FilterGroupTitle: FC<{
                 aria-controls={contentId}
                 aria-expanded={isOpen}
                 aria-label={ariaLabel}
-                className="h6 flex cursor-pointer items-center gap-2.5 rounded-sm text-left uppercase after:absolute after:inset-0"
+                className="h6 flex cursor-pointer items-center gap-2.5 rounded-sm text-left uppercase transition after:absolute after:inset-0 hover:text-text-accent"
                 tabIndex={0}
                 type="button"
                 onClick={onClick}
@@ -68,20 +68,6 @@ export const FilterGroupHiddenItems: FC<{ keyName: string }> = ({ children, keyN
     <AnimateCollapseDiv className="flex! w-full min-w-0 flex-col gap-2.5" keyName={keyName}>
         {children}
     </AnimateCollapseDiv>
-);
-
-export const ShowAllButton: FC<{ onClick: () => void }> = ({ children, onClick }) => (
-    <button
-        tabIndex={0}
-        className={twJoin(
-            'w-fit cursor-pointer rounded-sm border-none bg-none p-0 text-sm underline outline-hidden hover:bg-none hover:no-underline',
-            'text-link-default',
-            'hover:text-link-hovered',
-        )}
-        onClick={onClick}
-    >
-        {children}
-    </button>
 );
 
 export const SelectedParametersName: FC = ({ children }) => (

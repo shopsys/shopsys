@@ -193,7 +193,7 @@ const ProductVariantAvailability: FC<ProductVariantAvailabilityProps> = ({ onCli
     return (
         <button
             aria-haspopup="dialog"
-            className="cursor-pointer rounded-md text-left lg:justify-self-start"
+            className="group/availability cursor-pointer rounded-md text-left lg:justify-self-start"
             type="button"
             onClick={onClick}
         >
