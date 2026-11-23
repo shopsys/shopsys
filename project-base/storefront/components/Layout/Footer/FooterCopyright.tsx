@@ -1,5 +1,6 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { getCouldNotFindUserConsentPolicyArticleUrl } from 'components/Blocks/UserConsent/userConsentUtils';
 import { Button } from 'components/Forms/Button/Button';
 import { FooterContainer } from 'components/Layout/Footer/FooterContainer';
@@ -9,6 +10,7 @@ import { TIDs } from 'cypress/tids';
 import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
+import { twMergeCustom } from 'utils/twMerge';
 import logo from '/public/images/shopsys-logo.svg';
 import invertedLogo from '/public/images/shopsys-logo-inverted.svg';
 
@@ -51,7 +53,10 @@ export const FooterCopyright: FC = () => {
                 {!getCouldNotFindUserConsentPolicyArticleUrl(settingsResponse) && (
                     <ExtendedNextLink
                         aria-label={t('Update your consent. Go to user consent update page', { ns: 'accessibility' })}
-                        className="text-footer-link text-sm leading-6 hover:text-footer-link-hovered"
+                        className={twMergeCustom(
+                            getLinkClassName(),
+                            'text-footer-link text-sm hover:text-footer-link-hovered active:text-footer-link-hovered',
+                        )}
                         href={userConsentUrl}
                         skeletonType="user-consent"
                         title={t('User consent page')}
