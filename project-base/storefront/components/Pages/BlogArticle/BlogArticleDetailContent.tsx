@@ -68,9 +68,7 @@ export const BlogArticleDetailContent: FC<BlogArticleDetailContentProps> = ({ bl
                             ) : (
                                 <UserIcon className="text-text-less size-6" />
                             )}
-                            <span className="font-secondary text-text-less text-sm font-semibold">
-                                {blogArticle.author.name}
-                            </span>
+                            <span className="text-text-less text-sm">{blogArticle.author.name}</span>
                         </div>
                     )}
 

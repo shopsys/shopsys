@@ -34,7 +34,7 @@ export const ProductDetailStickyAction = ({ isVisible, placement, product }: Pro
             />
 
             <div className="vl:max-w-44 vl:flex-none min-w-0 flex-1">
-                <p className="font-secondary truncate text-sm font-semibold">{product.fullName}</p>
+                <p className="font-product-name truncate text-sm">{product.fullName}</p>
 
                 <div className="vl:block hidden">
                     <ProductAvailability

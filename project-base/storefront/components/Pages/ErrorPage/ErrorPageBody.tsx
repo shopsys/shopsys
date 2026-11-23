@@ -6,7 +6,7 @@ export type ErrorPageBodyProps = {
 
 export const ErrorPageBody: FC<ErrorPageBodyProps> = ({ children, heading, statusCode, text }) => (
     <section className="flex flex-col gap-4">
-        <span className="font-secondary text-text-primary mx-auto text-7xl font-bold tracking-normal select-none lg:text-9xl">
+        <span className="font-secondary text-text-primary mx-auto text-7xl font-semibold tracking-normal select-none lg:text-9xl">
             {statusCode}
         </span>
 

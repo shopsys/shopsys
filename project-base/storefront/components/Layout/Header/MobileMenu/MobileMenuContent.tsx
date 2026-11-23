@@ -119,7 +119,7 @@ export const MobileMenuContent: FC<MobileMenuContentProps> = ({ navigationItems,
                     <span aria-hidden="true" />
                 )}
 
-                <span className="font-secondary min-w-0 truncate text-center font-semibold">{t('Menu')}</span>
+                <span className="min-w-0 truncate text-center font-semibold">{t('Menu')}</span>
 
                 <DrawerCloseButton onClick={onMenuToggleHandler} />
             </div>
@@ -168,7 +168,7 @@ const MenuItems: FC<{
                 <p
                     aria-hidden={!title}
                     className={twJoin(
-                        'font-secondary text-text-less min-w-0 truncate text-xs font-semibold uppercase',
+                        'text-text-less min-w-0 truncate text-xs font-semibold uppercase',
                         !title && 'invisible',
                     )}
                 >
@@ -180,7 +180,7 @@ const MenuItems: FC<{
                         aria-label={viewAllItem.name}
                         className={twJoin(
                             getLinkClassName({ variant: 'navigation', tone: 'accent' }),
-                            'rounded-detail font-secondary inline-flex shrink-0 items-center gap-1 py-1 text-xs font-semibold',
+                            'rounded-detail inline-flex shrink-0 items-center gap-1 py-1 text-xs font-semibold',
                         )}
                         href={viewAllItem.link}
                         skeletonType={DEFAULT_SKELETON_TYPE}

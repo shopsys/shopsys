@@ -188,7 +188,7 @@ export const StyleguideLinks: FC = () => (
                                 width={64}
                             />
                             <span
-                                className="text-sm font-semibold group-hover/product-link:underline"
+                                className="font-product-name text-sm group-hover/product-link:underline"
                                 data-tid={TIDs.styleguide_row_link_name}
                             >
                                 Canon PIXMA MG2450

@@ -19,7 +19,7 @@ export const OrderItemPrice: FC<OrderItemPriceProps> = ({
     const showUnitPrice = isPriceVisible(unitPrice) && (!hideFreeUnitPrice || mapPriceForCalculations(unitPrice) > 0);
 
     return (
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 tabular-nums">
             {children ??
                 (showUnitPrice && (
                     <div className="whitespace-nowrap">
@@ -28,7 +28,7 @@ export const OrderItemPrice: FC<OrderItemPriceProps> = ({
                     </div>
                 ))}
             {isPriceVisible(totalPrice) && (
-                <span className="font-secondary text-price-default ml-auto font-bold whitespace-nowrap">
+                <span className="font-price text-price-default ml-auto whitespace-nowrap">
                     {formatPrice(totalPrice)}
                 </span>
             )}

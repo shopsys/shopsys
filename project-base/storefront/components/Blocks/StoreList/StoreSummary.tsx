@@ -87,7 +87,7 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
                     </p>
 
                     {formattedDistance !== null && (
-                        <p className="text-input-placeholder-default text-xs whitespace-nowrap">{formattedDistance}</p>
+                        <p className="text-text-less text-xs whitespace-nowrap">{formattedDistance}</p>
                     )}
 
                     {store.expectedDeliveryDate !== undefined && (

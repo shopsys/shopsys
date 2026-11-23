@@ -60,12 +60,12 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
         <li
             data-tid={tid}
             className={twMergeCustom(
-                'rounded-card bg-background-more font-secondary flex min-w-0 flex-col gap-3 p-4',
+                'rounded-card bg-background-more flex min-w-0 flex-col gap-3 p-4',
                 isNested && 'bg-transparent p-0',
                 className,
             )}
         >
-            <div className="font-secondary text-text-less flex items-center gap-2 text-sm font-semibold">
+            <div className="text-text-less flex items-center gap-2 text-sm font-semibold">
                 <GiftIcon aria-hidden="true" className="text-text-less size-4 shrink-0" />
                 {t('Gift with purchase')}
             </div>
@@ -92,13 +92,13 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
                             skeletonType="product"
                             className={twMergeCustom(
                                 getLinkClassName({ variant: 'navigation' }),
-                                'wrap-break-words text-sm font-semibold',
+                                'wrap-break-words font-product-name text-sm',
                             )}
                         >
                             {fullName}
                         </ExtendedNextLink>
                     ) : (
-                        <span className="wrap-break-words text-sm font-semibold">{fullName}</span>
+                        <span className="wrap-break-words font-product-name text-sm">{fullName}</span>
                     )}
                     {availability && (
                         <ProductAvailability

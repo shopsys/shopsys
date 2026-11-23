@@ -83,11 +83,9 @@ export const CategoryCard: FC<CategoryCardProps> = ({
             {imageContent}
 
             <div className={twJoin(isLarge && 'vl:min-w-0')}>
-                <Heading className="h5 line-clamp-2">{category.name}</Heading>
+                <Heading className="h5 font-ui line-clamp-2">{category.name}</Heading>
                 {variant === 'homepage' && isLarge && (
-                    <p className="vl:block font-secondary text-text-less mt-2 hidden text-sm font-semibold">
-                        {t('Our most popular category')}
-                    </p>
+                    <p className="vl:block text-text-less mt-2 hidden text-sm">{t('Our most popular category')}</p>
                 )}
             </div>
         </>
@@ -154,10 +152,7 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                     <li key={child.slug}>
                         {index > 0 && <ChevronEmptyDotIcon className="text-icon-accent mr-2 size-1" />}
                         <ExtendedNextLink
-                            className={twJoin(
-                                getLinkClassName({ variant: 'navigation' }),
-                                'font-secondary text-xs font-semibold',
-                            )}
+                            className={twJoin(getLinkClassName({ variant: 'navigation' }), 'text-xs font-semibold')}
                             href={`${getStringWithoutTrailingSlash(child.slug)}/`}
                             type={getLinkType(child.__typename)}
                         >
@@ -171,7 +166,7 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                         <ExtendedNextLink
                             className={twJoin(
                                 getLinkClassName({ variant: 'navigation' }),
-                                'font-secondary inline-flex items-center gap-1 text-xs font-semibold',
+                                'inline-flex items-center gap-1 text-xs font-semibold',
                             )}
                             href={href}
                             type={linkType}

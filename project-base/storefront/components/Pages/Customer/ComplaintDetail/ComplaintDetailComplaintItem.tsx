@@ -90,24 +90,24 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
                         />
                     </div>
 
-                    <div className="font-secondary min-w-0 text-sm font-semibold wrap-break-word">{productLink}</div>
+                    <div className="font-product-name min-w-0 text-sm wrap-break-word">{productLink}</div>
                 </div>
 
                 {complaintItem.catnum && (
                     <SelectableCode
-                        className="vl:w-auto font-secondary text-text-less w-full text-sm font-semibold"
+                        className="vl:w-auto text-text-less w-full text-sm"
                         label={t('Code')}
                         value={complaintItem.catnum}
                     />
                 )}
 
-                <span className="vl:text-left font-secondary text-right font-semibold">
+                <span className="vl:text-left text-right">
                     {complaintItem.quantity}
                     {complaintItemUnit && ` ${complaintItemUnit}`}
                 </span>
 
                 {complaintItemTotalPrice && isPriceVisible(complaintItemTotalPrice.priceWithVat) && (
-                    <span className="font-secondary text-right font-bold">
+                    <span className="font-price text-right tabular-nums">
                         {formatPrice(complaintItemTotalPrice.priceWithVat)}
                     </span>
                 )}
@@ -116,7 +116,7 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
             <AdditionalServiceSummaryList className="vl:pl-25" services={additionalServiceLines} />
 
             <CustomerRecordRowInfo className="items-start" title={t('Description')}>
-                <span className="font-secondary font-semibold">{complaintItem.description}</span>
+                <span>{complaintItem.description}</span>
             </CustomerRecordRowInfo>
 
             {!!complaintItem.files?.length && (

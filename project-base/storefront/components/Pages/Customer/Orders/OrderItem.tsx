@@ -90,7 +90,7 @@ export const OrderItem: FC<OrderItemProps> = ({ order, addOrderItemsToEmptyCart,
 
                     {isPriceVisible(order.totalPrice.priceWithVat) && (
                         <CustomerRecordColumnInfo valueClassName="flex flex-col items-start gap-1" title={t('Price')}>
-                            <span>{formatPrice(order.totalPrice.priceWithVat)}</span>
+                            <span className="tabular-nums">{formatPrice(order.totalPrice.priceWithVat)}</span>
 
                             <OrderPaymentStatusBadge
                                 orderHasExternalPayment={order.hasExternalPayment}

@@ -121,7 +121,7 @@ const ProductVariantRow: FC<ProductVariantRowProps> = ({ variant, index, onAvail
                     />
                 </div>
 
-                <div className="font-secondary line-clamp-2 min-h-10 min-w-0 text-center text-sm font-semibold wrap-break-word lg:line-clamp-none lg:min-h-fit lg:text-left">
+                <div className="font-product-name line-clamp-2 min-h-10 min-w-0 text-center text-sm wrap-break-word lg:line-clamp-none lg:min-h-fit lg:text-left">
                     {variant.fullName}
                 </div>
 

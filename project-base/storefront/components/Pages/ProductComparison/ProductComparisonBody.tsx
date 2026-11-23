@@ -75,7 +75,7 @@ export const ProductComparisonBody: FC<ProductComparisonBodyProps> = ({
                                     )}
                                 >
                                     <th
-                                        className="text-text-less md:z-above md:bg-table-bg-default md:text-text-default col-span-2 px-4 pt-3 text-left text-xs font-medium md:sticky md:left-0 md:py-4 md:text-sm"
+                                        className="text-text-less md:z-above md:bg-table-bg-default md:text-text-default col-span-2 px-4 pt-3 text-left text-xs font-semibold md:sticky md:left-0 md:py-4 md:text-sm"
                                         scope="row"
                                         id={`comparison-parameter-${parameter.uuid}`}
                                     >

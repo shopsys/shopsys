@@ -179,7 +179,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                 role="combobox"
                                 value={comboBoxConfig.searchValue}
                                 className={twMergeCustom(
-                                    'font-secondary text-md! h-full w-full min-w-0 bg-transparent px-3 font-semibold outline-hidden',
+                                    'text-md! h-full w-full min-w-0 bg-transparent px-3 outline-hidden',
                                     label && FIELD_VALUE_PADDING_CLASS_NAME,
                                     'placeholder:text-input-placeholder-default placeholder:hover:text-input-placeholder-hovered placeholder:focus:text-input-placeholder-active disabled:placeholder:text-input-placeholder-disabled',
                                     comboBoxConfig.searchInputClassName,
@@ -234,7 +234,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                     {activeOption?.label && (
                                         <span
                                             className={twJoin(
-                                                'font-secondary block truncate font-medium',
+                                                'block truncate',
                                                 isDisabled ? 'text-input-text-disabled' : 'text-input-text-default',
                                             )}
                                         >

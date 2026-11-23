@@ -9,7 +9,7 @@ export const ProductsCount: FC<ProductsCountProps> = ({ totalCount, className })
     const { t } = useTranslation();
 
     return (
-        <span className={twMergeCustom('font-secondary text-text-less text-sm', className)}>
+        <span className={twMergeCustom('text-text-less text-sm', className)}>
             {totalCount} {t('products count', { count: totalCount })}
         </span>
     );

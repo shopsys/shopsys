@@ -74,7 +74,7 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
                         className={twJoin(
                             'text-md! relative w-full justify-between',
                             'xl:text-text-default xl:pointer-events-none xl:bg-transparent xl:p-0 xl:font-semibold xl:outline-hidden',
-                            'max-xl:font-default max-xl:py-2.5',
+                            'max-xl:py-2.5',
                             isBlogSignpostOpen && 'max-xl:z-aboveOverlay',
                         )}
                         onClick={() => setIsBlogSignpostOpen(!isBlogSignpostOpen)}

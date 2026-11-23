@@ -38,7 +38,7 @@ export const StyleguideTables: FC = () => {
                     >
                         {STYLEGUIDE_TABLE_ROWS.map((row) => (
                             <Row key={row.number}>
-                                <Cell className="font-semibold">{row.number}</Cell>
+                                <Cell className="font-ui">{row.number}</Cell>
                                 <CellMinor isWithoutWrap>{row.created}</CellMinor>
                                 <Cell>{row.status}</Cell>
                                 <Cell align="center">{row.items}</Cell>
@@ -84,7 +84,7 @@ export const StyleguideTables: FC = () => {
                     <Table className="max-w-96">
                         <Row className="flex flex-col md:flex-row">
                             <Cell className="flex-1 p-0">
-                                <div className="border-border-less border-b px-4 py-3 text-base font-bold">
+                                <div className="border-border-less font-heading border-b px-4 py-3 text-base">
                                     Title of the section
                                 </div>
 

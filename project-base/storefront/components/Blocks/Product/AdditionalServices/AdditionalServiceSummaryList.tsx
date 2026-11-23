@@ -39,7 +39,7 @@ export const AdditionalServiceSummaryList: FC<AdditionalServiceSummaryListProps>
     return (
         <div className={twMergeCustom('flex flex-col gap-2', className)}>
             {showHeading && (
-                <span className="font-secondary text-text-less flex items-center gap-2 text-sm font-semibold">
+                <span className="text-text-less flex items-center gap-2 text-sm font-semibold">
                     <WrenchIcon aria-hidden="true" className="text-text-less size-4 shrink-0" />
                     {t('Additional services')}
                 </span>
@@ -83,7 +83,7 @@ export const AdditionalServiceSummaryList: FC<AdditionalServiceSummaryListProps>
                                             </span>
                                         )}
 
-                                    <span className="text-text-default text-xs font-normal">
+                                    <span className="text-text-default text-xs font-normal tabular-nums">
                                         {quantityAndUnitPriceLabel}
                                     </span>
 
@@ -94,7 +94,7 @@ export const AdditionalServiceSummaryList: FC<AdditionalServiceSummaryListProps>
                             </span>
 
                             {service.priceLabel !== null && (
-                                <span className="flex flex-col items-end whitespace-nowrap">
+                                <span className="flex flex-col items-end whitespace-nowrap tabular-nums">
                                     <span
                                         className={twMergeCustom(
                                             'font-semibold',

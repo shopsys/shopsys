@@ -53,7 +53,7 @@ export const CartStep: FC<CartStepProps> = ({
 
                 <span
                     className={twJoin(
-                        'font-secondary text-xs font-semibold lg:text-lg',
+                        'text-xs font-semibold lg:text-lg',
                         !isDisabled && 'group-hover:text-link-hovered',
                         step === activeStep ? 'text-text-accent' : '',
                     )}
