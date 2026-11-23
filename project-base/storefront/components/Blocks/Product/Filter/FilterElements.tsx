@@ -71,7 +71,7 @@ export const FilterGroupHiddenItems: FC<{ keyName: string }> = ({ children, keyN
 );
 
 export const SelectedParametersName: FC = ({ children }) => (
-    <p className="font-secondary font-semibold text-input-placeholder-default text-xs">{children}</p>
+    <p className="font-semibold text-input-placeholder-default text-xs">{children}</p>
 );
 
 export const SelectedParametersList: FC<{ keyName?: string }> = ({ children, keyName }) => (

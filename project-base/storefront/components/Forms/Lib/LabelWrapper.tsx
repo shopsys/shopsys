@@ -35,7 +35,7 @@ export const LabelWrapper: FC<LabelWrapperProps> = ({
     children,
     className,
 }) => (
-    <div className="relative w-full select-none font-secondary">
+    <div className="relative w-full select-none">
         {children}
         {!!label && (
             <label
@@ -50,10 +50,9 @@ export const LabelWrapper: FC<LabelWrapperProps> = ({
                     (inputType === 'text-input' || inputType === 'textarea') && [
                         FIELD_LABEL_RAISED_CLASS_NAME,
                         PEER_RESTING_LABEL_CLASS_NAME,
-                        'peer-placeholder-shown:font-semibold peer-focus:font-normal',
                     ],
                     (inputType === 'checkbox' || inputType === 'radio') && [
-                        'group relative flex w-full cursor-pointer items-center gap-2 font-semibold text-sm',
+                        'group relative flex w-full cursor-pointer items-center gap-2 text-sm',
                         checked
                             ? 'text-link-default hover:text-link-hovered'
                             : 'text-input-text-default hover:text-input-text-hovered',

@@ -152,13 +152,13 @@ export function MultiSelect<T extends string | number = string>({
                             <span
                                 className={twJoin(
                                     FIELD_LABEL_CLASS_NAME,
-                                    'font-secondary group-hover:text-input-placeholder-hovered',
+                                    'group-hover:text-input-placeholder-hovered',
                                     isOpen ||
                                         comboBoxConfig.searchValue ||
                                         comboBoxConfig.placeholder ||
                                         selectedOptions.length > 0
                                         ? FIELD_LABEL_RAISED_CLASS_NAME
-                                        : twJoin(FIELD_LABEL_RESTING_CLASS_NAME, 'font-semibold'),
+                                        : FIELD_LABEL_RESTING_CLASS_NAME,
                                 )}
                             >
                                 {label}
@@ -180,10 +180,10 @@ export function MultiSelect<T extends string | number = string>({
                             <span
                                 className={twJoin(
                                     FIELD_LABEL_CLASS_NAME,
-                                    'font-secondary group-hover:text-input-placeholder-hovered',
+                                    'group-hover:text-input-placeholder-hovered',
                                     isOpen || selectedOptions.length > 0
                                         ? FIELD_LABEL_RAISED_CLASS_NAME
-                                        : twJoin(FIELD_LABEL_RESTING_CLASS_NAME, 'font-semibold'),
+                                        : FIELD_LABEL_RESTING_CLASS_NAME,
                                 )}
                             >
                                 {label}
@@ -191,7 +191,7 @@ export function MultiSelect<T extends string | number = string>({
                             </span>
 
                             {selectedOptions.length > 0 && (
-                                <span className="whitespace-nowrap font-secondary font-semibold text-input-text-default">
+                                <span className="whitespace-nowrap text-input-text-default">
                                     {`${selectedOptions.length} selected`}
                                 </span>
                             )}

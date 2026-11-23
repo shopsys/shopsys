@@ -255,7 +255,7 @@ export const FilterPanel: FC<FilterPanelProps> = ({
             >
                 <div className="grid grid-cols-[2.25rem_1fr_2.25rem] items-center border-border-less border-b bg-background-more p-5">
                     <span aria-hidden="true" />
-                    <h2 className="min-w-0 truncate text-center font-secondary font-semibold">{t('Filters')}</h2>
+                    <h2 className="min-w-0 truncate text-center font-semibold">{t('Filters')}</h2>
                     <DrawerCloseButton
                         aria-label={t('Close filter panel', { ns: 'accessibility' })}
                         title={t('Close filter panel')}
