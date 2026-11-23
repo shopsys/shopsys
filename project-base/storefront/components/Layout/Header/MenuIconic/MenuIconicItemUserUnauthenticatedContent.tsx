@@ -53,7 +53,7 @@ const RegistrationBenefits: FC<RegistrationBenefitsProps> = ({ idPrefix, registr
             <ul className="mt-7 mb-9 flex flex-col gap-5" id={listId}>
                 {registrationBenefits.map(({ Icon, text }) => (
                     <li key={text} className="text-md text-text-default flex items-center gap-3 leading-6">
-                        <span className="bg-background-default/80 text-icon-accent flex size-9 shrink-0 items-center justify-center rounded-lg">
+                        <span className="rounded-control bg-background-default/80 text-icon-accent flex size-9 shrink-0 items-center justify-center">
                             <Icon aria-hidden="true" className="size-5" focusable="false" />
                         </span>
                         <span>{text}</span>

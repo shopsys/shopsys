@@ -24,7 +24,7 @@ export const OrderCustomerInfo: FC<OrderCustomerInfoProps> = ({ order }) => {
     const isEmailDeliveryOrder = isEmailTransport(orderTransport?.transport?.transportTypeCode);
 
     return (
-        <div className="vl:grid-cols-3 bg-background-more grid grid-cols-1 gap-2.5 rounded-xl p-5 lg:grid-cols-2">
+        <div className="vl:grid-cols-3 rounded-card bg-background-more grid grid-cols-1 gap-2.5 p-5 lg:grid-cols-2">
             <InformationCard heading={t('Contact information')} icon={<ContactInformationsIcon className="size-8" />}>
                 <span>
                     {order.firstName} {order.lastName}

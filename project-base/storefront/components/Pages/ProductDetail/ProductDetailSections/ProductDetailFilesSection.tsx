@@ -71,7 +71,7 @@ export const ProductDetailFilesSection = ({ files, sectionRef }: ProductDetailFi
                         return (
                             <li
                                 key={file.url}
-                                className="bg-background-more flex items-center justify-between gap-5 rounded-xl px-5 py-2.5"
+                                className="rounded-card bg-background-more flex items-center justify-between gap-5 px-5 py-2.5"
                             >
                                 <div>
                                     {file.viewUrl ? (

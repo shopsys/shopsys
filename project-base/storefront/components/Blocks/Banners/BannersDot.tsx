@@ -18,7 +18,7 @@ export const BannersDot: FC<BannersDotProps> = ({ index, isActive, sliderItem, m
             aria-current={isActive || undefined}
             aria-label={t('Go to slide {{ slideName }}', { slideName: sliderItem.name })}
             className={twJoin(
-                'hover:text-text-accent focus-visible:outline-text-accent relative flex size-11 cursor-pointer items-center justify-center rounded-sm text-sm font-medium focus-visible:outline-2 lg:h-auto lg:min-h-11 lg:w-auto lg:max-w-64 lg:px-2 lg:py-2',
+                'rounded-detail hover:text-text-accent focus-visible:outline-text-accent relative flex size-11 cursor-pointer items-center justify-center text-sm font-medium focus-visible:outline-2 lg:h-auto lg:min-h-11 lg:w-auto lg:max-w-64 lg:px-2 lg:py-2',
                 isActive && 'text-text-accent',
             )}
             onClick={(event) => moveToSlide(index, event.detail === 0)}

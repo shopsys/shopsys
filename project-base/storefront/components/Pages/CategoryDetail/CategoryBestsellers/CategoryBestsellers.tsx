@@ -68,7 +68,7 @@ export const CategoryBestsellers: FC<CategoryBestsellersProps> = ({ products }) 
     useGtmSliderProductListViewEvent(shownProducts, GtmProductListNameType.bestsellers);
 
     return (
-        <div className="bg-background-more relative rounded-xl p-5">
+        <div className="rounded-surface bg-background-more relative p-5">
             <h2 className="sr-only">{t('Bestsellers')}</h2>
 
             <div className="font-secondary mb-3 text-center text-lg font-semibold wrap-break-word">

@@ -1,3 +1,3 @@
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 
-export const SkeletonModuleMagazine: FC = () => <Skeleton className="vl:h-162.5 h-125" />;
+export const SkeletonModuleMagazine: FC = () => <Skeleton className="vl:h-162.5 rounded-card h-125" />;

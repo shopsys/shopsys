@@ -320,7 +320,7 @@ generate-icons-for-styleguide: ## Generates StyleguideIcons component from all i
 	@for file in storefront/components/Basic/Icon/*.tsx; do \
 		name=$$(basename "$$file" .tsx); \
 		if [ "$$name" != "iconsListGeneratorScript" ]; then \
-			echo "        <div className=\"flex flex-col items-center gap-3 rounded-lg border border-border-less p-4\">" >> storefront/components/Pages/Styleguide/StyleguideIcons.generated.tsx; \
+			echo "        <div className=\"flex flex-col items-center gap-3 rounded-card border border-border-less p-4\">" >> storefront/components/Pages/Styleguide/StyleguideIcons.generated.tsx; \
 			echo "            <$$name className=\"size-8\" />" >> storefront/components/Pages/Styleguide/StyleguideIcons.generated.tsx; \
 			echo "            <code className=\"text-center text-xs break-all\">$$name</code>" >> storefront/components/Pages/Styleguide/StyleguideIcons.generated.tsx; \
 			echo "        </div>" >> storefront/components/Pages/Styleguide/StyleguideIcons.generated.tsx; \

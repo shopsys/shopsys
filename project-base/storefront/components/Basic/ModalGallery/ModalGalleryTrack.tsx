@@ -57,7 +57,7 @@ export const ModalGalleryTrack = forwardRef<MediaCarouselTrackHandle, ModalGalle
                             {!isLoaded && (
                                 <span
                                     aria-hidden="true"
-                                    className="bg-skeleton-default size-full max-h-[80dvh] max-w-375 rounded-lg motion-safe:animate-pulse"
+                                    className="rounded-card bg-skeleton-default size-full max-h-[80dvh] max-w-375 motion-safe:animate-pulse"
                                 />
                             )}
 

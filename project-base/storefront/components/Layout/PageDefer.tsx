@@ -11,7 +11,7 @@ export const PageDefer: FC = ({ children }) => {
     return (
         <>
             {children}
-            <div className="z-maximum bg-background-error text-text-inverted fixed bottom-5 left-16 rounded-sm p-2 text-sm">
+            <div className="z-maximum rounded-detail bg-background-error text-text-inverted fixed bottom-5 left-16 p-2 text-sm">
                 Defer is turned off
             </div>
         </>

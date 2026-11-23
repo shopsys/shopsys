@@ -23,7 +23,7 @@ export const IgnoredErrorsManager: FC = () => {
 
     if (ignoredErrors.length === 0) {
         return (
-            <div className="border-border-default bg-background-accent rounded border p-4">
+            <div className="rounded-detail border-border-default bg-background-accent border p-4">
                 <p className="text-text-inverted">
                     {t('No ignored errors. Click "Ignore this error type" on any error to add it here.')}
                 </p>
@@ -46,7 +46,7 @@ export const IgnoredErrorsManager: FC = () => {
                 {ignoredErrors.map((entry) => (
                     <div
                         key={entry.identifier}
-                        className="border-border-default bg-background-accent flex items-center justify-between gap-4 rounded border p-3"
+                        className="rounded-detail border-border-default bg-background-accent flex items-center justify-between gap-4 border p-3"
                     >
                         <div className="min-w-0 flex-1">
                             <p className="text-text-inverted truncate font-mono text-sm font-semibold">

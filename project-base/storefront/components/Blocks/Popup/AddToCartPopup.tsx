@@ -80,7 +80,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
             <VerticalStack gap={'xs'}>
                 <section
                     aria-labelledby={`added-product-${product.uuid}-name`}
-                    className="bg-background-more vl:p-5 relative rounded-xl p-4"
+                    className="rounded-card bg-background-more vl:p-5 relative p-4"
                 >
                     <div className="flex flex-row flex-wrap items-center gap-4 lg:flex-nowrap">
                         <div className="vl:flex-1 vl:basis-auto grid min-w-0 basis-full grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto] gap-x-2.5 gap-y-2">
@@ -116,7 +116,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                                     data-tid={TIDs.blocks_product_addtocartpopup_product_name}
                                     id={`added-product-${product.uuid}-name`}
                                 >
-                                    <span className="group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-hover/product-link:underline">
+                                    <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1 group-hover/product-link:underline">
                                         {product.fullName}
                                     </span>
                                 </h3>

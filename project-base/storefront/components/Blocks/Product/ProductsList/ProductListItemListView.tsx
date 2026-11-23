@@ -57,7 +57,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
             data-tid={TIDs.blocks_product_list_listeditem_ + product.catalogNumber}
             ref={forwardedRef}
             className={twMergeCustom(
-                'group border-background-more bg-background-more relative grid gap-2 rounded-xl border p-3 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out select-text pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)]',
+                'group rounded-product-card border-background-more bg-background-more relative grid gap-2 border p-3 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out select-text pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)]',
                 'hover:border-border-less hover:bg-background-default',
                 'sm:p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center',
                 highlightBadgeText && 'bg-background-accent/20 hover:border-border-active',
@@ -70,11 +70,11 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                 </div>
             )}
 
-            <div className="xxl:w-full xxl:grid-cols-[88px_minmax(0,280px)_200px_minmax(240px,1fr)] grid min-w-0 grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto_0_auto_auto_auto] content-center gap-x-3 rounded-md has-[.product-list-reviews]:grid-rows-[auto_auto_auto_auto_auto_auto] min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content] xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,240px)]">
+            <div className="xxl:w-full xxl:grid-cols-[88px_minmax(0,280px)_200px_minmax(240px,1fr)] rounded-product-card grid min-w-0 grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto_0_auto_auto_auto] content-center gap-x-3 has-[.product-list-reviews]:grid-rows-[auto_auto_auto_auto_auto_auto] min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content] xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,240px)]">
                 <ExtendedNextLink
                     data-pagination-item-link
                     preventRedirectOnTextSelection
-                    className="group/product-link xxl:col-end-5 text-text-default hover:text-text-default col-start-1 col-end-3 row-start-1 row-end-7 grid min-w-0 grid-cols-subgrid grid-rows-subgrid rounded-md no-underline hover:no-underline focus-visible:outline-hidden xl:col-end-4"
+                    className="group/product-link xxl:col-end-5 rounded-product-card text-text-default hover:text-text-default col-start-1 col-end-3 row-start-1 row-end-7 grid min-w-0 grid-cols-subgrid grid-rows-subgrid no-underline hover:no-underline focus-visible:outline-hidden xl:col-end-4"
                     data-focus-color="preserve"
                     draggable={false}
                     href={product.slug}
@@ -108,13 +108,13 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                     </div>
 
                     <h3 className="font-secondary group-hover/product-link:text-text-default col-start-2 row-start-2 mt-1.5 overflow-hidden text-sm font-semibold wrap-break-word xl:max-w-70">
-                        <span className="group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1">
+                        <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1">
                             {product.fullName}
                         </span>
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="bg-background-default font-secondary group-hover:text-text-default col-start-2 row-start-5 mt-1 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap">
+                        <div className="rounded-detail bg-background-default font-secondary group-hover:text-text-default col-start-2 row-start-5 mt-1 flex w-fit items-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
                             <VariantIcon className="text-text-accent size-3" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>

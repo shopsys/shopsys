@@ -24,7 +24,7 @@ export const SymfonyDebugToolbar: FC<SymfonyDebugToolbarProps> = ({
     const { responses, reset } = useRequests(tokenHeader, tokenLinkHeader);
 
     return (
-        <div className="group z-maximum bg-background-most fixed right-2 bottom-2 flex flex-col items-end gap-2 rounded-sm p-3">
+        <div className="group z-maximum rounded-detail bg-background-most fixed right-2 bottom-2 flex flex-col items-end gap-2 p-3">
             <div className="relative order-2 h-6 w-6">
                 <Image alt="Symfony Logo" height={24} src={symfonyImage} width={24} />
                 <span className="bg-background-accent text-text-inverted absolute -right-1.25 -bottom-1.25 flex h-4 w-4 items-center justify-center rounded-full text-xs leading-normal font-bold">

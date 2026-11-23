@@ -90,9 +90,9 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
                     aria-label={t('Browse articles by topic')}
                     id="blog-signpost-navigation"
                     className={twJoin(
-                        'shadow-border-less w-full rounded-xl p-4 shadow-[inset_0_0_0_1px]',
+                        'rounded-card shadow-border-less w-full p-4 shadow-[inset_0_0_0_1px]',
                         isBlogSignpostOpen
-                            ? 'max-xl:z-aboveOverlay max-xl:bg-background-default max-xl:absolute max-xl:top-full max-xl:mt-1 max-xl:max-h-[70dvh] max-xl:overflow-y-auto max-xl:rounded-2xl max-xl:p-5'
+                            ? 'max-xl:z-aboveOverlay max-xl:rounded-surface max-xl:bg-background-default max-xl:absolute max-xl:top-full max-xl:mt-1 max-xl:max-h-[70dvh] max-xl:overflow-y-auto max-xl:p-5'
                             : 'max-xl:hidden',
                     )}
                 >

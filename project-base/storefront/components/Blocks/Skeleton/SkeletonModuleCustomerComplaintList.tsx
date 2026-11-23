@@ -12,7 +12,7 @@ export const SkeletonModuleCustomerComplaintList: FC = () => (
             <Skeleton className="h-9 w-36" />
         </div>
 
-        <div className="bg-skeleton-less rounded-xl p-4">
+        <div className="rounded-card bg-skeleton-less p-4">
             <div className="vl:grid-cols-2 grid gap-3 xl:grid-cols-[2fr_1fr_1fr]">
                 <Skeleton className="rounded-input h-14" />
                 <Skeleton className="rounded-input h-14" />
@@ -21,9 +21,9 @@ export const SkeletonModuleCustomerComplaintList: FC = () => (
         </div>
 
         <div className="flex min-w-0 flex-1 gap-3 overflow-hidden">
-            <Skeleton className="vl:w-28 h-8 w-20 shrink-0 rounded-2xl" />
-            <Skeleton className="vl:w-32 h-8 w-16 shrink-0 rounded-2xl" />
-            <Skeleton className="vl:w-40 h-8 w-20 shrink-0 rounded-2xl" />
+            <Skeleton className="vl:w-28 rounded-tag h-8 w-20 shrink-0" />
+            <Skeleton className="vl:w-32 rounded-tag h-8 w-16 shrink-0" />
+            <Skeleton className="vl:w-40 rounded-tag h-8 w-20 shrink-0" />
         </div>
 
         <SkeletonModuleCustomerComplaints />

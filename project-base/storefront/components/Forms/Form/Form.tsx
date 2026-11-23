@@ -82,7 +82,7 @@ export const FormBlockWrapper: FC = ({ children, className }) => {
     return (
         <fieldset
             className={twMergeCustom(
-                'bg-background-more vl:px-20 flex min-w-0 flex-col gap-5 rounded-xl p-5 py-8',
+                'rounded-surface bg-background-more vl:px-20 flex min-w-0 flex-col gap-5 p-5 py-8',
                 className,
             )}
         >

@@ -12,7 +12,7 @@ export const RegistrationCustomer: FC = () => {
     const formMeta = useRegistrationFormMeta();
 
     return (
-        <fieldset className="bg-background-more rounded-t-xl">
+        <fieldset className="rounded-t-surface bg-background-more">
             <div className="vl:mx-20 vl:mt-8 vl:flex-row vl:items-center vl:gap-8 border-border-less mx-5 mt-5 flex flex-col gap-2 border-b pb-5">
                 <FormHeading>{formMeta.fields.customer.label}</FormHeading>
 

@@ -6,7 +6,7 @@ export const NewsletterFormPlaceholder: FC = () => (
         <div className="vl:grid-cols-[minmax(20rem,28rem)_minmax(0,32rem)] vl:justify-center vl:gap-12 grid grid-cols-1 items-center gap-4">
             <div className="flex flex-col gap-2">
                 <Skeleton className="bg-white-alpha-200 h-3 w-24" />
-                <Skeleton className="bg-white-alpha-100 h-12 w-full max-w-md rounded-lg" />
+                <Skeleton className="rounded-input bg-white-alpha-100 h-12 w-full max-w-md" />
             </div>
 
             <div className="flex w-full flex-col gap-2 lg:gap-3">

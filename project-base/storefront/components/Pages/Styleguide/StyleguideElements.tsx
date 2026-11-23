@@ -57,7 +57,7 @@ export const StyleguidePreview: FC<StyleguidePreviewProps> = ({ background = 'de
     <div
         data-tid={tid}
         className={twMergeCustom(
-            'vl:p-10 rounded-xl p-6',
+            'rounded-card vl:p-10 p-6',
             background === 'default' ? 'bg-background-more' : 'bg-background-brand text-text-inverted',
             className,
         )}
@@ -166,7 +166,7 @@ export const StyleguideRules: FC<StyleguideRulesProps> = ({ rules, title = 'Rule
 export const StyleguideCode: FC = ({ children, className }) => (
     <code
         className={twJoin(
-            'bg-background-most text-text-default rounded-sm px-1.5 py-0.5 font-mono text-[0.85em]',
+            'rounded-detail bg-background-most text-text-default px-1.5 py-0.5 font-mono text-[0.85em]',
             className,
         )}
     >

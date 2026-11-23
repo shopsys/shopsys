@@ -35,7 +35,7 @@ export const AccessibleLink: FC<AccessibleLinkProps> = ({ title, href, className
             href={href}
             tabIndex={0}
             className={twMergeCustom(
-                'z-aboveOverlay bg-background-warning font-secondary text-text-default absolute top-0 left-0 w-full translate-x-[-200vw] rounded-md p-2 text-center font-semibold no-underline transition-transform',
+                'z-aboveOverlay rounded-control bg-background-warning font-secondary text-text-default absolute top-0 left-0 w-full translate-x-[-200vw] p-2 text-center font-semibold no-underline transition-transform',
                 'focus:translate-x-0 focus-visible:translate-x-0',
                 className,
             )}

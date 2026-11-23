@@ -39,7 +39,7 @@ export const DeliveryOptionsPanel: FC<DeliveryOptionsPanelProps> = ({
             >
                 <span
                     className={twJoin(
-                        'text-icon-accent flex h-10 w-14 min-w-14 items-center justify-center rounded-xl',
+                        'rounded-control text-icon-accent flex h-10 w-14 min-w-14 items-center justify-center',
                         isOpen ? 'bg-background-more' : 'bg-background-default',
                     )}
                 >

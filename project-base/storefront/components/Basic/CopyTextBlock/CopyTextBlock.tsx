@@ -98,7 +98,7 @@ export const CopyTextBlock: FC<CopyTextBlockProps> = ({ textToCopy, onIgnore }) 
     };
 
     return (
-        <div className="bg-background-default flex max-h-96 flex-col gap-3 overflow-auto rounded">
+        <div className="rounded-card bg-background-default flex max-h-96 flex-col gap-3 overflow-auto">
             <div className="px-3 pt-3">
                 <p className="text-text-error wrap-break-word whitespace-pre-line">
                     {errorCode !== null && <span>{t('Error {{ errorCode }}', { errorCode })}: </span>}
@@ -107,11 +107,11 @@ export const CopyTextBlock: FC<CopyTextBlockProps> = ({ textToCopy, onIgnore }) 
             </div>
 
             {hasDetails && (
-                <div className="mx-3 rounded-xl">
+                <div className="rounded-card mx-3">
                     <button
                         type="button"
                         className={twMergeCustom(
-                            'border-border-less bg-background-more hover:text-button-inverted-text-hovered flex w-full cursor-pointer items-center justify-between rounded-md border p-2 text-left text-sm outline-hidden transition-[border-radius] duration-200',
+                            'rounded-control border-border-less bg-background-more hover:text-button-inverted-text-hovered flex w-full cursor-pointer items-center justify-between border p-2 text-left text-sm outline-hidden transition-[border-radius] duration-200',
                             isDetailsExpanded && 'rounded-b-none',
                         )}
                         onClick={() => setIsDetailsExpanded(!isDetailsExpanded)}
@@ -132,7 +132,7 @@ export const CopyTextBlock: FC<CopyTextBlockProps> = ({ textToCopy, onIgnore }) 
                         )}
                     >
                         <div className="overflow-hidden">
-                            <pre className="border-border-less bg-background-more overflow-auto rounded-b-md border-x border-b p-3 text-xs wrap-break-word whitespace-pre-wrap">
+                            <pre className="rounded-b-control border-border-less bg-background-more overflow-auto border-x border-b p-3 text-xs wrap-break-word whitespace-pre-wrap">
                                 {fullDetails}
                             </pre>
                         </div>

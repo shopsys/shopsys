@@ -150,7 +150,7 @@ type DashboardSectionProps = {
 };
 
 const dashboardRowClassName =
-    'grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] items-center gap-3 rounded-xl bg-background-default p-4';
+    'grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] items-center gap-3 rounded-card bg-background-default p-4';
 
 const DashboardRecordsSkeleton: FC = () => {
     const { t } = useTranslation();
@@ -200,10 +200,10 @@ const DashboardSection: FC<DashboardSectionProps> = ({
     const isEmpty = !hasError && !isLoading && !hasRecords;
 
     return (
-        <section className="bg-background-more flex min-w-0 flex-col gap-5 rounded-xl p-5">
+        <section className="bg-background-more rounded-card flex min-w-0 flex-col gap-5 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                    <span className="bg-background-default text-icon-accent flex size-12 shrink-0 items-center justify-center rounded-xl">
+                    <span className="bg-background-default text-icon-accent rounded-card flex size-12 shrink-0 items-center justify-center">
                         <Icon aria-hidden="true" className="size-6" />
                     </span>
                     <div>

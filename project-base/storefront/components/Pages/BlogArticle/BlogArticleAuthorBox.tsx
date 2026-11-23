@@ -13,7 +13,10 @@ export const BlogArticleAuthorBox: FC<BlogArticleAuthorBoxProps> = ({ author }) 
     const { t } = useTranslation();
 
     return (
-        <div className="bg-background-more flex flex-col gap-4 rounded p-5" data-tid={TIDs.blog_article_author_box}>
+        <div
+            className="rounded-card bg-background-more flex flex-col gap-4 p-5"
+            data-tid={TIDs.blog_article_author_box}
+        >
             <span className="h5">{t('Author of the article')}</span>
 
             <div className="flex items-start gap-4">

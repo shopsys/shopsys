@@ -99,7 +99,7 @@ const ProductVariantRow: FC<ProductVariantRowProps> = ({ variant, index, onAvail
 
     return (
         <li
-            className="bg-background-more vl:p-5 mx-auto flex w-full max-w-sm flex-col gap-2 rounded-xl p-4 md:max-w-none"
+            className="rounded-card bg-background-more vl:p-5 mx-auto flex w-full max-w-sm flex-col gap-2 p-4 md:max-w-none"
             data-tid={TIDs.pages_productdetail_variant_ + variant.catalogNumber}
         >
             <div className="flex w-full flex-col items-center gap-2 lg:grid lg:grid-cols-[4rem_minmax(0,1fr)_minmax(10rem,1fr)_auto] lg:gap-4">
@@ -193,7 +193,7 @@ const ProductVariantAvailability: FC<ProductVariantAvailabilityProps> = ({ onCli
     return (
         <button
             aria-haspopup="dialog"
-            className="group/availability cursor-pointer rounded-md text-left lg:justify-self-start"
+            className="group/availability rounded-detail cursor-pointer text-left lg:justify-self-start"
             type="button"
             onClick={onClick}
         >

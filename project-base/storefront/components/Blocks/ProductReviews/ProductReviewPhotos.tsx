@@ -65,7 +65,7 @@ export const ProductReviewPhotos: FC<ProductReviewPhotosProps> = ({
                             title={t('Open gallery')}
                             type="button"
                             className={twJoin(
-                                'hover:border-border-less flex size-16 cursor-pointer items-center justify-center rounded-xl border border-transparent p-2 transition-all',
+                                'rounded-control hover:border-border-less flex size-16 cursor-pointer items-center justify-center border border-transparent p-2 transition-all',
                                 isOnGreyBackground
                                     ? 'bg-background-default'
                                     : 'bg-background-more hover:bg-background-default',
@@ -83,7 +83,7 @@ export const ProductReviewPhotos: FC<ProductReviewPhotosProps> = ({
                             />
 
                             {isWithAdditionalImages && (
-                                <span className="bg-white-alpha-100 absolute top-0 left-0 flex size-full items-center justify-center rounded-xl text-lg font-bold">
+                                <span className="rounded-control bg-white-alpha-100 absolute top-0 left-0 flex size-full items-center justify-center text-lg font-bold">
                                     +{galleryAdditionalItemsCount}
                                 </span>
                             )}

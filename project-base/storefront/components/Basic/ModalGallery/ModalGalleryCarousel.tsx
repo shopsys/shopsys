@@ -53,7 +53,7 @@ export const ModalGalleryCarousel: FC<ModalGalleryCarouselProps> = ({
                                 aria-selected={index === selectedIndex}
                                 data-focus-style="ring"
                                 className={twJoin(
-                                    'bg-background-more hover:border-border-default flex size-20 snap-center items-center justify-center rounded-lg border-2 border-transparent p-1 transition-[border-color,opacity] hover:opacity-100',
+                                    'rounded-control bg-background-more hover:border-border-default flex size-20 snap-center items-center justify-center border-2 border-transparent p-1 transition-[border-color,opacity] hover:opacity-100',
                                     index === selectedIndex ? 'border-border-active' : 'cursor-pointer opacity-60',
                                 )}
                                 role="tab"

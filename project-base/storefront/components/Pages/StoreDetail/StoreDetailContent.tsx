@@ -17,7 +17,7 @@ type StoreDetailContentProps = {
 };
 
 const GoogleMapPlaceholder: FC = () => (
-    <div aria-hidden="true" className="bg-background-default h-full w-full rounded-lg" />
+    <div aria-hidden="true" className="rounded-card bg-background-default h-full w-full" />
 );
 
 const GoogleMap = dynamic(
@@ -101,7 +101,7 @@ export const StoreDetailContent: FC<StoreDetailContentProps> = ({ store }) => {
                     </div>
                     <div className="w-full lg:basis-1/2">
                         <div
-                            className="bg-background-more flex aspect-square w-full rounded-xl p-5"
+                            className="rounded-card bg-background-more flex aspect-square w-full p-5"
                             data-tid={TIDs.stores_map}
                         >
                             <GoogleMap
@@ -137,7 +137,7 @@ export const StoreDetailContent: FC<StoreDetailContentProps> = ({ store }) => {
                                     storeName: store.storeName,
                                     imageNumber: index + 1,
                                 })}
-                                className="group m-0.5 flex h-48 w-70 cursor-pointer snap-start justify-center overflow-hidden rounded-xl border-0 bg-transparent p-0"
+                                className="group rounded-card m-0.5 flex h-48 w-70 cursor-pointer snap-start justify-center overflow-hidden border-0 bg-transparent p-0"
                                 data-src={image.url}
                                 tabIndex={0}
                                 title={t('View store image')}

@@ -82,7 +82,7 @@ export const ComplaintDetailBasicInfo: FC<ComplaintDetailBasicInfoProps> = ({ co
                 )}
             </CustomerRecordCard>
 
-            <div className="bg-background-more flex flex-col gap-4 rounded-xl p-5">
+            <div className="rounded-card bg-background-more flex flex-col gap-4 p-5">
                 <h2 className="h4">{t('Products')}</h2>
 
                 {complaint.items.map((complaintItem) => (

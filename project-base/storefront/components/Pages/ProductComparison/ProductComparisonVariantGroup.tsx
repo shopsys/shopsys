@@ -48,7 +48,7 @@ export const ProductComparisonVariantGroup: FC<ProductComparisonVariantGroupProp
 
     return (
         <div
-            className="bg-background-more flex flex-wrap items-center gap-4 rounded-xl p-4"
+            className="bg-background-more rounded-card flex flex-wrap items-center gap-4 p-4"
             data-comparison-variant-group
         >
             <div className="min-w-0 flex-1">

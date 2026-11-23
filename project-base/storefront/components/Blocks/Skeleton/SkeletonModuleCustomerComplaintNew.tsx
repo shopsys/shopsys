@@ -6,10 +6,10 @@ export const SkeletonModuleCustomerComplaintNew: FC = () => (
     <SkeletonModuleCustomer>
         <SkeletonModulePageHero />
 
-        <Skeleton className="h-12" />
+        <Skeleton className="rounded-input h-12" />
 
-        <Skeleton className="h-32 rounded-xl" />
-        <Skeleton className="h-32 rounded-xl" />
-        <Skeleton className="h-32 rounded-xl" />
+        <Skeleton className="rounded-card h-32" />
+        <Skeleton className="rounded-card h-32" />
+        <Skeleton className="rounded-card h-32" />
     </SkeletonModuleCustomer>
 );
