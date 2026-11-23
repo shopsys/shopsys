@@ -174,7 +174,7 @@ export const StyleguideLinks: FC = () => (
                     hint="group/product-link + underline on the name"
                     label="<ExtendedNextLink>"
                 >
-                    <div className="flex items-center justify-between gap-4 rounded-xl bg-background-more p-4">
+                    <div className="flex items-center justify-between gap-4 rounded-card bg-background-more p-4">
                         <ExtendedNextLink
                             className="group/product-link flex min-w-0 items-center gap-3 text-text-default no-underline hover:text-text-default hover:no-underline"
                             href="/styleguide"

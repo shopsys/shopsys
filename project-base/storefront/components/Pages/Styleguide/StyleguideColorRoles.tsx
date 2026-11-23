@@ -149,7 +149,7 @@ const StyleguideColorRoleTile: FC<StyleguideColorRoleTileProps> = ({ contrastRat
         <div
             data-role-tile
             className={twJoin(
-                'flex h-28 items-end justify-between rounded-xl p-4 ring-1 ring-black/10 ring-inset',
+                'flex h-28 items-end justify-between rounded-card p-4 ring-1 ring-black/10 ring-inset',
                 role.className,
             )}
         >
