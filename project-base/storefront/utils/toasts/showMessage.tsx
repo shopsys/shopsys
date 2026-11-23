@@ -1,6 +1,6 @@
 import { CopyTextBlock } from 'components/Basic/CopyTextBlock/CopyTextBlock';
-import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
-import { RejectedIcon } from 'components/Basic/Icon/RejectedIcon';
+import { CheckmarkRoundIcon } from 'components/Basic/Icon/CheckmarkRoundIcon';
+import { CloseRoundIcon } from 'components/Basic/Icon/CloseRoundIcon';
 import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
 import { TIDs } from 'cypress/tids';
 import { ReactNode } from 'react';
@@ -79,7 +79,7 @@ export const showMessage = (
                 {
                     toastId,
                     ...(options?.action && { autoClose: false }),
-                    icon: <RejectedIcon className="p-1" />,
+                    icon: <CloseRoundIcon />,
                 },
             );
         }
@@ -92,7 +92,7 @@ export const showMessage = (
         const content = <ToastMessageContent message={message} tid={TIDs.toast_success} action={options?.action} />;
         const successOptions = {
             toastId,
-            icon: <CheckmarkIcon />,
+            icon: <CheckmarkRoundIcon />,
             ...(options?.autoClose !== undefined && { autoClose: options.autoClose }),
         };
         if (options?.updateExisting && toast.isActive(toastId)) {
