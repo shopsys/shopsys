@@ -98,7 +98,7 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
                                     ? 'hover:bg-background-more'
                                     : 'text-input-text-disabled cursor-not-allowed opacity-50',
                                 isSelected && 'bg-background-accent-less',
-                                isSelected && isAvailable && 'text-link-default hover:bg-background-accent-less',
+                                isSelected && isAvailable && 'text-text-accent hover:bg-background-accent-less',
                             )}
                             onClick={() => isAvailable && setSelectedGroupId(group.id)}
                             onKeyDown={(event) => handleGroupKeyDown(event, index)}

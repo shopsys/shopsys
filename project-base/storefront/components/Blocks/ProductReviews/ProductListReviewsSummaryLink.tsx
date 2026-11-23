@@ -53,7 +53,7 @@ export const ProductListReviewsSummaryLink: FC<ProductListReviewsSummaryLinkProp
                 <span className="text-text-default font-semibold">{formattedAverageRating}</span>
             </span>
 
-            <span className="text-text-link hover:text-text-link group-focus-visible/reviews-link:text-text-default rounded-sm group-focus-visible/reviews-link:bg-orange-500 hover:underline">
+            <span className="text-link-default group-hover/reviews-link:text-link-hovered group-focus-visible/reviews-link:text-text-default rounded-sm group-hover/reviews-link:underline group-focus-visible/reviews-link:bg-orange-500">
                 {t('{{ count }} reviews', { count: reviewsSummary.totalCount })}
             </span>
         </>

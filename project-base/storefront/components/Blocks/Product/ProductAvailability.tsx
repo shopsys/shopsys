@@ -88,7 +88,10 @@ export const ProductAvailability: FC<ProductAvailabilityProps> = ({
                                 className={twMergeCustom(
                                     // indented under the name, past the icon
                                     'font-secondary text-text-less pl-5',
-                                    isDetailDisplay ? 'hover:text-link-default underline' : 'text-xs',
+                                    // only the details are the link, the availability name above stays a status
+                                    isDetailDisplay
+                                        ? 'group-hover/availability:text-link-default underline'
+                                        : 'text-xs',
                                     isInlineDisplay && 'relative pl-0',
                                     detailsClassName,
                                 )}

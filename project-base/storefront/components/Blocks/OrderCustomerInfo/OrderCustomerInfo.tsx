@@ -3,6 +3,7 @@ import { BillingAddressIcon } from 'components/Basic/Icon/BillingAddressIcon';
 import { ContactInformationsIcon } from 'components/Basic/Icon/ContactInformationsIcon';
 import { DeliveryAddressIcon } from 'components/Basic/Icon/DeliveryAddressIcon';
 import { InformationCard } from 'components/Basic/InformationCard/InformationCard';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { TIDs } from 'cypress/tids';
 import { TypeOrderDetailFragment } from 'graphql/requests/orders/fragments/OrderDetailFragment.generated';
 import { twJoin } from 'tailwind-merge';
@@ -32,7 +33,8 @@ export const OrderCustomerInfo: FC<OrderCustomerInfoProps> = ({ order }) => {
                     aria-label={t('Send email to {{ email }}', { ns: 'accessibility', email: order.email })}
                     href={`mailto:${order.email}`}
                     className={twJoin(
-                        'text-text-default overflow-x-auto text-sm whitespace-nowrap underline hover:no-underline',
+                        getLinkClassName(),
+                        'overflow-x-auto whitespace-nowrap',
                         '[&::-webkit-scrollbar-thumb]:bg-background-most [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent',
                     )}
                 >

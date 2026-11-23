@@ -1,4 +1,5 @@
 import { RangeSlider } from 'components/Basic/RangeSlider/RangeSlider';
+import { ShowMoreButton } from 'components/Basic/ShowMoreButton/ShowMoreButton';
 import { ParameterExplanation } from 'components/Blocks/Product/ParameterExplanation';
 import { Checkbox } from 'components/Forms/Checkbox/Checkbox';
 import { CheckboxColor } from 'components/Forms/CheckboxColor/CheckboxColor';
@@ -17,7 +18,6 @@ import {
     FilterGroupHiddenItems,
     FilterGroupTitle,
     FilterGroupWrapper,
-    ShowAllButton,
 } from './FilterElements';
 
 type FilterGroupParametersProps = {
@@ -65,6 +65,7 @@ export const FilterGroupParameters: FC<FilterGroupParametersProps> = ({
     const shownOptions = isCheckboxType ? parameter.values.slice(0, defaultNumberOfShownParameters) : [];
     const titleWithUnit = title + (parameter.unit?.name ? ` (${parameter.unit.name})` : '');
     const contentId = createAriaParameter(`${idPrefix}filter-group`, titleWithUnit);
+    const hiddenItemsId = `${contentId}-hidden-options`;
 
     const renderCheckboxOption = (parameterValueOption: (typeof shownOptions)[number], index: number) => {
         const isChecked = getIsSelectedParameterValue(
@@ -116,26 +117,30 @@ export const FilterGroupParameters: FC<FilterGroupParametersProps> = ({
                             <>
                                 {shownOptions.map(renderCheckboxOption)}
 
-                                <AnimatePresence initial={false}>
-                                    {isWithAllItemsShown && (
-                                        <FilterGroupHiddenItems keyName={`${parameter.uuid}-hidden-options`}>
-                                            {hiddenOptions.map((option, index) =>
-                                                renderCheckboxOption(option, index + defaultNumberOfShownParameters),
-                                            )}
-                                        </FilterGroupHiddenItems>
+                                <FilterGroupHiddenItems
+                                    id={hiddenItemsId}
+                                    isShown={isWithAllItemsShown}
+                                    keyName={`${parameter.uuid}-hidden-options`}
+                                >
+                                    {hiddenOptions.map((option, index) =>
+                                        renderCheckboxOption(option, index + defaultNumberOfShownParameters),
                                     )}
-                                </AnimatePresence>
+                                </FilterGroupHiddenItems>
 
                                 {!!hiddenOptions.length && (
-                                    <ShowAllButton onClick={() => setIsWithAllItemsShown((prev) => !prev)}>
+                                    <ShowMoreButton
+                                        controlsId={hiddenItemsId}
+                                        isExpanded={isWithAllItemsShown}
+                                        onClick={() => setIsWithAllItemsShown((prev) => !prev)}
+                                    >
                                         {isWithAllItemsShown ? t('Show less') : t('Show more')}
-                                    </ShowAllButton>
+                                    </ShowMoreButton>
                                 )}
                             </>
                         )}
 
                         {parameter.__typename === 'ParameterColorFilterOption' && (
-                            <div className="flex flex-wrap gap-1">
+                            <div className="flex flex-wrap gap-2.5">
                                 {parameter.values.map((parameterValue, index) => {
                                     const isChecked = getIsSelectedParameterValue(
                                         defaultSelectedParameters,

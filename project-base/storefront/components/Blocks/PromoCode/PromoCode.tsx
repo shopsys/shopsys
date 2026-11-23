@@ -41,12 +41,12 @@ export const PromoCode: FC = () => {
                 onClick={toggleContentVisibility}
             >
                 <span className="flex min-w-0 items-center gap-2">
-                    <TagIcon aria-hidden className="text-link-default size-4 shrink-0" />
+                    <TagIcon aria-hidden className="text-icon-accent size-4 shrink-0" />
                     <span>{t('Discount coupon or gift voucher')}</span>
                 </span>
                 <PlusIcon
                     className={twJoin(
-                        'text-link-default size-3.5 shrink-0 transition-transform duration-200',
+                        'text-icon-accent size-3.5 shrink-0 transition-transform duration-200',
                         isContentVisible && 'rotate-45',
                     )}
                 />
