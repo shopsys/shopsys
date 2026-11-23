@@ -37,9 +37,7 @@ export const StoreExpandedInfo: FC<StoreExpandedInfoProps> = ({
                 {store.phone || store.email ? <StoreContact email={store.email} phone={store.phone} /> : null}
 
                 <div className="flex flex-col gap-2">
-                    <p className="font-secondary text-text-default font-semibold">
-                        {t('Opening hours', { ns: 'accessibility' })}
-                    </p>
+                    <p className="text-text-default font-semibold">{t('Opening hours', { ns: 'accessibility' })}</p>
 
                     <OpeningHours
                         openingHours={store.openingHours}

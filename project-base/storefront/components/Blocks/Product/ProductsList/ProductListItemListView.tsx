@@ -107,14 +107,14 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                         />
                     </div>
 
-                    <h3 className="font-secondary group-hover/product-link:text-text-default col-start-2 row-start-2 mt-1.5 overflow-hidden text-sm font-semibold wrap-break-word xl:max-w-70">
+                    <h3 className="font-default font-product-name group-hover/product-link:text-text-default col-start-2 row-start-2 mt-1.5 overflow-hidden text-sm wrap-break-word xl:max-w-70">
                         <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1">
                             {product.fullName}
                         </span>
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="rounded-detail bg-background-default font-secondary group-hover:text-text-default col-start-2 row-start-5 mt-1 flex w-fit items-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
+                        <div className="rounded-detail bg-background-default group-hover:text-text-default col-start-2 row-start-5 mt-1 flex w-fit items-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
                             <VariantIcon className="text-text-accent size-3" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>

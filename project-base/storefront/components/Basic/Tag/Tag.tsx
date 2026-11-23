@@ -51,7 +51,7 @@ export const Tag: FC<TagProps> = ({
     htmlRole,
 }) => {
     const TagTwClassName = twMergeCustom(
-        'rounded-tag font-secondary flex cursor-pointer items-center justify-center gap-1 px-3.5 py-1.5 text-sm font-semibold no-underline transition-all select-none',
+        'rounded-tag font-ui flex cursor-pointer items-center justify-center gap-1 px-3.5 py-1.5 text-sm no-underline transition-all select-none',
         'focus-visible:bg-focus-background focus-visible:text-text-default focus-visible:outline-hidden',
         isActive
             ? 'bg-tag-bg-active text-tag-text-active'

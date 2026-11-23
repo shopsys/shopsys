@@ -15,7 +15,7 @@ export const Flag: FC<FlagProps> = ({ children, href, className, type, rgbBgColo
     const textColor = rgbBgColor && getYIQContrastTextColor(rgbBgColor);
 
     const flagTwClass = twMergeCustom(
-        'rounded-flag font-secondary text-flag-text inline-flex px-1.5 py-0.5 text-xs font-semibold transition-all',
+        'rounded-flag text-flag-text inline-flex px-1.5 py-0.5 text-xs font-semibold transition-all',
         textColor,
         href && 'cursor-pointer',
         type === 'blog' && 'bg-flag-bg-blog',

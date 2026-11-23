@@ -47,9 +47,7 @@ export const StyleguideIconButtons: FC = () => (
                 </StyleguideSpecimen>
                 <StyleguideSpecimen hint='shape="inset", inside a field' label="ghost">
                     <div className="rounded-input border-input-border-default flex h-14 w-64 items-center justify-between border-2 pr-1 pl-3">
-                        <span className="font-secondary text-input-placeholder-default font-semibold">
-                            Choose a country
-                        </span>
+                        <span className="text-input-placeholder-default">Choose a country</span>
                         <IconButton Icon={ArrowIcon} shape="inset" title="Open" variant="ghost" />
                     </div>
                 </StyleguideSpecimen>

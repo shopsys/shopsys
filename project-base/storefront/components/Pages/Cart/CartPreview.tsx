@@ -61,7 +61,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
     return (
         <div
             className={twJoin(
-                'vl:max-w-123.75 rounded-surface bg-background-more font-secondary relative flex w-full flex-col gap-4 px-4 py-6 font-semibold sm:p-8',
+                'vl:max-w-123.75 rounded-surface bg-background-more relative flex w-full flex-col gap-4 px-4 py-6 tabular-nums sm:p-8',
                 !isFirstStep && 'text-sm',
             )}
         >
@@ -183,12 +183,12 @@ export const CartPreview: FC<CartPreviewProps> = ({
                             'border-border-less border-t-3 pt-4',
                     )}
                 >
-                    <span>{t('Total')}</span>
+                    <span className="font-semibold">{t('Total')}</span>
 
                     <div className="flex flex-col gap-2">
                         <span
                             className={twJoin(
-                                'text-price-default whitespace-nowrap',
+                                'font-price text-price-default whitespace-nowrap',
                                 isFirstStep ? 'text-lg sm:text-2xl' : 'text-lg',
                             )}
                         >
@@ -243,13 +243,13 @@ export const CartPreview: FC<CartPreviewProps> = ({
                             className="border-border-less flex items-baseline justify-between gap-2 border-t-[3px] pt-4"
                             data-tid={TIDs.cart_preview_remaining_amount_to_pay}
                         >
-                            <span className={twJoin(isFirstStep ? 'text-lg sm:text-2xl' : 'text-lg')}>
+                            <span className={twJoin('font-semibold', isFirstStep ? 'text-lg sm:text-2xl' : 'text-lg')}>
                                 {t('Remaining to pay')}
                             </span>
 
                             <span
                                 className={twJoin(
-                                    'text-price-default whitespace-nowrap',
+                                    'font-price text-price-default whitespace-nowrap',
                                     isFirstStep ? 'text-lg sm:text-2xl' : 'text-lg',
                                 )}
                             >

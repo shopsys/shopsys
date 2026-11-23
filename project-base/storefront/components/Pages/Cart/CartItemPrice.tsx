@@ -24,7 +24,7 @@ export const CartItemPrice: FC<CartItemPriceProps> = ({ productPrice, quantity, 
 
     return (
         <div className={twMergeCustom('vl:w-32 flex items-center justify-end', className)}>
-            <div className="font-secondary flex flex-col gap-0.5 text-right font-bold whitespace-nowrap">
+            <div className="font-price flex flex-col gap-0.5 text-right whitespace-nowrap tabular-nums">
                 <div
                     className={twMergeCustom(
                         'text-price-default',

@@ -47,11 +47,9 @@ export const DeliveryOptionsPanel: FC<DeliveryOptionsPanelProps> = ({
                 </span>
 
                 <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="font-secondary text-text-default font-semibold">{title}</span>
+                    <span className="text-text-default font-semibold">{title}</span>
 
-                    {summary !== null && (
-                        <span className="font-secondary text-text-less text-sm font-semibold">{summary}</span>
-                    )}
+                    {summary !== null && <span className="text-text-less text-sm">{summary}</span>}
                 </span>
 
                 <ArrowIcon

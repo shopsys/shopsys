@@ -28,7 +28,7 @@ export const OrderItemPrice: FC<OrderItemPriceProps> = ({
                     </div>
                 ))}
             {isPriceVisible(totalPrice) && (
-                <span className="font-secondary text-price-default ml-auto font-bold whitespace-nowrap">
+                <span className="font-price text-price-default ml-auto whitespace-nowrap">
                     {formatPrice(totalPrice)}
                 </span>
             )}

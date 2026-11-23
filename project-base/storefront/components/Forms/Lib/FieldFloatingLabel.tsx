@@ -18,8 +18,8 @@ export const FieldFloatingLabel: FC<FieldFloatingLabelProps> = ({ isRaised, isRe
     <span
         className={twJoin(
             FIELD_LABEL_CLASS_NAME,
-            'font-secondary group-hover:text-input-placeholder-hovered',
-            isRaised ? FIELD_LABEL_RAISED_CLASS_NAME : twJoin(FIELD_LABEL_RESTING_CLASS_NAME, 'font-semibold'),
+            'group-hover:text-input-placeholder-hovered',
+            isRaised ? FIELD_LABEL_RAISED_CLASS_NAME : FIELD_LABEL_RESTING_CLASS_NAME,
         )}
     >
         {children}

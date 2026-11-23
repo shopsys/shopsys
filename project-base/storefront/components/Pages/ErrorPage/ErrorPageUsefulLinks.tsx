@@ -28,7 +28,7 @@ const ErrorPageNavigationLink: FC<{ item: ErrorPageNavigationItem }> = ({ item }
             </span>
 
             <span className="min-w-0 flex-1">
-                <span className="font-secondary block text-sm font-semibold">{item.title}</span>
+                <span className="block text-sm font-semibold">{item.title}</span>
                 <span className="text-text-less mt-1 block text-sm leading-relaxed">{item.description}</span>
             </span>
         </ExtendedNextLink>

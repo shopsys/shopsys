@@ -165,7 +165,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                         </div>
 
                         {isPriceVisible(order.totalPrice.priceWithVat) && (
-                            <span className="font-bold">{formatPrice(orderTransport.totalPrice.priceWithVat)}</span>
+                            <span className="font-price">{formatPrice(orderTransport.totalPrice.priceWithVat)}</span>
                         )}
                     </div>
                 </OrderDetailRowInfo>
@@ -185,7 +185,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                         />
 
                         {isPriceVisible(orderPayment.totalPrice.priceWithVat) && (
-                            <span className="font-bold">{formatPrice(orderPayment.totalPrice.priceWithVat)}</span>
+                            <span className="font-price">{formatPrice(orderPayment.totalPrice.priceWithVat)}</span>
                         )}
                     </div>
                 </OrderDetailRowInfo>
@@ -193,7 +193,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
 
             {orderRounding && isPriceVisible(orderRounding.totalPrice.priceWithVat) && (
                 <OrderDetailRowInfo title={t('Rounding')}>
-                    <span className="block w-full text-right font-bold">
+                    <span className="font-price block w-full text-right">
                         {formatPrice(orderRounding.totalPrice.priceWithVat)}
                     </span>
                 </OrderDetailRowInfo>
@@ -220,7 +220,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                     ))}
                 </div>
 
-                <div className="font-secondary mt-8 flex flex-col gap-2 text-sm font-semibold">
+                <div className="mt-8 flex flex-col gap-2 text-sm">
                     <span className="text-lg">{t('Order summary')}</span>
 
                     {order.promoCode && (

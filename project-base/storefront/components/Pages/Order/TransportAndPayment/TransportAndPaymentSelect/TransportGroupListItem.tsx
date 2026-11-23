@@ -120,10 +120,10 @@ export const TransportGroupListItem: FC<TransportGroupListItemProps> = ({
                     <TransportGroupIcon group={group} isOnGreyBackground={!isSelected} />
 
                     <span className="flex min-w-0 flex-col text-left">
-                        <span className="font-secondary text-text-default text-base font-semibold">{group.name}</span>
+                        <span className="text-text-default text-base font-semibold">{group.name}</span>
 
                         {groupPrice !== null && (
-                            <span className="font-secondary text-text-less text-sm font-semibold">
+                            <span className="text-text-less text-sm">
                                 {groupPrice.shouldDisplayFromPrefix && `${t('from')} `}
                                 {formatPrice(groupPrice.price, { explicitZero: groupPrice.shouldDisplayFromPrefix })}
                             </span>

@@ -119,7 +119,7 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
             className="vl:col-span-full vl:grid vl:grid-cols-subgrid border-border-less mt-4 border-t pt-4"
         >
             <h4
-                className="vl:col-span-full vl:pl-22.5 font-secondary text-text-less mb-3 flex items-center gap-2 text-sm font-semibold"
+                className="vl:col-span-full vl:pl-22.5 text-text-less mb-3 flex items-center gap-2 text-sm font-semibold"
                 id={`product-gifts-${parentCartItemUuid}-heading`}
             >
                 <GiftIcon aria-hidden="true" className="text-text-less size-4 shrink-0" />
@@ -184,12 +184,12 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
                                         width={56}
                                     />
                                 </label>
-                                <div className="font-secondary min-w-0 text-sm">
+                                <div className="min-w-0 text-sm">
                                     <label
                                         data-tid={TIDs.pages_cart_gift_checkbox_label}
                                         htmlFor={checkboxId}
                                         className={twMergeCustom(
-                                            'wrap-break-words block w-fit max-w-full cursor-pointer font-semibold',
+                                            'wrap-break-words font-product-name block w-fit max-w-full cursor-pointer',
                                             isDisabled && 'cursor-no-drop opacity-50',
                                         )}
                                     >
@@ -250,7 +250,7 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
                                         </span>
                                     </div>
                                     {showUnitPrice && (
-                                        <div className="vl:col-start-3 vl:block font-secondary hidden whitespace-nowrap">
+                                        <div className="vl:col-start-3 vl:block hidden whitespace-nowrap">
                                             <span className="font-semibold">
                                                 {formatPrice(gift.giftPrice.priceWithVat)}
                                             </span>

@@ -38,7 +38,7 @@ export const BlogPreview: FC<BlogPreviewProps> = ({ blogArticles, blogName, blog
                         aria-label={t('Go to all articles page', { ns: 'accessibility' })}
                         className={twMergeCustom(
                             getLinkClassName({ variant: 'navigation', tone: 'inverted' }),
-                            'group font-secondary flex items-center gap-2 text-sm font-semibold tracking-wide',
+                            'group flex items-center gap-2 text-sm font-semibold tracking-wide',
                         )}
                         href={blogUrl}
                         type="blogCategory"

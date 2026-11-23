@@ -88,8 +88,8 @@ export const MobileSortingActions: FC<MobileSortingActionsProps> = ({
 
                         <span className="truncate text-left">
                             {/* On the narrowest screens the prefix would truncate the chosen option, the icon stands for it. */}
-                            <span className="max-xs:sr-only font-normal">{t('Sort')}:</span>{' '}
-                            <span className="font-bold">{selectedSortOptionShortLabel}</span>
+                            <span className="font-default max-xs:sr-only font-normal">{t('Sort')}:</span>{' '}
+                            <span>{selectedSortOptionShortLabel}</span>
                         </span>
                     </span>
 
@@ -149,7 +149,7 @@ export const MobileFilterAction: FC<MobileFilterActionProps> = ({
         >
             <FilterIcon aria-hidden="true" className="size-5 shrink-0" />
 
-            <span className="font-secondary text-sm font-semibold">{t('Filter')}</span>
+            <span className="text-sm">{t('Filter')}</span>
 
             <CountBadge aria-hidden="true" className="absolute -top-0.5 -right-0.5" count={activeFilterCount} />
         </Button>

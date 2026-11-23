@@ -171,7 +171,7 @@ export function MultiSelect<T extends string | number = string>({
                             </FieldFloatingLabel>
 
                             {selectedOptions.length > 0 && (
-                                <span className="font-secondary text-input-text-default font-semibold whitespace-nowrap">
+                                <span className="text-input-text-default whitespace-nowrap">
                                     {`${selectedOptions.length} selected`}
                                 </span>
                             )}

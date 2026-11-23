@@ -153,7 +153,7 @@ const StyleguideColorRoleTile: FC<StyleguideColorRoleTileProps> = ({ contrastRat
                 role.className,
             )}
         >
-            <span className="font-secondary text-4xl leading-tight font-bold">Aa</span>
+            <span className="font-heading font-secondary text-4xl leading-tight">Aa</span>
             {contrastRatio !== null && (
                 <span
                     className={twJoin(

@@ -63,7 +63,7 @@ export const NavigationMoreItem: FC<NavigationMoreItemProps> = ({
                 aria-controls={menuId}
                 aria-expanded={isOpened}
                 className={twMergeCustom(
-                    'rounded-detail font-secondary vl:text-base relative m-0 flex cursor-pointer items-center border-0 bg-transparent p-5 text-sm font-semibold whitespace-nowrap group-first-of-type:pl-0 group-last-of-type:pr-0',
+                    'rounded-detail font-ui vl:text-base relative m-0 flex cursor-pointer items-center border-0 bg-transparent p-5 text-sm whitespace-nowrap group-first-of-type:pl-0 group-last-of-type:pr-0',
                     getLinkClassName({ variant: 'navigation' }),
                     'text-header-foreground hover:text-header-hovered active:text-header-hovered group-hover:text-header-hovered',
                     // The main menu signals hover by color only, without an underline.

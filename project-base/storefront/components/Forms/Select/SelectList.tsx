@@ -149,7 +149,7 @@ export const SelectList = <T extends string | number | undefined | Record<any, a
         >
             <div
                 className={twJoin(
-                    'font-secondary hover:bg-fill-accent-less hover:text-input-text-hovered flex w-full cursor-pointer items-center justify-between gap-2 p-3',
+                    'hover:bg-fill-accent-less hover:text-input-text-hovered flex w-full cursor-pointer items-center justify-between gap-2 p-3',
                     option.value === activeOption?.value && 'text-input-text-active',
                     option.isDisabled && 'text-input-text-disabled',
                 )}
@@ -159,9 +159,7 @@ export const SelectList = <T extends string | number | undefined | Record<any, a
                 {renderOption ? renderOption(option) : option.label}
 
                 {option.count !== undefined && (
-                    <span className="font-secondary text-input-placeholder-default whitespace-nowrap">
-                        ({option.count})
-                    </span>
+                    <span className="text-input-placeholder-default whitespace-nowrap">({option.count})</span>
                 )}
 
                 {option.value === activeOption?.value && (
