@@ -60,7 +60,7 @@ class PersonalDataController extends AdminBaseController
                 $form->getData()['personalDataExportSiteContent'],
                 $domainId,
             );
-            $this->addSuccessFlash(t('Personal data site content updated successfully'));
+            $this->addSuccessFlash(t('Personal data page content updated successfully'));
         }
 
         return $this->render('@ShopsysAdministration/content/personalData/index.html.twig', [

@@ -175,9 +175,6 @@ msgstr ""
 msgid "Area"
 msgstr ""
 
-msgid "Article"
-msgstr ""
-
 msgid "Article is accessible via direct URL only, with noindex/nofollow."
 msgstr ""
 
@@ -191,9 +188,6 @@ msgid "Article is published but not visible on storefront (missing name or categ
 msgstr ""
 
 msgid "Article will be visible from %date%."
-msgstr ""
-
-msgid "Articles"
 msgstr ""
 
 msgid "Articles by this author"
@@ -496,9 +490,6 @@ msgstr ""
 msgid "Create new advertising"
 msgstr ""
 
-msgid "Create new article"
-msgstr ""
-
 msgid "Create new banner"
 msgstr ""
 
@@ -539,6 +530,9 @@ msgid "Create new item"
 msgstr ""
 
 msgid "Create new order status"
+msgstr ""
+
+msgid "Create new page"
 msgstr ""
 
 msgid "Create new parameter"
@@ -859,9 +853,6 @@ msgstr ""
 msgid "Editing administrator role group"
 msgstr ""
 
-msgid "Editing article"
-msgstr ""
-
 msgid "Editing blog article"
 msgstr ""
 
@@ -902,6 +893,9 @@ msgid "Editing gift voucher"
 msgstr ""
 
 msgid "Editing order - Nr. %number%"
+msgstr ""
+
+msgid "Editing page"
 msgstr ""
 
 msgid "Editing parameter of type color"
@@ -1390,9 +1384,6 @@ msgstr ""
 msgid "New administrator role group"
 msgstr ""
 
-msgid "New article"
-msgstr ""
-
 msgid "New blog article"
 msgstr ""
 
@@ -1433,6 +1424,9 @@ msgid "New gift voucher"
 msgstr ""
 
 msgid "New orders"
+msgstr ""
+
+msgid "New page"
 msgstr ""
 
 msgid "New parameter"
@@ -1478,9 +1472,6 @@ msgid "No URLs so far."
 msgstr ""
 
 msgid "No VAT rate found. You have to create some first."
-msgstr ""
-
-msgid "No articles found on this domain. You have to create some first."
 msgstr ""
 
 msgid "No blog articles found."
@@ -1553,6 +1544,9 @@ msgid "No order found."
 msgstr ""
 
 msgid "No orders status found."
+msgstr ""
+
+msgid "No pages found on this domain. You have to create some first."
 msgstr ""
 
 msgid "No parameters found. You have to create some first."
@@ -1712,6 +1706,15 @@ msgid "Overwrite"
 msgstr ""
 
 msgid "Packetery rejected the order"
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "Page [abbreviation]"
+msgstr "P"
+
+msgid "Pages"
 msgstr ""
 
 msgid "Paid"
@@ -2017,7 +2020,7 @@ msgstr ""
 msgid "SEO pages"
 msgstr ""
 
-msgid "SEO pages apply only to static storefront pages (e.g. cart, search or customer section). To set up SEO of a particular entity, e.g. an article, use the SEO settings in the administration of that entity. SEO pages also set the title, description and image shown when the page is shared on social networks. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\">SEO and Open Graph</a> is used."
+msgid "SEO pages apply only to static storefront pages (e.g. cart, search or customer section). To set up SEO of a particular entity, e.g. a content page, use the SEO settings in the administration of that entity. SEO pages also set the title, description and image shown when the page is shared on social networks. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\">SEO and Open Graph</a> is used."
 msgstr ""
 
 msgid "Sale including/excluding VAT"
@@ -2259,12 +2262,6 @@ msgstr ""
 
 msgid "Show more"
 msgstr ""
-
-msgid "Site"
-msgstr ""
-
-msgid "Site [abbreviation]"
-msgstr "S"
 
 msgid "Slider item"
 msgstr ""
@@ -2728,7 +2725,7 @@ msgstr ""
 msgid "You can drag additional content here."
 msgstr ""
 
-msgid "You can drag articles here."
+msgid "You can drag pages here."
 msgstr ""
 
 msgid "You can't delete yourself."
@@ -2747,9 +2744,6 @@ msgid "administrators"
 msgstr ""
 
 msgid "and %count% more"
-msgstr ""
-
-msgid "articles"
 msgstr ""
 
 msgid "at"
@@ -2816,6 +2810,9 @@ msgid "order statuses"
 msgstr ""
 
 msgid "orders"
+msgstr ""
+
+msgid "pages"
 msgstr ""
 
 msgid "parameter values"
