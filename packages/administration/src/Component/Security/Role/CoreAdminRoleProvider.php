@@ -127,7 +127,7 @@ class CoreAdminRoleProvider implements CoreRoleProviderInterface
             new Role(AdminRoleConstant::ROLE_BLOG_ARTICLE, t('Blog article'), [Permission::FULL]),
             new Role(AdminRoleConstant::ROLE_BLOG_ARTICLE_AUTHOR, t('Blog article author'), [Permission::FULL]),
             new Role(AdminRoleConstant::ROLE_NAVIGATION, t('Navigation'), [Permission::FULL]),
-            new Role(AdminRoleConstant::ROLE_NOTIFICATION_BAR, t('Notification bar'), [Permission::FULL]),
+            new Role(AdminRoleConstant::ROLE_NOTIFICATION_BAR, t('Notification bars'), [Permission::FULL]),
         ];
     }
 
@@ -178,7 +178,7 @@ class CoreAdminRoleProvider implements CoreRoleProviderInterface
             new Role(AdminRoleConstant::ROLE_SEO, t('SEO and Open Graph'), [Permission::EDIT]),
             new Role(AdminRoleConstant::ROLE_SEO_PAGES, t('SEO pages'), [Permission::FULL]),
             new Role(AdminRoleConstant::ROLE_ROBOTS, t('Robots.txt settings'), [Permission::EDIT]),
-            new Role(AdminRoleConstant::ROLE_HREFLANG, t('Alternate language settings'), [Permission::EDIT]),
+            new Role(AdminRoleConstant::ROLE_HREFLANG, t('Alternate languages'), [Permission::EDIT]),
             new Role(AdminRoleConstant::ROLE_CATEGORY_SEO, t('Categories extended SEO'), [Permission::FULL]),
             new Role(AdminRoleConstant::ROLE_FRIENDLY_URL, t('Unused friendly URLs'), [Permission::EDIT, Permission::DELETE]),
             new Role(AdminRoleConstant::ROLE_HEUREKA, t('Heureka setting'), [Permission::VIEW, Permission::EDIT]),

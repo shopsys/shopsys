@@ -38,8 +38,7 @@ class NotificationBarController extends AbstractCrudController
     public function configure(CrudConfig $config): void
     {
         $config
-            ->setMenuTitle(t('Notification bar'))
-            ->setMenuSection(SideMenuBuilder::ROOT_CMS, null, ['after' => SideMenuBuilder::AUTOCOMPLETE_SETTING])
+            ->setMenuSection(SideMenuBuilder::ROOT_CONTENT)
             ->setListDomainControl(CrudListDomainControl::SWITCHER)
             ->registerHandler(NotificationBarCrudHandler::class);
     }
