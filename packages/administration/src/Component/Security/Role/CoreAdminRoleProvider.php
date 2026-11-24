@@ -153,7 +153,7 @@ class CoreAdminRoleProvider implements CoreRoleProviderInterface
     protected function getContentRoles(): array
     {
         return [
-            new Role(AdminRoleConstant::ROLE_ARTICLE, t('Articles'), [Permission::FULL]),
+            new Role(AdminRoleConstant::ROLE_ARTICLE, t('Pages'), [Permission::FULL]),
             new Role(AdminRoleConstant::ROLE_BLOG_ARTICLE, t('Blog articles'), [Permission::FULL]),
             new Role(AdminRoleConstant::ROLE_BLOG_CATEGORY, t('Blog categories'), [Permission::FULL]),
             new Role(AdminRoleConstant::ROLE_BLOG_ARTICLE_AUTHOR, t('Blog article authors'), [Permission::FULL]),

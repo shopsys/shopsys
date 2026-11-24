@@ -184,9 +184,6 @@ msgstr "Naozaj?"
 msgid "Area"
 msgstr "Oblasť"
 
-msgid "Article"
-msgstr "Článok"
-
 msgid "Article is accessible via direct URL only, with noindex/nofollow."
 msgstr "Článok je prístupný iba cez priamy odkaz, s noindex/nofollow."
 
@@ -201,9 +198,6 @@ msgstr "Článok je publikovaný, ale nie je viditeľný na e-shope (chýba náz
 
 msgid "Article will be visible from %date%."
 msgstr "Článok bude viditeľný od %date%."
-
-msgid "Articles"
-msgstr "Články"
 
 msgid "Articles by this author"
 msgstr "Články tohto autora"
@@ -508,9 +502,6 @@ msgstr "Vytvoriť novú skupinu rolí administrátora"
 msgid "Create new advertising"
 msgstr "Vytvoriť novú reklamu"
 
-msgid "Create new article"
-msgstr "Vytvoriť nový článok"
-
 msgid "Create new banner"
 msgstr "Vytvoriť nový banner"
 
@@ -552,6 +543,9 @@ msgstr "Vytvoriť novú položku"
 
 msgid "Create new order status"
 msgstr "Vytvoriť nový stav objednávky"
+
+msgid "Create new page"
+msgstr "Vytvoriť novú stránku"
 
 msgid "Create new parameter"
 msgstr "Vytvoriť nový parameter"
@@ -871,9 +865,6 @@ msgstr "Upravovanie administrátora"
 msgid "Editing administrator role group"
 msgstr "Upravovanie skupiny rolí administrátora"
 
-msgid "Editing article"
-msgstr "Upravovanie článku"
-
 msgid "Editing blog article"
 msgstr "Upravovanie blogového článku"
 
@@ -915,6 +906,9 @@ msgstr "Editácia darčekového poukazu"
 
 msgid "Editing order - Nr. %number%"
 msgstr "Úprava objednávky - č. %number%"
+
+msgid "Editing page"
+msgstr "Upravovanie stránky"
 
 msgid "Editing parameter of type color"
 msgstr "Úprava parametra typu farba"
@@ -1408,9 +1402,6 @@ msgstr "Nový administrátor"
 msgid "New administrator role group"
 msgstr "Nová skupina rolí administrátora"
 
-msgid "New article"
-msgstr "Nový článok"
-
 msgid "New blog article"
 msgstr "Nový blogový článok"
 
@@ -1452,6 +1443,9 @@ msgstr "Nový darčekový poukaz"
 
 msgid "New orders"
 msgstr "Nové objednávky"
+
+msgid "New page"
+msgstr "Nová stránka"
 
 msgid "New parameter"
 msgstr "Nový parameter"
@@ -1497,9 +1491,6 @@ msgstr "Zatiaľ žiadne URL."
 
 msgid "No VAT rate found. You have to create some first."
 msgstr "Neboli nájdené žiadne DPH sadzby. Najskôr musíte nejaké vytvoriť."
-
-msgid "No articles found on this domain. You have to create some first."
-msgstr "Na tejto doméne neboli nájdené žiadne články. Najskôr musíte nejaké vytvoriť."
 
 msgid "No blog articles found."
 msgstr "Neboli nájdené žiadne články blogu."
@@ -1572,6 +1563,9 @@ msgstr "Nebola nájdená žiadna objednávka."
 
 msgid "No orders status found."
 msgstr "Nenájdený žiaden stav objednávky."
+
+msgid "No pages found on this domain. You have to create some first."
+msgstr "Na tejto doméne neboli nájdené žiadne stránky. Najskôr musíte nejakú vytvoriť."
 
 msgid "No parameters found. You have to create some first."
 msgstr "Neboli nájdené žiadne parametre. Najskôr musíte nejaké vytvoriť."
@@ -1731,6 +1725,15 @@ msgstr "Prepísať"
 
 msgid "Packetery rejected the order"
 msgstr "Packetery objednávku odmietla"
+
+msgid "Page"
+msgstr "Stránka"
+
+msgid "Page [abbreviation]"
+msgstr "S"
+
+msgid "Pages"
+msgstr "Stránky"
 
 msgid "Paid"
 msgstr "Zaplatené"
@@ -2050,8 +2053,8 @@ msgstr "SEO stránka"
 msgid "SEO pages"
 msgstr "SEO stránky"
 
-msgid "SEO pages apply only to static storefront pages (e.g. cart, search or customer section). To set up SEO of a particular entity, e.g. an article, use the SEO settings in the administration of that entity. SEO pages also set the title, description and image shown when the page is shared on social networks. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\">SEO and Open Graph</a> is used."
-msgstr "SEO stránky sa používajú len pre statické stránky storefrontu (napr. košík, vyhľadávanie alebo zákaznícka sekcia). Ak chcete nastaviť SEO konkrétnej entity, napr. článku, použite SEO nastavenia v administrácii danej entity. SEO stránky tiež určujú názov, popis a obrázok zobrazené pri zdieľaní stránky na sociálnych sieťach. Bez Open Graph obrázka sa použije logo firmy z <a href=\"%seoSettingsUrl%\">nastavenia SEO a Open Graph</a>."
+msgid "SEO pages apply only to static storefront pages (e.g. cart, search or customer section). To set up SEO of a particular entity, e.g. a content page, use the SEO settings in the administration of that entity. SEO pages also set the title, description and image shown when the page is shared on social networks. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\">SEO and Open Graph</a> is used."
+msgstr "SEO stránky sa používajú len pre statické stránky storefrontu (napr. košík, vyhľadávanie alebo zákaznícka sekcia). Ak chcete nastaviť SEO konkrétnej entity, napr. obsahovej stránky, použite SEO nastavenia v administrácii danej entity. SEO stránky tiež určujú názov, popis a obrázok zobrazené pri zdieľaní stránky na sociálnych sieťach. Bez Open Graph obrázka sa použije logo firmy z <a href=\"%seoSettingsUrl%\">nastavenia SEO a Open Graph</a>."
 
 msgid "Sale including/excluding VAT"
 msgstr "Predaj s/bez DPH"
@@ -2295,12 +2298,6 @@ msgstr "Zobraziť menej"
 
 msgid "Show more"
 msgstr "Zobraziť viac"
-
-msgid "Site"
-msgstr "Stránka"
-
-msgid "Site [abbreviation]"
-msgstr "S"
 
 msgid "Slider item"
 msgstr "Banner"
@@ -2767,8 +2764,8 @@ msgstr "Nastavenia môžete zmeniť <a href=\"%linkUrl%\">tu</a>."
 msgid "You can drag additional content here."
 msgstr "Môžete sem potiahnuť dodatočný obsah."
 
-msgid "You can drag articles here."
-msgstr "Môžete sem potiahnuť články."
+msgid "You can drag pages here."
+msgstr "Môžete sem potiahnuť stránky."
 
 msgid "You can't delete yourself."
 msgstr "Nemôžete odstrániť seba."
@@ -2799,9 +2796,6 @@ msgstr "niektorá zo skupín platí"
 
 msgid "any of the rules matches"
 msgstr "niektoré z pravidiel platí"
-
-msgid "articles"
-msgstr "článkov"
 
 msgid "at"
 msgstr "v"
@@ -2919,6 +2913,9 @@ msgstr "stavy objednávok"
 
 msgid "orders"
 msgstr "objednávky"
+
+msgid "pages"
+msgstr "stránok"
 
 msgid "parameter values"
 msgstr "hodnoty parametrov"
