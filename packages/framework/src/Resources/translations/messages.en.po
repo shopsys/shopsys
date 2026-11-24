@@ -76,6 +76,12 @@ msgstr ""
 msgid "<a href=\"%url%\">Domain \"%domainName%\" has no default warehouse.</a>"
 msgstr ""
 
+msgid "<a href=\"%url%\">No payment method is set for domain %domainName%.</a>"
+msgstr ""
+
+msgid "<a href=\"%url%\">No shipping method is set for domain %domainName%.</a>"
+msgstr ""
+
 msgid "<a href=\"%url%\">Phone prefixes are not configured for domain %domainName%.</a>"
 msgstr ""
 
@@ -86,9 +92,6 @@ msgid "<a href=\"%url%\">Product review policy article for domain %domainName% i
 msgstr ""
 
 msgid "<a href=\"%url%\">Public holidays for year %year% are not set.</a>"
-msgstr ""
-
-msgid "<a href=\"%url%\">Shipping or payment is not set for domain %domainName%.</a>"
 msgstr ""
 
 msgid "<a href=\"%url%\">Some required email templates are not fully set.</a>"
@@ -2641,6 +2644,9 @@ msgstr ""
 msgid "Payment method chosen"
 msgstr ""
 
+msgid "Payment methods"
+msgstr ""
+
 msgid "Payment not completed"
 msgstr ""
 
@@ -3355,6 +3361,9 @@ msgstr ""
 msgid "Shipping instructions"
 msgstr ""
 
+msgid "Shipping methods"
+msgstr ""
+
 msgid "Shipping of type Email cannot be created, exactly one must always exist."
 msgstr ""
 
@@ -3362,9 +3371,6 @@ msgid "Shipping of type Email cannot be deleted, exactly one must always exist."
 msgstr ""
 
 msgid "Shipping type cannot be changed from or to type Email, exactly one shipping of type Email must always exist."
-msgstr ""
-
-msgid "Shippings and payments"
 msgstr ""
 
 msgid "Short description"

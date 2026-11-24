@@ -93,26 +93,43 @@ class RequiredSettingExtension extends AbstractExtension
         $this->checkMandatoryArticlesExist();
         $this->checkAllSliderNumericValuesAreSet();
         $this->checkPublicHolidaysAreSet();
-        $this->checkPaymentsAndTransportsAreSet();
+        $this->checkTransportsAreSet();
+        $this->checkPaymentsAreSet();
     }
 
-    protected function checkPaymentsAndTransportsAreSet(): void
+    protected function checkTransportsAreSet(): void
     {
-        $domainIdsWithPayment = array_flip($this->paymentFacade->getDomainIdsWithAnyEnabledPayment());
         $domainIdsWithTransport = array_flip($this->transportFacade->getDomainIdsWithAnyEnabledTransport());
 
         foreach ($this->domain->getAdminEnabledDomainIds() as $domainId) {
-            if (isset($domainIdsWithPayment[$domainId], $domainIdsWithTransport[$domainId])) {
+            if (isset($domainIdsWithTransport[$domainId])) {
                 continue;
             }
 
-            $domainConfig = $this->domain->getDomainConfigById($domainId);
+            $this->addRequiredSettingsMessage(
+                t('<a href="%url%">No shipping method is set for domain %domainName%.</a>'),
+                [
+                    '%url%' => $this->generateUrlWithSelectedDomainTab('admin_transport_list', $domainId),
+                    '%domainName%' => $this->domain->getDomainConfigById($domainId)->getName(),
+                ],
+            );
+        }
+    }
+
+    protected function checkPaymentsAreSet(): void
+    {
+        $domainIdsWithPayment = array_flip($this->paymentFacade->getDomainIdsWithAnyEnabledPayment());
+
+        foreach ($this->domain->getAdminEnabledDomainIds() as $domainId) {
+            if (isset($domainIdsWithPayment[$domainId])) {
+                continue;
+            }
 
             $this->addRequiredSettingsMessage(
-                t('<a href="%url%">Shipping or payment is not set for domain %domainName%.</a>'),
+                t('<a href="%url%">No payment method is set for domain %domainName%.</a>'),
                 [
-                    '%url%' => $this->generateUrlWithSelectedDomainTab('admin_transportandpayment_list', $domainId),
-                    '%domainName%' => $domainConfig->getName(),
+                    '%url%' => $this->generateUrlWithSelectedDomainTab('admin_payment_list', $domainId),
+                    '%domainName%' => $this->domain->getDomainConfigById($domainId)->getName(),
                 ],
             );
         }
