@@ -51,7 +51,7 @@ class ProductReviewController extends AbstractCrudController
         $enabledDomainIds = $this->productReviewEnabledChecker->getEnabledDomainIds();
 
         $config
-            ->setMenuSection(SideMenuBuilder::ROOT_PRODUCT, null, ['after' => SideMenuBuilder::LIST_PRODUCT])
+            ->setMenuSection(SideMenuBuilder::ROOT_CATALOG, null, ['after' => SideMenuBuilder::LIST_PRODUCT])
             ->setListDomainControl(DomainControlType::FILTER, $enabledDomainIds)
             ->setCustomRoleSection(AdminRoleSectionsProvider::PRODUCTS_CATALOG)
             ->registerHandler(ProductReviewEditHandler::class)

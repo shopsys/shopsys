@@ -112,26 +112,14 @@ msgstr "Administrátor prihlásený"
 msgid "Administrator role group"
 msgstr "Skupina rolí administrátora"
 
-msgid "Administrator role groups"
-msgstr "Skupiny rolí administrátora"
-
 msgid "Administrators"
 msgstr "Administrátori"
-
-msgid "Administrators overview"
-msgstr "Prehľad administrátorov"
 
 msgid "Advanced search"
 msgstr "Pokročilé vyhľadávanie"
 
 msgid "Advert"
 msgstr "Reklama"
-
-msgid "Advertising"
-msgstr "Reklama"
-
-msgid "Advertising system"
-msgstr "Reklamný systém"
 
 msgid "Adverts"
 msgstr "Reklamy"
@@ -151,11 +139,8 @@ msgstr "Všetky stavy"
 msgid "Allowed extensions: %extensions%"
 msgstr "Povolené prípony: %extensions%"
 
-msgid "Alternate language"
-msgstr "Alternatívny jazyk"
-
-msgid "Alternate language settings"
-msgstr "Nastavenia alternatívnych jazykov"
+msgid "Alternate languages"
+msgstr "Alternatívne jazyky"
 
 msgid "Amount"
 msgstr "Suma"
@@ -223,9 +208,6 @@ msgstr "Články"
 msgid "Articles by this author"
 msgstr "Články tohto autora"
 
-msgid "Articles overview"
-msgstr "Prehľad článkov"
-
 msgid "Assigned stores"
 msgstr "Priradené predajne"
 
@@ -266,7 +248,7 @@ msgid "Basic price"
 msgstr "Základná cena"
 
 msgid "Bestsellers"
-msgstr "Najpredávanejšie"
+msgstr "Najpredávanejšie produkty"
 
 msgid "Bestsellers of the category"
 msgstr "Najpredávanejšie z kategórie"
@@ -309,9 +291,6 @@ msgstr "Kategória blogu je viditeľná na niektorých doménach"
 
 msgid "Brand"
 msgstr "Značka"
-
-msgid "Brand overview"
-msgstr "Prehľad značiek"
 
 msgid "Brands"
 msgstr "Značky"
@@ -388,6 +367,9 @@ msgstr "Mesto"
 msgid "Clean Storefront Query Cache"
 msgstr "Vymazať cache dotazov obchodu"
 
+msgid "Clean Storefront cache"
+msgstr "Vymazať Storefront cache"
+
 msgid "Clear"
 msgstr "Vymazať"
 
@@ -402,9 +384,6 @@ msgstr "Sviatok / interný deň"
 
 msgid "Closed days"
 msgstr "Sviatky a interné dni"
-
-msgid "Closing modules"
-msgstr "Zatvárací moduly"
 
 msgid "Code"
 msgstr "Kód"
@@ -439,17 +418,11 @@ msgstr "Položky reklamácie"
 msgid "Complaint statuses"
 msgstr "Stavy reklamácií"
 
-msgid "Complaint statuses overview"
-msgstr "Prehľad stavov reklamácií"
-
 msgid "Complaint was created manually without link to a particular order"
 msgstr "Reklamácia bola vytvorená manuálne bez prepojenia na konkrétnu objednávku"
 
 msgid "Complaints"
 msgstr "Reklamácie"
-
-msgid "Complaints overview"
-msgstr "Prehľad reklamácií"
 
 msgid "Confirm one-time passcode"
 msgstr "Potvrdiť jednorazový kód"
@@ -457,14 +430,8 @@ msgstr "Potvrdiť jednorazový kód"
 msgid "Contact"
 msgstr "Kontakt"
 
-msgid "Contact Form"
-msgstr "Kontaktný formulár"
-
 msgid "Contact form"
 msgstr "Kontaktný formulár"
-
-msgid "Contact form settings"
-msgstr "Nastavenia kontaktného formulára"
 
 msgid "Content Management"
 msgstr "Správa obsahu"
@@ -474,9 +441,6 @@ msgstr "Obsahové médiá"
 
 msgid "Content-Security-Policy header"
 msgstr "Content-Security-Policy hlavička"
-
-msgid "Content-Security-Policy header setting"
-msgstr "Nastavenie Content-Security-Policy hlavičky"
 
 msgid "Continues on failure"
 msgstr "Pokračuje pri chybe"
@@ -507,9 +471,6 @@ msgstr "Nepodarilo sa načítať dáta z Elasticsearch."
 
 msgid "Countries"
 msgstr "Krajiny"
-
-msgid "Countries overview"
-msgstr "Prehľad krajin"
 
 msgid "Country"
 msgstr "Krajina"
@@ -682,9 +643,6 @@ msgstr "Zákaznícki používatelia"
 msgid "Customers"
 msgstr "Zákazníci"
 
-msgid "Customers overview"
-msgstr "Prehľad zákazníkov"
-
 msgid "Dashboard"
 msgstr "Dashboard"
 
@@ -756,12 +714,6 @@ msgstr "Zľava"
 
 msgid "Discount against basic price"
 msgstr "Zľava voči základnej cene"
-
-msgid "Display personal information"
-msgstr "Zobrazenie osobných údajov"
-
-msgid "Display personal information settings"
-msgstr "Zobraziť nastavenia osobných údajov"
 
 msgid "Displaying"
 msgstr "Zobrazuje sa"
@@ -861,12 +813,6 @@ msgstr "E-mail"
 
 msgid "E-mail whitelist"
 msgstr "Whitelist e-mailových adres"
-
-msgid "E-mail whitelist settings"
-msgstr "Nastavenia bieleho zoznamu e-mailov"
-
-msgid "E-shop domains"
-msgstr "Domény e-shopu"
 
 msgid "E-shop identification"
 msgstr "Identifikácia e-shopu"
@@ -994,9 +940,6 @@ msgstr "E-mail"
 msgid "Email allowed recipients (whitelist)"
 msgstr "Povolení príjemcovia e-mailov (whitelist)"
 
-msgid "Email newsletter"
-msgstr "E-mailový newsletter"
-
 msgid "Email settings"
 msgstr "Nastavenia e-mailu"
 
@@ -1005,9 +948,6 @@ msgstr "E-mailová šablóna"
 
 msgid "Email templates"
 msgstr "E-mailové šablóny"
-
-msgid "Email templates settings"
-msgstr "Nastavenia e-mailových šablón"
 
 msgid "Emails are sent normally on this domain"
 msgstr "E-maily sa na tejto doméne odosielajú normálne"
@@ -1141,9 +1081,6 @@ msgstr "Značka"
 msgid "Flags"
 msgstr "Príznaky"
 
-msgid "Flags overview"
-msgstr "Prehľad značiek"
-
 msgid "Folder names separated by a slash must not be empty."
 msgstr "Názvy priečinkov oddelené lomkou nesmú byť prázdne."
 
@@ -1176,6 +1113,9 @@ msgstr "Budúcnosť"
 
 msgid "Generate"
 msgstr "Generovať"
+
+msgid "Generated batches"
+msgstr "Generované dávky"
 
 msgid "Gift plan"
 msgstr "Darčekový plán"
@@ -1216,8 +1156,8 @@ msgstr "GoPay API vrátilo chybu - prejdite do administrácie GoPay, vyhľadajte
 msgid "Granted"
 msgstr "Udelené"
 
-msgid "Heureka - Verified by Customer"
-msgstr "Heureka - Overenené zákazníkmi"
+msgid "Heureka"
+msgstr "Heureka"
 
 msgid "Heureka - Verified by Customer service does not support the language of this domain."
 msgstr "Služba Heureka - Overené zákazníkmi nepodporuje jazyk tejto domény."
@@ -1287,9 +1227,6 @@ msgstr "Dopytovaný produkt"
 
 msgid "Inquiries"
 msgstr "Dopyty"
-
-msgid "Inquiries overview"
-msgstr "Prehľad dopytov"
 
 msgid "Inquiry by"
 msgstr "Dopyt od"
@@ -1366,9 +1303,6 @@ msgstr "Odkaz na prehľad značiek"
 msgid "List"
 msgstr "Zoznam"
 
-msgid "List of language constants"
-msgstr "Zoznam jazykových konštant"
-
 msgid "Loading"
 msgstr "Načítava sa"
 
@@ -1429,9 +1363,6 @@ msgstr "Maximálna hmotnosť produktov"
 msgid "Measurement units"
 msgstr "Merné jednotky"
 
-msgid "Measurement units overview"
-msgstr "Prehľad Measurement units"
-
 msgid "Medium"
 msgstr "Stredné"
 
@@ -1446,6 +1377,9 @@ msgstr "Rôzne"
 
 msgid "Modifications"
 msgstr "Modifikácie"
+
+msgid "Modules"
+msgstr "Moduly"
 
 msgid "Monday"
 msgstr "Pondelok"
@@ -1566,6 +1500,9 @@ msgstr "Nový sklad"
 
 msgid "Newsletter"
 msgstr "Newsletter"
+
+msgid "Newsletter subscribers"
+msgstr "Odberatelia newslettera"
 
 msgid "No"
 msgstr "Nie"
@@ -1792,9 +1729,6 @@ msgstr "Stav objednávky ešte nebol zmenený!"
 msgid "Order statuses"
 msgstr "Stavy objednávok"
 
-msgid "Order statuses overview"
-msgstr "Prehľad stavov objednávok"
-
 msgid "Order submitted page setting"
 msgstr "Nastavenie stránky odoslanej objednávky"
 
@@ -1806,9 +1740,6 @@ msgstr "Objednávky"
 
 msgid "Orders & Customers"
 msgstr "Objednávky a zákazníci"
-
-msgid "Orders overview"
-msgstr "Prehľad objednávok"
 
 msgid "Orders sold"
 msgstr "Predaných objednávok"
@@ -1843,14 +1774,8 @@ msgstr "Skupiny parametrov"
 msgid "Parameter value of type color"
 msgstr "Hodnota parametra typu farba"
 
-msgid "Parameter values of type color"
-msgstr "Hodnoty parametra typu farba"
-
 msgid "Parameters"
 msgstr "Parametre"
-
-msgid "Parameters overview"
-msgstr "Prehľad parametrov"
 
 msgid "Parent folder"
 msgstr "Nadradený priečinok"
@@ -1885,6 +1810,9 @@ msgstr "Čaká na schválenie"
 msgid "Personal data access pages setting"
 msgstr "Nastavenie stránok pre prístup k osobným údajom"
 
+msgid "Personal data access"
+msgstr "Prístup k osobným údajom"
+
 msgid "Personal data saved."
 msgstr "Osobné údaje uložené."
 
@@ -1899,9 +1827,6 @@ msgstr "Telefón"
 
 msgid "Phone prefixes"
 msgstr "Telefónne predvoľby"
-
-msgid "Phone prefixes settings"
-msgstr "Nastavenia telefónnych predvolieb"
 
 msgid "Pin"
 msgstr "Pripnúť"
@@ -1951,9 +1876,6 @@ msgstr "Zásady ochrany osobných údajov"
 msgid "Privacy policy article setting"
 msgstr "Nastavenie článku o zásadách ochrany osobných údajov"
 
-msgid "Privacy policy settings"
-msgstr "Nastavenia zásad ochrany osobných údajov"
-
 msgid "Product"
 msgstr "Produkt"
 
@@ -1975,9 +1897,6 @@ msgstr "Zásady recenzií"
 msgid "Product review policy article setting"
 msgstr "Nastavenie článku so zásadami recenzií"
 
-msgid "Product review policy settings"
-msgstr "Nastavenie zásad recenzií"
-
 msgid "Product review policy settings modified."
 msgstr "Nastavenie zásad recenzií bolo uložené"
 
@@ -1993,17 +1912,11 @@ msgstr "Produkty"
 msgid "Products & Catalog"
 msgstr "Produkty a katalóg"
 
-msgid "Products overview"
-msgstr "Prehľad produktov"
-
 msgid "Promo code"
 msgstr "Promo kód"
 
 msgid "Promo codes"
 msgstr "Promo kódy"
-
-msgid "Promo codes - generated batches"
-msgstr "Zľavové kupóny - vygenerované dávky"
 
 msgid "Promoted categories"
 msgstr "Propagované kategórie"
@@ -2155,6 +2068,9 @@ msgstr "Nastavenia súboru Robots.txt"
 msgid "Role"
 msgstr "Rola"
 
+msgid "Role groups"
+msgstr "Skupiny práv"
+
 msgid "Running"
 msgstr "Prebieha"
 
@@ -2163,9 +2079,6 @@ msgstr "SEO a marketingové nástroje"
 
 msgid "SEO and Open Graph"
 msgstr "SEO a Open Graph"
-
-msgid "SEO and Open Graph settings"
-msgstr "Nastavenia SEO a Open Graph"
 
 msgid "SEO page"
 msgstr "SEO stránka"
@@ -2178,9 +2091,6 @@ msgstr "SEO stránky sa používajú len pre statické stránky storefrontu (nap
 
 msgid "Sale including/excluding VAT"
 msgstr "Predaj s/bez DPH"
-
-msgid "Sale including/excluding VAT settings"
-msgstr "Nastavenia predaja s/bez DPH"
 
 msgid "Sales representative"
 msgstr "Obchodný zástupca"
@@ -2485,9 +2395,6 @@ msgstr "Nedeľa"
 msgid "Super Administrator"
 msgstr "Super Administrator"
 
-msgid "Superadmin - URL addresses"
-msgstr "Superadmin - URL adresy"
-
 msgid "Superadmins have all permissions including changing system configuration and access to hidden administration sections."
 msgstr "Superadmini majú všetky povolenia vrátane zmeny systémovej konfigurácie a prístupu k skrytým sekciám administrácie."
 
@@ -2517,9 +2424,6 @@ msgstr "Telefón"
 
 msgid "Terms and conditions"
 msgstr "Obchodné podmienky"
-
-msgid "Terms and conditions settings"
-msgstr "Nastavenia Terms and conditions"
 
 msgid "Text"
 msgstr "Text"
@@ -2758,11 +2662,8 @@ msgstr "Neuplatnený"
 msgid "Unregistered"
 msgstr "Neregistrovaný"
 
-msgid "Unused friendly URL list"
-msgstr "Zoznam Unused friendly URL"
-
 msgid "Unused friendly URLs"
-msgstr "Zoznam nepoužívaných pekných URL"
+msgstr "Nepoužívané pekné URL"
 
 msgid "Upload files"
 msgstr "Nahrať súbory"
@@ -2794,8 +2695,8 @@ msgstr "Používateľ"
 msgid "User consent policy article setting"
 msgstr "Nastavenie článku o zásadách súhlasu používateľa"
 
-msgid "User consent policy settings"
-msgstr "Nastavenia User consent policy"
+msgid "User consent policy"
+msgstr "Správa osobných údajov"
 
 msgid "Using price calculation has been disabled, don't forget to edit all prices."
 msgstr "Prepočítavanie cien bolo zakázané, nezabudnite upravovať všetky ceny."
@@ -2863,17 +2764,11 @@ msgstr "Nastavenia skladov"
 msgid "Warehouses"
 msgstr "Sklady"
 
-msgid "Warehouses overview"
-msgstr "Prehľad skladov"
-
 msgid "Watchdog"
 msgstr "Watchdog"
 
 msgid "Watchdogs"
 msgstr "Strážne psy"
-
-msgid "Watchdogs overview"
-msgstr "Prehľad Watchdogs"
 
 msgid "We have nothing to show you at this url."
 msgstr "Na tejto URL adrese nemáme nič, čo by sme Vám ukázali."
@@ -2902,7 +2797,7 @@ msgstr "Žiadosť o odstúpenie"
 msgid "Withdrawal request saved."
 msgstr "Žiadosť o odstúpenie uložená."
 
-msgid "XML Feeds"
+msgid "XML feeds"
 msgstr "XML Feedy"
 
 msgid "Yes"

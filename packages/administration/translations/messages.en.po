@@ -112,25 +112,13 @@ msgstr ""
 msgid "Administrator role group"
 msgstr ""
 
-msgid "Administrator role groups"
-msgstr ""
-
 msgid "Administrators"
-msgstr ""
-
-msgid "Administrators overview"
 msgstr ""
 
 msgid "Advanced search"
 msgstr ""
 
 msgid "Advert"
-msgstr ""
-
-msgid "Advertising"
-msgstr ""
-
-msgid "Advertising system"
 msgstr ""
 
 msgid "Adverts"
@@ -151,10 +139,7 @@ msgstr ""
 msgid "Allowed extensions: %extensions%"
 msgstr ""
 
-msgid "Alternate language"
-msgstr ""
-
-msgid "Alternate language settings"
+msgid "Alternate languages"
 msgstr ""
 
 msgid "Amount"
@@ -221,9 +206,6 @@ msgid "Articles"
 msgstr ""
 
 msgid "Articles by this author"
-msgstr ""
-
-msgid "Articles overview"
 msgstr ""
 
 msgid "Assigned stores"
@@ -310,9 +292,6 @@ msgstr ""
 msgid "Brand"
 msgstr ""
 
-msgid "Brand overview"
-msgstr ""
-
 msgid "Brands"
 msgstr ""
 
@@ -388,6 +367,9 @@ msgstr ""
 msgid "Clean Storefront Query Cache"
 msgstr ""
 
+msgid "Clean Storefront cache"
+msgstr ""
+
 msgid "Clear"
 msgstr ""
 
@@ -401,9 +383,6 @@ msgid "Closed day"
 msgstr ""
 
 msgid "Closed days"
-msgstr ""
-
-msgid "Closing modules"
 msgstr ""
 
 msgid "Code"
@@ -439,16 +418,10 @@ msgstr ""
 msgid "Complaint statuses"
 msgstr ""
 
-msgid "Complaint statuses overview"
-msgstr ""
-
 msgid "Complaint was created manually without link to a particular order"
 msgstr ""
 
 msgid "Complaints"
-msgstr ""
-
-msgid "Complaints overview"
 msgstr ""
 
 msgid "Confirm one-time passcode"
@@ -457,13 +430,7 @@ msgstr ""
 msgid "Contact"
 msgstr ""
 
-msgid "Contact Form"
-msgstr ""
-
 msgid "Contact form"
-msgstr ""
-
-msgid "Contact form settings"
 msgstr ""
 
 msgid "Content Management"
@@ -473,9 +440,6 @@ msgid "Content media"
 msgstr ""
 
 msgid "Content-Security-Policy header"
-msgstr ""
-
-msgid "Content-Security-Policy header setting"
 msgstr ""
 
 msgid "Continues on failure"
@@ -506,9 +470,6 @@ msgid "Could not load Elasticsearch data."
 msgstr ""
 
 msgid "Countries"
-msgstr ""
-
-msgid "Countries overview"
 msgstr ""
 
 msgid "Country"
@@ -682,9 +643,6 @@ msgstr ""
 msgid "Customers"
 msgstr ""
 
-msgid "Customers overview"
-msgstr ""
-
 msgid "Dashboard"
 msgstr ""
 
@@ -755,12 +713,6 @@ msgid "Discount"
 msgstr ""
 
 msgid "Discount against basic price"
-msgstr ""
-
-msgid "Display personal information"
-msgstr ""
-
-msgid "Display personal information settings"
 msgstr ""
 
 msgid "Displaying"
@@ -860,12 +812,6 @@ msgid "E-mail"
 msgstr ""
 
 msgid "E-mail whitelist"
-msgstr ""
-
-msgid "E-mail whitelist settings"
-msgstr ""
-
-msgid "E-shop domains"
 msgstr ""
 
 msgid "E-shop identification"
@@ -994,9 +940,6 @@ msgstr ""
 msgid "Email allowed recipients (whitelist)"
 msgstr ""
 
-msgid "Email newsletter"
-msgstr ""
-
 msgid "Email settings"
 msgstr ""
 
@@ -1004,9 +947,6 @@ msgid "Email template"
 msgstr ""
 
 msgid "Email templates"
-msgstr ""
-
-msgid "Email templates settings"
 msgstr ""
 
 msgid "Emails are sent normally on this domain"
@@ -1141,9 +1081,6 @@ msgstr ""
 msgid "Flags"
 msgstr ""
 
-msgid "Flags overview"
-msgstr ""
-
 msgid "Folder names separated by a slash must not be empty."
 msgstr ""
 
@@ -1175,6 +1112,9 @@ msgid "Future"
 msgstr ""
 
 msgid "Generate"
+msgstr ""
+
+msgid "Generated batches"
 msgstr ""
 
 msgid "Gift plan"
@@ -1216,7 +1156,7 @@ msgstr ""
 msgid "Granted"
 msgstr ""
 
-msgid "Heureka - Verified by Customer"
+msgid "Heureka"
 msgstr ""
 
 msgid "Heureka - Verified by Customer service does not support the language of this domain."
@@ -1286,9 +1226,6 @@ msgid "Inquired product"
 msgstr ""
 
 msgid "Inquiries"
-msgstr ""
-
-msgid "Inquiries overview"
 msgstr ""
 
 msgid "Inquiry by"
@@ -1366,9 +1303,6 @@ msgstr ""
 msgid "List"
 msgstr ""
 
-msgid "List of language constants"
-msgstr ""
-
 msgid "Loading"
 msgstr ""
 
@@ -1429,9 +1363,6 @@ msgstr ""
 msgid "Measurement units"
 msgstr ""
 
-msgid "Measurement units overview"
-msgstr ""
-
 msgid "Medium"
 msgstr ""
 
@@ -1445,6 +1376,9 @@ msgid "Mixed"
 msgstr ""
 
 msgid "Modifications"
+msgstr ""
+
+msgid "Modules"
 msgstr ""
 
 msgid "Monday"
@@ -1565,6 +1499,9 @@ msgid "New warehouse"
 msgstr ""
 
 msgid "Newsletter"
+msgstr ""
+
+msgid "Newsletter subscribers"
 msgstr ""
 
 msgid "No"
@@ -1792,9 +1729,6 @@ msgstr "Order status is not changed yet!"
 msgid "Order statuses"
 msgstr ""
 
-msgid "Order statuses overview"
-msgstr ""
-
 msgid "Order submitted page setting"
 msgstr ""
 
@@ -1805,9 +1739,6 @@ msgid "Orders"
 msgstr ""
 
 msgid "Orders & Customers"
-msgstr ""
-
-msgid "Orders overview"
 msgstr ""
 
 msgid "Orders sold"
@@ -1843,13 +1774,7 @@ msgstr ""
 msgid "Parameter value of type color"
 msgstr ""
 
-msgid "Parameter values of type color"
-msgstr ""
-
 msgid "Parameters"
-msgstr ""
-
-msgid "Parameters overview"
 msgstr ""
 
 msgid "Parent folder"
@@ -1885,6 +1810,9 @@ msgstr ""
 msgid "Personal data access pages setting"
 msgstr ""
 
+msgid "Personal data access"
+msgstr ""
+
 msgid "Personal data saved."
 msgstr ""
 
@@ -1898,9 +1826,6 @@ msgid "Phone"
 msgstr ""
 
 msgid "Phone prefixes"
-msgstr ""
-
-msgid "Phone prefixes settings"
 msgstr ""
 
 msgid "Pin"
@@ -1951,9 +1876,6 @@ msgstr ""
 msgid "Privacy policy article setting"
 msgstr ""
 
-msgid "Privacy policy settings"
-msgstr ""
-
 msgid "Product"
 msgstr ""
 
@@ -1975,9 +1897,6 @@ msgstr ""
 msgid "Product review policy article setting"
 msgstr ""
 
-msgid "Product review policy settings"
-msgstr ""
-
 msgid "Product review policy settings modified."
 msgstr ""
 
@@ -1993,16 +1912,10 @@ msgstr ""
 msgid "Products & Catalog"
 msgstr ""
 
-msgid "Products overview"
-msgstr ""
-
 msgid "Promo code"
 msgstr ""
 
 msgid "Promo codes"
-msgstr ""
-
-msgid "Promo codes - generated batches"
 msgstr ""
 
 msgid "Promoted categories"
@@ -2155,6 +2068,9 @@ msgstr ""
 msgid "Role"
 msgstr ""
 
+msgid "Role groups"
+msgstr ""
+
 msgid "Running"
 msgstr ""
 
@@ -2162,9 +2078,6 @@ msgid "SEO & Marketing Tools"
 msgstr ""
 
 msgid "SEO and Open Graph"
-msgstr ""
-
-msgid "SEO and Open Graph settings"
 msgstr ""
 
 msgid "SEO page"
@@ -2177,9 +2090,6 @@ msgid "SEO pages apply only to static storefront pages (e.g. cart, search or cus
 msgstr ""
 
 msgid "Sale including/excluding VAT"
-msgstr ""
-
-msgid "Sale including/excluding VAT settings"
 msgstr ""
 
 msgid "Sales representative"
@@ -2485,9 +2395,6 @@ msgstr ""
 msgid "Super Administrator"
 msgstr ""
 
-msgid "Superadmin - URL addresses"
-msgstr ""
-
 msgid "Superadmins have all permissions including changing system configuration and access to hidden administration sections."
 msgstr ""
 
@@ -2516,9 +2423,6 @@ msgid "Telephone"
 msgstr ""
 
 msgid "Terms and conditions"
-msgstr ""
-
-msgid "Terms and conditions settings"
 msgstr ""
 
 msgid "Text"
@@ -2758,9 +2662,6 @@ msgstr ""
 msgid "Unregistered"
 msgstr ""
 
-msgid "Unused friendly URL list"
-msgstr ""
-
 msgid "Unused friendly URLs"
 msgstr ""
 
@@ -2794,7 +2695,7 @@ msgstr ""
 msgid "User consent policy article setting"
 msgstr ""
 
-msgid "User consent policy settings"
+msgid "User consent policy"
 msgstr ""
 
 msgid "Using price calculation has been disabled, don't forget to edit all prices."
@@ -2863,16 +2764,10 @@ msgstr ""
 msgid "Warehouses"
 msgstr ""
 
-msgid "Warehouses overview"
-msgstr ""
-
 msgid "Watchdog"
 msgstr ""
 
 msgid "Watchdogs"
-msgstr ""
-
-msgid "Watchdogs overview"
 msgstr ""
 
 msgid "We have nothing to show you at this url."
@@ -2902,7 +2797,7 @@ msgstr ""
 msgid "Withdrawal request saved."
 msgstr ""
 
-msgid "XML Feeds"
+msgid "XML feeds"
 msgstr ""
 
 msgid "Yes"

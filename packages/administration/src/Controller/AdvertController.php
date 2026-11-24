@@ -40,9 +40,7 @@ class AdvertController extends AbstractCrudController
     public function configure(CrudConfig $config): void
     {
         $config
-            ->setEntityNameSingular(t('Advertising'))
-            ->setEntityNamePlural(t('Advertising system'))
-            ->setMenuSection(SideMenuBuilder::ROOT_CMS, null, ['after' => SideMenuBuilder::LIST_ARTICLE])
+            ->setMenuSection(SideMenuBuilder::ROOT_CONTENT, null, ['after' => SideMenuBuilder::AUTOCOMPLETE_SETTING])
             ->setListDomainControl(DomainControlType::SWITCHER)
             ->registerHandler(AdvertCrudHandler::class);
     }
