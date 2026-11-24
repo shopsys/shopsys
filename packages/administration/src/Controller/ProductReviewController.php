@@ -19,7 +19,6 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Filter\ChoiceFilter;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\ProductFilter;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\TextFilter;
 use Shopsys\AdministrationBundle\Component\Datagrid\Search\Searchable;
-use Shopsys\AdministrationBundle\Component\Security\Role\AdminRoleSectionsProvider;
 use Shopsys\AdministrationBundle\Model\ProductReview\ProductReviewEditHandler;
 use Shopsys\FrameworkBundle\Component\Router\Security\Attribute\CsrfProtection;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanEdit;
@@ -53,7 +52,6 @@ class ProductReviewController extends AbstractCrudController
         $config
             ->setMenuSection(SideMenuBuilder::ROOT_CATALOG, null, ['after' => SideMenuBuilder::LIST_PRODUCT])
             ->setListDomainControl(DomainControlType::FILTER, $enabledDomainIds)
-            ->setCustomRoleSection(AdminRoleSectionsProvider::PRODUCTS_CATALOG)
             ->registerHandler(ProductReviewEditHandler::class)
             ->setTemplate(ActionType::EDIT, '@ShopsysAdministration/content/productReview/edit.html.twig')
             ->disable(!$this->productReviewEnabledChecker->isEnabledOnAnyDomain());

@@ -253,9 +253,6 @@ msgstr ""
 msgid "Bestsellers of the category"
 msgstr ""
 
-msgid "Bestselling products"
-msgstr ""
-
 msgid "Billing address"
 msgstr ""
 
@@ -316,13 +313,13 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
+msgid "Catalog"
+msgstr ""
+
 msgid "Catalog number"
 msgstr ""
 
 msgid "Categories"
-msgstr ""
-
-msgid "Categories extended SEO"
 msgstr ""
 
 msgid "Category"
@@ -394,6 +391,9 @@ msgstr ""
 msgid "Color parameter values"
 msgstr ""
 
+msgid "Communication"
+msgstr ""
+
 msgid "Company"
 msgstr ""
 
@@ -433,7 +433,7 @@ msgstr ""
 msgid "Contact form"
 msgstr ""
 
-msgid "Content Management"
+msgid "Content"
 msgstr ""
 
 msgid "Content media"
@@ -1039,9 +1039,6 @@ msgstr ""
 msgid "External transaction ID"
 msgstr ""
 
-msgid "Feeds"
-msgstr ""
-
 msgid "File"
 msgstr ""
 
@@ -1165,9 +1162,6 @@ msgstr ""
 msgid "Heureka agreement"
 msgstr ""
 
-msgid "Heureka setting"
-msgstr ""
-
 msgid "History"
 msgstr ""
 
@@ -1231,6 +1225,9 @@ msgstr ""
 msgid "Inquiry by"
 msgstr ""
 
+msgid "Integrations"
+msgstr ""
+
 msgid "Internal ID"
 msgstr ""
 
@@ -1285,10 +1282,7 @@ msgstr ""
 msgid "Last update"
 msgstr ""
 
-msgid "Legal & Compliance"
-msgstr ""
-
-msgid "Legal conditions article setting"
+msgid "Legal"
 msgstr ""
 
 msgid "Link"
@@ -1324,12 +1318,6 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
-msgid "Mail setting"
-msgstr ""
-
-msgid "Mail templates"
-msgstr ""
-
 msgid "Main URL can't be deleted"
 msgstr ""
 
@@ -1352,9 +1340,6 @@ msgid "Manage refund"
 msgstr ""
 
 msgid "Manual correction"
-msgstr ""
-
-msgid "Marketing & Promotions"
 msgstr ""
 
 msgid "Maximum weight of products"
@@ -1496,9 +1481,6 @@ msgid "New value"
 msgstr ""
 
 msgid "New warehouse"
-msgstr ""
-
-msgid "Newsletter"
 msgstr ""
 
 msgid "Newsletter subscribers"
@@ -1729,16 +1711,10 @@ msgstr "Order status is not changed yet!"
 msgid "Order statuses"
 msgstr ""
 
-msgid "Order submitted page setting"
-msgstr ""
-
 msgid "Ordering"
 msgstr ""
 
 msgid "Orders"
-msgstr ""
-
-msgid "Orders & Customers"
 msgstr ""
 
 msgid "Orders sold"
@@ -1807,9 +1783,6 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
-msgid "Personal data access pages setting"
-msgstr ""
-
 msgid "Personal data access"
 msgstr ""
 
@@ -1867,13 +1840,13 @@ msgstr ""
 msgid "Price lists"
 msgstr ""
 
+msgid "Prices and discounts"
+msgstr ""
+
 msgid "Pricing groups"
 msgstr ""
 
 msgid "Privacy policy"
-msgstr ""
-
-msgid "Privacy policy article setting"
 msgstr ""
 
 msgid "Product"
@@ -1894,9 +1867,6 @@ msgstr ""
 msgid "Product review policy"
 msgstr ""
 
-msgid "Product review policy article setting"
-msgstr ""
-
 msgid "Product review policy settings modified."
 msgstr ""
 
@@ -1907,9 +1877,6 @@ msgid "Product with X + Y free promotion"
 msgstr ""
 
 msgid "Products"
-msgstr ""
-
-msgid "Products & Catalog"
 msgstr ""
 
 msgid "Promo code"
@@ -2062,9 +2029,6 @@ msgstr ""
 msgid "Robots.txt"
 msgstr ""
 
-msgid "Robots.txt settings"
-msgstr ""
-
 msgid "Role"
 msgstr ""
 
@@ -2074,7 +2038,7 @@ msgstr ""
 msgid "Running"
 msgstr ""
 
-msgid "SEO & Marketing Tools"
+msgid "SEO"
 msgstr ""
 
 msgid "SEO and Open Graph"
@@ -2090,6 +2054,9 @@ msgid "SEO pages apply only to static storefront pages (e.g. cart, search or cus
 msgstr ""
 
 msgid "Sale including/excluding VAT"
+msgstr ""
+
+msgid "Sales"
 msgstr ""
 
 msgid "Sales representative"
@@ -2302,9 +2269,6 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-msgid "Settings & Configuration"
-msgstr ""
-
 msgid "Several changes"
 msgstr ""
 
@@ -2318,6 +2282,9 @@ msgid "Shipping methods"
 msgstr ""
 
 msgid "Shipping of type Email cannot be deleted, exactly one must always exist."
+msgstr ""
+
+msgid "Shipping, payments and stock"
 msgstr ""
 
 msgid "Show all customer orders"
@@ -2405,9 +2372,6 @@ msgid "Switch locale"
 msgstr ""
 
 msgid "System"
-msgstr ""
-
-msgid "System Tools"
 msgstr ""
 
 msgid "Tab content could not be loaded."
@@ -2548,12 +2512,6 @@ msgstr ""
 msgid "Toggle navigation"
 msgstr ""
 
-msgid "Top categories"
-msgstr ""
-
-msgid "Top products"
-msgstr ""
-
 msgid "Total"
 msgstr ""
 
@@ -2692,9 +2650,6 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-msgid "User consent policy article setting"
-msgstr ""
-
 msgid "User consent policy"
 msgstr ""
 
@@ -2727,9 +2682,6 @@ msgstr ""
 
 msgid "Variant [abbreviation]"
 msgstr "V"
-
-msgid "Vats"
-msgstr ""
 
 msgid "Verified purchase"
 msgstr ""
