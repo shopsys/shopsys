@@ -476,7 +476,7 @@ msgid "Please enter product list name"
 msgstr "Prosím, zadajte názov zoznamu produktov"
 
 msgid "Please enter promo code"
-msgstr "Prosím, zadajte promo kód"
+msgstr "Prosím, zadajte zľavový kupón"
 
 msgid "Please enter quantity"
 msgstr "Prosím, zadajte množstvo"
@@ -641,28 +641,28 @@ msgid "Product with entered catalog number already exists"
 msgstr "Produkt so zadaným katalógovým číslom už existuje"
 
 msgid "Promo code \"%invalidPromoCode%\" is not available for pricing group ID \"%pricingGroupId%\"."
-msgstr "Promo kód \"%invalidPromoCode%\" nie je dostupný pre cenovú skupinu s ID \"%pricingGroupId%\"."
+msgstr "Zľavový kupón \"%invalidPromoCode%\" nie je dostupný pre cenovú skupinu s ID \"%pricingGroupId%\"."
 
 msgid "Promo code \"%promoCode%\" is already applied."
-msgstr "Promo kód \"%promoCode%\" je už použitý."
+msgstr "Zľavový kupón \"%promoCode%\" je už použitý."
 
 msgid "Promo code \"%promoCode%\" is available for registered customer user only."
-msgstr "Promo kód \"%promoCode%\" je dostupný len pre registrovaných zákazníkov."
+msgstr "Zľavový kupón \"%promoCode%\" je dostupný len pre registrovaných zákazníkov."
 
 msgid "Promo code \"%promoCode%\" is no longer valid."
-msgstr "Promo kód \"%promoCode%\" už nie je platný."
+msgstr "Zľavový kupón \"%promoCode%\" už nie je platný."
 
 msgid "Promo code \"%promoCode%\" is not applicable with current cart total price."
-msgstr "Promo kód \"%promoCode%\" nie je použiteľný s aktuálnou celkovou cenou košíka."
+msgstr "Zľavový kupón \"%promoCode%\" nie je použiteľný s aktuálnou celkovou cenou košíka."
 
 msgid "Promo code \"%promoCode%\" is not needed because electronic gift vouchers in cart are delivered by email for free."
-msgstr "Promo kód \"%promoCode%\" nie je potrebný, elektronické darčekové poukazy v košíku sú doručované e-mailom zadarmo."
+msgstr "Zľavový kupón \"%promoCode%\" nie je potrebný, elektronické darčekové poukazy v košíku sú doručované e-mailom zadarmo."
 
 msgid "Promo code \"%promoCode%\" is not valid for any product in cart."
-msgstr "Promo kód \"%promoCode%\" nie je platný pre žiadny produkt v košíku."
+msgstr "Zľavový kupón \"%promoCode%\" nie je platný pre žiadny produkt v košíku."
 
 msgid "Promo code \"%promoCode%\" is not yet valid."
-msgstr "Promo kód \"%promoCode%\" ešte nie je platný."
+msgstr "Zľavový kupón \"%promoCode%\" ešte nie je platný."
 
 msgid "Quantity must be an integer"
 msgstr "Množstvo musí byť celé číslo"
@@ -695,7 +695,7 @@ msgid "Status name cannot be longer than {{ limit }} characters"
 msgstr "Názov stavu nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Store with this external ID already exists"
-msgstr "Obchod s týmto externým ID už existuje"
+msgstr "Predajňa s týmto externým ID už existuje"
 
 msgid "Street name cannot be longer than {{ limit }} characters"
 msgstr "Názov ulice nemôže byť dlhší ako {{ limit }} znakov"
@@ -761,7 +761,7 @@ msgid "Withdrawal deadline must be a positive number."
 msgstr "Lehota na odstúpenie od zmluvy musí byť kladné číslo."
 
 msgid "You entered same product twice. In list of bestsellers can be product only once. Please correct it and then save form again."
-msgstr "Zadali ste rovnaký produkt dvakrát. V zozname bestsellerov môže byť produkt len raz. Prosím, opravte to a potom znovu uložte formulár."
+msgstr "Zadali ste rovnaký produkt dvakrát. V zozname najpredávanejších produktov môže byť produkt len raz. Prosím, opravte to a potom znovu uložte formulár."
 
 msgid "You have to select any domain."
 msgstr "Musíte vybrať nejakú doménu."

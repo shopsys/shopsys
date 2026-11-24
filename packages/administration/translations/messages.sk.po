@@ -104,7 +104,7 @@ msgid "Administrator logged in"
 msgstr "Administrátor prihlásený"
 
 msgid "Administrator role group"
-msgstr "Skupina rolí administrátora"
+msgstr "Skupina práv administrátora"
 
 msgid "Administrators"
 msgstr "Administrátori"
@@ -239,7 +239,7 @@ msgid "Bestsellers of the category"
 msgstr "Najpredávanejšie z kategórie"
 
 msgid "Billing address"
-msgstr "Faktúračná adresa"
+msgstr "Fakturačná adresa"
 
 msgid "Billing details saved."
 msgstr "Fakturačné údaje uložené."
@@ -278,7 +278,7 @@ msgid "Brands"
 msgstr "Značky"
 
 msgid "Bulk creation of promo codes"
-msgstr "Hromadné vytváranie promo kódov"
+msgstr "Hromadné vytváranie zľavových kupónov"
 
 msgid "Bulk edit"
 msgstr "Hromadné upravovanie"
@@ -344,7 +344,7 @@ msgid "City"
 msgstr "Mesto"
 
 msgid "Clean Storefront Query Cache"
-msgstr "Vymazať cache dotazov obchodu"
+msgstr "Vymazať cache GraphQL dopytov storefrontu"
 
 msgid "Clean Storefront cache"
 msgstr "Vymazať Storefront cache"
@@ -422,7 +422,7 @@ msgid "Content media"
 msgstr "Obsahové médiá"
 
 msgid "Content-Security-Policy header"
-msgstr "Content-Security-Policy hlavička"
+msgstr "Hlavička Content-Security-Policy"
 
 msgid "Continues on failure"
 msgstr "Pokračuje pri chybe"
@@ -470,13 +470,13 @@ msgid "Create a strong new password to secure your account."
 msgstr "Vytvorte si nové, silné heslo pre váš účet."
 
 msgid "Create bulk promo codes"
-msgstr "Vytvoriť hromadné promo kódy"
+msgstr "Vytvoriť hromadné zľavové kupóny"
 
 msgid "Create currency"
 msgstr "Vytvoriť menu"
 
 msgid "Create flag"
-msgstr "Vytvoriť značku"
+msgstr "Vytvoriť príznak"
 
 msgid "Create gift voucher"
 msgstr "Vytvoriť darčekový poukaz"
@@ -485,7 +485,7 @@ msgid "Create new administrator"
 msgstr "Vytvoriť nového administrátora"
 
 msgid "Create new administrator role group"
-msgstr "Vytvoriť novú skupinu rolí administrátora"
+msgstr "Vytvoriť novú skupinu práv administrátora"
 
 msgid "Create new advertising"
 msgstr "Vytvoriť novú reklamu"
@@ -515,7 +515,7 @@ msgid "Create new customer"
 msgstr "Vytvoriť nového zákazníka"
 
 msgid "Create new customer user role group"
-msgstr "Vytvoriť novú skupinu rolí zákazníka"
+msgstr "Vytvoriť novú skupinu práv zákazníkov"
 
 msgid "Create new delivery address"
 msgstr "Vytvoriť novú dodaciu adresu"
@@ -566,7 +566,7 @@ msgid "Create pricing group"
 msgstr "Vytvoriť cenovú skupinu"
 
 msgid "Create promo code"
-msgstr "Vytvoriť promo kód"
+msgstr "Vytvoriť zľavový kupón"
 
 msgid "Create record"
 msgstr "Vytvoriť záznam"
@@ -611,10 +611,10 @@ msgid "Customer has no orders so far."
 msgstr "Zákazník zatiaľ nemá žiadne objednávky."
 
 msgid "Customer user role group"
-msgstr "Skupina rolí používateľa zákazníka"
+msgstr "Skupina práv zákazníkov"
 
 msgid "Customer user role groups"
-msgstr "Skupiny rolí zákaznických používateľov"
+msgstr "Skupiny práv zákazníkov"
 
 msgid "Customer users"
 msgstr "Zákaznícki používatelia"
@@ -623,7 +623,7 @@ msgid "Customers"
 msgstr "Zákazníci"
 
 msgid "Dashboard"
-msgstr "Dashboard"
+msgstr "Nástenka"
 
 msgid "Date"
 msgstr "Dátum"
@@ -713,7 +713,7 @@ msgid "Do you really want to delete this category?"
 msgstr "Naozaj chcete odstrániť túto kategóriu?"
 
 msgid "Do you really want to delete this file? It will be permanently deleted and unassigned from related records."
-msgstr "Naozaj chcete odstrániť tento súbor? Bude trvalo odstránený a odpojený od príbuzných záznamov."
+msgstr "Naozaj chcete odstrániť tento súbor? Bude trvalo odstránený a odpojený od súvisiacich záznamov."
 
 msgid "Do you really want to delete this item?"
 msgstr "Naozaj chcete odstrániť túto položku?"
@@ -752,7 +752,7 @@ msgid "Do you really want to remove this product list? Special prices for produc
 msgstr "Naozaj chcete odstrániť tento zoznam produktov? Špeciálne ceny pre produkty v tomto zozname budú odstránené."
 
 msgid "Do you really want to remove this store? This step is irreversible!"
-msgstr "Naozaj chcete odstrániť tento obchod? Tento krok je nezvratný!"
+msgstr "Naozaj chcete odstrániť túto predajňu? Tento krok je nezvratný!"
 
 msgid "Do you really want to send the order to Packetery again? Remove the cause of the rejection first, otherwise Packetery will reject it again."
 msgstr "Naozaj chcete objednávku znova odoslať do Packetery? Najskôr odstráňte príčinu odmietnutia, inak ju Packetery znova odmietne."
@@ -794,7 +794,7 @@ msgid "E-mail"
 msgstr "E-mail"
 
 msgid "E-mail whitelist"
-msgstr "Whitelist e-mailových adres"
+msgstr "Whitelist e-mailových adries"
 
 msgid "E-shop identification"
 msgstr "Identifikácia e-shopu"
@@ -851,7 +851,7 @@ msgid "Editing administrator"
 msgstr "Upravovanie administrátora"
 
 msgid "Editing administrator role group"
-msgstr "Upravovanie skupiny rolí administrátora"
+msgstr "Upravovanie skupiny práv administrátora"
 
 msgid "Editing blog article"
 msgstr "Upravovanie blogového článku"
@@ -872,7 +872,7 @@ msgid "Editing customer"
 msgstr "Úprava zákazníka"
 
 msgid "Editing customer user role group"
-msgstr "Úprava skupiny rolí zákazníckeho používateľa"
+msgstr "Úprava skupiny práv zákazníkov"
 
 msgid "Editing delivery address"
 msgstr "Úprava dodacej adresy"
@@ -884,7 +884,7 @@ msgid "Editing file"
 msgstr "Úprava súboru"
 
 msgid "Editing flag"
-msgstr "Úprava značky"
+msgstr "Úprava príznaku"
 
 msgid "Editing gift plan"
 msgstr "Úprava darčekového plánu"
@@ -908,10 +908,10 @@ msgid "Editing product"
 msgstr "Úprava produktu"
 
 msgid "Editing promo code"
-msgstr "Upraviť promo kód"
+msgstr "Úprava zľavového kupónu"
 
 msgid "Editing shipping"
-msgstr "Úprava doručovania"
+msgstr "Úprava dopravy"
 
 msgid "Editing warehouse"
 msgstr "Úprava skladu"
@@ -923,7 +923,7 @@ msgid "Email allowed recipients (whitelist)"
 msgstr "Povolení príjemcovia e-mailov (whitelist)"
 
 msgid "Email settings"
-msgstr "Nastavenia e-mailu"
+msgstr "Nastavenia e-mailov"
 
 msgid "Email template"
 msgstr "E-mailová šablóna"
@@ -986,7 +986,7 @@ msgid "Excl. VAT"
 msgstr "Bez DPH"
 
 msgid "Excluded stores"
-msgstr "Vylúčené obchody"
+msgstr "Vylúčené predajne"
 
 msgid "Expected delivery date"
 msgstr "Predpokladaný termín doručenia"
@@ -1052,7 +1052,7 @@ msgid "First name"
 msgstr "Krstné meno"
 
 msgid "Flag"
-msgstr "Značka"
+msgstr "Príznak"
 
 msgid "Flags"
 msgstr "Príznaky"
@@ -1070,7 +1070,7 @@ msgid "Free from order value"
 msgstr "Zadarmo od hodnoty objednávky"
 
 msgid "Free shipping and payment"
-msgstr "Bezplatná doprava a platba"
+msgstr "Doprava a platba zadarmo"
 
 msgid "Friday"
 msgstr "Piatok"
@@ -1085,7 +1085,7 @@ msgid "Generate"
 msgstr "Generovať"
 
 msgid "Generated batches"
-msgstr "Generované dávky"
+msgstr "Vygenerované dávky"
 
 msgid "Gift plan"
 msgstr "Darčekový plán"
@@ -1214,7 +1214,7 @@ msgid "It is not possible to update order and indentation of blog categories on 
 msgstr "Nie je možné aktualizovať poradie a odsadenie blog kategórií na konkrétnej záložke domény. Prosím, choďte do detailu kategórie alebo prehľadu blog kategórií pre všetky domény"
 
 msgid "It is possible to use this when creating a link: mark the text you want to create the link from with mouse and push the Link button (top right, interconnected staples icon). In the popup menu select the protocol &lt;different&gt; and insert the text \"%orderDetailUrlConstant%\" in the URL field (Including the braces)"
-msgstr "Lze použít pri vytvárení odkazu takto: myší označíte text, ze kterého chcete vytvorit odkaz, a klepnete na tlačítko Odkaz (vpravo nahore, ikonka propojených sponek). Ve vyskakovacím menu vyberete protokol &lt;jiný&gt; a do políčka URL vložíte text \"%orderDetailUrlConstant%\" (včetne složených závorek)."
+msgstr "Dá sa použiť pri vytváraní odkazu takto: myšou označíte text, z ktorého chcete vytvoriť odkaz, a kliknete na tlačidlo Odkaz (vpravo hore, ikona prepojených sponiek). Vo vyskakovacom menu vyberiete protokol &lt;iný&gt; a do poľa URL vložíte text \"%orderDetailUrlConstant%\" (vrátane zložených zátvoriek)."
 
 msgid "Item name"
 msgstr "Názov položky"
@@ -1337,7 +1337,7 @@ msgid "Modifications"
 msgstr "Modifikácie"
 
 msgid "Modules"
-msgstr "Moduly"
+msgstr "Zapínacie moduly"
 
 msgid "Monday"
 msgstr "Pondelok"
@@ -1379,7 +1379,7 @@ msgid "New administrator"
 msgstr "Nový administrátor"
 
 msgid "New administrator role group"
-msgstr "Nová skupina rolí administrátora"
+msgstr "Nová skupina práv administrátora"
 
 msgid "New blog article"
 msgstr "Nový blogový článok"
@@ -1400,7 +1400,7 @@ msgid "New customer"
 msgstr "Nový zákazník"
 
 msgid "New customer user role group"
-msgstr "Nová skupina rolí zákazníckeho používateľa"
+msgstr "Nová skupina práv zákazníkov"
 
 msgid "New customers"
 msgstr "Noví zákazníci"
@@ -1409,7 +1409,7 @@ msgid "New delivery address"
 msgstr "Nová dodacia adresa"
 
 msgid "New flag"
-msgstr "Nová značka"
+msgstr "Nový príznak"
 
 msgid "New folder"
 msgstr "Nový priečinok"
@@ -1439,7 +1439,7 @@ msgid "New product"
 msgstr "Nový produkt"
 
 msgid "New promo code"
-msgstr "Nový promo kód"
+msgstr "Nový zľavový kupón"
 
 msgid "New record"
 msgstr "Nový záznam"
@@ -1448,7 +1448,7 @@ msgid "New registered customers"
 msgstr "Novoregistrovaní zákazníci"
 
 msgid "New shipping"
-msgstr "Nová doručovacia metóda"
+msgstr "Nová doprava"
 
 msgid "New value"
 msgstr "Nová hodnota"
@@ -1484,7 +1484,7 @@ msgid "No complaint statuses found."
 msgstr "Nenájdené žiadne stavy reklamácií."
 
 msgid "No complaints found."
-msgstr "Neboli nájdené žiadne reklámacie."
+msgstr "Neboli nájdené žiadne reklamácie."
 
 msgid "No countries found. You have to create some first."
 msgstr "Neboli nájdené žiadne krajiny. Najskôr musíte nejaké vytvoriť."
@@ -1529,7 +1529,7 @@ msgid "No images have been uploaded for this review."
 msgstr "Neboli nahrané žiadne obrázky pre túto recenziu."
 
 msgid "No inquiries found."
-msgstr "Neboli nájdené žiadne poptávky."
+msgstr "Neboli nájdené žiadne dopyty."
 
 msgid "No items match the filter."
 msgstr "Filtru nezodpovedá žiadna položka."
@@ -1580,7 +1580,7 @@ msgid "No warehouse associated"
 msgstr "Žiadny sklad nie je priradený"
 
 msgid "No watchdog found."
-msgstr "Nebol nájdený žiadny watchdog."
+msgstr "Nebol nájdený žiadny strážny pes."
 
 msgid "No withdrawal request data."
 msgstr "Nie sú dostupné žiadne údaje žiadosti o odstúpenie."
@@ -1604,10 +1604,10 @@ msgid "Note saved."
 msgstr "Poznámka uložená."
 
 msgid "Notification bar"
-msgstr "Panel s upozorneniami"
+msgstr "Notifikačná lišta"
 
 msgid "Notification bars"
-msgstr "Panely s upozorneniami"
+msgstr "Notifikačné lišty"
 
 msgid "Number of selected products is not limited, however only %limit% will be displayed on frontend."
 msgstr "Počet vybraných produktov nie je obmedzený, avšak na frontende sa zobrazí iba %limit%."
@@ -1646,7 +1646,7 @@ msgid "Order URL address"
 msgstr "URL adresa objednávky"
 
 msgid "Order confirmation page"
-msgstr "Stránka potvrdenia objednávky"
+msgstr "Stránka s potvrdením objednávky"
 
 msgid "Order could not be sent to Packetery."
 msgstr "Objednávku sa nepodarilo odoslať do Packetery."
@@ -1775,7 +1775,7 @@ msgid "Personal information export"
 msgstr "Export osobných informácií"
 
 msgid "Personal information overview"
-msgstr "Prehľad osobných informácií"
+msgstr "Prehľad osobných údajov"
 
 msgid "Phone"
 msgstr "Telefón"
@@ -1787,7 +1787,7 @@ msgid "Pin"
 msgstr "Pripnúť"
 
 msgid "Please check the correctness of all data filled."
-msgstr "Prosím skontrolujte správnosť všetkých vyplnených údajov."
+msgstr "Prosím, skontrolujte správnosť všetkých vyplnených údajov."
 
 msgid "Please excuse this error, we are working on fixing it. If needed, contact us on e-mail or by phone."
 msgstr "Ospravedlňujeme sa za túto chybu, pracujeme na jej oprave. V prípade potreby nás kontaktujte e-mailom alebo telefonicky."
@@ -1859,10 +1859,10 @@ msgid "Products"
 msgstr "Produkty"
 
 msgid "Promo code"
-msgstr "Promo kód"
+msgstr "Zľavový kupón"
 
 msgid "Promo codes"
-msgstr "Promo kódy"
+msgstr "Zľavové kupóny"
 
 msgid "Promoted categories"
 msgstr "Propagované kategórie"
@@ -1931,7 +1931,7 @@ msgid "Refundable amount"
 msgstr "Refundovateľná čiastka"
 
 msgid "Refunded amount"
-msgstr "Refundovaná čiastka"
+msgstr "Vrátená suma"
 
 msgid "Refunded amount has been changed."
 msgstr "Refundovaná čiastka bola zmenená."
@@ -2066,7 +2066,7 @@ msgid "Saving..."
 msgstr "Ukladanie..."
 
 msgid "Scaled promo code"
-msgstr "Stupnicový promo kód"
+msgstr "Stupnicový zľavový kupón"
 
 msgid "Scan QR code"
 msgstr "Skenovať QR kód"
@@ -2300,16 +2300,16 @@ msgid "Stops on first failure"
 msgstr "Zastaví sa pri prvej chybe"
 
 msgid "Store"
-msgstr "Obchod"
+msgstr "Predajňa"
 
 msgid "Store <strong>{{ name }}</strong> was set as default."
-msgstr "Obchod <strong>{{ name }}</strong> bol nastavený ako predvolený."
+msgstr "Predajňa <strong>{{ name }}</strong> bola nastavená ako predvolená."
 
 msgid "Storefront URL:"
 msgstr "URL na storefrontu:"
 
 msgid "Stores"
-msgstr "Obchody"
+msgstr "Predajne"
 
 msgid "Street"
 msgstr "Ulica"
@@ -2327,7 +2327,7 @@ msgid "Sunday"
 msgstr "Nedeľa"
 
 msgid "Super Administrator"
-msgstr "Super Administrator"
+msgstr "Super administrátor"
 
 msgid "Superadmins have all permissions including changing system configuration and access to hidden administration sections."
 msgstr "Superadmini majú všetky povolenia vrátane zmeny systémovej konfigurácie a prístupu k skrytým sekciám administrácie."
@@ -2366,7 +2366,7 @@ msgid "The current list of URL addresses can be found in the project's repositor
 msgstr "Aktuálny zoznam URL adries sa nachádza v repozitári projektu v súbore \"storefront/config/routes.ts\"."
 
 msgid "The days are used to display proper stores opening hours, to calculate order withdrawal deadline, and to calculate the expected delivery date of shipping methods."
-msgstr "Tieto dni sa používajú na zobrazenie správnych otváracích hodín obchodov, na výpočet lehoty na odstúpenie od objednávky a na výpočet predpokladaného dátumu doručenia dopráv."
+msgstr "Tieto dni sa používajú na zobrazenie správnych otváracích hodín predajní, na výpočet lehoty na odstúpenie od objednávky a na výpočet predpokladaného dátumu doručenia dopráv."
 
 msgid "The name must not contain a backslash."
 msgstr "Názov nesmie obsahovať spätnú lomku."
@@ -2414,7 +2414,7 @@ msgid "This currency can't be deleted, it is set as default or is saved with ord
 msgstr "Táto mena nemôže byť odstránená, je nastavená ako predvolená alebo je uložená s objednávkou."
 
 msgid "This flag can not be deleted as it is used in definition of"
-msgstr "Táto značka nemôže byť odstránená, pretože sa používa v definícii"
+msgstr "Tento príznak nemôže byť odstránený, pretože sa používa v definícii"
 
 msgid "This flag cannot be deleted."
 msgstr "Tento príznak nie je možné odstrániť."
@@ -2426,7 +2426,7 @@ msgid "This folder is empty."
 msgstr "Tento priečinok je prázdny."
 
 msgid "This is the last customer user. It will remove all its related data. Do you really want to delete it ?"
-msgstr "Toto je posledný používateľ zákazníka. Odstráni to všetky súvisísie údaje. Naozaj to chcete odstrániť?"
+msgstr "Toto je posledný používateľ zákazníka. Odstráni to všetky súvisiace údaje. Naozaj to chcete odstrániť?"
 
 msgid "This phone number may not be valid. Please verify it."
 msgstr "Toto telefónne číslo nemusí byť platné. Prosím overte ho."
@@ -2441,7 +2441,7 @@ msgid "This status can't be deleted, because there is a functionality bounded to
 msgstr "Tento stav nemôže byť odstránený, pretože je naň naviazaná funkcionalita - určuje objednávky s požiadavkou na odstúpenie od zmluvy."
 
 msgid "This status can't be deleted. This is automatically assigned status to all new complaints."
-msgstr "Tento stav nemôže byť odstránený. Je automaticky priradený všetkým novým reklámáciám."
+msgstr "Tento stav nemôže byť odstránený. Je automaticky priradený všetkým novým reklamáciám."
 
 msgid "This status can't be deleted. This is automatically assigned status to all new orders."
 msgstr "Tento stav nemôže byť odstránený. Je automaticky priradený všetkým novým objednávkam."
@@ -2504,19 +2504,19 @@ msgid "Transfer"
 msgstr "Prenos"
 
 msgid "Transfer issues"
-msgstr "Problémy v prenosech"
+msgstr "Problémy v prenosoch"
 
 msgid "Transfer issues overview"
-msgstr "Prehľad Transfer issues"
+msgstr "Prehľad problémov v prenosoch"
 
 msgid "Transfers"
 msgstr "Transfery"
 
 msgid "Transport group"
-msgstr "Skupina dopravy"
+msgstr "Skupina dopráv"
 
 msgid "Transport groups"
-msgstr "Skupiny dopravy"
+msgstr "Skupiny dopráv"
 
 msgid "Try adjusting your search or filter to find what you’re looking for, or create a new one if needed."
 msgstr "Skúste upraviť svoje vyhľadávanie alebo filter, aby ste našli, čo hľadáte, alebo vytvorte nový záznam, ak je to potrebné."
@@ -2588,7 +2588,7 @@ msgid "Uploading \"%name%\" (%current% of %total%)…"
 msgstr "Nahrávam \"%name%\" (%current% z %total%)…"
 
 msgid "Upon inquiry"
-msgstr "Na dopytovanie"
+msgstr "Na dopyt"
 
 msgid "Upon inquiry [abbreviation]"
 msgstr "?"
@@ -2633,7 +2633,7 @@ msgid "Value"
 msgstr "Hodnota"
 
 msgid "Value of bought products after application of all discounts and promo codes without price of shipping and payment"
-msgstr "Hodnota kúpených produktov po aplikácii všetkých zľav a promo kódov bez ceny dopravy a platby"
+msgstr "Hodnota kúpených produktov po aplikácii všetkých zľav a zľavových kupónov bez ceny dopravy a platby"
 
 msgid "Variant"
 msgstr "Variant"
@@ -2675,7 +2675,7 @@ msgid "Warehouses"
 msgstr "Sklady"
 
 msgid "Watchdog"
-msgstr "Watchdog"
+msgstr "Strážny pes"
 
 msgid "Watchdogs"
 msgstr "Strážne psy"
@@ -2825,7 +2825,7 @@ msgid "products"
 msgstr "produkty"
 
 msgid "promo codes"
-msgstr "promo kódy"
+msgstr "zľavové kupóny"
 
 msgid "ready category seo mixes"
 msgstr "pripravené seo kombinácie kategórií"
@@ -2852,7 +2852,7 @@ msgid "use %keyTab% or %keyShiftTab%"
 msgstr "použite %keyTab% alebo %keyShiftTab%"
 
 msgid "watchdogs"
-msgstr "watchdogy"
+msgstr "strážne psy"
 
 msgid "with VAT"
 msgstr "s DPH"
