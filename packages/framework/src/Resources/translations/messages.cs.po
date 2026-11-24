@@ -76,6 +76,12 @@ msgstr "302 (Dočasné přesměrování)"
 msgid "<a href=\"%url%\">Domain \"%domainName%\" has no default warehouse.</a>"
 msgstr "<a href=\"%url%\">Doména \"%domainName%\" nemá výchozí sklad.</a>"
 
+msgid "<a href=\"%url%\">No payment method is set for domain %domainName%.</a>"
+msgstr "<a href=\"%url%\">Pro doménu %domainName% není nastavena žádná platba.</a>"
+
+msgid "<a href=\"%url%\">No shipping method is set for domain %domainName%.</a>"
+msgstr "<a href=\"%url%\">Pro doménu %domainName% není nastavena žádná doprava.</a>"
+
 msgid "<a href=\"%url%\">Phone prefixes are not configured for domain %domainName%.</a>"
 msgstr "<a href=\"%url%\">Telefonní předvolby nejsou nakonfigurovány pro doménu %domainName%.</a>"
 
@@ -87,9 +93,6 @@ msgstr "<a href=\"%url%\">Článek se zásadami recenzí pro doménu %domainName
 
 msgid "<a href=\"%url%\">Public holidays for year %year% are not set.</a>"
 msgstr "<a href=\"%url%\">Státní svátky pro rok %year% nejsou nastaveny.</a>"
-
-msgid "<a href=\"%url%\">Shipping or payment is not set for domain %domainName%.</a>"
-msgstr "<a href=\"%url%\">Doprava nebo platba nejsou nastaveny pro doménu %domainName%.</a>"
 
 msgid "<a href=\"%url%\">Some required email templates are not fully set.</a>"
 msgstr "<a href=\"%url%\">Některé povinné e-mailové šablony nejsou vyplněny.</a>"
@@ -2641,6 +2644,9 @@ msgstr "Platba byla provedena po splatnosti"
 msgid "Payment method chosen"
 msgstr "Platební metoda vybrána"
 
+msgid "Payment methods"
+msgstr "Způsoby platby"
+
 msgid "Payment not completed"
 msgstr "Platba nebyla provedena"
 
@@ -3355,6 +3361,9 @@ msgstr "Doprava <strong>{{ name }}</strong> byla smazána"
 msgid "Shipping instructions"
 msgstr "Pokyny k dopravě"
 
+msgid "Shipping methods"
+msgstr "Způsoby dopravy"
+
 msgid "Shipping of type Email cannot be created, exactly one must always exist."
 msgstr "Dopravu typu E-mail nelze vytvořit, vždy musí existovat právě jedna."
 
@@ -3363,9 +3372,6 @@ msgstr "Dopravu typu E-mail nelze smazat, vždy musí existovat právě jedna."
 
 msgid "Shipping type cannot be changed from or to type Email, exactly one shipping of type Email must always exist."
 msgstr "Typ dopravy nelze změnit z typu E-mail ani na typ E-mail, vždy musí existovat právě jedna doprava typu E-mail."
-
-msgid "Shippings and payments"
-msgstr "Dopravy a platby"
 
 msgid "Short description"
 msgstr "Krátký popis"
