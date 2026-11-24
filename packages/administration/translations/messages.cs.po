@@ -80,7 +80,7 @@ msgid "Add new customer user to %companyName%"
 msgstr "Přidat nový zákaznický účet do %companyName%"
 
 msgid "Add product"
-msgstr "Přidat zboží"
+msgstr "Přidat produkt"
 
 msgid "Add requirement"
 msgstr "Přidat podmínku"
@@ -233,10 +233,10 @@ msgid "Basic price"
 msgstr "Základní cena"
 
 msgid "Bestsellers"
-msgstr "Nejprodávanější zboží"
+msgstr "Nejprodávanější produkty"
 
 msgid "Bestsellers of the category"
-msgstr "Nejprodávanější zboží kategorie"
+msgstr "Nejprodávanější produkty kategorie"
 
 msgid "Billing address"
 msgstr "Fakturační adresa"
@@ -515,7 +515,7 @@ msgid "Create new customer"
 msgstr "Vytvořit nového zákazníka"
 
 msgid "Create new customer user role group"
-msgstr "Vytvořit novou skupinu uživatelských práv"
+msgstr "Vytvořit novou skupinu práv zákazníků"
 
 msgid "Create new delivery address"
 msgstr "Vytvořit novou adresu"
@@ -545,7 +545,7 @@ msgid "Create new price list"
 msgstr "Vytvořit nový ceník"
 
 msgid "Create new product"
-msgstr "Vytvořit nové zboží"
+msgstr "Vytvořit nový produkt"
 
 msgid "Create new sales representative"
 msgstr "Vytvořit nového obchodního zástupce"
@@ -713,7 +713,7 @@ msgid "Do you really want to delete this category?"
 msgstr "Opravdu chcete smazat tuto kategorii?"
 
 msgid "Do you really want to delete this file? It will be permanently deleted and unassigned from related records."
-msgstr "Opravdu chcete smazat tento soubor? Soubor bude nevratně odstraněn a odebrán z přiřažených záznamů."
+msgstr "Opravdu chcete smazat tento soubor? Soubor bude nevratně odstraněn a odebrán z přiřazených záznamů."
 
 msgid "Do you really want to delete this item?"
 msgstr "Opravdu chcete odstranit tuto položku?"
@@ -905,7 +905,7 @@ msgid "Editing payment"
 msgstr "Editace platby"
 
 msgid "Editing product"
-msgstr "Editace zboží"
+msgstr "Editace produktu"
 
 msgid "Editing promo code"
 msgstr "Editace slevového kupónu"
@@ -1439,7 +1439,7 @@ msgid "New price list <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was 
 msgstr "Byl vytvořen nový ceník <strong><a href=\"{{ url }}\">{{ name }}</a></strong>."
 
 msgid "New product"
-msgstr "Nové zboží"
+msgstr "Nový produkt"
 
 msgid "New promo code"
 msgstr "Nový slevový kupón"
@@ -1559,7 +1559,7 @@ msgid "No pricing groups found. You have to create some first."
 msgstr "Nebyly nalezeny žádné cenové skupiny. Nejprve musíte nějakou vytvořit."
 
 msgid "No product found."
-msgstr "Nebylo nalezeno žádné zboží."
+msgstr "Nebyl nalezen žádný produkt."
 
 msgid "No promo codes found. You have to create some first."
 msgstr "Nebyly nalezeny žádné slevové kupóny. Nejprve musíte nějaký vytvořit."
@@ -1835,13 +1835,13 @@ msgid "Privacy policy"
 msgstr "Zásady ochrany osobních údajů"
 
 msgid "Product"
-msgstr "Zboží"
+msgstr "Produkt"
 
 msgid "Product associated with this inquiry is no longer available in the catalog."
 msgstr "Produkt v této poptávce není již dostupný v katalogu."
 
 msgid "Product not in e-shop."
-msgstr "Zboží se nenachází v eshopu."
+msgstr "Produkt se nenachází v eshopu."
 
 msgid "Product review"
 msgstr "Recenze produktu"
@@ -1859,7 +1859,7 @@ msgid "Product with X + Y free promotion"
 msgstr "Produkt s akcí X + Y zdarma"
 
 msgid "Products"
-msgstr "Zboží"
+msgstr "Produkty"
 
 msgid "Promo code"
 msgstr "Slevový kupón"
@@ -2633,7 +2633,7 @@ msgid "Value"
 msgstr "Hodnota"
 
 msgid "Value of bought products after application of all discounts and promo codes without price of shipping and payment"
-msgstr "Hodnota nakoupených produktů po aplikaci všech slev a promo kódů bez ceny dopravy a platby"
+msgstr "Hodnota nakoupených produktů po aplikaci všech slev a slevových kupónů bez ceny dopravy a platby"
 
 msgid "Variant"
 msgstr "Varianta"
@@ -2732,10 +2732,10 @@ msgid "You can't delete yourself."
 msgstr "Nemůžete smazat sami sebe."
 
 msgid "You cannot choose product that is main variant"
-msgstr "Nelze vybrat zboží, které je hlavní variantou"
+msgstr "Nelze vybrat produkt, který je hlavní variantou"
 
 msgid "You cannot choose product that is variant"
-msgstr "Nelze vybrat zboží, které je variantou"
+msgstr "Nelze vybrat produkt, který je variantou"
 
 msgid "You have unsaved changes. Do you really want to close the editor without saving?"
 msgstr "Máte neuložené změny. Opravdu chcete zavřít editor bez uložení?"
@@ -2822,7 +2822,7 @@ msgid "parameters"
 msgstr "parametry"
 
 msgid "products"
-msgstr "zboží"
+msgstr "produktů"
 
 msgid "promo codes"
 msgstr "slevové kupóny"
