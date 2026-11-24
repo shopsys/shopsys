@@ -155,7 +155,7 @@ msgid "Name cannot be longer than {{ limit }} characters"
 msgstr "Název nesmí být delší než {{ limit }} znaků"
 
 msgid "Name for price comparison feeds cannot be longer than {{ limit }} characters"
-msgstr "Název pro zbožové srovnávače nemůže být delší než {{ limit }} znaků"
+msgstr "Název pro srovnávače produktů nemůže být delší než {{ limit }} znaků"
 
 msgid "Only regular spaces are allowed as whitespace characters."
 msgstr "Pouze běžné mezery jsou povoleny jako bílé znaky."
@@ -407,7 +407,7 @@ msgid "Please enter name"
 msgstr "Vyplňte prosím název"
 
 msgid "Please enter name for price comparison feeds."
-msgstr "Vyplňte prosím název pro zbožové srovnávače."
+msgstr "Vyplňte prosím název pro srovnávače produktů."
 
 msgid "Please enter name of advertisement area"
 msgstr "Zadejte prosím název reklamní plochy"
@@ -476,7 +476,7 @@ msgid "Please enter product list name"
 msgstr "Vyplňte prosím název ceníku"
 
 msgid "Please enter promo code"
-msgstr "Vyplňte prosím promo kód"
+msgstr "Vyplňte prosím slevový kupón"
 
 msgid "Please enter quantity"
 msgstr "Vyplňte prosím množství"
@@ -761,7 +761,7 @@ msgid "Withdrawal deadline must be a positive number."
 msgstr "Lhůta pro odstoupení musí být kladné číslo."
 
 msgid "You entered same product twice. In list of bestsellers can be product only once. Please correct it and then save form again."
-msgstr "Zadali jste duplicitní zboží. V seznamu nejprodávanějšího zboží musí být každé zboží jen jedenkrát. Prosím chybu opravte a poté znovu uložte."
+msgstr "Zadali jste duplicitní produkt. V seznamu nejprodávanějších produktů musí být každý produkt jen jedenkrát. Prosím chybu opravte a poté znovu uložte."
 
 msgid "You have to select any domain."
 msgstr "Musíte vybrat nějakou doménu."
