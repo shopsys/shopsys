@@ -3,12 +3,10 @@ import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
 import { IconButton } from 'components/Forms/Button/IconButton';
+import { FieldFloatingLabel } from 'components/Forms/Lib/FieldFloatingLabel';
 import {
     FIELD_HEIGHT_CLASS_NAME,
     FIELD_KEYBOARD_FOCUS_WITHIN_CLASS_NAME,
-    FIELD_LABEL_CLASS_NAME,
-    FIELD_LABEL_RAISED_CLASS_NAME,
-    FIELD_LABEL_RESTING_CLASS_NAME,
     FIELD_OPEN_CLASS_NAME,
     FIELD_VALUE_PADDING_CLASS_NAME,
     getFieldStateClassName,
@@ -116,6 +114,9 @@ export function MultiSelect<T extends string | number = string>({
         }
     };
 
+    const isLabelRaised =
+        isOpen || !!comboBoxConfig?.searchValue || !!comboBoxConfig?.placeholder || selectedOptions.length > 0;
+
     return (
         <div className={twMergeCustom('flex w-full flex-col gap-4', className)}>
             {!comboBoxConfig && tooltip && <div className="lg:text-md mr-4 flex items-center text-sm">{tooltip}</div>}
@@ -149,21 +150,9 @@ export function MultiSelect<T extends string | number = string>({
                                 onChange={(e) => handleSearchValueChange(e)}
                                 onClick={handleSearchInputClick}
                             />
-                            <span
-                                className={twJoin(
-                                    FIELD_LABEL_CLASS_NAME,
-                                    'font-secondary group-hover:text-input-placeholder-hovered',
-                                    isOpen ||
-                                        comboBoxConfig.searchValue ||
-                                        comboBoxConfig.placeholder ||
-                                        selectedOptions.length > 0
-                                        ? FIELD_LABEL_RAISED_CLASS_NAME
-                                        : twJoin(FIELD_LABEL_RESTING_CLASS_NAME, 'font-semibold'),
-                                )}
-                            >
+                            <FieldFloatingLabel isRaised={isLabelRaised} isRequired={isRequired}>
                                 {label}
-                                {isRequired && <span className="text-input-required-star ml-1">*</span>}
-                            </span>
+                            </FieldFloatingLabel>
                         </>
                     ) : (
                         <button
@@ -177,18 +166,9 @@ export function MultiSelect<T extends string | number = string>({
                             type="button"
                             onClick={() => setIsOpen((prev) => !prev)}
                         >
-                            <span
-                                className={twJoin(
-                                    FIELD_LABEL_CLASS_NAME,
-                                    'font-secondary group-hover:text-input-placeholder-hovered',
-                                    isOpen || selectedOptions.length > 0
-                                        ? FIELD_LABEL_RAISED_CLASS_NAME
-                                        : twJoin(FIELD_LABEL_RESTING_CLASS_NAME, 'font-semibold'),
-                                )}
-                            >
+                            <FieldFloatingLabel isRaised={isOpen || selectedOptions.length > 0} isRequired={isRequired}>
                                 {label}
-                                {isRequired && <span className="text-input-required-star ml-1">*</span>}
-                            </span>
+                            </FieldFloatingLabel>
 
                             {selectedOptions.length > 0 && (
                                 <span className="font-secondary text-input-text-default font-semibold whitespace-nowrap">
