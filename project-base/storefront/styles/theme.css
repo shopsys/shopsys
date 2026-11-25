@@ -493,6 +493,7 @@
     --color-footer-bg-dark: var(--color-background-brand-less);
     --color-footer-foreground: var(--color-text-default);
     --color-footer-surface: var(--color-background-default);
+    --color-footer-surface-hovered: var(--color-background-more);
     --color-footer-border: var(--color-border-less);
     --color-footer-icon: var(--color-icon-less);
     --color-footer-link: var(--color-link-default);
@@ -514,6 +515,7 @@
     --color-footer-background-order: var(--color-footer-background);
     --color-footer-foreground: var(--color-text-inverted);
     --color-footer-surface: var(--color-neutral-800);
+    --color-footer-surface-hovered: var(--color-neutral-700);
     --color-footer-border: var(--color-neutral-500);
     --color-footer-icon: var(--color-text-inverted);
     --color-footer-link: var(--color-link-inverted-default);
