@@ -130,7 +130,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                                 />
                             </div>
 
-                            <span className="font-product-name min-w-0 flex-1 text-sm group-focus-visible/product-link:underline">
+                            <span className="font-product-name min-w-0 flex-1 text-sm group-hover/product-link:underline group-focus-visible/product-link:underline">
                                 {product.fullName}
                             </span>
                         </ExtendedNextLink>
