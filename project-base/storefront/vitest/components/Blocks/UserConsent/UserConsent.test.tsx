@@ -35,13 +35,15 @@ vi.mock('next-translate/Trans', () => ({
     ),
 }));
 
-vi.mock('store/usePersistStore', () => ({
-    usePersistStore: (selector: any) =>
-        selector({
-            updateUserConsent: vi.fn(),
-            userConsent: null,
-        }),
-}));
+vi.mock('store/usePersistStore', () => {
+    const state = { updateUserConsent: vi.fn(), userConsent: null };
+    const store = { getState: () => state };
+
+    return {
+        usePersistStore: (selector: (storeState: typeof state) => unknown) => selector(state),
+        usePersistStoreApi: () => store,
+    };
+});
 
 vi.mock('utils/i18n/useTranslationWrapper', () => ({
     default: () => ({
