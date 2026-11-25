@@ -2,12 +2,10 @@ import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { IconButton } from 'components/Forms/Button/IconButton';
+import { FieldFloatingLabel } from 'components/Forms/Lib/FieldFloatingLabel';
 import {
     FIELD_HEIGHT_CLASS_NAME,
     FIELD_KEYBOARD_FOCUS_WITHIN_CLASS_NAME,
-    FIELD_LABEL_CLASS_NAME,
-    FIELD_LABEL_RAISED_CLASS_NAME,
-    FIELD_LABEL_RESTING_CLASS_NAME,
     FIELD_OPEN_CLASS_NAME,
     FIELD_VALUE_PADDING_CLASS_NAME,
     getFieldStateClassName,
@@ -140,6 +138,8 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
               )
         : options;
 
+    const isLabelRaised = isOpen || !!comboBoxConfig?.searchValue || !!activeOption || !!placeholder;
+
     return (
         <>
             <div className={twMergeCustom('relative w-full', className)} ref={wrapperRef}>
@@ -189,19 +189,9 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                             />
 
                             {label && (
-                                <span
-                                    className={twJoin(
-                                        FIELD_LABEL_CLASS_NAME,
-                                        'font-secondary group-hover:text-input-placeholder-hovered',
-                                        isOpen || comboBoxConfig.searchValue || activeOption || placeholder
-                                            ? FIELD_LABEL_RAISED_CLASS_NAME
-                                            : twJoin(FIELD_LABEL_RESTING_CLASS_NAME, 'font-semibold'),
-                                    )}
-                                >
+                                <FieldFloatingLabel isRaised={isLabelRaised} isRequired={isRequired}>
                                     {label}
-
-                                    {isRequired && <span className="text-input-required-star ml-1">*</span>}
-                                </span>
+                                </FieldFloatingLabel>
                             )}
 
                             {activeOption?.count !== undefined && (
@@ -237,19 +227,9 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                 )
                             ) : (
                                 <>
-                                    <span
-                                        className={twJoin(
-                                            FIELD_LABEL_CLASS_NAME,
-                                            'font-secondary group-hover:text-input-placeholder-hovered',
-                                            isOpen || activeOption
-                                                ? FIELD_LABEL_RAISED_CLASS_NAME
-                                                : twJoin(FIELD_LABEL_RESTING_CLASS_NAME, 'font-semibold'),
-                                        )}
-                                    >
+                                    <FieldFloatingLabel isRaised={isOpen || !!activeOption} isRequired={isRequired}>
                                         {label}
-
-                                        {isRequired && <span className="text-input-required-star ml-1">*</span>}
-                                    </span>
+                                    </FieldFloatingLabel>
 
                                     {activeOption?.label && (
                                         <span
