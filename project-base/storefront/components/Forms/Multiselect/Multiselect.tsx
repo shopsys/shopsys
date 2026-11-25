@@ -116,6 +116,9 @@ export function MultiSelect<T extends string | number = string>({
         }
     };
 
+    const isLabelRaised =
+        isOpen || !!comboBoxConfig?.searchValue || !!comboBoxConfig?.placeholder || selectedOptions.length > 0;
+
     return (
         <div className={twMergeCustom('flex w-full flex-col gap-4', className)}>
             {!comboBoxConfig && tooltip && <div className="mr-4 flex items-center text-sm lg:text-md">{tooltip}</div>}
@@ -153,12 +156,7 @@ export function MultiSelect<T extends string | number = string>({
                                 className={twJoin(
                                     FIELD_LABEL_CLASS_NAME,
                                     'group-hover:text-input-placeholder-hovered',
-                                    isOpen ||
-                                        comboBoxConfig.searchValue ||
-                                        comboBoxConfig.placeholder ||
-                                        selectedOptions.length > 0
-                                        ? FIELD_LABEL_RAISED_CLASS_NAME
-                                        : FIELD_LABEL_RESTING_CLASS_NAME,
+                                    isLabelRaised ? FIELD_LABEL_RAISED_CLASS_NAME : FIELD_LABEL_RESTING_CLASS_NAME,
                                 )}
                             >
                                 {label}

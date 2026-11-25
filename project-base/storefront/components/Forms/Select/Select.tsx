@@ -128,6 +128,8 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
               )
         : options;
 
+    const isLabelRaised = isOpen || !!comboBoxConfig?.searchValue || !!activeOption || !!placeholder;
+
     return (
         <>
             <div className={twMergeCustom('relative w-full', className)} ref={wrapperRef}>
@@ -185,9 +187,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                     className={twJoin(
                                         FIELD_LABEL_CLASS_NAME,
                                         'group-hover:text-input-placeholder-hovered',
-                                        isOpen || comboBoxConfig.searchValue || activeOption || placeholder
-                                            ? FIELD_LABEL_RAISED_CLASS_NAME
-                                            : FIELD_LABEL_RESTING_CLASS_NAME,
+                                        isLabelRaised ? FIELD_LABEL_RAISED_CLASS_NAME : FIELD_LABEL_RESTING_CLASS_NAME,
                                     )}
                                 >
                                     {label}
