@@ -2,7 +2,8 @@ import { BreadcrumbsMetadata } from 'components/Basic/Head/BreadcrumbsMetadata';
 import { SeoMeta } from 'components/Basic/Head/SeoMeta';
 import { Adverts } from 'components/Blocks/Adverts/Adverts';
 import { SkeletonManager } from 'components/Blocks/Skeleton/SkeletonManager';
-import { HEADER_THEME } from 'config/headerTheme';
+import { FOOTER_THEME, HEADER_THEME } from 'config/theme';
+import { TIDs } from 'cypress/tids';
 import { TypeBreadcrumbFragment } from 'graphql/requests/breadcrumbs/fragments/BreadcrumbFragment.generated';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
 import { useNavigationQuery } from 'graphql/requests/navigation/queries/NavigationQuery.generated';
@@ -155,6 +156,7 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
 
                 <header
                     data-header-theme={HEADER_THEME}
+                    data-tid={TIDs.site_header}
                     className="bg-header-background focus-visible:outline-hidden"
                     id="site-header"
                     inert={isOriginalHeaderHidden || undefined}
@@ -198,8 +200,10 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                 </main>
 
                 <footer
+                    data-footer-theme={FOOTER_THEME}
+                    data-tid={TIDs.site_footer}
                     aria-label={t('Site information and navigation', { ns: 'accessibility' })}
-                    className="mt-auto h-fit bg-secondary-50"
+                    className="mt-auto h-fit bg-footer-background text-footer-foreground"
                 >
                     <DeferredNewsletterForm />
 
