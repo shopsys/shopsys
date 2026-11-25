@@ -271,11 +271,18 @@ class ComplaintApiFacade
     {
         return [
             'code' => $complaintStatus->getCode(),
-            'type' => $complaintStatus->getStatusType() === ComplaintStatusTypeEnum::STATUS_TYPE_RESOLVED_CLAIMABLE_AGAIN
-                ? ComplaintStatusTypeEnum::STATUS_TYPE_RESOLVED
-                : $complaintStatus->getStatusType(),
+            'type' => $this->getApiStatusType($complaintStatus),
             'name' => $complaintStatus->getName($locale),
         ];
+    }
+
+    public function getApiStatusType(ComplaintStatus $complaintStatus): string
+    {
+        $type = $complaintStatus->getStatusType();
+
+        return $type === ComplaintStatusTypeEnum::STATUS_TYPE_RESOLVED_CLAIMABLE_AGAIN
+            ? ComplaintStatusTypeEnum::STATUS_TYPE_RESOLVED
+            : $type;
     }
 
     public function findByComplaintNumberAndCustomerUser(
