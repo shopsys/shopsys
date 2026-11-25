@@ -142,7 +142,7 @@ export const CopyTextBlock: FC<CopyTextBlockProps> = ({ textToCopy, onIgnore }) 
 
             <div className="flex items-center justify-between gap-2 px-3 pb-2">
                 <button
-                    className="text-text-secondary hover:text-text-default cursor-pointer text-xs underline"
+                    className="text-text-less hover:text-text-default cursor-pointer text-xs underline"
                     title={t('Ignore errors with identifier: {{ errorIdentifier }}', { errorIdentifier })}
                     type="button"
                     onClick={handleIgnore}

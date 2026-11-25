@@ -243,7 +243,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                                 {t('Total price')}
 
                                 <div className="flex flex-col items-end gap-2">
-                                    <strong className="text-price text-lg">
+                                    <strong className="text-price-default text-lg">
                                         {formatPrice(order.totalPrice.priceWithVat)}
                                     </strong>
 

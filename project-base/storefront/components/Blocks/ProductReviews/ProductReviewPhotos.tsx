@@ -83,7 +83,7 @@ export const ProductReviewPhotos: FC<ProductReviewPhotosProps> = ({
                             />
 
                             {isWithAdditionalImages && (
-                                <span className="bg-image-overlay absolute top-0 left-0 flex size-full items-center justify-center rounded-xl text-lg font-bold">
+                                <span className="bg-white-alpha-100 absolute top-0 left-0 flex size-full items-center justify-center rounded-xl text-lg font-bold">
                                     +{galleryAdditionalItemsCount}
                                 </span>
                             )}
