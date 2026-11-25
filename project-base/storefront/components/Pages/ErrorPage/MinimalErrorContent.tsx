@@ -66,7 +66,7 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
                                         'text-text-less font-mono text-xs break-all whitespace-pre-wrap',
                                     )}
                                 >
-                                    <p className="text-text-less text-xxs mb-2 font-semibold tracking-widest uppercase">
+                                    <p className="text-text-less mb-2 text-xs font-semibold tracking-widest uppercase">
                                         Debug information
                                     </p>
                                     {formattedError}
