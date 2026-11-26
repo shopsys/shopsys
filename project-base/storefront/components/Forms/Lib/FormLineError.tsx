@@ -20,6 +20,26 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id }) 
     const isSelect = inputType === 'select';
     const isDropzone = inputType === 'dropzone';
 
+    // a checkbox has no field to hold the icon, so the icon leads the message, which lines up with the label text
+    // (20px indicator + 8px gap) and keeps a small gap from the checkbox
+    if (isCheckbox) {
+        return (
+            <div className="mt-1 flex items-start gap-1.5 pl-7">
+                <WarningIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-text-error" />
+                {error.message !== undefined && (
+                    <span
+                        id={id}
+                        role="alert"
+                        className="font-secondary text-sm text-text-error"
+                        data-tid={TIDs.form_line_error}
+                    >
+                        {error.message}
+                    </span>
+                )}
+            </div>
+        );
+    }
+
     return (
         <div className="relative">
             <WarningIcon
@@ -29,7 +49,6 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id }) 
                     // Centred in the 56px field above the error.
                     isInputOrTextArea && '-top-9.5 right-3.5',
                     isInputPassword && '-top-9 right-12',
-                    isCheckbox && 'top-1/2 right-1 -translate-y-1/2',
                     isSelect && '-top-9 right-11 z-2',
                     isDropzone && 'top-1 right-0',
                 )}
@@ -38,7 +57,7 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id }) 
                 <span
                     id={id}
                     role="alert"
-                    className={twJoin('font-secondary text-sm text-text-error', isCheckbox && 'block pr-6')}
+                    className="font-secondary text-sm text-text-error"
                     data-tid={TIDs.form_line_error}
                 >
                     {error.message}
