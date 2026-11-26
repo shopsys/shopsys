@@ -42,6 +42,28 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
         );
     }
 
+    public function testRegisterClientRejectsTooManyRedirectUris(): void
+    {
+        $registrationFacade = $this->createRegistrationFacade();
+        $redirectUris = array_map(
+            static fn (int $port): string => sprintf('http://localhost:%d/callback', $port),
+            range(8000, 8000 + McpOAuthClientRegistrationData::REDIRECT_URIS_MAX_COUNT),
+        );
+
+        $this->expectException(InvalidArgumentException::class);
+        $registrationFacade->registerClient($redirectUris, 'Claude Code');
+    }
+
+    public function testRegisterClientRejectsOverlongRedirectUri(): void
+    {
+        $registrationFacade = $this->createRegistrationFacade();
+        $redirectUriPrefix = 'https://example.com/';
+        $overlongRedirectUri = $redirectUriPrefix . str_repeat('a', McpOAuthClientRegistrationData::REDIRECT_URI_MAX_LENGTH - strlen($redirectUriPrefix) + 1);
+
+        $this->expectException(InvalidArgumentException::class);
+        $registrationFacade->registerClient([$overlongRedirectUri], 'Claude Code');
+    }
+
     public function testRegisterClientAcceptsIpv6LoopbackRedirectUri(): void
     {
         $registrationFacade = $this->createRegistrationFacade();

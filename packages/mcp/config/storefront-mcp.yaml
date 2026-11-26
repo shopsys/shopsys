@@ -14,6 +14,10 @@ services:
             $cache: '@cache.mcp.sessions'
             $prefix: 'storefront_mcp_http_session'
 
+    Shopsys\McpBundle\Model\Storefront\OAuth\StorefrontMcpOAuthTokenRateLimiter:
+        arguments:
+            $oauthTokenRateLimiter: '@limiter.mcp_oauth_token'
+
     shopsys_mcp.storefront.server_builder:
         class: Mcp\Server\Builder
         factory: [Mcp\Server, builder]

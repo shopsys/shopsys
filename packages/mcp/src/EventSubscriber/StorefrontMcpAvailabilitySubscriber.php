@@ -38,7 +38,11 @@ class StorefrontMcpAvailabilitySubscriber implements EventSubscriberInterface
     {
         if (
             !$event->isMainRequest()
-            || $event->getRequest()->attributes->get('_route') !== McpRouteName::STOREFRONT_MCP_ENDPOINT
+            || !in_array($event->getRequest()->attributes->get('_route'), [
+                McpRouteName::STOREFRONT_MCP_ENDPOINT,
+                McpRouteName::STOREFRONT_MCP_OAUTH_REGISTER,
+                McpRouteName::STOREFRONT_MCP_OAUTH_TOKEN,
+            ], true)
             || $this->storefrontMcpSettingFacade->isEnabled($this->domain->getId())
         ) {
             return;

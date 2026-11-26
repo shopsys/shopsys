@@ -47,10 +47,7 @@ class CustomerUserMcpConnectionFacade
         return $issuedTokens;
     }
 
-    /**
-     * The refresh token is rotated, so a refresh token can be exchanged only once
-     */
-    public function refreshTokens(string $refreshToken, string $clientId): ?CustomerUserMcpIssuedTokens
+    public function findConnectionByRefreshToken(string $refreshToken, string $clientId): ?CustomerUserMcpConnection
     {
         $parsedToken = ExtendedClassNameResolver::resolve(McpBearerToken::class)::parseTokenString($refreshToken);
 
@@ -58,20 +55,27 @@ class CustomerUserMcpConnectionFacade
             return null;
         }
 
-        $now = $this->clock->now();
         $connection = $this->customerUserMcpConnectionRepository->findByRefreshTokenPublicId($parsedToken['publicTokenId']);
 
         if (
             $connection === null
             || $connection->getClientId() !== $clientId
-            || !$connection->isRefreshTokenValidAt($now)
+            || !$connection->isRefreshTokenValidAt($this->clock->now())
             || !hash_equals($connection->getRefreshTokenSecretHash(), $this->hashSecret($parsedToken['secret']))
             || !$this->isCustomerUserSecurityUnchangedSinceConnected($connection)
         ) {
             return null;
         }
 
-        [$tokens, $issuedTokens] = $this->generateTokens($now);
+        return $connection;
+    }
+
+    /**
+     * The refresh token is rotated too, so a refresh token can be exchanged only once
+     */
+    public function rotateTokens(CustomerUserMcpConnection $connection): CustomerUserMcpIssuedTokens
+    {
+        [$tokens, $issuedTokens] = $this->generateTokens($this->clock->now());
         $connection->rotateTokens($tokens);
         $this->em->flush();
 
