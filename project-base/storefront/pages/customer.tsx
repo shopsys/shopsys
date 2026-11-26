@@ -1,21 +1,25 @@
 import { CustomerLayout } from 'components/Layout/CustomerLayout';
 import { CustomerDashboard } from 'components/Pages/Customer/CustomerDashboard';
-import { useDomainConfig } from 'components/providers/DomainConfigProvider';
-import { TypeBreadcrumbFragment } from 'graphql/requests/breadcrumbs/fragments/BreadcrumbFragment.generated';
+import {
+    CurrentCustomerUserQueryDocument,
+    type TypeCurrentCustomerUserQuery,
+} from 'graphql/requests/customer/queries/CurrentCustomerUserQuery.generated';
 import { GtmPageType } from 'gtm/enums/GtmPageType';
 import { useGtmStaticPageReadyEvent } from 'gtm/factories/useGtmStaticPageReadyEvent';
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
+import { CustomerUserAreaEnum } from 'types/customer';
+import { createClient } from 'urql/createClient';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getServerSidePropsWrapper } from 'utils/serverSide/getServerSidePropsWrapper';
 import { initServerSideProps } from 'utils/serverSide/initServerSideProps';
-import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
+import { getInternationalizedStaticUrl } from 'utils/staticUrls/getInternationalizedStaticUrl';
+import { getCustomerDashboardPermissions } from 'utils/user/getCustomerDashboardPermissions';
+import { useCustomerBreadcrumbs } from 'utils/user/useCustomerBreadcrumbs';
 
 const CustomerPage: FC = () => {
     const { t } = useTranslation();
-    const { url } = useDomainConfig();
-    const [dashboardUrl] = getInternationalizedStaticUrls(['/customer'], url);
     const title = t('Account overview');
-    const breadcrumbs: TypeBreadcrumbFragment[] = [{ __typename: 'Link', name: title, slug: dashboardUrl }];
+    const breadcrumbs = useCustomerBreadcrumbs();
 
     const gtmStaticPageReadyEvent = useGtmStaticPageReadyEvent(GtmPageType.other, breadcrumbs);
     useGtmPageReadyEvent(gtmStaticPageReadyEvent);
@@ -28,16 +32,37 @@ const CustomerPage: FC = () => {
 };
 
 export const getServerSideProps = getServerSidePropsWrapper(
-    ({ redisClient, domainConfig, t }) =>
-        async (context) =>
-            initServerSideProps({
+    ({ redisClient, domainConfig, ssrExchange, t }) =>
+        async (context) => {
+            const client = createClient({ t, ssrExchange, domainConfig, redisClient, context });
+            const result = await initServerSideProps({
                 context,
                 authenticationConfig: { authenticationRequired: true },
                 currentCustomerUserPrefetchMode: 'full',
                 redisClient,
                 domainConfig,
-                t,
-            }),
+                client,
+                ssrExchange,
+            });
+
+            if ('props' in result && !(await result.props).isMaintenance) {
+                const customer = client.readQuery<TypeCurrentCustomerUserQuery>(CurrentCustomerUserQueryDocument, {})
+                    ?.data?.currentCustomerUser;
+                const isCompanyUser =
+                    domainConfig.type === CustomerUserAreaEnum.B2B &&
+                    customer?.__typename === 'CurrentCompanyCustomerUser';
+                if (customer && !getCustomerDashboardPermissions(customer.roles, isCompanyUser).canViewDashboard) {
+                    return {
+                        redirect: {
+                            destination: getInternationalizedStaticUrl('/customer/edit-profile', domainConfig.url),
+                            permanent: false,
+                        },
+                    };
+                }
+            }
+
+            return result;
+        },
 );
 
 export default CustomerPage;

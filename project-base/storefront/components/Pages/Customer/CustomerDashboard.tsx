@@ -29,15 +29,8 @@ import { useUserProfileSectionLabel } from 'utils/user/useUserProfileSectionLabe
 export const CustomerDashboard: FC<{ title: string }> = ({ title }) => {
     const { t } = useTranslation();
     const { url } = useDomainConfig();
-    const {
-        currentCustomerUserUuid,
-        canCreateOrder,
-        canViewCompanyOrders,
-        canCreateComplaint,
-        canViewCompanyComplaints,
-        canManageUsers,
-        canSeePrices,
-    } = useAuthorization();
+    const { currentCustomerUserUuid, canViewOrders, canViewComplaints, canManageUsers, canSeePrices } =
+        useAuthorization();
     const profileLabel = useUserProfileSectionLabel();
     const [ordersUrl, orderDetailUrl, complaintsUrl, complaintDetailUrl, profileUrl, usersUrl] =
         getInternationalizedStaticUrls(
@@ -51,8 +44,8 @@ export const CustomerDashboard: FC<{ title: string }> = ({ title }) => {
             ],
             url,
         );
-    const showOrders = !!currentCustomerUserUuid && (canCreateOrder || canViewCompanyOrders);
-    const showComplaints = !!currentCustomerUserUuid && (canCreateComplaint || canViewCompanyComplaints);
+    const showOrders = !!currentCustomerUserUuid && canViewOrders;
+    const showComplaints = !!currentCustomerUserUuid && canViewComplaints;
     const [{ data: ordersData, fetching: areOrdersFetching, error: ordersError }] = useDashboardOrdersQuery({
         pause: !showOrders,
         requestPolicy: 'cache-and-network',

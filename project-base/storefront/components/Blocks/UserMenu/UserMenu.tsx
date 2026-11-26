@@ -44,7 +44,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
     const contentRef = useRef<HTMLDivElement>(null);
     const closeUserMenu = onMenuClose ?? (() => setIsUserMenuOpen(false));
 
-    const { canManageUsers, canCreateOrder, canViewCompanyOrders, canCreateComplaint, canViewCompanyComplaints } =
+    const { currentCustomerUserUuid, canManageUsers, canViewDashboard, canViewOrders, canViewComplaints } =
         useAuthorization();
     const { url, domainId } = useDomainConfig();
     const isLoggingOut = useLogoutStore((s) => s.logoutDeadlineByDomain[domainId] !== undefined);
@@ -103,21 +103,23 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
 
             <nav aria-label={t('User account navigation', { ns: 'accessibility' })}>
                 <ul className="flex flex-col gap-2">
-                    <MenuIconicItemUserAuthenticatedContentListItem isActive={pathname === customerDashboardUrl}>
-                        <MenuIconicSubItemLink
-                            ariaLabel={t('Go to account overview', { ns: 'accessibility' })}
-                            href={customerDashboardUrl}
-                            isActive={pathname === customerDashboardUrl}
-                            tid={TIDs.user_menu_account_overview_link}
-                            type="customerDashboard"
-                            onClick={closeUserMenu}
-                        >
-                            <GridIcon className="size-6" />
-                            {t('Account overview')}
-                        </MenuIconicSubItemLink>
-                    </MenuIconicItemUserAuthenticatedContentListItem>
+                    {currentCustomerUserUuid && canViewDashboard && (
+                        <MenuIconicItemUserAuthenticatedContentListItem isActive={pathname === customerDashboardUrl}>
+                            <MenuIconicSubItemLink
+                                ariaLabel={t('Go to account overview', { ns: 'accessibility' })}
+                                href={customerDashboardUrl}
+                                isActive={pathname === customerDashboardUrl}
+                                tid={TIDs.user_menu_account_overview_link}
+                                type="customerDashboard"
+                                onClick={closeUserMenu}
+                            >
+                                <GridIcon className="size-6" />
+                                {t('Account overview')}
+                            </MenuIconicSubItemLink>
+                        </MenuIconicItemUserAuthenticatedContentListItem>
+                    )}
 
-                    {(canCreateOrder || canViewCompanyOrders) && (
+                    {canViewOrders && (
                         <MenuIconicItemUserAuthenticatedContentListItem isActive={pathname === customerOrdersUrl}>
                             <MenuIconicSubItemLink
                                 ariaLabel={t('Go to my orders page', { ns: 'accessibility' })}
@@ -133,7 +135,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
                         </MenuIconicItemUserAuthenticatedContentListItem>
                     )}
 
-                    {(canCreateComplaint || canViewCompanyComplaints) && (
+                    {canViewComplaints && (
                         <MenuIconicItemUserAuthenticatedContentListItem isActive={pathname === customerComplaintsUrl}>
                             <MenuIconicSubItemLink
                                 ariaLabel={t('Go to my complaints page', { ns: 'accessibility' })}
