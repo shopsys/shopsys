@@ -9,9 +9,13 @@ use Symfony\Component\HttpFoundation\RequestStack;
 
 final class FrontendApiContext extends AbstractContext
 {
+    /**
+     * @param string[] $pathKeywords first path segments (after an optional domain postfix) of endpoints that execute the Frontend API
+     */
     public function __construct(
         private readonly RequestStack $requestStack,
         private readonly ResolveContextHelper $resolveContextHelper,
+        private readonly array $pathKeywords,
     ) {
     }
 
@@ -21,7 +25,7 @@ final class FrontendApiContext extends AbstractContext
     #[Override]
     public function getDescription(): string
     {
-        return 'Matches requests to Frontend API endpoints (GraphQL)';
+        return 'Matches requests to Frontend API endpoints (GraphQL and other endpoints executing it, e.g. storefront MCP)';
     }
 
     /**
@@ -36,6 +40,12 @@ final class FrontendApiContext extends AbstractContext
             return false;
         }
 
-        return $this->resolveContextHelper->requestPathMatchesPattern('graphql', $request->getPathInfo());
+        foreach ($this->pathKeywords as $pathKeyword) {
+            if ($this->resolveContextHelper->requestPathMatchesPattern($pathKeyword, $request->getPathInfo())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

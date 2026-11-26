@@ -20,4 +20,5 @@ class McpRouteName
     public const string MCP_OAUTH_METADATA = 'mcp_oauth_metadata';
     public const string MCP_OAUTH_REGISTER = 'mcp_oauth_register';
     public const string MCP_OAUTH_TOKEN = 'mcp_oauth_token';
+    public const string STOREFRONT_MCP_ENDPOINT = 'storefront_mcp_endpoint';
 }

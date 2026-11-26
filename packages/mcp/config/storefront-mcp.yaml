@@ -1,0 +1,42 @@
+services:
+    _defaults:
+        autoconfigure: true
+        autowire: true
+        public: false
+
+    Shopsys\McpBundle\Component\Logger\StorefrontMcpSdkLogger:
+        arguments:
+            $logger: '@monolog.logger.mcp'
+
+    shopsys_mcp.storefront.session_store:
+        class: Mcp\Server\Session\Psr16SessionStore
+        arguments:
+            $cache: '@cache.mcp.sessions'
+            $prefix: 'storefront_mcp_http_session'
+
+    shopsys_mcp.storefront.server_builder:
+        class: Mcp\Server\Builder
+        factory: [Mcp\Server, builder]
+        calls:
+            - setServerInfo: ['shopsys-storefront', '%mcp.version%']
+            - setEventDispatcher: ['@event_dispatcher']
+            - setSession: ['@shopsys_mcp.storefront.session_store']
+            - setLogger: ['@Shopsys\McpBundle\Component\Logger\StorefrontMcpSdkLogger']
+
+    shopsys_mcp.storefront.server:
+        class: Mcp\Server
+        factory: ['@shopsys_mcp.storefront.server_builder', build]
+
+    # the second MCP server reuses the controller of symfony/mcp-bundle, which supports only one server per application
+    shopsys_mcp.storefront.server_controller:
+        class: Symfony\AI\McpBundle\Controller\McpController
+        public: true
+        arguments:
+            - '@shopsys_mcp.storefront.server'
+            - '@mcp.psr_http_factory'
+            - '@mcp.http_foundation_factory'
+            - '@mcp.psr17_factory'
+            - '@mcp.psr17_factory'
+            - '@mcp.middleware_factory'
+            - '@monolog.logger.mcp'
+        tags: ['controller.service_arguments']
