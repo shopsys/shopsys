@@ -105,7 +105,7 @@ export const MobileSortingActions: FC<MobileSortingActionsProps> = ({
                     ref={sortDropdownRef}
                     className={twJoin(
                         'divide-border-less rounded-input border-border-less bg-background-default absolute top-full left-0 mt-1 w-full flex-col divide-y overflow-hidden border shadow-lg',
-                        isSortMenuOpen ? 'flex' : 'hidden',
+                        isSortMenuOpen ? 'motion-safe:animate-dropdown-in flex' : 'hidden',
                     )}
                 >
                     <SortingBarOptions
