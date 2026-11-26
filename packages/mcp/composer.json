@@ -30,6 +30,7 @@
         "jms/translation-bundle": "^2.2.1",
         "shopsys/administration": "21.0.x-dev",
         "shopsys/framework": "21.0.x-dev",
+        "shopsys/frontend-api": "21.0.x-dev",
         "shopsys/mcp-attributes": "21.0.x-dev",
         "shopsys/migrations": "21.0.x-dev",
         "symfony/clock": "^7.4",
