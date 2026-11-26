@@ -102,11 +102,19 @@ class McpOAuthClientRegistrationFacade
             throw new InvalidArgumentException('At least one redirect URI is required.');
         }
 
+        if (count($redirectUris) > McpOAuthClientRegistrationData::REDIRECT_URIS_MAX_COUNT) {
+            throw new InvalidArgumentException(sprintf('At most %d redirect URIs are allowed.', McpOAuthClientRegistrationData::REDIRECT_URIS_MAX_COUNT));
+        }
+
         $normalizedRedirectUris = [];
 
         foreach ($redirectUris as $redirectUri) {
             if (!is_string($redirectUri) || $redirectUri === '') {
                 throw new InvalidArgumentException('Redirect URIs must be non-empty strings.');
+            }
+
+            if (strlen($redirectUri) > McpOAuthClientRegistrationData::REDIRECT_URI_MAX_LENGTH) {
+                throw new InvalidArgumentException(sprintf('Redirect URIs must not be longer than %d characters.', McpOAuthClientRegistrationData::REDIRECT_URI_MAX_LENGTH));
             }
 
             $redirectUriParts = parse_url($redirectUri);
