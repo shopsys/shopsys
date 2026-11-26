@@ -22,7 +22,7 @@ class McpOAuthAuthorizationCodeFacadeTest extends TestCase
 
         $authorizationCodeData = $authorizationCodeFacade->consumeAuthorizationCode($authorizationCode);
 
-        $this->assertSame(123, $authorizationCodeData['administrator_id']);
+        $this->assertSame(123, $authorizationCodeData['user_id']);
         $this->assertSame('oauth_client_id', $authorizationCodeData['client_id']);
         $this->assertNull($authorizationCodeFacade->consumeAuthorizationCode($authorizationCode));
     }
