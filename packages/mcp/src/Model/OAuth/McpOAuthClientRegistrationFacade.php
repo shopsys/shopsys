@@ -6,7 +6,6 @@ namespace Shopsys\McpBundle\Model\OAuth;
 
 use InvalidArgumentException;
 use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
-use Shopsys\McpBundle\Model\Administrator\McpToken\AdministratorMcpToken;
 use Symfony\Component\HttpFoundation\IpUtils;
 
 class McpOAuthClientRegistrationFacade
@@ -134,10 +133,14 @@ class McpOAuthClientRegistrationFacade
 
     protected function normalizeAndValidateClientName(?string $clientName): string
     {
-        $normalizedClientName = $clientName ?? self::DEFAULT_CLIENT_NAME;
+        $normalizedClientName = (string)preg_replace('/[\p{Cc}\p{Cf}]/u', '', $clientName ?? '');
 
-        if (mb_strlen($normalizedClientName) > AdministratorMcpToken::LABEL_MAX_LENGTH) {
-            return mb_substr($normalizedClientName, 0, AdministratorMcpToken::LABEL_MAX_LENGTH);
+        if ($normalizedClientName === '') {
+            return self::DEFAULT_CLIENT_NAME;
+        }
+
+        if (mb_strlen($normalizedClientName) > McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH) {
+            return mb_substr($normalizedClientName, 0, McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH);
         }
 
         return $normalizedClientName;
