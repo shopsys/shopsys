@@ -118,7 +118,7 @@ export const ProductReviewsSorting: FC<ProductReviewsSortingProps> = ({ activeOr
                     id={mobileMenuId}
                     className={twJoin(
                         'z-above divide-border-less rounded-control border-border-less bg-background-default absolute top-full right-0 left-0 mt-2 flex-col divide-y overflow-hidden border shadow-lg',
-                        isMobileMenuOpen ? 'flex' : 'hidden',
+                        isMobileMenuOpen ? 'motion-safe:animate-dropdown-in flex' : 'hidden',
                     )}
                 >
                     <legend className="sr-only">{t('Sort reviews')}</legend>

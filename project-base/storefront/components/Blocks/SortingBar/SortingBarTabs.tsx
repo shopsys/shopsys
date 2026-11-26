@@ -113,7 +113,7 @@ const SortingBarMoreOptions: FC<SortingBarMoreOptionsProps> = ({
                 id={listId}
                 className={twJoin(
                     'z-above rounded-input border-border-less bg-background-default absolute top-full left-0 mt-1 min-w-60 flex-col overflow-hidden border shadow-lg',
-                    isOpen ? 'flex' : 'hidden',
+                    isOpen ? 'motion-safe:animate-dropdown-in flex' : 'hidden',
                 )}
             >
                 <SortingBarOptions
