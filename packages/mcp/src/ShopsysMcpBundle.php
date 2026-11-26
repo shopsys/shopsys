@@ -14,6 +14,7 @@ use Shopsys\McpBundle\Component\Database\User\McpDatabaseUserFacade;
 use Shopsys\McpBundle\Component\Database\View\McpDatabaseViewsFacade;
 use Shopsys\McpBundle\Component\PostDeploy\Task\CheckMcpDatabaseRolePrivilegesTask;
 use Shopsys\McpBundle\Component\WriteTool\McpApprovableToolInterface;
+use Shopsys\McpBundle\DependencyInjection\StorefrontMcpFrontendApiContextCompilerPass;
 use Shopsys\McpBundle\Model\Administrator\McpToken\AdministratorMcpTokenFacade;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -97,6 +98,7 @@ TEXT;
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
         $container->import('../config/services.yaml');
+        $container->import('../config/storefront-mcp.yaml');
 
         $container->services()
             ->get(McpSessionSettingsMiddleware::class)
@@ -148,6 +150,8 @@ TEXT;
     public function build(ContainerBuilder $container): void
     {
         parent::build($container);
+
+        $container->addCompilerPass(new StorefrontMcpFrontendApiContextCompilerPass());
 
         $container->addCompilerPass(
             DoctrineOrmMappingsPass::createAttributeMappingDriver(
