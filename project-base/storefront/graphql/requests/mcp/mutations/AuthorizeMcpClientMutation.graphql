@@ -1,0 +1,3 @@
+mutation AuthorizeMcpClientMutation($input: AuthorizeMcpClientInput!) {
+    AuthorizeMcpClient(input: $input)
+}
