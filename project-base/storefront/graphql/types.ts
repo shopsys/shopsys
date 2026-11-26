@@ -278,6 +278,21 @@ export type TypeArticleSiteMainImageArgs = {
   type?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type TypeAuthorizeMcpClientInput = {
+  /** The client_id parameter of the authorization request */
+  clientId: Scalars['String']['input'];
+  /** The code_challenge parameter of the authorization request */
+  codeChallenge: Scalars['String']['input'];
+  /** The code_challenge_method parameter of the authorization request */
+  codeChallengeMethod: Scalars['String']['input'];
+  /** The redirect_uri parameter of the authorization request */
+  redirectUri: Scalars['String']['input'];
+  /** The response_type parameter of the authorization request */
+  responseType: Scalars['String']['input'];
+  /** The state parameter of the authorization request */
+  state?: InputMaybe<Scalars['String']['input']>;
+};
+
 /** Autocomplete favorites data structure */
 export type TypeAutocompleteFavorites = {
   __typename?: 'AutocompleteFavorites';
@@ -1721,6 +1736,14 @@ export type TypeMainVariantReviewsArgs = {
   orderingMode?: InputMaybe<TypeProductReviewOrderingModeEnum>;
 };
 
+export type TypeMcpClient = {
+  __typename?: 'McpClient';
+  /** Name of the AI agent as it introduced itself, it is not verified */
+  name: Scalars['String']['output'];
+  /** URI the customer is redirected to after granting or denying the access */
+  redirectUri: Scalars['String']['output'];
+};
+
 export type TypeMutation = {
   __typename?: 'Mutation';
   /** Add new customer user to customer */
@@ -1733,6 +1756,8 @@ export type TypeMutation = {
   AddToCart: TypeAddToCartResult;
   /** Apply a code as either a promo code or a gift voucher, whichever it matches */
   ApplyCodeToCart: TypeCart;
+  /** Grants the AI agent (MCP client) access to the logged-in customer's account and returns the URL the customer is redirected to */
+  AuthorizeMcpClient: Scalars['String']['output'];
   /** Changes customer user company data */
   ChangeCompanyData: TypeCurrentCustomerUser;
   /** Changes customer user password */
@@ -1838,6 +1863,11 @@ export type TypeMutationAddToCartArgs = {
 
 export type TypeMutationApplyCodeToCartArgs = {
   input: TypeApplyCodeToCartInput;
+};
+
+
+export type TypeMutationAuthorizeMcpClientArgs = {
+  input: TypeAuthorizeMcpClientInput;
 };
 
 
@@ -3505,6 +3535,8 @@ export type TypeQuery = {
   isCustomerUserRegistered: Scalars['Boolean']['output'];
   /** Returns last order of the user or null if no order was placed yet */
   lastOrder: Maybe<TypeOrder>;
+  /** Returns the AI agent (MCP client) that asks the logged-in customer for access, or null when the client or its redirect URI is unknown */
+  mcpClient: Maybe<TypeMcpClient>;
   /** Returns complete navigation menu */
   navigation: Array<TypeNavigationItem>;
   /** Returns a list of notifications supposed to be displayed on all pages */
@@ -3699,6 +3731,12 @@ export type TypeQueryFlagArgs = {
 
 export type TypeQueryIsCustomerUserRegisteredArgs = {
   email: Scalars['String']['input'];
+};
+
+
+export type TypeQueryMcpClientArgs = {
+  clientId: Scalars['String']['input'];
+  redirectUri: Scalars['String']['input'];
 };
 
 

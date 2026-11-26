@@ -69,6 +69,7 @@
     * [LoginResult](#loginresult)
     * [MainBlogCategoryData](#mainblogcategorydata)
     * [MainVariant](#mainvariant)
+    * [McpClient](#mcpclient)
     * [NavigationItem](#navigationitem)
     * [NavigationItemCategoriesByColumns](#navigationitemcategoriesbycolumns)
     * [NewsletterSubscriber](#newslettersubscriber)
@@ -145,6 +146,7 @@
     * [AddOrderItemsToCartInput](#addorderitemstocartinput)
     * [AddToCartInput](#addtocartinput)
     * [ApplyCodeToCartInput](#applycodetocartinput)
+    * [AuthorizeMcpClientInput](#authorizemcpclientinput)
     * [CartInput](#cartinput)
     * [ChangeCompanyDataInput](#changecompanydatainput)
     * [ChangePasswordInput](#changepasswordinput)
@@ -851,6 +853,25 @@ Returns last order of the user or null if no order was placed yet
 <tr>
 <td colspan="2" valign="top"><strong id="query.mainvariant">MainVariant</strong></td>
 <td valign="top"><a href="#mainvariant">MainVariant</a></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="query.mcpclient">mcpClient</strong></td>
+<td valign="top"><a href="#mcpclient">McpClient</a></td>
+<td>
+
+Returns the AI agent (MCP client) that asks the logged-in customer for access, or null when the client or its redirect URI is unknown
+
+</td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">clientId</td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">redirectUri</td>
+<td valign="top"><a href="#string">String</a>!</td>
 <td></td>
 </tr>
 <tr>
@@ -1618,6 +1639,20 @@ Apply a code as either a promo code or a gift voucher, whichever it matches
 <tr>
 <td colspan="2" align="right" valign="top">input</td>
 <td valign="top"><a href="#applycodetocartinput">ApplyCodeToCartInput</a>!</td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="mutation.authorizemcpclient">AuthorizeMcpClient</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Grants the AI agent (MCP client) access to the logged-in customer's account and returns the URL the customer is redirected to
+
+</td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">input</td>
+<td valign="top"><a href="#authorizemcpclientinput">AuthorizeMcpClientInput</a>!</td>
 <td></td>
 </tr>
 <tr>
@@ -7113,6 +7148,39 @@ Number of visible variants
 <td>
 
 Zbozi.cz category text assigned to the product main category
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### McpClient
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="mcpclient.name">name</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Name of the AI agent as it introduced itself, it is not verified
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="mcpclient.redirecturi">redirectUri</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+URI the customer is redirected to after granting or denying the access
 
 </td>
 </tr>
@@ -13369,6 +13437,74 @@ Cart identifier or null if customer is logged in
 <td>
 
 Discount coupon or gift voucher code to be applied
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### AuthorizeMcpClientInput
+
+<table>
+<thead>
+<tr>
+<th colspan="2" align="left">Field</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="authorizemcpclientinput.clientid">clientId</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+The client_id parameter of the authorization request
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="authorizemcpclientinput.codechallenge">codeChallenge</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+The code_challenge parameter of the authorization request
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="authorizemcpclientinput.codechallengemethod">codeChallengeMethod</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+The code_challenge_method parameter of the authorization request
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="authorizemcpclientinput.redirecturi">redirectUri</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+The redirect_uri parameter of the authorization request
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="authorizemcpclientinput.responsetype">responseType</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+The response_type parameter of the authorization request
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="authorizemcpclientinput.state">state</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The state parameter of the authorization request
 
 </td>
 </tr>

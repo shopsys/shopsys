@@ -9,3 +9,4 @@ Query:
         - 'ProductQuery'
         - 'SeoPageQuery'
         - 'RecommendationQueryDecorator'
+        - 'StorefrontMcpQueryDecorator'

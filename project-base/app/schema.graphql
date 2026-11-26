@@ -226,6 +226,21 @@ type ArticleSite implements Breadcrumb & Slug & NotBlogArticleInterface & Articl
   uuid: Uuid!
 }
 
+input AuthorizeMcpClientInput {
+  "The client_id parameter of the authorization request"
+  clientId: String!
+  "The code_challenge parameter of the authorization request"
+  codeChallenge: String!
+  "The code_challenge_method parameter of the authorization request"
+  codeChallengeMethod: String!
+  "The redirect_uri parameter of the authorization request"
+  redirectUri: String!
+  "The response_type parameter of the authorization request"
+  responseType: String!
+  "The state parameter of the authorization request"
+  state: String
+}
+
 "Autocomplete favorites data structure"
 type AutocompleteFavorites {
   "Favorite brands for autocomplete"
@@ -1489,6 +1504,13 @@ type MainVariant implements Product & Seo & Hreflang & Breadcrumb & Slug {
   zboziCategory: String
 }
 
+type McpClient {
+  "Name of the AI agent as it introduced itself, it is not verified"
+  name: String!
+  "URI the customer is redirected to after granting or denying the access"
+  redirectUri: String!
+}
+
 scalar Money
 
 type Mutation {
@@ -1502,6 +1524,8 @@ type Mutation {
   AddToCart(input: AddToCartInput!): AddToCartResult!
   "Apply a code as either a promo code or a gift voucher, whichever it matches"
   ApplyCodeToCart(input: ApplyCodeToCartInput!): Cart!
+  "Grants the AI agent (MCP client) access to the logged-in customer's account and returns the URL the customer is redirected to"
+  AuthorizeMcpClient(input: AuthorizeMcpClientInput!): String!
   "Changes customer user company data"
   ChangeCompanyData(input: ChangeCompanyDataInput!): CurrentCustomerUser!
   "Changes customer user password"
@@ -2931,6 +2955,8 @@ type Query {
   "Returns last order of the user or null if no order was placed yet"
   lastOrder: Order
   MainVariant: MainVariant
+  "Returns the AI agent (MCP client) that asks the logged-in customer for access, or null when the client or its redirect URI is unknown"
+  mcpClient(clientId: String!, redirectUri: String!): McpClient
   "Returns complete navigation menu"
   navigation: [NavigationItem!]!
   "Returns a list of notifications supposed to be displayed on all pages"

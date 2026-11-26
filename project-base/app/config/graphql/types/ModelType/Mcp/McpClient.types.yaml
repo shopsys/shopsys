@@ -1,0 +1,4 @@
+McpClient:
+    type: object
+    inherits:
+        - 'McpClientDecorator'
