@@ -11,4 +11,9 @@ describe('twMergeCustom', () => {
     test('keeps a radius of one side next to a theme radius token', () => {
         expect(twMergeCustom('rounded-input', 'rounded-b-none')).toBe('rounded-input rounded-b-none');
     });
+
+    test('lets a later heading class override an earlier one', () => {
+        expect(twMergeCustom('h4 contents', 'h5')).toBe('contents h5');
+        expect(twMergeCustom('h3 outline-hidden', 'h2')).toBe('outline-hidden h2');
+    });
 });

@@ -74,7 +74,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
             hideCloseButton={!onChooseAnotherVariant}
             ariaDescription={ariaDescription}
             className="vl:max-h-[85vh] max-h-[calc(100dvh-2rem)] overflow-hidden"
-            contentClassName="-mx-5 -mb-5 min-h-0 overflow-y-auto px-5 vl:m-0 vl:px-0 vl:pb-2"
+            contentClassName="-mx-6 -mb-6 min-h-0 overflow-y-auto px-6 vl:m-0 vl:px-0 vl:pb-2"
             title={t('Great choice! We have added your item to the cart')}
         >
             <VerticalStack gap={'xs'}>
@@ -194,7 +194,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                     />
                 </section>
 
-                <div className="vl:static vl:order-0 vl:mx-0 bg-background-default vl:px-0 vl:py-0 vl:shadow-none sticky bottom-0 z-10 order-last -mx-5 flex flex-col gap-3 px-5 pt-3 pb-5 shadow-[0_-4px_16px_rgba(0,0,0,0.1)] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="vl:static vl:order-0 vl:mx-0 bg-background-default vl:px-0 vl:py-0 vl:shadow-none sticky bottom-0 z-10 order-last -mx-6 flex flex-col gap-3 px-6 pt-3 pb-6 shadow-[0_-4px_16px_rgba(0,0,0,0.1)] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     {onChooseAnotherVariant ? (
                         <Button
                             className="w-full sm:w-auto"
