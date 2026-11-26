@@ -15,6 +15,7 @@ class McpRouteName
     public const string ADMIN_MCP_CHANGE_REQUEST_APPROVE = self::ADMIN_MCP_ROUTE_NAME_PREFIX . 'change_request_approve';
     public const string ADMIN_MCP_CHANGE_REQUEST_DISCARD = self::ADMIN_MCP_ROUTE_NAME_PREFIX . 'change_request_discard';
     public const string ADMIN_MCP_CHANGE_REQUEST_REFRESH = self::ADMIN_MCP_ROUTE_NAME_PREFIX . 'change_request_refresh';
+    public const string ADMIN_STOREFRONT_MCP_SETTING = 'admin_superadmin_storefront_mcp_setting';
     public const string MCP_ENDPOINT = '_mcp_endpoint';
     public const string MCP_OAUTH_METADATA = 'mcp_oauth_metadata';
     public const string MCP_OAUTH_REGISTER = 'mcp_oauth_register';

@@ -79,6 +79,9 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
+msgid "Customers can connect their AI assistants"
+msgstr ""
+
 msgid "Deny access"
 msgstr ""
 
@@ -124,6 +127,9 @@ msgstr ""
 msgid "Generated tokens are shown only once. Copy a new manual token immediately after generation."
 msgstr ""
 
+msgid "Integrations"
+msgstr ""
+
 msgid "Label"
 msgstr ""
 
@@ -131,6 +137,9 @@ msgid "Last used at"
 msgstr ""
 
 msgid "MCP change requests"
+msgstr ""
+
+msgid "MCP for customers"
 msgstr ""
 
 msgid "MCP server"
@@ -190,10 +199,16 @@ msgstr ""
 msgid "SEO title (%domainName%)"
 msgstr ""
 
+msgid "Save changes"
+msgstr ""
+
 msgid "Select Authenticate for the Shopsys MCP server."
 msgstr ""
 
 msgid "Settings"
+msgstr ""
+
+msgid "Settings modified."
 msgstr ""
 
 msgid "Show change"
