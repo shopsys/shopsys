@@ -105,6 +105,17 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
         }
     }, [activeSection]);
 
+    // keeps the button of each section, so the active one can be scrolled into the middle of the row
+    const setSectionButtonRef = (sectionId: string) => (element: HTMLButtonElement | null) => {
+        if (element) {
+            buttonRefs.current.set(sectionId, element);
+
+            return;
+        }
+
+        buttonRefs.current.delete(sectionId);
+    };
+
     return (
         <>
             <div aria-hidden="true" className="h-0" ref={sentinelRef} />
@@ -132,13 +143,7 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                                         {sections.map((section) => (
                                             <Tag
                                                 key={section.id}
-                                                buttonRef={(el) => {
-                                                    if (el) {
-                                                        buttonRefs.current.set(section.id, el);
-                                                    } else {
-                                                        buttonRefs.current.delete(section.id);
-                                                    }
-                                                }}
+                                                buttonRef={setSectionButtonRef(section.id)}
                                                 isActive={activeSection === section.id}
                                                 onClick={() => onSectionClick(section.id)}
                                                 className="shrink-0"
