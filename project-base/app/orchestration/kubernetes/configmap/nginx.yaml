@@ -178,11 +178,15 @@ data:
                 return 470; # send to @app
             }
 
+            location ~ ^/\.well-known/oauth-(?:authorization-server|protected-resource)/(?:[^/]+/)?customer-mcp$ {
+                return 470; # send to @app
+            }
+
             location ~ ^/mcp/oauth(?:/|$) {
                 return 470; # send to @app
             }
 
-            location ~ ^/(?:[^/]+/)?customer-mcp$ {
+            location ~ ^/(?:[^/]+/)?customer-mcp(?:/register|/token)?$ {
                 return 470; # send to @app
             }
 

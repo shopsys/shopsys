@@ -10,6 +10,7 @@ use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrontendApiBundle\Model\User\FrontendApiUserFactory;
 use Shopsys\McpBundle\Component\Routing\McpRouteName;
 use Shopsys\McpBundle\Model\Customer\McpConnection\CustomerUserMcpConnectionFacade;
+use Shopsys\McpBundle\Model\Storefront\StorefrontMcpUrlProvider;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,6 +31,7 @@ class CustomerUserMcpTokenAuthenticator extends AbstractAuthenticator implements
         protected readonly CustomerUserMcpConnectionFacade $customerUserMcpConnectionFacade,
         protected readonly FrontendApiUserFactory $frontendApiUserFactory,
         protected readonly Domain $domain,
+        protected readonly StorefrontMcpUrlProvider $storefrontMcpUrlProvider,
     ) {
     }
 
@@ -98,7 +100,12 @@ class CustomerUserMcpTokenAuthenticator extends AbstractAuthenticator implements
                 ],
             ],
             Response::HTTP_UNAUTHORIZED,
-            ['WWW-Authenticate' => 'Bearer'],
+            [
+                'WWW-Authenticate' => sprintf(
+                    'Bearer resource_metadata="%s"',
+                    $this->storefrontMcpUrlProvider->getProtectedResourceMetadataUrl($this->domain->getCurrentDomainConfig()),
+                ),
+            ],
         );
     }
 }
