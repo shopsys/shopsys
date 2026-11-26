@@ -74,6 +74,7 @@ class McpOAuthAuthorizationController extends AdminBaseController
                 $clientRegistrationData->clientId,
                 $authorizationRequestData->redirectUri,
                 $authorizationRequestData->codeChallenge,
+                McpOAuthAuthorizationCodeFacade::AUDIENCE_ADMINISTRATION,
             );
 
             return $this->redirectToOauthClient($authorizationRequestData->redirectUri, [

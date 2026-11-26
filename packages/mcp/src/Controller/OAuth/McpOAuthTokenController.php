@@ -59,6 +59,7 @@ class McpOAuthTokenController
 
         if (
             $authorizationCodeData['client_id'] !== $clientId
+            || $authorizationCodeData['audience'] !== McpOAuthAuthorizationCodeFacade::AUDIENCE_ADMINISTRATION
             || !$this->mcpOauthClientRegistrationFacade->isMatchingRedirectUri($authorizationCodeData['redirect_uri'], $redirectUri)
             || !$this->mcpOauthPkceValidator->isValidCodeVerifier($codeVerifier, $authorizationCodeData['code_challenge'])
         ) {
