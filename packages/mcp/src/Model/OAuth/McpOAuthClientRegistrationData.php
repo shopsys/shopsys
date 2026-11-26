@@ -6,6 +6,8 @@ namespace Shopsys\McpBundle\Model\OAuth;
 
 class McpOAuthClientRegistrationData
 {
+    public const int CLIENT_NAME_MAX_LENGTH = 255;
+
     public ?string $clientId = null;
 
     public ?string $clientName = null;

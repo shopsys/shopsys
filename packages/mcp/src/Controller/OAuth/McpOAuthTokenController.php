@@ -9,6 +9,7 @@ use Shopsys\McpBundle\Component\Routing\McpRouteName;
 use Shopsys\McpBundle\Model\Administrator\McpToken\AdministratorMcpTokenFacade;
 use Shopsys\McpBundle\Model\OAuth\McpOAuthAuthorizationCodeFacade;
 use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationFacade;
+use Shopsys\McpBundle\Model\OAuth\McpOAuthPkceValidator;
 use Shopsys\McpBundle\Model\OAuth\McpOAuthProtocol;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -22,6 +23,7 @@ class McpOAuthTokenController
         protected readonly McpOAuthClientRegistrationFacade $mcpOauthClientRegistrationFacade,
         protected readonly AdministratorMcpTokenFacade $administratorMcpTokenFacade,
         protected readonly AdministratorFacade $administratorFacade,
+        protected readonly McpOAuthPkceValidator $mcpOauthPkceValidator,
     ) {
     }
 
@@ -58,12 +60,12 @@ class McpOAuthTokenController
         if (
             $authorizationCodeData['client_id'] !== $clientId
             || !$this->mcpOauthClientRegistrationFacade->isMatchingRedirectUri($authorizationCodeData['redirect_uri'], $redirectUri)
-            || !$this->isValidPkceCodeVerifier($codeVerifier, $authorizationCodeData['code_challenge'])
+            || !$this->mcpOauthPkceValidator->isValidCodeVerifier($codeVerifier, $authorizationCodeData['code_challenge'])
         ) {
             return $this->createErrorResponse('invalid_grant', 'The authorization code exchange is invalid.');
         }
 
-        $administrator = $this->administratorFacade->getById($authorizationCodeData['administrator_id']);
+        $administrator = $this->administratorFacade->getById($authorizationCodeData['user_id']);
         $issuedToken = $this->administratorMcpTokenFacade->issueTokenForAdministratorAndClient(
             $administrator,
             $authorizationCodeData['client_id'],
@@ -83,12 +85,5 @@ class McpOAuthTokenController
             'error' => $error,
             'error_description' => $errorDescription,
         ], Response::HTTP_BAD_REQUEST);
-    }
-
-    protected function isValidPkceCodeVerifier(string $codeVerifier, string $expectedCodeChallenge): bool
-    {
-        $calculatedCodeChallenge = rtrim(strtr(base64_encode(hash('sha256', $codeVerifier, true)), '+/', '-_'), '=');
-
-        return hash_equals($expectedCodeChallenge, $calculatedCodeChallenge);
     }
 }

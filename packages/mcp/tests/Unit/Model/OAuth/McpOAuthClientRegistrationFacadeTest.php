@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Tests\McpBundle\Unit\Model\OAuth;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Shopsys\McpBundle\Model\Administrator\McpToken\AdministratorMcpToken;
+use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationData;
 use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationFacade;
 use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationStorage;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -56,7 +57,7 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
     public function testRegisterClientTruncatesOverlongClientName(): void
     {
         $registrationFacade = $this->createRegistrationFacade();
-        $overlongClientName = str_repeat('a', AdministratorMcpToken::LABEL_MAX_LENGTH + 1);
+        $overlongClientName = str_repeat('a', McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH + 1);
 
         $registration = $registrationFacade->registerClient(
             ['http://localhost:8765/callback'],
@@ -64,9 +65,35 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
         );
 
         $this->assertSame(
-            str_repeat('a', AdministratorMcpToken::LABEL_MAX_LENGTH),
+            str_repeat('a', McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH),
             $registration->clientName,
         );
+    }
+
+    /**
+     * @return iterable<string, array{clientName: string|null, expectedClientName: string}>
+     */
+    public static function getClientNameNormalizationData(): iterable
+    {
+        yield 'removes bidi override' => ['clientName' => "Shopsys \u{202E}elpmaxe\u{202C}", 'expectedClientName' => 'Shopsys elpmaxe'];
+
+        yield 'removes zero-width space' => ['clientName' => "Shop\u{200B}sys", 'expectedClientName' => 'Shopsys'];
+
+        yield 'removes newline' => ['clientName' => "Claude\nCode", 'expectedClientName' => 'ClaudeCode'];
+
+        yield 'falls back to default for control characters only' => ['clientName' => "\u{202E}\t", 'expectedClientName' => 'Unknown MCP client'];
+
+        yield 'falls back to default for missing name' => ['clientName' => null, 'expectedClientName' => 'Unknown MCP client'];
+    }
+
+    #[DataProvider('getClientNameNormalizationData')]
+    public function testRegisterClientNormalizesClientName(?string $clientName, string $expectedClientName): void
+    {
+        $registrationFacade = $this->createRegistrationFacade();
+
+        $registration = $registrationFacade->registerClient(['http://localhost:8765/callback'], $clientName);
+
+        $this->assertSame($expectedClientName, $registration->clientName);
     }
 
     public function testFindClientRegistrationByClientIdAndRedirectUriReturnsRegistrationOnlyForMatchingRedirectUri(): void
