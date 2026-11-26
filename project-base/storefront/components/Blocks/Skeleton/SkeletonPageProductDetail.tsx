@@ -58,7 +58,7 @@ export const SkeletonPageProductDetail: FC<SkeletonPageProductDetailProps> = ({ 
 
                         {isMainVariant ? (
                             <div className="rounded-surface bg-skeleton-less flex flex-col gap-4 p-4 sm:p-5">
-                                <SkeletonModuleProductDetailAddToCart size="large" />
+                                <SkeletonModuleProductDetailAddToCart />
                                 <Skeleton className="h-6 w-40" />
                             </div>
                         ) : (
