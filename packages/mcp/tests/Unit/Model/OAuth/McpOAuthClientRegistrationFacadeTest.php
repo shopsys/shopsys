@@ -6,7 +6,7 @@ namespace Tests\McpBundle\Unit\Model\OAuth;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use Shopsys\McpBundle\Model\Administrator\McpToken\AdministratorMcpToken;
+use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationData;
 use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationFacade;
 use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationStorage;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -56,7 +56,7 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
     public function testRegisterClientTruncatesOverlongClientName(): void
     {
         $registrationFacade = $this->createRegistrationFacade();
-        $overlongClientName = str_repeat('a', AdministratorMcpToken::LABEL_MAX_LENGTH + 1);
+        $overlongClientName = str_repeat('a', McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH + 1);
 
         $registration = $registrationFacade->registerClient(
             ['http://localhost:8765/callback'],
@@ -64,7 +64,7 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
         );
 
         $this->assertSame(
-            str_repeat('a', AdministratorMcpToken::LABEL_MAX_LENGTH),
+            str_repeat('a', McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH),
             $registration->clientName,
         );
     }
