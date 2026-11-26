@@ -25,6 +25,7 @@ class AdminMenuSubscriber implements EventSubscriberInterface
     {
         return [
             ConfigureMenuEvent::SIDE_MENU_ROOT => 'onConfigureMenu',
+            ConfigureMenuEvent::SIDE_MENU_INTEGRATIONS => 'onConfigureIntegrationsMenu',
         ];
     }
 
@@ -46,5 +47,19 @@ class AdminMenuSubscriber implements EventSubscriberInterface
             'display' => false,
         ]);
         $mcpServerAuthorizeMenu->setExtra('routes', [McpRouteName::ADMIN_MCP_OAUTH_AUTHORIZE]);
+    }
+
+    public function onConfigureIntegrationsMenu(ConfigureMenuEvent $event): void
+    {
+        if (!$this->authorizationChecker->isGranted(SystemRole::SUPER_ADMIN)) {
+            return;
+        }
+
+        $customerMcpMenu = $event->getMenu()->addChild('storefront_mcp_setting', [
+            'route' => McpRouteName::ADMIN_STOREFRONT_MCP_SETTING,
+            'label' => t('MCP for customers'),
+        ]);
+
+        $customerMcpMenu->setExtra('superadmin', true);
     }
 }

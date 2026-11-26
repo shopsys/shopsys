@@ -21,6 +21,7 @@ use Shopsys\FrameworkBundle\Model\Pricing\Group\PricingGroup;
 use Shopsys\FrameworkBundle\Model\Pricing\PriceConverter;
 use Shopsys\FrameworkBundle\Model\Pricing\PricingSetting;
 use Shopsys\FrameworkBundle\Model\Seo\SeoSettingFacade;
+use Shopsys\McpBundle\Model\Storefront\StorefrontMcpSettingFacade;
 
 class SettingValueDataFixture extends AbstractReferenceFixture implements DependentFixtureInterface
 {
@@ -32,6 +33,7 @@ class SettingValueDataFixture extends AbstractReferenceFixture implements Depend
         private readonly HeurekaShopCertificationLocaleHelper $heurekaShopCertificationLocaleHelper,
         private readonly PriceConverter $priceConverter,
         private readonly Domain $domain,
+        private readonly StorefrontMcpSettingFacade $storefrontMcpSettingFacade,
     ) {
     }
 
@@ -79,6 +81,10 @@ class SettingValueDataFixture extends AbstractReferenceFixture implements Depend
 
             if ($domainId === 2) {
                 $this->setting->setForDomain(Setting::PRODUCT_REVIEW_MINIMAL_AVERAGE_RATING_FOR_LISTING, 3.0, $domainId);
+            }
+
+            if ($domainId === Domain::FIRST_DOMAIN_ID) {
+                $this->storefrontMcpSettingFacade->setEnabled(true, $domainId);
             }
 
             $personalDataDisplaySiteContent = t(

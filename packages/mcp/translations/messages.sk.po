@@ -64,6 +64,9 @@ msgstr "Vytvorené"
 msgid "Custom"
 msgstr "Vlastné"
 
+msgid "Customers can connect their AI assistants"
+msgstr "Zákazníci môžu pripojiť svojich AI asistentov"
+
 msgid "Deny access"
 msgstr "Odmietnuť prístup"
 
@@ -103,11 +106,17 @@ msgstr "Vygenerovaný manuálne"
 msgid "Generated tokens are shown only once. Copy a new manual token immediately after generation."
 msgstr "Vygenerované tokeny sa zobrazia iba raz. Nový manuálny token si skopírujte ihneď po vygenerovaní."
 
+msgid "Integrations"
+msgstr "Integrácie"
+
 msgid "Label"
 msgstr "Popisok"
 
 msgid "Last used at"
 msgstr "Naposledy použité"
+
+msgid "MCP for customers"
+msgstr "MCP pre zákazníkov"
 
 msgid "MCP token \"%tokenLabel%\" revoked"
 msgstr "MCP token \"%tokenLabel%\" bol zneplatnený"
@@ -148,11 +157,17 @@ msgstr "Zneplatnený"
 msgid "Run the command above once in the shell where you use Claude Code."
 msgstr "Vyššie uvedený príkaz spustite raz v shelli, v ktorom používate Claude Code."
 
+msgid "Save changes"
+msgstr "Uložiť zmeny"
+
 msgid "Select Authenticate for the Shopsys MCP server."
 msgstr "Pri Shopsys MCP serveri zvoľte Authenticate."
 
 msgid "Settings"
 msgstr "Nastavenia"
+
+msgid "Settings modified."
+msgstr "Nastavenia upravené."
 
 msgid "Start Claude Code and run /mcp."
 msgstr "Spustite Claude Code a zadajte /mcp."
