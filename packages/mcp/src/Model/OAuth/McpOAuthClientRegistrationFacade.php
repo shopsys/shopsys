@@ -93,6 +93,17 @@ class McpOAuthClientRegistrationFacade
     }
 
     /**
+     * @param array<string, string|null> $query
+     */
+    public function createClientRedirectUri(string $redirectUri, array $query): string
+    {
+        $filteredQuery = array_filter($query, static fn (?string $value): bool => $value !== null);
+        $separator = str_contains($redirectUri, '?') ? '&' : '?';
+
+        return $redirectUri . $separator . http_build_query($filteredQuery);
+    }
+
+    /**
      * @param array<string> $redirectUris
      * @return array<string>
      */
