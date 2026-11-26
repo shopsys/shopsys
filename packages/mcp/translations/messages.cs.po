@@ -79,6 +79,9 @@ msgstr "Vytvořeno dne"
 msgid "Custom"
 msgstr "Vlastní"
 
+msgid "Customers can connect their AI assistants"
+msgstr "Zákazníci mohou připojit své AI asistenty"
+
 msgid "Deny access"
 msgstr "Odepřít přístup"
 
@@ -124,6 +127,9 @@ msgstr "Vygenerován ručně"
 msgid "Generated tokens are shown only once. Copy a new manual token immediately after generation."
 msgstr "Vygenerované tokeny se zobrazují pouze jednou. Nový manuální token si zkopírujte ihned po vygenerování."
 
+msgid "Integrations"
+msgstr "Integrace"
+
 msgid "Label"
 msgstr "Popisek"
 
@@ -132,6 +138,9 @@ msgstr "Naposledy použito"
 
 msgid "MCP change requests"
 msgstr "Požadavky MCP ke schválení"
+
+msgid "MCP for customers"
+msgstr "MCP pro zákazníky"
 
 msgid "MCP server"
 msgstr "MCP server"
@@ -190,11 +199,17 @@ msgstr "SEO meta popis (%domainName%)"
 msgid "SEO title (%domainName%)"
 msgstr "SEO titulek (%domainName%)"
 
+msgid "Save changes"
+msgstr "Uložit změny"
+
 msgid "Select Authenticate for the Shopsys MCP server."
 msgstr "U Shopsys MCP serveru zvolte Authenticate."
 
 msgid "Settings"
 msgstr "Nastavení"
+
+msgid "Settings modified."
+msgstr "Nastavení bylo upraveno."
 
 msgid "Show change"
 msgstr "Zobrazit změnu"
