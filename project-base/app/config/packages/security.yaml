@@ -4,6 +4,7 @@ security:
         PUBLIC_ACCESS: []
     access_control:
         - { path: ^/_mcp(?:/|$), roles: IS_AUTHENTICATED_FULLY }
+        - { path: ^/([^/]+/)?customer-mcp$, roles: IS_AUTHENTICATED_FULLY }
 
         # Two-factor authentication routes
         - { path: ^/%admin_url%/logout, roles: PUBLIC_ACCESS }
@@ -40,6 +41,13 @@ security:
             stateless: true
             custom_authenticators:
                 - Shopsys\McpBundle\Component\Security\McpTokenAuthenticator
+
+        customer_mcp:
+            pattern: ^/([^/]+/)?customer-mcp$
+            provider: frontend_api_user_identities
+            stateless: true
+            custom_authenticators:
+                - Shopsys\McpBundle\Component\Security\CustomerUserMcpTokenAuthenticator
 
         # see Shopsys\FrameworkBundle\Model\Administrator\Security\AdministratorFrontSecurityFacade
         administration:
