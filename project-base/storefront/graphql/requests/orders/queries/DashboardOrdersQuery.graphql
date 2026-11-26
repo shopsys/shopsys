@@ -6,6 +6,9 @@ query DashboardOrdersQuery {
                 number
                 date: creationDate
                 status
+                hasExternalPayment
+                hasPaymentInProcess
+                isPaid
                 statusType
             }
         }

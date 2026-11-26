@@ -7,6 +7,7 @@ import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { CustomerRecordColumnInfo } from 'components/Pages/Customer/CustomerRecordElements';
 import { CustomerRecordStatusBadge } from 'components/Pages/Customer/CustomerRecordStatusBadge';
+import { OrderPaymentStatusBadge } from 'components/Pages/Customer/Orders/OrderPaymentStatusBadge';
 import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import {
@@ -18,6 +19,7 @@ import {
     useDashboardOrdersQuery,
 } from 'graphql/requests/orders/queries/DashboardOrdersQuery.generated';
 import { TypeComplaintStatusEnum, TypeOrderStatusEnum } from 'graphql/types';
+import type { ReactNode } from 'react';
 import { useFormatDate } from 'utils/formatting/useFormatDate';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { mapConnectionEdges } from 'utils/mappers/connection';
@@ -34,6 +36,7 @@ export const CustomerDashboard: FC<{ title: string }> = ({ title }) => {
         canCreateComplaint,
         canViewCompanyComplaints,
         canManageUsers,
+        canSeePrices,
     } = useAuthorization();
     const profileLabel = useUserProfileSectionLabel();
     const [ordersUrl, orderDetailUrl, complaintsUrl, complaintDetailUrl, profileUrl, usersUrl] =
@@ -72,20 +75,35 @@ export const CustomerDashboard: FC<{ title: string }> = ({ title }) => {
                     )}
                 </div>
             </header>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] gap-4">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,27rem),1fr))] gap-4">
                 {showOrders && (
                     <DashboardSection
                         title={t('Recent orders')}
-                        records={mapConnectionEdges(ordersData?.orders?.edges)}
+                        records={mapConnectionEdges(ordersData?.orders?.edges, (order) => ({
+                            ...order,
+                            paymentBadge: canSeePrices && (
+                                <OrderPaymentStatusBadge
+                                    orderHasExternalPayment={order.hasExternalPayment}
+                                    orderHasPaymentInProcess={order.hasPaymentInProcess}
+                                    orderIsPaid={order.isPaid}
+                                />
+                            ),
+                        }))}
                         openLabel={t('Open orders')}
                         openCount={ordersData && countOpenOrders(ordersData.orderStatusCounts)}
                         hasError={!!ordersError}
                         fetching={areOrdersFetching}
                         emptyLabel={t('You have no orders')}
                         listUrl={ordersUrl}
-                        listLabel={t('My orders')}
+                        listLabel={t('All orders')}
                         detailUrl={orderDetailUrl}
-                        numberParam="orderNumber"
+                        type="order"
+                        numberLabel={t('Order number')}
+                        dateLabel={t('Date of order')}
+                        statusLabel={t('State')}
+                        getDetailLabel={(orderNumber) =>
+                            t('Go to order detail number {{ orderNumber }}', { ns: 'accessibility', orderNumber })
+                        }
                     />
                 )}
                 {showComplaints && (
@@ -98,9 +116,15 @@ export const CustomerDashboard: FC<{ title: string }> = ({ title }) => {
                         fetching={areComplaintsFetching}
                         emptyLabel={t('You have no complaints')}
                         listUrl={complaintsUrl}
-                        listLabel={t('My complaints')}
+                        listLabel={t('All complaints')}
                         detailUrl={complaintDetailUrl}
-                        numberParam="complaintNumber"
+                        type="complaint"
+                        numberLabel={t('Complaint number')}
+                        dateLabel={t('Creation date')}
+                        statusLabel={t('Status')}
+                        getDetailLabel={(complaintNumber) =>
+                            t('Go to complaint number {{complaintNumber}}', { ns: 'accessibility', complaintNumber })
+                        }
                     />
                 )}
             </div>
@@ -115,6 +139,7 @@ type DashboardSectionProps = {
         status: string;
         statusType: TypeOrderStatusEnum | TypeComplaintStatusEnum;
         date: string;
+        paymentBadge?: ReactNode;
     }[];
     openLabel: string;
     openCount?: number;
@@ -124,11 +149,15 @@ type DashboardSectionProps = {
     listUrl: string;
     listLabel: string;
     detailUrl: string;
-    numberParam: 'orderNumber' | 'complaintNumber';
+    type: 'order' | 'complaint';
+    numberLabel: string;
+    dateLabel: string;
+    statusLabel: string;
+    getDetailLabel: (number: string) => string;
 };
 
 const dashboardRowClassName =
-    'grid grid-cols-[repeat(auto-fit,minmax(min(100%,6rem),1fr))] items-center gap-3 rounded-xl bg-background-default p-4';
+    'grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] items-center gap-3 rounded-xl bg-background-default p-4';
 
 const DashboardRecordsSkeleton: FC = () => {
     const { t } = useTranslation();
@@ -163,12 +192,15 @@ const DashboardSection: FC<DashboardSectionProps> = ({
     listUrl,
     listLabel,
     detailUrl,
-    numberParam,
+    type,
+    numberLabel,
+    dateLabel,
+    statusLabel,
+    getDetailLabel,
 }) => {
     const { t } = useTranslation();
     const { formatDate } = useFormatDate();
-    const isOrder = numberParam === 'orderNumber';
-    const Icon = isOrder ? OrderIcon : DocumentIcon;
+    const Icon = type === 'order' ? OrderIcon : DocumentIcon;
 
     const isLoading = !hasError && fetching && !records;
     const hasRecords = !hasError && !!records?.length;
@@ -191,15 +223,12 @@ const DashboardSection: FC<DashboardSectionProps> = ({
                         </p>
                     </div>
                 </div>
-                <LinkButton
-                    href={listUrl}
-                    size="large"
-                    type={isOrder ? 'orderList' : 'complaintList'}
-                    variant="secondary"
-                >
-                    {listLabel}
-                    <ArrowSecondaryIcon aria-hidden="true" className="size-4 -rotate-90" />
-                </LinkButton>
+                {!isEmpty && (
+                    <LinkButton href={listUrl} size="large" type={`${type}List`} variant="secondary">
+                        {listLabel}
+                        <ArrowSecondaryIcon aria-hidden="true" className="size-4 -rotate-90" />
+                    </LinkButton>
+                )}
             </div>
             {hasError && <p role="alert">{t('Something went wrong.')}</p>}
             {isLoading && <DashboardRecordsSkeleton />}
@@ -207,37 +236,26 @@ const DashboardSection: FC<DashboardSectionProps> = ({
                 <ul className="flex flex-col gap-2">
                     {records.map((record) => (
                         <li key={record.number} className={dashboardRowClassName}>
-                            <CustomerRecordColumnInfo
-                                className="min-w-0 break-words"
-                                title={isOrder ? t('Order number') : t('Complaint number')}
-                            >
+                            <CustomerRecordColumnInfo className="min-w-0 break-words" title={numberLabel}>
                                 <ExtendedNextLink
                                     className="font-semibold"
-                                    type={isOrder ? 'orderDetail' : 'complaintDetail'}
-                                    aria-label={
-                                        isOrder
-                                            ? t('Go to order detail number {{ orderNumber }}', {
-                                                  ns: 'accessibility',
-                                                  orderNumber: record.number,
-                                              })
-                                            : t('Go to complaint number {{complaintNumber}}', {
-                                                  ns: 'accessibility',
-                                                  complaintNumber: record.number,
-                                              })
-                                    }
-                                    href={{ pathname: detailUrl, query: { [numberParam]: record.number } }}
+                                    type={`${type}Detail`}
+                                    aria-label={getDetailLabel(record.number)}
+                                    href={{ pathname: detailUrl, query: { [`${type}Number`]: record.number } }}
                                 >
                                     {record.number}
                                 </ExtendedNextLink>
                             </CustomerRecordColumnInfo>
-                            <CustomerRecordColumnInfo
-                                className="min-w-0"
-                                title={isOrder ? t('Date of order') : t('Creation date')}
-                            >
+                            <CustomerRecordColumnInfo className="min-w-0" title={dateLabel}>
                                 <time dateTime={record.date}>{formatDate(record.date)}</time>
                             </CustomerRecordColumnInfo>
-                            <CustomerRecordColumnInfo className="min-w-0" title={isOrder ? t('State') : t('Status')}>
+                            <CustomerRecordColumnInfo
+                                className="min-w-0"
+                                title={statusLabel}
+                                valueClassName="flex flex-col items-start gap-1"
+                            >
                                 <CustomerRecordStatusBadge status={record.status} statusType={record.statusType} />
+                                {record.paymentBadge}
                             </CustomerRecordColumnInfo>
                         </li>
                     ))}
