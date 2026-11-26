@@ -1,0 +1,14 @@
+StorefrontMcpMutationDecorator:
+    type: object
+    decorator: true
+    config:
+        fields:
+            AuthorizeMcpClient:
+                type: String!
+                description: "Grants the AI agent (MCP client) access to the logged-in customer's account and returns the URL the customer is redirected to"
+                args:
+                    input:
+                        type: AuthorizeMcpClientInput!
+                        validation: cascade
+                access: "@=isAuthenticated()"
+                resolve: "@=mutation('authorizeMcpClientMutation', args, validator)"

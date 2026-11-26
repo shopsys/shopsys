@@ -123,6 +123,18 @@ TEXT;
         $builder->prependExtensionConfig('mcp', [
             'instructions' => self::MCP_INSTRUCTIONS,
         ]);
+        $builder->prependExtensionConfig('overblog_graphql', [
+            'definitions' => [
+                'mappings' => [
+                    'types' => [
+                        [
+                            'type' => 'yaml',
+                            'dir' => __DIR__ . '/../config/graphql-types',
+                        ],
+                    ],
+                ],
+            ],
+        ]);
         $builder->prependExtensionConfig('doctrine_migrations', [
             'migrations_paths' => [
                 'Shopsys\McpBundle\Migrations' => __DIR__ . '/Migrations',
