@@ -44,16 +44,22 @@ abstract class AbstractGraphqlStorefrontMcpTool implements StorefrontMcpToolInte
     #[Override]
     public function execute(array $arguments): CallToolResult
     {
+        $argumentsError = $this->findArgumentsError($arguments);
+
+        if ($argumentsError !== null) {
+            return CallToolResult::error([new TextContent($argumentsError)]);
+        }
+
         $result = $this->storefrontMcpGraphqlExecutor->execute(
             $this->getGraphqlDocument(),
             [...$arguments, ...$this->getFixedVariables()],
         );
 
         if (array_key_exists('errors', $result)) {
-            return CallToolResult::error([new TextContent(implode("\n", array_column($result['errors'], 'message')))]);
+            return $this->createGraphqlErrorResult($result['errors']);
         }
 
-        $warningMessages = array_column($result['extensions']['warnings'] ?? [], 'message');
+        $warningMessages = array_map($this->getErrorMessage(...), $result['extensions']['warnings'] ?? []);
 
         // access denied to a non-null field is only a warning, but it leaves no data at all
         if (($result['data'] ?? null) === null) {
@@ -67,6 +73,65 @@ abstract class AbstractGraphqlStorefrontMcpTool implements StorefrontMcpToolInte
         }
 
         return CallToolResult::success([new TextContent(json_encode($content, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE))]);
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $errors
+     */
+    protected function createGraphqlErrorResult(array $errors): CallToolResult
+    {
+        $messages = [];
+
+        foreach ($errors as $error) {
+            $violationsByField = $error['extensions']['validation'] ?? null;
+
+            // the message of a validation error is only "validation", the reasons are in the violations of the fields
+            if (!is_array($violationsByField)) {
+                $messages[] = $this->getErrorMessage($error);
+
+                continue;
+            }
+
+            foreach ($violationsByField as $field => $violations) {
+                foreach ($violations as $violation) {
+                    $messages[] = sprintf('%s: %s', $field, $violation['message']);
+                }
+            }
+        }
+
+        return CallToolResult::error([new TextContent(implode("\n", $messages))]);
+    }
+
+    /**
+     * @param array<string, mixed> $error
+     */
+    protected function getErrorMessage(array $error): string
+    {
+        $explanation = $this->getUserCodeExplanations()[$error['extensions']['userCode'] ?? ''] ?? null;
+
+        return $explanation === null ? $error['message'] : sprintf('%s %s', $error['message'], $explanation);
+    }
+
+    /**
+     * Sentences appended to the messages of errors and warnings with the user code, they tell the agent what the error means for the customer
+     *
+     * @return array<string, string>
+     */
+    protected function getUserCodeExplanations(): array
+    {
+        return [
+            'access-denied' => 'The account of the customer does not have this right in the e-shop.',
+        ];
+    }
+
+    /**
+     * Checks of arguments the GraphQL schema cannot express, the message tells the agent how to fix the arguments
+     *
+     * @param array<string, mixed> $arguments
+     */
+    protected function findArgumentsError(array $arguments): ?string
+    {
+        return null;
     }
 
     /**
@@ -87,6 +152,17 @@ abstract class AbstractGraphqlStorefrontMcpTool implements StorefrontMcpToolInte
     protected function getVariableDescriptions(): array
     {
         return [];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function getPaginationVariableDescriptions(): array
+    {
+        return [
+            'first' => 'Number of returned items',
+            'after' => 'Value of pageInfo.endCursor of the previous page to get the next page',
+        ];
     }
 
     /**

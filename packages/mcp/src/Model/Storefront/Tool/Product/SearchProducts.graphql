@@ -1,8 +1,6 @@
 query SearchProducts(
     $search: String!
-    $onlyInStock: Boolean
-    $minimalPrice: Money
-    $maximalPrice: Money
+    $filter: ProductFilter
     $orderingMode: ProductOrderingModeEnum
     $first: Int = 10
     $after: String
@@ -10,7 +8,7 @@ query SearchProducts(
 ) {
     productsSearch(
         searchInput: { search: $search, userIdentifier: $userIdentifier }
-        filter: { onlyInStock: $onlyInStock, minimalPrice: $minimalPrice, maximalPrice: $maximalPrice }
+        filter: $filter
         orderingMode: $orderingMode
         first: $first
         after: $after
@@ -28,6 +26,7 @@ query SearchProducts(
                 link
                 isMainVariant
                 isSellingDenied
+                isInquiryType
                 brand {
                     name
                 }
