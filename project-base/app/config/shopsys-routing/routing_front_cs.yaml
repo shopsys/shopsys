@@ -55,3 +55,6 @@ front_contact_form:
 
 front_complaint_detail:
     path: /zakaznik/detail-reklamace
+
+front_customer_new_complaint:
+    path: /zakaznik/nova-reklamace

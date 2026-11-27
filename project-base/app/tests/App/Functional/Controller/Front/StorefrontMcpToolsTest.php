@@ -14,6 +14,7 @@ use App\Model\Customer\User\CustomerUser;
 use App\Model\Product\Product;
 use App\Model\Product\ProductDataFactory;
 use App\Model\Product\ProductFacade;
+use DateTimeImmutable;
 use GraphQL\Language\Parser;
 use GraphQL\Validator\DocumentValidator;
 use Override;
@@ -24,6 +25,9 @@ use Shopsys\FrameworkBundle\Component\String\TransformStringHelper;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Order\OrderFacade;
 use Shopsys\FrameworkBundle\Model\Order\PromoCode\PromoCode;
+use Shopsys\FrameworkBundle\Model\Order\Withdrawal\WithdrawalRequestDataFactory;
+use Shopsys\FrameworkBundle\Model\Order\Withdrawal\WithdrawalRequestFacade;
+use Shopsys\FrameworkBundle\Model\PhonePrefix\PhoneData;
 use Shopsys\FrameworkBundle\Model\Product\GiftPlan\GiftPlan;
 use Shopsys\McpBundle\Model\Customer\McpConnection\CustomerUserMcpConnectionFacade;
 use Shopsys\McpBundle\Model\Storefront\StorefrontMcpSettingFacade;
@@ -81,6 +85,16 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
      * @inject
      */
     protected ProductDataFactory $productDataFactory;
+
+    /**
+     * @inject
+     */
+    protected WithdrawalRequestFacade $withdrawalRequestFacade;
+
+    /**
+     * @inject
+     */
+    protected WithdrawalRequestDataFactory $withdrawalRequestDataFactory;
 
     protected string $accessToken;
 
@@ -423,6 +437,75 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         );
     }
 
+    public function testComplaintLinkLogsCustomerInAndOpensComplaintFormOfOrderItem(): void
+    {
+        $order = $this->getOrderOfCustomer(0);
+        $productItem = $this->findOrderItemByType($order, 'product');
+
+        $result = $this->callTool('get_complaint_link', ['orderUuid' => $order['uuid'], 'orderItemUuid' => $productItem['uuid']]);
+
+        $this->assertFalse($result['isError'], $result['content'][0]['text']);
+        $this->assertSame(
+            $this->domainRouterFactory->getRouter(Domain::FIRST_DOMAIN_ID)->generate(
+                'front_login',
+                ['r' => $this->getRedirectTargetOfRoute('front_customer_new_complaint') . '?orderUuid=' . $order['uuid'] . '&orderItemUuid=' . $productItem['uuid']],
+                UrlGeneratorInterface::ABSOLUTE_URL,
+            ),
+            $result['content'][0]['text'],
+        );
+    }
+
+    public function testComplaintLinkIsNotReturnedForOrderOfAnotherCustomer(): void
+    {
+        $result = $this->callTool('get_complaint_link', [
+            'orderUuid' => '00000000-0000-4000-8000-000000000000',
+            'orderItemUuid' => '00000000-0000-4000-8000-000000000001',
+        ]);
+
+        $this->assertTrue($result['isError']);
+    }
+
+    public function testComplaintLinkIsNotReturnedForItemOfAnotherOrder(): void
+    {
+        $order = $this->getOrderOfCustomer(0);
+        $itemOfAnotherOrder = $this->findOrderItemByType($this->getOrderOfCustomer(1), 'product');
+
+        $result = $this->callTool('get_complaint_link', ['orderUuid' => $order['uuid'], 'orderItemUuid' => $itemOfAnotherOrder['uuid']]);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringContainsString('does not belong to the order', $result['content'][0]['text']);
+    }
+
+    public function testComplaintLinkIsNotReturnedForOrderWithWithdrawalRequest(): void
+    {
+        $order = $this->getOrderOfCustomer(0);
+        $productItem = $this->findOrderItemByType($order, 'product');
+        $withdrawalRequestData = $this->withdrawalRequestDataFactory->create();
+        $withdrawalRequestData->firstName = 'Jaromír';
+        $withdrawalRequestData->lastName = 'Jágr';
+        $withdrawalRequestData->telephone = new PhoneData('CZ', '+420', '755496328');
+        $withdrawalRequestData->email = 'no-reply@shopsys.com';
+        $withdrawalRequestData->requestedAt = new DateTimeImmutable();
+        $withdrawalRequestData->confirmed = true;
+        $this->withdrawalRequestFacade->createOnly($this->orderFacade->getByUuid($order['uuid']), $withdrawalRequestData);
+
+        $result = $this->callTool('get_complaint_link', ['orderUuid' => $order['uuid'], 'orderItemUuid' => $productItem['uuid']]);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringContainsString('withdrew from the contract', $result['content'][0]['text']);
+    }
+
+    public function testComplaintLinkIsNotReturnedForTransport(): void
+    {
+        $order = $this->getOrderOfCustomer(0);
+        $transportItem = $this->findOrderItemByType($order, 'transport');
+
+        $result = $this->callTool('get_complaint_link', ['orderUuid' => $order['uuid'], 'orderItemUuid' => $transportItem['uuid']]);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringContainsString('Only products', $result['content'][0]['text']);
+    }
+
     /**
      * @param array<string, mixed> $arguments
      */
@@ -613,6 +696,31 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         ], $headers);
 
         return self::$client->getResponseData();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function getOrderOfCustomer(int $index): array
+    {
+        $orderNumber = $this->getToolResultContent($this->callTool('list_orders', []))['orders']['edges'][$index]['node']['number'];
+
+        return $this->getToolResultContent($this->callTool('get_order', ['orderNumber' => $orderNumber]))['order'];
+    }
+
+    /**
+     * @param array<string, mixed> $order
+     * @return array<string, mixed>
+     */
+    protected function findOrderItemByType(array $order, string $type): array
+    {
+        foreach ($order['items'] as $orderItem) {
+            if ($orderItem['type'] === $type) {
+                return $orderItem;
+            }
+        }
+
+        $this->fail(sprintf('The order %s has no item of type %s.', $order['number'], $type));
     }
 
     protected function getRedirectTargetOfRoute(string $routeName): string
