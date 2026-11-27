@@ -1,3 +1,4 @@
+import { ChatIcon } from 'components/Basic/Icon/ChatIcon';
 import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
 import { ExitIcon } from 'components/Basic/Icon/ExitIcon';
 import { HeartIcon } from 'components/Basic/Icon/HeartIcon';
@@ -49,6 +50,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
     const isLoggingOut = useLogoutStore((s) => s.logoutDeadlineByDomain[domainId] !== undefined);
     const [{ data: settingsData }] = useSettingsQuery({ requestPolicy: 'cache-only' });
     const areProductReviewsEnabled = settingsData?.settings?.productReviewsEnabled === true;
+    const isStorefrontMcpEnabled = settingsData?.settings?.storefrontMcpEnabled === true;
     const [
         customerOrdersUrl,
         customerComplaintsUrl,
@@ -57,6 +59,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
         wishlistUrl,
         customerChangePasswordUrl,
         customerUsersUrl,
+        customerAiAgentsUrl,
     ] = getInternationalizedStaticUrls(
         [
             '/customer/orders',
@@ -66,6 +69,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
             '/wishlist',
             '/customer/change-password',
             '/customer/users',
+            '/customer/ai-agents',
         ],
         url,
     );
@@ -190,6 +194,20 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
                             {t('Wishlist')}
                         </MenuIconicSubItemLink>
                     </MenuIconicItemUserAuthenticatedContentListItem>
+
+                    {isStorefrontMcpEnabled && (
+                        <MenuIconicItemUserAuthenticatedContentListItem isActive={pathname === customerAiAgentsUrl}>
+                            <MenuIconicSubItemLink
+                                ariaLabel={t('Go to AI assistants page', { ns: 'accessibility' })}
+                                href={customerAiAgentsUrl}
+                                isActive={pathname === customerAiAgentsUrl}
+                                onClick={closeUserMenu}
+                            >
+                                <ChatIcon className="size-6" />
+                                {t('AI assistants')}
+                            </MenuIconicSubItemLink>
+                        </MenuIconicItemUserAuthenticatedContentListItem>
+                    )}
 
                     <MenuIconicItemUserAuthenticatedContentListItem isActive={pathname === customerChangePasswordUrl}>
                         <MenuIconicSubItemLink
