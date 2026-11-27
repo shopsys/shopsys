@@ -15,6 +15,7 @@ use Shopsys\McpBundle\Component\Database\View\McpDatabaseViewsFacade;
 use Shopsys\McpBundle\Component\PostDeploy\Task\CheckMcpDatabaseRolePrivilegesTask;
 use Shopsys\McpBundle\DependencyInjection\StorefrontMcpFrontendApiContextCompilerPass;
 use Shopsys\McpBundle\Model\Administrator\McpToken\AdministratorMcpTokenFacade;
+use Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolInterface;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -98,6 +99,9 @@ TEXT;
     {
         $container->import('../config/services.yaml');
         $container->import('../config/storefront-mcp.yaml');
+
+        $builder->registerForAutoconfiguration(StorefrontMcpToolInterface::class)
+            ->addTag('shopsys_mcp.storefront_tool');
 
         $container->services()
             ->get(McpSessionSettingsMiddleware::class)
