@@ -1,0 +1,70 @@
+query GetProduct($uuid: Uuid!) {
+    product(uuid: $uuid) {
+        uuid
+        fullName
+        catalogNumber
+        ean
+        partNumber
+        link
+        shortDescription
+        description
+        isMainVariant
+        isSellingDenied
+        isInquiryType
+        brand {
+            name
+        }
+        categories {
+            name
+        }
+        flags {
+            name
+        }
+        unit {
+            name
+        }
+        price {
+            priceWithVat
+            priceWithoutVat
+            vatAmount
+            isPriceFrom
+            percentageDiscount
+        }
+        availability {
+            name
+            status
+        }
+        stockQuantity
+        availableStoresCount
+        parameters {
+            group
+            name
+            unit {
+                name
+            }
+            values {
+                text
+            }
+        }
+        reviewsSummary {
+            averageRating
+            totalCount
+        }
+        ... on MainVariant {
+            variants {
+                uuid
+                fullName
+                catalogNumber
+                isSellingDenied
+                price {
+                    priceWithVat
+                    priceWithoutVat
+                }
+                availability {
+                    name
+                    status
+                }
+            }
+        }
+    }
+}
