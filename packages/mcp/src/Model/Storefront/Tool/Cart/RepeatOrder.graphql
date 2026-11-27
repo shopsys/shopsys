@@ -1,0 +1,77 @@
+mutation RepeatOrder($orderUuid: Uuid!, $shouldMerge: Boolean = true) {
+    AddOrderItemsToCart(input: { orderUuid: $orderUuid, shouldMerge: $shouldMerge }) {
+        items {
+            uuid
+            quantity
+            product {
+                uuid
+                fullName
+            }
+        }
+        promoCodes {
+            code
+        }
+        totalPrice {
+            priceWithVat
+            priceWithoutVat
+        }
+        modifications {
+            itemModifications {
+                noLongerListableCartItems {
+                    uuid
+                    product {
+                        uuid
+                        fullName
+                    }
+                }
+                cartItemsWithModifiedPrice {
+                    uuid
+                    product {
+                        uuid
+                        fullName
+                    }
+                }
+                cartItemsWithChangedQuantity {
+                    uuid
+                    product {
+                        uuid
+                        fullName
+                    }
+                }
+                cartItemsWithRemovedAdditionalServices {
+                    uuid
+                    product {
+                        uuid
+                        fullName
+                    }
+                }
+                cartItemsWithModifiedAdditionalServicePrices {
+                    uuid
+                    product {
+                        uuid
+                        fullName
+                    }
+                }
+            }
+            someProductWasRemovedFromEshop
+            transportModifications {
+                transportPriceChanged
+                transportUnavailable
+                transportWeightLimitExceeded
+            }
+            paymentModifications {
+                paymentPriceChanged
+                paymentUnavailable
+            }
+            promoCodeModifications {
+                noLongerApplicablePromoCode
+            }
+            giftVoucherModifications {
+                noLongerApplicableGiftVouchers
+            }
+            multipleAddedProductModifications {
+                notAddedProductNames
+            }
+        }
+    }
+}

@@ -8,16 +8,22 @@ use App\DataFixtures\Demo\CategoryDataFixture;
 use App\DataFixtures\Demo\CustomerUserDataFixture;
 use App\DataFixtures\Demo\GiftPlanDataFixture;
 use App\DataFixtures\Demo\ProductDataFixture;
+use App\DataFixtures\Demo\PromoCodeDataFixture;
 use App\Model\Category\Category;
 use App\Model\Customer\User\CustomerUser;
 use App\Model\Product\Product;
+use App\Model\Product\ProductDataFactory;
+use App\Model\Product\ProductFacade;
 use GraphQL\Language\Parser;
 use GraphQL\Validator\DocumentValidator;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
+use Shopsys\FrameworkBundle\Component\Router\DomainRouterFactory;
 use Shopsys\FrameworkBundle\Component\String\TransformStringHelper;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
+use Shopsys\FrameworkBundle\Model\Order\OrderFacade;
+use Shopsys\FrameworkBundle\Model\Order\PromoCode\PromoCode;
 use Shopsys\FrameworkBundle\Model\Product\GiftPlan\GiftPlan;
 use Shopsys\McpBundle\Model\Customer\McpConnection\CustomerUserMcpConnectionFacade;
 use Shopsys\McpBundle\Model\Storefront\StorefrontMcpSettingFacade;
@@ -25,6 +31,7 @@ use Shopsys\McpBundle\Model\Storefront\StorefrontMcpUrlProvider;
 use Shopsys\McpBundle\Model\Storefront\Tool\AbstractGraphqlStorefrontMcpTool;
 use Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpGraphqlExecutor;
 use Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolProvider;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Tests\App\Test\ApplicationTestCase;
 use Tests\FrontendApiBundle\Test\VeverkaRequestRecorder;
 
@@ -54,6 +61,26 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
      * @inject
      */
     protected StorefrontMcpGraphqlExecutor $storefrontMcpGraphqlExecutor;
+
+    /**
+     * @inject
+     */
+    protected DomainRouterFactory $domainRouterFactory;
+
+    /**
+     * @inject
+     */
+    protected OrderFacade $orderFacade;
+
+    /**
+     * @inject
+     */
+    protected ProductFacade $productFacade;
+
+    /**
+     * @inject
+     */
+    protected ProductDataFactory $productDataFactory;
 
     protected string $accessToken;
 
@@ -185,13 +212,14 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
     {
         $giftPlan = $this->getReferenceForDomain(GiftPlanDataFixture::GIFT_PLAN_VALID, Domain::FIRST_DOMAIN_ID, GiftPlan::class);
         $giftProduct = $giftPlan->getGiftProduct();
-        $this->callTool('add_to_cart', ['productUuid' => array_first($giftPlan->getMainProducts())->getUuid(), 'quantity' => 1]);
+        $addProductResult = $this->getToolResultContent($this->callTool('add_to_cart', ['productUuid' => array_first($giftPlan->getMainProducts())->getUuid(), 'quantity' => 1]))['AddToCart']['addProductResult'];
 
         $cart = $this->getToolResultContent($this->callTool('get_cart', []))['cart'];
 
         $giftItem = array_first(array_filter($cart['items'], static fn (array $item) => $item['type'] === 'productGift'));
         $this->assertSame($giftProduct->getUuid(), $giftItem['product']['uuid']);
         $this->assertNotSame($giftItem['product']['price'], $giftItem['product']['giftPrice']);
+        $this->assertSame([$giftProduct->getUuid()], array_column(array_column($addProductResult['cartItem']['relatedItems'], 'product'), 'uuid'));
     }
 
     public function testCategoryFoundInListOfCategoriesListsItsProducts(): void
@@ -303,6 +331,98 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         $this->assertStringContainsString('The product does not exist or is no longer offered.', $result['content'][0]['text']);
     }
 
+    public function testAgentFillsAndChangesCart(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+        $promoCode = $this->getReferenceForDomain(PromoCodeDataFixture::VALID_PROMO_CODE, Domain::FIRST_DOMAIN_ID, PromoCode::class);
+
+        $addProductResult = $this->getToolResultContent($this->callTool('add_to_cart', ['productUuid' => $product->getUuid(), 'quantity' => 2]))['AddToCart']['addProductResult'];
+        $cartWithPromoCode = $this->getToolResultContent($this->callTool('apply_promo_code', ['code' => $promoCode->getCode()]))['ApplyCodeToCart'];
+        $emptiedCart = $this->getToolResultContent($this->callTool('remove_from_cart', ['cartItemUuid' => $addProductResult['cartItem']['uuid']]))['RemoveFromCart'];
+
+        $this->assertSame($product->getUuid(), $addProductResult['cartItem']['product']['uuid']);
+        $this->assertSame(2, $addProductResult['addedQuantity']);
+        $this->assertSame($promoCode->getCode(), $cartWithPromoCode['promoCodes'][0]['code']);
+        $this->assertSame([], $emptiedCart['items']);
+    }
+
+    public function testRepeatedOrderFillsCart(): void
+    {
+        $orderUuid = $this->getToolResultContent($this->callTool('list_orders', []))['orders']['edges'][0]['node']['uuid'];
+
+        $cart = $this->getToolResultContent($this->callTool('repeat_order', ['orderUuid' => $orderUuid]))['AddOrderItemsToCart'];
+
+        $this->assertNotEmpty($cart['items']);
+    }
+
+    public function testRepeatedOrderReportsProductsThatCannotBeAdded(): void
+    {
+        $orderUuid = $this->getToolResultContent($this->callTool('list_orders', []))['orders']['edges'][0]['node']['uuid'];
+        $orderItem = array_first($this->orderFacade->getByUuid($orderUuid)->getProductItems());
+        $product = $orderItem->getProduct();
+        $this->assertInstanceOf(Product::class, $product);
+        $productData = $this->productDataFactory->createFromProduct($product);
+        $productData->sellingDenied = true;
+        $this->productFacade->edit($product->getId(), $productData);
+        $this->handleDispatchedRecalculationMessages();
+
+        $cart = $this->getToolResultContent($this->callTool('repeat_order', ['orderUuid' => $orderUuid]))['AddOrderItemsToCart'];
+
+        $this->assertSame([$orderItem->getName()], $cart['modifications']['multipleAddedProductModifications']['notAddedProductNames']);
+    }
+
+    public function testProductAddedToWishlistIsListed(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '2', Product::class);
+
+        $result = $this->callTool('add_to_product_list', ['productUuid' => $product->getUuid(), 'type' => 'WISHLIST']);
+        $productLists = $this->getToolResultContent($this->callTool('get_product_lists', []));
+
+        $this->assertFalse($result['isError'], $result['content'][0]['text']);
+        $this->assertContains(
+            $product->getUuid(),
+            array_column(array_column($productLists['wishlist'][0]['products']['edges'], 'node'), 'uuid'),
+        );
+    }
+
+    public function testReviewOfPurchasedProductIsVerifiedPurchase(): void
+    {
+        $purchasedProduct = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '10', Product::class);
+
+        $result = $this->callTool('create_product_review', ['productUuid' => $purchasedProduct->getUuid(), 'rating' => 5, 'text' => 'Great']);
+
+        $this->assertFalse($result['isError'], $result['content'][0]['text']);
+        $this->assertTrue($this->getToolResultContent($result)['CreateProductReview']['isVerifiedPurchase']);
+    }
+
+    public function testReviewOfUnknownProductTellsAgentThatProductIsNotOffered(): void
+    {
+        $result = $this->callTool('create_product_review', ['productUuid' => '00000000-0000-4000-8000-000000000000', 'rating' => 5]);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringContainsString('The product does not exist or is no longer offered.', $result['content'][0]['text']);
+    }
+
+    public function testProductQuestionIsSent(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+
+        $result = $this->callTool('ask_product_question', ['productUuid' => $product->getUuid(), 'question' => 'Is it waterproof?']);
+
+        $this->assertFalse($result['isError'], $result['content'][0]['text']);
+        $this->assertTrue($this->getToolResultContent($result)['ProductQuestion']);
+    }
+
+    public function testCheckoutLinkLogsCustomerInAndRedirectsToCart(): void
+    {
+        $result = $this->callTool('get_checkout_link', []);
+
+        $this->assertSame(
+            $this->domainRouterFactory->getRouter(Domain::FIRST_DOMAIN_ID)->generate('front_login', ['r' => $this->getRedirectTargetOfRoute('front_cart')], UrlGeneratorInterface::ABSOLUTE_URL),
+            $result['content'][0]['text'],
+        );
+    }
+
     /**
      * @param array<string, mixed> $arguments
      */
@@ -323,6 +443,34 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         yield 'search_products' => ['search_products', ['search' => 'television', 'filter' => ['minimalPrice' => '500', 'maximalPrice' => '100']]];
 
         yield 'get_category' => ['get_category', ['uuid' => '00000000-0000-4000-8000-000000000000', 'minimalPrice' => '500', 'maximalPrice' => '100']];
+    }
+
+    public function testValidationErrorTellsWhichArgumentIsInvalidAndWhy(): void
+    {
+        $result = $this->callTool('apply_promo_code', ['code' => 'NEEXISTUJE123']);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringStartsWith('input.promoCode: ', $result['content'][0]['text']);
+    }
+
+    public function testNegativeQuantityIsRejectedWithReason(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+
+        $result = $this->callTool('add_to_cart', ['productUuid' => $product->getUuid(), 'quantity' => -3]);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringStartsWith('input.quantity: ', $result['content'][0]['text']);
+    }
+
+    public function testUnavailableProductErrorTellsHowToFindOutTheReason(): void
+    {
+        $mainVariant = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '69', Product::class);
+
+        $result = $this->callTool('add_to_cart', ['productUuid' => $mainVariant->getUuid(), 'quantity' => 1]);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringContainsString('isMainVariant', $result['content'][0]['text']);
     }
 
     public function testProductListOfArticleIsReturnedAsCatalogNumbers(): void
@@ -356,6 +504,27 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         $this->assertArrayHasKey('todayOpeningHoursRanges', $store['openingHours']);
         $this->assertArrayNotHasKey('openingHoursOfDays', $store['openingHours']);
         $this->assertCount(7, $storeDetail['openingHours']['openingHoursOfDays']);
+    }
+
+    public function testAppliedPromoCodeIsRemoved(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+        $promoCode = $this->getReferenceForDomain(PromoCodeDataFixture::VALID_PROMO_CODE, Domain::FIRST_DOMAIN_ID, PromoCode::class);
+        $this->callTool('add_to_cart', ['productUuid' => $product->getUuid(), 'quantity' => 1]);
+        $this->callTool('apply_promo_code', ['code' => $promoCode->getCode()]);
+
+        $result = $this->callTool('remove_promo_code', ['code' => $promoCode->getCode()]);
+
+        $this->assertFalse($result['isError'], $result['content'][0]['text']);
+        $this->assertSame([], $this->getToolResultContent($result)['RemoveCodeFromCart']['promoCodes']);
+    }
+
+    public function testRemovingPromoCodeThatIsNotAppliedIsRejected(): void
+    {
+        $result = $this->callTool('remove_promo_code', ['code' => 'NOT-APPLIED-CODE']);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringContainsString('is not applied', $result['content'][0]['text']);
     }
 
     public function testUnknownToolIsRejected(): void
@@ -427,5 +596,13 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         ], $headers);
 
         return self::$client->getResponseData();
+    }
+
+    protected function getRedirectTargetOfRoute(string $routeName): string
+    {
+        $route = $this->domainRouterFactory->getRouter(Domain::FIRST_DOMAIN_ID)->getRouteCollection()->get($routeName);
+        $this->assertNotNull($route);
+
+        return ltrim($route->getPath(), '/');
     }
 }

@@ -1,0 +1,10 @@
+query RemovePromoCodeAppliedCodes {
+    cart {
+        promoCodes {
+            code
+        }
+        giftVouchers {
+            code
+        }
+    }
+}
