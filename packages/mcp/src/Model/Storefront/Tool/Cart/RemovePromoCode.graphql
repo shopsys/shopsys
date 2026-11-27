@@ -1,0 +1,19 @@
+mutation RemovePromoCode($code: String!) {
+    RemoveCodeFromCart(input: { code: $code }) {
+        items {
+            uuid
+            quantity
+            product {
+                uuid
+                fullName
+            }
+        }
+        promoCodes {
+            code
+        }
+        totalPrice {
+            priceWithVat
+            priceWithoutVat
+        }
+    }
+}
