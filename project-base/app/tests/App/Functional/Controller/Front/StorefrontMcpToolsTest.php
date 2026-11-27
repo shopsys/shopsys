@@ -407,6 +407,23 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         $this->assertStringContainsString('is not applied', $result['content'][0]['text']);
     }
 
+    public function testInvalidArgumentsAreReturnedAsToolError(): void
+    {
+        $result = $this->callTool('get_product', ['uuid' => 'not-a-uuid']);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringStartsWith('Invalid arguments', $result['content'][0]['text']);
+    }
+
+    public function testNullArgumentIsTreatedAsNotSet(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+
+        $result = $this->callTool('search_products', ['search' => $product->getCatnum(), 'after' => null, 'first' => null]);
+
+        $this->assertFalse($result['isError'], $result['content'][0]['text']);
+    }
+
     public function testUnknownToolIsRejected(): void
     {
         $response = $this->callMcp('tools/call', ['name' => 'unknown_tool', 'arguments' => []]);
