@@ -12,3 +12,5 @@ export const COMPLAINT_CREATED_BEFORE_QUERY_PARAMETER_NAME = 'createdBefore' as 
 export const COMPLAINT_STATUS_QUERY_PARAMETER_NAME = 'status' as const;
 export const WRITE_REVIEW_PRODUCT_QUERY_PARAMETER_NAME = 'writeReviewProduct' as const;
 export const WRITE_REVIEW_ORDER_HASH_QUERY_PARAMETER_NAME = 'writeReviewOrderHash' as const;
+export const CREATE_COMPLAINT_ORDER_QUERY_PARAMETER_NAME = 'orderUuid' as const;
+export const CREATE_COMPLAINT_ORDER_ITEM_QUERY_PARAMETER_NAME = 'orderItemUuid' as const;

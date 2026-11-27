@@ -22,7 +22,7 @@ export const pushQueries = (router: NextRouter, queries: UrlQueries, isPush?: bo
         };
     }
 
-    router[isPush ? 'push' : 'replace'](
+    return router[isPush ? 'push' : 'replace'](
         {
             pathname: router.pathname,
             query: filteredQueriesWithDynamicParam,
