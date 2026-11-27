@@ -3,6 +3,7 @@ query SearchProducts(
     $onlyInStock: Boolean
     $minimalPrice: Money
     $maximalPrice: Money
+    $brands: [Uuid!]
     $orderingMode: ProductOrderingModeEnum
     $first: Int = 10
     $after: String
@@ -10,7 +11,7 @@ query SearchProducts(
 ) {
     productsSearch(
         searchInput: { search: $search, userIdentifier: $userIdentifier }
-        filter: { onlyInStock: $onlyInStock, minimalPrice: $minimalPrice, maximalPrice: $maximalPrice }
+        filter: { onlyInStock: $onlyInStock, minimalPrice: $minimalPrice, maximalPrice: $maximalPrice, brands: $brands }
         orderingMode: $orderingMode
         first: $first
         after: $after
@@ -28,6 +29,7 @@ query SearchProducts(
                 link
                 isMainVariant
                 isSellingDenied
+                isInquiryType
                 brand {
                     name
                 }

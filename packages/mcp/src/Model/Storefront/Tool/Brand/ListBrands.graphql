@@ -1,0 +1,7 @@
+query ListBrands {
+    brands {
+        uuid
+        name
+        link
+    }
+}

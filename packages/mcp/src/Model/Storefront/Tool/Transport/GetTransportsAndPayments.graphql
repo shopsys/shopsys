@@ -1,0 +1,20 @@
+query GetTransportsAndPayments {
+    transports {
+        uuid
+        name
+        description
+        price {
+            priceWithVat
+            priceWithoutVat
+        }
+        payments {
+            uuid
+            name
+            description
+            price {
+                priceWithVat
+                priceWithoutVat
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+query ListOrders($search: String, $createdAfter: DateTime, $createdBefore: DateTime, $first: Int = 10, $after: String) {
+    orders(filter: { search: $search, createdAfter: $createdAfter, createdBefore: $createdBefore }, first: $first, after: $after) {
+        totalCount
+        pageInfo {
+            hasNextPage
+            endCursor
+        }
+        edges {
+            node {
+                uuid
+                number
+                creationDate
+                status
+                isPaid
+                totalPrice {
+                    priceWithVat
+                    priceWithoutVat
+                }
+            }
+        }
+    }
+}

@@ -44,13 +44,19 @@ abstract class AbstractGraphqlStorefrontMcpTool implements StorefrontMcpToolInte
     #[Override]
     public function execute(array $arguments): CallToolResult
     {
+        $argumentsError = $this->findArgumentsError($arguments);
+
+        if ($argumentsError !== null) {
+            return CallToolResult::error([new TextContent($argumentsError)]);
+        }
+
         $result = $this->storefrontMcpGraphqlExecutor->execute(
             $this->getGraphqlDocument(),
             [...$arguments, ...$this->getFixedVariables()],
         );
 
         if (array_key_exists('errors', $result)) {
-            return CallToolResult::error([new TextContent(implode("\n", array_column($result['errors'], 'message')))]);
+            return $this->createGraphqlErrorResult($result['errors']);
         }
 
         $warningMessages = array_column($result['extensions']['warnings'] ?? [], 'message');
@@ -67,6 +73,43 @@ abstract class AbstractGraphqlStorefrontMcpTool implements StorefrontMcpToolInte
         }
 
         return CallToolResult::success([new TextContent(json_encode($content, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE))]);
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $errors
+     */
+    protected function createGraphqlErrorResult(array $errors): CallToolResult
+    {
+        $messages = [];
+
+        foreach ($errors as $error) {
+            $violationsByField = $error['extensions']['validation'] ?? null;
+
+            // the message of a validation error is only "validation", the reasons are in the violations of the fields
+            if (!is_array($violationsByField)) {
+                $messages[] = $error['message'];
+
+                continue;
+            }
+
+            foreach ($violationsByField as $field => $violations) {
+                foreach ($violations as $violation) {
+                    $messages[] = sprintf('%s: %s', $field, $violation['message']);
+                }
+            }
+        }
+
+        return CallToolResult::error([new TextContent(implode("\n", $messages))]);
+    }
+
+    /**
+     * Checks of arguments the GraphQL schema cannot express, the message tells the agent how to fix the arguments
+     *
+     * @param array<string, mixed> $arguments
+     */
+    protected function findArgumentsError(array $arguments): ?string
+    {
+        return null;
     }
 
     /**
@@ -87,6 +130,17 @@ abstract class AbstractGraphqlStorefrontMcpTool implements StorefrontMcpToolInte
     protected function getVariableDescriptions(): array
     {
         return [];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function getPaginationVariableDescriptions(): array
+    {
+        return [
+            'first' => 'Number of returned items',
+            'after' => 'Value of pageInfo.endCursor of the previous page to get the next page',
+        ];
     }
 
     /**
