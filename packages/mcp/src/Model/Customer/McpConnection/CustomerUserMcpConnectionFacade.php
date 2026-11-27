@@ -105,6 +105,39 @@ class CustomerUserMcpConnectionFacade
     }
 
     /**
+     * Connections whose agent can still use or refresh its tokens
+     *
+     * @return \Shopsys\McpBundle\Model\Customer\McpConnection\CustomerUserMcpConnection[]
+     */
+    public function getActiveConnectionsByCustomerUser(CustomerUser $customerUser): array
+    {
+        $now = $this->clock->now();
+
+        return array_values(array_filter(
+            $this->customerUserMcpConnectionRepository->getAllByCustomerUser($customerUser),
+            fn (CustomerUserMcpConnection $connection): bool => $connection->isRefreshTokenValidAt($now)
+                && $this->isCustomerUserSecurityUnchangedSinceConnected($connection),
+        ));
+    }
+
+    /**
+     * @return bool false when the customer has no such connection
+     */
+    public function removeConnection(CustomerUser $customerUser, string $connectionUuid): bool
+    {
+        $connection = $this->customerUserMcpConnectionRepository->findByUuidAndCustomerUser($connectionUuid, $customerUser);
+
+        if ($connection === null) {
+            return false;
+        }
+
+        $this->em->remove($connection);
+        $this->em->flush();
+
+        return true;
+    }
+
+    /**
      * A password or role change disconnects the agents in the same way it logs out the customer's devices
      */
     protected function isCustomerUserSecurityUnchangedSinceConnected(CustomerUserMcpConnection $connection): bool

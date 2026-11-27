@@ -12,3 +12,11 @@ StorefrontMcpMutationDecorator:
                         validation: cascade
                 access: "@=isAuthenticated()"
                 resolve: "@=mutation('authorizeMcpClientMutation', args, validator)"
+            RevokeMcpConnection:
+                type: Boolean!
+                description: "Revokes the access of an AI agent (MCP client) to the logged-in customer's account"
+                args:
+                    input:
+                        type: RevokeMcpConnectionInput!
+                access: "@=isAuthenticated()"
+                resolve: "@=mutation('revokeMcpConnectionMutation', args)"

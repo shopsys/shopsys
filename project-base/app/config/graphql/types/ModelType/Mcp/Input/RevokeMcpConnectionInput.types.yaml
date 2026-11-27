@@ -1,0 +1,4 @@
+RevokeMcpConnectionInput:
+    type: input-object
+    inherits:
+        - 'RevokeMcpConnectionInputDecorator'
