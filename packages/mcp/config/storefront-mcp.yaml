@@ -8,6 +8,19 @@ services:
         arguments:
             $logger: '@monolog.logger.mcp'
 
+    # not autoconfigured, the MCP bundle would add them to the administration MCP server
+    Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpCallToolHandler:
+        autoconfigure: false
+        arguments:
+            $logger: '@monolog.logger.mcp'
+
+    Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolLoader:
+        autoconfigure: false
+
+    Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolProvider:
+        arguments:
+            $storefrontMcpTools: !tagged_iterator shopsys_mcp.storefront_tool
+
     shopsys_mcp.storefront.session_store:
         class: Mcp\Server\Session\Psr16SessionStore
         arguments:
@@ -26,6 +39,8 @@ services:
             - setEventDispatcher: ['@event_dispatcher']
             - setSession: ['@shopsys_mcp.storefront.session_store']
             - setLogger: ['@Shopsys\McpBundle\Component\Logger\StorefrontMcpSdkLogger']
+            - addLoader: ['@Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolLoader']
+            - addRequestHandler: ['@Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpCallToolHandler']
 
     shopsys_mcp.storefront.server:
         class: Mcp\Server
