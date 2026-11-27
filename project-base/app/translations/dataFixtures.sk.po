@@ -382,6 +382,9 @@ msgstr "Aktívny/Pasívny"
 msgid "Adaptive Sync Technology"
 msgstr "Technológia Adaptive Sync"
 
+msgid "Add products to your cart, apply a discount code, and repeat a previous order"
+msgstr "Pridá produkty do košíka, uplatní zľavový kód a zopakuje predchádzajúcu objednávku"
+
 msgid "Advice for comparing headphones, speakers, and home audio equipment."
 msgstr "Rady na porovnanie slúchadiel, reproduktorov a domácej audiotechniky."
 
@@ -393,6 +396,9 @@ msgstr "Alternatívny pohľad na %productName%"
 
 msgid "Annual energy consumption"
 msgstr "Ročná spotreba energie"
+
+msgid "Answer questions about delivery, payment, stores, and our terms"
+msgstr "Odpovie na otázky o doprave, platbe, predajniach a našich podmienkach"
 
 msgid "Any video footage or interview requirements"
 msgstr "Požiadavky na videozábery alebo rozhovor"
@@ -598,6 +604,9 @@ msgstr ""
 msgid "Check the store detail before visiting for its current address, opening hours, available services, and holiday schedule."
 msgstr ""
 
+msgid "Check your orders and complaints and prepare a complaint form for you"
+msgstr "Skontroluje vaše objednávky a reklamácie a pripraví vám formulár reklamácie"
+
 msgid "Children's books"
 msgstr "Detské knihy"
 
@@ -669,6 +678,9 @@ msgstr "Reklamcia"
 
 msgid "Computer accessories"
 msgstr "Počítačové príslušenstvo"
+
+msgid "Connect your AI assistant to your customer account and shop by simply talking to it. The assistant can find and compare products, fill your cart, and check your orders. You always finish the order and pay yourself."
+msgstr "Pripojte svojho AI asistenta k zákazníckemu účtu a nakupujte jednoducho rozhovorom. Asistent nájde a porovná produkty, naplní košík a skontroluje vaše objednávky. Objednávku dokončíte a zaplatíte vždy sami."
 
 msgid "Connection method"
 msgstr "Spôsob pripojenia"
@@ -1249,6 +1261,9 @@ msgstr ""
 msgid "How to clean a television screen safely"
 msgstr "Ako bezpečne vyčistiť obrazovku televízora"
 
+msgid "How to connect your assistant"
+msgstr "Ako asistenta pripojiť"
+
 msgid "How we work with reviews"
 msgstr "Ako pracujeme s recenziami"
 
@@ -1281,6 +1296,9 @@ msgstr "Pútavé Full HD rozlíšenie"
 
 msgid "In Progress"
 msgstr "V procese"
+
+msgid "In your AI assistant, add a custom connector (MCP server) with the address %mcpServerUrl%."
+msgstr "Vo svojom AI asistentovi pridajte vlastný konektor (MCP server) s adresou %mcpServerUrl%."
 
 msgid "Indicates whether the device can connect wirelessly to nearby Bluetooth devices."
 msgstr "Uvádza, či sa zariadenie môže bezdrôtovo pripojiť k okolitým zariadeniam cez Bluetooth."
@@ -1372,6 +1390,9 @@ msgstr "Časovo obmedzená akcia na Samsung Smart TV. Pri kúpe troch televízor
 msgid "Localization"
 msgstr "Lokalizácia"
 
+msgid "Log in to your customer account when the assistant asks you to and allow it access."
+msgstr "Keď vás o to asistent požiada, prihláste sa do svojho zákazníckeho účtu a povoľte mu prístup."
+
 msgid "Login"
 msgstr "Prihlásenie"
 
@@ -1425,6 +1446,9 @@ msgstr "Základné informácie"
 
 msgid "Main information mouse"
 msgstr "Základné informácie myš"
+
+msgid "Manage your wishlist and product comparison"
+msgstr "Spravuje vaše obľúbené produkty a porovnanie"
 
 msgid "Material"
 msgstr "Materiál"
@@ -2017,6 +2041,9 @@ msgstr "Bezproblémové ovládanie"
 msgid "Search"
 msgstr "Vyhľadávanie"
 
+msgid "Search products, compare their parameters, prices, and availability, and read reviews"
+msgstr "Vyhľadá produkty, porovná ich parametre, ceny a dostupnosť a prečíta recenzie"
+
 msgid "Second Christmas Day"
 msgstr "Druhý vianočný deň"
 
@@ -2046,6 +2073,9 @@ msgstr ""
 
 msgid "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
 msgstr ""
+
+msgid "Shopping with an AI assistant"
+msgstr "Nakupovanie s AI asistentom"
 
 msgid "Shopsys Platform"
 msgstr "Shopsys Platform"
@@ -2293,6 +2323,9 @@ msgstr "Televízory a obrazovky"
 msgid "Televisions and displays | Demo shop"
 msgstr "Televízory a obrazovky | Demo shop"
 
+msgid "Tell the assistant what you need, for example: Find a television up to 55 inches that is in stock and add it to my cart."
+msgstr "Povedzte asistentovi, čo potrebujete, napríklad: Nájdi televízor do 55 palcov, ktorý je na sklade, a pridaj ho do košíka."
+
 msgid "Terms and conditions of department stores"
 msgstr "Obchodné podmienky obchodných domov"
 
@@ -2313,6 +2346,9 @@ msgstr "Televízny monitor PLS LED, 1000:1, 5ms, 1920x1080, tuner DVB-T/C, PiP+,
 
 msgid "The amount of data the device can store."
 msgstr "Množstvo dát, ktoré možno do zariadenia uložiť."
+
+msgid "The assistant sees and does only what you can do in your account, and it cannot create an order or pay. When it is ready, it gives you a link to your cart. You can revoke its access at any time in your account in the AI assistants section."
+msgstr "Asistent vidí a robí len to, čo môžete vo svojom účte vy, a nemôže vytvoriť objednávku ani platiť. Keď bude hotovo, pošle vám odkaz do košíka. Prístup mu môžete kedykoľvek odobrať vo svojom účte v sekcii AI asistenti."
 
 msgid "The best technology saves time, reduces energy consumption, or improves comfort while remaining simple to control and maintain."
 msgstr ""
@@ -2629,6 +2665,9 @@ msgstr "Čo je nové pri bezdrôtových slúchadlách"
 msgid "What it means in everyday use"
 msgstr ""
 
+msgid "What the assistant can do for you"
+msgstr "Čo pre vás asistent urobí"
+
 msgid "What to include in your request"
 msgstr "Čo uviesť v žiadosti"
 
@@ -2691,6 +2730,9 @@ msgstr "YENKEE YSP 1005WH biely"
 
 msgid "Yes"
 msgstr "Áno"
+
+msgid "You stay in control"
+msgstr "Máte všetko pod kontrolou"
 
 msgid "You will be welcomed by friendly staff!"
 msgstr "Privíta vás priateľský personál!"

@@ -382,6 +382,9 @@ msgstr ""
 msgid "Adaptive Sync Technology"
 msgstr ""
 
+msgid "Add products to your cart, apply a discount code, and repeat a previous order"
+msgstr ""
+
 msgid "Advice for comparing headphones, speakers, and home audio equipment."
 msgstr "Advice for comparing headphones, speakers, and home audio equipment."
 
@@ -392,6 +395,9 @@ msgid "Alternative view of %productName%"
 msgstr ""
 
 msgid "Annual energy consumption"
+msgstr ""
+
+msgid "Answer questions about delivery, payment, stores, and our terms"
 msgstr ""
 
 msgid "Any video footage or interview requirements"
@@ -598,6 +604,9 @@ msgstr "Check the details that affect daily use"
 msgid "Check the store detail before visiting for its current address, opening hours, available services, and holiday schedule."
 msgstr "Check the store detail before visiting for its current address, opening hours, available services, and holiday schedule."
 
+msgid "Check your orders and complaints and prepare a complaint form for you"
+msgstr ""
+
 msgid "Children's books"
 msgstr "Children's books"
 
@@ -669,6 +678,9 @@ msgstr ""
 
 msgid "Computer accessories"
 msgstr "Computer accessories"
+
+msgid "Connect your AI assistant to your customer account and shop by simply talking to it. The assistant can find and compare products, fill your cart, and check your orders. You always finish the order and pay yourself."
+msgstr ""
 
 msgid "Connection method"
 msgstr ""
@@ -1249,6 +1261,9 @@ msgstr "How to choose the right TV for your living room"
 msgid "How to clean a television screen safely"
 msgstr "How to clean a television screen safely"
 
+msgid "How to connect your assistant"
+msgstr ""
+
 msgid "How we work with reviews"
 msgstr ""
 
@@ -1280,6 +1295,9 @@ msgid "Immersive Full HD resolution"
 msgstr ""
 
 msgid "In Progress"
+msgstr ""
+
+msgid "In your AI assistant, add a custom connector (MCP server) with the address %mcpServerUrl%."
 msgstr ""
 
 msgid "Indicates whether the device can connect wirelessly to nearby Bluetooth devices."
@@ -1372,6 +1390,9 @@ msgstr ""
 msgid "Localization"
 msgstr ""
 
+msgid "Log in to your customer account when the assistant asks you to and allow it access."
+msgstr ""
+
 msgid "Login"
 msgstr ""
 
@@ -1424,6 +1445,9 @@ msgid "Main information"
 msgstr ""
 
 msgid "Main information mouse"
+msgstr ""
+
+msgid "Manage your wishlist and product comparison"
 msgstr ""
 
 msgid "Material"
@@ -2017,6 +2041,9 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
+msgid "Search products, compare their parameters, prices, and availability, and read reviews"
+msgstr ""
+
 msgid "Second Christmas Day"
 msgstr ""
 
@@ -2046,6 +2073,9 @@ msgstr "Set priorities before comparing models"
 
 msgid "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
 msgstr "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
+
+msgid "Shopping with an AI assistant"
+msgstr ""
 
 msgid "Shopsys Platform"
 msgstr "Shopsys Platform"
@@ -2293,6 +2323,9 @@ msgstr "Televisions and displays"
 msgid "Televisions and displays | Demo shop"
 msgstr "Televisions and displays | Demo shop"
 
+msgid "Tell the assistant what you need, for example: Find a television up to 55 inches that is in stock and add it to my cart."
+msgstr ""
+
 msgid "Terms and conditions of department stores"
 msgstr ""
 
@@ -2313,6 +2346,9 @@ msgstr ""
 
 msgid "The amount of data the device can store."
 msgstr "The amount of data the device can store."
+
+msgid "The assistant sees and does only what you can do in your account, and it cannot create an order or pay. When it is ready, it gives you a link to your cart. You can revoke its access at any time in your account in the AI assistants section."
+msgstr ""
 
 msgid "The best technology saves time, reduces energy consumption, or improves comfort while remaining simple to control and maintain."
 msgstr "The best technology saves time, reduces energy consumption, or improves comfort while remaining simple to control and maintain."
@@ -2629,6 +2665,9 @@ msgstr "What is new in wireless headphones"
 msgid "What it means in everyday use"
 msgstr "What it means in everyday use"
 
+msgid "What the assistant can do for you"
+msgstr ""
+
 msgid "What to include in your request"
 msgstr "What to include in your request"
 
@@ -2690,6 +2729,9 @@ msgid "YENKEE YSP 1005WH white"
 msgstr ""
 
 msgid "Yes"
+msgstr ""
+
+msgid "You stay in control"
 msgstr ""
 
 msgid "You will be welcomed by friendly staff!"
