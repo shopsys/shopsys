@@ -1,0 +1,4 @@
+McpConnection:
+    type: object
+    inherits:
+        - 'McpConnectionDecorator'

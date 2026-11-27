@@ -70,6 +70,7 @@
     * [MainBlogCategoryData](#mainblogcategorydata)
     * [MainVariant](#mainvariant)
     * [McpClient](#mcpclient)
+    * [McpConnection](#mcpconnection)
     * [NavigationItem](#navigationitem)
     * [NavigationItemCategoriesByColumns](#navigationitemcategoriesbycolumns)
     * [NewsletterSubscriber](#newslettersubscriber)
@@ -186,6 +187,7 @@
     * [RemoveCustomerUserDataInput](#removecustomeruserdatainput)
     * [RemoveFromCartInput](#removefromcartinput)
     * [RestoreCartGiftInput](#restorecartgiftinput)
+    * [RevokeMcpConnectionInput](#revokemcpconnectioninput)
     * [SearchInput](#searchinput)
     * [SetCartItemAdditionalServicesInput](#setcartitemadditionalservicesinput)
   * [Enums](#enums)
@@ -873,6 +875,15 @@ Returns the AI agent (MCP client) that asks the logged-in customer for access, o
 <td colspan="2" align="right" valign="top">redirectUri</td>
 <td valign="top"><a href="#string">String</a>!</td>
 <td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="query.mcpconnections">mcpConnections</strong></td>
+<td valign="top">[<a href="#mcpconnection">McpConnection</a>!]!</td>
+<td>
+
+Returns AI agents (MCP clients) connected to the logged-in customer's account, the most recently connected first
+
+</td>
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="query.navigation">navigation</strong></td>
@@ -2175,6 +2186,20 @@ Restore a manually removed gift that is still available for the cart
 <tr>
 <td colspan="2" align="right" valign="top">input</td>
 <td valign="top"><a href="#restorecartgiftinput">RestoreCartGiftInput</a>!</td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="mutation.revokemcpconnection">RevokeMcpConnection</strong></td>
+<td valign="top"><a href="#boolean">Boolean</a>!</td>
+<td>
+
+Revokes the access of an AI agent (MCP client) to the logged-in customer's account
+
+</td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">input</td>
+<td valign="top"><a href="#revokemcpconnectioninput">RevokeMcpConnectionInput</a>!</td>
 <td></td>
 </tr>
 <tr>
@@ -7187,6 +7212,48 @@ URI the customer is redirected to after granting or denying the access
 </tbody>
 </table>
 
+### McpConnection
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="mcpconnection.clientname">clientName</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Name of the AI agent as it introduced itself, it is not verified
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="mcpconnection.createdat">createdAt</strong></td>
+<td valign="top"><a href="#datetime">DateTime</a>!</td>
+<td>
+
+Date and time when the customer granted the access
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="mcpconnection.uuid">uuid</strong></td>
+<td valign="top"><a href="#uuid">Uuid</a>!</td>
+<td>
+
+UUID of the connection
+
+</td>
+</tr>
+</tbody>
+</table>
+
 ### NavigationItem
 
 Represents a navigation structure item
@@ -8293,7 +8360,7 @@ Order items related to this order item (e.g. additional services of a product it
 <td valign="top"><a href="#int">Int</a>!</td>
 <td>
 
-Quantity still available for complaint after subtracting quantities claimed by complaints that are unresolved or resolved by money return
+Quantity still available for complaint after subtracting quantities claimed by complaints that are unresolved or resolved by money return, always 0 for items that are not products
 
 </td>
 </tr>
@@ -11826,6 +11893,15 @@ Settings related to SEO
 <td>
 
 Returns available social network logins
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="settings.storefrontmcpenabled">storefrontMcpEnabled</strong></td>
+<td valign="top"><a href="#boolean">Boolean</a>!</td>
+<td>
+
+Returns true if customers can connect AI agents (MCP clients) to their account on the current domain
 
 </td>
 </tr>
@@ -15826,6 +15902,29 @@ UUID of the removed gift product to restore
 <td>
 
 UUID of the product in the cart the removed gift belongs to
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### RevokeMcpConnectionInput
+
+<table>
+<thead>
+<tr>
+<th colspan="2" align="left">Field</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="revokemcpconnectioninput.uuid">uuid</strong></td>
+<td valign="top"><a href="#uuid">Uuid</a>!</td>
+<td>
+
+UUID of the connection of the AI agent
 
 </td>
 </tr>

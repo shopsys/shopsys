@@ -13,3 +13,8 @@ StorefrontMcpQueryDecorator:
                         type: String!
                 access: "@=isAuthenticated()"
                 resolve: "@=query('mcpClientQuery', args['clientId'], args['redirectUri'])"
+            mcpConnections:
+                type: '[McpConnection!]!'
+                description: "Returns AI agents (MCP clients) connected to the logged-in customer's account, the most recently connected first"
+                access: "@=isAuthenticated()"
+                resolve: "@=query('mcpConnectionsQuery')"
