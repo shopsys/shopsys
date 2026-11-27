@@ -45,4 +45,14 @@ class McpClientAnonymousTest extends GraphQlTestCase
         $this->assertResponseContainsArrayOfWarnings($response);
         $this->assertSame('access-denied', $this->getWarningsFromResponse($response)[0]['extensions']['userCode']);
     }
+
+    public function testSettingsShowWhetherCustomersCanConnectAgents(): void
+    {
+        $enabledResponse = $this->getResponseContentForGql(__DIR__ . '/graphql/StorefrontMcpEnabledQuery.graphql');
+        $this->storefrontMcpSettingFacade->setEnabled(false, Domain::FIRST_DOMAIN_ID);
+        $disabledResponse = $this->getResponseContentForGql(__DIR__ . '/graphql/StorefrontMcpEnabledQuery.graphql');
+
+        $this->assertTrue($enabledResponse['data']['settings']['storefrontMcpEnabled']);
+        $this->assertFalse($disabledResponse['data']['settings']['storefrontMcpEnabled']);
+    }
 }
