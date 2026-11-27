@@ -16,6 +16,7 @@ class SearchProductsTool extends AbstractGraphqlStorefrontMcpTool
         StorefrontMcpGraphqlExecutor $storefrontMcpGraphqlExecutor,
         StorefrontMcpToolInputSchemaFactory $storefrontMcpToolInputSchemaFactory,
         protected readonly CurrentCustomerUser $currentCustomerUser,
+        protected readonly ProductPriceRangeArgumentsValidator $productPriceRangeArgumentsValidator,
     ) {
         parent::__construct($storefrontMcpGraphqlExecutor, $storefrontMcpToolInputSchemaFactory);
     }
@@ -30,7 +31,8 @@ class SearchProductsTool extends AbstractGraphqlStorefrontMcpTool
     public function getDescription(): string
     {
         return 'Searches products of the e-shop by a phrase. Prices are the prices of the logged-in customer. '
-            . 'A main variant cannot be added to the cart, call get_product to list its variants.';
+            . 'A main variant cannot be added to the cart, call get_product to list its variants. '
+            . 'Products on inquiry (isInquiryType) have no price, so minimalPrice and maximalPrice never exclude them.';
     }
 
     #[Override]
@@ -58,10 +60,16 @@ class SearchProductsTool extends AbstractGraphqlStorefrontMcpTool
     protected function getVariableDescriptions(): array
     {
         return [
+            ...$this->getPaginationVariableDescriptions(),
             'search' => 'Searched phrase, e.g. a product name, a brand or a catalog number',
             'orderingMode' => 'Ordering of the found products, the most relevant first when not set',
-            'first' => 'Number of returned products',
-            'after' => 'Value of pageInfo.endCursor of the previous page to get the next page',
+            'brands' => 'UUIDs of brands to filter the products by, e.g. from list_brands',
         ];
+    }
+
+    #[Override]
+    protected function findArgumentsError(array $arguments): ?string
+    {
+        return $this->productPriceRangeArgumentsValidator->findPriceRangeError($arguments);
     }
 }
