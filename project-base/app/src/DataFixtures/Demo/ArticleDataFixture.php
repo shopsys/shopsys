@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DataFixtures\Demo;
 
 use App\Model\Category\Category;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Override;
 use Ramsey\Uuid\Uuid;
@@ -18,9 +19,11 @@ use Shopsys\FrameworkBundle\Model\Article\Article;
 use Shopsys\FrameworkBundle\Model\Article\ArticleData;
 use Shopsys\FrameworkBundle\Model\Article\ArticleDataFactory;
 use Shopsys\FrameworkBundle\Model\Article\ArticleFacade;
+use Shopsys\McpBundle\Model\Storefront\StorefrontMcpSettingFacade;
+use Shopsys\McpBundle\Model\Storefront\StorefrontMcpUrlProvider;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-class ArticleDataFixture extends AbstractReferenceFixture
+class ArticleDataFixture extends AbstractReferenceFixture implements DependentFixtureInterface
 {
     public const string ARTICLE_TERMS_AND_CONDITIONS = 'article_terms_and_conditions';
     public const string ARTICLE_PRIVACY_POLICY = 'article_privacy_policy';
@@ -52,6 +55,8 @@ class ArticleDataFixture extends AbstractReferenceFixture
         private readonly ArticleDataFactory $articleDataFactory,
         private readonly DomainRouterFactory $domainRouterFactory,
         private readonly Domain $domain,
+        private readonly StorefrontMcpUrlProvider $storefrontMcpUrlProvider,
+        private readonly StorefrontMcpSettingFacade $storefrontMcpSettingFacade,
     ) {
     }
 
@@ -225,16 +230,27 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 ),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_NONE,
                 self::REFERENCE_NAME_KEY => self::PRODUCT_REVIEW_POLICY_ARTICLE,
-            ], [
-                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Article for search testing',
-                self::ATTRIBUTE_NAME_KEY => t('How Dina chooses reliable electronics', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('Dina is preparing a comfortable home office and compares a monitor, headphones, and practical accessories before ordering.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                    t('A simple checklist before purchase', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                    t('She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                ),
-                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_NONE,
             ],
+        ];
+
+        if ($this->storefrontMcpSettingFacade->isEnabled($domainConfig->getId())) {
+            $articles[] = [
+                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Shopping with an AI assistant',
+                self::ATTRIBUTE_NAME_KEY => t('Shopping with an AI assistant', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_TEXT_KEY => $this->createAiAssistantArticleText($locale, $this->storefrontMcpUrlProvider->getResourceUrl($domainConfig)),
+                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_2,
+            ];
+        }
+
+        $articles[] = [
+            self::ATTRIBUTE_PLAIN_NAME_KEY => 'Article for search testing',
+            self::ATTRIBUTE_NAME_KEY => t('How Dina chooses reliable electronics', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
+                t('Dina is preparing a comfortable home office and compares a monitor, headphones, and practical accessories before ordering.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                t('A simple checklist before purchase', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                t('She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            ),
+            self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_NONE,
         ];
 
         foreach ($articles as &$article) {
@@ -327,6 +343,40 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 </ul>
             </div>
         EOT));
+    }
+
+    private function createAiAssistantArticleText(string $locale, string $mcpServerUrl): string
+    {
+        $intro = t('Connect your AI assistant to your customer account and shop by simply talking to it. The assistant can find and compare products, fill your cart, and check your orders. You always finish the order and pay yourself.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $connectHeading = t('How to connect your assistant', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $connectStepServer = t('In your AI assistant, add a custom connector (MCP server) with the address %mcpServerUrl%.', ['%mcpServerUrl%' => '<strong>' . $mcpServerUrl . '</strong>'], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $connectStepLogin = t('Log in to your customer account when the assistant asks you to and allow it access.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $connectStepAsk = t('Tell the assistant what you need, for example: Find a television up to 55 inches that is in stock and add it to my cart.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $abilitiesHeading = t('What the assistant can do for you', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $abilityProducts = t('Search products, compare their parameters, prices, and availability, and read reviews', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $abilityCart = t('Add products to your cart, apply a discount code, and repeat a previous order', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $abilityLists = t('Manage your wishlist and product comparison', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $abilityOrders = t('Check your orders and complaints and prepare a complaint form for you', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $abilityInformation = t('Answer questions about delivery, payment, stores, and our terms', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $controlHeading = t('You stay in control', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $controlText = t('The assistant sees and does only what you can do in your account, and it cannot create an order or pay. When it is ready, it gives you a link to your cart. You can revoke its access at any time in your account in the AI assistants section.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+
+        return sprintf(
+            '<div class="gjs-text-ckeditor"><p>%s</p><h2>%s</h2><ol><li>%s</li><li>%s</li><li>%s</li></ol><h2>%s</h2><ul><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li></ul><h2>%s</h2><p>%s</p></div>',
+            $intro,
+            $connectHeading,
+            $connectStepServer,
+            $connectStepLogin,
+            $connectStepAsk,
+            $abilitiesHeading,
+            $abilityProducts,
+            $abilityCart,
+            $abilityLists,
+            $abilityOrders,
+            $abilityInformation,
+            $controlHeading,
+            $controlText,
+        );
     }
 
     private function createForPressArticleText(string $locale, string $homepageUrl, string $categoryUrl): string
@@ -470,5 +520,16 @@ class ArticleDataFixture extends AbstractReferenceFixture
     private function isMandatoryArticle(array $articleInputData): bool
     {
         return array_key_exists(self::REFERENCE_NAME_KEY, $articleInputData) && in_array($articleInputData[self::REFERENCE_NAME_KEY], self::ARTICLES_MANDATORY_ON_ALL_DOMAINS, true);
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    #[Override]
+    public function getDependencies(): array
+    {
+        return [
+            StorefrontMcpSettingDataFixture::class,
+        ];
     }
 }
