@@ -1,0 +1,23 @@
+mutation CreateProductReview(
+    $productUuid: Uuid!
+    $rating: Int!
+    $text: String
+    $isAnonymous: Boolean! = false
+    $firstName: String
+    $lastName: String
+) {
+    CreateProductReview(
+        input: {
+            productUuid: $productUuid
+            rating: $rating
+            text: $text
+            isAnonymous: $isAnonymous
+            firstName: $firstName
+            lastName: $lastName
+        }
+    ) {
+        uuid
+        status
+        isVerifiedPurchase
+    }
+}
