@@ -25,32 +25,14 @@ use Shopsys\FrameworkBundle\Model\Order\Withdrawal\WithdrawalRequestDataFactory;
 use Shopsys\FrameworkBundle\Model\Order\Withdrawal\WithdrawalRequestFacade;
 use Shopsys\FrameworkBundle\Model\PhonePrefix\PhoneData;
 use Shopsys\FrameworkBundle\Model\Product\GiftPlan\GiftPlan;
-use Shopsys\McpBundle\Model\Customer\McpConnection\CustomerUserMcpConnectionFacade;
-use Shopsys\McpBundle\Model\Storefront\StorefrontMcpSettingFacade;
-use Shopsys\McpBundle\Model\Storefront\StorefrontMcpUrlProvider;
 use Shopsys\McpBundle\Model\Storefront\Tool\AbstractGraphqlStorefrontMcpTool;
 use Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpGraphqlExecutor;
 use Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolProvider;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Tests\App\Test\ApplicationTestCase;
+use Tests\App\Test\StorefrontMcpTestCase;
 
-class StorefrontMcpToolsTest extends ApplicationTestCase
+class StorefrontMcpToolsTest extends StorefrontMcpTestCase
 {
-    /**
-     * @inject
-     */
-    protected StorefrontMcpSettingFacade $storefrontMcpSettingFacade;
-
-    /**
-     * @inject
-     */
-    protected StorefrontMcpUrlProvider $storefrontMcpUrlProvider;
-
-    /**
-     * @inject
-     */
-    protected CustomerUserMcpConnectionFacade $customerUserMcpConnectionFacade;
-
     /**
      * @inject
      */
@@ -81,18 +63,12 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
      */
     protected WithdrawalRequestDataFactory $withdrawalRequestDataFactory;
 
-    protected string $accessToken;
-
-    protected ?string $sessionId = null;
-
     #[Override]
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->storefrontMcpSettingFacade->setEnabled(true, Domain::FIRST_DOMAIN_ID);
-        $customerUser = $this->getReference(CustomerUserDataFixture::CUSTOMER_PREFIX . '1', CustomerUser::class);
-        $this->accessToken = $this->customerUserMcpConnectionFacade->createConnection($customerUser, 'test-client', 'Test agent')->accessToken;
+        $this->connectAgent($this->getReference(CustomerUserDataFixture::CUSTOMER_PREFIX . '1', CustomerUser::class));
     }
 
     public function testInstructionsTellAgentAboutLimitOfToolCalls(): void
@@ -541,70 +517,6 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         $response = $this->callMcp('tools/call', ['name' => 'unknown_tool', 'arguments' => []]);
 
         $this->assertSame(-32602, $response['error']['code']);
-    }
-
-    /**
-     * @param array<string, mixed> $arguments
-     * @return array<string, mixed>
-     */
-    protected function callTool(string $name, array $arguments): array
-    {
-        $response = $this->callMcp('tools/call', ['name' => $name, 'arguments' => (object)$arguments]);
-        $this->assertArrayHasKey('result', $response, json_encode($response, JSON_THROW_ON_ERROR));
-
-        return $response['result'];
-    }
-
-    /**
-     * @param array<string, mixed> $result
-     * @return array<string, mixed>
-     */
-    protected function getToolResultContent(array $result): array
-    {
-        return json_decode($result['content'][0]['text'], true, flags: JSON_THROW_ON_ERROR);
-    }
-
-    /**
-     * @param array<string, mixed> $params
-     * @return array<string, mixed>
-     */
-    protected function callMcp(string $method, array $params = []): array
-    {
-        if ($this->sessionId === null) {
-            $this->sendMcpRequest('initialize', [
-                'protocolVersion' => '2025-06-18',
-                'capabilities' => (object)[],
-                'clientInfo' => ['name' => 'test', 'version' => '1'],
-            ]);
-            $this->sessionId = self::$client->getResponse()->headers->get('Mcp-Session-Id');
-        }
-
-        return $this->sendMcpRequest($method, $params);
-    }
-
-    /**
-     * @param array<string, mixed> $params
-     * @return array<string, mixed>
-     */
-    protected function sendMcpRequest(string $method, array $params): array
-    {
-        $headers = [
-            'HTTP_ACCEPT' => 'application/json, text/event-stream',
-            'HTTP_AUTHORIZATION' => 'Bearer ' . $this->accessToken,
-        ];
-
-        if ($this->sessionId !== null) {
-            $headers['HTTP_MCP_SESSION_ID'] = $this->sessionId;
-        }
-
-        self::$client->post($this->storefrontMcpUrlProvider->getResourceUrl($this->domain->getCurrentDomainConfig()), [
-            'jsonrpc' => '2.0',
-            'id' => 1,
-            'method' => $method,
-            'params' => (object)$params,
-        ], $headers);
-
-        return self::$client->getResponseData();
     }
 
     /**
