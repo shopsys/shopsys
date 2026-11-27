@@ -3,6 +3,7 @@ import { ExitIcon } from 'components/Basic/Icon/ExitIcon';
 import { HeartIcon } from 'components/Basic/Icon/HeartIcon';
 import { LockIcon } from 'components/Basic/Icon/LockIcon';
 import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
+import { SparklesIcon } from 'components/Basic/Icon/SparklesIcon';
 import { StarIcon } from 'components/Basic/Icon/StarIcon';
 import { UserEditIcon } from 'components/Basic/Icon/UserEditIcon';
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
@@ -49,6 +50,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
     const isLoggingOut = useLogoutStore((s) => s.logoutDeadlineByDomain[domainId] !== undefined);
     const [{ data: settingsData }] = useSettingsQuery({ requestPolicy: 'cache-only' });
     const areProductReviewsEnabled = settingsData?.settings?.productReviewsEnabled === true;
+    const isStorefrontMcpEnabled = settingsData?.settings?.storefrontMcpEnabled === true;
     const [
         customerOrdersUrl,
         customerComplaintsUrl,
@@ -57,6 +59,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
         wishlistUrl,
         customerChangePasswordUrl,
         customerUsersUrl,
+        customerAiAgentsUrl,
     ] = getInternationalizedStaticUrls(
         [
             '/customer/orders',
@@ -66,6 +69,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
             '/wishlist',
             '/customer/change-password',
             '/customer/users',
+            '/customer/ai-agents',
         ],
         url,
     );
@@ -190,6 +194,21 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
                             {t('Wishlist')}
                         </MenuIconicSubItemLink>
                     </MenuIconicItemUserAuthenticatedContentListItem>
+
+                    {isStorefrontMcpEnabled && (
+                        <MenuIconicItemUserAuthenticatedContentListItem isActive={pathname === customerAiAgentsUrl}>
+                            <MenuIconicSubItemLink
+                                ariaLabel={t('Go to AI assistants page', { ns: 'accessibility' })}
+                                href={customerAiAgentsUrl}
+                                isActive={pathname === customerAiAgentsUrl}
+                                type="aiAgents"
+                                onClick={closeUserMenu}
+                            >
+                                <SparklesIcon className="size-6" />
+                                {t('AI assistants')}
+                            </MenuIconicSubItemLink>
+                        </MenuIconicItemUserAuthenticatedContentListItem>
+                    )}
 
                     <MenuIconicItemUserAuthenticatedContentListItem isActive={pathname === customerChangePasswordUrl}>
                         <MenuIconicSubItemLink

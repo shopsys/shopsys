@@ -1,4 +1,5 @@
 export enum SkeletonEnum {
+    AiAgents = 'aiAgents',
     Article = 'article',
     BlogArticle = 'blogArticle',
     BlogCategory = 'blogCategory',

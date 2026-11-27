@@ -1,4 +1,5 @@
 import { Alert } from 'components/Basic/Alert/Alert';
+import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
 import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { LockCheckIcon } from 'components/Basic/Icon/LockCheckIcon';
@@ -12,6 +13,7 @@ import { PageHero } from 'components/Layout/PageHero/PageHero';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { Webline } from 'components/Layout/Webline/Webline';
 import { useCurrentCustomerUserQueryData } from 'components/providers/CurrentCustomerUserProvider';
+import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { useAuthorizeMcpClientMutation } from 'graphql/requests/mcp/mutations/AuthorizeMcpClientMutation.generated';
 import { useMcpClientQuery } from 'graphql/requests/mcp/queries/McpClientQuery.generated';
 import { useRouter } from 'next/router';
@@ -23,6 +25,7 @@ import { getUserFriendlyErrors } from 'utils/errors/friendlyErrorMessageParser';
 import { useErrorHandler } from 'utils/errors/useErrorHandler';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getStringFromUrlQuery } from 'utils/parsing/getStringFromUrlQuery';
+import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 
 const getRedirectUriWithQuery = (redirectUri: string, query: Record<string, string | undefined>): string => {
     const url = new URL(redirectUri);
@@ -42,6 +45,8 @@ const isLoopbackHostname = (hostname: string): boolean =>
 export const McpAuthorizationContent: FC = () => {
     const { t } = useTranslation();
     const { query } = useRouter();
+    const { url } = useDomainConfig();
+    const [customerAiAgentsUrl] = getInternationalizedStaticUrls(['/customer/ai-agents'], url);
     const customerEmail = useCurrentCustomerUserQueryData()?.currentCustomerUser?.email;
 
     const clientId = getStringFromUrlQuery(query.client_id);
@@ -213,7 +218,18 @@ export const McpAuthorizationContent: FC = () => {
                 </div>
 
                 <p className="text-center text-sm">
-                    {t('You can remove the access of the assistant in your customer account at any time.')}
+                    <Trans
+                        components={{
+                            link: (
+                                <ExtendedNextLink
+                                    className="text-sm"
+                                    href={customerAiAgentsUrl}
+                                    skeletonType="aiAgents"
+                                />
+                            ),
+                        }}
+                        i18nKey="You can revoke the access of the assistant at any time in <link>AI assistants</link> in your customer account."
+                    />
                 </p>
             </VerticalStack>
         </Webline>
