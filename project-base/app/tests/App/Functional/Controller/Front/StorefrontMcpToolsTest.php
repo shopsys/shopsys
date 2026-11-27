@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace Tests\App\Functional\Controller\Front;
 
+use App\DataFixtures\Demo\CategoryDataFixture;
 use App\DataFixtures\Demo\CustomerUserDataFixture;
 use App\DataFixtures\Demo\GiftPlanDataFixture;
 use App\DataFixtures\Demo\ProductDataFixture;
+use App\Model\Category\Category;
 use App\Model\Customer\User\CustomerUser;
 use App\Model\Product\Product;
 use GraphQL\Language\Parser;
 use GraphQL\Validator\DocumentValidator;
 use Override;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
+use Shopsys\FrameworkBundle\Component\String\TransformStringHelper;
+use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Product\GiftPlan\GiftPlan;
 use Shopsys\McpBundle\Model\Customer\McpConnection\CustomerUserMcpConnectionFacade;
 use Shopsys\McpBundle\Model\Storefront\StorefrontMcpSettingFacade;
@@ -21,6 +26,7 @@ use Shopsys\McpBundle\Model\Storefront\Tool\AbstractGraphqlStorefrontMcpTool;
 use Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpGraphqlExecutor;
 use Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolProvider;
 use Tests\App\Test\ApplicationTestCase;
+use Tests\FrontendApiBundle\Test\VeverkaRequestRecorder;
 
 class StorefrontMcpToolsTest extends ApplicationTestCase
 {
@@ -52,6 +58,11 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
     protected string $accessToken;
 
     protected ?string $sessionId = null;
+
+    /**
+     * @inject
+     */
+    protected VeverkaRequestRecorder $veverkaRequestRecorder;
 
     #[Override]
     protected function setUp(): void
@@ -90,13 +101,14 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         $searchProductsInputSchema = $tools['search_products']['inputSchema'];
         $this->assertSame(['search'], $searchProductsInputSchema['required']);
         $this->assertArrayNotHasKey('userIdentifier', $searchProductsInputSchema['properties']);
-        $this->assertSame('Only in stock filter', $searchProductsInputSchema['properties']['onlyInStock']['description']);
+        $this->assertSame('Only in stock filter', $searchProductsInputSchema['properties']['filter']['properties']['onlyInStock']['description']);
         $this->assertTrue($tools['search_products']['annotations']['readOnlyHint']);
     }
 
     public function testSearchProductsReturnsFoundProducts(): void
     {
         $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+        $this->veverkaRequestRecorder->reset();
 
         $result = $this->callTool('search_products', ['search' => $product->getCatnum()]);
 
@@ -105,6 +117,21 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
             $product->getUuid(),
             array_column(array_column($this->getToolResultContent($result)['productsSearch']['edges'], 'node'), 'uuid'),
         );
+        $this->assertSame(
+            [$product->getCatnum()],
+            array_column(array_merge(...array_column($this->veverkaRequestRecorder->getPayloads(), 'events')), 'query'),
+        );
+    }
+
+    public function testSearchProductsRejectsFilterByParameters(): void
+    {
+        $result = $this->callTool('search_products', [
+            'search' => 'television',
+            'filter' => ['parameters' => [['parameter' => '00000000-0000-4000-8000-000000000000']]],
+        ]);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringContainsString('get_category', $result['content'][0]['text']);
     }
 
     public function testGetProductReturnsProductDetail(): void
@@ -167,6 +194,170 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         $this->assertNotSame($giftItem['product']['price'], $giftItem['product']['giftPrice']);
     }
 
+    public function testCategoryFoundInListOfCategoriesListsItsProducts(): void
+    {
+        $categoryUuid = $this->getToolResultContent($this->callTool('list_categories', []))['categories'][0]['uuid'];
+
+        $category = $this->getToolResultContent($this->callTool('get_category', ['uuid' => $categoryUuid]))['category'];
+
+        $this->assertSame($categoryUuid, $category['uuid']);
+        $this->assertGreaterThan(0, $category['products']['totalCount']);
+        $this->assertArrayNotHasKey('productFilterOptions', $category['products']);
+    }
+
+    public function testCategoryProductsAreFilteredByParameterValueFromItsFilterOptions(): void
+    {
+        $categoryUuid = $this->getReference(CategoryDataFixture::CATEGORY_ELECTRONICS, Category::class)->getUuid();
+        $products = $this->getToolResultContent($this->callTool('get_category', ['uuid' => $categoryUuid, 'withParameterOptions' => true]))['category']['products'];
+        $parameter = array_first(array_filter(
+            $products['productFilterOptions']['parameters'],
+            static fn (array $parameter) => ($parameter['values'] ?? []) !== [],
+        ));
+
+        $filteredProducts = $this->getToolResultContent($this->callTool('get_category', [
+            'uuid' => $categoryUuid,
+            'parameters' => [['parameter' => $parameter['uuid'], 'values' => [$parameter['values'][0]['uuid']]]],
+        ]))['category']['products'];
+
+        $this->assertGreaterThan(0, $filteredProducts['totalCount']);
+        $this->assertLessThan($products['totalCount'], $filteredProducts['totalCount']);
+    }
+
+    public function testOrderFoundInListOfOrdersIsReturnedWithItems(): void
+    {
+        $orderNode = $this->getToolResultContent($this->callTool('list_orders', []))['orders']['edges'][0]['node'];
+
+        $order = $this->getToolResultContent($this->callTool('get_order', ['orderNumber' => $orderNode['number']]))['order'];
+
+        $this->assertSame($orderNode['number'], $order['number']);
+        $this->assertNotEmpty($order['items']);
+        $customerUserLastName = $this->getReference(CustomerUserDataFixture::CUSTOMER_PREFIX . '1', CustomerUser::class)->getLastName();
+        $this->assertSame($customerUserLastName, $orderNode['customerUser']['lastName']);
+        $this->assertSame($customerUserLastName, $order['customerUser']['lastName']);
+        $this->assertArrayHasKey('productReviewsAllowed', $order);
+        $this->assertArrayHasKey('reviewedProductUuids', $order);
+    }
+
+    public function testShopPolicyIsReadableByItsSlug(): void
+    {
+        $termsAndConditionsSlug = $this->getToolResultContent($this->callTool('get_shop_policies', []))['settings']['termsAndConditionsArticleUrl'];
+
+        $article = $this->getToolResultContent($this->callTool('get_article', ['urlSlug' => $termsAndConditionsSlug]))['article'];
+
+        $this->assertNotEmpty($article['text']);
+    }
+
+    public function testBlogArticleFoundInListOfBlogArticlesIsReadable(): void
+    {
+        $blogArticleUuid = $this->getToolResultContent($this->callTool('list_blog_articles', []))['blogArticles']['edges'][0]['node']['uuid'];
+
+        $blogArticle = $this->getToolResultContent($this->callTool('get_blog_article', ['uuid' => $blogArticleUuid]))['blogArticle'];
+
+        $this->assertSame($blogArticleUuid, $blogArticle['uuid']);
+    }
+
+    /**
+     * @param array<string, mixed> $arguments
+     */
+    #[DataProvider('toolsWithoutRequiredArgumentsProvider')]
+    public function testToolWithoutRequiredArgumentsSucceeds(string $toolName, array $arguments): void
+    {
+        $result = $this->callTool($toolName, $arguments);
+
+        $this->assertFalse($result['isError'], $result['content'][0]['text']);
+    }
+
+    /**
+     * @return iterable<string, array{string, array<string, mixed>}>
+     */
+    public static function toolsWithoutRequiredArgumentsProvider(): iterable
+    {
+        yield 'list_brands' => ['list_brands', []];
+
+        yield 'get_transports_and_payments' => ['get_transports_and_payments', []];
+
+        yield 'list_stores' => ['list_stores', []];
+
+        yield 'search_articles' => ['search_articles', ['search' => 'terms']];
+
+        yield 'get_product_lists' => ['get_product_lists', []];
+
+        yield 'list_complaints' => ['list_complaints', []];
+    }
+
+    public function testProductReviewsAreListed(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+
+        $result = $this->callTool('list_product_reviews', ['uuid' => $product->getUuid()]);
+
+        $this->assertFalse($result['isError'], $result['content'][0]['text']);
+        $this->assertArrayHasKey('reviewsSummary', $this->getToolResultContent($result)['product']);
+    }
+
+    public function testReviewsOfUnknownProductTellAgentThatProductIsNotOffered(): void
+    {
+        $result = $this->callTool('list_product_reviews', ['uuid' => '00000000-0000-4000-8000-000000000000']);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringContainsString('The product does not exist or is no longer offered.', $result['content'][0]['text']);
+    }
+
+    /**
+     * @param array<string, mixed> $arguments
+     */
+    #[DataProvider('productListingToolsWithInvertedPriceRangeProvider')]
+    public function testInvertedPriceRangeIsRejected(string $toolName, array $arguments): void
+    {
+        $result = $this->callTool($toolName, $arguments);
+
+        $this->assertTrue($result['isError']);
+        $this->assertStringContainsString('minimalPrice', $result['content'][0]['text']);
+    }
+
+    /**
+     * @return iterable<string, array{string, array<string, mixed>}>
+     */
+    public static function productListingToolsWithInvertedPriceRangeProvider(): iterable
+    {
+        yield 'search_products' => ['search_products', ['search' => 'television', 'filter' => ['minimalPrice' => '500', 'maximalPrice' => '100']]];
+
+        yield 'get_category' => ['get_category', ['uuid' => '00000000-0000-4000-8000-000000000000', 'minimalPrice' => '500', 'maximalPrice' => '100']];
+    }
+
+    public function testProductListOfArticleIsReturnedAsCatalogNumbers(): void
+    {
+        $forPressArticleSlug = TransformStringHelper::createFriendlyUrlSlug(t('For press', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $this->getFirstDomainLocale()));
+
+        $text = $this->getToolResultContent($this->callTool('get_article', ['urlSlug' => $forPressArticleSlug]))['article']['text'];
+
+        $this->assertStringNotContainsString('gjc-comp', $text);
+        $this->assertStringContainsString('9177759, 5964035', $text);
+    }
+
+    public function testProductListsOfBlogArticlesAreReturnedAsCatalogNumbers(): void
+    {
+        $blogArticleEdges = $this->getToolResultContent($this->callTool('list_blog_articles', ['first' => 50]))['blogArticles']['edges'];
+        $texts = array_map(
+            fn (array $edge): string => (string)$this->getToolResultContent($this->callTool('get_blog_article', ['uuid' => $edge['node']['uuid']]))['blogArticle']['text'],
+            $blogArticleEdges,
+        );
+
+        $this->assertSame([], array_filter($texts, static fn (string $text): bool => str_contains($text, 'gjc-comp')));
+        $this->assertNotSame([], array_filter($texts, static fn (string $text): bool => str_contains($text, 'catalog numbers')));
+    }
+
+    public function testStoresAreListedWithTodayOpeningHoursAndStoreDetailWithWholeWeek(): void
+    {
+        $store = $this->getToolResultContent($this->callTool('list_stores', []))['stores']['edges'][0]['node'];
+
+        $storeDetail = $this->getToolResultContent($this->callTool('get_store', ['uuid' => $store['uuid']]))['store'];
+
+        $this->assertArrayHasKey('todayOpeningHoursRanges', $store['openingHours']);
+        $this->assertArrayNotHasKey('openingHoursOfDays', $store['openingHours']);
+        $this->assertCount(7, $storeDetail['openingHours']['openingHoursOfDays']);
+    }
+
     public function testUnknownToolIsRejected(): void
     {
         $response = $this->callMcp('tools/call', ['name' => 'unknown_tool', 'arguments' => []]);
@@ -180,7 +371,10 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
      */
     protected function callTool(string $name, array $arguments): array
     {
-        return $this->callMcp('tools/call', ['name' => $name, 'arguments' => (object)$arguments])['result'];
+        $response = $this->callMcp('tools/call', ['name' => $name, 'arguments' => (object)$arguments]);
+        $this->assertArrayHasKey('result', $response, json_encode($response, JSON_THROW_ON_ERROR));
+
+        return $response['result'];
     }
 
     /**
