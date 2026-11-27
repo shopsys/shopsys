@@ -1,0 +1,46 @@
+query SearchProducts(
+    $search: String!
+    $onlyInStock: Boolean
+    $minimalPrice: Money
+    $maximalPrice: Money
+    $orderingMode: ProductOrderingModeEnum
+    $first: Int = 10
+    $after: String
+    $userIdentifier: Uuid!
+) {
+    productsSearch(
+        searchInput: { search: $search, userIdentifier: $userIdentifier }
+        filter: { onlyInStock: $onlyInStock, minimalPrice: $minimalPrice, maximalPrice: $maximalPrice }
+        orderingMode: $orderingMode
+        first: $first
+        after: $after
+    ) {
+        totalCount
+        pageInfo {
+            hasNextPage
+            endCursor
+        }
+        edges {
+            node {
+                uuid
+                fullName
+                catalogNumber
+                link
+                isMainVariant
+                isSellingDenied
+                brand {
+                    name
+                }
+                price {
+                    priceWithVat
+                    priceWithoutVat
+                    isPriceFrom
+                }
+                availability {
+                    name
+                    status
+                }
+            }
+        }
+    }
+}
