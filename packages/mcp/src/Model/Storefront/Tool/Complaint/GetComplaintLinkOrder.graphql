@@ -1,0 +1,15 @@
+query GetComplaintLinkOrder($orderUuid: Uuid!) {
+    order(uuid: $orderUuid) {
+        withdrawalRequest {
+            confirmed
+        }
+        items {
+            uuid
+            type
+            remainingComplaintQuantity
+            product {
+                productType
+            }
+        }
+    }
+}
