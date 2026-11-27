@@ -13,6 +13,12 @@ services:
         autoconfigure: false
         arguments:
             $logger: '@monolog.logger.mcp'
+            $schemaValidator: '@shopsys_mcp.storefront.schema_validator'
+
+    shopsys_mcp.storefront.schema_validator:
+        class: Mcp\Capability\Discovery\SchemaValidator
+        arguments:
+            $logger: '@monolog.logger.mcp'
 
     Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolLoader:
         autoconfigure: false
