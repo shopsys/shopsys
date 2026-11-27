@@ -93,6 +93,29 @@ class StorefrontMcpToolsTest extends ApplicationTestCase
         $this->accessToken = $this->customerUserMcpConnectionFacade->createConnection($customerUser, 'test-client', 'Test agent')->accessToken;
     }
 
+    public function testInstructionsTellAgentAboutLimitOfToolCalls(): void
+    {
+        $response = $this->sendMcpRequest('initialize', [
+            'protocolVersion' => '2025-06-18',
+            'capabilities' => (object)[],
+            'clientInfo' => ['name' => 'test', 'version' => '1'],
+        ]);
+
+        $this->assertStringContainsString('Too many tool calls', $response['result']['instructions']);
+    }
+
+    public function testInstructionsTellAgentCurrencyOfPrices(): void
+    {
+        $response = $this->sendMcpRequest('initialize', [
+            'protocolVersion' => '2025-06-18',
+            'capabilities' => (object)[],
+            'clientInfo' => ['name' => 'test', 'version' => '1'],
+        ]);
+
+        $currencyCode = $this->currencyFacade->getDomainDefaultCurrencyByDomainId(Domain::FIRST_DOMAIN_ID)->getCode();
+        $this->assertStringContainsString(sprintf('prices and price filters are in %s', $currencyCode), $response['result']['instructions']);
+    }
+
     public function testGraphqlDocumentsOfAllToolsAreValidAgainstSchema(): void
     {
         $schema = $this->storefrontMcpGraphqlExecutor->getSchema();
