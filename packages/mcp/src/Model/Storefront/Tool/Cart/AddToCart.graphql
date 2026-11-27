@@ -1,0 +1,25 @@
+mutation AddToCart($productUuid: Uuid!, $quantity: Int!, $isAbsoluteQuantity: Boolean = false) {
+    AddToCart(input: { productUuid: $productUuid, quantity: $quantity, isAbsoluteQuantity: $isAbsoluteQuantity }) {
+        addProductResult {
+            addedQuantity
+            notOnStockQuantity
+        }
+        cart {
+            items {
+                uuid
+                quantity
+                product {
+                    uuid
+                    fullName
+                }
+            }
+            promoCodes {
+                code
+            }
+            totalPrice {
+                priceWithVat
+                priceWithoutVat
+            }
+        }
+    }
+}
