@@ -17,6 +17,7 @@ use Shopsys\FrameworkBundle\Model\Product\Unit\UnitFacade;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints;
@@ -45,6 +46,19 @@ final class ParameterFormType extends AbstractType
                         new Constraints\Length(
                             max: 100,
                             maxMessage: 'Parameter name cannot be longer than {{ limit }} characters',
+                        ),
+                    ],
+                ],
+            ])
+            ->add('explanation', LocalizedType::class, [
+                'label' => 'Explanation',
+                'required' => false,
+                'entry_type' => TextareaType::class,
+                'entry_options' => [
+                    'constraints' => [
+                        new Constraints\Length(
+                            max: 1000,
+                            maxMessage: 'Parameter explanation cannot be longer than {{ limit }} characters',
                         ),
                     ],
                 ],

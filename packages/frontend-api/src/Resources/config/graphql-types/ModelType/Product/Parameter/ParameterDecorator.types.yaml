@@ -7,6 +7,9 @@ ParameterDecorator:
             uuid:
                 type: "Uuid!"
                 description: "UUID"
+            explanation:
+                type: "String"
+                description: "Localized explanation of the parameter"
             name:
                 type: "String!"
                 description: "Parameter name"

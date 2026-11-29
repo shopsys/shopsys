@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { FilterGroupParameters } from 'components/Blocks/Product/Filter/FilterGroupParameters';
 import { ParametersType } from 'types/productFilter';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { renderWithTooltipProvider } from 'vitest/helpers/renderWithTooltipProvider';
 import { testFocusManagement } from 'vitest/utils/accessibility/a11y-testing';
 import {
     navigateToElement,
@@ -571,6 +572,20 @@ describe('FilterGroupParameters', () => {
     });
 
     describe('Group Collapse/Expand', () => {
+        test('opens an explanation without collapsing the parameter group', async () => {
+            const user = userEvent.setup();
+            const parameter = { ...mockCheckboxParameter, explanation: 'What the product is made of' };
+            renderWithTooltipProvider(<FilterGroupParameters {...defaultCheckboxProps} parameter={parameter} />);
+
+            const groupButton = screen.getByRole('button', { name: /Filter by parameter/ });
+            expect(groupButton).toHaveAttribute('aria-expanded', 'true');
+            await user.click(screen.getByRole('button', { name: /Explanation for/ }));
+
+            expect(screen.getByRole('tooltip')).toHaveTextContent(parameter.explanation);
+            expect(groupButton).toHaveAttribute('aria-expanded', 'true');
+            expect(mockUpdateFilterQuery).not.toHaveBeenCalled();
+        });
+
         test('group starts in expanded state', () => {
             render(<FilterGroupParameters {...defaultCheckboxProps} />);
 

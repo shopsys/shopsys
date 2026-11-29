@@ -1,5 +1,6 @@
 {
     " for {{ price }}": " for {{ price }}",
+    "Explanation for {{ parameterName }}": "Explanation for {{ parameterName }}",
     "{{ count }} stars_one": "{{ count }} star",
     "{{ count }} stars_other": "{{ count }} stars",
     "{{ productName }} was removed from cart.": "{{ productName }} was removed from cart.",

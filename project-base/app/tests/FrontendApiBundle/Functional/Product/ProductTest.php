@@ -6,6 +6,7 @@ namespace Tests\FrontendApiBundle\Functional\Product;
 
 use App\DataFixtures\Demo\CategoryDataFixture;
 use App\DataFixtures\Demo\ParameterColorValueDataFixture;
+use App\DataFixtures\Demo\ParameterDataFixture;
 use App\DataFixtures\Demo\ProductDataFixture;
 use App\DataFixtures\Demo\VatDataFixture;
 use App\Model\Category\Category;
@@ -14,6 +15,9 @@ use Override;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Pricing\Vat\Vat;
 use Shopsys\FrameworkBundle\Model\Product\Availability\AvailabilityStatusEnum;
+use Shopsys\FrameworkBundle\Model\Product\Parameter\Parameter;
+use Shopsys\FrameworkBundle\Model\Product\Parameter\ParameterDataFactory;
+use Shopsys\FrameworkBundle\Model\Product\Parameter\ParameterFacade;
 use Shopsys\FrameworkBundle\Model\Product\Parameter\ParameterValue;
 use Shopsys\FrameworkBundle\Model\Product\ProductTypeEnum;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -41,6 +45,16 @@ class ProductTest extends GraphQlTestCase
      */
     protected UrlGeneratorInterface $urlGenerator;
 
+    /**
+     * @inject
+     */
+    private ParameterDataFactory $parameterDataFactory;
+
+    /**
+     * @inject
+     */
+    private ParameterFacade $parameterFacade;
+
     #[Override]
     protected function setUp(): void
     {
@@ -64,6 +78,40 @@ class ProductTest extends GraphQlTestCase
         );
 
         $this->assertSame($expectedName, $data['name']);
+    }
+
+    public function testParameterExplanationsOnProductAndInCategoryFilter(): void
+    {
+        $hdmi = $this->getReference(ParameterDataFixture::PARAM_HDMI, Parameter::class);
+        $resolution = $this->getReference(ParameterDataFixture::PARAM_RESOLUTION, Parameter::class);
+        $category = $this->getReference(CategoryDataFixture::CATEGORY_ELECTRONICS, Category::class);
+        $locale = $this->getLocaleForFirstDomain();
+
+        $hdmiData = $this->parameterDataFactory->createFromParameter($hdmi);
+        $hdmiData->explanation[$locale] = 'Number of HDMI inputs';
+        $this->parameterFacade->edit($hdmi->getId(), $hdmiData);
+
+        $resolutionData = $this->parameterDataFactory->createFromParameter($resolution);
+
+        foreach ($this->domain->getAllLocales() as $domainLocale) {
+            $resolutionData->explanation[$domainLocale] = $domainLocale === $locale ? null : 'Another language';
+        }
+        $this->parameterFacade->edit($resolution->getId(), $resolutionData);
+        $this->handleDispatchedRecalculationMessages([$this->product->getId()]);
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/ParameterExplanations.graphql', [
+            'productUuid' => $this->product->getUuid(),
+            'categoryUuid' => $category->getUuid(),
+        ]);
+        $product = $this->getResponseDataForGraphQlType($response, 'product');
+        $categoryData = $this->getResponseDataForGraphQlType($response, 'category');
+
+        foreach ([$product['parameters'], $categoryData['products']['productFilterOptions']['parameters']] as $parameters) {
+            $explanations = array_column($parameters, 'explanation', 'uuid');
+            $this->assertSame('Number of HDMI inputs', $explanations[$hdmi->getUuid()]);
+            $this->assertArrayHasKey($resolution->getUuid(), $explanations);
+            $this->assertNull($explanations[$resolution->getUuid()]);
+        }
     }
 
     public function testProductCanonicalUrl(): void
