@@ -42,6 +42,11 @@ class ParameterFilterOption
         return $this->parameter->getName();
     }
 
+    public function getExplanation(): ?string
+    {
+        return $this->parameter->getExplanation();
+    }
+
     public function getUnit(): ?Unit
     {
         return $this->parameter->getUnit();

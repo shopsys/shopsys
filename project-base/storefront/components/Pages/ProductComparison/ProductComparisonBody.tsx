@@ -1,4 +1,5 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
+import { ParameterExplanation } from 'components/Blocks/Product/ParameterExplanation';
 import { Fragment, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -78,10 +79,20 @@ export const ProductComparisonBody: FC<ProductComparisonBodyProps> = ({
                                         scope="row"
                                         id={`comparison-parameter-${parameter.uuid}`}
                                     >
-                                        {parameter.name}
-                                        {parameter.unit && (
-                                            <span className="ml-1 font-normal text-text-less">({parameter.unit})</span>
-                                        )}
+                                        <span className="flex items-center gap-1">
+                                            <span className="wrap-anywhere min-w-0">
+                                                {parameter.name}
+                                                {parameter.unit && (
+                                                    <span className="ml-1 font-normal text-text-less">
+                                                        ({parameter.unit})
+                                                    </span>
+                                                )}
+                                            </span>
+                                            <ParameterExplanation
+                                                explanation={parameter.explanation}
+                                                name={parameter.name}
+                                            />
+                                        </span>
                                         {parameter.isDifferent && (
                                             <span className="sr-only"> — {t('Different values')}</span>
                                         )}

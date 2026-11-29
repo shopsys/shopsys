@@ -1582,6 +1582,9 @@ msgstr ""
 msgid "Expected restocking date"
 msgstr ""
 
+msgid "Explanation"
+msgstr ""
+
 msgid "Ext."
 msgstr ""
 

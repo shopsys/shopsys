@@ -24,6 +24,7 @@ fragment ProductFilterOptionsFragment on ProductFilterOptions {
         isSelected
     }
     parameters {
+        explanation
         ... on ParameterCheckboxFilterOption {
             name
             uuid

@@ -182,6 +182,7 @@ describe('FilterPanel Component', () => {
         parameters: [
             {
                 __typename: 'ParameterCheckboxFilterOption' as const,
+                explanation: null,
                 name: 'Color',
                 uuid: 'color-uuid',
                 isCollapsed: false,
@@ -206,6 +207,7 @@ describe('FilterPanel Component', () => {
             },
             {
                 __typename: 'ParameterCheckboxFilterOption' as const,
+                explanation: null,
                 name: 'Size',
                 uuid: 'size-uuid',
                 isCollapsed: false,
@@ -261,7 +263,7 @@ describe('FilterPanel Component', () => {
         test('renders filter panel with correct structure', () => {
             render(<FilterPanel {...defaultProps} />);
 
-            expect(screen.getByText('Product filter')).toBeInTheDocument();
+            expect(screen.getByRole('heading', { name: 'Filters' })).toBeInTheDocument();
             expect(screen.getByRole('button', { name: 'Close filter panel' })).toBeInTheDocument();
             expect(screen.getByRole('button', { name: 'Show 42 products' })).toBeInTheDocument();
         });
@@ -316,7 +318,7 @@ describe('FilterPanel Component', () => {
 
             render(<FilterPanel {...propsWithoutData} />);
 
-            expect(screen.getByText('Product filter')).toBeInTheDocument();
+            expect(screen.getByRole('heading', { name: 'Filters' })).toBeInTheDocument();
             expect(screen.getByTestId('filter-group-in-stock')).toBeInTheDocument();
             expect(screen.queryByTestId('filter-group-price')).not.toBeInTheDocument();
             expect(screen.queryByTestId('filter-group-generic-flags')).not.toBeInTheDocument();
@@ -667,7 +669,7 @@ describe('FilterPanel Component', () => {
             rerender(<FilterPanel {...defaultProps} totalCount={0} />);
             rerender(<FilterPanel {...defaultProps} totalCount={42} />);
 
-            expect(screen.getByText('Product filter')).toBeInTheDocument();
+            expect(screen.getByRole('heading', { name: 'Filters' })).toBeInTheDocument();
             expect(screen.getByRole('button', { name: 'Show 42 products' })).toBeInTheDocument();
         });
     });
@@ -678,6 +680,7 @@ describe('FilterPanel Component', () => {
                 ...mockFilterOptions,
                 parameters: Array.from({ length: 20 }, (_, i) => ({
                     __typename: 'ParameterCheckboxFilterOption' as const,
+                    explanation: null,
                     name: `Parameter ${i}`,
                     uuid: `param-${i}-uuid`,
                     isCollapsed: false,
@@ -712,7 +715,7 @@ describe('FilterPanel Component', () => {
             const endTime = performance.now();
 
             expect(endTime - startTime).toBeLessThan(100);
-            expect(screen.getByText('Product filter')).toBeInTheDocument();
+            expect(screen.getByRole('heading', { name: 'Filters' })).toBeInTheDocument();
         });
 
         test('handles frequent prop updates efficiently', () => {
@@ -722,7 +725,7 @@ describe('FilterPanel Component', () => {
                 rerender(<FilterPanel {...defaultProps} totalCount={i + 1} />);
             }
 
-            expect(screen.getByText('Product filter')).toBeInTheDocument();
+            expect(screen.getByRole('heading', { name: 'Filters' })).toBeInTheDocument();
             expect(screen.getByRole('button', { name: 'Show 10 products' })).toBeInTheDocument();
         });
     });

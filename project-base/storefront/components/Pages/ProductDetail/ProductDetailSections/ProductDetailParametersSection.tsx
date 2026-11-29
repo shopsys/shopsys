@@ -1,8 +1,9 @@
 import { ColorPreview } from 'components/Basic/ColorPreview/ColorPreview';
 import { Cell, Row, Table } from 'components/Basic/Table/Table';
+import { ParameterExplanation } from 'components/Blocks/Product/ParameterExplanation';
 import { Webline } from 'components/Layout/Webline/Webline';
 import { TIDs } from 'cypress/tids';
-import { TypeParameterFragment } from 'graphql/requests/parameters/fragments/ParameterFragment.generated';
+import { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
 import { TypeParameterTypeEnum } from 'graphql/types';
 import { Fragment, RefObject } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -10,11 +11,11 @@ import { ProductDetailSectionHeading } from './ProductDetailSectionHeading';
 import { PRODUCT_DETAIL_SECTIONS_IDS } from './productDetailSectionsConstants';
 
 type ProductDetailParametersSectionProps = {
-    parameters: TypeParameterFragment[];
+    parameters: TypeProductDetailFragment['parameters'];
     sectionRef: RefObject<HTMLDivElement | null>;
 };
 
-const renderParameterValues = (parameter: TypeParameterFragment) =>
+const renderParameterValues = (parameter: TypeProductDetailFragment['parameters'][number]) =>
     parameter.values.map((value, index) => (
         <div key={value.uuid} className="inline-flex items-center">
             <span className="inline-flex items-center gap-2">
@@ -36,7 +37,7 @@ const renderParameterValues = (parameter: TypeParameterFragment) =>
     ));
 
 type ParameterTableProps = {
-    parameters: TypeParameterFragment[];
+    parameters: TypeProductDetailFragment['parameters'];
 };
 
 const ParameterTable = ({ parameters }: ParameterTableProps) => (
@@ -54,7 +55,12 @@ const ParameterTable = ({ parameters }: ParameterTableProps) => (
                     className="block p-4 text-left align-top md:table-cell md:w-[42%] md:border-border-less md:border-r md:px-6"
                     scope="row"
                 >
-                    <span className="font-normal text-sm">{parameter.name}</span>
+                    <span className="flex items-center gap-1 font-normal text-sm">
+                        {parameter.name}
+                        <span className="flex h-lh items-center">
+                            <ParameterExplanation explanation={parameter.explanation} name={parameter.name} />
+                        </span>
+                    </span>
                 </Cell>
 
                 <Cell className="block bg-background-default p-4 align-top text-sm md:table-cell md:px-6">
@@ -79,7 +85,7 @@ export const ProductDetailParametersSection = ({ parameters, sectionRef }: Produ
                 groupedParametersAccumulator[group].push(parameter);
                 return groupedParametersAccumulator;
             },
-            {} as Record<string, TypeParameterFragment[]>,
+            {} as Record<string, TypeProductDetailFragment['parameters']>,
         );
 
     const groupParameters = Object.entries(groupedParameters).map(([groupName, groupParams]) => ({

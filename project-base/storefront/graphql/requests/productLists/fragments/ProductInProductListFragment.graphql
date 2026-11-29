@@ -3,5 +3,6 @@ fragment ProductInProductListFragment on Product {
     imagesCount
     parameters {
         ...ParameterFragment
+        explanation
     }
 }

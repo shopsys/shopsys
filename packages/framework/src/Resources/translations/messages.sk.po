@@ -1582,6 +1582,9 @@ msgstr "Očakávané maximálne trvanie"
 msgid "Expected restocking date"
 msgstr "Predpokladaný dátum naskladnenia"
 
+msgid "Explanation"
+msgstr "Vysvetlivka"
+
 msgid "Ext."
 msgstr "Ext."
 

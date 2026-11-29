@@ -136,10 +136,23 @@ class Parameter extends AbstractTranslatableEntity
         return $this->translation($locale)->getName();
     }
 
+    /**
+     * @param string|null $locale
+     * @return string|null
+     */
+    public function getExplanation($locale = null)
+    {
+        return $this->translation($locale)->getExplanation();
+    }
+
     protected function setTranslations(ParameterData $parameterData): void
     {
         foreach ($parameterData->name as $locale => $name) {
             $this->translation($locale)->setName($name);
+        }
+
+        foreach ($parameterData->explanation as $locale => $explanation) {
+            $this->translation($locale)->setExplanation($explanation);
         }
     }
 

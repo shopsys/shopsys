@@ -8,6 +8,7 @@ import { beforeEach, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     callbacks: {} as {
+        beforeProductRemove: (uuid: string, order: string[]) => void;
         onProductRemoved: (uuid: string) => void;
         onProductRemoveError: (uuid: string) => void;
     },
@@ -39,7 +40,8 @@ vi.mock('utils/productLists/comparison/useComparison', () => ({
                             !result.error && !!result.data?.MoveProductInList,
                     ),
             toggleProductInComparison: mocks.toggle,
-            isProductInComparison: (uuid: string) => (mocks.summary ?? mocks.comparison)?.productUuids.includes(uuid),
+            restoreProductInComparison: mocks.toggle,
+            getCachedSummary: () => mocks.summary ?? mocks.comparison,
         };
     },
 }));
@@ -185,6 +187,31 @@ test('uses the displayed position when a product is removed before the reordered
     });
     await act(async () => {
         finishAdd(list(['b', 'a']));
+        await pending;
+    });
+
+    expect(mocks.move).toHaveBeenCalledWith({
+        input: { productListInput: { uuid: 'list', type: 'COMPARISON' }, productUuid: 'b', afterProductUuid: 'a' },
+    });
+});
+
+test('uses the confirmed move order including variant groups before the removal', async () => {
+    mocks.comparison = list(['b', 'group', 'a']);
+    const { result } = renderHook(() => useComparisonPage());
+
+    act(() => result.current.handleRemove({ uuid: 'b', fullName: 'b' } as TypeProductInProductListFragment, 0));
+    act(() => mocks.callbacks.beforeProductRemove('b', ['a', 'b', 'group']));
+    act(() => mocks.callbacks.onProductRemoved('b'));
+    mocks.comparison = list(['a', 'group']);
+    const finishAdd = deferAdd();
+
+    const action = mocks.success.mock.calls[0][1].action as ReactElement<{ onUndo: () => Promise<boolean> }>;
+    let pending!: Promise<boolean>;
+    act(() => {
+        pending = action.props.onUndo();
+    });
+    await act(async () => {
+        finishAdd(list(['b', 'a', 'group']));
         await pending;
     });
 

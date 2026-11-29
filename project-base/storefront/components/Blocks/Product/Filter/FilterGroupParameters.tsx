@@ -1,4 +1,5 @@
 import { RangeSlider } from 'components/Basic/RangeSlider/RangeSlider';
+import { ParameterExplanation } from 'components/Blocks/Product/ParameterExplanation';
 import { Checkbox } from 'components/Forms/Checkbox/Checkbox';
 import { CheckboxColor } from 'components/Forms/CheckboxColor/CheckboxColor';
 import { AnimatePresence } from 'framer-motion';
@@ -99,6 +100,7 @@ export const FilterGroupParameters: FC<FilterGroupParametersProps> = ({
                         ns: 'accessibility',
                         parameterName: title,
                     })}
+                    afterTitle={<ParameterExplanation explanation={parameter.explanation} name={title} />}
                     contentId={contentId}
                     isActive={isActive}
                     isOpen={!isGroupCollapsed}

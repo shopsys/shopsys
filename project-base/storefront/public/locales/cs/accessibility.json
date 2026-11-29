@@ -1,5 +1,6 @@
 {
     " for {{ price }}": " za {{ price }}",
+    "Explanation for {{ parameterName }}": "Vysvětlivka k parametru {{ parameterName }}",
     "{{ count }} stars_one": "{{ count }} hvězdička",
     "{{ count }} stars_few": "{{ count }} hvězdičky",
     "{{ count }} stars_many": "{{ count }} hvězdiček",

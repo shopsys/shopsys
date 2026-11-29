@@ -9,7 +9,6 @@ use App\Model\Category\Category;
 use App\Model\Product\Parameter\ParameterFacade;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
-use InvalidArgumentException;
 use Override;
 use Ramsey\Uuid\Uuid;
 use Shopsys\FrameworkBundle\Component\DataFixture\AbstractReferenceFixture;
@@ -105,17 +104,6 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
     ) {
     }
 
-    private function getParameterNameByReferenceName(string $referenceName, string $locale): string
-    {
-        $parameterNames = $this->getParameterData($locale);
-
-        if (!array_key_exists($referenceName, $parameterNames)) {
-            throw new InvalidArgumentException('Parameter name reference "' . $referenceName . '" not found');
-        }
-
-        return $parameterNames[$referenceName] instanceof ParameterDataFixtureData ? $parameterNames[$referenceName]->name : $parameterNames[$referenceName];
-    }
-
     /**
      * @return array<string, string|\App\DataFixtures\Demo\DataObject\ParameterDataFixtureData>
      */
@@ -189,13 +177,17 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
             self::PARAM_BLUETOOTH => new ParameterDataFixtureData(
                 t('Bluetooth', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 parameterGroup: $connectionMethodParameterGroup,
+                explanation: t('Indicates whether the device can connect wirelessly to nearby Bluetooth devices.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             ),
             self::PARAM_NFC => t('NFC', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_GPS_MODULE => t('GPS module', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_DISPLAY => t('Display', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_PARALLEL_PORT => t('Parallel port', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_ZOOM => t('Zoom', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-            self::PARAM_CAMERA_TYPE => t('Camera type', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            self::PARAM_CAMERA_TYPE => new ParameterDataFixtureData(
+                t('Camera type', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                explanation: t('The camera design, such as a compact camera or a digital SLR.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            ),
             self::PARAM_POWER_SUPPLY => t('Power supply', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_VIEWFINDER_TYPE => t('Viewfinder type', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_SENSITIVITY_ISO => new ParameterDataFixtureData(
@@ -229,6 +221,7 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
                 t('Capacity', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 Parameter::PARAMETER_TYPE_SLIDER,
                 unit: $this->getReference(UnitDataFixture::UNIT_MEGABYTE, Unit::class),
+                explanation: t('The amount of data the device can store.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             ),
             self::PARAM_OVERALL_PERFORMANCE => t('Overall performance', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_PRESSURE => new ParameterDataFixtureData(
@@ -257,7 +250,10 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
             ),
             self::PARAM_INTERFACE => t('Interface', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_SYSTEM_TYPE => t('System type', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-            self::PARAM_ACTIVE_PASSIVE => t('Active/Passive', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            self::PARAM_ACTIVE_PASSIVE => new ParameterDataFixtureData(
+                t('Active/Passive', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                explanation: t('Active speakers have a built-in amplifier. Passive speakers need an external amplifier.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            ),
             self::PARAM_LOCALIZATION => t('Localization', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_ELEMENT_ARRANGEMENT => t('Element arrangement', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_ENTER => t('Enter', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
@@ -281,6 +277,7 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
                 t('Annual energy consumption', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 Parameter::PARAMETER_TYPE_SLIDER,
                 unit: $this->getReference(UnitDataFixture::UNIT_KILOWATT_HOURS, Unit::class),
+                explanation: t('Estimated electricity use in one year, measured in kilowatt-hours.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             ),
             self::PARAM_ENERGY_EFFICIENCY_CLASS => t('Energy efficiency class', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             self::PARAM_TUNER => t('Tuner', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
@@ -298,6 +295,7 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
                     $this->getReference(CategoryDataFixture::CATEGORY_ELECTRONICS, Category::class),
                     $this->getReference(CategoryDataFixture::CATEGORY_TV, Category::class),
                 ],
+                explanation: t('The colour of the product exterior.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             ),
             self::PARAM_MATERIAL => new ParameterDataFixtureData(
                 t('Material', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
@@ -334,16 +332,9 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
         $parameters = $this->getParameterData($firstDomainLocale);
 
         foreach ($parameters as $parameterDataKey => $parameterDataValue) {
-            $parameterNamesByLocale = [];
-
-            foreach ($this->domainsForDataFixtureProvider->getAllowedDemoDataLocales() as $locale) {
-                $parameterNamesByLocale[$locale] = $this->getParameterNameByReferenceName($parameterDataKey, $locale);
-            }
-
             if ($parameterDataValue instanceof ParameterDataFixtureData) {
                 $parameter = $this->createParameter(
                     $parameterDataKey,
-                    $parameterNamesByLocale,
                     $parameterDataValue->asFilterInCategories,
                     $parameterDataValue->parameterType,
                     $parameterDataValue->parameterGroup,
@@ -351,10 +342,7 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
                     $parameterDataValue->orderingPriority,
                 );
             } else {
-                $parameter = $this->createParameter(
-                    $parameterDataKey,
-                    $parameterNamesByLocale,
-                );
+                $parameter = $this->createParameter($parameterDataKey);
             }
 
             $this->addReference($parameterDataKey, $parameter);
@@ -362,12 +350,10 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
     }
 
     /**
-     * @param string[] $namesByLocale
      * @param \App\Model\Category\Category[] $asFilterInCategories
      */
     private function createParameter(
         string $referenceName,
-        array $namesByLocale,
         array $asFilterInCategories = [],
         ?string $parameterType = null,
         ?ParameterGroup $parameterGroup = null,
@@ -381,12 +367,23 @@ class ParameterDataFixture extends AbstractReferenceFixture implements Dependent
             $parameterData->parameterType = $parameterType;
         }
 
+        $namesByLocale = [];
+
+        foreach ($this->domainsForDataFixtureProvider->getAllowedDemoDataLocales() as $locale) {
+            $localizedParameter = $this->getParameterData($locale)[$referenceName];
+            $namesByLocale[$locale] = $localizedParameter instanceof ParameterDataFixtureData ? $localizedParameter->name : $localizedParameter;
+
+            if ($localizedParameter instanceof ParameterDataFixtureData && $localizedParameter->explanation !== null) {
+                $parameterData->explanation[$locale] = $localizedParameter->explanation;
+            }
+        }
+
         $parameterData->name = $namesByLocale;
         $parameterData->group = $parameterGroup;
         $parameterData->unit = $unit;
         $parameterData->orderingPriority = $orderingPriority;
 
-        $parameter = $this->parameterFacade->findParameterByNames($namesByLocale);
+        $parameter = $this->parameterFacade->findParameterByNames($parameterData->name);
 
         if ($parameter !== null) {
             $this->parameterFacade->edit($parameter->getId(), $parameterData);

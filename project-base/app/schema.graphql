@@ -2109,6 +2109,8 @@ type PageInfo {
 
 "Represents a parameter"
 type Parameter {
+  "Localized explanation of the parameter"
+  explanation: String
   "Parameter group to which the parameter is assigned"
   group: String
   "Parameter name"
@@ -2124,6 +2126,8 @@ type Parameter {
 
 "Parameter filter option"
 type ParameterCheckboxFilterOption implements ParameterFilterOptionInterface {
+  "Localized explanation of the parameter"
+  explanation: String
   "Indicator whether the parameter should be collapsed based on the current category setting"
   isCollapsed: Boolean!
   "The parameter name"
@@ -2138,6 +2142,8 @@ type ParameterCheckboxFilterOption implements ParameterFilterOptionInterface {
 
 "Parameter filter option"
 type ParameterColorFilterOption implements ParameterFilterOptionInterface {
+  "Localized explanation of the parameter"
+  explanation: String
   "Indicator whether the parameter should be collapsed based on the current category setting"
   isCollapsed: Boolean!
   "The parameter name"
@@ -2164,6 +2170,8 @@ input ParameterFilter {
 
 "Represents parameter filter option"
 interface ParameterFilterOptionInterface {
+  "Localized explanation of the parameter"
+  explanation: String
   "Indicator whether the parameter should be collapsed based on the current category setting"
   isCollapsed: Boolean!
   "The parameter name"
@@ -2176,6 +2184,8 @@ interface ParameterFilterOptionInterface {
 
 "Parameter filter option"
 type ParameterSliderFilterOption implements ParameterFilterOptionInterface {
+  "Localized explanation of the parameter"
+  explanation: String
   "Indicator whether the parameter should be collapsed based on the current category setting"
   isCollapsed: Boolean!
   "Can be used in filter"
