@@ -27,6 +27,11 @@ class OrderItemResolverMap extends ResolverMap
         return [
             'OrderItem' => [
                 'remainingComplaintQuantity' => function (OrderItem $orderItem) {
+                    // only purchased products can be complained about, not e.g. the transport or the payment
+                    if (!$orderItem->isTypeProduct()) {
+                        return 0;
+                    }
+
                     return $this->orderItemRemainingComplaintQuantityBatchLoader->load($orderItem);
                 },
                 'totalPrice' => function (OrderItem $orderItem) {

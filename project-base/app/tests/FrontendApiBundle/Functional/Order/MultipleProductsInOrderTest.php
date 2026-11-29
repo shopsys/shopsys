@@ -115,7 +115,7 @@ class MultipleProductsInOrderTest extends GraphQlTestCase
                 'unit' => null,
                 'type' => OrderItemTypeEnum::TYPE_PAYMENT,
                 'product' => null,
-                'remainingComplaintQuantity' => 1,
+                'remainingComplaintQuantity' => 0,
             ], [
                 'name' => t('Czech post', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
                 'unitPrice' => $this->getSerializedPriceConvertedToDomainDefaultCurrency('100', $vatHigh),
@@ -125,7 +125,7 @@ class MultipleProductsInOrderTest extends GraphQlTestCase
                 'unit' => null,
                 'type' => OrderItemTypeEnum::TYPE_TRANSPORT,
                 'product' => null,
-                'remainingComplaintQuantity' => 1,
+                'remainingComplaintQuantity' => 0,
             ],
         ];
     }
