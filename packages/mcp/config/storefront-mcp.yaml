@@ -8,6 +8,15 @@ services:
         arguments:
             $logger: '@monolog.logger.mcp'
 
+    Shopsys\McpBundle\Controller\Storefront\StorefrontMcpController:
+        arguments:
+            $mcpController: '@shopsys_mcp.storefront.mcp_controller'
+        tags: ['controller.service_arguments']
+
+    Shopsys\McpBundle\Model\Storefront\OAuth\StorefrontMcpOAuthTokenRateLimiter:
+        arguments:
+            $oauthTokenRateLimiter: '@limiter.mcp_oauth_token'
+
     # not autoconfigured, the MCP bundle would add them to the administration MCP server
     Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpCallToolHandler:
         arguments:
@@ -27,6 +36,18 @@ services:
     Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolProvider:
         arguments:
             $storefrontMcpTools: !tagged_iterator shopsys_mcp.storefront_tool
+
+    # the second MCP server reuses the controller of symfony/mcp-bundle, which supports only one server per application
+    shopsys_mcp.storefront.mcp_controller:
+        arguments:
+            - '@shopsys_mcp.storefront.server'
+            - '@mcp.psr_http_factory'
+            - '@mcp.http_foundation_factory'
+            - '@mcp.psr17_factory'
+            - '@mcp.psr17_factory'
+            - '@mcp.middleware_factory'
+            - '@monolog.logger.mcp'
+        class: Symfony\AI\McpBundle\Controller\McpController
 
     shopsys_mcp.storefront.schema_validator:
         arguments:
@@ -49,23 +70,9 @@ services:
         class: Mcp\Server\Builder
         factory: [Mcp\Server, builder]
 
-    # the second MCP server reuses the controller of symfony/mcp-bundle, which supports only one server per application
     shopsys_mcp.storefront.server_controller:
-        arguments:
-            - '@shopsys_mcp.storefront.server'
-            - '@mcp.psr_http_factory'
-            - '@mcp.http_foundation_factory'
-            - '@mcp.psr17_factory'
-            - '@mcp.psr17_factory'
-            - '@mcp.middleware_factory'
-            - '@monolog.logger.mcp'
-        class: Symfony\AI\McpBundle\Controller\McpController
+        alias: Shopsys\McpBundle\Controller\Storefront\StorefrontMcpController
         public: true
-        tags: ['controller.service_arguments']
-
-    Shopsys\McpBundle\Model\Storefront\OAuth\StorefrontMcpOAuthTokenRateLimiter:
-        arguments:
-            $oauthTokenRateLimiter: '@limiter.mcp_oauth_token'
 
     shopsys_mcp.storefront.session_store:
         arguments:
