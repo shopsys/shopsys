@@ -9,12 +9,12 @@ export const useSeoPage = () => {
 
     const pageSlug = extractSeoPageSlugFromUrl(router.asPath, url);
 
-    const [{ data: seoPageData }] = useSeoPageQuery({
+    const [{ data: seoPageData, fetching }] = useSeoPageQuery({
         variables: {
             pageSlug: pageSlug!,
         },
         pause: !pageSlug,
     });
 
-    return seoPageData?.seoPage ?? null;
+    return { seoPage: pageSlug ? seoPageData?.seoPage : null, isSeoPageFetching: !!pageSlug && fetching };
 };
