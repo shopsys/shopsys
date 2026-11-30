@@ -106,7 +106,7 @@ export const getErrorExchange =
                     }
 
                     if (isAuthError(error)) {
-                        if (!context) {
+                        if (isClient && !context) {
                             removeAccessTokenFromCookies(domainConfig);
                             void clearAuthCookies(domainConfig).catch(logException);
                         }

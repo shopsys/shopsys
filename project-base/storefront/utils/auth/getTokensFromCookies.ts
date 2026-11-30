@@ -28,7 +28,10 @@ export const getAccessTokenFromCookies = (
     domainConfig: DomainConfigType,
     context?: AuthServerContext,
 ): string | undefined => {
-    return getNonEmptyCookieValue(getCookieName(ACCESS_TOKEN_COOKIE_NAME, domainConfig.domainId), context);
+    const token = getNonEmptyCookieValue(getCookieName(ACCESS_TOKEN_COOKIE_NAME, domainConfig.domainId), context);
+
+    // Keep a corrupt credential distinguishable from a guest session while constructing a valid HTTP header.
+    return token && /[^!-~]/.test(token) ? 'invalid-token' : token;
 };
 
 export const getRefreshTokenFromCookies = (
