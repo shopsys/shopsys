@@ -23,12 +23,14 @@ import { showErrorMessage } from 'utils/toasts/showErrorMessage';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
 
 type ComparisonOptions = {
+    beforeProductRemove?: (productUuid: string, productUuids: string[]) => void;
     onProductRemoved?: (productUuid: string) => void;
     onProductRemoveError?: (productUuid: string) => void;
     showAddSuccessMessage?: boolean;
 };
 
 export const useComparison = ({
+    beforeProductRemove,
     onProductRemoved,
     onProductRemoveError,
     showAddSuccessMessage = true,
@@ -50,6 +52,7 @@ export const useComparison = ({
         toggleProductInList,
         moveProduct,
     } = useProductList(TypeProductListTypeEnum.Comparison, {
+        beforeProductRemove,
         addProductError: (productUuid) => {
             clearProductListGtmContext(productUuid);
             showErrorMessage(t('Unable to add product to comparison.'));

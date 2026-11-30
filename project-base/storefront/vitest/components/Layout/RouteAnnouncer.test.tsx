@@ -1,5 +1,6 @@
-import { act, render, screen } from '@testing-library/react';
-import { RouteAnnouncer } from 'components/Layout/RouteAnnouncer';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { RouteAccessibilityManager } from 'components/Layout/RouteAccessibilityManager';
+import { RouteAnnouncer, RouteTitle } from 'components/Layout/RouteAnnouncer';
 import { useSessionStore } from 'store/useSessionStore';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
@@ -26,10 +27,12 @@ const createRouterEvents = () => {
 };
 
 const routerEvents = createRouterEvents();
+let pathname: string;
 
 vi.mock('next/router', () => ({
     useRouter: () => ({
         events: routerEvents,
+        pathname,
     }),
 }));
 
@@ -50,116 +53,147 @@ vi.mock('next-translate/useTranslation', () => ({
     }),
 }));
 
-const resetSessionStore = () => {
-    act(() => {
-        useSessionStore.setState({
-            hadClientSideNavigation: false,
-            isPageLoading: false,
-        });
-    });
-};
+const page = (title: string, isReady = true) => (
+    <RouteAccessibilityManager>
+        <RouteAnnouncer />
+        <RouteTitle isReady={isReady} title={title} />
+        <input aria-label="Search" type="search" />
+        <nav id="skip-navigation" tabIndex={-1}>
+            <a href="/next">Next page</a>
+        </nav>
+    </RouteAccessibilityManager>
+);
 
-const advanceTimersBy = (ms: number) => {
-    act(() => {
-        vi.advanceTimersByTime(ms);
-    });
-};
-
-const waitForAnnouncement = (expected: string, stepMs = 80, maxIterations = 120) => {
-    let lastText = '';
-    for (let iteration = 0; iteration < maxIterations; iteration += 1) {
-        lastText = String(screen.getByRole('status').textContent);
-        if (lastText.includes(expected)) {
-            return lastText;
-        }
-
-        advanceTimersBy(stepMs);
-    }
-
-    return lastText;
-};
+const navigate = (event: string, shallow = false) => act(() => routerEvents.emit(event, '/next', { shallow }));
 
 describe('RouteAnnouncer', () => {
+    afterEach(() => vi.useRealTimers());
+
     beforeEach(() => {
-        vi.useFakeTimers();
-        resetSessionStore();
+        pathname = '/categories/[categorySlug]';
         routerEvents.clearAll();
-        document.title = 'Initial Page Title';
+        document.title = 'Electronics';
+        useSessionStore.setState({ hadClientSideNavigation: false, isPageLoading: false, shouldFocusPageTitle: false });
     });
 
-    afterEach(() => {
-        act(() => {
-            vi.runOnlyPendingTimers();
-        });
-        vi.useRealTimers();
-        resetSessionStore();
+    test('announces the server-rendered title after hydration', () => {
+        render(page('Electronics'));
+        expect(screen.getByRole('status')).toHaveTextContent('You are on Electronics page');
     });
 
-    const renderAnnouncer = () => {
-        let utils: ReturnType<typeof render> | undefined;
-        act(() => {
-            utils = render(<RouteAnnouncer />);
-        });
-        return utils!;
-    };
+    test('focuses the numbered order title after a full document load without announcing it twice', () => {
+        pathname = '/order-detail/[urlHash]';
+        document.title = 'Order number';
+        const { rerender } = render(page('Order number', false));
+        expect(screen.getByText('Order number', { exact: true })).not.toHaveFocus();
 
-    test('announces server-rendered title after hydration', () => {
-        renderAnnouncer();
+        rerender(page('Order number 1234'));
+        expect(screen.getByText('Order number 1234')).toHaveFocus();
+        expect(screen.getByRole('status')).toBeEmptyDOMElement();
 
-        advanceTimersBy(60);
-
-        expect(screen.getByRole('status')).toHaveTextContent('You are on Initial Page Title page');
+        const nextLink = screen.getByRole('link');
+        nextLink.focus();
+        rerender(page('Order number 1234 | Demo eshop'));
+        expect(nextLink).toHaveFocus();
     });
 
-    test('suppresses announcements during loading state', () => {
-        renderAnnouncer();
-        advanceTimersBy(60);
+    test('preserves the fragment target on a full load of the order detail', () => {
+        pathname = '/order-detail/[urlHash]';
+        document.title = 'Order number 1234';
+        const originalUrl = window.location.href;
+        window.history.replaceState(null, '', '#skip-navigation');
+        try {
+            const { rerender } = render(page('Order number', false));
+            expect(screen.getByRole('status')).toHaveTextContent('You are on Order number 1234 page');
+            const target = screen.getByRole('navigation');
+            target.focus();
 
-        expect(screen.getByRole('status')).toHaveTextContent('You are on Initial Page Title page');
+            rerender(page('Order number 1234'));
+            expect(target).toHaveFocus();
+        } finally {
+            window.history.replaceState(null, '', originalUrl);
+        }
+    });
 
-        act(() => {
-            routerEvents.emit('routeChangeStart', '/next', { shallow: false });
-        });
-
-        act(() => {
-            useSessionStore.setState({ hadClientSideNavigation: true, isPageLoading: true });
-        });
-
-        const loadingMessage = waitForAnnouncement('Page loading');
-
-        expect(loadingMessage).toBe('Page loading');
-        expect(document.title).toBe('Page loading');
-
-        advanceTimersBy(500);
-
+    test('waits for the destination category data before focusing its title', () => {
+        const { rerender } = render(page('Electronics'));
+        navigate('routeChangeStart');
         expect(screen.getByRole('status')).toHaveTextContent('Page loading');
+        expect(document.title).toBe('Electronics');
+
+        rerender(page('Electronics', false));
+        navigate('routeChangeComplete');
+        expect(screen.getByText('Electronics')).not.toHaveFocus();
+        expect(screen.getByRole('status')).toBeEmptyDOMElement();
+
+        rerender(page('Cameras'));
+        expect(screen.getByText('Cameras')).toHaveFocus();
     });
 
-    test('announces new page title once loading completes', () => {
-        renderAnnouncer();
-        advanceTimersBy(60);
+    test('focuses the ready order title on completion', () => {
+        vi.useFakeTimers();
+        const { rerender } = render(page('Thank you'));
+        navigate('routeChangeStart');
+        rerender(page('Order 1234'));
+        navigate('routeChangeComplete');
+        act(() => vi.runOnlyPendingTimers());
+        expect(screen.getByText('Order 1234')).toHaveFocus();
+    });
 
-        act(() => {
-            routerEvents.emit('routeChangeStart', '/next', { shallow: false });
-        });
+    test('announces a changed title after shallow pagination without moving focus', () => {
+        const { rerender } = render(page('Electronics'));
+        const link = screen.getByRole('link');
+        link.focus();
 
-        act(() => {
-            useSessionStore.setState({ hadClientSideNavigation: true, isPageLoading: true });
-        });
-        const loadingMessage = waitForAnnouncement('Page loading');
-        expect(loadingMessage).toBe('Page loading');
-        expect(document.title).toBe('Page loading');
+        navigate('routeChangeStart', true);
+        navigate('routeChangeComplete', true);
+        expect(screen.getByRole('status')).toBeEmptyDOMElement();
+        rerender(page('Electronics', false));
+        rerender(page('Electronics page 2 from 5'));
 
-        act(() => {
-            useSessionStore.setState({ isPageLoading: false });
-        });
+        expect(screen.getByRole('status')).toHaveTextContent('Electronics page 2 from 5');
+        expect(link).toHaveFocus();
+    });
 
-        advanceTimersBy(80);
+    test.each(['before', 'after'])('preserves search focus acquired %s route completion', (timing) => {
+        const { rerender } = render(page('Electronics'));
+        const search = screen.getByRole('searchbox');
+        navigate('routeChangeStart');
+        rerender(page('Electronics', false));
+        if (timing === 'before') {
+            act(() => search.focus());
+        }
+        navigate('routeChangeComplete');
+        if (timing === 'after') {
+            act(() => search.focus());
+        }
+        rerender(page('Cameras'));
+        expect(search).toHaveFocus();
+    });
 
-        document.title = 'Product Detail - New Title';
+    test('keeps focus when the user continues typing in an already focused search box', () => {
+        const { rerender } = render(page('Electronics'));
+        const search = screen.getByRole('searchbox');
+        search.focus();
+        navigate('routeChangeStart');
+        rerender(page('Electronics', false));
+        navigate('routeChangeComplete');
 
-        const finalMessage = waitForAnnouncement('Product Detail - New Title');
+        fireEvent.keyDown(search, { key: 'a' });
+        rerender(page('Cameras'));
+        expect(search).toHaveFocus();
+    });
 
-        expect(finalMessage).toContain('You are on Product Detail - New Title page');
+    test('preserves focus for shallow and cancelled navigation', () => {
+        render(page('Cameras'));
+        const navigation = screen.getByRole('link');
+        navigation.focus();
+        navigate('routeChangeStart', true);
+        navigate('routeChangeComplete', true);
+        expect(navigation).toHaveFocus();
+
+        navigate('routeChangeStart');
+        act(() => routerEvents.emit('routeChangeError', new Error('cancelled'), '/next', { shallow: false }));
+        expect(navigation).toHaveFocus();
     });
 });

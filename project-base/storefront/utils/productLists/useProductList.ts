@@ -3,7 +3,13 @@ import { useAddProductToListMutation } from 'graphql/requests/productLists/mutat
 import { useMoveProductInListMutation } from 'graphql/requests/productLists/mutations/MoveProductInListMutation.generated';
 import { useRemoveProductFromListMutation } from 'graphql/requests/productLists/mutations/RemoveProductFromListMutation.generated';
 import { useRemoveProductListMutation } from 'graphql/requests/productLists/mutations/RemoveProductListMutation.generated';
+import {
+    ProductListSummaryQueryDocument,
+    TypeProductListSummaryQuery,
+    TypeProductListSummaryQueryVariables,
+} from 'graphql/requests/productLists/queries/ProductListSummaryQuery.generated';
 import { TypeProductListTypeEnum } from 'graphql/types';
+import { useClient } from 'urql';
 import { getUserFriendlyErrors } from 'utils/errors/friendlyErrorMessageParser';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 
@@ -15,9 +21,11 @@ export const useProductList = (
         addProductSuccess: (productUuid: string) => void;
         addProductError: (productUuid: string) => void;
         removeProductSuccess: (productUuid: string) => void;
+        beforeProductRemove?: (productUuid: string, productUuids: string[]) => void;
         removeProductError: (productUuid: string) => void;
     },
 ) => {
+    const client = useClient();
     const state = useProductListState(productListType);
     const { notifyChange } = useProductLists();
     const { t } = useTranslation();
@@ -61,6 +69,15 @@ export const useProductList = (
         const onSuccess = remove ? callbacks.removeProductSuccess : callbacks.addProductSuccess;
         try {
             const input = { productUuid, productListInput: { uuid: selection.uuid, type: productListType } };
+            if (remove && callbacks.beforeProductRemove) {
+                // Earlier queued moves have updated the cache even if their order has not rendered yet.
+                const summary = client.readQuery<TypeProductListSummaryQuery, TypeProductListSummaryQueryVariables>(
+                    ProductListSummaryQueryDocument,
+                    { input: input.productListInput },
+                    { requestPolicy: 'cache-only' },
+                )?.data?.productList;
+                if (summary) callbacks.beforeProductRemove(productUuid, summary.productUuids);
+            }
             const result = remove ? await removeMutation({ input }) : await addMutation({ input });
             if (!state.isCurrentSelection(selection)) return;
             const data = result.data;

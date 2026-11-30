@@ -99,10 +99,9 @@ describe('Cart In Header Tests', () => {
     });
 
     it('[Cart Header Hover] should close the cart before opening the account dialog on click', () => {
-        getHeaderElementByTID(TIDs.header_cart)
-            .should('be.visible')
-            .realHover({ scrollBehavior: false })
-            .should('have.attr', 'aria-expanded', 'true');
+        getHeaderElementByTID(TIDs.header_homepage_link).realHover({ scrollBehavior: false });
+        getHeaderElementByTID(TIDs.header_cart_link).should('be.visible').realHover({ scrollBehavior: false });
+        getHeaderElementByTID(TIDs.header_cart).should('have.attr', 'aria-expanded', 'true');
         cy.getByTID([TIDs.overlay]).should('be.visible');
 
         getHeaderElementByTID(TIDs.my_account_link)
@@ -115,10 +114,10 @@ describe('Cart In Header Tests', () => {
         cy.getByTID([TIDs.layout_popup, TIDs.login_form]).should('be.visible');
         cy.realPress('{esc}');
         cy.getByTID([TIDs.layout_popup]).should('not.exist');
+        cy.getByTID([TIDs.overlay]).should('not.exist');
 
-        getHeaderElementByTID(TIDs.header_cart)
-            .realHover({ scrollBehavior: false })
-            .should('have.attr', 'aria-expanded', 'true');
+        getHeaderElementByTID(TIDs.header_cart_link).should('be.visible').realHover({ scrollBehavior: false });
+        getHeaderElementByTID(TIDs.header_cart).should('have.attr', 'aria-expanded', 'true');
         getHeaderElementByTID(TIDs.my_account_link).should('have.attr', 'aria-expanded', 'false');
         cy.getByTID([
             TIDs.header,
