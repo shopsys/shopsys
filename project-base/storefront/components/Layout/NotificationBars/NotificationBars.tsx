@@ -24,14 +24,13 @@ export const NotificationBars: FC = () => {
 
     useEffect(() => {
         const encodedAccessToken = getAccessTokenFromCookies(domainConfig);
-        if (!encodedAccessToken) {
-            return;
+        try {
+            const administratorUuid =
+                encodedAccessToken && jwtDecode<{ administratorUuid?: string }>(encodedAccessToken)?.administratorUuid;
+            setLoggedAsUserEmail(administratorUuid ? user?.email : undefined);
+        } catch {
+            setLoggedAsUserEmail(undefined);
         }
-
-        const decodedAccessToken = jwtDecode(encodedAccessToken) as { administratorUuid?: string };
-        const isUserAdmin = !!decodedAccessToken.administratorUuid;
-
-        setLoggedAsUserEmail(isUserAdmin && user ? user.email : undefined);
     }, [user, domainConfig]);
 
     return (

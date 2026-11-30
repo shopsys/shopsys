@@ -18,7 +18,9 @@ export const operationNameExchange: Exchange =
                     )?.name?.value ?? 'UnknownOperation';
 
                 const urlWithoutTrailingSlash = getStringWithoutTrailingSlash(operation.context.url);
-                const urlWithOperationName = `${urlWithoutTrailingSlash}/${operationName}`;
+                const urlWithOperationName = urlWithoutTrailingSlash.endsWith(`/${operationName}`)
+                    ? urlWithoutTrailingSlash
+                    : `${urlWithoutTrailingSlash}/${operationName}`;
 
                 const existingFetchOptions = (() => {
                     if (!operation.context.fetchOptions) {
@@ -38,7 +40,7 @@ export const operationNameExchange: Exchange =
                         ...existingFetchOptions,
                         headers: {
                             ...(existingFetchOptions.headers ?? {}),
-                            'X-operation-name': operationName,
+                            'x-operation-name': operationName,
                         },
                     },
                     url: urlWithOperationName,
