@@ -1,6 +1,5 @@
 {
     " for {{ price }}": " za {{ price }}",
-    "Explanation for {{ parameterName }}": "Vysvětlivka k parametru {{ parameterName }}",
     "{{ count }} stars_one": "{{ count }} hvězdička",
     "{{ count }} stars_few": "{{ count }} hvězdičky",
     "{{ count }} stars_many": "{{ count }} hvězdiček",
@@ -55,6 +54,7 @@
     "End of product slider": "Konec posuvníku produktů",
     "Error page content": "Obsah chybové stránky",
     "Expand store info {{storeName}}": "Rozbalit informace o prodejně {{storeName}}",
+    "Explanation for {{ parameterName }}": "Vysvětlivka k parametru {{ parameterName }}",
     "Fill in your name, email and question and we will get back to you by email.": "Vyplňte své jméno, e-mail a dotaz a my se vám ozveme e-mailem.",
     "Filter {{ filterName }} by maximum value": "Filtrovat {{ filterName }} podle maximální hodnoty",
     "Filter {{ filterName }} by minimum value": "Filtrovat {{ filterName }} podle minimální hodnoty",
