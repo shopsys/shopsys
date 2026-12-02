@@ -174,6 +174,7 @@ const setup = (
         removeError: vi.fn(),
         addProductSuccess: vi.fn(),
         addProductError: vi.fn(),
+        beforeProductRemove: vi.fn(),
         removeProductSuccess: vi.fn(),
         removeProductError: vi.fn(),
     };
@@ -568,6 +569,21 @@ describe.each([TypeProductListTypeEnum.Wishlist, TypeProductListTypeEnum.Compari
         await waitFor(() => expect(userStore.getState().productListUuids[type]).toBe('list-uuid'));
         expect(result.current.count).toBe(3);
         expect(fetch.mock.calls.length).toBeLessThanOrEqual(before + 2);
+    });
+
+    test('captures the confirmed order before removing a product queued behind a move', async () => {
+        const { result, callbacks } = setup(type);
+        await waitFor(() => expect(result.current.count).toBe(3));
+        await act(async () => {
+            const move = result.current.list.moveProduct('third-product', null);
+            const remove = result.current.list.toggleProductInList('first-product');
+            await Promise.all([move, remove]);
+        });
+        expect(callbacks.beforeProductRemove).toHaveBeenCalledWith('first-product', [
+            'third-product',
+            'first-product',
+            'second-product',
+        ]);
     });
 
     test('notifies other windows after reordering without changing membership or count', async () => {

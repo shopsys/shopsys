@@ -34,6 +34,11 @@ export const useComparisonPage = () => {
         isProductInComparison,
         moveProductInComparison,
     } = useComparison({
+        beforeProductRemove: (uuid, productUuids) => {
+            const removed = removedProducts.current.get(uuid);
+            const index = productUuids.indexOf(uuid);
+            if (removed && index !== -1) removed.index = index;
+        },
         onProductRemoved: handleProductRemoved,
         onProductRemoveError: (uuid) => removedProducts.current.delete(uuid),
         showAddSuccessMessage: false,

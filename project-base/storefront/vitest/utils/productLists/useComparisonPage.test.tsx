@@ -8,6 +8,7 @@ import { beforeEach, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     callbacks: {} as {
+        beforeProductRemove: (uuid: string, productUuids: string[]) => void;
         onProductRemoved: (uuid: string) => void;
         onProductRemoveError: (uuid: string) => void;
     },
@@ -169,29 +170,38 @@ test('keeps the restored product in its original position while saving the order
     expect(result.current.products.map((product) => product.uuid)).toEqual(['a', 'b', 'c']);
 });
 
-test('uses the displayed position when a product is removed before the reordered list reaches the cache', async () => {
-    mocks.comparison = list(['b', 'a']);
-    const { result } = renderHook(() => useComparisonPage());
+test.each([{ cachedOrder: undefined }, { cachedOrder: ['a', 'b', 'family'] }])(
+    'restores position with cached order %j',
+    async ({ cachedOrder }) => {
+        mocks.comparison = list(['b', 'family', 'a']);
+        const { result } = renderHook(() => useComparisonPage());
 
-    act(() => result.current.handleRemove({ uuid: 'b', fullName: 'b' } as TypeProductInProductListFragment, 1));
-    act(() => mocks.callbacks.onProductRemoved('b'));
-    mocks.comparison = list(['a']);
-    const finishAdd = deferAdd();
+        act(() =>
+            result.current.handleRemove(
+                { uuid: 'b', fullName: 'b' } as TypeProductInProductListFragment,
+                cachedOrder ? 0 : 1,
+            ),
+        );
+        if (cachedOrder) act(() => mocks.callbacks.beforeProductRemove('b', cachedOrder));
+        act(() => mocks.callbacks.onProductRemoved('b'));
+        mocks.comparison = list(['a', 'family']);
+        const finishAdd = deferAdd();
 
-    const action = mocks.success.mock.calls[0][1].action as ReactElement<{ onUndo: () => Promise<boolean> }>;
-    let pending!: Promise<boolean>;
-    act(() => {
-        pending = action.props.onUndo();
-    });
-    await act(async () => {
-        finishAdd(list(['b', 'a']));
-        await pending;
-    });
+        const action = mocks.success.mock.calls[0][1].action as ReactElement<{ onUndo: () => Promise<boolean> }>;
+        let pending!: Promise<boolean>;
+        act(() => {
+            pending = action.props.onUndo();
+        });
+        await act(async () => {
+            finishAdd(list(['b', 'a', 'family']));
+            await pending;
+        });
 
-    expect(mocks.move).toHaveBeenCalledWith({
-        input: { productListInput: { uuid: 'list', type: 'COMPARISON' }, productUuid: 'b', afterProductUuid: 'a' },
-    });
-});
+        expect(mocks.move).toHaveBeenCalledWith({
+            input: { productListInput: { uuid: 'list', type: 'COMPARISON' }, productUuid: 'b', afterProductUuid: 'a' },
+        });
+    },
+);
 
 test('Undo uses current membership order before detail cards finish refreshing', async () => {
     const hook = renderHook(() => useComparisonPage());

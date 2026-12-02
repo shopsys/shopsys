@@ -132,6 +132,7 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                 defaultHreflangLinks={hreflangLinks}
                 defaultMetaRobots={defaultMetaRobots}
                 defaultTitle={defaultTitle}
+                isTitleReady={!isFetchingData}
                 ogImage={ogImage}
                 ogType={ogType}
                 paginationPageSize={paginationPageSize}
