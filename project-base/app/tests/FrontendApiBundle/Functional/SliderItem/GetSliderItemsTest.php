@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\FrontendApiBundle\Functional\SliderItem;
 
+use App\Model\Slider\SliderItemDataFactory;
+use App\Model\Slider\SliderItemFacade;
 use Ramsey\Uuid\Uuid;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
@@ -49,6 +51,26 @@ class GetSliderItemsTest extends GraphQlTestCase
                 $sliderItem,
                 array_shift($expectedSliderItemsData),
             );
+        }
+    }
+
+    public function testCustomButtonTextCanBeEditedAndCleared(): void
+    {
+        $sliderItemFacade = self::getContainer()->get(SliderItemFacade::class);
+        $dataFactory = self::getContainer()->get(SliderItemDataFactory::class);
+        $sliderItem = $sliderItemFacade->getAllVisibleOnCurrentDomain()[0];
+
+        foreach (['View collection', null] as $buttonText) {
+            $data = $dataFactory->createFromSliderItem($sliderItem);
+            $data->buttonText = $buttonText;
+            $sliderItem = $sliderItemFacade->edit($sliderItem->getId(), $data);
+            self::assertSame($buttonText, $dataFactory->createFromSliderItem($sliderItem)->buttonText);
+
+            $response = $this->getResponseContentForGql(__DIR__ . '/graphql/SliderItemsQuery.graphql');
+            $items = $this->getResponseDataForGraphQlType($response, 'sliderItems');
+            $item = array_column($items, null, 'uuid')[$sliderItem->getUuid()];
+            self::assertArrayHasKey('buttonText', $item);
+            self::assertSame($buttonText, $item['buttonText']);
         }
     }
 

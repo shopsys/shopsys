@@ -42,6 +42,11 @@ class SliderItemData
     public $description;
 
     /**
+     * @var string|null
+     */
+    public $buttonText;
+
+    /**
      * @var string
      */
     public $rgbBackgroundColor;
