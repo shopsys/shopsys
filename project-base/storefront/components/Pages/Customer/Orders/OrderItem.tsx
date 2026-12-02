@@ -7,6 +7,7 @@ import {
     CustomerRecordElementWithImage,
     CustomerRecordRowInfo,
 } from 'components/Pages/Customer/CustomerRecordElements';
+import { CustomerRecordStatusBadge } from 'components/Pages/Customer/CustomerRecordStatusBadge';
 import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
@@ -68,7 +69,7 @@ export const OrderItem: FC<OrderItemProps> = ({ order, addOrderItemsToEmptyCart,
                     <CustomerRecordColumnInfo tid={TIDs.order_list_item_number} title={t('Order number')}>
                         <ExtendedNextLink
                             aria-describedby={orderSummaryId}
-                            className="font-bold"
+                            className="font-semibold"
                             type="orderDetail"
                             aria-label={t('Go to order detail number {{ orderNumber }}', {
                                 ns: 'accessibility',
@@ -99,7 +100,9 @@ export const OrderItem: FC<OrderItemProps> = ({ order, addOrderItemsToEmptyCart,
                         </CustomerRecordColumnInfo>
                     )}
 
-                    <CustomerRecordColumnInfo title={t('State')}>{order.status}</CustomerRecordColumnInfo>
+                    <CustomerRecordColumnInfo title={t('State')}>
+                        <CustomerRecordStatusBadge status={order.status} statusType={order.statusType} />
+                    </CustomerRecordColumnInfo>
                 </div>
 
                 {orderTransport && (

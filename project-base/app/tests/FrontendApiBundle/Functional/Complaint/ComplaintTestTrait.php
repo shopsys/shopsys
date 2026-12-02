@@ -120,6 +120,14 @@ trait ComplaintTestTrait
             $complaintMessage,
         );
 
+        $expectedStatusType = match ($expectedComplaint->getStatus()->getStatusType()) {
+            'resolved', 'resolved_claimable_again' => 'resolved',
+            'in_progress' => 'in_progress',
+            'new' => 'new',
+            default => self::fail('Unexpected complaint status type in test data.'),
+        };
+        $this->assertSame($expectedStatusType, $actualComplaintData['statusType']);
+
         $this->assertArrayHasKey('items', $actualComplaintData, $complaintMessage);
 
         $expectedComplaintItems = $expectedComplaint->getItems();

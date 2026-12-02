@@ -1,0 +1,20 @@
+query DashboardOrdersQuery {
+    orders(first: 3) {
+        edges {
+            node {
+                uuid
+                number
+                date: creationDate
+                status
+                statusType
+            }
+        }
+    }
+    orderStatusCounts {
+        status {
+            code
+            type
+        }
+        count
+    }
+}

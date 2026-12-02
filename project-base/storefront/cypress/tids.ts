@@ -13,6 +13,7 @@ export enum TIDs {
     header_comparison_link = 'header_comparison_link',
     simple_header_contact = 'simple_header_contact',
     banners_slider = 'banners_slider',
+    breadcrumbs = 'breadcrumbs',
     breadcrumbs_tail = 'breadcrumbs_tail',
 
     // Footer
@@ -48,6 +49,7 @@ export enum TIDs {
     user_menu_logout = 'user_menu_logout',
     user_menu_edit_profile_link = 'user_menu_edit_profile_link',
     user_menu_change_password_link = 'user_menu_change_password_link',
+    user_menu_account_overview_link = 'user_menu_account_overview_link',
     user_menu_my_orders_link = 'user_menu_my_orders_link',
     user_menu_my_complaints_link = 'user_menu_my_complaints_link',
     user_menu_my_reviews_link = 'user_menu_my_reviews_link',
