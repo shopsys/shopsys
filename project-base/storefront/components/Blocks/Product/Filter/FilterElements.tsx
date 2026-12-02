@@ -2,6 +2,7 @@ import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseD
 import { AnimateSlideDiv } from 'components/Basic/Animations/AnimateSlideDiv';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
+import { ReactNode } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { twMergeCustom } from 'utils/twMerge';
 
@@ -16,23 +17,27 @@ export const FilterGroupTitle: FC<{
     isActive: boolean;
     ariaLabel: string;
     contentId: string;
-}> = ({ isOpen, title, onClick, isActive, ariaLabel, contentId }) => {
+    afterTitle?: ReactNode;
+}> = ({ isOpen, title, onClick, isActive, ariaLabel, contentId, afterTitle }) => {
     return (
-        <button
-            aria-controls={contentId}
-            aria-expanded={isOpen}
-            aria-label={ariaLabel}
-            className="flex w-full cursor-pointer items-center justify-between rounded-sm font-secondary font-semibold text-text-default uppercase"
-            tabIndex={0}
-            type="button"
-            onClick={onClick}
-        >
-            <span className="h6 flex items-center gap-2.5 text-left">
+        <div className="relative flex items-center gap-1 pr-6">
+            <button
+                aria-controls={contentId}
+                aria-expanded={isOpen}
+                aria-label={ariaLabel}
+                className="h6 flex cursor-pointer items-center gap-2.5 rounded-sm text-left uppercase after:absolute after:inset-0"
+                tabIndex={0}
+                type="button"
+                onClick={onClick}
+            >
                 {title}
                 {isActive && <span className="vl:hidden size-2 shrink-0 rounded-full bg-link-default" />}
-            </span>
-            <ArrowIcon className={twJoin('size-5 rotate-0 select-none text-xs transition', isOpen && 'rotate-180')} />
-        </button>
+                <ArrowIcon
+                    className={twJoin('absolute right-0 size-5 select-none text-xs transition', isOpen && 'rotate-180')}
+                />
+            </button>
+            {afterTitle}
+        </div>
     );
 };
 

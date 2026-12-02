@@ -1,0 +1,18 @@
+query ParameterExplanations($productUuid: Uuid!, $categoryUuid: Uuid!) {
+    product(uuid: $productUuid) {
+        parameters {
+            uuid
+            explanation
+        }
+    }
+    category(uuid: $categoryUuid) {
+        products {
+            productFilterOptions {
+                parameters {
+                    uuid
+                    explanation
+                }
+            }
+        }
+    }
+}

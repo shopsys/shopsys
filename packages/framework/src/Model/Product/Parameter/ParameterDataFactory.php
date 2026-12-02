@@ -50,6 +50,7 @@ class ParameterDataFactory
 
         foreach ($translations as $translate) {
             $names[$translate->getLocale()] = $translate->getName();
+            $parameterData->explanation[$translate->getLocale()] = $translate->getExplanation();
         }
 
         $parameterData->name = $names;
