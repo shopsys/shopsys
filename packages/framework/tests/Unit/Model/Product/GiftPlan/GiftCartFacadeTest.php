@@ -123,6 +123,12 @@ final class GiftCartFacadeTest extends TestCase
         $visibilityFacade->method('getProductVisibility')->willReturn($visibility);
         $availabilityFacade = $this->createStub(ProductAvailabilityFacade::class);
         $availabilityFacade->method('getNotOnStockQuantity')->willReturnCallback(static fn (Product $product, int $domain, int $quantity) => max(0, $quantity - $stock));
+        $availabilityFacade->method('getNotOnStockQuantitiesIndexedByProductId')->willReturnCallback(
+            static fn (array $products, int $domain, int $quantity) => array_fill_keys(
+                array_map(static fn (Product $product) => $product->getId(), $products),
+                max(0, $quantity - $stock),
+            ),
+        );
         $setting = $this->createStub(GiftPlanSettingFacade::class);
         $setting->method('calculateBaseGiftPrice')->willReturn(Price::zero());
 
