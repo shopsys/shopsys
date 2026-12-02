@@ -31,6 +31,8 @@ final class SliderItemFormType extends AbstractType
     public const string SCENARIO_CREATE = 'create';
     public const string SCENARIO_EDIT = 'edit';
 
+    private const int BUTTON_TEXT_MAX_LENGTH = 60;
+
     #[Override]
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -65,7 +67,6 @@ final class SliderItemFormType extends AbstractType
                     new Constraints\NotBlank(message: 'Please enter name'),
                 ],
                 'label' => 'Name',
-                'help' => t('Name serves only for internal use within the administration'),
             ])
             ->add('link', TextType::class, [
                 'required' => true,
@@ -77,6 +78,17 @@ final class SliderItemFormType extends AbstractType
             ->add('description', TextareaType::class, [
                 'required' => false,
                 'label' => 'Description',
+            ])
+            ->add('buttonText', TextType::class, [
+                'required' => false,
+                'label' => 'Button text',
+                'constraints' => [
+                    new Constraints\Length(max: self::BUTTON_TEXT_MAX_LENGTH),
+                ],
+                'attr' => [
+                    'maxlength' => self::BUTTON_TEXT_MAX_LENGTH,
+                    'placeholder' => t('Show more'),
+                ],
             ])
             ->add('rgbBackgroundColor', ColorPickerType::class, [
                 'required' => true,

@@ -1,81 +1,35 @@
 import { TypeSliderItemFragment } from 'graphql/requests/sliderItems/fragments/SliderItemFragment.generated';
-import { useEffect, useRef, useState } from 'react';
+import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { twMergeCustom } from 'utils/twMerge';
-import { isWholeElementVisible } from 'utils/ui/isWholeElementVisible';
-import { useMediaMin } from 'utils/ui/useMediaMin';
 
 type BannersDotProps = {
     index: number;
     isActive: boolean;
     sliderItem: TypeSliderItemFragment;
-    moveToSlide: (slideToMoveTo: number) => void;
-    moveToSlideWithKeyboard: (slideToMoveTo: number) => void;
-    slideInterval: number;
-    totalItems: number;
+    moveToSlide: (slideToMoveTo: number, focusBanner: boolean) => void;
 };
 
-export const BannersDot: FC<BannersDotProps> = ({
-    index,
-    isActive,
-    sliderItem,
-    moveToSlide,
-    moveToSlideWithKeyboard,
-    slideInterval,
-    totalItems,
-}) => {
+export const BannersDot: FC<BannersDotProps> = ({ index, isActive, sliderItem, moveToSlide }) => {
     const { t } = useTranslation();
-    const dotRef = useRef<HTMLButtonElement>(null);
-    const [start, setStart] = useState(false);
-    const isDesktop = useMediaMin('vl');
-
-    useEffect(() => {
-        setStart(true);
-    }, []);
-
-    useEffect(() => {
-        if (isDesktop && isActive && dotRef.current && isWholeElementVisible(dotRef.current)) {
-            dotRef.current.scrollIntoView({
-                behavior: 'smooth',
-                inline: 'end',
-                block: 'nearest',
-            });
-        }
-    }, [isActive, isDesktop]);
-
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            moveToSlideWithKeyboard(index);
-        }
-    };
 
     return (
         <button
-            key={sliderItem.uuid}
+            type="button"
+            aria-current={isActive || undefined}
             aria-label={t('Go to slide {{ slideName }}', { slideName: sliderItem.name })}
-            ref={dotRef}
-            tabIndex={0}
-            className={twMergeCustom(
-                'group relative block size-4 cursor-pointer rounded-full bg-icon-less transition',
-                'vl:rounded-none vl:first-of-type:rounded-bl-md vl:last-of-type:rounded-br-md',
-                'vl:flex vl:h-auto vl:w-full vl:bg-background-more vl:px-5 vl:py-2 vl:text-left vl:text-text-default',
-                'vl:after:absolute vl:after:inset-0 vl:after:border-border-less vl:after:border-t vl:after:border-b vl:after:border-l vl:after:content-[""] vl:first-of-type:after:rounded-bl-md vl:last-of-type:after:rounded-br-md vl:last-of-type:after:border-r',
-                isActive && 'bg-text-accent vl:bg-background-default vl:text-text-accent',
-                'hover:bg-background-most',
+            className={twJoin(
+                'relative flex size-11 cursor-pointer items-center justify-center rounded-sm font-medium text-sm hover:text-text-accent focus-visible:outline-2 focus-visible:outline-text-accent lg:h-auto lg:min-h-11 lg:w-auto lg:max-w-64 lg:px-2 lg:py-2',
+                isActive && 'text-text-accent',
             )}
-            onClick={() => moveToSlide(index)}
-            onKeyDown={handleKeyDown}
+            onClick={(event) => moveToSlide(index, event.detail === 0)}
         >
-            <span className="h6 wrap-anywhere vl:line-clamp-4 hidden">{sliderItem.name}</span>
+            <span className="wrap-anywhere hidden lg:line-clamp-2">{sliderItem.name}</span>
             <span
-                className={twMergeCustom(
-                    'absolute top-0 left-0 z-above vl:block hidden h-0.75 w-0 bg-text-accent transition-all duration-[0s] ease-linear',
+                aria-hidden="true"
+                className={twJoin(
+                    'h-2 rounded-full transition-[width] motion-reduce:transition-none lg:absolute lg:bottom-0 lg:h-0.5',
+                    isActive ? 'w-6 bg-text-accent' : 'w-2 bg-icon-less lg:hidden',
                 )}
-                style={
-                    isActive && totalItems > 1 && start
-                        ? { transitionDuration: `${slideInterval / 1000}s`, width: '100%' }
-                        : undefined
-                }
             />
         </button>
     );
