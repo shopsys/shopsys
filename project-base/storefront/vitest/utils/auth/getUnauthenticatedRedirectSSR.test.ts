@@ -1,52 +1,32 @@
+import type { GetServerSidePropsContext } from 'next';
 import { getUnauthenticatedRedirectSSR } from 'utils/auth/getUnauthenticatedRedirectSSR';
-import { describe, expect, test, vi } from 'vitest';
-
-const { mockGetLoginUrlWithRedirect } = vi.hoisted(() => ({
-    mockGetLoginUrlWithRedirect: vi.fn(),
-}));
-
-vi.mock('utils/auth/getLoginUrlWithRedirect', () => ({
-    getLoginUrlWithRedirect: mockGetLoginUrlWithRedirect,
-}));
-
-const createMockContext = () =>
-    ({
-        resolvedUrl: '/customer/orders',
-        res: { statusCode: 200 },
-    }) as any;
+import { describe, expect, test } from 'vitest';
+import { defaultTestConfig } from 'vitest/helpers/mockPublicConfig';
 
 describe('getUnauthenticatedRedirectSSR', () => {
-    test('returns 302 redirect with login URL', () => {
-        mockGetLoginUrlWithRedirect.mockReturnValue('/login?r=customer/orders');
-
-        const result = getUnauthenticatedRedirectSSR('/customer/orders', 'https://example.com', createMockContext());
-
-        expect(result).toEqual({
-            redirect: {
-                statusCode: 302,
-                destination: '/login?r=customer/orders',
-            },
-        });
-    });
-
-    test('passes resolved URL and domain URL to getLoginUrlWithRedirect', () => {
-        mockGetLoginUrlWithRedirect.mockReturnValue('/login');
-
-        getUnauthenticatedRedirectSSR('/customer/order-detail', 'https://shop.example.com', createMockContext());
-
-        expect(mockGetLoginUrlWithRedirect).toHaveBeenCalledWith(
+    test.each([
+        [0, 'default', '/customer/orders', null, '/login?r=customer%2Forders'],
+        [1, 'default', '/customer/orders', null, '/prihlaseni?r=zakaznik%2Fobjednavky'],
+        [2, 'sk', '/customer/orders', null, '/sk/prihlasenie?r=zakaznik%2Fobjednavky'],
+        [
+            1,
+            'default',
             '/customer/order-detail',
-            'https://shop.example.com',
-            expect.any(Object),
-        );
-    });
+            '?orderNumber=123&page=2',
+            '/prihlaseni?r=zakaznik%2Fdetail-objednavky%3ForderNumber%3D123%26page%3D2',
+        ],
+        [1, 'default', '/custom-page', null, '/prihlaseni?r=custom-page'],
+        [1, 'default', '', null, '/prihlaseni'],
+    ] as const)(
+        'redirects domain %i (locale %s) from "%s" with query %s to "%s"',
+        (domainIndex, locale, path, query, destination) => {
+            const context = { locale } as GetServerSidePropsContext;
 
-    test('returns login without redirect param when URL is empty', () => {
-        mockGetLoginUrlWithRedirect.mockReturnValue('/login');
-
-        const result = getUnauthenticatedRedirectSSR('', 'https://example.com', createMockContext());
-
-        expect((result.redirect as any).statusCode).toBe(302);
-        expect(result.redirect.destination).toBe('/login');
-    });
+            expect(
+                getUnauthenticatedRedirectSSR(path, defaultTestConfig.domains[domainIndex].url, context, query),
+            ).toEqual({
+                redirect: { statusCode: 302, destination },
+            });
+        },
+    );
 });
