@@ -280,6 +280,14 @@ class RouteConfigCustomization
                     ->addCallDuringTestExecution($this->createAddCsrfTokenDuringTestExecutionCallback())
                     ->setExpectedStatusCode(302);
             })
+            ->customizeByRouteName('admin_order_edit_resendtopacketery', function (RouteConfig $config): void {
+                $order = $this->getPersistentReference(OrderDataFixture::ORDER_WITH_GOPAY_PAYMENT_1, entityClassName: Order::class);
+
+                $config->changeDefaultRequestDataSet('Use valid order from fixtures and add CSRF token.')
+                    ->setParameter('id', $order->getId())
+                    ->addCallDuringTestExecution($this->createAddCsrfTokenDuringTestExecutionCallback())
+                    ->setExpectedStatusCode(302);
+            })
             ->customizeByRouteName('admin_crud_product_review_approve', function (RouteConfig $config): void {
                 $review = $this->getPersistentReference(ProductReviewDataFixture::PRODUCT_REVIEW_PENDING_GUEST, domainId: 1, entityClassName: ProductReview::class);
 
