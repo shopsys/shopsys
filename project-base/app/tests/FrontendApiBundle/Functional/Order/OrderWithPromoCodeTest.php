@@ -48,12 +48,54 @@ class OrderWithPromoCodeTest extends GraphQlTestCase
 
         $this->applyPromoCode($cartUuid, $validPromoCode->getCode());
 
+        $cartPrices = $this->getCartPrices($cartUuid);
+        $this->assertGreaterThan(0, $cartPrices['totalDiscountPrice']['priceWithVat']);
+
         $responseData = $this->createOrderAndGetResponseData($cartUuid);
 
         $this->assertTrue($responseData['orderCreated']);
         $this->assertSame(self::getSerializedOrderTotalPriceByExpectedOrderItems($expectedOrderItems), $responseData['order']['totalPrice']);
         $this->assertSame($expectedOrderItems, $responseData['order']['items']);
         $this->assertNull($responseData['cart']);
+
+        $orderResponse = $this->getResponseContentForGql(__DIR__ . '/graphql/GetOrderQuery.graphql', [
+            'urlHash' => $responseData['order']['urlHash'],
+        ]);
+        $order = $this->getResponseDataForGraphQlType($orderResponse, 'order');
+        $this->assertSame($cartPrices, $order['discountSummary']);
+    }
+
+    public function testPriceListSavingsArePreservedOnOrderItems(): void
+    {
+        $cartUuid = $this->addProductToCart('19', 2);
+        $this->addCzechPostTransportToCart($cartUuid);
+        $this->addCashOnDeliveryPaymentToCart($cartUuid);
+        $cart = $this->getCartPrices($cartUuid);
+        $this->assertGreaterThan(0, $cart['totalDiscountPrice']['priceWithVat']);
+
+        $createdOrder = $this->createOrderAndGetResponseData($cartUuid);
+        $response = $this->getResponseContentForQuery(
+            'query ($hash: String!) {
+                order(urlHash: $hash) {
+                    items {
+                        type
+                        totalPrice { priceWithVat }
+                        totalPriceBeforeDiscount { priceWithVat }
+                    }
+                    discountSummary {
+                        totalItemsPriceBeforeDiscount { priceWithVat priceWithoutVat }
+                        totalDiscountPrice { priceWithVat priceWithoutVat }
+                    }
+                }
+            }',
+            ['hash' => $createdOrder['order']['urlHash']],
+        );
+        $order = $this->getResponseDataForGraphQlType($response, 'order');
+        $this->assertSame($cart, $order['discountSummary']);
+        $products = array_values(array_filter($order['items'], static fn (array $item) => $item['type'] === OrderItemTypeEnum::TYPE_PRODUCT));
+        $this->assertCount(1, $products);
+        $this->assertSame($cart['totalItemsPriceBeforeDiscount']['priceWithVat'], $products[0]['totalPriceBeforeDiscount']['priceWithVat']);
+        $this->assertGreaterThan($products[0]['totalPrice']['priceWithVat'], $products[0]['totalPriceBeforeDiscount']['priceWithVat']);
     }
 
     public function testCreateOrderWithInvalidPromoCode(): void
@@ -158,6 +200,7 @@ class OrderWithPromoCodeTest extends GraphQlTestCase
     {
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/CreateMinimalOrderMutation.graphql', [
             'cartUuid' => $cartUuid,
+            'includeUrlHash' => true,
             'firstName' => 'firstName',
             'lastName' => 'lastName',
             'email' => 'user@example.com',
@@ -193,13 +236,28 @@ class OrderWithPromoCodeTest extends GraphQlTestCase
         );
     }
 
-    private function addProductToCart(): string
+    private function getCartPrices(string $cartUuid): array
     {
-        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+        $cartResponse = $this->getResponseContentForQuery(
+            'query ($uuid: Uuid!) {
+                cart(cartInput: {cartUuid: $uuid}) {
+                    totalItemsPriceBeforeDiscount { priceWithVat priceWithoutVat }
+                    totalDiscountPrice { priceWithVat priceWithoutVat }
+                }
+            }',
+            ['uuid' => $cartUuid],
+        );
+
+        return $this->getResponseDataForGraphQlType($cartResponse, 'cart');
+    }
+
+    private function addProductToCart(string $productReferenceSuffix = '1', int $quantity = 1): string
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . $productReferenceSuffix, Product::class);
 
         $response = $this->getResponseContentForGql(__DIR__ . '/../_graphql/mutation/AddToCartMutation.graphql', [
             'productUuid' => $product->getUuid(),
-            'quantity' => 1,
+            'quantity' => $quantity,
         ]);
 
         return $response['data']['AddToCart']['cart']['uuid'];

@@ -9,6 +9,9 @@ OrderDecorator:
             number:
                 type: "String!"
                 description: "Unique order number"
+            discountSummary:
+                type: "OrderDiscountSummary"
+                description: "Historical product savings, when the original prices are known for all products"
             creationDate:
                 type: "DateTime!"
                 description: "Date and time when the order was created"

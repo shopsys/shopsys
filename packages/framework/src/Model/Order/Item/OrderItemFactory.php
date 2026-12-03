@@ -48,6 +48,7 @@ class OrderItemFactory
         );
 
         $orderItem->setProduct($product);
+        $orderItem->setTotalPriceBeforeDiscount($orderItemData->totalPriceBeforeDiscount);
 
         return $orderItem;
     }

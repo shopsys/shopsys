@@ -59,6 +59,7 @@ const createItem = (
     __typename: 'OrderItem',
     uuid: 'item',
     catnum: 'CAT',
+    totalPriceBeforeDiscount: null,
     vatRate: '0',
     order: { uuid: 'order', number: '1', creationDate: '', customerUser: null, withdrawalRequest: null },
     transport: null,
@@ -103,6 +104,47 @@ describe('OrderConfirmationProducts', () => {
         expect(product).toHaveTextContent('€100.00');
         expect(gift).toHaveTextContent('Hidden gift');
         expect(gift).toHaveTextContent('€1.00');
+    });
+
+    test('includes a 2+1 promotion in the product total and keeps the coupon separate', () => {
+        const product = createItem(TypeOrderItemTypeEnum.Product, '100', '300');
+        const promotion = {
+            ...createItem(TypeOrderItemTypeEnum.Promotion, '-100', '-100'),
+            uuid: 'promotion',
+            name: '2+1 free',
+        };
+        const coupon = { ...createItem(TypeOrderItemTypeEnum.Discount, '-10', '-10'), uuid: 'coupon', name: 'Coupon' };
+        const relatedPromotion = { ...promotion, mainImage: null, deliveryDaysExtension: null };
+        const relatedCoupon = { ...coupon, mainImage: null, deliveryDaysExtension: null };
+
+        render(
+            <OrderConfirmationProducts
+                expectedDeliveryDate={null}
+                items={[promotion, { ...product, relatedItems: [relatedPromotion, relatedCoupon] }, coupon]}
+            />,
+        );
+
+        const [promotionRow, productRow, couponRow] = screen.getAllByRole('listitem');
+        expect(promotionRow).toHaveTextContent(/^2\+1 free$/);
+        expect(within(productRow).getByText('€300.00').tagName).toBe('DEL');
+        expect(within(productRow).getByText('€200.00')).toBeInTheDocument();
+        expect(couponRow).toHaveTextContent('Coupon');
+        expect(within(couponRow).getByText('€-10.00')).toBeInTheDocument();
+    });
+
+    test('shows the recorded price before a catalogue discount even after the product is deleted', () => {
+        const item = createItem(TypeOrderItemTypeEnum.Product, '2', '6');
+        render(
+            <OrderConfirmationProducts
+                expectedDeliveryDate={null}
+                items={[
+                    { ...item, product: null, totalPriceBeforeDiscount: { ...item.totalPrice, priceWithVat: '9' } },
+                ]}
+            />,
+        );
+
+        expect(screen.getByText('€9.00').tagName).toBe('DEL');
+        expect(screen.getByText('€6.00')).toBeInTheDocument();
     });
 
     test.each([TypeOrderItemTypeEnum.Product, TypeOrderItemTypeEnum.ProductGift])(

@@ -6,6 +6,7 @@ import { Image } from 'components/Basic/Image/Image';
 import { Link } from 'components/Basic/Link/Link';
 import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
 import { OrderItemGiftCard } from 'components/Blocks/OrderItemGiftCard/OrderItemGiftCard';
+import { OrderItemTotalPrice } from 'components/Blocks/OrderItemProductCard/OrderItemTotalPrice';
 import { AdditionalServiceSummaryList } from 'components/Blocks/Product/AdditionalServices/AdditionalServiceSummaryList';
 import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { TIDs } from 'cypress/tids';
@@ -19,6 +20,7 @@ import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { mapOrderItemAdditionalServiceSummaryLines } from 'utils/mappers/additionalServices';
+import { getOrderProductDisplayPrices } from 'utils/mappers/order';
 import { isPriceVisible, mapPriceForCalculations } from 'utils/mappers/price';
 import { generateProductImageAlt } from 'utils/productAltText';
 import {
@@ -36,6 +38,7 @@ type OrderDetailOrderItemProps = {
     isReviewAvailabilityLoading: boolean;
     purchasedGiftVouchers: TypeOrderDetailFragment['purchasedGiftVouchers'];
     isDiscount?: boolean;
+    isPriceIncludedInProduct?: boolean;
     isOrderFromRegisteredCustomer: boolean;
 };
 
@@ -48,6 +51,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
     isReviewAvailabilityLoading,
     purchasedGiftVouchers,
     isDiscount,
+    isPriceIncludedInProduct,
     isOrderFromRegisteredCustomer,
 }) => {
     const { t } = useTranslation();
@@ -114,7 +118,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
             <div className="flex items-center justify-between gap-2 pb-5">
                 <span className="text-sm font-semibold">{orderItem.name}</span>
 
-                {isPriceVisible(orderItem.totalPrice.priceWithVat) && (
+                {!isPriceIncludedInProduct && (
                     <div className="font-secondary text-price-discounted font-bold whitespace-nowrap">
                         {formatPrice(mapPriceForCalculations(orderItem.totalPrice.priceWithVat))}
                     </div>
@@ -242,9 +246,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
                         {orderItem.quantity} {orderItem.unit}
                     </span>
 
-                    {isPriceVisible(orderItem.totalPrice.priceWithVat) && (
-                        <span className="text-right font-bold">{formatPrice(orderItem.totalPrice.priceWithVat)}</span>
-                    )}
+                    <OrderItemTotalPrice {...getOrderProductDisplayPrices(orderItem)} />
                 </div>
 
                 {purchasedGiftVouchersForItem.length > 0 && (

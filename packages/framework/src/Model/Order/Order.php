@@ -924,6 +924,47 @@ class Order implements DomainSeparatedEntityInterface
         return new Price($this->totalPriceWithoutVat, $this->totalPriceWithVat);
     }
 
+    /**
+     * @return array{totalItemsPriceBeforeDiscount: \Shopsys\FrameworkBundle\Model\Pricing\PriceInterface, totalDiscountPrice: \Shopsys\FrameworkBundle\Model\Pricing\PriceInterface}|null
+     */
+    public function getDiscountSummary()
+    {
+        $beforeDiscount = Price::zero();
+        $discount = Price::zero();
+
+        foreach ($this->getItems() as $item) {
+            if ($item->isTypeTransport() || $item->isTypePayment() || $item->isTypeRounding()) {
+                continue;
+            }
+
+            $checkoutPrice = $item->getCheckoutTotalPrice();
+
+            if ($checkoutPrice === null) {
+                return null;
+            }
+
+            if ($item->isTypeProduct()) {
+                $originalPrice = $item->getTotalPriceBeforeDiscount();
+
+                if ($originalPrice === null) {
+                    return null;
+                }
+
+                $beforeDiscount = $beforeDiscount->add($originalPrice);
+                $discount = $discount->add($originalPrice->subtract($checkoutPrice));
+            } elseif ($item->isTypeDiscount() || $item->isTypePromotion()) {
+                $discount = $discount->subtract($checkoutPrice);
+            } elseif ($item->isTypeProductGift() || $item->isTypeAdditionalService()) {
+                $beforeDiscount = $beforeDiscount->add($checkoutPrice);
+            }
+        }
+
+        return [
+            'totalItemsPriceBeforeDiscount' => $beforeDiscount,
+            'totalDiscountPrice' => $discount,
+        ];
+    }
+
     public function getTotalVatAmount(): Money
     {
         return $this->totalPriceWithVat->subtract($this->totalPriceWithoutVat);

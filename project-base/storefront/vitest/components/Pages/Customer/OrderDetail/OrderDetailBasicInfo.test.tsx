@@ -60,6 +60,7 @@ vi.mock('utils/mappers/price', () => ({
 const productUuid = 'reviewed-product-uuid';
 const order = {
     uuid: 'order-uuid',
+    discountSummary: null,
     number: '1234567890',
     creationDate: '2026-09-01T08:00:00+02:00',
     status: 'Done',
@@ -85,6 +86,7 @@ const order = {
     items: [
         {
             name: 'Reviewed product',
+            relatedItems: [] as TypeOrderDetailFragment['items'][number]['relatedItems'],
             type: TypeOrderItemTypeEnum.Product,
             product: {
                 uuid: productUuid,

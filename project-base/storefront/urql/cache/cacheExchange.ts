@@ -65,6 +65,7 @@ export const cache = cacheExchange({
         NotificationBar: keyNull,
         Order: keyUuid,
         OrderConfirmationPageContent: keyNull,
+        OrderDiscountSummary: keyNull,
         OrderItem: keyNull,
         OrderStatus: keyCode,
         OrderStatusCount: keyNull,

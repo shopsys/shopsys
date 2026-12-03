@@ -1,5 +1,6 @@
 mutation CreateMinimalOrderMutation(
     $cartUuid: Uuid,
+    $includeUrlHash: Boolean! = false,
     $firstName: String!,
     $lastName: String!,
     $email: String!,
@@ -42,6 +43,7 @@ mutation CreateMinimalOrderMutation(
     ) {
         orderCreated
         order {
+            urlHash @include(if: $includeUrlHash)
             status
             totalPrice {
                 priceWithVat
