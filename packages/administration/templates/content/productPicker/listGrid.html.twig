@@ -31,12 +31,15 @@
                 {{ 'Add'|trans }}
             </span>
         </a>
+    {% elseif pickByCatnum and (row.catnum is empty or ',' in row.catnum or row.catnum is not same as(row.catnum|trim)) %}
+        {{ info_icon('This catalog number cannot be used in a product list.'|trans) }}
     {% else %}
         <button type="button"
                 class="btn btn-sm align-items-baseline"
                 data-js-single-picker-window-select
                 data-picker-instance-id="{{ jsInstanceId }}"
                 data-picker-id="{{ row.id }}"
+                {% if pickByCatnum %}data-picker-value="{{ row.catnum }}"{% endif %}
                 data-picker-name="{{ row.fullName }}"
         >
             <span class="js-products-picker-icon icon-wrapper">

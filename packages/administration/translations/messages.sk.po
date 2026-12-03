@@ -2413,6 +2413,9 @@ msgstr "Na tejto doméne zatiaľ neexistuje žiadny sklad."
 msgid "This SEO page cannot be deleted."
 msgstr "Táto SEO stránka nemôže byť odstránená."
 
+msgid "This catalog number cannot be used in a product list."
+msgstr "Toto katalógové číslo sa nedá použiť v zozname produktov."
+
 msgid "This currency can't be deleted, it is set as default or is saved with order."
 msgstr "Táto mena nemôže byť odstránená, je nastavená ako predvolená alebo je uložená s objednávkou."
 
