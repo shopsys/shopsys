@@ -65,6 +65,7 @@ export const buildServerSideProps = async ({
                 getUrlWithoutGetParameters(context.resolvedUrl),
                 domainConfig.url,
                 context,
+                queryParams,
             );
         }
     }
