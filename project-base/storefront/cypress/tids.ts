@@ -1,6 +1,7 @@
 export enum TIDs {
     all_filters_button = 'all_filters_button',
     // Layout & Header
+    site_header = 'site_header',
     header = 'header',
     fixed_header = 'fixed_header',
     header_homepage_link = 'header_homepage_link',
@@ -16,6 +17,8 @@ export enum TIDs {
     breadcrumbs_tail = 'breadcrumbs_tail',
 
     // Footer
+    site_footer = 'site_footer',
+    footer_logo = 'footer_logo',
     footer_social_links = 'footer_social_links',
     footer_payment_images = 'footer_payment_images',
     footer_copyright = 'footer_copyright',

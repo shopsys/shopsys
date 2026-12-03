@@ -4,6 +4,21 @@ For styling purposes, we use the [Tailwind CSS](https://tailwindcss.com/) framew
 
 When it's better to use other solutions (add rules to a CSS file or include in inline `style`) we don't restrict you, and you can use what you think is the best for your case.
 
+## Header and footer themes
+
+The storefront defaults to a dark header and a light footer. You can set each theme independently in `storefront/config/theme.ts`.
+This example enables a light header and keeps the default footer.
+
+```ts
+export const HEADER_THEME: Theme = 'light';
+export const FOOTER_THEME: Theme = 'light';
+```
+
+Either constant accepts `'light'` or `'dark'`. To customize a palette, edit the `--color-header-*` or `--color-footer-*` variables in `storefront/styles/theme.css`.
+The light header overrides are under `[data-header-theme='light']` and the dark footer overrides are under `[data-footer-theme='dark']`.
+
+If you use a custom header logo, the dark header loads `storefront/public/images/logo.svg` and the light header loads `storefront/public/images/logo-light.svg`. Choose artwork with enough contrast against the selected background.
+
 ## Working with classNames
 
 Sometimes, you need to implement a more complex logic than just putting a simple className string. Then we have two utilities: `twJoin` and `twMergeCustom` to help you solve this.
