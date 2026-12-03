@@ -4,6 +4,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+msgid "Choose product"
+msgstr "Vyberte produkt"
+
 msgid "Close"
 msgstr "Zavřít"
 

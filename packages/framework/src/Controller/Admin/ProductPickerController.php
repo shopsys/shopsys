@@ -61,6 +61,7 @@ class ProductPickerController extends AdminBaseController
     }
 
     #[Route(path: '/product-picker/pick-single/{jsInstanceId}/', defaults: ['jsInstanceId' => '__js_instance_id__'])]
+    #[Route(path: '/product-picker/pick-by-catnum/{jsInstanceId}/', name: 'admin_productpicker_pickbycatnum', defaults: ['pickByCatnum' => true])]
     #[RequireRole(SystemRole::ADMIN)]
     public function pickSingleAction(Request $request, string $jsInstanceId): Response
     {
@@ -71,6 +72,7 @@ class ProductPickerController extends AdminBaseController
             ],
             [
                 'isMultiple' => false,
+                'pickByCatnum' => $request->attributes->getBoolean('pickByCatnum'),
                 'jsInstanceId' => $jsInstanceId,
                 'allowMainVariants' => $request->query->getBoolean('allowMainVariants', true),
                 'allowVariants' => $request->query->getBoolean('allowVariants', true),
