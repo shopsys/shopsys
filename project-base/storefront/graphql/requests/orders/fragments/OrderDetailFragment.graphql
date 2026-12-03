@@ -39,6 +39,14 @@ fragment OrderDetailFragment on Order {
     }
     note
     urlHash
+    discountSummary {
+        totalItemsPriceBeforeDiscount {
+            ...PriceFragment
+        }
+        totalDiscountPrice {
+            ...PriceFragment
+        }
+    }
     promoCode
     trackingNumber
     trackingUrl

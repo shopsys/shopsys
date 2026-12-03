@@ -3,7 +3,7 @@ import { isPriceVisible, mapPriceForCalculations } from 'utils/mappers/price';
 
 type OrderItemDiscountCardProps = {
     name: string;
-    price: string;
+    price?: string;
 };
 
 export const OrderItemDiscountCard: FC<OrderItemDiscountCardProps> = ({ name, price }) => {
@@ -14,7 +14,7 @@ export const OrderItemDiscountCard: FC<OrderItemDiscountCardProps> = ({ name, pr
             <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold">{name}</span>
 
-                {isPriceVisible(price) && (
+                {price !== undefined && isPriceVisible(price) && (
                     <div className="font-secondary text-price-discounted font-bold whitespace-nowrap">
                         {formatPrice(mapPriceForCalculations(price))}
                     </div>

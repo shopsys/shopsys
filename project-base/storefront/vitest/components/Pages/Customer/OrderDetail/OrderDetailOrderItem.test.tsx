@@ -83,6 +83,40 @@ describe('OrderDetailOrderItem', () => {
         authorization.canCreateComplaint = false;
     });
 
+    test('shows the saved catalogue price and the product total after a 2+1 promotion', () => {
+        const price = (amount: string) => ({ ...orderItem.totalPrice, priceWithVat: amount });
+        const promotion = {
+            ...orderItem,
+            uuid: 'promotion',
+            type: TypeOrderItemTypeEnum.Promotion,
+            totalPrice: price('-100'),
+            deliveryDaysExtension: null,
+            mainImage: null,
+        };
+
+        render(
+            <OrderDetailOrderItem
+                isOrderFromRegisteredCustomer
+                orderItem={{
+                    ...orderItem,
+                    quantity: 3,
+                    totalPriceBeforeDiscount: price('360'),
+                    totalPrice: price('300'),
+                    relatedItems: [promotion],
+                }}
+                orderUrlHash="order-url-hash"
+                orderUuid="order-uuid"
+                productReviewsAllowed
+                purchasedGiftVouchers={[]}
+                isReviewAvailabilityLoading={false}
+                reviewedProductUuids={new Set()}
+            />,
+        );
+
+        expect(screen.getByText('360').tagName).toBe('DEL');
+        expect(screen.getByText('200')).toBeInTheDocument();
+    });
+
     test('keeps a deleted gift visible with its saved price and no checkbox', () => {
         render(
             <OrderDetailOrderItem

@@ -13,6 +13,9 @@ OrderItemDecorator:
             totalPrice:
                 type: "Price!"
                 description: "Total price for the quantity of order item"
+            totalPriceBeforeDiscount:
+                type: "Price"
+                description: "Original product line total at checkout, if recorded"
             vatRate:
                 type: "String!"
                 description: "Applied VAT rate percentage applied to the order item"

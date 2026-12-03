@@ -9,6 +9,9 @@ fragment OrderDetailItemFragment on OrderItem {
     totalPrice {
         ...PriceFragment
     }
+    totalPriceBeforeDiscount {
+        ...PriceFragment
+    }
     vatRate
     quantity
     remainingComplaintQuantity

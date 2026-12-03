@@ -8,6 +8,7 @@ import { twJoin } from 'tailwind-merge';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { mapOrderItemAdditionalServiceSummaryLines } from 'utils/mappers/additionalServices';
+import { getIncludedPromotionUuids } from 'utils/mappers/order';
 
 type OrderConfirmationProductsProps = {
     expectedDeliveryDate: string | null;
@@ -21,6 +22,8 @@ export const OrderConfirmationProducts: FC<OrderConfirmationProductsProps> = ({ 
     if (!items) {
         return null;
     }
+
+    const includedPromotionUuids = getIncludedPromotionUuids(items);
 
     return (
         <div className="flex flex-col gap-2">
@@ -74,7 +77,9 @@ export const OrderConfirmationProducts: FC<OrderConfirmationProductsProps> = ({ 
                                 <OrderItemDiscountCard
                                     key={item.uuid}
                                     name={item.name}
-                                    price={item.totalPrice.priceWithVat}
+                                    price={
+                                        includedPromotionUuids.has(item.uuid) ? undefined : item.totalPrice.priceWithVat
+                                    }
                                 />
                             );
                         }

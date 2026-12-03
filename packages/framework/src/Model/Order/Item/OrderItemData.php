@@ -44,6 +44,11 @@ class OrderItemData
     public $totalPriceWithoutVat;
 
     /**
+     * @var \Shopsys\FrameworkBundle\Model\Pricing\PriceInterface|null
+     */
+    public $totalPriceBeforeDiscount;
+
+    /**
      * @var string|null
      */
     public $vatPercent;
