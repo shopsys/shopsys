@@ -75,6 +75,9 @@ export const MenuIconicSubItemLink: FC<MenuIconicItemLinkProps> = ({
     );
 };
 
+export const menuIconicItemLinkTwClass =
+    'w-10 sm:w-12 lg:w-auto flex flex-col items-center justify-center gap-1 text-xs rounded-sm font-semibold text-header-foreground no-underline transition-colors hover:text-header-hovered hover:no-underline font-secondary';
+
 export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
     (
         {
@@ -95,9 +98,6 @@ export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
         },
         _,
     ) => {
-        const menuIconicItemLinkTwClass =
-            'w-10 sm:w-12 lg:w-auto flex flex-col items-center justify-center gap-1 text-xs rounded-sm font-semibold text-header-foreground no-underline transition-colors hover:text-header-hovered hover:no-underline font-secondary';
-
         if (href) {
             return (
                 <ExtendedNextLink

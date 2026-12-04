@@ -1,8 +1,9 @@
 import * as envConfig from 'envConfig';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { LanguageSwitcher } from 'components/Layout/Header/LanguageSwitcher';
 import { DomainConfigProvider } from 'components/providers/DomainConfigProvider';
 import { expect, test, vi } from 'vitest';
+import { renderWithTooltipProvider as render } from 'vitest/helpers/renderWithTooltipProvider';
 import { defaultTestConfig, defaultTestDomainConfig } from '../../../helpers/mockPublicConfig';
 
 const { useSettingsQuery } = vi.hoisted(() => ({ useSettingsQuery: vi.fn() }));
@@ -46,4 +47,22 @@ test('hides the switcher when the current domain has no alternatives in its grou
     );
 
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
+
+test('shows a tooltip on focus and opens the language menu from the compact trigger', async () => {
+    useSettingsQuery.mockReturnValue([{ data: { settings: { seo: { alternativeDomainIds: [2] } } } }]);
+    vi.spyOn(envConfig, 'getPublicConfigProperty').mockReturnValue(defaultTestConfig.domains);
+    render(
+        <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
+            <LanguageSwitcher isCompact />
+        </DomainConfigProvider>,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Change language: EN' });
+    expect(trigger.textContent).toBe('');
+    fireEvent.focus(trigger);
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Change language: EN');
+
+    fireEvent.click(trigger);
+    expect(await screen.findByRole('dialog', { name: 'Change language' })).toBeVisible();
 });
