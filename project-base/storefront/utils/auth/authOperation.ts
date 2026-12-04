@@ -34,7 +34,9 @@ export const addAuthToOperation = (
 ): Operation => {
     const accessToken = getAccessTokenFromCookies(domainConfig, context);
 
-    if (!accessToken || isRefreshTokenMutation(operation)) {
+    const isServerQueryRetry = context && operation.kind === 'query' && operation.context.authAttempt;
+
+    if ((!accessToken && !isServerQueryRetry) || isRefreshTokenMutation(operation)) {
         return operation;
     }
 
@@ -43,15 +45,17 @@ export const addAuthToOperation = (
             ? operation.context.fetchOptions()
             : operation.context.fetchOptions || {};
 
+    // URQL retries the rejected operation with its original headers after a refresh.
+    const headers = new Headers(fetchOptions.headers);
+    if (accessToken) {
+        headers.set('X-Auth-Token', `Bearer ${accessToken}`);
+    } else {
+        headers.delete('X-Auth-Token');
+    }
+
     return makeOperation(operation.kind, operation, {
         ...operation.context,
-        fetchOptions: {
-            ...fetchOptions,
-            headers: {
-                ...fetchOptions.headers,
-                'X-Auth-Token': `Bearer ${accessToken}`,
-            },
-        },
+        fetchOptions: { ...fetchOptions, headers: Object.fromEntries(headers.entries()) },
     });
 };
 
