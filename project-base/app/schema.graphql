@@ -3337,6 +3337,8 @@ type SeoPage implements Hreflang & Seo {
 
 "Represents settings of SEO"
 type SeoSetting {
+  "IDs of the other domains in the current domain's alternative language group"
+  alternativeDomainIds: [Int!]!
   "Organization details for structured data on the current domain"
   organization: OrganizationSetting!
   "Robots.txt's file content"

@@ -19,13 +19,14 @@ class SeoSettingsQuery extends AbstractQuery
     }
 
     /**
-     * @return array{robotsTxtContent: string|null, titleAddOn: string|null, organization: \Shopsys\FrontendApiBundle\Model\Seo\OrganizationQueryDto}
+     * @return array{alternativeDomainIds: int[], robotsTxtContent: string|null, titleAddOn: string|null, organization: \Shopsys\FrontendApiBundle\Model\Seo\OrganizationQueryDto}
      */
     public function seoSettingsQuery(): array
     {
         $domainId = $this->domain->getId();
 
         return [
+            'alternativeDomainIds' => array_values($this->seoSettingFacade->getAlternativeDomainsForDomain($domainId)),
             'organization' => $this->organizationApiFacade->getOrganization($domainId),
             'robotsTxtContent' => $this->seoSettingFacade->getRobotsTxtContent($domainId),
             'titleAddOn' => $this->seoSettingFacade->getTitleAddOn($domainId),

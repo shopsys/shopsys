@@ -28,6 +28,7 @@
     "Cart, {{ count }} items, {{ price }}. Show cart popup_few": "Košík, {{ count }} položky, {{ price }}. Zobraziť popup košíka",
     "Cart, {{ count }} items, {{ price }}. Show cart popup_many": "Košík, {{ count }} položiek, {{ price }}. Zobraziť popup košíka",
     "Cart, {{ count }} items, {{ price }}. Show cart popup_other": "Košík, {{ count }} položiek, {{ price }}. Zobraziť popup košíka",
+    "Change language": "Zmeniť jazyk",
     "Checkout steps navigation": "Navigácia v krocích objednávky",
     "Choose a variant of {{ productName }}": "Vybrať variant produktu {{ productName }}",
     "Choose a variant of {{ productName }} for wishlist": "Vybrať variant produktu {{ productName }} do obľúbených",
