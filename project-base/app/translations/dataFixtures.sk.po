@@ -13,6 +13,15 @@ msgstr "%brandName% SEO H1"
 msgid "%brandName% SEO Title"
 msgstr "%brandName% SEO Názov"
 
+msgid "%pageName% (meta description)"
+msgstr "%pageName% (meta popis)"
+
+msgid "%pageName% (og description)"
+msgstr "%pageName% (og popis)"
+
+msgid "%pageName% (og title)"
+msgstr "%pageName% (og titulok)"
+
 msgid "%topic%: answers to the most frequent questions"
 msgstr "%topic%: odpovede na najčastejšie otázky"
 
@@ -451,6 +460,9 @@ msgstr "Knihy"
 msgid "Bookworm"
 msgstr "Knihomoľ"
 
+msgid "Brands"
+msgstr "Značky"
+
 msgid "Bring your story to life with photographs of electronics in everyday settings. For publication-ready files and image credits, contact our press team and let us know which pictures you would like to use."
 msgstr "Doplňte svoj článok fotografiami elektroniky v každodennom prostredí. O súbory na publikovanie a údaje o autorstve požiadajte náš tím pre médiá a uveďte, ktoré snímky chcete použiť."
 
@@ -558,6 +570,9 @@ msgstr "Starostlivosť a údržba"
 
 msgid "Care and maintenance | Demo shop"
 msgstr "Starostlivosť a údržba | Demo obchod"
+
+msgid "Cart"
+msgstr "Košík"
 
 msgid "Cash"
 msgstr "Hotovosť"
@@ -673,6 +688,12 @@ msgstr "Konštrukcia"
 msgid "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 msgstr ""
 
+msgid "Contact us"
+msgstr "Napíšte nám"
+
+msgid "Cookie consent"
+msgstr "Súhlas so súbormi cookies"
+
 msgid "Cooperation"
 msgstr "Spolupráca"
 
@@ -693,6 +714,30 @@ msgstr "Štrbinová hubica VP-4290"
 
 msgid "Custom engraving"
 msgstr "Vlastné gravírovanie"
+
+msgid "Customer - change password"
+msgstr "Zákazník - zmena hesla"
+
+msgid "Customer - complaint detail"
+msgstr "Zákazník - detail reklamácie"
+
+msgid "Customer - complaints"
+msgstr "Zákazník - reklamácie"
+
+msgid "Customer - edit profile"
+msgstr "Zákazník - úprava údajov"
+
+msgid "Customer - new complaint"
+msgstr "Zákazník - nová reklamácia"
+
+msgid "Customer - order detail"
+msgstr "Zákazník - detail objednávky"
+
+msgid "Customer - orders"
+msgstr "Zákazník - objednávky"
+
+msgid "Customer - users"
+msgstr "Zákazník - používatelia"
 
 msgid "Customer activation"
 msgstr "Aktivácia zákazníka"
@@ -973,6 +1018,9 @@ msgstr "Vstupný filter VP-9161 / SF-9162 / SF-8210"
 msgid "Find practical guides, architecture concepts, and step-by-step instructions for building with Shopsys Platform."
 msgstr "Nájdite praktické príručky, popis architektúry a podrobné návody na vývoj na Shopsys Platform."
 
+msgid "First demo SEO page"
+msgstr "Prvá demo SEO stránka"
+
 msgid "First subsection %locale%"
 msgstr "Nákupný poradca"
 
@@ -1008,6 +1056,9 @@ msgstr "Potrava je akákoľvek látka konzumovaná na poskytnutie výživovej po
 
 msgid "For press"
 msgstr "Pre tlač"
+
+msgid "Forgotten password"
+msgstr "Zabudnuté heslo"
 
 msgid "Frequently Asked Questions FAQ"
 msgstr "Často kladené otázky FAQ"
@@ -1171,6 +1222,9 @@ msgstr "Systémy domáceho kina"
 msgid "Home office"
 msgstr "Domáca pracovňa"
 
+msgid "Homepage"
+msgstr "Úvodná stránka"
+
 msgid "Hose VP-9241"
 msgstr "Hadica VP-9241"
 
@@ -1308,6 +1362,9 @@ msgstr "Časovo obmedzená akcia na Samsung Smart TV. Pri kúpe troch televízor
 
 msgid "Localization"
 msgstr "Lokalizácia"
+
+msgid "Login"
+msgstr "Prihlásenie"
 
 msgid "Logitech S120 black"
 msgstr "Logitech S120 čierne"
@@ -1480,6 +1537,9 @@ msgstr "Nové pravidlá jazdy a tipy práve pre vás!"
 msgid "New features make sense when they solve a real need. Compare them with the equipment you already own and the way you use it."
 msgstr ""
 
+msgid "New password"
+msgstr "Nové heslo"
+
 msgid "Nikon COS 700D"
 msgstr "Nikon COS 700D"
 
@@ -1579,6 +1639,15 @@ msgstr "Orava LT-823 C82B"
 msgid "Orava LT-823 C82C"
 msgstr "Orava LT-823 C82C"
 
+msgid "Order - contact information"
+msgstr "Objednávka - kontaktné údaje"
+
+msgid "Order - transport and payment"
+msgstr "Objednávka - doprava a platba"
+
+msgid "Order confirmation"
+msgstr "Potvrdenie objednávky"
+
 msgid "Orders are available at the pickup counter next to the checkout area. Short-term parking is possible in front of the store."
 msgstr "Objednávky sú k dispozícii pri výdajnom pulte vedľa pokladní. Krátkodobé parkovanie je možné pred predajňou."
 
@@ -1659,6 +1728,12 @@ msgstr "Osobné počítače a príslušenstvo"
 
 msgid "Personal collection"
 msgstr "Osobná kolekcia"
+
+msgid "Personal data export"
+msgstr "Export osobných údajov"
+
+msgid "Personal data overview"
+msgstr "Prehľad osobných údajov"
 
 msgid "Photographer's dream. Main camera with 13-megapixel front camera and a 5 megapixel guarantee photos in high definition on each side. Thanks to the built-in tools for editing and sharing can capture moving images in HD and combine the results to show from multiple angles."
 msgstr "Fotografov sen. Hlavný fotoaparát s 13 megapixelmi a predný fotoaparát s 5 megapixelmi zaručujú fotky vo vysokom rozlíšení z každej strany. Ďaka vestavovaným nástrojom pre úpravu a zdieľanie môžete zachytiť pohyblivé obrázky v HD kvalite a kombinovať výsledky do zobrazenia z viac úhlov."
@@ -1759,6 +1834,9 @@ msgstr "Frekvencia procesora"
 msgid "Product care"
 msgstr "Starostlivosť o produkty"
 
+msgid "Product comparison"
+msgstr "Porovnanie produktov"
+
 msgid "Product does not match description, I want to return the entire order."
 msgstr "Produkt nezodpovedá popisu, chcem vrátiť celú objednávku."
 
@@ -1833,6 +1911,9 @@ msgstr "Redukcia priem. OPK OPO 150/120mm"
 
 msgid "Reflective tape for safe movement on the road"
 msgstr "Reflexná páska pre bezpečný pohyb na ceste"
+
+msgid "Registration"
+msgstr "Registrácia"
 
 msgid "Regular care helps electronics remain safe, reliable, and pleasant to use for longer."
 msgstr ""
@@ -1923,6 +2004,9 @@ msgstr "Technológie obrazoviek | Demo shop"
 
 msgid "Seamless Control"
 msgstr "Bezproblémové ovládanie"
+
+msgid "Search"
+msgstr "Vyhľadávanie"
 
 msgid "Second Christmas Day"
 msgstr "Druhý vianočný deň"
@@ -2058,6 +2142,9 @@ msgstr "Štandardná sadzba"
 
 msgid "Start with your everyday needs"
 msgstr ""
+
+msgid "Stores"
+msgstr "Predajne"
 
 msgid "Stores and locations"
 msgstr "Predajne a lokality"
@@ -2550,6 +2637,9 @@ msgstr "Windows 2000/XP/Vista/7"
 
 msgid "Wired"
 msgstr "Drôtový"
+
+msgid "Wishlist"
+msgstr "Obľúbené produkty"
 
 msgid "Withdrawal from contract"
 msgstr "Odstúpenie od zmluvy"
