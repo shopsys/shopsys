@@ -9,6 +9,7 @@ import { FOOTER_THEME, HEADER_THEME } from 'config/theme';
 import { useSessionStore } from 'store/useSessionStore';
 import { useOrderPagesAccess } from 'utils/cart/useOrderPagesAccess';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { useSeoPage } from 'utils/seo/useSeoPage';
 
 type OrderLayoutProps = {
     page: 'transport-and-payment' | 'contact-information';
@@ -16,6 +17,7 @@ type OrderLayoutProps = {
 };
 
 export const OrderLayout: FC<OrderLayoutProps> = ({ children, page, isFetchingData }) => {
+    const seoPage = useSeoPage();
     const { t } = useTranslation();
     const canContentBeDisplayed = useOrderPagesAccess(page);
     const isPageLoading = useSessionStore((s) => s.isPageLoading);
@@ -35,7 +37,7 @@ export const OrderLayout: FC<OrderLayoutProps> = ({ children, page, isFetchingDa
                     id="site-header"
                     tabIndex={-1}
                 >
-                    <Header simpleHeader />
+                    <Header simpleHeader hreflangLinks={seoPage?.hreflangLinks} />
                 </header>
 
                 <main
