@@ -226,6 +226,21 @@ type ArticleSite implements Breadcrumb & Slug & NotBlogArticleInterface & Articl
   uuid: Uuid!
 }
 
+input AuthorizeMcpClientInput {
+  "The client_id parameter of the authorization request"
+  clientId: String!
+  "The code_challenge parameter of the authorization request"
+  codeChallenge: String!
+  "The code_challenge_method parameter of the authorization request"
+  codeChallengeMethod: String!
+  "The redirect_uri parameter of the authorization request"
+  redirectUri: String!
+  "The response_type parameter of the authorization request"
+  responseType: String!
+  "The state parameter of the authorization request"
+  state: String
+}
+
 "Autocomplete favorites data structure"
 type AutocompleteFavorites {
   "Favorite brands for autocomplete"
@@ -1489,6 +1504,22 @@ type MainVariant implements Product & Seo & Hreflang & Breadcrumb & Slug {
   zboziCategory: String
 }
 
+type McpClient {
+  "Name of the AI agent as it introduced itself, it is not verified"
+  name: String!
+  "URI the customer is redirected to after granting or denying the access"
+  redirectUri: String!
+}
+
+type McpConnection {
+  "Name of the AI agent as it introduced itself, it is not verified"
+  clientName: String!
+  "Date and time when the customer granted the access"
+  createdAt: DateTime!
+  "UUID of the connection"
+  uuid: Uuid!
+}
+
 scalar Money
 
 type Mutation {
@@ -1502,6 +1533,8 @@ type Mutation {
   AddToCart(input: AddToCartInput!): AddToCartResult!
   "Apply a code as either a promo code or a gift voucher, whichever it matches"
   ApplyCodeToCart(input: ApplyCodeToCartInput!): Cart!
+  "Grants the AI agent (MCP client) access to the logged-in customer's account and returns the URL the customer is redirected to"
+  AuthorizeMcpClient(input: AuthorizeMcpClientInput!): String!
   "Changes customer user company data"
   ChangeCompanyData(input: ChangeCompanyDataInput!): CurrentCustomerUser!
   "Changes customer user password"
@@ -1580,6 +1613,8 @@ type Mutation {
   RequestPersonalDataAccess(input: PersonalDataAccessRequestInput!): PersonalDataPage!
   "Restore a manually removed gift that is still available for the cart"
   RestoreCartGift(input: RestoreCartGiftInput!): Cart!
+  "Revokes the access of an AI agent (MCP client) to the logged-in customer's account"
+  RevokeMcpConnection(input: RevokeMcpConnectionInput!): Boolean!
   "Set the chosen additional services of a cart item"
   SetCartItemAdditionalServices(input: SetCartItemAdditionalServicesInput!): Cart!
   "Set default delivery address by Uuid"
@@ -1931,7 +1966,7 @@ type OrderItem {
   quantity: Int!
   "Order items related to this order item (e.g. additional services of a product item)"
   relatedItems: [OrderItem!]!
-  "Quantity still available for complaint after subtracting quantities claimed by complaints that are unresolved or resolved by money return"
+  "Quantity still available for complaint after subtracting quantities claimed by complaints that are unresolved or resolved by money return, always 0 for items that are not products"
   remainingComplaintQuantity: Int!
   "Total price for the quantity of order item"
   totalPrice: Price!
@@ -2921,6 +2956,10 @@ type Query {
   "Returns last order of the user or null if no order was placed yet"
   lastOrder: Order
   MainVariant: MainVariant
+  "Returns the AI agent (MCP client) that asks the logged-in customer for access, or null when the client or its redirect URI is unknown"
+  mcpClient(clientId: String!, redirectUri: String!): McpClient
+  "Returns AI agents (MCP clients) connected to the logged-in customer's account, the most recently connected first"
+  mcpConnections: [McpConnection!]!
   "Returns complete navigation menu"
   navigation: [NavigationItem!]!
   "Returns a list of notifications supposed to be displayed on all pages"
@@ -3265,6 +3304,11 @@ input RestoreCartGiftInput {
   mainProductUuid: Uuid!
 }
 
+input RevokeMcpConnectionInput {
+  "UUID of the connection of the AI agent"
+  uuid: Uuid!
+}
+
 "Represents sales representative"
 type SalesRepresentative {
   "Email address"
@@ -3386,6 +3430,8 @@ type Settings {
   seo: SeoSetting!
   "Returns available social network logins"
   socialNetworkLoginConfig: [LoginTypeEnum!]!
+  "Returns true if customers can connect AI agents (MCP clients) to their account on the current domain"
+  storefrontMcpEnabled: Boolean!
   "Returns Terms and Conditions article's url"
   termsAndConditionsArticleUrl: String
   "Returns User consent policy article's url"

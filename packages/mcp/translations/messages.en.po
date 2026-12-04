@@ -64,6 +64,9 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
+msgid "Customers can connect their AI assistants"
+msgstr ""
+
 msgid "Deny access"
 msgstr ""
 
@@ -103,10 +106,16 @@ msgstr ""
 msgid "Generated tokens are shown only once. Copy a new manual token immediately after generation."
 msgstr ""
 
+msgid "Integrations"
+msgstr ""
+
 msgid "Label"
 msgstr ""
 
 msgid "Last used at"
+msgstr ""
+
+msgid "MCP for customers"
 msgstr ""
 
 msgid "MCP token \"%tokenLabel%\" revoked"
@@ -148,10 +157,16 @@ msgstr ""
 msgid "Run the command above once in the shell where you use Claude Code."
 msgstr ""
 
+msgid "Save changes"
+msgstr ""
+
 msgid "Select Authenticate for the Shopsys MCP server."
 msgstr ""
 
 msgid "Settings"
+msgstr ""
+
+msgid "Settings modified."
 msgstr ""
 
 msgid "Start Claude Code and run /mcp."

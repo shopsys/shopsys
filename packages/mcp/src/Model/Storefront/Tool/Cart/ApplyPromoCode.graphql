@@ -1,0 +1,19 @@
+mutation ApplyPromoCode($code: String!) {
+    ApplyCodeToCart(input: { code: $code }) {
+        items {
+            uuid
+            quantity
+            product {
+                uuid
+                fullName
+            }
+        }
+        promoCodes {
+            code
+        }
+        totalPrice {
+            priceWithVat
+            priceWithoutVat
+        }
+    }
+}

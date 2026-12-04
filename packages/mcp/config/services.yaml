@@ -9,7 +9,7 @@ services:
         public: false
 
     Shopsys\McpBundle\:
-        resource: '../src/**/*{Authenticator,DataFactory,Enum,Executor,Facade,Factory,Generator,Hasher,Loader,Lookup,Normalizer,Parser,Provider,Repository,Resolver,Subscriber,Tool,Validator}.php'
+        resource: '../src/**/*{Authenticator,DataFactory,Enum,Executor,Facade,Factory,Generator,Hasher,Loader,Lookup,Mutation,Normalizer,Parser,Provider,Query,Repository,Resolver,Subscriber,Tool,Validator}.php'
 
     Shopsys\McpBundle\Command\:
         resource: '../src/Command/'
@@ -59,6 +59,8 @@ services:
         arguments:
             $databaseUser: '%env(DATABASE_USER)%'
             $mcpDatabaseUser: '%env(MCP_DATABASE_USER)%'
+
+    Shopsys\McpBundle\Component\Session\McpSessionLock: ~
 
     Shopsys\McpBundle\Controller\:
         resource: '../src/Controller/'

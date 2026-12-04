@@ -1,0 +1,14 @@
+McpConnectionDecorator:
+    type: object
+    decorator: true
+    config:
+        fields:
+            uuid:
+                type: Uuid!
+                description: "UUID of the connection"
+            clientName:
+                type: String!
+                description: "Name of the AI agent as it introduced itself, it is not verified"
+            createdAt:
+                type: DateTime!
+                description: "Date and time when the customer granted the access"

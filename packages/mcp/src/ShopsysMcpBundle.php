@@ -13,7 +13,9 @@ use Shopsys\McpBundle\Component\Database\Query\SqlQueryValidator;
 use Shopsys\McpBundle\Component\Database\User\McpDatabaseUserFacade;
 use Shopsys\McpBundle\Component\Database\View\McpDatabaseViewsFacade;
 use Shopsys\McpBundle\Component\PostDeploy\Task\CheckMcpDatabaseRolePrivilegesTask;
+use Shopsys\McpBundle\DependencyInjection\StorefrontMcpFrontendApiContextCompilerPass;
 use Shopsys\McpBundle\Model\Administrator\McpToken\AdministratorMcpTokenFacade;
+use Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolInterface;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -96,6 +98,10 @@ TEXT;
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
         $container->import('../config/services.yaml');
+        $container->import('../config/storefront-mcp.yaml');
+
+        $builder->registerForAutoconfiguration(StorefrontMcpToolInterface::class)
+            ->addTag('shopsys_mcp.storefront_tool');
 
         $container->services()
             ->get(McpSessionSettingsMiddleware::class)
@@ -121,6 +127,18 @@ TEXT;
         $builder->prependExtensionConfig('mcp', [
             'instructions' => self::MCP_INSTRUCTIONS,
         ]);
+        $builder->prependExtensionConfig('overblog_graphql', [
+            'definitions' => [
+                'mappings' => [
+                    'types' => [
+                        [
+                            'type' => 'yaml',
+                            'dir' => __DIR__ . '/../config/graphql-types',
+                        ],
+                    ],
+                ],
+            ],
+        ]);
         $builder->prependExtensionConfig('doctrine_migrations', [
             'migrations_paths' => [
                 'Shopsys\McpBundle\Migrations' => __DIR__ . '/Migrations',
@@ -144,6 +162,8 @@ TEXT;
     public function build(ContainerBuilder $container): void
     {
         parent::build($container);
+
+        $container->addCompilerPass(new StorefrontMcpFrontendApiContextCompilerPass());
 
         $container->addCompilerPass(
             DoctrineOrmMappingsPass::createAttributeMappingDriver(

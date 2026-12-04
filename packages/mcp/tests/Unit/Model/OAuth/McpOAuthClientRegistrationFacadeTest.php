@@ -6,7 +6,7 @@ namespace Tests\McpBundle\Unit\Model\OAuth;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use Shopsys\McpBundle\Model\Administrator\McpToken\AdministratorMcpToken;
+use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationData;
 use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationFacade;
 use Shopsys\McpBundle\Model\OAuth\McpOAuthClientRegistrationStorage;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -41,6 +41,28 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
         );
     }
 
+    public function testRegisterClientRejectsTooManyRedirectUris(): void
+    {
+        $registrationFacade = $this->createRegistrationFacade();
+        $redirectUris = array_map(
+            static fn (int $port): string => sprintf('http://localhost:%d/callback', $port),
+            range(8000, 8000 + McpOAuthClientRegistrationData::REDIRECT_URIS_MAX_COUNT),
+        );
+
+        $this->expectException(InvalidArgumentException::class);
+        $registrationFacade->registerClient($redirectUris, 'Claude Code');
+    }
+
+    public function testRegisterClientRejectsOverlongRedirectUri(): void
+    {
+        $registrationFacade = $this->createRegistrationFacade();
+        $redirectUriPrefix = 'https://example.com/';
+        $overlongRedirectUri = $redirectUriPrefix . str_repeat('a', McpOAuthClientRegistrationData::REDIRECT_URI_MAX_LENGTH - strlen($redirectUriPrefix) + 1);
+
+        $this->expectException(InvalidArgumentException::class);
+        $registrationFacade->registerClient([$overlongRedirectUri], 'Claude Code');
+    }
+
     public function testRegisterClientAcceptsIpv6LoopbackRedirectUri(): void
     {
         $registrationFacade = $this->createRegistrationFacade();
@@ -56,7 +78,7 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
     public function testRegisterClientTruncatesOverlongClientName(): void
     {
         $registrationFacade = $this->createRegistrationFacade();
-        $overlongClientName = str_repeat('a', AdministratorMcpToken::LABEL_MAX_LENGTH + 1);
+        $overlongClientName = str_repeat('a', McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH + 1);
 
         $registration = $registrationFacade->registerClient(
             ['http://localhost:8765/callback'],
@@ -64,7 +86,7 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
         );
 
         $this->assertSame(
-            str_repeat('a', AdministratorMcpToken::LABEL_MAX_LENGTH),
+            str_repeat('a', McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH),
             $registration->clientName,
         );
     }

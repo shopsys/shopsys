@@ -131,6 +131,10 @@ services:
     Shopsys\FrameworkBundle\Component\Context\ContextResolverInterface:
         alias: Shopsys\FrameworkBundle\Component\Context\ContextResolver
 
+    Shopsys\FrameworkBundle\Component\Context\FrontendApiContext:
+        arguments:
+            $pathKeywords: ['graphql']
+
     Shopsys\FrameworkBundle\Component\Cron\Config\CronConfig: ~
 
     Shopsys\FrameworkBundle\Component\Cron\CronFacade:

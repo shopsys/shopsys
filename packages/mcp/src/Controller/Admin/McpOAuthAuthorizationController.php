@@ -74,6 +74,7 @@ class McpOAuthAuthorizationController extends AdminBaseController
                 $clientRegistrationData->clientId,
                 $authorizationRequestData->redirectUri,
                 $authorizationRequestData->codeChallenge,
+                McpOAuthAuthorizationCodeFacade::AUDIENCE_ADMINISTRATION,
             );
 
             return $this->redirectToOauthClient($authorizationRequestData->redirectUri, [
@@ -110,9 +111,6 @@ class McpOAuthAuthorizationController extends AdminBaseController
      */
     protected function redirectToOauthClient(string $redirectUri, array $query): RedirectResponse
     {
-        $filteredQuery = array_filter($query, static fn (?string $value): bool => $value !== null);
-        $separator = str_contains($redirectUri, '?') ? '&' : '?';
-
-        return new RedirectResponse($redirectUri . $separator . http_build_query($filteredQuery));
+        return new RedirectResponse($this->mcpOauthClientRegistrationFacade->createClientRedirectUri($redirectUri, $query));
     }
 }

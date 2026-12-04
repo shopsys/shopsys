@@ -1,0 +1,31 @@
+query ListStores($searchText: String, $first: Int = 10, $after: String) {
+    stores(searchText: $searchText, first: $first, after: $after) {
+        totalCount
+        pageInfo {
+            hasNextPage
+            endCursor
+        }
+        edges {
+            node {
+                uuid
+                name
+                street
+                city
+                postcode
+                distance
+                specialMessage
+                openingHours {
+                    status
+                    dayOfWeek
+                    openingHoursOfDays {
+                        dayOfWeek
+                        openingHoursRanges {
+                            openingTime
+                            closingTime
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

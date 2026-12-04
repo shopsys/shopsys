@@ -1,0 +1,5 @@
+query StorefrontMcpEnabledQuery {
+    settings {
+        storefrontMcpEnabled
+    }
+}

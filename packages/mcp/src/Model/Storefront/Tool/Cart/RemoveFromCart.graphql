@@ -1,0 +1,19 @@
+mutation RemoveFromCart($cartItemUuid: Uuid!) {
+    RemoveFromCart(input: { cartItemUuid: $cartItemUuid }) {
+        items {
+            uuid
+            quantity
+            product {
+                uuid
+                fullName
+            }
+        }
+        promoCodes {
+            code
+        }
+        totalPrice {
+            priceWithVat
+            priceWithoutVat
+        }
+    }
+}
