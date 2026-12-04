@@ -31,7 +31,7 @@ export const LanguageSwitcher: FC<LanguageSwitcherProps> = ({ hreflangLinks, isC
     return (
         <Popover.Root>
             <Popover.Trigger
-                className="group order-2 inline-flex min-h-10 cursor-pointer vl:flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 font-secondary font-semibold text-header-foreground text-xs transition-colors hover:bg-header-foreground/10 focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2 active:bg-header-foreground/20 data-[state=open]:bg-header-foreground/15"
+                className="group order-2 inline-flex min-h-10 cursor-pointer vl:flex-col items-center justify-center gap-0.5 vl:gap-0 rounded-md px-2 py-1 vl:py-0 font-secondary font-semibold text-header-foreground text-xs transition-colors hover:bg-header-foreground/10 focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2 active:bg-header-foreground/20 data-[state=open]:bg-header-foreground/15"
                 aria-label={`${t('Change language', { ns: 'accessibility' })}: ${defaultLocale.toUpperCase()}`}
             >
                 <GlobeIcon aria-hidden="true" className="size-6" />
