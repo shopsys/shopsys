@@ -6,6 +6,7 @@ query SettingsQuery @redisCache(ttl: 3600) {
             minimumFractionDigits
         }
         seo {
+            alternativeDomainIds
             __typename
             organization {
                 name

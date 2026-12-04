@@ -7,6 +7,34 @@
     }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .language-switcher-popup {
+        transform-origin: var(--radix-popover-content-transform-origin);
+    }
+
+    .language-switcher-popup[data-state="open"] {
+        animation: languageSwitcherOpen 160ms ease-out;
+    }
+
+    .language-switcher-popup[data-state="closed"] {
+        animation: languageSwitcherClose 110ms ease-in both;
+    }
+}
+
+@keyframes languageSwitcherOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+@keyframes languageSwitcherClose {
+    to {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
 @theme {
     --radius-sm: 0.1875rem;
     --text-zero: [0, 0];
