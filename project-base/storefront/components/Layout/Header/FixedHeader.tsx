@@ -48,8 +48,9 @@ export const FixedHeader: FC<FixedHeaderProps> = ({ fixedHeaderRef, hreflangLink
                     </div>
 
                     <div className="order-2 flex items-center gap-7">
-                        <LanguageSwitcher isCompact hreflangLinks={hreflangLinks} />
                         <MenuIconic isCompact loginFormName="fixed-header-login-form" shouldUseLocalUserMenuState />
+
+                        <LanguageSwitcher isCompact hreflangLinks={hreflangLinks} />
 
                         {canCreateOrder && <CartInHeader className="order-3 vl:order-4" isCompact />}
                     </div>

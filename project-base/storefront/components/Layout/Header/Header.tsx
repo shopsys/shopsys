@@ -26,6 +26,7 @@ export const Header: FC<HeaderProps> = ({ hreflangLinks, simpleHeader }) => {
                     <Logo />
 
                     <LanguageSwitcher hreflangLinks={hreflangLinks} />
+
                     <HeaderContact />
                 </div>
             ) : (
@@ -44,6 +45,7 @@ export const Header: FC<HeaderProps> = ({ hreflangLinks, simpleHeader }) => {
                     </div>
 
                     <LanguageSwitcher hreflangLinks={hreflangLinks} />
+
                     <DeferredCartInHeader isDesktop={isDesktop} />
                 </div>
             )}

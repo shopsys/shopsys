@@ -1,7 +1,7 @@
 export const GlobeIcon: SvgFC = (props) => (
-    <svg {...props} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="12" cy="12" r="9" />
-        <ellipse cx="12" cy="12" rx="4" ry="9" />
-        <path d="M3 12h18" />
+    <svg {...props} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10">
+        <path d="M21.25 12C21.25 17.1086 17.1086 21.25 12 21.25C6.89137 21.25 2.75 17.1086 2.75 12C2.75 6.89137 6.89137 2.75 12 2.75C17.1086 2.75 21.25 6.89137 21.25 12Z" />
+        <path d="M15.75 12C15.75 17.1086 14.0711 21.25 12 21.25C9.92893 21.25 8.25 17.1086 8.25 12C8.25 6.89137 9.92893 2.75 12 2.75C14.0711 2.75 15.75 6.89137 15.75 12Z" />
+        <path d="M21.25 12H2.75" />
     </svg>
 );
