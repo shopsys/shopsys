@@ -26,8 +26,11 @@ $stripImageMetadata = true;
 $imagePath = $_SERVER['DOCUMENT_URI'] ?? '';
 $IMAGE_URL = $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $imagePath;
 
+// nginx routes only mail requests for SVG here. Every SVG reaching this endpoint must produce PNG.
+$isMailLogo = strtolower(pathinfo($imagePath, PATHINFO_EXTENSION)) === 'svg';
+
 // the original image is served as-is here, so the "og" preset does not guarantee the 1200x630 px box nor JPG/PNG
-if ($CDN_RESIZE_DISABLE === true) {
+if ($CDN_RESIZE_DISABLE && !$isMailLogo) {
     header('Location: ' . $IMAGE_URL);
     exit();
 }
@@ -38,7 +41,12 @@ sort($allowedImageSizes);
 $gravity = 'no';
 $enlarge = 0;
 
-if (($_GET['preset'] ?? null) === 'og') {
+if ($isMailLogo) {
+    $resize = 'fit';
+    $width = 80;
+    $height = 80;
+    $acceptHeader = 'image/png';
+} elseif (($_GET['preset'] ?? null) === 'og') {
     // the sharing image (og:image) is shrunk into the 1200x630 px box recommended by Facebook, keeping its format;
     // the client Accept header is not forwarded, as imgproxy (IMGPROXY_ENFORCE_WEBP) or the CDN would switch to WebP
     $resize = 'fit';
@@ -65,6 +73,9 @@ if ($CDN_DOMAIN === '' || $CDN_API_KEY === '' || $CDN_API_SALT === '') {
     $imgProxyInternalUrl = $_ENV['IMG_PROXY_INTERNAL_URL'] ?? 'http://img-proxy:8080';
     $webserverInternalUrl = $_ENV['WEBSERVER_INTERNAL_URL'] ?? 'http://webserver:8080';
     $imageUrl = sprintf('%s/unsafe_signature/rs:%s:%s:%s:%s/g:%s/sm:%d/plain/%s/%s', $imgProxyInternalUrl, $resize, $width, $height, $enlarge, $gravity, (int)$stripImageMetadata, $webserverInternalUrl, $imagePath);
+    if ($isMailLogo) {
+        $imageUrl .= '@png';
+    }
 } else {
     # see https://support.vshosting.cz/en/CDN/manipulating-images-in-cdn/ and https://support.vshosting.cz/en/CDN/preserving-image-metadata-on-cdn/
     $ttl = 1209600;
@@ -81,7 +92,7 @@ if ($CDN_DOMAIN === '' || $CDN_API_KEY === '' || $CDN_API_SALT === '') {
         die('Salt expected to be hex-encoded string');
     }
 
-    $extension = getExtension($IMAGE_URL);
+    $extension = $isMailLogo ? 'png' : getExtension($IMAGE_URL);
 
     $encodedUrl = $IMAGE_URL
         |> base64_encode(...)
@@ -97,7 +108,7 @@ if ($CDN_DOMAIN === '' || $CDN_API_KEY === '' || $CDN_API_SALT === '') {
 }
 
 try {
-    getImageFromUrl($imageUrl, $acceptHeader);
+    getImageFromUrl($imageUrl, $acceptHeader, $isMailLogo);
 } catch (Throwable $throwable) {
     renderError(
         'HTTP/1.0 502 Bad Gateway',
@@ -105,7 +116,7 @@ try {
     );
 }
 
-function getImageFromUrl(string $url, string $acceptHeader): void
+function getImageFromUrl(string $url, string $acceptHeader, bool $requirePng): void
 {
     $ch = curl_init($url);
     curl_setopt_array($ch, [
@@ -141,6 +152,14 @@ function getImageFromUrl(string $url, string $acceptHeader): void
             'HTTP/1.1 404 Not Found',
             sprintf('HTTP error thrown when trying to call "%s". Status code "%s"', $url, $statusCode),
         );
+    }
+
+    if ($requirePng) {
+        if (!str_starts_with($image, "\x89PNG\r\n\x1a\n")) {
+            renderError('HTTP/1.0 502 Bad Gateway', 'Mail logo conversion did not return a PNG.');
+        }
+
+        $contentType = 'image/png';
     }
 
     $etag = '"' . md5($image) . '"';

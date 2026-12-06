@@ -25,6 +25,7 @@ class ImageProcessor
 
     public function __construct(
         protected readonly FilesystemOperator $filesystem,
+        protected readonly SvgLogoSanitizer $svgLogoSanitizer = new SvgLogoSanitizer(),
     ) {
         $this->supportedImageExtensions = [
             self::EXTENSION_JPEG,
@@ -48,7 +49,11 @@ class ImageProcessor
 
     public function getEncodedImageUri(string $filepath): string
     {
-        $this->getExtensionThrowExceptionIfNotSupported($filepath);
+        $extension = $this->getExtensionThrowExceptionIfNotSupported($filepath);
+
+        if ($extension === self::EXTENSION_SVG) {
+            return 'data:image/svg+xml;base64,' . base64_encode($this->readImage($filepath, $extension));
+        }
 
         try {
             $mimeType = $this->filesystem->mimeType($filepath);
@@ -56,10 +61,16 @@ class ImageProcessor
             $mimeType = 'image/png';
         }
 
+        $mediaType = strtolower(trim(explode(';', $mimeType, 2)[0]));
+
+        if ($mediaType === 'image/svg+xml') {
+            throw new FileIsNotSupportedImageException($filepath);
+        }
+
         return sprintf(
             'data:%s;base64,%s',
             $mimeType,
-            base64_encode($this->filesystem->read($filepath)),
+            base64_encode($this->readImage($filepath, $extension)),
         );
     }
 
@@ -72,7 +83,7 @@ class ImageProcessor
         $newFilepath .= $extension;
 
         try {
-            $file = $this->filesystem->read($filepath);
+            $file = $this->readImage($filepath, $extension);
             $this->filesystem->delete($filepath);
             $this->filesystem->write($newFilepath, $file);
 
@@ -80,5 +91,36 @@ class ImageProcessor
         } catch (FilesystemException) {
             throw new ImageNotFoundException('File ' . $filepath . ' not found.');
         }
+    }
+
+    protected function readImage(string $filepath, string $extension): string
+    {
+        $contents = $this->getValidatedImageContent($this->filesystem->read($filepath), $extension);
+
+        if ($contents === null) {
+            throw new FileIsNotSupportedImageException($filepath);
+        }
+
+        return $contents;
+    }
+
+    public function getValidatedImageContent(string $contents, string $extension): ?string
+    {
+        $extension = strtolower($extension);
+
+        if ($extension !== self::EXTENSION_SVG) {
+            $size = @getimagesizefromstring($contents);
+
+            $expectedType = match ($extension) {
+                self::EXTENSION_JPG, self::EXTENSION_JPEG => IMAGETYPE_JPEG,
+                self::EXTENSION_PNG => IMAGETYPE_PNG,
+                self::EXTENSION_GIF => IMAGETYPE_GIF,
+                default => null,
+            };
+
+            return $size !== false && $size[0] > 0 && $size[1] > 0 && $size[2] === $expectedType ? $contents : null;
+        }
+
+        return $this->svgLogoSanitizer->sanitize($contents);
     }
 }
