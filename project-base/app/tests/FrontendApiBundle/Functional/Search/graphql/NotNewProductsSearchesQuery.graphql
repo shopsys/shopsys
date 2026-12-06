@@ -1,0 +1,14 @@
+query NotNewProductsSearchesQuery($search: String!, $after: String!, $userIdentifier: Uuid!, $sessionId: String) {
+    firstPage: productsSearch(first: 2, searchInput: { search: $search, isAutocomplete: false, userIdentifier: $userIdentifier, sessionId: $sessionId }) {
+        totalCount
+    }
+    nextPage: productsSearch(first: 2, after: $after, searchInput: { search: $search, isAutocomplete: false, userIdentifier: $userIdentifier, sessionId: $sessionId }) {
+        totalCount
+    }
+    filtered: productsSearch(filter: { onlyInStock: true }, searchInput: { search: $search, isAutocomplete: false, userIdentifier: $userIdentifier, sessionId: $sessionId }) {
+        totalCount
+    }
+    emptyPhrase: productsSearch(searchInput: { search: "   ", isAutocomplete: false, userIdentifier: $userIdentifier, sessionId: $sessionId }) {
+        totalCount
+    }
+}
