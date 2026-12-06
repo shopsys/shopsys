@@ -27,6 +27,7 @@ import { useCurrentLoadMoreQuery } from 'utils/queryParams/useCurrentLoadMoreQue
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { useCurrentSearchStringQuery } from 'utils/queryParams/useCurrentSearchStringQuery';
 import { useCurrentSortQuery } from 'utils/queryParams/useCurrentSortQuery';
+import { searchSessionId } from 'utils/search/searchSessionId';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 
 type UseSearchProductsDataOptions = {
@@ -136,6 +137,7 @@ export const useSearchProductsData = ({
                     isAutocomplete: false,
                     userIdentifier,
                     parameters,
+                    sessionId: searchSessionId,
                 })
                 .toPromise();
 
@@ -205,6 +207,7 @@ const readProductsSearchFromCache = (
             isAutocomplete: false,
             userIdentifier,
             parameters,
+            sessionId: searchSessionId,
         },
     )?.data?.productsSearch;
 
@@ -290,6 +293,7 @@ export const useSearchQuery = (searchString: string | undefined) => {
             orderingMode: currentSort,
             pageSize,
             parameters,
+            sessionId: searchSessionId,
         });
 
         return searchResponse;

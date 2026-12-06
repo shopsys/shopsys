@@ -558,6 +558,15 @@ services:
         arguments:
             - '%shopsys.uploaded_file_dir%'
 
+    Shopsys\FrameworkBundle\Component\Veverka\SearchEventCollector: ~
+
+    Shopsys\FrameworkBundle\Component\Veverka\VeverkaClient: ~
+
+    Shopsys\FrameworkBundle\Component\Veverka\VeverkaConfig:
+        arguments:
+            $url: '%env(string:VEVERKA_URL)%'
+            $apiToken: '%env(string:VEVERKA_API_TOKEN)%'
+
     Shopsys\FrameworkBundle\Controller\ElFinder\ElfinderController: ~
 
     Shopsys\FrameworkBundle\Form\Constraints\NotSelectedDomainToShowValidator:

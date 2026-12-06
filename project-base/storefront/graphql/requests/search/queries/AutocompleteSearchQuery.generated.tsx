@@ -39,6 +39,7 @@ export type TypeAutocompleteSearchQueryVariables = Exact<{
   maxCategoryCount?: number | null | undefined;
   isAutocomplete: boolean;
   userIdentifier: string;
+  sessionId?: string | null | undefined;
 }>;
 
 
@@ -53,7 +54,7 @@ export type TypeAutocompleteSearchQuery = { articlesSearch: Array<
 
 
 export const AutocompleteSearchQueryDocument = gql`
-    query AutocompleteSearchQuery($search: String!, $maxProductCount: Int, $maxCategoryCount: Int, $isAutocomplete: Boolean!, $userIdentifier: Uuid!) {
+    query AutocompleteSearchQuery($search: String!, $maxProductCount: Int, $maxCategoryCount: Int, $isAutocomplete: Boolean!, $userIdentifier: Uuid!, $sessionId: String) {
   articlesSearch(
     searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier}
   ) {
@@ -87,7 +88,7 @@ export const AutocompleteSearchQueryDocument = gql`
     }
   }
   productsSearch: productsSearch(
-    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier}
+    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier, sessionId: $sessionId}
     first: $maxProductCount
   ) {
     __typename

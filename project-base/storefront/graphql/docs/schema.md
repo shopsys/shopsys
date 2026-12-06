@@ -15684,6 +15684,15 @@ Ordered list of parameters used in Luigi's Box to ensure same order of parameter
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="searchinput.sessionid">sessionId</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Random identifier that groups the search queries sent since the last full page load (e.g. autocomplete queries followed by a search) in search statistics. It must not identify the user. A value longer than 64 characters is ignored.
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="searchinput.useridentifier">userIdentifier</strong></td>
 <td valign="top"><a href="#uuid">Uuid</a>!</td>
 <td>
