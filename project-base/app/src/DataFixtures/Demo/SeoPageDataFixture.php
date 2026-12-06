@@ -10,10 +10,12 @@ use Shopsys\FrameworkBundle\Component\DataFixture\AbstractReferenceFixture;
 use Shopsys\FrameworkBundle\Component\Domain\Config\DomainConfig;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlFacade;
+use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPage;
 use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPageData;
 use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPageDataFactory;
 use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPageFacade;
+use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPageNameEnum;
 use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPageRepository;
 use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPageSlugTransformer;
 use Shopsys\FrameworkBundle\Model\Seo\SeoMetaRobotsEnum;
@@ -103,16 +105,19 @@ class SeoPageDataFixture extends AbstractReferenceFixture
         }
         $canonicalUrl = $this->forceHttps($canonicalUrl);
 
-        $seoPageData->seo[$domainId]->title = $this->formatAttributeValue($pageName, 'title', $locale);
-        $seoPageData->seo[$domainId]->metaDescription = $this->formatAttributeValue($pageName, 'meta description', $locale);
+        $translatedPageName = $this->translatePageName($pageName, $locale);
+        $pageNameParameters = ['%pageName%' => $translatedPageName];
+
+        $seoPageData->seo[$domainId]->title = $translatedPageName;
+        $seoPageData->seo[$domainId]->metaDescription = t('%pageName% (meta description)', $pageNameParameters, Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
         $seoPageData->seo[$domainId]->canonicalUrl = $canonicalUrl;
 
         // predefined pages keep the robots seeded by migrations
         if ($isDemoSeoPage) {
             $seoPageData->seo[$domainId]->metaRobots = SeoMetaRobotsEnum::NOINDEX_NOFOLLOW;
         }
-        $seoPageData->seoOgTitlesIndexedByDomainId[$domainId] = $this->formatAttributeValue($pageName, 'og title', $locale);
-        $seoPageData->seoOgDescriptionsIndexedByDomainId[$domainId] = $this->formatAttributeValue($pageName, 'og description', $locale);
+        $seoPageData->seoOgTitlesIndexedByDomainId[$domainId] = t('%pageName% (og title)', $pageNameParameters, Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $seoPageData->seoOgDescriptionsIndexedByDomainId[$domainId] = t('%pageName% (og description)', $pageNameParameters, Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
     }
 
     /**
@@ -123,8 +128,42 @@ class SeoPageDataFixture extends AbstractReferenceFixture
         return preg_replace('~^http://~', 'https://', $url);
     }
 
-    private function formatAttributeValue(string $pageName, string $value, string $locale): string
+    /**
+     * A page added by a project keeps its name
+     */
+    private function translatePageName(string $pageName, string $locale): string
     {
-        return sprintf('%s\'s %s (%s)', $pageName, $value, $locale);
+        $translatedPageNames = [
+            'First Demo Seo Page' => t('First demo SEO page', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::HOMEPAGE => t('Homepage', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CART => t('Cart', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CONTACT_FORM => t('Contact us', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::RESET_PASSWORD => t('Forgotten password', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::REGISTRATION => t('Registration', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::STORES => t('Stores', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::BRANDS => t('Brands', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::LOGIN => t('Login', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::USER_CONSENT => t('Cookie consent', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CATALOG => t('Catalog', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::SEARCH => t('Search', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::NEW_PASSWORD => t('New password', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::WISHLIST => t('Wishlist', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::PRODUCT_COMPARISON => t('Product comparison', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::PERSONAL_DATA_EXPORT => t('Personal data export', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::PERSONAL_DATA_OVERVIEW => t('Personal data overview', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::ORDER_TRANSPORT_AND_PAYMENT => t('Order - transport and payment', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::ORDER_CONTACT_INFORMATION => t('Order - contact information', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::ORDER_CONFIRMATION => t('Order confirmation', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CUSTOMER_ORDERS => t('Customer - orders', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CUSTOMER_ORDER_DETAIL => t('Customer - order detail', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CUSTOMER_COMPLAINTS => t('Customer - complaints', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CUSTOMER_COMPLAINT_DETAIL => t('Customer - complaint detail', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CUSTOMER_NEW_COMPLAINT => t('Customer - new complaint', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CUSTOMER_EDIT_PROFILE => t('Customer - edit profile', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CUSTOMER_CHANGE_PASSWORD => t('Customer - change password', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::CUSTOMER_USERS => t('Customer - users', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+        ];
+
+        return $translatedPageNames[$pageName] ?? $pageName;
     }
 }
