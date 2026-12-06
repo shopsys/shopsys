@@ -7,6 +7,7 @@ namespace Shopsys\FrameworkBundle\Migrations;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Schema\Schema;
 use Override;
+use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPageNameEnum;
 use Shopsys\FrameworkBundle\Model\Seo\SeoMetaRobotsEnum;
 use Shopsys\MigrationBundle\Component\Doctrine\Migrations\AbstractMigration;
 
@@ -26,7 +27,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
     private const string FALLBACK_LOCALE = 'en';
 
     private const array SEO_PAGES = [
-        'Nákupní košík' => [
+        SeoPageNameEnum::CART => [
             'slugs' => [
                 'en' => 'cart',
                 'cs' => 'kosik',
@@ -34,7 +35,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Napište nám' => [
+        SeoPageNameEnum::CONTACT_FORM => [
             'slugs' => [
                 'en' => 'contact-form',
                 'cs' => 'kontaktni-formular',
@@ -42,7 +43,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => null,
         ],
-        'Zapomenuté heslo' => [
+        SeoPageNameEnum::RESET_PASSWORD => [
             'slugs' => [
                 'en' => 'reset-password',
                 'cs' => 'zapomenute-heslo',
@@ -50,7 +51,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => null,
         ],
-        'Registrace' => [
+        SeoPageNameEnum::REGISTRATION => [
             'slugs' => [
                 'en' => 'registration',
                 'cs' => 'registrace',
@@ -58,7 +59,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => null,
         ],
-        'Prodejny' => [
+        SeoPageNameEnum::STORES => [
             'slugs' => [
                 'en' => 'stores',
                 'cs' => 'obchodni-domy',
@@ -66,7 +67,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => null,
         ],
-        'Značky' => [
+        SeoPageNameEnum::BRANDS => [
             'slugs' => [
                 'en' => 'brands-overview',
                 'cs' => 'prehled-znacek',
@@ -74,7 +75,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => null,
         ],
-        'Přihlášení' => [
+        SeoPageNameEnum::LOGIN => [
             'slugs' => [
                 'en' => 'login',
                 'cs' => 'prihlaseni',
@@ -82,7 +83,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => null,
         ],
-        'Souhlas se soubory cookies' => [
+        SeoPageNameEnum::USER_CONSENT => [
             'slugs' => [
                 'en' => 'user-consent',
                 'cs' => 'uzivatelsky-souhlas',
@@ -90,7 +91,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => null,
         ],
-        'Katalog' => [
+        SeoPageNameEnum::CATALOG => [
             'slugs' => [
                 'en' => 'catalog',
                 'cs' => 'katalog',
@@ -98,7 +99,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => null,
         ],
-        'Vyhledávání' => [
+        SeoPageNameEnum::SEARCH => [
             'slugs' => [
                 'en' => 'search',
                 'cs' => 'hledani',
@@ -106,7 +107,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX_NOFOLLOW,
         ],
-        'Nové heslo' => [
+        SeoPageNameEnum::NEW_PASSWORD => [
             'slugs' => [
                 'en' => 'new-password',
                 'cs' => 'nove-heslo',
@@ -114,7 +115,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Oblíbené produkty' => [
+        SeoPageNameEnum::WISHLIST => [
             'slugs' => [
                 'en' => 'wishlist',
                 'cs' => 'oblibene-produkty',
@@ -122,7 +123,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Porovnání produktů' => [
+        SeoPageNameEnum::PRODUCT_COMPARISON => [
             'slugs' => [
                 'en' => 'product-comparison',
                 'cs' => 'porovnani-produktu',
@@ -130,7 +131,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Export osobních údajů' => [
+        SeoPageNameEnum::PERSONAL_DATA_EXPORT => [
             'slugs' => [
                 'en' => 'personal-data-export',
                 'cs' => 'export-osobnich-udaju',
@@ -138,7 +139,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Přehled osobních údajů' => [
+        SeoPageNameEnum::PERSONAL_DATA_OVERVIEW => [
             'slugs' => [
                 'en' => 'personal-data-overview',
                 'cs' => 'prehled-osobnich-udaju',
@@ -146,7 +147,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Objednávka - doprava a platba' => [
+        SeoPageNameEnum::ORDER_TRANSPORT_AND_PAYMENT => [
             'slugs' => [
                 'en' => 'order/transport-and-payment',
                 'cs' => 'objednavka/doprava-a-platba',
@@ -154,7 +155,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Objednávka - kontaktní údaje' => [
+        SeoPageNameEnum::ORDER_CONTACT_INFORMATION => [
             'slugs' => [
                 'en' => 'order/contact-information',
                 'cs' => 'objednavka/kontaktni-udaje',
@@ -162,7 +163,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Potvrzení objednávky' => [
+        SeoPageNameEnum::ORDER_CONFIRMATION => [
             'slugs' => [
                 'en' => 'order-confirmation',
                 'cs' => 'potvrzeni-objednavky',
@@ -170,7 +171,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Zákazník - objednávky' => [
+        SeoPageNameEnum::CUSTOMER_ORDERS => [
             'slugs' => [
                 'en' => 'customer/orders',
                 'cs' => 'zakaznik/objednavky',
@@ -178,7 +179,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Zákazník - detail objednávky' => [
+        SeoPageNameEnum::CUSTOMER_ORDER_DETAIL => [
             'slugs' => [
                 'en' => 'customer/order-detail',
                 'cs' => 'zakaznik/detail-objednavky',
@@ -186,7 +187,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Zákazník - reklamace' => [
+        SeoPageNameEnum::CUSTOMER_COMPLAINTS => [
             'slugs' => [
                 'en' => 'customer/complaints',
                 'cs' => 'zakaznik/reklamace',
@@ -194,7 +195,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Zákazník - detail reklamace' => [
+        SeoPageNameEnum::CUSTOMER_COMPLAINT_DETAIL => [
             'slugs' => [
                 'en' => 'customer/complaint-detail',
                 'cs' => 'zakaznik/detail-reklamace',
@@ -202,7 +203,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Zákazník - nová reklamace' => [
+        SeoPageNameEnum::CUSTOMER_NEW_COMPLAINT => [
             'slugs' => [
                 'en' => 'customer/new-complaint',
                 'cs' => 'zakaznik/nova-reklamace',
@@ -210,7 +211,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Zákazník - úprava údajů' => [
+        SeoPageNameEnum::CUSTOMER_EDIT_PROFILE => [
             'slugs' => [
                 'en' => 'customer/edit-profile',
                 'cs' => 'zakaznik/upravit-udaje',
@@ -218,7 +219,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Zákazník - změna hesla' => [
+        SeoPageNameEnum::CUSTOMER_CHANGE_PASSWORD => [
             'slugs' => [
                 'en' => 'customer/change-password',
                 'cs' => 'zakaznik/zmenit-heslo',
@@ -226,7 +227,7 @@ final class Version20260909110000 extends AbstractMigration implements DomainAwa
             ],
             'metaRobots' => SeoMetaRobotsEnum::NOINDEX,
         ],
-        'Zákazník - uživatelé' => [
+        SeoPageNameEnum::CUSTOMER_USERS => [
             'slugs' => [
                 'en' => 'customer/users',
                 'cs' => 'zakaznik/uzivatele',
