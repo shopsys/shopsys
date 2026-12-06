@@ -1314,6 +1314,8 @@ jobs:
             GTM_ID_VALUE: ${{ secrets.GTM_ID }}
             PACKETERY_API_KEY_VALUE: ${{ secrets.PACKETERY_API_KEY }}
             PACKETERY_API_PASSWORD_VALUE: ${{ secrets.PACKETERY_API_PASSWORD }}
+            VEVERKA_URL_VALUE: ${{ vars.VEVERKA_URL }}
+            VEVERKA_API_TOKEN_VALUE: ${{ secrets.VEVERKA_API_TOKEN }}
             FACEBOOK_CLIENTID: ${{ secrets.FACEBOOK_CLIENTID }}
             FACEBOOK_CLIENTSECRET: ${{ secrets.FACEBOOK_CLIENTSECRET }}
             GOOGLE_CLIENTID: ${{ secrets.GOOGLE_CLIENTID }}
