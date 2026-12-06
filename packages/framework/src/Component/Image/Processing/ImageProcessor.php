@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Component\Image\Processing;
 
-use Itools\SvgSecurityCheck\SvgSecurityCheck;
+use enshrined\svgSanitize\Sanitizer;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
 use Shopsys\FrameworkBundle\Component\Image\Exception\ImageNotFoundException;
@@ -18,8 +18,6 @@ class ImageProcessor
     public const string EXTENSION_GIF = 'gif';
     public const string EXTENSION_SVG = 'svg';
     public const array SUPPORTED_EXTENSIONS = [self::EXTENSION_JPG, self::EXTENSION_JPEG, self::EXTENSION_GIF, self::EXTENSION_PNG];
-
-    protected const int MAX_RASTER_PIXELS = 24_000_000;
 
     /**
      * @var string[]
@@ -93,27 +91,37 @@ class ImageProcessor
 
     protected function readImage(string $filepath, string $extension): string
     {
-        $contents = $this->filesystem->read($filepath);
+        $contents = $this->getValidatedImageContent($this->filesystem->read($filepath), $extension);
 
-        if (!self::isValidImageContent($contents, $extension)) {
+        if ($contents === null) {
             throw new FileIsNotSupportedImageException($filepath);
         }
 
         return $contents;
     }
 
-    public static function isValidImageContent(string $contents, string $extension): bool
+    public function getValidatedImageContent(string $contents, string $extension): ?string
     {
-        if (strtolower($extension) === self::EXTENSION_SVG) {
-            return SvgSecurityCheck::checkString($contents)->ok;
+        $extension = strtolower($extension);
+
+        if ($extension !== self::EXTENSION_SVG) {
+            $size = @getimagesizefromstring($contents);
+
+            $expectedType = match ($extension) {
+                self::EXTENSION_JPG, self::EXTENSION_JPEG => IMAGETYPE_JPEG,
+                self::EXTENSION_PNG => IMAGETYPE_PNG,
+                self::EXTENSION_GIF => IMAGETYPE_GIF,
+                default => null,
+            };
+
+            return $size !== false && $size[0] > 0 && $size[1] > 0 && $size[2] === $expectedType ? $contents : null;
         }
 
-        $size = @getimagesizefromstring($contents);
+        $sanitizer = new Sanitizer();
+        $sanitizer->removeRemoteReferences(true);
+        $sanitizer->removeXMLTag(true);
+        $clean = $sanitizer->sanitize($contents);
 
-        if ($size === false || $size[0] <= 0 || $size[1] <= 0 || $size[0] * $size[1] > static::MAX_RASTER_PIXELS) {
-            return false;
-        }
-
-        return @imagecreatefromstring($contents) !== false;
+        return is_string($clean) && $clean !== '' && $sanitizer->getXmlIssues() === [] ? $clean : null;
     }
 }

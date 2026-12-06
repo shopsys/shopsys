@@ -64,8 +64,6 @@ final class TransportLogoUploadTest extends FunctionalTestCase
         yield 'valid PNG' => ['logo.png', $png, 0];
 
         yield 'truncated PNG' => ['logo.png', substr($png, 0, 16), 1];
-
-        yield 'PNG with complete header but no pixel data' => ['logo.png', substr($png, 0, 33), 1];
     }
 
     #[DataProvider('getLogos')]

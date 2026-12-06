@@ -4,13 +4,9 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form;
 
-use League\Flysystem\FilesystemOperator;
 use Override;
-use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
 use Shopsys\FrameworkBundle\Component\FileUpload\Exception\UploadFailedException;
 use Shopsys\FrameworkBundle\Component\FileUpload\FileUpload;
-use Shopsys\FrameworkBundle\Component\FileUpload\ImageUploadData;
-use Shopsys\FrameworkBundle\Component\Image\Processing\ImageProcessor;
 use Shopsys\FrameworkBundle\Form\Constraints\FileExtensionMaxLength;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\DataTransformerInterface;
@@ -31,10 +27,8 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final class AbstractFileUploadType extends AbstractType implements DataTransformerInterface
 {
-    public function __construct(
-        private readonly FileUpload $fileUpload,
-        private readonly FilesystemOperator $filesystem,
-    ) {
+    public function __construct(private readonly FileUpload $fileUpload)
+    {
     }
 
     #[Override]
@@ -46,6 +40,7 @@ final class AbstractFileUploadType extends AbstractType implements DataTransform
                 'error_bubbling' => false,
                 'compound' => true,
                 'file_constraints' => [],
+                'file_content_constraints' => [],
                 'info_text' => null,
             ]);
     }
@@ -97,8 +92,12 @@ final class AbstractFileUploadType extends AbstractType implements DataTransform
                 ],
                 'constraints' => [
                     new Constraints\Callback(
-                        callback: [$this, 'validateUploadedFiles'],
-                        payload: $fileConstraints,
+                        callback: fn (?array $files, ExecutionContextInterface $context) => $this->validateUploadedFiles(
+                            $files,
+                            $context,
+                            $fileConstraints,
+                            $options['file_content_constraints'],
+                        ),
                     ),
                 ],
             ])
@@ -123,11 +122,13 @@ final class AbstractFileUploadType extends AbstractType implements DataTransform
     /**
      * @param string[]|null $uploadedFiles
      * @param \Symfony\Component\Validator\Constraint[] $fileConstraints
+     * @param \Symfony\Component\Validator\Constraint[] $fileContentConstraints
      */
     public function validateUploadedFiles(
         ?array $uploadedFiles,
         ExecutionContextInterface $context,
         array $fileConstraints,
+        array $fileContentConstraints = [],
     ): void {
         foreach ($uploadedFiles as $key => $uploadedFile) {
             $filepath = $this->fileUpload->getTemporaryFilepath($uploadedFile);
@@ -136,16 +137,8 @@ final class AbstractFileUploadType extends AbstractType implements DataTransform
             $validator = $context->getValidator();
             $violations = $validator->validate($file, $fileConstraints);
 
-            $field = $context->getObject();
-
-            if (count($violations) === 0
-                && $field instanceof FormInterface
-                && $field->getParent()?->getData() instanceof ImageUploadData
-                && !ExtendedClassNameResolver::resolve(ImageProcessor::class)::isValidImageContent($this->filesystem->read($filepath), $file->getExtension())
-            ) {
-                $context->buildViolation('This file is not a valid image.')
-                    ->atPath('[' . $key . ']')
-                    ->addViolation();
+            if (count($violations) === 0 && $fileContentConstraints !== []) {
+                $violations = $validator->validate($file, $fileContentConstraints);
             }
 
             foreach ($violations as $violation) {

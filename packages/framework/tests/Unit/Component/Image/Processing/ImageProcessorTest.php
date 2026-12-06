@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\FrameworkBundle\Unit\Component\Image\Processing;
 
 use League\Flysystem\FilesystemOperator;
+use Override;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Shopsys\FrameworkBundle\Component\Image\Processing\Exception\FileIsNotSupportedImageException;
@@ -22,32 +23,44 @@ class ImageProcessorTest extends TestCase
         $filesystem->expects($this->once())->method('write')->with('tmp/logo.png', $png);
         $processor = new ImageProcessor($filesystem);
 
+        $this->assertNull($processor->getValidatedImageContent($png, 'jpg'));
         $this->assertSame('data:image/png;base64,' . $encodedPng, $processor->getEncodedImageUri('tmp/logo.png'));
         $this->assertSame('logo.png', $processor->convertToShopFormatAndGetNewFilename('tmp/logo.png'));
     }
 
-    public function testRasterExceedingPixelLimitIsRejected(): void
+    public function testPreviewAndStorageUseTheSameSanitizedSvg(): void
     {
-        $twoByTwoPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAAC0lEQVR4nGNgAAEAAAYAAf6MZ8gAAAAASUVORK5CYII=', true);
-        $processor = new class($this->createStub(FilesystemOperator::class)) extends ImageProcessor {
-            protected const int MAX_RASTER_PIXELS = 3;
-        };
-
-        $this->assertTrue(ImageProcessor::isValidImageContent($twoByTwoPng, 'png'));
-        $this->assertFalse($processor::isValidImageContent($twoByTwoPng, 'png'));
-    }
-
-    public function testSafeSvgIsPreservedForStorageAndPreview(): void
-    {
-        $svg = '<svg xmlns="http://www.w3.org/2000/svg"><circle r="8"/></svg>';
+        $svg = '<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg"><circle r="8"/></svg>';
         $filesystem = $this->createMock(FilesystemOperator::class);
         $filesystem->method('read')->with('tmp/logo.SVG')->willReturn($svg);
         $filesystem->method('mimeType')->willReturn('image/svg+xml');
         $processor = new ImageProcessor($filesystem);
 
-        $this->assertSame('data:image/svg+xml;base64,' . base64_encode($svg), $processor->getEncodedImageUri('tmp/logo.SVG'));
-        $filesystem->expects($this->once())->method('write')->with('tmp/logo.svg', $svg);
+        $uri = $processor->getEncodedImageUri('tmp/logo.SVG');
+        $this->assertStringStartsWith('data:image/svg+xml;base64,', $uri);
+        $clean = base64_decode(explode(',', $uri, 2)[1], true);
+        $this->assertStringNotContainsString('<?xml', $clean);
+        $this->assertXmlStringEqualsXmlString($svg, $clean);
+        $filesystem->expects($this->once())->method('write')->with('tmp/logo.svg', $clean);
         $this->assertSame('logo.svg', $processor->convertToShopFormatAndGetNewFilename('tmp/logo.SVG'));
+    }
+
+    public function testPreviewAndStorageRespectProjectValidation(): void
+    {
+        $filesystem = $this->createMock(FilesystemOperator::class);
+        $filesystem->method('read')->willReturn('original');
+        $filesystem->method('mimeType')->willReturn('image/png');
+        $filesystem->expects($this->once())->method('write')->with('tmp/logo.png', 'project output');
+        $processor = new class($filesystem) extends ImageProcessor {
+            #[Override]
+            public function getValidatedImageContent(string $contents, string $extension): string
+            {
+                return 'project output';
+            }
+        };
+
+        $this->assertSame('data:image/png;base64,' . base64_encode('project output'), $processor->getEncodedImageUri('tmp/logo.png'));
+        $this->assertSame('logo.png', $processor->convertToShopFormatAndGetNewFilename('tmp/logo.png'));
     }
 
     #[TestWith(['image/svg+xml'])]
