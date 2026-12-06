@@ -85,6 +85,7 @@ export type TypeSearchProductsQueryVariables = Exact<{
   isAutocomplete: boolean;
   userIdentifier: string;
   parameters?: Array<string> | string | null | undefined;
+  sessionId?: string | null | undefined;
 }>;
 
 
@@ -100,13 +101,13 @@ export type TypeSearchProductsQuery = { productsSearch: { __typename: 'ProductCo
 
 
 export const SearchProductsQueryDocument = gql`
-    query SearchProductsQuery($endCursor: String!, $orderingMode: ProductOrderingModeEnum, $filter: ProductFilter, $search: String!, $pageSize: Int, $isAutocomplete: Boolean!, $userIdentifier: Uuid!, $parameters: [Uuid!] = []) {
+    query SearchProductsQuery($endCursor: String!, $orderingMode: ProductOrderingModeEnum, $filter: ProductFilter, $search: String!, $pageSize: Int, $isAutocomplete: Boolean!, $userIdentifier: Uuid!, $parameters: [Uuid!] = [], $sessionId: String) {
   productsSearch(
     after: $endCursor
     orderingMode: $orderingMode
     filter: $filter
     first: $pageSize
-    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier, parameters: $parameters}
+    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier, parameters: $parameters, sessionId: $sessionId}
   ) {
     ...SearchResultsConnectionFragment
   }
