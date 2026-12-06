@@ -110,6 +110,7 @@ class ImageExtension extends AbstractExtension
 
             $entityName = $image->getEntityName();
             $attributes['src'] = $this->getImageUrl($image, $attributes, $domainConfig);
+
             if (($attributes['rasterizeSvg'] ?? false) && $image->getExtension() === ImageProcessor::EXTENSION_SVG) {
                 $attributes['src'] .= '&preset=mail';
             }
