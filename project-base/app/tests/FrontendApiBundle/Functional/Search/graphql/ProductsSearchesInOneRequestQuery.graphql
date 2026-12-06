@@ -1,0 +1,14 @@
+query ProductsSearchesInOneRequestQuery($search: String!, $longSearch: String!, $userIdentifier: Uuid!, $sessionId: String, $longSessionId: String) {
+    search: productsSearch(after: "", filter: null, searchInput: { search: $search, isAutocomplete: false, userIdentifier: $userIdentifier, sessionId: $sessionId }) {
+        totalCount
+    }
+    autocomplete: productsSearch(searchInput: { search: $search, isAutocomplete: true, userIdentifier: $userIdentifier, sessionId: $sessionId }) {
+        totalCount
+    }
+    longSearch: productsSearch(searchInput: { search: $longSearch, isAutocomplete: false, userIdentifier: $userIdentifier, sessionId: $sessionId }) {
+        totalCount
+    }
+    longSessionId: productsSearch(searchInput: { search: $search, isAutocomplete: false, userIdentifier: $userIdentifier, sessionId: $longSessionId }) {
+        totalCount
+    }
+}

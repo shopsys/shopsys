@@ -1,0 +1,5 @@
+query AutocompleteProductsSearchQuery($search: String!, $userIdentifier: Uuid!, $sessionId: String) {
+    productsSearch(first: 5, searchInput: { search: $search, isAutocomplete: true, userIdentifier: $userIdentifier, sessionId: $sessionId }) {
+        totalCount
+    }
+}
