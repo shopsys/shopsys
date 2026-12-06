@@ -22,7 +22,7 @@ class ImageExtension extends AbstractExtension
     protected const string NOIMAGE_FILENAME = 'noimage.png';
     protected const array NON_HTML_ATTRIBUTES = [
         'type',
-        'skipSvg',
+        'rasterizeSvg',
     ];
 
     protected string $frontDesignImageUrlPrefix;
@@ -108,12 +108,12 @@ class ImageExtension extends AbstractExtension
         try {
             $image = $this->imageFacade->getImageByObject($imageOrEntity, $attributes['type']);
 
-            if (($attributes['skipSvg'] ?? false) && $image->getExtension() === ImageProcessor::EXTENSION_SVG) {
-                return '';
-            }
-
             $entityName = $image->getEntityName();
             $attributes['src'] = $this->getImageUrl($image, $attributes, $domainConfig);
+            if (($attributes['rasterizeSvg'] ?? false) && $image->getExtension() === ImageProcessor::EXTENSION_SVG) {
+                $attributes['src'] .= '&preset=mail';
+            }
+
             $attributes['alt'] = $image->getName($domainConfig->getLocale());
 
             return $this->getImageHtmlByEntityName($attributes, $entityName);

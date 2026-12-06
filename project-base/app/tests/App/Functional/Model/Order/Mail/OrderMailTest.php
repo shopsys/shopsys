@@ -57,7 +57,7 @@ class OrderMailTest extends TransactionFunctionalTestCase
      */
     private ImageFacade $imageFacade;
 
-    public function testTransportInfoOmitsOnlySvgLogo(): void
+    public function testTransportInfoRequestsPngForSvgLogo(): void
     {
         $order = $this->getReference('order_1', Order::class);
         $item = $order->getTransportItem();
@@ -74,11 +74,14 @@ class OrderMailTest extends TransactionFunctionalTestCase
             'displayPrice' => MailDisplayPriceResolver::DISPLAY_PRICE_WITH_VAT,
         ];
         $template = $this->twig->load('@ShopsysFramework/Mail/Order/transportInfo.html.twig');
-        $this->assertStringContainsString('<img', $template->render($variables));
+        $html = $template->render($variables);
+        $this->assertStringContainsString('<img', $html);
+        $this->assertStringNotContainsString('preset=mail', $html);
 
         $logo->setFileAsUploaded('image', 'logo.svg');
         $html = $template->render($variables);
-        $this->assertStringNotContainsString('<img', $html);
+        $this->assertStringContainsString('<img', $html);
+        $this->assertStringContainsString('.svg?width=40&amp;preset=mail', $html);
         $this->assertStringContainsString($item->getName(), $html);
     }
 

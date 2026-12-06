@@ -73,9 +73,14 @@ data:
             ~^/_next/static/ "*";
         }
 
+        map $arg_preset $svg_resize_args {
+            default "";
+            mail $is_args;
+        }
+
         map $image_extension $image_resize_args {
             default $is_args;
-            svg "";
+            svg $svg_resize_args;
         }
 
         map $uri $uploaded_svg_content_security_policy {
