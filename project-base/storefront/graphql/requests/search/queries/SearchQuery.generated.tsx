@@ -89,6 +89,7 @@ export type TypeSearchQueryVariables = Exact<{
   filter?: Types.TypeProductFilter | null | undefined;
   pageSize?: number | null | undefined;
   parameters?: Array<string> | string | null | undefined;
+  sessionId?: string | null | undefined;
 }>;
 
 
@@ -107,7 +108,7 @@ export type TypeSearchQuery = { articlesSearch: Array<
 
 
 export const SearchQueryDocument = gql`
-    query SearchQuery($search: String!, $isAutocomplete: Boolean!, $userIdentifier: Uuid!, $endCursor: String!, $orderingMode: ProductOrderingModeEnum, $filter: ProductFilter, $pageSize: Int, $parameters: [Uuid!] = []) {
+    query SearchQuery($search: String!, $isAutocomplete: Boolean!, $userIdentifier: Uuid!, $endCursor: String!, $orderingMode: ProductOrderingModeEnum, $filter: ProductFilter, $pageSize: Int, $parameters: [Uuid!] = [], $sessionId: String) {
   articlesSearch(
     searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier, parameters: $parameters}
   ) {
@@ -135,7 +136,7 @@ export const SearchQueryDocument = gql`
     orderingMode: $orderingMode
     filter: $filter
     first: $pageSize
-    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier, parameters: $parameters}
+    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier, parameters: $parameters, sessionId: $sessionId}
   ) {
     ...SearchResultsConnectionFragment
   }
