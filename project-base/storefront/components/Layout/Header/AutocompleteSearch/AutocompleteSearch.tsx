@@ -12,6 +12,7 @@ import { useSessionStore } from 'store/useSessionStore';
 import { twJoin } from 'tailwind-merge';
 import { SkeletonEnum } from 'types/skeletons';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { searchSessionId } from 'utils/search/searchSessionId';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { twMergeCustom } from 'utils/twMerge';
 import { useDebounce } from 'utils/useDebounce';
@@ -71,6 +72,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
             maxProductCount: AUTOCOMPLETE_PRODUCT_LIMIT,
             isAutocomplete: true,
             userIdentifier,
+            sessionId: searchSessionId,
         },
         pause: debouncedSearchQuery.length < MINIMAL_SEARCH_QUERY_LENGTH,
         requestPolicy: 'network-only',

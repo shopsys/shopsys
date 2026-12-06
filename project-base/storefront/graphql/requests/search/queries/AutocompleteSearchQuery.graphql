@@ -4,6 +4,7 @@ query AutocompleteSearchQuery(
     $maxCategoryCount: Int
     $isAutocomplete: Boolean!
     $userIdentifier: Uuid!
+    $sessionId: String
 ) {
     articlesSearch(
         searchInput: {
@@ -54,6 +55,7 @@ query AutocompleteSearchQuery(
             search: $search
             isAutocomplete: $isAutocomplete
             userIdentifier: $userIdentifier
+            sessionId: $sessionId
         }
         first: $maxProductCount
     ) {
