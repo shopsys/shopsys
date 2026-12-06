@@ -57,7 +57,6 @@
         "dragonmantank/cron-expression": "^3.0",
         "elasticsearch/elasticsearch": "^7.6.1",
         "endroid/qr-code": "^6.0",
-        "enshrined/svg-sanitize": "^1.1.1",
         "fakerphp/faker": "^1.19.0",
         "friendsofsymfony/ckeditor-bundle": "^2.1",
         "gopay/payments-sdk-php": "^1.7",

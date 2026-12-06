@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Component\Image\Processing;
 
-use enshrined\svgSanitize\Sanitizer;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
 use Shopsys\FrameworkBundle\Component\Image\Exception\ImageNotFoundException;
@@ -26,6 +25,7 @@ class ImageProcessor
 
     public function __construct(
         protected readonly FilesystemOperator $filesystem,
+        protected readonly SvgLogoSanitizer $svgLogoSanitizer = new SvgLogoSanitizer(),
     ) {
         $this->supportedImageExtensions = [
             self::EXTENSION_JPEG,
@@ -51,6 +51,10 @@ class ImageProcessor
     {
         $extension = $this->getExtensionThrowExceptionIfNotSupported($filepath);
 
+        if ($extension === self::EXTENSION_SVG) {
+            return 'data:image/svg+xml;base64,' . base64_encode($this->readImage($filepath, $extension));
+        }
+
         try {
             $mimeType = $this->filesystem->mimeType($filepath);
         } catch (FilesystemException) {
@@ -59,7 +63,7 @@ class ImageProcessor
 
         $mediaType = strtolower(trim(explode(';', $mimeType, 2)[0]));
 
-        if ($mediaType === 'image/svg+xml' && $extension !== self::EXTENSION_SVG) {
+        if ($mediaType === 'image/svg+xml') {
             throw new FileIsNotSupportedImageException($filepath);
         }
 
@@ -117,11 +121,6 @@ class ImageProcessor
             return $size !== false && $size[0] > 0 && $size[1] > 0 && $size[2] === $expectedType ? $contents : null;
         }
 
-        $sanitizer = new Sanitizer();
-        $sanitizer->removeRemoteReferences(true);
-        $sanitizer->removeXMLTag(true);
-        $clean = $sanitizer->sanitize($contents);
-
-        return is_string($clean) && $clean !== '' && $sanitizer->getXmlIssues() === [] ? $clean : null;
+        return $this->svgLogoSanitizer->sanitize($contents);
     }
 }

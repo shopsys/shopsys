@@ -26,7 +26,8 @@ $stripImageMetadata = true;
 $imagePath = $_SERVER['DOCUMENT_URI'] ?? '';
 $IMAGE_URL = $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $imagePath;
 
-$isMailLogo = ($_GET['preset'] ?? null) === 'mail' && strtolower(pathinfo($imagePath, PATHINFO_EXTENSION)) === 'svg';
+// nginx routes only mail requests for SVG here. Every SVG reaching this endpoint must produce PNG.
+$isMailLogo = strtolower(pathinfo($imagePath, PATHINFO_EXTENSION)) === 'svg';
 
 // the original image is served as-is here, so the "og" preset does not guarantee the 1200x630 px box nor JPG/PNG
 if ($CDN_RESIZE_DISABLE && !$isMailLogo) {

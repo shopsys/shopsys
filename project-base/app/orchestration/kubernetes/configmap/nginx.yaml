@@ -85,7 +85,7 @@ data:
 
         map $uri $uploaded_svg_content_security_policy {
             default "";
-            ~^/(?:[^/]+/)?content(?:-test)?/images/.+\.(?i:svg)$ "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:";
+            ~^/(?:[^/]+/)?content(?:-test)?/images/.+\.(?i:svg)$ "sandbox; default-src 'none'";
         }
 
         map $uri $uploaded_file_content_disposition {
@@ -393,6 +393,7 @@ data:
 
             location @imageResizer {
                 # CORS is intentionally not exposed on dynamic image responses
+                add_header Content-Security-Policy $uploaded_svg_content_security_policy always;
                 add_header X-Powered-By "Shopsys Platform" always;
                 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
                 add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
