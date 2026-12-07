@@ -1,11 +1,11 @@
 {% set form = this.formView %}
 
 {% macro ruleFields(fieldsForm) %}
-    <div class="datagrid-filter__operator" style="flex: 0 0 14rem">
+    <div class="datagrid-filter__select">
         {{ form_widget(fieldsForm.operator) }}
         {{ form_errors(fieldsForm.operator) }}
     </div>
-    <div class="flex-grow-1" data-datagrid-filter-target="value">
+    <div class="datagrid-filter__value" data-datagrid-filter-target="value">
         {% if fieldsForm.value is defined %}
             {{ form_widget(fieldsForm.value) }}
             {{ form_errors(fieldsForm.value) }}
@@ -15,12 +15,15 @@
 
 {% macro rule(ruleForm) %}
     <div class="d-flex gap-2 align-items-start mb-2" data-datagrid-filter-target="rule">
-        <div style="flex: 0 0 14rem">
-            {{ form_widget(ruleForm.filter) }}
-            {{ form_errors(ruleForm.filter) }}
-        </div>
-        <div class="d-flex gap-2 flex-grow-1" data-datagrid-filter-target="ruleFields">
-            {{ _self.ruleFields(ruleForm) }}
+        {# the fields wrap onto more rows in a narrow card, the button removing the rule stays beside them #}
+        <div class="datagrid-filter__fields">
+            <div class="datagrid-filter__select">
+                {{ form_widget(ruleForm.filter) }}
+                {{ form_errors(ruleForm.filter) }}
+            </div>
+            <div class="datagrid-filter__dependent-fields" data-datagrid-filter-target="ruleFields">
+                {{ _self.ruleFields(ruleForm) }}
+            </div>
         </div>
         <button type="button" class="btn btn-icon btn-ghost-secondary" data-action="datagrid-filter#removeRule" title="{{ 'Remove rule'|trans }}">
             {{ ux_icon('circle-cross') }}
@@ -85,7 +88,7 @@
             </button>
         </div>
 
-        <div class="{{ embedded ? 'd-flex justify-content-end gap-2 mt-3' : 'card-footer card-footer-no-bg d-flex justify-content-end gap-2' }}">
+        <div class="{{ embedded ? 'd-flex flex-wrap justify-content-end gap-2 mt-3' : 'card-footer card-footer-no-bg d-flex flex-wrap justify-content-end gap-2' }}">
             <button type="submit" form="{{ form.vars.id }}_reset" class="btn">
                 {{ ux_icon('circle-cross') }} {{ 'Reset filter'|trans }}
             </button>
