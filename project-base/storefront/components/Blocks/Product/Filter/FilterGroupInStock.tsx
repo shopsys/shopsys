@@ -16,7 +16,8 @@ export const FilterGroupInStock: FC<FilterGroupInStockProps> = ({ inStockCount, 
     const isDisabled = inStockCount === 0 && !currentFilter?.onlyInStock;
 
     return (
-        <div className="rounded-card bg-background-more p-5 py-2.5">
+        // the first row of the filter, without a heading: below vl it needs its own space under the drawer header
+        <div className="vl:pt-0 vl:pb-5 pt-2.5 pb-4">
             <Checkbox
                 aria-label={t('Filter by in stock', { ns: 'accessibility' })}
                 count={inStockCount}
