@@ -1345,6 +1345,9 @@ msgstr ""
 msgid "Measurement units overview"
 msgstr ""
 
+msgid "Media"
+msgstr ""
+
 msgid "Medium"
 msgstr ""
 
@@ -1517,6 +1520,9 @@ msgid "No email templates found. You have to create some first."
 msgstr ""
 
 msgid "No email will be sent from this domain."
+msgstr ""
+
+msgid "No file was uploaded."
 msgstr ""
 
 msgid "No files found."

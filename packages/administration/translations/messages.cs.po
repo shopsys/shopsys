@@ -1345,6 +1345,9 @@ msgstr "Měrné jednotky"
 msgid "Measurement units overview"
 msgstr "Přehled měrných jednotek"
 
+msgid "Media"
+msgstr "Média"
+
 msgid "Medium"
 msgstr "Střední"
 
@@ -1518,6 +1521,9 @@ msgstr "Nebyly nalezeny žádné e-mailové šablony. Nejprve musíte nějaké v
 
 msgid "No email will be sent from this domain."
 msgstr "Z této domény nebude odeslán žádný e-mail."
+
+msgid "No file was uploaded."
+msgstr "Nebyl nahrán žádný soubor."
 
 msgid "No files found."
 msgstr "Žádné soubory nebyly nalezeny."
