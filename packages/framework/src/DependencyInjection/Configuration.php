@@ -25,6 +25,7 @@ class Configuration implements ConfigurationInterface
         $this->addProductSection($rootNode);
         $this->addAdminContextSection($rootNode);
         $this->addPostDeploySection($rootNode);
+        $this->addMediaSection($rootNode);
 
         return $treeBuilder;
     }
@@ -117,6 +118,43 @@ class Configuration implements ConfigurationInterface
                                     return $tasks;
                                 })
                             ->end()
+                        ->end()
+                    ->end()
+                ->end()
+            ->end();
+    }
+
+    protected function addMediaSection(ArrayNodeDefinition $rootNode): void
+    {
+        $rootNode
+            ->children()
+                ->arrayNode('media')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->arrayNode('allowed_mime_types')
+                            ->scalarPrototype()->end()
+                            ->defaultValue([
+                                'image/png',
+                                'image/jpg',
+                                'image/jpeg',
+                                'image/gif',
+                                'image/webp',
+                                'text/csv',
+                                'text/plain',
+                                'application/pdf',
+                                'application/msword',
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                'application/vnd.ms-excel',
+                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                'application/vnd.ms-powerpoint',
+                                'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                                'application/zip',
+                                'video/quicktime',
+                            ])
+                        ->end()
+                        ->scalarNode('max_upload_size')
+                            ->cannotBeEmpty()
+                            ->defaultValue('30M')
                         ->end()
                     ->end()
                 ->end()
