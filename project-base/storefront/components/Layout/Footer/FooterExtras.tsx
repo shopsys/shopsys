@@ -27,12 +27,14 @@ export const FooterExtras = () => {
                 ) : (
                     transportsWithImages.length > 0 && (
                         <div
-                            className="flex flex-wrap items-center justify-center gap-4 lg:flex-nowrap"
+                            className="flex flex-wrap items-center justify-center gap-2 lg:flex-nowrap"
                             data-tid={TIDs.footer_payment_images}
                         >
                             {transportsWithImages.map((transport, index) => (
                                 <Tooltip key={transport.mainImage?.name || index} label={transport.name}>
-                                    <div className="flex items-center rounded-sm bg-footer-logo">
+                                    {/* The padding keeps the logo off the edge of the white tile in the dark footer. In the light
+                                    footer the tile is transparent, and the padding with the gap spaces the logos 16px apart. */}
+                                    <div className="flex items-center rounded-detail bg-footer-logo p-1">
                                         <Image
                                             alt={getImageAlt(transport.mainImage?.name, transport.name)}
                                             className="h-8 w-16 object-contain object-center"
