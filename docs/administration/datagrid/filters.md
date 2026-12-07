@@ -107,6 +107,8 @@ The filters are offered in the alphabetical order of their labels in the languag
 
 The operations of a filter are narrowed to those applicable to its path, so a text search is never offered on a number. `InvalidDatagridDeclarationException` is thrown when the state of the datagrid is created for a filter whose path does not exist, leads to another kind of value (a `NumericFilter` on money, an `EntityFilter` on a property) or keeps no operation. An adapter that cannot describe its paths takes the declaration as it is, see [Differences between the adapters](./narrowing.md#differences-between-the-adapters).
 
+`TextFilter` takes an empty text for a value — "is (not) filled" tells only whether the text is missing. "Is" without a text lists the records with an empty text, "is not" without a text all the others, those without any text included. A text search without a text narrows nothing.
+
 `MoneyFilter` compares the amount regardless of the currency. Narrow a list with prices in several currencies to one of them first, by a domain for example.
 
 `EntityFilter` offers every row of the related entity in a select, loaded whenever the list is displayed. Declare it for a small table (a status, a unit, a flag); the catalogue is filtered by `ProductFilter` and its picker. The select ignores the domain of the list. For an entity that depends on the domain, limit the offer by `setValueFormOptions(['query_builder' => ...])` or by overriding `createChoicesQueryBuilder()`. The limit narrows the accepted values as well. Your own `query_builder` replaces the default query, the join of the translations included.
@@ -118,7 +120,7 @@ Over a collection, "is not" and "is none of" negate the whole condition — "tag
 ## What the administrator sees
 
 - The form starts with one group holding one empty rule. Each group combines its rules by `AND` or `OR`, and the groups are combined by `AND` or `OR` as well.
-- A rule without a value narrows nothing. A range with only one of its bounds filled is an error.
+- A rule without a value narrows nothing, except "is" and "is not" of `TextFilter`, which compare with an empty text. A range with only one of its bounds filled is an error.
 - The quick search and the filter share one card as tabs. Only one of them applies: the filter whenever a rule is composed, the quick search otherwise. Submitting one form drops the parameters of the other.
 - The domain control moves into a card beside them as a compact select.
 - An invalid filter narrows nothing and shows its errors, and the page answers 422. A filter is invalid when a value is malformed, an operation is not offered, or it has more than 10 groups or more than 10 rules in a group.
