@@ -39,13 +39,17 @@ class ProductFilter extends EntityFilter
     }
 
     /**
+     * The picker has no button removing the picked product:
+     * - another product is picked in the picker;
+     * - a rule without a product narrows nothing, it is removed by its own button.
+     *
      * {@inheritdoc}
      */
     #[Override]
     protected function getDefaultValueFormOptions(ExpressionValueArityEnum $arity): array
     {
         return [
-            'enable_remove' => true,
+            'enable_remove' => false,
         ];
     }
 

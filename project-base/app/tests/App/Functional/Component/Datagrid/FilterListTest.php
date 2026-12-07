@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\App\Functional\Component\Datagrid;
 
+use App\DataFixtures\Demo\ProductDataFixture;
+use App\Model\Product\Product;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\Form\FilterGroupType;
 use Shopsys\FrameworkBundle\Model\ProductReview\ProductReview;
 use Shopsys\FrameworkBundle\Model\ProductReview\ProductReviewEnabledChecker;
@@ -93,6 +95,21 @@ class FilterListTest extends TransactionFunctionalTestCase
         $this->assertCount(1, $composedRule);
         $this->assertSame(0, $composedRule->filter('[data-datagrid-filter-target="value"] select, [data-datagrid-filter-target="value"] input')->count());
         $this->assertSame('yes', $composedRule->filter('[data-datagrid-filter-target="operatorSelect"] option[selected]')->attr('value'));
+    }
+
+    public function testRuleOfTheProductRendersNoButtonRemovingThePickedProduct(): void
+    {
+        $client = $this->createLoggedInClient();
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+
+        $crawler = $client->request('GET', $this->generateListPath($client), $this->composeFilter('product', 'equals', (string)$product->getId()));
+
+        $this->assertResponseStatusCodeSame(200);
+        $composedRule = $crawler->filter('form [data-datagrid-filter-target="rule"]');
+        $this->assertCount(1, $composedRule);
+        $this->assertSame((string)$product->getId(), $composedRule->filter('[data-js-single-picker-input]')->attr('value'));
+        $this->assertCount(1, $composedRule->filter('[data-js-single-picker-button-add]'));
+        $this->assertCount(0, $composedRule->filter('[data-js-single-picker-button-remove]'));
     }
 
     public function testInvalidRuleIsReportedInsteadOfNarrowing(): void
