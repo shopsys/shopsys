@@ -45,6 +45,10 @@ final class DummyProduct
     #[ORM\JoinColumn(nullable: false)]
     public DummyCurrency $secondaryCurrency;
 
+    #[ORM\ManyToOne(targetEntity: DummyCurrency::class)]
+    #[ORM\JoinColumn(nullable: true)]
+    public ?DummyCurrency $purchaseCurrency = null;
+
     #[ORM\ManyToOne(targetEntity: DummyWarehouse::class)]
     #[ORM\JoinColumn(nullable: false)]
     public ?DummyWarehouse $warehouse = null;

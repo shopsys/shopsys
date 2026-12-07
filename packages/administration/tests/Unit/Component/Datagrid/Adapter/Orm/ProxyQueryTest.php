@@ -366,7 +366,7 @@ final class ProxyQueryTest extends TestCase
         $proxyQuery = new ProxyQuery(DummyProduct::class, $entityManager, $pathWalker, self::LOCALE);
 
         $this->assertEquals(
-            new PathDescription('rating', PathCardinalityEnum::TO_ONE, PathValueTypeEnum::DECIMAL, null, new IntegerRange(-32768, 32767)),
+            new PathDescription('rating', PathCardinalityEnum::TO_ONE, PathValueTypeEnum::DECIMAL, null, new IntegerRange(-32768, 32767), false),
             $proxyQuery->resolvePath('rating')->description,
         );
         $this->assertSame(PathValueTypeEnum::STRING, $proxyQuery->resolvePath('name')->description->valueType);

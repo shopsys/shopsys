@@ -243,13 +243,15 @@ abstract class AbstractFilter implements FilterInterface
 
         $this->assertApplicable();
 
-        $this->resolvedOperators = array_values(array_filter(
-            $this->operators ?? $this->getDefaultOperators(),
-            $this->isOperatorApplicable(...),
-        ));
+        $operators = $this->operators ?? $this->getDefaultOperators();
+        $this->resolvedOperators = array_values(array_filter($operators, $this->isOperatorApplicable(...)));
 
         if ($this->resolvedOperators === []) {
-            throw InvalidDatagridDeclarationException::filterNotApplicable($this->getName(), sprintf('none of its operations is applicable to the path "%s".', $this->path));
+            throw InvalidDatagridDeclarationException::filterNotApplicable($this->getName(), sprintf(
+                'none of its operations "%s" is applicable to the path "%s".',
+                implode('", "', $operators),
+                $this->path,
+            ));
         }
     }
 
@@ -283,10 +285,26 @@ abstract class AbstractFilter implements FilterInterface
         ));
     }
 
+    /**
+     * An operation is offered on the path when:
+     *
+     * - it gives no wrong answer there (see `ExpressionOperatorEnum::findReasonOfInapplicability()`);
+     * - it tells the records apart — a null test over a value every record has would list no record ("is not filled")
+     *   or every record ("is filled").
+     *
+     * A path the adapter does not describe keeps every operation.
+     */
     protected function isOperatorApplicable(string $operator): bool
     {
-        return $this->pathDescription === null
-            || $this->getEnvironment()->expressionOperatorEnum->findReasonOfInapplicability($operator, $this->pathDescription) === null;
+        if ($this->pathDescription === null) {
+            return true;
+        }
+
+        if ($this->pathDescription->isNullable === false && in_array($operator, [ExpressionOperatorEnum::IS_NULL, ExpressionOperatorEnum::IS_NOT_NULL], true)) {
+            return false;
+        }
+
+        return $this->getEnvironment()->expressionOperatorEnum->findReasonOfInapplicability($operator, $this->pathDescription) === null;
     }
 
     /**

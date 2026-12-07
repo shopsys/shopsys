@@ -13,8 +13,11 @@ use Doctrine\DBAL\Types\TextType;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Mapping\AssociationMapping;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Mapping\InverseSideMapping;
+use Doctrine\ORM\Mapping\JoinColumnMapping;
+use Doctrine\ORM\Mapping\ToOneOwningSideMapping;
 use LogicException;
 use Override;
 use Shopsys\AdministrationBundle\Component\Datagrid\Exception\PathNotFoundException;
@@ -28,7 +31,10 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathValueTypeEnum;
  *
  * - a field of the entity shadows a translated field of the same name;
  * - the explicit `translations` segment reaches the translated field — `translations.name`;
- * - the identifier of an owning to-one association is read without a join — `currency.id`.
+ * - the identifier of an owning to-one association is read without a join — `currency.id`;
+ * - the value is nullable unless every segment of the path holds one — `customerUser.email` is nullable for a nullable
+ *   `customerUser`, although every customer has an e-mail;
+ * - a translated field is nullable, an entity may have no translation in the locale of the administration.
  */
 final class PathWalker implements PathWalkerInterface
 {
@@ -63,14 +69,14 @@ final class PathWalker implements PathWalkerInterface
             $isLast = $index === $lastIndex;
 
             if ($field === self::TRANSLATIONS_ASSOCIATION && !$isLast && $classMetadata->hasAssociation($field)) {
-                $steps[] = new PathStep(PathStepKind::TRANSLATIONS, $field, $partPath, null);
+                $steps[] = new PathStep(PathStepKind::TRANSLATIONS, $field, $partPath, null, isNullable: true);
                 $classMetadata = $this->getTargetClassMetadata($classMetadata, $field);
 
                 continue;
             }
 
             if ($isLast && $classMetadata->hasField($field)) {
-                $steps[] = new PathStep(PathStepKind::FIELD, $field, $partPath, $classMetadata->getTypeOfField($field));
+                $steps[] = new PathStep(PathStepKind::FIELD, $field, $partPath, $classMetadata->getTypeOfField($field), isNullable: $classMetadata->isNullable($field));
 
                 return $this->finish($path, $steps);
             }
@@ -79,7 +85,7 @@ final class PathWalker implements PathWalkerInterface
                 $translationClassMetadata = $this->getTranslationClassMetadata($classMetadata);
 
                 if ($translationClassMetadata?->hasField($field) === true) {
-                    $steps[] = new PathStep(PathStepKind::TRANSLATED_FIELD, $field, $partPath, $translationClassMetadata->getTypeOfField($field));
+                    $steps[] = new PathStep(PathStepKind::TRANSLATED_FIELD, $field, $partPath, $translationClassMetadata->getTypeOfField($field), isNullable: true);
 
                     return $this->finish($path, $steps);
                 }
@@ -93,6 +99,7 @@ final class PathWalker implements PathWalkerInterface
             $isToMany = $associationMapping->isToMany();
             $targetClassMetadata = $this->getTargetClassMetadata($classMetadata, $field);
             $isOwningToOne = !$isToMany && $associationMapping->isOwningSide();
+            $isAssociationNullable = $this->isAssociationNullable($associationMapping);
 
             if ($isOwningToOne) {
                 $this->assertIdentifierIsNotComposite($path, $field, $classMetadata, $targetClassMetadata);
@@ -100,7 +107,7 @@ final class PathWalker implements PathWalkerInterface
 
             // only the owning side holds the column of the identifier, the inverse side of a one-to-one is joined
             if ($isOwningToOne && $index === $lastIndex - 1 && $this->isIdentifierField($targetClassMetadata, $parts[$lastIndex])) {
-                $steps[] = new PathStep(PathStepKind::IDENTITY, $field, $partPath, $targetClassMetadata->getTypeOfField($parts[$lastIndex]));
+                $steps[] = new PathStep(PathStepKind::IDENTITY, $field, $partPath, $targetClassMetadata->getTypeOfField($parts[$lastIndex]), isNullable: $isAssociationNullable);
 
                 return $this->finish($path, $steps);
             }
@@ -113,6 +120,7 @@ final class PathWalker implements PathWalkerInterface
                 $targetClassMetadata->getName(),
                 $associationMapping instanceof InverseSideMapping ? $associationMapping->mappedBy : null,
                 $isToMany,
+                $isAssociationNullable,
             );
             $classMetadata = $targetClassMetadata;
 
@@ -162,7 +170,19 @@ final class PathWalker implements PathWalkerInterface
             $lastStep->kind === PathStepKind::ASSOCIATION ? PathValueTypeEnum::ASSOCIATION : $this->toValueType($lastStep->fieldType),
             $lastStep->targetEntityClass,
             $this->getIntegerRange($lastStep->fieldType),
+            array_any($steps, static fn (PathStep $step): bool => $step->isNullable),
         ));
+    }
+
+    /**
+     * Only the owning side of a to-one association holds a column, so only its join columns that are not nullable
+     * guarantee the related row. A record may lack the related row of the inverse side of a one-to-one association,
+     * and a collection may be empty.
+     */
+    private function isAssociationNullable(AssociationMapping $associationMapping): bool
+    {
+        return $associationMapping instanceof ToOneOwningSideMapping === false
+            || array_any($associationMapping->joinColumns, static fn (JoinColumnMapping $joinColumn): bool => $joinColumn->nullable !== false);
     }
 
     /**

@@ -27,8 +27,8 @@ use Webmozart\Assert\Assert;
  *   a small table only (a status, a unit, a flag), products are filtered by `ProductFilter` and its picker.
  * - The entity class comes from the description of the path, or from `setEntityClass()` when the adapter does not
  *   describe its paths.
- * - A missing relation is tested by "is (not) filled" on a to-one association and by "has none / has some" on
- *   a collection.
+ * - A missing relation is tested by "is (not) filled" on a to-one association a record may lack and by "has none /
+ *   has some" on a collection.
  *
  * The offer does not depend on the domain of the list. For an entity that depends on the domain, limit the offer
  * by `setValueFormOptions(['query_builder' => ...])` or by overriding `createChoicesQueryBuilder()`. The limit
