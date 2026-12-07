@@ -105,9 +105,14 @@ The filters are offered in the alphabetical order of their labels in the languag
 | `EntityFilter` | an association | is one of, is none of, is (not) filled; has none / has some on a to-many path | related entities in a select, compared by their identifier |
 | `ProductFilter` | an association to a product | is, is not | a product picked in the product picker window |
 
-The operations of a filter are narrowed to those applicable to its path, so a text search is never offered on a number. `InvalidDatagridDeclarationException` is thrown when the state of the datagrid is created for a filter whose path does not exist, leads to another kind of value (a `NumericFilter` on money, an `EntityFilter` on a property) or keeps no operation. An adapter that cannot describe its paths takes the declaration as it is, see [Differences between the adapters](./narrowing.md#differences-between-the-adapters).
+The operations of a filter, those of `setOperators()` included, are narrowed to those applicable to its path:
 
-`TextFilter` takes an empty text for a value — "is (not) filled" tells only whether the text is missing. "Is" without a text lists the records with an empty text, "is not" without a text all the others, those without any text included. A text search without a text narrows nothing.
+- a text search is never offered on a number;
+- "is (not) filled" is never offered on a value every record has, where it would list no record or every record. The value may be missing on a nullable column, a translated field and a path through an association a record may lack, see [Describing a path](./narrowing.md#describing-a-path).
+
+`InvalidDatagridDeclarationException` is thrown when the state of the datagrid is created for a filter whose path does not exist, leads to another kind of value (a `NumericFilter` on money, an `EntityFilter` on a property) or keeps no operation. An adapter that cannot describe its paths takes the declaration as it is, see [Differences between the adapters](./narrowing.md#differences-between-the-adapters).
+
+`TextFilter` treats an empty text as a value — "is (not) filled" tells only whether the text is missing. "Is" without a text lists the records with an empty text, "is not" without a text all the others, those without any text included.
 
 `MoneyFilter` compares the amount regardless of the currency. Narrow a list with prices in several currencies to one of them first, by a domain for example.
 
@@ -120,7 +125,7 @@ Over a collection, "is not" and "is none of" negate the whole condition — "tag
 ## What the administrator sees
 
 - The form starts with one group holding one empty rule. Each group combines its rules by `AND` or `OR`, and the groups are combined by `AND` or `OR` as well.
-- A rule without a value narrows nothing, except "is" and "is not" of `TextFilter`, which compare with an empty text. A range with only one of its bounds filled is an error.
+- A rule without a value narrows nothing, except "is" and "is not" of `TextFilter`, see [The built-in filters](#the-built-in-filters). A range with only one of its bounds filled is an error.
 - The quick search and the filter share one card as tabs. Only one of them applies: the filter whenever a rule is composed, the quick search otherwise. Submitting one form drops the parameters of the other.
 - The domain control moves into a card beside them as a compact select.
 - An invalid filter narrows nothing and shows its errors, and the page answers 422. A filter is invalid when a value is malformed, an operation is not offered, or it has more than 10 groups or more than 10 rules in a group.
@@ -205,6 +210,7 @@ The methods of `AbstractFilter` a filter overrides:
 - `getOperatorLabel()` — how an operation reads; the label of `ExpressionOperatorEnum` otherwise.
 - `getValueFormType()` and `getDefaultValueFormOptions()` — the form type of the value and its options, for the arity of the operation (`ExpressionValueArityEnum::SINGLE`, `LIST`, or `RANGE` for one of the bounds). The default is a text input. The options of `setValueFormOptions()` are merged on top. `getEnvironment()` gives the time zone of the administration, `$this->pathDescription` describes the path (null when the adapter cannot describe it).
 - `getApplicableValueTypes()` — the kinds of value the filter works with; a declaration over any other is refused when the state of the datagrid is created. Override `assertApplicable()` for another requirement (`ProductFilter` requires a product) and `isOperatorApplicable()` for a single operation.
+- `normalizeValue()` — the submitted value in the shape the operation compares, null narrows nothing. `TextFilter` turns a missing text of "is" and "is not" into an empty one.
 - `createComparison()` — turns the operation and the value (a single value, a list, or `[from, to]` for a range) into a condition of the [condition tree](./narrowing.md#the-condition-tree). Returning null narrows nothing. What the vocabulary cannot express is a [`DqlCondition`](#a-condition-in-dql).
 
 Compare a range by one `between`, never by two comparisons of its bounds — over a collection each comparison is matched by a related row of its own.

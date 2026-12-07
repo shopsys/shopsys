@@ -234,6 +234,8 @@ search and the filter add their parts and their conditions are combined) and lis
   is refused when the datagrid is built; own type = extend `AbstractFilter`, see the Filters docs.
   A filter outranks the quick search: when filter rules are submitted, the search text is ignored.
   Over a collection "is not" / "is none of" negate the whole condition, a missing value is "not X".
+  "Is (not) filled" is not offered on a value every record has (a column that is not nullable through
+  required to-one associations), `setOperators()` included.
   `TextFilter` "is" / "is not" without a text compare with the empty text, a text search without a text
   narrows nothing.
 - a condition of the list itself goes to `configureQuery()` as a parameterized `andWhere()`, next
