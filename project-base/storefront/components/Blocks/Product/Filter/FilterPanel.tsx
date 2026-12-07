@@ -269,13 +269,10 @@ export const FilterPanel: FC<FilterPanelProps & FilterPanelLayoutProps> = ({
                     />
                 </div>
                 <div className="h-full overflow-y-scroll px-5">
-                    {shouldDisplayInStockFilter && <FilterGroupInStock inStockCount={filterOptions.inStock} />}
                     <div className="divide-y divide-border-less">
-                        {filterGroups
-                            .filter((group) => group.id !== 'availability')
-                            .map((group) => (
-                                <div key={group.id}>{group.content}</div>
-                            ))}
+                        {filterGroups.map((group) => (
+                            <div key={group.id}>{group.content}</div>
+                        ))}
                     </div>
                 </div>
                 {footer}
@@ -295,18 +292,12 @@ export const FilterPanel: FC<FilterPanelProps & FilterPanelLayoutProps> = ({
                     href="#product-list"
                     title={t('Skip filters', { ns: 'accessibility' })}
                 />
-                <h2 className="h5 rounded-t-md border-border-less border-b bg-background-more px-4 py-3">
-                    {t('Filters')}
-                </h2>
-                <div>
-                    {primaryGroups.find((group) => group.id === 'availability')?.content}
-                    <div className="divide-y divide-border-less">
-                        {primaryGroups
-                            .filter((group) => group.id !== 'availability')
-                            .map((group) => (
-                                <div key={group.id}>{group.content}</div>
-                            ))}
-                    </div>
+                {/* a plain heading of the sidebar, its rows start at the same edge and are separated by their own dividers */}
+                <h2 className="h5 pb-4">{t('Filters')}</h2>
+                <div className="divide-y divide-border-less">
+                    {primaryGroups.map((group) => (
+                        <div key={group.id}>{group.content}</div>
+                    ))}
                 </div>
                 {hasHiddenParameters && (
                     <Button
