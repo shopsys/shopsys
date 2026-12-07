@@ -16,6 +16,7 @@ final readonly class PathStep
      * @param string|null $fieldType Doctrine type of the value a terminal segment leads to
      * @param class-string|null $targetEntityClass The entity an association segment leads to
      * @param string|null $mappedBy The association of the target entity owning an association segment, null when the segment owns it
+     * @param bool $isNullable The segment may leave a record without a value — a nullable column, a related row the record may lack
      */
     public function __construct(
         public PathStepKind $kind,
@@ -25,6 +26,7 @@ final readonly class PathStep
         public ?string $targetEntityClass = null,
         public ?string $mappedBy = null,
         public bool $isToMany = false,
+        public bool $isNullable = true,
     ) {
     }
 }

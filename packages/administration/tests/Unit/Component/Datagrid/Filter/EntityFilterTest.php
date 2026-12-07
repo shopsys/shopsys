@@ -66,6 +66,17 @@ final class EntityFilterTest extends TestCase
         );
     }
 
+    public function testMissingRelationIsNotOfferedOverAssociationEveryRecordHas(): void
+    {
+        $filter = EntityFilter::new('author.publisher');
+
+        $filter->resolveFor($this->createEnvironment([
+            'author.publisher' => new PathDescription('author.publisher', PathCardinalityEnum::TO_ONE, PathValueTypeEnum::ASSOCIATION, TestEntity::class, isNullable: false),
+        ]));
+
+        $this->assertSame([ExpressionOperatorEnum::IN, ExpressionOperatorEnum::NOT_IN], $filter->getOperators());
+    }
+
     public function testEntityClassIsLearntFromTheAdapter(): void
     {
         $filter = $this->resolve(EntityFilter::new('author.publisher'));

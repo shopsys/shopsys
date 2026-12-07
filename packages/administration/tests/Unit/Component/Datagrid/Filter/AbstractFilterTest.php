@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Tests\AdministrationBundle\Unit\Component\Datagrid\Filter;
 
 use DateTimeZone;
+use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\AdapterInterface;
+use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\DatasourceRequest;
 use Shopsys\AdministrationBundle\Component\Datagrid\Condition\Condition;
 use Shopsys\AdministrationBundle\Component\Datagrid\Exception\InvalidDatagridDeclarationException;
 use Shopsys\AdministrationBundle\Component\Datagrid\Expression\ExpressionOperatorEnum;
@@ -143,16 +146,138 @@ final class AbstractFilterTest extends TestCase
         $this->assertEquals(new Range(min: -32768, max: 32767), $constraints[1]);
     }
 
-    public function testFilterWithNoApplicableOperationIsRefused(): void
+    /**
+     * @return iterable<string, array{\Shopsys\AdministrationBundle\Component\Datagrid\Filter\AbstractFilter, \Shopsys\AdministrationBundle\Component\Datagrid\Path\PathValueTypeEnum, string[]}>
+     */
+    public static function filterOverValueEveryRecordHasDataProvider(): iterable
     {
-        $filter = TextFilter::new('items.name')->setOperators([ExpressionOperatorEnum::IS_NULL]);
+        $comparisons = [
+            ExpressionOperatorEnum::EQUALS,
+            ExpressionOperatorEnum::NOT_EQUALS,
+            ExpressionOperatorEnum::GREATER_THAN,
+            ExpressionOperatorEnum::GREATER_THAN_OR_EQUAL,
+            ExpressionOperatorEnum::LESS_THAN,
+            ExpressionOperatorEnum::LESS_THAN_OR_EQUAL,
+            ExpressionOperatorEnum::BETWEEN,
+        ];
 
-        $this->expectException(InvalidDatagridDeclarationException::class);
-        $this->expectExceptionMessage('Filter "items_name" cannot be applied: none of its operations is applicable');
+        yield 'text filter' => [TextFilter::new('value'), PathValueTypeEnum::STRING, [
+            ExpressionOperatorEnum::CONTAINS,
+            ExpressionOperatorEnum::STARTS_WITH,
+            ExpressionOperatorEnum::ENDS_WITH,
+            ExpressionOperatorEnum::EQUALS,
+            ExpressionOperatorEnum::NOT_EQUALS,
+        ]];
+
+        yield 'numeric filter' => [NumericFilter::new('value'), PathValueTypeEnum::INTEGER, $comparisons];
+
+        yield 'money filter' => [MoneyFilter::new('value'), PathValueTypeEnum::MONEY, $comparisons];
+
+        yield 'date filter' => [DateFilter::new('value'), PathValueTypeEnum::DATETIME, [
+            ExpressionOperatorEnum::EQUALS,
+            ExpressionOperatorEnum::LESS_THAN,
+            ExpressionOperatorEnum::GREATER_THAN,
+            ExpressionOperatorEnum::BETWEEN,
+        ]];
+    }
+
+    /**
+     * "Is not filled" would list no record there and "is filled" every record.
+     *
+     * @param string[] $expectedOperators
+     */
+    #[DataProvider('filterOverValueEveryRecordHasDataProvider')]
+    public function testNullTestsAreNotOfferedOverValueEveryRecordHas(
+        AbstractFilter $filter,
+        PathValueTypeEnum $valueType,
+        array $expectedOperators,
+    ): void {
+        $filter->resolveFor($this->createEnvironment([
+            'value' => new PathDescription('value', PathCardinalityEnum::TO_ONE, $valueType, isNullable: false),
+        ]));
+
+        $this->assertSame($expectedOperators, $filter->getOperators());
+    }
+
+    public function testNullTestsAreOfferedOverValueThatMayBeMissing(): void
+    {
+        $filter = DateFilter::new('value');
 
         $filter->resolveFor($this->createEnvironment([
-            'items.name' => new PathDescription('items.name', PathCardinalityEnum::TO_MANY, PathValueTypeEnum::STRING),
+            'value' => new PathDescription('value', PathCardinalityEnum::TO_ONE, PathValueTypeEnum::DATETIME, isNullable: true),
         ]));
+
+        $this->assertContains(ExpressionOperatorEnum::IS_NULL, $filter->getOperators());
+        $this->assertContains(ExpressionOperatorEnum::IS_NOT_NULL, $filter->getOperators());
+    }
+
+    /**
+     * The declaration keeps its order, so the operation following the dropped null test is the one a rule starts with.
+     */
+    public function testDeclaredNullTestIsDroppedOverValueEveryRecordHas(): void
+    {
+        $filter = DateFilter::new('createdAt')->setOperators([ExpressionOperatorEnum::IS_NULL, ExpressionOperatorEnum::LESS_THAN, ExpressionOperatorEnum::EQUALS]);
+
+        $filter->resolveFor($this->createEnvironment([
+            'createdAt' => new PathDescription('createdAt', PathCardinalityEnum::TO_ONE, PathValueTypeEnum::DATETIME, isNullable: false),
+        ]));
+
+        $this->assertSame([ExpressionOperatorEnum::LESS_THAN, ExpressionOperatorEnum::EQUALS], $filter->getOperators());
+    }
+
+    /**
+     * An adapter that does not describe its paths does not tell whether a value may be missing.
+     */
+    public function testEveryOperationIsOfferedOverPathTheAdapterDoesNotDescribe(): void
+    {
+        $adapter = new class() implements AdapterInterface {
+            public function getDatasource(DatasourceRequest $request): DataSourceInterface
+            {
+                throw new LogicException('The filters never ask for the records.');
+            }
+        };
+        $filter = DateFilter::new('createdAt');
+
+        $filter->resolveFor(new FilterEnvironment($adapter, new ExpressionOperatorEnum(), new DateTimeZone('UTC')));
+
+        $this->assertSame([
+            ExpressionOperatorEnum::EQUALS,
+            ExpressionOperatorEnum::LESS_THAN,
+            ExpressionOperatorEnum::GREATER_THAN,
+            ExpressionOperatorEnum::BETWEEN,
+            ExpressionOperatorEnum::IS_NULL,
+            ExpressionOperatorEnum::IS_NOT_NULL,
+        ], $filter->getOperators());
+    }
+
+    /**
+     * @return iterable<string, array{\Shopsys\AdministrationBundle\Component\Datagrid\Filter\AbstractFilter, \Shopsys\AdministrationBundle\Component\Datagrid\Path\PathDescription, string}>
+     */
+    public static function filterWithNoApplicableOperationDataProvider(): iterable
+    {
+        yield 'null test over a collection' => [
+            TextFilter::new('items.name')->setOperators([ExpressionOperatorEnum::IS_NULL]),
+            new PathDescription('items.name', PathCardinalityEnum::TO_MANY, PathValueTypeEnum::STRING),
+            'Filter "items_name" cannot be applied: none of its operations "isNull" is applicable to the path "items.name"',
+        ];
+
+        yield 'null tests over a value every record has' => [
+            DateFilter::new('createdAt')->setOperators([ExpressionOperatorEnum::IS_NULL, ExpressionOperatorEnum::IS_NOT_NULL]),
+            new PathDescription('createdAt', PathCardinalityEnum::TO_ONE, PathValueTypeEnum::DATETIME, isNullable: false),
+            'Filter "createdAt" cannot be applied: none of its operations "isNull", "isNotNull" is applicable to the path "createdAt"',
+        ];
+    }
+
+    #[DataProvider('filterWithNoApplicableOperationDataProvider')]
+    public function testFilterWithNoApplicableOperationIsRefused(
+        AbstractFilter $filter,
+        PathDescription $pathDescription,
+        string $expectedMessage,
+    ): void {
+        $this->expectException(InvalidDatagridDeclarationException::class);
+        $this->expectExceptionMessage($expectedMessage);
+
+        $filter->resolveFor($this->createEnvironment([$pathDescription->path => $pathDescription]));
     }
 
     public function testFilterOverAnUnknownPathIsRefused(): void

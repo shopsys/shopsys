@@ -37,6 +37,20 @@ final class FilterSetResolverTest extends TestCase
         $this->assertSame('Name', $filters->get('name')->getLabel());
     }
 
+    public function testFilterPickedForFieldOffersNoNullTestOverValueEveryRecordHas(): void
+    {
+        $filters = DatagridStateFactoryFixture::createFilterSetResolver()->resolve($this->createAdapter([
+            'createdAt' => new PathDescription('createdAt', PathCardinalityEnum::TO_ONE, PathValueTypeEnum::DATETIME, isNullable: false),
+        ]), new FilterCollection()->add($this->createGuessedFilter('createdAt')));
+
+        $this->assertSame([
+            ExpressionOperatorEnum::EQUALS,
+            ExpressionOperatorEnum::LESS_THAN,
+            ExpressionOperatorEnum::GREATER_THAN,
+            ExpressionOperatorEnum::BETWEEN,
+        ], $filters->get('createdAt')->getOperators());
+    }
+
     /**
      * The labels are compared by the rules of the language of the administration — in Czech "Č" sorts between
      * "C" and "D", where a comparison of bytes would put it last.

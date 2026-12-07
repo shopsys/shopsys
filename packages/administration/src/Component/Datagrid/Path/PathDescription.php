@@ -17,6 +17,7 @@ final readonly class PathDescription
     /**
      * @param class-string|null $targetEntityClass The entity a path ending with an association leads to, null for a value
      * @param \Shopsys\AdministrationBundle\Component\Datagrid\Path\IntegerRange|null $integerRange The integers the adapter stores on the path, null for any other value or when the adapter sets no bound
+     * @param bool $isNullable False when every record has a value on the path, true when the value may be missing or the adapter does not know
      */
     public function __construct(
         public string $path,
@@ -24,6 +25,7 @@ final readonly class PathDescription
         public PathValueTypeEnum $valueType,
         public ?string $targetEntityClass = null,
         public ?IntegerRange $integerRange = null,
+        public bool $isNullable = true,
     ) {
     }
 
@@ -39,6 +41,6 @@ final readonly class PathDescription
 
     public function withValueType(PathValueTypeEnum $valueType): self
     {
-        return new self($this->path, $this->cardinality, $valueType, $this->targetEntityClass, $this->integerRange);
+        return new self($this->path, $this->cardinality, $valueType, $this->targetEntityClass, $this->integerRange, $this->isNullable);
     }
 }

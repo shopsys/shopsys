@@ -89,6 +89,20 @@ final class FilterQueryTest extends TestCase
         $this->assertSame('2026-05-15', $day->format('Y-m-d'));
     }
 
+    /**
+     * Every product has the moment of its creation, the moment of its update may be missing.
+     */
+    public function testNullTestsAreOfferedOnlyOverValueThatMayBeMissing(): void
+    {
+        $createdAtFilter = DateFilter::new('createdAt');
+        $createdAtFilter->resolveFor($this->createEnvironment());
+        $updatedAtFilter = DateFilter::new('updatedAt');
+        $updatedAtFilter->resolveFor($this->createEnvironment());
+
+        $this->assertNotContains(ExpressionOperatorEnum::IS_NULL, $createdAtFilter->getOperators());
+        $this->assertContains(ExpressionOperatorEnum::IS_NULL, $updatedAtFilter->getOperators());
+    }
+
     public function testIsWithoutTextComparesTheColumnWithEmptyText(): void
     {
         $queryBuilder = $this->createFilteredQuery(TextFilter::new('name'), ExpressionOperatorEnum::EQUALS, null);
