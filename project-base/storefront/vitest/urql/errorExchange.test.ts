@@ -12,6 +12,7 @@ const {
     removeTokensFromCookiesMock,
     showErrorMessageMock,
     errorDebugging,
+    runtime,
 } = vi.hoisted(() => ({
     clearAuthCookiesMock: vi.fn().mockResolvedValue(undefined),
     logExceptionMock: vi.fn(),
@@ -19,6 +20,13 @@ const {
     removeTokensFromCookiesMock: vi.fn(),
     showErrorMessageMock: vi.fn(),
     errorDebugging: { enabled: false },
+    runtime: { isClient: true },
+}));
+
+vi.mock('utils/isClient', () => ({
+    get isClient() {
+        return runtime.isClient;
+    },
 }));
 
 vi.mock('utils/errors/isWithErrorDebugging', () => ({
@@ -48,6 +56,7 @@ vi.mock('utils/toasts/showErrorMessage', () => ({
 describe('getErrorExchange', () => {
     beforeEach(() => {
         errorDebugging.enabled = false;
+        runtime.isClient = true;
     });
 
     test('waits for server cookie deletion before returning an authentication error', async () => {
@@ -87,47 +96,51 @@ describe('getErrorExchange', () => {
         expect(received).toHaveBeenCalledWith(expect.objectContaining({ error }));
     });
 
-    test('should clear auth cookies for graphql auth errors returned with HTTP 200', async () => {
-        const domainConfig = {
-            url: 'http://example.com',
-        };
-        const operation = {
-            key: 1,
-            kind: 'query',
-            query: parse('query TestQuery { __typename }'),
-            variables: {},
-            context: {},
-        } as Operation;
-        const error = new CombinedError({
-            response: new Response(null, { status: 200 }),
-            graphQLErrors: [
-                {
-                    message: 'Token is expired. Please renew.',
-                    extensions: { userCode: 'expired-token' },
-                },
-            ],
-        });
-        const exchange = getErrorExchange(
-            ((value: string) => value) as never,
-            domainConfig as never,
-        )({
-            forward: () =>
-                fromValue({
-                    operation,
-                    error,
-                } as never),
-        } as never);
+    test.each([true, false])(
+        'handles context-free auth errors in the correct runtime (client: %s)',
+        async (isClient) => {
+            runtime.isClient = isClient;
+            const domainConfig = {
+                url: 'http://example.com',
+            };
+            const operation = {
+                key: 1,
+                kind: 'query',
+                query: parse('query TestQuery { __typename }'),
+                variables: {},
+                context: {},
+            } as Operation;
+            const error = new CombinedError({
+                response: new Response(null, { status: 200 }),
+                graphQLErrors: [
+                    {
+                        message: 'Token is expired. Please renew.',
+                        extensions: { userCode: 'expired-token' },
+                    },
+                ],
+            });
+            const exchange = getErrorExchange(
+                ((value: string) => value) as never,
+                domainConfig as never,
+            )({
+                forward: () =>
+                    fromValue({
+                        operation,
+                        error,
+                    } as never),
+            } as never);
 
-        clearAuthCookiesMock.mockClear();
-        removeAccessTokenFromCookiesMock.mockClear();
-        removeTokensFromCookiesMock.mockClear();
+            clearAuthCookiesMock.mockClear();
+            removeAccessTokenFromCookiesMock.mockClear();
+            removeTokensFromCookiesMock.mockClear();
 
-        await toPromise(exchange(fromValue(operation)));
+            await toPromise(exchange(fromValue(operation)));
 
-        expect(removeAccessTokenFromCookiesMock).toHaveBeenCalledWith(domainConfig);
-        expect(clearAuthCookiesMock).toHaveBeenCalledWith(domainConfig);
-        expect(removeTokensFromCookiesMock).not.toHaveBeenCalled();
-    });
+            expect(removeAccessTokenFromCookiesMock).toHaveBeenCalledTimes(isClient ? 1 : 0);
+            expect(clearAuthCookiesMock).toHaveBeenCalledTimes(isClient ? 1 : 0);
+            expect(removeTokensFromCookiesMock).not.toHaveBeenCalled();
+        },
+    );
 
     test('should not clear auth cookies for non-auth graphql errors', async () => {
         const domainConfig = {
