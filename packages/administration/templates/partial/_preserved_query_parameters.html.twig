@@ -1,0 +1,7 @@
+{#
+Keeps query parameters of the current page when a GET search form is submitted, the browser would drop them otherwise.
+@var preservedQueryParameters: array<string, scalar>
+#}
+{% for name, value in preservedQueryParameters|default({}) %}
+    <input type="hidden" name="{{ name }}" value="{{ value }}">
+{% endfor %}

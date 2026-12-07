@@ -64,16 +64,23 @@ class ProductPickerController extends AdminBaseController
     #[RequireRole(SystemRole::ADMIN)]
     public function pickSingleAction(Request $request, string $jsInstanceId): Response
     {
+        $allowMainVariants = $request->query->getBoolean('allowMainVariants', true);
+        $allowVariants = $request->query->getBoolean('allowVariants', true);
+
         return $this->getPickerResponse(
             $request,
             [
                 'isMultiple' => false,
+                'preservedQueryParameters' => [
+                    'allowMainVariants' => (int)$allowMainVariants,
+                    'allowVariants' => (int)$allowVariants,
+                ],
             ],
             [
                 'isMultiple' => false,
                 'jsInstanceId' => $jsInstanceId,
-                'allowMainVariants' => $request->query->getBoolean('allowMainVariants', true),
-                'allowVariants' => $request->query->getBoolean('allowVariants', true),
+                'allowMainVariants' => $allowMainVariants,
+                'allowVariants' => $allowVariants,
             ],
         );
     }

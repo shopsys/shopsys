@@ -26,6 +26,7 @@
             <div class="tab-content">
                 <div class="tab-pane{{ not isAdvancedSearchFormSubmitted ? ' active show' }}" id="quick">
                     {{ form_start(quickSearchForm) }}
+                    {% include '@ShopsysAdministration/partial/_preserved_query_parameters.html.twig' %}
                     {% include '@ShopsysAdministration/partial/_quick_search_form.html.twig' with {
                         form_input: quickSearchForm.text,
                         form_submit: quickSearchForm.submit,
@@ -37,7 +38,7 @@
                 </div>
                 <div class="tab-pane{{ isAdvancedSearchFormSubmitted ? ' active show' }}" id="advanced">
                     {% include '@ShopsysAdministration/content/advancedSearch/advancedSearch.html.twig'
-                        with {advancedSearchForm: advancedSearchForm} %}
+                        with {advancedSearchForm: advancedSearchForm, preservedQueryParameters: preservedQueryParameters|default({})} %}
                 </div>
             </div>
         </div>
