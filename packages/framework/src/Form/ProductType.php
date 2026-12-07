@@ -42,8 +42,8 @@ final class ProductType extends AbstractType
         $resolver->setDefault('picker_url', function (Options $options): string {
             return $this->router->generate('admin_productpicker_picksingle', [
                 'jsInstanceId' => '__js_instance_id__',
-                'allowMainVariants' => $options['allow_main_variants'],
-                'allowVariants' => $options['allow_variants'],
+                'allowMainVariants' => (int)$options['allow_main_variants'],
+                'allowVariants' => (int)$options['allow_variants'],
             ]);
         });
 
