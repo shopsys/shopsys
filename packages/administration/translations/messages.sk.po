@@ -637,6 +637,9 @@ msgstr "Vytvoriť variant"
 msgid "Created"
 msgstr "Vytvorené"
 
+msgid "Created at"
+msgstr "Vytvorené"
+
 msgid "Created on"
 msgstr "Vytvorené v"
 
@@ -684,9 +687,6 @@ msgstr "Dashboard"
 
 msgid "Date"
 msgstr "Dátum"
-
-msgid "Date and time"
-msgstr "Dátum a čas"
 
 msgid "Date of creation"
 msgstr "Dátum vytvorenia"
@@ -2127,6 +2127,12 @@ msgstr "Recenzovaný produkt"
 
 msgid "Reviewer"
 msgstr "Recenzent"
+
+msgid "Reviewer first name"
+msgstr "Krstné meno recenzenta"
+
+msgid "Reviewer last name"
+msgstr "Priezvisko recenzenta"
 
 msgid "Reviewer name"
 msgstr "Meno recenzenta"

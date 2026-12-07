@@ -637,6 +637,9 @@ msgstr ""
 msgid "Created"
 msgstr ""
 
+msgid "Created at"
+msgstr ""
+
 msgid "Created on"
 msgstr ""
 
@@ -683,9 +686,6 @@ msgid "Dashboard"
 msgstr ""
 
 msgid "Date"
-msgstr ""
-
-msgid "Date and time"
 msgstr ""
 
 msgid "Date of creation"
@@ -2126,6 +2126,12 @@ msgid "Reviewed product"
 msgstr ""
 
 msgid "Reviewer"
+msgstr ""
+
+msgid "Reviewer first name"
+msgstr ""
+
+msgid "Reviewer last name"
 msgstr ""
 
 msgid "Reviewer name"
