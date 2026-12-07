@@ -14,6 +14,32 @@ use Tests\App\Test\Client;
 
 trait ProductReviewListTrait
 {
+    private const string FILTER_PARAMETER = 'ProductReview_filter';
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function composeFilter(string $filter, string $operator, mixed $value = null): array
+    {
+        return $this->composeRules([['filter' => $filter, 'operator' => $operator, 'value' => $value]]);
+    }
+
+    /**
+     * @param list<array{filter: string, operator: string, value: mixed}> $rules Combined by AND in one group
+     * @return array<string, mixed>
+     */
+    private function composeRules(array $rules): array
+    {
+        return [
+            self::FILTER_PARAMETER => [
+                'operator' => 'and',
+                'groups' => [
+                    ['operator' => 'and', 'rules' => $rules],
+                ],
+            ],
+        ];
+    }
+
     /**
      * @param array<string, mixed> $query
      */
