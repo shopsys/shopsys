@@ -45,7 +45,7 @@ const AdditionalServiceDescriptionButton: FC<AdditionalServiceDescriptionButtonP
             })}
             // above the stretched label of the service
             className="relative z-above align-middle"
-            size="compact"
+            size="xsmall"
             tid={TIDs.additional_services_info_button_ + tidPrefix + additionalService.catnum}
             title={tooltipLabel}
             tooltipLabel={tooltipLabel}

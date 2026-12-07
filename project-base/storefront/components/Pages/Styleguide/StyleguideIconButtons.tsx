@@ -11,7 +11,7 @@ import {
 } from './StyleguideElements';
 
 const ICON_BUTTON_SIZES = [
-    { size: 'compact', dimension: '24 px' },
+    { size: 'xsmall', dimension: '24 px' },
     { size: 'small', dimension: '32 px' },
     { size: 'medium', dimension: '40 px (default)' },
     { size: 'large', dimension: '48 px' },

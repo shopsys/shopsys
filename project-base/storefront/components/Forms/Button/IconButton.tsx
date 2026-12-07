@@ -10,7 +10,7 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
     iconClassName?: string;
     // circle: a standalone control over content; rounded: next to buttons; inset: inside a field
     shape?: 'circle' | 'rounded' | 'inset';
-    size?: 'compact' | 'small' | 'medium' | 'large';
+    size?: 'xsmall' | 'small' | 'medium' | 'large';
     tid?: string;
     tooltipLabel?: string;
     tooltipPlacement?: TooltipPlacement;
@@ -53,8 +53,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
                 <Icon
                     aria-hidden="true"
                     className={twMergeCustom(
-                        size === 'compact' && 'size-4',
-                        size !== 'compact' && 'size-6',
+                        size === 'xsmall' && 'size-4',
+                        size !== 'xsmall' && 'size-6',
                         iconClassName,
                     )}
                 />
@@ -82,7 +82,7 @@ const getIconButtonClassName = (
         shape === 'circle' && 'rounded-full',
         shape === 'rounded' && 'rounded-button',
         shape === 'inset' && 'rounded-detail',
-        size === 'compact' && 'size-6',
+        size === 'xsmall' && 'size-6',
         size === 'small' && 'size-8',
         size === 'medium' && 'size-10',
         size === 'large' && 'size-12',

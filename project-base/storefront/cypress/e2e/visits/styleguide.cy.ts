@@ -1,7 +1,7 @@
 import { initializePersistStoreInLocalStorageToDefaultValues } from 'support';
 import { TIDs } from 'tids';
 
-const ICON_BUTTON_SIZES = ['compact', 'small', 'medium', 'large'] as const;
+const ICON_BUTTON_SIZES = ['xsmall', 'small', 'medium', 'large'] as const;
 const TEXT_BUTTON_WRAPPERS = [
     TIDs.styleguide_button_,
     TIDs.styleguide_link_button_,
@@ -42,7 +42,7 @@ const VIEWPORT_SCALES = [
 ];
 const COARSE_POINTER_VIEWPORT_SCALES = [VIEWPORT_SCALES[0], VIEWPORT_SCALES[2]];
 const ICON_BUTTON_DIMENSIONS: Record<(typeof ICON_BUTTON_SIZES)[number], number> = {
-    compact: 24,
+    xsmall: 24,
     small: 32,
     medium: 40,
     large: 48,

@@ -24,7 +24,7 @@ export const ProductListItemGalleryControls: FC<ProductListItemGalleryControlsPr
             <MediaCarouselNavigationButton
                 className="pointer-events-auto"
                 direction="previous"
-                size="compact"
+                size="xsmall"
                 title={t('Previous')}
                 onClick={onPrevious}
                 onFocus={onPrepareGallery}
@@ -32,7 +32,7 @@ export const ProductListItemGalleryControls: FC<ProductListItemGalleryControlsPr
             <MediaCarouselNavigationButton
                 className="pointer-events-auto"
                 direction="next"
-                size="compact"
+                size="xsmall"
                 title={t('Next')}
                 onClick={onNext}
                 onFocus={onPrepareGallery}
