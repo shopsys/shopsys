@@ -4,6 +4,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+msgid "\"%name%\" already exists."
+msgstr ""
+
+msgid "\"%path%\" does not exist."
+msgstr ""
+
 msgid "\"Valid to\" must be greater than \"Valid from\""
 msgstr ""
 
@@ -1645,6 +1651,12 @@ msgstr ""
 msgid "Feed \"{{ feedName }}\" successfully generated."
 msgstr ""
 
+msgid "File \"%name%\" could not be uploaded."
+msgstr ""
+
+msgid "File \"%name%\" is too big."
+msgstr ""
+
 msgid "File <strong>{{ fileName }}</strong> deleted"
 msgstr ""
 
@@ -1658,6 +1670,9 @@ msgid "File is too big"
 msgstr ""
 
 msgid "File type not supported."
+msgstr ""
+
+msgid "File type of \"%name%\" is not allowed."
 msgstr ""
 
 msgid "File upload failed"
@@ -1724,6 +1739,12 @@ msgid "Flag <strong>{{ name }}</strong> deleted"
 msgstr ""
 
 msgid "Flags"
+msgstr ""
+
+msgid "Folder \"%name%\" already exists."
+msgstr ""
+
+msgid "Folder \"%name%\" cannot be moved into itself."
 msgstr ""
 
 msgid "Footer"
@@ -2215,6 +2236,9 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
+msgid "Name \"%name%\" is not valid. It must not be empty, start with a dot, contain a slash, a backslash or a control character, or be too long."
+msgstr ""
+
 msgid "Name %locale%"
 msgstr ""
 
@@ -2567,6 +2591,9 @@ msgid "Password has been successfully set."
 msgstr ""
 
 msgid "Password has to include <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"upper\">uppercase letters</span>, <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"lower\">lowercase letters</span>, <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"number\">numbers</span> and must be <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"length\">longer than 10 characters</span>."
+msgstr ""
+
+msgid "Path \"%path%\" is not valid."
 msgstr ""
 
 msgid "Payment <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"

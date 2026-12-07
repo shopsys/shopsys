@@ -13,6 +13,7 @@ use Shopsys\FrameworkBundle\Component\EntityLog\ParentResolver\EntityLogParentRe
 use Shopsys\FrameworkBundle\Component\Environment\EnvironmentType;
 use Shopsys\FrameworkBundle\Component\Grid\InlineEdit\GridInlineEditInterface;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\TransactionalMasterRequestConditionProviderInterface;
+use Shopsys\FrameworkBundle\Component\Media\MediaConfig;
 use Shopsys\FrameworkBundle\Component\PostDeploy\Task\PostDeployTaskConfig;
 use Shopsys\FrameworkBundle\Component\PostDeploy\Task\PostDeployTaskDescriptor;
 use Shopsys\FrameworkBundle\Component\PostDeploy\Task\PostDeployTaskRunEnum;
@@ -104,6 +105,7 @@ class ShopsysFrameworkExtension extends Extension implements PrependExtensionInt
         $this->setAdminContextPathPrefixes($config['admin_context_additional_path_prefixes'], $container);
         $this->setPostDeployTasksConfig($config['post_deploy']['tasks'], $container);
         $this->setProductReviewEnabledChecker($config['product']['reviews']['enabled_domain_ids'], $container);
+        $this->setMediaConfig($config['media']['allowed_mime_types'], $config['media']['max_upload_size'], $container);
     }
 
     protected function configureVarDumperTwigExtension(ContainerBuilder $container): void
@@ -180,6 +182,19 @@ class ShopsysFrameworkExtension extends Extension implements PrependExtensionInt
     {
         $container->getDefinition(ProductReviewEnabledChecker::class)
             ->setArgument('$enabledDomainIds', $enabledDomainIds);
+    }
+
+    /**
+     * @param string[] $allowedMimeTypes
+     */
+    protected function setMediaConfig(
+        array $allowedMimeTypes,
+        string $maxUploadSize,
+        ContainerBuilder $container,
+    ): void {
+        $container->getDefinition(MediaConfig::class)
+            ->setArgument('$allowedMimeTypes', $allowedMimeTypes)
+            ->setArgument('$maxUploadSize', $maxUploadSize);
     }
 
     /**
