@@ -17,8 +17,10 @@ export const ProductListItemGalleryControls: FC<ProductListItemGalleryControlsPr
     const { t } = useTranslation();
 
     return (
+        // shares the grid cell of the product image and is as high as the image, so the arrows sit on its middle
+        // whatever is above the image
         <div
-            className="pointer-events-none absolute top-10 right-2.5 left-2.5 z-above vl:flex hidden items-center justify-between opacity-0 transition-opacity duration-200 vl:group-focus-within:opacity-100 vl:group-hover:opacity-100 motion-reduce:transition-none"
+            className="pointer-events-none relative z-above col-start-1 row-start-1 -mx-2.5 vl:flex hidden items-center justify-between self-start opacity-0 transition-opacity duration-200 vl:group-focus-within:opacity-100 vl:group-hover:opacity-100 motion-reduce:transition-none"
             style={{ height: imageHeight }}
         >
             <MediaCarouselNavigationButton

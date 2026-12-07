@@ -58,8 +58,8 @@ const SkeletonModuleProductGridListItem: FC<SkeletonModuleProductGridListItemPro
 }) => (
     <div
         className={twMergeCustom(
-            'flex h-full w-full flex-col gap-2.5 rounded-card bg-skeleton-less px-2.5 py-5 sm:p-5',
-            size === 'large' && 'border border-transparent pt-4 pb-2.5 sm:pt-4 sm:pb-5',
+            'flex h-full w-full flex-col gap-2.5 rounded-card bg-skeleton-less p-2.5 sm:p-5',
+            size === 'large' && 'border border-transparent',
             size === 'medium' && 'pt-10 pb-2.5 sm:pt-10 sm:pb-5',
             isBasketPopup && 'border border-transparent',
         )}
