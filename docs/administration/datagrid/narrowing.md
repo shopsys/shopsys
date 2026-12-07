@@ -156,9 +156,15 @@ An order with items named X and Y matches the second condition only. What a filt
 
 ### Describing a path
 
-An adapter implementing `PathDescribingAdapterInterface` describes a path by `describePath($path)` without building a query: its cardinality (`PathCardinalityEnum`), the kind of value it leads to (`PathValueTypeEnum`, `GUID` and `MONEY` included), the entity an association leads to and the range of an integer column. The searchable fields and the filters use it to refuse a wrong declaration when the state of the datagrid is created. `OrmAdapter` implements it and reads an own Doctrine type extending a text type as text; `ArrayAdapter` has no schema to describe.
+An adapter implementing `PathDescribingAdapterInterface` describes a path by `describePath($path)` without building a query: its cardinality (`PathCardinalityEnum`), the kind of value it leads to (`PathValueTypeEnum`, `GUID` and `MONEY` included), the entity an association leads to, the range of an integer column and whether the value may be missing (`$isNullable`). The searchable fields and the filters use it to refuse a wrong declaration when the state of the datagrid is created. `OrmAdapter` implements it and reads an own Doctrine type extending a text type as text; `ArrayAdapter` has no schema to describe.
 
-`ExpressionOperatorEnum::findReasonOfInapplicability($operator, $pathDescription)` holds the rules and returns `null` for an operation that applies: a text operation on text only, `isNull` / `isNotNull` on a single value only, `isEmpty` / `isNotEmpty` on a collection only.
+`OrmAdapter` describes a value as nullable unless every segment of the path holds one:
+
+- a column is read from its mapping — `nullable: true` makes it nullable;
+- an owning to-one association on the path, its last segment included, is nullable unless its join column is `nullable: false` (always so in the identifier) — `customerUser.email` is nullable for a nullable `customerUser`, although every customer has an e-mail;
+- the inverse side of a one-to-one association, a collection and a translated field (an entity may have no translation in the locale of the administration) are always nullable.
+
+`ExpressionOperatorEnum::findReasonOfInapplicability($operator, $pathDescription)` holds the rules and returns `null` for an operation that applies: a text operation on text only, `isNull` / `isNotNull` on a single value only, `isEmpty` / `isNotEmpty` on a collection only. `isNull` over a value every record has gives no wrong answer, it lists no record — the filters only do not offer it, see [The built-in filters](./filters.md#the-built-in-filters).
 
 ### Beyond the vocabulary
 
@@ -169,6 +175,7 @@ A condition the operations cannot express is written in DQL by a filter of your 
 `ArrayAdapter` evaluates the same conditions over records in memory (`ExpressionMediaAgreementTest` in the project compares the two adapters on the same orders). It differs from the ORM adapter in these cases:
 
 - The rules of `findReasonOfInapplicability()` are not checked in advance — `isNull` over a collection passes, while the ORM adapter refuses it.
+- A filter offers "is (not) filled" on every value, the adapter does not tell which values every record has.
 - A value of a wrong kind fails only when the first record is compared, by `UnsupportedConditionException` — a text operation on a number, a date compared with a number, a boolean or a text that is no number compared with a number or money.
 - A value is compared by its PHP type, not by the type of its column. A number stored as text is compared as a number (the database compares text). A date column compared with a date and time is compared as a moment (the database drops the time).
 - Text is ordered byte by byte (`strcmp()`), the database orders it by its collation.
