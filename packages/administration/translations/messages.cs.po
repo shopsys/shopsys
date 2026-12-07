@@ -2023,6 +2023,12 @@ msgstr "Recenzovaný produkt"
 msgid "Reviewer"
 msgstr "Recenzent"
 
+msgid "Reviewer first name"
+msgstr "Křestní jméno recenzenta"
+
+msgid "Reviewer last name"
+msgstr "Příjmení recenzenta"
+
 msgid "Reviewer name"
 msgstr "Jméno recenzenta"
 

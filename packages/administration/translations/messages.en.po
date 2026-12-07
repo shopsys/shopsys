@@ -2023,6 +2023,12 @@ msgstr ""
 msgid "Reviewer"
 msgstr ""
 
+msgid "Reviewer first name"
+msgstr ""
+
+msgid "Reviewer last name"
+msgstr ""
+
 msgid "Reviewer name"
 msgstr ""
 
