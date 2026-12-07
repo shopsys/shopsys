@@ -28,6 +28,7 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Filter\Form\Data\FilterFormD
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\Form\Data\FilterRuleData;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\Form\DatagridFilterFormType;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\NumericFilter;
+use Shopsys\AdministrationBundle\Component\Datagrid\Filter\TextFilter;
 use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathDescription;
 use Shopsys\FrameworkBundle\Component\Grid\DataSourceInterface;
 use Symfony\Component\Form\FormInterface;
@@ -86,6 +87,14 @@ final class FilterQueryTest extends TestCase
         $day = $queryBuilder->getParameter('dgexpr_0')->getValue();
         $this->assertInstanceOf(DateTime::class, $day);
         $this->assertSame('2026-05-15', $day->format('Y-m-d'));
+    }
+
+    public function testIsWithoutTextComparesTheColumnWithEmptyText(): void
+    {
+        $queryBuilder = $this->createFilteredQuery(TextFilter::new('name'), ExpressionOperatorEnum::EQUALS, null);
+
+        $this->assertQuery('SELECT o.id AS id FROM ' . DummyProduct::class . ' o WHERE o.name = :dgexpr_0', $queryBuilder);
+        $this->assertSame('', $queryBuilder->getParameter('dgexpr_0')->getValue());
     }
 
     public function testYesOrNoIsBoundAsBoolean(): void

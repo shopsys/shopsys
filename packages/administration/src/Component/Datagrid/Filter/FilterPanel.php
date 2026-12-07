@@ -50,7 +50,8 @@ final readonly class FilterPanel implements DatagridSearchInterface
      *
      * - the rules of a group are combined by the operator of the group;
      * - the groups are combined by the operator of the form;
-     * - a rule without a filter or without a value is skipped;
+     * - a rule is skipped when it has no filter or its filter builds no condition from it (usually a rule without
+     *   a value);
      * - an invalid form narrows nothing, so it shows its errors instead of quietly listing more than
      *   the administrator asked for.
      */

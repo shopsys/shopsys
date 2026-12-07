@@ -141,6 +141,32 @@ class ExpressionMediaAgreementTest extends TransactionFunctionalTestCase
     }
 
     /**
+     * The database tells an empty text from a missing one the same way PHP does: `equals` with the empty text matches
+     * the order with the empty company name only, `notEquals` every other order, those without any company name
+     * included.
+     */
+    public function testEmptyTextIsComparedExactlyInBothBuilders(): void
+    {
+        $orderWithCompany = array_find(
+            $this->em->getRepository(Order::class)->findAll(),
+            static fn (Order $order): bool => $order->getCompanyName() !== null,
+        );
+        $this->assertNotNull($orderWithCompany, 'The demo data have to contain an order with a company name.');
+        $orderWithCompany->setCompanyInfo('', $orderWithCompany->getCompanyNumber(), $orderWithCompany->getCompanyTaxNumber());
+        $this->em->flush();
+        $orderRows = $this->getOrderRows();
+        $this->assertContains(null, array_column($orderRows, 'companyName'), 'The demo data have to contain an order without a company name.');
+
+        $equalsIds = $this->getIdsMatchedByQuery(Condition::equals('companyName', ''));
+        $notEqualsIds = $this->getIdsMatchedByQuery(Condition::notEquals('companyName', ''));
+
+        $this->assertSame([$orderWithCompany->getId()], $equalsIds);
+        $this->assertSame($equalsIds, $this->getIdsMatchedInMemory(Condition::equals('companyName', ''), $orderRows));
+        $this->assertCount(count($orderRows) - 1, $notEqualsIds);
+        $this->assertSame($notEqualsIds, $this->getIdsMatchedInMemory(Condition::notEquals('companyName', ''), $orderRows));
+    }
+
+    /**
      * @return int[]
      */
     private function getIdsMatchedByQuery(ConditionInterface $condition): array
