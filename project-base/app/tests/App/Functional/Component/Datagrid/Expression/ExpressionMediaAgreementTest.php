@@ -18,6 +18,9 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\ProxyQuery;
 use Shopsys\AdministrationBundle\Component\Datagrid\Condition\Condition;
 use Shopsys\AdministrationBundle\Component\Datagrid\Condition\ConditionInterface;
 use Shopsys\AdministrationBundle\Component\Datagrid\Expression\ExpressionOperatorEnum;
+use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathValueTypeEnum;
+use Shopsys\AdministrationBundle\Component\Datagrid\Search\QuickSearch;
+use Shopsys\AdministrationBundle\Component\Datagrid\Search\SearchedPath;
 use Shopsys\FrameworkBundle\Component\Money\Money;
 use Tests\App\Test\TransactionFunctionalTestCase;
 
@@ -117,6 +120,27 @@ class ExpressionMediaAgreementTest extends TransactionFunctionalTestCase
     }
 
     /**
+     * The quick search splits the text into words, each found in some of its paths — here the last name and the first
+     * name of the customer.
+     */
+    public function testQuickSearchOfWordsInSeveralPathsFindsTheSameOrdersInBothBuilders(): void
+    {
+        $orderRows = $this->getOrderRows();
+        $orderRow = array_first($orderRows);
+        $this->assertNotNull($orderRow, 'The demo data have to contain orders for the comparison to mean anything.');
+        $condition = (new QuickSearch('Order_search', $orderRow['lastName'] . ' ' . $orderRow['firstName'], [
+            new SearchedPath('lastName', 'Customer name', PathValueTypeEnum::STRING),
+            new SearchedPath('firstName', 'Customer name', PathValueTypeEnum::STRING),
+        ]))->createCondition();
+        $this->assertNotNull($condition);
+
+        $idsMatchedByQuery = $this->getIdsMatchedByQuery($condition);
+
+        $this->assertContains($orderRow['id'], $idsMatchedByQuery);
+        $this->assertSame($idsMatchedByQuery, $this->getIdsMatchedInMemory($condition, $orderRows));
+    }
+
+    /**
      * @return int[]
      */
     private function getIdsMatchedByQuery(ConditionInterface $condition): array
@@ -167,6 +191,8 @@ class ExpressionMediaAgreementTest extends TransactionFunctionalTestCase
                 'id' => $order->getId(),
                 'number' => $order->getNumber(),
                 'email' => $order->getEmail(),
+                'lastName' => $order->getLastName(),
+                'firstName' => $order->getFirstName(),
                 'city' => $order->getCity(),
                 'companyName' => $order->getCompanyName(),
                 'createdAt' => $order->getCreatedAt(),

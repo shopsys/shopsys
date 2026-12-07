@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Functional\Component\Datagrid;
 
+use App\DataFixtures\Demo\ProductReviewDataFixture;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Model\ProductReview\ProductReview;
 use Tests\App\Test\TransactionFunctionalTestCase;
@@ -24,6 +25,24 @@ class QuickSearchListTest extends TransactionFunctionalTestCase
 
         $this->assertGreaterThan(0, $foundRows->count());
         $this->assertLessThan($allRows->count(), $foundRows->count());
+    }
+
+    /**
+     * The reviewer column shows the last name and the first name, which are two searched paths.
+     */
+    public function testReviewIsFoundByTheNameOfReviewerAsTheListShowsIt(): void
+    {
+        $client = $this->createLoggedInClient();
+        $review = $this->getReferenceForDomain(ProductReviewDataFixture::PRODUCT_REVIEW_PENDING_GUEST, Domain::FIRST_DOMAIN_ID, ProductReview::class);
+        $reviewerName = $review->getLastName() . ' ' . $review->getFirstName();
+
+        $foundRows = $this->listRows($client, [self::SEARCH_PARAMETER => ['text' => $reviewerName]]);
+
+        $this->assertCount(1, $foundRows->filter(sprintf('a[href="%s"]', $this->generateEditPath($client, $review))));
+
+        foreach ($foundRows as $foundRow) {
+            $this->assertStringContainsString($reviewerName, $foundRow->textContent);
+        }
     }
 
     public function testSearchedTextStaysInTheInput(): void

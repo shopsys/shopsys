@@ -32,10 +32,29 @@ final class QuickSearchTest extends TestCase
 
         $this->assertTrue($quickSearch->isActive());
         $this->assertEquals(
-            Condition::orX(
+            Condition::andX(Condition::orX(
                 Condition::contains('name', 'hrnek'),
                 Condition::contains('catnum', 'hrnek'),
                 Condition::contains('brand.name', 'hrnek'),
+            )),
+            $quickSearch->createCondition(),
+        );
+    }
+
+    /**
+     * The list shows the last name and the first name of a reviewer in one column, while they are two searched paths.
+     */
+    public function testEveryWordHasToBeFoundInSomePath(): void
+    {
+        $quickSearch = new QuickSearch('ProductReview_search', 'Kalenkov  Nina', [
+            $this->createTextPath('lastName', 'Reviewer name'),
+            $this->createTextPath('firstName', 'Reviewer name'),
+        ]);
+
+        $this->assertEquals(
+            Condition::andX(
+                Condition::orX(Condition::contains('lastName', 'Kalenkov'), Condition::contains('firstName', 'Kalenkov')),
+                Condition::orX(Condition::contains('lastName', 'Nina'), Condition::contains('firstName', 'Nina')),
             ),
             $quickSearch->createCondition(),
         );
@@ -52,7 +71,7 @@ final class QuickSearchTest extends TestCase
         ]);
 
         $this->assertEquals(
-            Condition::orX(Condition::contains('name', 'urn:uuid:' . strtoupper(self::UUID)), Condition::equals('uuid', self::UUID)),
+            Condition::andX(Condition::orX(Condition::contains('name', 'urn:uuid:' . strtoupper(self::UUID)), Condition::equals('uuid', self::UUID))),
             $quickSearch->createCondition(),
         );
     }
@@ -67,14 +86,14 @@ final class QuickSearchTest extends TestCase
             $this->createUuidPath(),
         ]);
 
-        $this->assertEquals(Condition::orX(Condition::contains('name', substr(self::UUID, 0, 8))), $quickSearch->createCondition());
+        $this->assertEquals(Condition::andX(Condition::orX(Condition::contains('name', substr(self::UUID, 0, 8)))), $quickSearch->createCondition());
     }
 
     public function testNothingIsFoundWhenNoPathIsLeft(): void
     {
         $quickSearch = new QuickSearch('Product_search', 'hrnek', [$this->createUuidPath()]);
 
-        $this->assertEquals(Condition::orX(), $quickSearch->createCondition());
+        $this->assertEquals(Condition::andX(Condition::orX()), $quickSearch->createCondition());
     }
 
     public function testEveryLabelIsListedOnce(): void

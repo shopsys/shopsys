@@ -325,7 +325,7 @@ class DatagridTest extends TestCase
 
         $datagrid->createView(DatagridStateFactoryFixture::createState($datagrid, DatagridStateFactoryFixture::createRequest(['text' => 'hrnek'])));
 
-        $this->assertEquals(Condition::orX(Condition::contains('name', 'hrnek')), $this->adapter->getLastRequest()->condition);
+        $this->assertEquals(Condition::andX(Condition::orX(Condition::contains('name', 'hrnek'))), $this->adapter->getLastRequest()->condition);
     }
 
     /**

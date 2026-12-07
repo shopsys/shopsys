@@ -82,7 +82,7 @@ final class DatagridStateFactoryTest extends TestCase
 
         $this->assertTrue($state->isNarrowedByAdministrator());
         $this->assertEquals(
-            Condition::andX($scope->createCondition(), Condition::orX(Condition::contains('name', 'hrnek'))),
+            Condition::andX($scope->createCondition(), Condition::andX(Condition::orX(Condition::contains('name', 'hrnek')))),
             $state->condition,
         );
     }
@@ -129,7 +129,7 @@ final class DatagridStateFactoryTest extends TestCase
         );
 
         $this->assertFalse($state->get(FilterPanel::class)?->isActive());
-        $this->assertEquals(Condition::orX(Condition::contains('name', 'talíř')), $state->condition);
+        $this->assertEquals(Condition::andX(Condition::orX(Condition::contains('name', 'talíř'))), $state->condition);
     }
 
     /**
