@@ -6,6 +6,7 @@ namespace Tests\App\Functional\Component\Datagrid;
 
 use App\DataFixtures\Demo\AdministratorDataFixture;
 use Override;
+use PHPUnit\Framework\Attributes\Group;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\DatasourceRequest;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\OrmAdapterFactory;
 use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlConfig;
@@ -71,6 +72,7 @@ class DomainControlNarrowingTest extends TransactionFunctionalTestCase
         parent::tearDown();
     }
 
+    #[Group('multidomain')]
     public function testDomainSelectedInSessionNarrowsTheListing(): void
     {
         $this->adminDomainFilterTabsFacade->setSelectedDomainId(self::FILTER_NAMESPACE, self::SECOND_DOMAIN_ID);
@@ -88,6 +90,7 @@ class DomainControlNarrowingTest extends TransactionFunctionalTestCase
     /**
      * The domain selected in the session lies outside the restriction, so the selection is cleared.
      */
+    #[Group('multidomain')]
     public function testListingRestrictedToDomainsNeverListsAnotherOne(): void
     {
         $this->adminDomainFilterTabsFacade->setSelectedDomainId(self::FILTER_NAMESPACE, self::SECOND_DOMAIN_ID);
@@ -102,6 +105,7 @@ class DomainControlNarrowingTest extends TransactionFunctionalTestCase
         $this->assertSame([self::FIRST_DOMAIN_ID], array_unique($this->getDomainIdsOfListedSubscribersOf($domainControlScope)));
     }
 
+    #[Group('multidomain')]
     public function testListingWithoutDomainControlCoversEveryDomain(): void
     {
         $adapter = $this->ormAdapterFactory->create(NewsletterSubscriber::class);
