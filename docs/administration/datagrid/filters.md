@@ -127,7 +127,7 @@ A datagrid outside the CRUD controller renders the filter by the same component,
 
 ## The advanced search of the older lists
 
-The older lists of orders, products, customers and complaints keep their advanced search (`Shopsys\FrameworkBundle\Model\AdvancedSearch`). The filters described here serve the lists built on the datagrid, such as the lists of CRUD controllers. The quick search of a datagrid takes the text literally, while the quick search of the older lists reads `*` and `?` as wildcards.
+The older lists of orders, products, customers and complaints keep their advanced search (`Shopsys\FrameworkBundle\Model\AdvancedSearch`). The filters described here serve the lists built on the datagrid, such as the lists of CRUD controllers. The quick search of a datagrid looks for every word of the text on its own and takes it literally, while the quick search of the older lists looks for the whole text and reads `*` and `?` as wildcards.
 
 ## Writing your own filter
 

@@ -34,7 +34,7 @@ Any other condition of the list belongs to [`configureQuery()`](../crud-controll
 
 ## Quick search
 
-Declare a field `searchable`. The datagrid renders a text input above the records and lists the records in which any searchable field contains the typed text, ignoring case and diacritics. The text is taken literally and travels in the URL, so a link to the searched list can be shared.
+Declare a field `searchable`. The datagrid renders a text input above the records and lists the records in which every word of the typed text is contained in some searchable field, ignoring case and diacritics. The text is taken literally and travels in the URL, so a link to the searched list can be shared.
 
 ```php
 use Shopsys\AdministrationBundle\Component\Datagrid\Search\Searchable;
@@ -51,7 +51,8 @@ $datagrid
 
 - `'searchable' => true` searches in every property of the field. Each of them has to lead to text or to a UUID, otherwise `InvalidDatagridDeclarationException` is thrown when the state of the datagrid is created.
 - `new Searchable(paths: [...], label: ...)` searches in the listed properties of the field only and names the field in the placeholder "Search in: …" of the input.
-- A UUID (a Doctrine `guid` column) is matched for equality, and only when the typed text is a valid UUID.
+- The text is split into words at whitespace, and each word may be found in another property — "Novák Jan" and "Jan Novák" both find Jan Novák in the `customer` field above.
+- A UUID (a Doctrine `guid` column) is matched for equality, and only by a word that is a valid UUID.
 - A virtual field, a number, a date or money cannot be searched — offer a [filter](./filters.md) of it instead.
 
 `ProductReviewController::configureDatagrid()` shows all of it on a shipped list.

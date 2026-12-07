@@ -214,10 +214,11 @@ search and the filter add their parts and their conditions are combined) and lis
 
 **Narrowing the list** — pick by who drives the condition:
 
-- `'searchable' => true` on a field — the administrator types a text, it is looked for in
-  every searchable field (diacritics-insensitive). Only paths leading to text or a UUID (a UUID
-  is matched exactly, only when the typed text is a valid UUID); a combined field with other
-  properties needs `new Searchable(paths: [...])`. Money, numbers and dates are filtered, not searched.
+- `'searchable' => true` on a field — the administrator types a text, every word of it has to be
+  found in some searchable path, each word possibly in another one (diacritics-insensitive). Only
+  paths leading to text or a UUID (a UUID is matched exactly, only by a word that is a valid UUID);
+  a combined field with other properties needs `new Searchable(paths: [...])`. Money, numbers and
+  dates are filtered, not searched.
 - `'filterable' => true` on a field — the datagrid picks the filter by the value of the path
   (text, number, money, date, boolean, product; another entity, combined and virtual fields have
   none — declare an `EntityFilter` for a small table, its select loads every related entity).
