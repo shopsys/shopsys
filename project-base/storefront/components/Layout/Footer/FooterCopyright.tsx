@@ -5,7 +5,7 @@ import { getCouldNotFindUserConsentPolicyArticleUrl } from 'components/Blocks/Us
 import { Button } from 'components/Forms/Button/Button';
 import { FooterContainer } from 'components/Layout/Footer/FooterContainer';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
-import { FOOTER_THEME } from 'config/theme';
+import { FOOTER_THEME, Theme } from 'config/theme';
 import { TIDs } from 'cypress/tids';
 import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -14,7 +14,12 @@ import { twMergeCustom } from 'utils/twMerge';
 import logo from '/public/images/shopsys-logo.svg';
 import invertedLogo from '/public/images/shopsys-logo-inverted.svg';
 
-export const FooterCopyright: FC = () => {
+type FooterCopyrightProps = {
+    // the styleguide previews the footer in both themes; the site uses the configured one
+    theme?: Theme;
+};
+
+export const FooterCopyright: FC<FooterCopyrightProps> = ({ theme = FOOTER_THEME }) => {
     const { t } = useTranslation();
     const { url } = useDomainConfig();
     const [settingsResponse] = useSettingsQuery();
@@ -46,7 +51,7 @@ export const FooterCopyright: FC = () => {
                         tabIndex={0}
                         target="_blank"
                     >
-                        <Image alt="" height="24" src={FOOTER_THEME === 'dark' ? invertedLogo : logo} />
+                        <Image alt="" height="24" src={theme === 'dark' ? invertedLogo : logo} />
                     </a>
                 </div>
 
@@ -68,7 +73,7 @@ export const FooterCopyright: FC = () => {
                 <Button
                     aria-label={t('Go to top of the page', { ns: 'accessibility' })}
                     className="vl:hidden w-auto"
-                    variant={FOOTER_THEME === 'dark' ? 'inverted' : 'ghost'}
+                    variant={theme === 'dark' ? 'inverted' : 'ghost'}
                     onClick={handleBackToTop}
                 >
                     {t('Back to top')}

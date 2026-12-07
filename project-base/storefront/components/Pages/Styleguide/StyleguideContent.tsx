@@ -9,6 +9,7 @@ import { StyleguideCheckboxes } from './StyleguideCheckboxes';
 import { StyleguideColors } from './StyleguideColors';
 import { StyleguideCode, StyleguideSection } from './StyleguideElements';
 import { StyleguideForms } from './StyleguideForms';
+import { StyleguideHeaderFooterThemes } from './StyleguideHeaderFooterThemes';
 import { StyleguideIconButtons } from './StyleguideIconButtons';
 import { StyleguideIcons } from './StyleguideIcons.generated';
 import { StyleguideInfobox } from './StyleguideInfobox';
@@ -33,6 +34,7 @@ const STYLEGUIDE_GROUPS = [
     'Forms',
     'Feedback and overlays',
     'Data display',
+    'Layout',
     'Development',
 ] as const;
 
@@ -187,6 +189,20 @@ const getStyleguideSections = (
         title: 'Tables',
         description: 'Table cells with alignment and wrapping options, and a key and value table.',
         content: <StyleguideTables />,
+    },
+    {
+        id: 'header-footer-themes',
+        group: 'Layout',
+        title: 'Header and footer themes',
+        description: (
+            <>
+                The header and the footer each have a dark and a light theme. Pick them in{' '}
+                <StyleguideCode>config/theme.ts</StyleguideCode> and tune the colors with the{' '}
+                <StyleguideCode>--color-header-*</StyleguideCode> and <StyleguideCode>--color-footer-*</StyleguideCode>{' '}
+                variables in <StyleguideCode>styles/theme.css</StyleguideCode>.
+            </>
+        ),
+        content: <StyleguideHeaderFooterThemes />,
     },
     {
         id: 'not-implemented-yet',
