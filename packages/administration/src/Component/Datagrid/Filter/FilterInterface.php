@@ -70,7 +70,7 @@ interface FilterInterface
     public function resolveFor(FilterEnvironment $environment): void;
 
     /**
-     * The condition of one submitted rule, null when the rule narrows nothing (no value given).
+     * The condition of one submitted rule, null when the rule narrows nothing (usually when it has no value).
      */
     public function buildCondition(FilterRuleData $rule): ?ConditionInterface;
 }
