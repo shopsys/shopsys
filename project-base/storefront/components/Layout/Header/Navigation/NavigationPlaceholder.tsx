@@ -12,14 +12,15 @@ const SKELETON_COUNT = 5;
 
 type NavigationPlaceholderProps = {
     navigation?: NavigationProps['navigation'];
+    id?: string;
 };
 
-export const NavigationPlaceholder: FC<NavigationPlaceholderProps> = ({ navigation }) => {
+export const NavigationPlaceholder: FC<NavigationPlaceholderProps> = ({ navigation, id = 'main-navigation' }) => {
     return (
         <nav
             aria-hidden={navigation?.length ? undefined : true}
             className="focus-visible:outline-hidden"
-            id="main-navigation"
+            id={id}
             tabIndex={-1}
         >
             <ul className="mask-[linear-gradient(to_right,black_calc(100%-32px),transparent_100%)] relative vl:flex hidden w-full overflow-hidden">
