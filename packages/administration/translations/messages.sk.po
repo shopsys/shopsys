@@ -619,6 +619,9 @@ msgstr "Vytvoriť variant"
 msgid "Created"
 msgstr "Vytvorené"
 
+msgid "Created at"
+msgstr "Vytvorené"
+
 msgid "Created on"
 msgstr "Vytvorené v"
 
@@ -666,9 +669,6 @@ msgstr "Dashboard"
 
 msgid "Date"
 msgstr "Dátum"
-
-msgid "Date and time"
-msgstr "Dátum a čas"
 
 msgid "Date of creation"
 msgstr "Dátum vytvorenia"

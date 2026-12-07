@@ -619,6 +619,9 @@ msgstr ""
 msgid "Created"
 msgstr ""
 
+msgid "Created at"
+msgstr ""
+
 msgid "Created on"
 msgstr ""
 
@@ -665,9 +668,6 @@ msgid "Dashboard"
 msgstr ""
 
 msgid "Date"
-msgstr ""
-
-msgid "Date and time"
 msgstr ""
 
 msgid "Date of creation"

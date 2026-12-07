@@ -619,6 +619,9 @@ msgstr "Vytvořit variantu"
 msgid "Created"
 msgstr "Vytvořena"
 
+msgid "Created at"
+msgstr "Vytvořeno dne"
+
 msgid "Created on"
 msgstr "Vytvořeno dne"
 
@@ -666,9 +669,6 @@ msgstr "Nástěnka"
 
 msgid "Date"
 msgstr "Datum"
-
-msgid "Date and time"
-msgstr "Datum a čas"
 
 msgid "Date of creation"
 msgstr "Datum vytvoření"
