@@ -185,8 +185,8 @@ final class DatagridFilterFormTypeTest extends TestCase
     }
 
     /**
-     * A range missing one of its bounds would narrow nothing, so it is an error; a range missing both is a rule
-     * without a value, which narrows nothing as any other.
+     * A range missing one of its bounds would narrow nothing, so it is an error of the range, shown at its rule; a range
+     * missing both is a rule without a value, which narrows nothing as any other.
      */
     public function testRangeMissingOneOfItsBoundsIsAnError(): void
     {
@@ -205,6 +205,7 @@ final class DatagridFilterFormTypeTest extends TestCase
         ]);
 
         $this->assertFalse($halfFilledForm->isValid());
+        $this->assertSame(['Fill in both bounds of the range.'], $this->getMessages($this->getRule($halfFilledForm)->get('value')));
         $this->assertTrue($emptyForm->isValid(), (string)$emptyForm->getErrors(true));
     }
 

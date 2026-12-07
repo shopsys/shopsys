@@ -36,6 +36,9 @@ final class FilterRangeType extends AbstractType
                 'entry_options' => [],
                 'label' => false,
                 'constraints' => [new Callback(callback: $this->validateBothBoundsFilled(...))],
+                // a compound form passes its errors to its parent by default, here up to the whole filter; the error
+                // of a range stays at its rule instead, so that the administrator knows which of the rules to correct
+                'error_bubbling' => false,
             ])
             ->setAllowedTypes('entry_options', 'array');
     }
