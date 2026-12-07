@@ -43,7 +43,7 @@ const AdditionalServiceDescriptionButton: FC<AdditionalServiceDescriptionButtonP
                 serviceName: additionalService.name,
             })}
             className="align-middle"
-            size="compact"
+            size="xsmall"
             tid={TIDs.additional_services_info_button_ + tidPrefix + additionalService.catnum}
             title={tooltipLabel}
             tooltipLabel={tooltipLabel}

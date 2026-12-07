@@ -130,9 +130,9 @@ export const StyleguideButtons: FC = () => {
             <StyleguideSubSection className="flex flex-wrap items-center gap-3" title="Icon button sizes">
                 <IconButton
                     Icon={CloseIcon}
-                    size="compact"
-                    tid={`${TIDs.styleguide_icon_button_}compact`}
-                    title="Compact icon button"
+                    size="xsmall"
+                    tid={`${TIDs.styleguide_icon_button_}xsmall`}
+                    title="Extra small icon button"
                 />
                 <IconButton
                     Icon={CloseIcon}
