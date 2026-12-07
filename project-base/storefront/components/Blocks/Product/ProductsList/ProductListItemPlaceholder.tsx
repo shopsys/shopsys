@@ -104,7 +104,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
     return (
         <li
             className={twMergeCustom(
-                'group rounded-card border-background-more bg-background-more relative flex flex-col gap-2.5 border px-2.5 py-5 text-left transition select-none sm:px-5',
+                'group rounded-product-card border-background-more bg-background-more relative flex flex-col gap-2.5 border p-2.5 text-left transition select-none sm:p-5',
                 size === 'small' && 'p-5',
                 'hover:border-border-less hover:bg-background-default',
                 className,
