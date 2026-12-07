@@ -92,7 +92,7 @@ class ProductReviewController extends AbstractCrudController
     {
         $datagrid
             ->add('createdAt', [
-                'label' => t('Date and time'),
+                'label' => t('Created at'),
                 'filterable' => true,
             ])
             ->add('product', [
