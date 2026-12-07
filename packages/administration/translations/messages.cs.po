@@ -445,6 +445,9 @@ msgstr "Nastavení kontaktní stránky"
 msgid "Content Management"
 msgstr "Správa obsahu"
 
+msgid "Content media"
+msgstr "Obsahová média"
+
 msgid "Content-Security-Policy header"
 msgstr "Hlavička Content-Security-Policy"
 
@@ -1518,6 +1521,9 @@ msgstr "Nebyly nalezeny žádné e-mailové šablony. Nejprve musíte nějaké v
 
 msgid "No email will be sent from this domain."
 msgstr "Z této domény nebude odeslán žádný e-mail."
+
+msgid "No file was uploaded."
+msgstr "Nebyl nahrán žádný soubor."
 
 msgid "No files found."
 msgstr "Žádné soubory nebyly nalezeny."

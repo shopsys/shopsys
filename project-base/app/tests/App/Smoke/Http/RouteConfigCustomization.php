@@ -316,6 +316,10 @@ class RouteConfigCustomization
                 $config->changeDefaultRequestDataSet('Demo data contain no mass generated promo code batch, so the download returns 404.')
                     ->setExpectedStatusCode(404);
             })
+            ->customizeByRouteName('admin_media_download', function (RouteConfig $config): void {
+                $config->changeDefaultRequestDataSet('Download without a file path returns 404.')
+                    ->setExpectedStatusCode(404);
+            })
             ->customizeByRouteName('admin_product_edit', function (RouteConfig $config): void {
                 $config->addExtraRequestDataSet('Edit product that is a main variant (ID 82).')
                     ->setParameter('id', 82);
