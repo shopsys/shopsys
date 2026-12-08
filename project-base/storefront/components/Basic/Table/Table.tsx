@@ -7,7 +7,7 @@ type TableProps = {
 };
 
 export const Table: FC<TableProps> = ({ head, children, className, tableClassName }) => (
-    <div className={twMergeCustom('overflow-x-auto', className)}>
+    <div className={twMergeCustom('overflow-x-auto rounded-card border border-border-less', className)}>
         <table className={twMergeCustom('w-full', tableClassName)}>
             {!!head && <thead>{head}</thead>}
             <tbody>{children}</tbody>
@@ -24,7 +24,12 @@ type CellProps = {
 };
 
 export const Row: FC = ({ children, className }) => (
-    <tr className={twMergeCustom('bg-table-bg-default text-text-default odd:bg-table-bg-contrast', className)}>
+    <tr
+        className={twMergeCustom(
+            'border-border-less border-b bg-table-bg-default text-text-default last:border-b-0',
+            className,
+        )}
+    >
         {children}
     </tr>
 );
@@ -37,8 +42,9 @@ export const Cell: FC<CellProps> = ({ align, isHead, isWithoutWrap, children, cl
             colSpan={colSpan}
             scope={isHead ? scope : undefined}
             className={twMergeCustom(
-                'px-2 py-4 text-sm',
+                'px-4 py-3 text-sm',
 
+                isHead && !align && 'text-left',
                 align === 'center' && 'text-center',
                 align === 'right' && 'text-right',
 
@@ -52,13 +58,17 @@ export const Cell: FC<CellProps> = ({ align, isHead, isWithoutWrap, children, cl
 };
 
 export const CellHead: FC<CellProps> = ({ className, children, ...props }) => (
-    <Cell isHead className={twMergeCustom(className, 'bg-table-bg-header text-table-bg-default')} {...props}>
+    <Cell
+        isHead
+        className={twMergeCustom('bg-table-head-bg py-2.5 font-semibold text-table-head-text text-xs', className)}
+        {...props}
+    >
         {children}
     </Cell>
 );
 
 export const CellMinor: FC<CellProps> = ({ className, children, ...props }) => (
-    <Cell className={className} {...props}>
+    <Cell className={twMergeCustom('text-text-less', className)} {...props}>
         {children}
     </Cell>
 );
