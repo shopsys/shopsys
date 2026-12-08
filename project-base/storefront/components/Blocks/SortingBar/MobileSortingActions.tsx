@@ -155,14 +155,7 @@ export const MobileFilterAction: FC<MobileFilterActionProps> = ({
 
             <span className="text-sm">{t('Filter')}</span>
 
-            {activeFilterCount > 0 && (
-                <CountBadge
-                    aria-hidden="true"
-                    className="absolute -top-0.5 -right-0.5 bg-background-warning text-text-default"
-                >
-                    {activeFilterCount}
-                </CountBadge>
-            )}
+            <CountBadge aria-hidden="true" className="absolute -top-0.5 -right-0.5" count={activeFilterCount} />
         </Button>
     );
 };

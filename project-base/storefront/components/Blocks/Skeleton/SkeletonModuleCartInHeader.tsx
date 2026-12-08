@@ -1,5 +1,4 @@
 import { CartIcon } from 'components/Basic/Icon/CartIcon';
-import { CartCount } from 'components/Layout/Header/Cart/CartCount';
 import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 
@@ -10,7 +9,6 @@ export const SkeletonModuleCartInHeader: FC = () => {
             <div className="vl:flex hidden h-11 min-w-37 cursor-pointer items-center justify-center gap-x-3 rounded-control border border-header-foreground px-3 text-header-foreground no-underline transition-all hover:no-underline group-hover:shadow-lg">
                 <span className="relative flex text-lg">
                     <CartIcon className="size-6" />
-                    <CartCount>0</CartCount>
                 </span>
                 <span className="hidden font-secondary font-semibold text-sm lg:block">{t('Empty')}</span>
             </div>
@@ -22,7 +20,6 @@ export const SkeletonModuleCartInHeader: FC = () => {
                     )}
                 >
                     <CartIcon className="size-6" />
-                    <CartCount>0</CartCount>
                 </div>
             </div>
         </div>

@@ -254,7 +254,6 @@
     --color-icon-default: var(--color-text-default);
     --color-icon-less: var(--color-text-less);
     --color-icon-accent: var(--color-text-accent);
-    --color-icon-accent-brand-less: var(--color-primary-400);
     --color-icon-accent-red: var(--color-red-500);
     --color-icon-disabled: var(--color-neutral-400);
     --color-icon-success: var(--color-text-success);
@@ -448,6 +447,13 @@
     --color-status-badge-text-success: var(--color-green-600);
     --color-status-badge-text-warning: var(--color-orange-800);
     --color-status-badge-text-error: var(--color-red-600);
+
+    --color-count-badge-bg: var(--color-background-warning);
+    --color-count-badge-text: var(--color-text-default);
+    --color-count-badge-bg-saved: var(--color-icon-accent-red);
+    --color-count-badge-text-saved: var(--color-text-inverted);
+    --color-count-badge-bg-accent: var(--color-icon-accent);
+    --color-count-badge-text-accent: var(--color-text-inverted);
 
     --color-skeleton-default: var(--color-neutral-200);
     --color-skeleton-less: var(--color-neutral-100);

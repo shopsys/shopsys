@@ -4,6 +4,8 @@ import { CartIcon } from 'components/Basic/Icon/CartIcon';
 import { CheckmarkRoundIcon } from 'components/Basic/Icon/CheckmarkRoundIcon';
 import { ClockIcon } from 'components/Basic/Icon/ClockIcon';
 import { CloseRoundIcon } from 'components/Basic/Icon/CloseRoundIcon';
+import { CompareIcon } from 'components/Basic/Icon/CompareIcon';
+import { FilterIcon } from 'components/Basic/Icon/FilterIcon';
 import { HeartIcon } from 'components/Basic/Icon/HeartIcon';
 import { InfoIcon } from 'components/Basic/Icon/InfoIcon';
 import { StatusBadge, StatusBadgeVariant } from 'components/Basic/StatusBadge/StatusBadge';
@@ -11,7 +13,6 @@ import { Tag } from 'components/Basic/Tag/Tag';
 import { ProductFlags } from 'components/Blocks/Product/ProductFlags';
 import { TypeSimpleFlagFragment } from 'graphql/requests/flags/fragments/SimpleFlagFragment.generated';
 import { ElementType, useState } from 'react';
-import { twJoin } from 'tailwind-merge';
 import {
     StyleguideCode,
     StyleguideMatrix,
@@ -123,90 +124,85 @@ export const StyleguideFlags: FC = () => (
     </>
 );
 
-type CountBadgePlacement = {
-    icon: ElementType;
-    className: string;
-    count: number;
-    label: string;
-    hint: string;
-};
-
-const COUNT_BADGE_PLACEMENTS: CountBadgePlacement[] = [
-    {
-        icon: HeartIcon,
-        className: 'bg-icon-accent-red text-text-inverted',
-        count: 3,
-        label: 'wishlist, comparison, mobile menu',
-        hint: 'bg-icon-accent-red text-text-inverted',
-    },
-    {
-        icon: CartIcon,
-        className: 'bg-background-warning text-text-default',
-        count: 12,
-        label: 'cart, active filters',
-        hint: 'bg-background-warning text-text-default',
-    },
-];
-
 const STATUS_TABS = [
     { label: 'All', count: 31 },
-    { label: 'Pending', count: 4 },
-    { label: 'Done', count: 27 },
+    { label: 'Pending', count: 0 },
+    { label: 'Done', count: 31 },
 ];
 
 const StyleguideCountBadgeTabs: FC = () => {
     const [activeTabLabel, setActiveTabLabel] = useState(STATUS_TABS[0].label);
 
-    return (
-        <div className="flex flex-wrap gap-2">
-            {STATUS_TABS.map(({ label, count }) => {
-                const isActive = label === activeTabLabel;
+    const renderStatusTab = ({ label, count }: (typeof STATUS_TABS)[number]) => {
+        const isActive = label === activeTabLabel;
 
-                return (
-                    <Tag
-                        key={label}
-                        ariaPressed={isActive}
-                        isActive={isActive}
-                        onClick={() => setActiveTabLabel(label)}
-                    >
-                        <span>{label}</span>
-                        <CountBadge
-                            className={
-                                isActive
-                                    ? 'bg-background-default text-text-accent'
-                                    : 'bg-fill-accent-less text-text-accent'
-                            }
-                        >
-                            {count}
-                        </CountBadge>
-                    </Tag>
-                );
-            })}
-        </div>
-    );
+        return (
+            <Tag key={label} ariaPressed={isActive} isActive={isActive} onClick={() => setActiveTabLabel(label)}>
+                <span>{label}</span>
+                <CountBadge count={count} isActive={isActive} variant="tag" />
+            </Tag>
+        );
+    };
+
+    return <div className="flex flex-wrap gap-2">{STATUS_TABS.map(renderStatusTab)}</div>;
 };
 
 export const StyleguideCountBadges: FC = () => (
     <>
         <StyleguidePreview className="flex flex-wrap items-end gap-10">
-            {COUNT_BADGE_PLACEMENTS.map(({ icon: Icon, className, count, label, hint }) => (
-                <StyleguideSpecimen key={label} hint={hint} label={label}>
+            <StyleguideSpecimen hint="cart, active filters" label='variant="default"'>
+                <span className="flex gap-4">
                     <span className="relative inline-flex p-2">
-                        <Icon aria-hidden="true" className="size-6" />
-                        <CountBadge className={twJoin('absolute top-0 -right-1', className)}>{count}</CountBadge>
+                        <CartIcon aria-hidden="true" className="size-6" />
+                        <CountBadge className="absolute top-0 -right-1" count={12} />
                     </span>
-                </StyleguideSpecimen>
-            ))}
+                    <span className="relative inline-flex p-2">
+                        <FilterIcon aria-hidden="true" className="size-6" />
+                        <CountBadge className="absolute top-0 -right-1" count={3} />
+                    </span>
+                </span>
+            </StyleguideSpecimen>
 
-            <StyleguideSpecimen hint="the current tab and the others" label="status tabs of orders and complaints">
+            <StyleguideSpecimen hint="wishlist, comparison" label='variant="saved"'>
+                <span className="flex gap-4">
+                    <span className="relative inline-flex p-2">
+                        <HeartIcon aria-hidden="true" className="size-6" />
+                        <CountBadge className="absolute top-0 -right-1" count={3} variant="saved" />
+                    </span>
+                    <span className="relative inline-flex p-2">
+                        <CompareIcon aria-hidden="true" className="size-6" />
+                        <CountBadge className="absolute top-0 -right-1" count={2} variant="saved" />
+                    </span>
+                </span>
+            </StyleguideSpecimen>
+
+            <StyleguideSpecimen hint="the quantity of a product, the stores of a map cluster" label='variant="accent"'>
+                <span className="relative inline-flex size-16 rounded-control bg-background-more">
+                    <CountBadge className="absolute -top-2 -right-2" count={2} variant="accent" />
+                </span>
+            </StyleguideSpecimen>
+
+            <StyleguideSpecimen hint="isActive on the current tag, zero is shown" label='variant="tag"'>
                 <StyleguideCountBadgeTabs />
+            </StyleguideSpecimen>
+
+            <StyleguideSpecimen hint="renders nothing on an icon" label="count={0}">
+                <span className="relative inline-flex p-2">
+                    <HeartIcon aria-hidden="true" className="size-6" />
+                    <CountBadge className="absolute top-0 -right-1" count={0} />
+                </span>
             </StyleguideSpecimen>
         </StyleguidePreview>
 
         <StyleguideRules
             rules={[
-                'A count badge shows a number on an icon or next to a label: the items in the cart, the wishlist or the comparison, the active filters or the records under a tab.',
-                'It is a 20px circle that widens with the number. It has no variants, the placement sets its colors and position with the class name.',
+                'A count badge shows a number on an icon, an image or a tag. It is a 20px circle that widens with the number, and the placement sets only its position with the class name.',
+                'Pick the variant by what the number means: default for the things of the customer, saved for the products saved to a list in the same red as a saved product, accent for a number that describes the item under it, tag for the records under a tag.',
+                'It renders nothing for zero, except in a tag, where zero is a real count of the records.',
+                <>
+                    The colors are the <StyleguideCode>--color-count-badge-*</StyleguideCode> tokens in{' '}
+                    <StyleguideCode>styles/theme.css</StyleguideCode>.
+                </>,
             ]}
         />
     </>

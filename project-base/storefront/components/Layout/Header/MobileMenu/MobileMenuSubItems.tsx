@@ -82,14 +82,12 @@ const SubMenuItem: FC<SubMenuItemProps> = ({ count, href, icon: Icon, label, onC
         >
             <span className="relative shrink-0">
                 <Icon className="size-6" />
-                {!!count && (
-                    <CountBadge
-                        aria-hidden="true"
-                        className="absolute -top-2 -right-2 bg-icon-accent-red text-text-inverted"
-                    >
-                        {count}
-                    </CountBadge>
-                )}
+                <CountBadge
+                    aria-hidden="true"
+                    className="absolute -top-2 -right-2"
+                    count={count ?? 0}
+                    variant="saved"
+                />
             </span>
 
             {label}
