@@ -10,7 +10,7 @@ export const SkeletonPagePersonalDataOverview: FC = () => (
     <Webline>
         <VerticalStack gap="sm">
             <Skeleton className="h-8 w-72 lg:h-10" />
-            <Skeleton className={twJoin('w-36', getButtonHeightClassName('medium'))} />
+            <Skeleton className={twJoin('rounded-button w-36', getButtonHeightClassName('medium'))} />
 
             <Skeleton className="h-8 w-72 lg:h-10" />
             <SkeletonModuleCustomerOrders />

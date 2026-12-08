@@ -26,9 +26,15 @@ export const SkeletonPageUserConsent: FC = () => (
                     </div>
 
                     <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
-                        <Skeleton className={twJoin('w-full sm:w-24', getButtonHeightClassName('medium'))} />
-                        <Skeleton className={twJoin('w-full sm:w-24', getButtonHeightClassName('medium'))} />
-                        <Skeleton className={twJoin('w-full sm:w-24', getButtonHeightClassName('medium'))} />
+                        <Skeleton
+                            className={twJoin('rounded-button w-full sm:w-24', getButtonHeightClassName('medium'))}
+                        />
+                        <Skeleton
+                            className={twJoin('rounded-button w-full sm:w-24', getButtonHeightClassName('medium'))}
+                        />
+                        <Skeleton
+                            className={twJoin('rounded-button w-full sm:w-24', getButtonHeightClassName('medium'))}
+                        />
                     </div>
                 </div>
             </VerticalStack>

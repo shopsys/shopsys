@@ -14,11 +14,11 @@ export const SkeletonPageConfirmation: FC = () => (
         <div className="vl:grid-cols-3 vl:gap-10 grid gap-4">
             <div className="vl:col-span-2 flex flex-col gap-4">
                 <Skeleton className="rounded-card h-44" />
-                <Skeleton className="rounded-card h-72" />
+                <Skeleton className="rounded-surface h-72" />
             </div>
 
             <div className="vl:col-span-1">
-                <Skeleton className="rounded-card h-72" />
+                <Skeleton className="rounded-surface h-72" />
             </div>
         </div>
     </Webline>

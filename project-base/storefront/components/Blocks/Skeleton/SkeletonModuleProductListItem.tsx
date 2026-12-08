@@ -36,7 +36,9 @@ export const SkeletonModuleProductListItem: FC<SkeletonModuleProductListItemProp
 
             <div className="flex min-w-0 flex-col items-end justify-center gap-2">
                 <Skeleton className="h-7 w-24" />
-                <Skeleton className={twMergeCustom('w-40 sm:w-44', getButtonHeightClassName('medium'))} />
+                <Skeleton
+                    className={twMergeCustom('rounded-button w-40 sm:w-44', getButtonHeightClassName('medium'))}
+                />
             </div>
         </div>
     ) : (
@@ -117,7 +119,7 @@ const SkeletonModuleProductGridListItem: FC<SkeletonModuleProductGridListItemPro
         )}
 
         {(visibleItemsConfig === undefined || visibleItemsConfig.addToCart) && (
-            <Skeleton className={twMergeCustom('w-full', getButtonHeightClassName('medium'))} />
+            <Skeleton className={twMergeCustom('rounded-button w-full', getButtonHeightClassName('medium'))} />
         )}
     </div>
 );
