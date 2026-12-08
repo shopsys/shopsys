@@ -32,6 +32,7 @@ Each event contains:
 
 The events of one request (at most 100, the rest is ignored) are collected and sent after the response is sent to the customer (`kernel.terminate`), limited to 0.5 seconds.
 When Veverka is unavailable or rejects the events, the failure is only logged and the events are lost; the e-shop is never affected.
+The failures are logged as errors to the `veverka` channel and the Monolog configuration of the project sends the same error to Sentry at most once per minute, so an outage of Veverka does not create a Sentry event for every search.
 
 ## Session ID
 

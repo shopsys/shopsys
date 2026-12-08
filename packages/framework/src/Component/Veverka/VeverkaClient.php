@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Component\Veverka;
 
+use Monolog\Attribute\WithMonologChannel;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -12,7 +13,9 @@ use Throwable;
 /**
  * Sends data to the API of Veverka, the Shopsys analytics application.
  * Callers send data only when Veverka is enabled, see VeverkaConfig::isEnabled().
+ * Failures are logged to the "veverka" channel, so they can be deduplicated before they are sent to Sentry.
  */
+#[WithMonologChannel('veverka')]
 class VeverkaClient
 {
     protected const float MAX_REQUEST_DURATION_SECONDS = 0.5;
