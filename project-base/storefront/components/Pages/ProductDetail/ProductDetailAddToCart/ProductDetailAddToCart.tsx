@@ -16,7 +16,6 @@ import { useAddToCartHandler } from 'utils/cart/useAddToCartHandler';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { useProductAdditionalServices } from 'utils/cart/useProductAdditionalServices';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { showWatchdogButton } from 'utils/product/showWatchdogButton';
 
 export type ProductDetailAddToCartProps = {
     buttonSize?: 'small' | 'medium' | 'large' | 'xlarge';
@@ -106,8 +105,6 @@ export const ProductDetailAddToCart: FC<ProductDetailAddToCartProps> = ({
         );
     }
 
-    const isWatchdogButtonVisible = showWatchdogButton(product);
-
     return (
         <div className={twJoin('relative flex w-full', !isFullWidth && 'sm:max-w-60')}>
             {isAddToCartPending && (
@@ -124,7 +121,6 @@ export const ProductDetailAddToCart: FC<ProductDetailAddToCartProps> = ({
                 hasDisabledLook={isAddToCartPending}
                 size={buttonSize}
                 tid={buttonTid}
-                variant={isWatchdogButtonVisible ? 'secondary' : 'primary'}
                 onClick={onAddToCartHandler}
             >
                 <CartIcon className={getButtonIconClassName(buttonSize)} />
