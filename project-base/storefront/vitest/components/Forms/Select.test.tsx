@@ -211,6 +211,60 @@ describe('Select combobox label', () => {
     });
 });
 
+const SearchColorSelect = ({ isSearchFieldAlwaysShown = false }: { isSearchFieldAlwaysShown?: boolean }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [searchValue, setSearchValue] = useState('');
+    const isSearchFieldShown = isSearchFieldAlwaysShown || isOpen;
+
+    return (
+        <MotionConfig transition={{ duration: 0 }}>
+            <LazyMotion features={domAnimation}>
+                {/* the options must be focusable, so the focus trap of the list can compete for the focus */}
+                <style>{'.block\\! { display: block !important; }'}</style>
+                <Select
+                    activeOption={null}
+                    ariaLabel="Choose color"
+                    externalSetIsSelectOpen={setIsOpen}
+                    options={colorOptions}
+                    tid="color-select"
+                    comboBoxConfig={isSearchFieldShown ? { searchValue, setSearchValue } : undefined}
+                    onSelectOption={vi.fn()}
+                />
+            </LazyMotion>
+        </MotionConfig>
+    );
+};
+
+describe('Select search field', () => {
+    beforeEach(() => {
+        // Motion restores the scroll position after measuring height; JSDOM has no scrolling implementation.
+        vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    });
+
+    test('a search field that stays mounted takes the focus only when the dropdown opens', async () => {
+        const user = userEvent.setup();
+        render(<SearchColorSelect isSearchFieldAlwaysShown />);
+        const searchField = screen.getByRole('combobox', { name: 'Choose color' });
+
+        expect(searchField).not.toHaveFocus();
+
+        await user.click(screen.getByRole('button', { name: 'Choose color' }));
+
+        expect(searchField).toHaveFocus();
+    });
+
+    test('a search field that appears in the open dropdown takes the focus', async () => {
+        const user = userEvent.setup();
+        render(<SearchColorSelect />);
+
+        expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: 'Choose color' }));
+
+        expect(await screen.findByRole('combobox', { name: 'Choose color' })).toHaveFocus();
+    });
+});
+
 describe('Select closing', () => {
     test('closes after clicking outside even when a parent stops bubbling mouse events', () => {
         render(
