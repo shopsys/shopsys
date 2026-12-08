@@ -1,3 +1,4 @@
+import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
 import { PageType } from 'store/slices/createPageLoadingStateSlice';
 import { twJoin } from 'tailwind-merge';
 import { useCartStepNavigation } from 'utils/cart/useCartStepNavigation';
@@ -24,6 +25,7 @@ export const CartStep: FC<CartStepProps> = ({
 }) => {
     const { t } = useTranslation();
     const isDisabled = (activeStep === 1 && step === 3 && !isClickable) || activeStep === step;
+    const isCompleted = step < activeStep;
 
     return (
         <li>
@@ -46,7 +48,12 @@ export const CartStep: FC<CartStepProps> = ({
                             : 'bg-background-accent-less text-text-accent',
                     )}
                 >
-                    <span className="h4">{step}</span>
+                    {/* a finished step shows a checkmark, the step number stays in the accessible name of the button */}
+                    {isCompleted ? (
+                        <CheckmarkIcon aria-hidden="true" className="size-5" />
+                    ) : (
+                        <span className="h4">{step}</span>
+                    )}
                 </span>
 
                 <span
