@@ -1,6 +1,6 @@
 import { ParsedUrlQuery } from 'node:querystring';
 import { Redirect } from 'next';
-import { getUrlQueriesWithoutDynamicPageQueries } from 'utils/parsing/getUrlQueriesWithoutDynamicPageQueries';
+import { getSearchParamsWithoutDynamicPageQueries } from 'utils/parsing/getSearchParamsWithoutDynamicPageQueries';
 import { LOAD_MORE_QUERY_PARAMETER_NAME, PAGE_QUERY_PARAMETER_NAME } from 'utils/queryParamNames';
 import { getOffsetPage } from './getOffsetPage';
 
@@ -16,20 +16,7 @@ export const getRedirectWithOffsetPage = (
         return undefined;
     }
 
-    const updatedQuery: ParsedUrlQuery = getUrlQueriesWithoutDynamicPageQueries(currentQuery);
-    const searchParams = new URLSearchParams();
-
-    for (const [key, value] of Object.entries(updatedQuery)) {
-        if (!value) {
-            continue;
-        }
-
-        if (Array.isArray(value)) {
-            value.forEach((v) => searchParams.append(key, v));
-        } else {
-            searchParams.set(key, value);
-        }
-    }
+    const searchParams = getSearchParamsWithoutDynamicPageQueries(currentQuery);
 
     if (updatedQueries.updatedPage > 1) {
         searchParams.set(PAGE_QUERY_PARAMETER_NAME, updatedQueries.updatedPage.toString());
