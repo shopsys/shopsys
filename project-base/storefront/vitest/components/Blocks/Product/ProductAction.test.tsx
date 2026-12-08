@@ -20,12 +20,22 @@ vi.mock('components/providers/AuthorizationProvider', () => ({
 
 vi.mock('components/Blocks/Product/AddToCart', () => ({
     AddToCart: ({ buttonSize, buttonVariant }: StubbedButtonProps) => (
-        <button data-size={buttonSize} data-testid="add-to-cart" data-variant={buttonVariant} type="button">
+        <button
+            data-size={buttonSize}
+            data-testid="add-to-cart"
+            data-variant={buttonVariant ?? 'primary'}
+            type="button"
+        >
             Add to cart
         </button>
     ),
     AddToCartContent: ({ buttonSize, buttonVariant }: StubbedButtonProps) => (
-        <button data-size={buttonSize} data-testid="add-to-cart-with-cart" data-variant={buttonVariant} type="button">
+        <button
+            data-size={buttonSize}
+            data-testid="add-to-cart-with-cart"
+            data-variant={buttonVariant ?? 'primary'}
+            type="button"
+        >
             Add to cart
         </button>
     ),
@@ -188,6 +198,12 @@ describe('ProductAction', () => {
         expect(screen.queryByTestId('add-to-cart')).not.toBeInTheDocument();
     });
 
+    test('keeps the watchdog as the main action when it stands in for the purchase', () => {
+        renderProductAction(outOfStockProduct);
+
+        expect(getWatchdogButtons()[0]).toHaveClass('bg-button-primary-bg-default');
+    });
+
     test('offers only add to cart for a product with an expected restocking date that can still be purchased', () => {
         renderProductAction(expectedRestockProduct);
 
@@ -296,15 +312,17 @@ describe('ProductAction', () => {
     describe('with the watchdog button shown next to the purchase action', () => {
         const props = { isWatchdogButtonShownWithPurchaseAction: true };
 
-        test('offers both the watchdog and add to cart for a product that can still be purchased', () => {
+        test('leads with add to cart and follows it with a secondary watchdog for a product that can be purchased', () => {
             renderProductAction(expectedRestockProduct, props);
 
+            const [addToCartButton, watchdogButton] = screen.getAllByRole('button');
+
             expect(getWatchdogButtons()).toHaveLength(1);
-            expect(screen.getByTestId('add-to-cart')).toHaveAttribute('data-variant', 'secondary');
-            expect(screen.getAllByRole('button')[0]).toHaveAccessibleName(
-                `Notify me: ${expectedRestockProduct.fullName}`,
-            );
-            expect(screen.getAllByRole('button')[0]).toHaveTextContent(/^Notify me$/);
+            expect(addToCartButton).toHaveAttribute('data-testid', 'add-to-cart');
+            expect(addToCartButton).toHaveAttribute('data-variant', 'primary');
+            expect(watchdogButton).toHaveAccessibleName(`Notify me: ${expectedRestockProduct.fullName}`);
+            expect(watchdogButton).toHaveTextContent(/^Notify me$/);
+            expect(watchdogButton).toHaveClass('bg-button-secondary-bg-default');
         });
 
         test('offers no watchdog button for an inquiry type variant', () => {
@@ -320,6 +338,7 @@ describe('ProductAction', () => {
             renderProductAction(expectedRestockProduct, props);
 
             expect(getWatchdogButtons()).toHaveLength(1);
+            expect(getWatchdogButtons()[0]).toHaveClass('bg-button-primary-bg-default');
             expect(screen.queryByTestId('add-to-cart')).not.toBeInTheDocument();
         });
 

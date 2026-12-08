@@ -25,7 +25,6 @@ type AddToCartProps = {
     gtmProductListName: GtmProductListNameType;
     listIndex: number;
     buttonSize?: 'small' | 'medium' | 'large' | 'xlarge';
-    buttonVariant?: 'primary' | 'secondary';
     tabIndex?: number;
     ariaProductName: string;
     ariaPrice: string;
@@ -47,7 +46,6 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
     minQuantity,
     className,
     buttonSize = 'medium',
-    buttonVariant = 'primary',
     tabIndex = 0,
     ariaProductName,
     ariaPrice,
@@ -120,7 +118,7 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
                 size={buttonSize}
                 tabIndex={tabIndex}
                 tid={TIDs.blocks_product_addtocart}
-                variant={buttonVariant}
+                variant="primary"
                 onClick={onAddToCartHandler}
                 onFocus={onFocusHandler}
             >
