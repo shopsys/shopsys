@@ -239,7 +239,7 @@ export const useContactInformationFormMeta = (): ContactInformationFormMetaType 
         },
         fields: createFields<ContactInformation, { disabled?: boolean }>({
             email: { label: t('Your email'), disabled: isUserLoggedIn },
-            customer: { label: t('I will shop as'), disabled: isB2B && isUserLoggedIn },
+            customer: { label: t('I am buying for a company'), disabled: isB2B && isUserLoggedIn },
             telephonePrefix: t('Phone prefix'),
             telephonePrefixCountryCode: t('Country code'),
             telephone: t('Phone'),

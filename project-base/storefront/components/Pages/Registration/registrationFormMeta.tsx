@@ -104,7 +104,7 @@ export const useRegistrationFormMeta = (): FormMeta<RegistrationFormType, { erro
             email: t('Your email'),
             password: t('Password'),
             passwordConfirm: t('Password again'),
-            customer: t('I will shop as'),
+            customer: t('I am buying for a company'),
             telephonePrefix: t('Phone prefix'),
             telephonePrefixCountryCode: '',
             telephone: t('Phone'),
