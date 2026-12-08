@@ -25,7 +25,7 @@ export const ProductVariantsPopupSkeleton: FC = () => {
                             <div className="flex items-center gap-2">
                                 <Skeleton className="size-8" />
                                 <Skeleton className="size-8" />
-                                <Skeleton className="h-10 flex-1 sm:w-44 sm:flex-none" />
+                                <Skeleton className="h-10 flex-1 rounded-button sm:w-44 sm:flex-none" />
                             </div>
                         </div>
                     </div>

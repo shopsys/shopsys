@@ -8,8 +8,8 @@ export const SkeletonModuleCustomerComplaintList: FC = () => (
         <SkeletonModulePageHero />
 
         <div className="flex justify-center gap-2">
-            <Skeleton className="h-9 w-36" />
-            <Skeleton className="h-9 w-36" />
+            <Skeleton className="h-9 w-36 rounded-button" />
+            <Skeleton className="h-9 w-36 rounded-button" />
         </div>
 
         <div className="rounded-card bg-skeleton-less p-4">
