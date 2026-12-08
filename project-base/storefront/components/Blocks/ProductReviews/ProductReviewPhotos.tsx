@@ -1,4 +1,5 @@
 import { Image } from 'components/Basic/Image/Image';
+import { Tooltip } from 'components/Basic/Tooltip/Tooltip';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
 import dynamic from 'next/dynamic';
 import { useSessionStore } from 'store/useSessionStore';
@@ -59,35 +60,36 @@ export const ProductReviewPhotos: FC<ProductReviewPhotosProps> = ({
 
                 return (
                     <li key={image.url}>
-                        <button
-                            aria-label={t('View review photos in gallery', { ns: 'accessibility' })}
-                            data-focus-style="ring"
-                            title={t('Open gallery')}
-                            type="button"
-                            className={twJoin(
-                                'flex size-16 cursor-pointer items-center justify-center rounded-control border border-transparent p-2 transition-all hover:border-border-less',
-                                isOnGreyBackground
-                                    ? 'bg-background-default'
-                                    : 'bg-background-more hover:bg-background-default',
-                                isWithAdditionalImages && 'relative',
-                            )}
-                            onClick={() => openGallery(index)}
-                        >
-                            <Image
-                                alt={image.name || `${galleryName}-${index}`}
-                                className="size-12 object-contain mix-blend-multiply"
-                                hash={image.url.split('?')[1]}
-                                height={96}
-                                src={image.url.split('?')[0]}
-                                width={96}
-                            />
+                        <Tooltip label={t('Open gallery')}>
+                            <button
+                                aria-label={t('View review photos in gallery', { ns: 'accessibility' })}
+                                data-focus-style="ring"
+                                type="button"
+                                className={twJoin(
+                                    'flex size-16 cursor-pointer items-center justify-center rounded-control border border-transparent p-2 transition-all hover:border-border-less',
+                                    isOnGreyBackground
+                                        ? 'bg-background-default'
+                                        : 'bg-background-more hover:bg-background-default',
+                                    isWithAdditionalImages && 'relative',
+                                )}
+                                onClick={() => openGallery(index)}
+                            >
+                                <Image
+                                    alt={image.name || `${galleryName}-${index}`}
+                                    className="size-12 object-contain mix-blend-multiply"
+                                    hash={image.url.split('?')[1]}
+                                    height={96}
+                                    src={image.url.split('?')[0]}
+                                    width={96}
+                                />
 
-                            {isWithAdditionalImages && (
-                                <span className="absolute top-0 left-0 flex size-full items-center justify-center rounded-control bg-white-alpha-100 font-bold text-lg">
-                                    +{galleryAdditionalItemsCount}
-                                </span>
-                            )}
-                        </button>
+                                {isWithAdditionalImages && (
+                                    <span className="absolute top-0 left-0 flex size-full items-center justify-center rounded-control bg-white-alpha-100 font-bold text-lg">
+                                        +{galleryAdditionalItemsCount}
+                                    </span>
+                                )}
+                            </button>
+                        </Tooltip>
                     </li>
                 );
             })}

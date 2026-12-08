@@ -2,6 +2,7 @@ import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNext
 import { Image } from 'components/Basic/Image/Image';
 import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
+import { Tooltip } from 'components/Basic/Tooltip/Tooltip';
 import { AdditionalServiceSummaryList } from 'components/Blocks/Product/AdditionalServices/AdditionalServiceSummaryList';
 import { CustomerRecordRowInfo } from 'components/Pages/Customer/CustomerRecordElements';
 import { TypeComplaintItemFragment } from 'graphql/requests/complaints/fragments/ComplaintItemFragment.generated';
@@ -141,31 +142,32 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
 
                             return (
                                 <li key={file.url}>
-                                    <button
-                                        aria-label={t('View complaint images in gallery', { ns: 'accessibility' })}
-                                        title={t('Open gallery')}
-                                        className={twJoin(
-                                            'flex size-16 cursor-pointer items-center justify-center rounded-control border border-transparent bg-background-default p-2 transition-all hover:border-border-less',
-                                            isWithAdditionalImages && 'relative',
-                                        )}
-                                        type="button"
-                                        onClick={() => openGallery(imagePosition)}
-                                    >
-                                        <Image
-                                            alt={file.anchorText || `${complaintItem.productName}-${index}`}
-                                            className="size-12 object-contain mix-blend-multiply"
-                                            hash={file.url.split('?')[1]}
-                                            height={48}
-                                            src={file.url.split('?')[0]}
-                                            width={48}
-                                        />
+                                    <Tooltip label={t('Open gallery')}>
+                                        <button
+                                            aria-label={t('View complaint images in gallery', { ns: 'accessibility' })}
+                                            className={twJoin(
+                                                'flex size-16 cursor-pointer items-center justify-center rounded-control border border-transparent bg-background-default p-2 transition-all hover:border-border-less',
+                                                isWithAdditionalImages && 'relative',
+                                            )}
+                                            type="button"
+                                            onClick={() => openGallery(imagePosition)}
+                                        >
+                                            <Image
+                                                alt={file.anchorText || `${complaintItem.productName}-${index}`}
+                                                className="size-12 object-contain mix-blend-multiply"
+                                                hash={file.url.split('?')[1]}
+                                                height={48}
+                                                src={file.url.split('?')[0]}
+                                                width={48}
+                                            />
 
-                                        {isWithAdditionalImages && (
-                                            <span className="absolute top-0 left-0 flex size-full items-center justify-center rounded-control bg-white-alpha-100 font-bold text-lg">
-                                                +{galleryAdditionalItemsCount}
-                                            </span>
-                                        )}
-                                    </button>
+                                            {isWithAdditionalImages && (
+                                                <span className="absolute top-0 left-0 flex size-full items-center justify-center rounded-control bg-white-alpha-100 font-bold text-lg">
+                                                    +{galleryAdditionalItemsCount}
+                                                </span>
+                                            )}
+                                        </button>
+                                    </Tooltip>
                                 </li>
                             );
                         })}
