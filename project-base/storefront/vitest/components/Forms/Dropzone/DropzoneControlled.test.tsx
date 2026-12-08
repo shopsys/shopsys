@@ -12,6 +12,8 @@ vi.mock('utils/i18n/useTranslationWrapper', () => ({
 
 type FormValues = { files: File[] };
 
+const LEGEND = 'JPG or PNG images, each up to 10 MB';
+
 const UploadForm = ({ showPreviews, onSubmit }: { showPreviews: boolean; onSubmit: (values: FormValues) => void }) => {
     const { control, handleSubmit } = useForm<FormValues>({ defaultValues: { files: [] } });
 
@@ -21,6 +23,7 @@ const UploadForm = ({ showPreviews, onSubmit }: { showPreviews: boolean; onSubmi
                 control={control}
                 formName="upload"
                 label="Attach photos"
+                legend={LEGEND}
                 name="files"
                 render={(dropzone) => <>{dropzone}</>}
                 showPreviews={showPreviews}
@@ -38,6 +41,12 @@ describe('DropzoneControlled', () => {
 
     afterEach(() => {
         vi.unstubAllGlobals();
+    });
+
+    test('shows the legend with the limits of its form', () => {
+        render(<UploadForm showPreviews={false} onSubmit={vi.fn()} />);
+
+        expect(screen.getByText(LEGEND)).toBeInTheDocument();
     });
 
     test.each([false, true])(

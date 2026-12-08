@@ -4,7 +4,6 @@ import { UploadIcon } from 'components/Basic/Icon/UploadIcon';
 import { Image } from 'components/Basic/Image/Image';
 import { IconButton } from 'components/Forms/Button/IconButton';
 import { FormLineError } from 'components/Forms/Lib/FormLineError';
-import { VALIDATION_CONSTANTS } from 'components/Forms/validationConstants';
 import { ReactElement, useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Control, Controller, FieldError, FieldPath, FieldValues, useController } from 'react-hook-form';
@@ -19,9 +18,10 @@ type DropzoneControlledProps<TFieldValues extends FieldValues, TTransformedValue
     name: FieldPath<TFieldValues>;
     render: (dropzone: ReactElement) => ReactElement;
     label: string;
+    // the accepted files and their limits, which differ between the forms
+    legend: string;
     required?: boolean;
     disabled?: boolean;
-    legend?: string;
     showPreviews?: boolean;
 };
 
@@ -160,16 +160,6 @@ export const DropzoneControlled = <TFieldValues extends FieldValues, TTransforme
     const listItemTwClass = 'flex my-1 justify-between items-center group';
     const fileNameTwClass = 'flex-1 text-text-default group-hover:text-link-hovered transition-colors duration-300';
     const legendTwClass = 'text-input-text-disabled text-sm mt-2';
-    const legendText =
-        legend ??
-        t(
-            'Please attach JPG or PNG images of the claimed goods with a maximum file size of {{ max }}. Maximum total file size is {{ maxTotal }}. Maximum files count is {{ maxFilesCount }}.',
-            {
-                max: formatBytes(VALIDATION_CONSTANTS.fileMaxSize),
-                maxTotal: formatBytes(VALIDATION_CONSTANTS.totalFilesMaxSize),
-                maxFilesCount: VALIDATION_CONSTANTS.maxFilesCount,
-            },
-        );
 
     return (
         <Controller
@@ -186,7 +176,7 @@ export const DropzoneControlled = <TFieldValues extends FieldValues, TTransforme
                                 {required && !isDragActive && <span className="ml-1 text-input-required-star">*</span>}
                             </p>
                         </div>
-                        {legendText && <p className={legendTwClass}>{legendText}</p>}
+                        <p className={legendTwClass}>{legend}</p>
                         {error && formatError(error)}
                         {value && value.length > 0 && showPreviews && (
                             <ul className="mt-4 flex flex-wrap gap-3">
