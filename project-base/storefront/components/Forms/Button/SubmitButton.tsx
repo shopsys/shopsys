@@ -16,7 +16,9 @@ export const SubmitButton: FC<ButtonProps & { wrapperClassName?: string }> = for
         return (
             <div className={twMergeCustom('relative w-fit', wrapperClassName)}>
                 {(isFormSubmitting || shouldShowSpinner) && (
-                    <Loader className="z-overlay rounded-detail bg-background-more absolute inset-0 flex h-full w-full items-center justify-center py-2 opacity-50" />
+                    <div className="z-overlay rounded-detail bg-background-more absolute inset-0 flex items-center justify-center py-2 opacity-50">
+                        <Loader className="aspect-square h-full w-auto" />
+                    </div>
                 )}
 
                 <Button {...props} disabled={isDisabled} hasDisabledLook={hasDisabledLook} type="submit">
