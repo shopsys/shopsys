@@ -22,78 +22,76 @@ export const ContactInformationBillingAddress: FC = () => {
     const customerValue = useWatch({ name: formMeta.fields.customer.name, control: formProviderMethods.control });
 
     return (
-        <>
+        <FormBlockWrapper>
+            <FormHeading>{t('Billing address')}</FormHeading>
+
             <ContactInformationCustomer />
 
-            <FormBlockWrapper>
-                <FormHeading>{t('Billing address')}</FormHeading>
+            <AnimatePresence initial={false}>
+                {customerValue === 'companyCustomer' && (
+                    <AnimateCollapseDivWithMargin
+                        className="flex! flex-col gap-5"
+                        keyName="company-contact-information"
+                    >
+                        <ContactInformationCompany />
+                    </AnimateCollapseDivWithMargin>
+                )}
+            </AnimatePresence>
 
-                <AnimatePresence initial={false}>
-                    {customerValue === 'companyCustomer' && (
-                        <AnimateCollapseDivWithMargin
-                            className="flex! flex-col gap-5"
-                            keyName="company-contact-information"
-                        >
-                            <ContactInformationCompany />
-                        </AnimateCollapseDivWithMargin>
-                    )}
-                </AnimatePresence>
+            <TextInputControlled
+                control={formProviderMethods.control}
+                formName={formMeta.formName}
+                name={formMeta.fields.street.name}
+                textInputProps={{
+                    disabled: !canManageCompanyData,
+                    label: formMeta.fields.street.label,
+                    required: true,
+                    type: 'text',
+                    autoComplete: 'street-address',
+                    onChange: (event) => updateContactInformation({ street: event.currentTarget.value }),
+                }}
+            />
+
+            <FormColumn>
+                <TextInputControlled
+                    control={formProviderMethods.control}
+                    formName={formMeta.formName}
+                    name={formMeta.fields.city.name}
+                    width="wide"
+                    textInputProps={{
+                        disabled: !canManageCompanyData,
+                        label: formMeta.fields.city.label,
+                        required: true,
+                        type: 'text',
+                        autoComplete: 'address-level2',
+                        onChange: (event) => updateContactInformation({ city: event.currentTarget.value }),
+                    }}
+                />
 
                 <TextInputControlled
                     control={formProviderMethods.control}
                     formName={formMeta.formName}
-                    name={formMeta.fields.street.name}
+                    name={formMeta.fields.postcode.name}
+                    width="narrow"
                     textInputProps={{
                         disabled: !canManageCompanyData,
-                        label: formMeta.fields.street.label,
+                        label: formMeta.fields.postcode.label,
                         required: true,
                         type: 'text',
-                        autoComplete: 'street-address',
-                        onChange: (event) => updateContactInformation({ street: event.currentTarget.value }),
+                        autoComplete: 'postal-code',
+                        inputMode: 'numeric',
+                        onChange: (event) => updateContactInformation({ postcode: event.currentTarget.value }),
                     }}
                 />
+            </FormColumn>
 
-                <FormColumn>
-                    <TextInputControlled
-                        control={formProviderMethods.control}
-                        formName={formMeta.formName}
-                        name={formMeta.fields.city.name}
-                        width="wide"
-                        textInputProps={{
-                            disabled: !canManageCompanyData,
-                            label: formMeta.fields.city.label,
-                            required: true,
-                            type: 'text',
-                            autoComplete: 'address-level2',
-                            onChange: (event) => updateContactInformation({ city: event.currentTarget.value }),
-                        }}
-                    />
-
-                    <TextInputControlled
-                        control={formProviderMethods.control}
-                        formName={formMeta.formName}
-                        name={formMeta.fields.postcode.name}
-                        width="narrow"
-                        textInputProps={{
-                            disabled: !canManageCompanyData,
-                            label: formMeta.fields.postcode.label,
-                            required: true,
-                            type: 'text',
-                            autoComplete: 'postal-code',
-                            inputMode: 'numeric',
-                            onChange: (event) => updateContactInformation({ postcode: event.currentTarget.value }),
-                        }}
-                    />
-                </FormColumn>
-
-                <CountrySelectControlled
-                    formName={formMeta.formName}
-                    formProviderMethods={formProviderMethods}
-                    label={formMeta.fields.country.label}
-                    name={formMeta.fields.country.name}
-                    onCountryChange={(country) => updateContactInformation({ country })}
-                />
-            </FormBlockWrapper>
-        </>
+            <CountrySelectControlled
+                formName={formMeta.formName}
+                formProviderMethods={formProviderMethods}
+                label={formMeta.fields.country.label}
+                name={formMeta.fields.country.name}
+                onCountryChange={(country) => updateContactInformation({ country })}
+            />
+        </FormBlockWrapper>
     );
 };

@@ -18,71 +18,66 @@ export const RegistrationBillingAddress: FC = () => {
     const customerValue = useWatch({ name: formMeta.fields.customer.name, control: formProviderMethods.control });
 
     return (
-        <>
+        <FormBlockWrapper>
+            <FormHeading>{t('Billing address')}</FormHeading>
+
             <RegistrationCustomer />
 
-            <FormBlockWrapper>
-                <FormHeading>{t('Billing address')}</FormHeading>
+            <AnimatePresence initial={false}>
+                {customerValue === 'companyCustomer' && (
+                    <AnimateCollapseDivWithMargin className="flex! flex-col gap-5" keyName="registration-company-data">
+                        <RegistrationCompany />
+                    </AnimateCollapseDivWithMargin>
+                )}
+            </AnimatePresence>
 
-                <AnimatePresence initial={false}>
-                    {customerValue === 'companyCustomer' && (
-                        <AnimateCollapseDivWithMargin
-                            className="flex! flex-col gap-5"
-                            keyName="registration-company-data"
-                        >
-                            <RegistrationCompany />
-                        </AnimateCollapseDivWithMargin>
-                    )}
-                </AnimatePresence>
+            <TextInputControlled
+                control={formProviderMethods.control}
+                formName={formMeta.formName}
+                name={formMeta.fields.street.name}
+                textInputProps={{
+                    label: formMeta.fields.street.label,
+                    required: true,
+                    type: 'text',
+                    autoComplete: 'street-address',
+                }}
+            />
+
+            <FormColumn>
+                <TextInputControlled
+                    control={formProviderMethods.control}
+                    formName={formMeta.formName}
+                    name={formMeta.fields.city.name}
+                    width="wide"
+                    textInputProps={{
+                        label: formMeta.fields.city.label,
+                        required: true,
+                        type: 'text',
+                        autoComplete: 'address-level2',
+                    }}
+                />
 
                 <TextInputControlled
                     control={formProviderMethods.control}
                     formName={formMeta.formName}
-                    name={formMeta.fields.street.name}
+                    name={formMeta.fields.postcode.name}
+                    width="narrow"
                     textInputProps={{
-                        label: formMeta.fields.street.label,
+                        label: formMeta.fields.postcode.label,
                         required: true,
                         type: 'text',
-                        autoComplete: 'street-address',
+                        autoComplete: 'postal-code',
+                        inputMode: 'numeric',
                     }}
                 />
+            </FormColumn>
 
-                <FormColumn>
-                    <TextInputControlled
-                        control={formProviderMethods.control}
-                        formName={formMeta.formName}
-                        name={formMeta.fields.city.name}
-                        width="wide"
-                        textInputProps={{
-                            label: formMeta.fields.city.label,
-                            required: true,
-                            type: 'text',
-                            autoComplete: 'address-level2',
-                        }}
-                    />
-
-                    <TextInputControlled
-                        control={formProviderMethods.control}
-                        formName={formMeta.formName}
-                        name={formMeta.fields.postcode.name}
-                        width="narrow"
-                        textInputProps={{
-                            label: formMeta.fields.postcode.label,
-                            required: true,
-                            type: 'text',
-                            autoComplete: 'postal-code',
-                            inputMode: 'numeric',
-                        }}
-                    />
-                </FormColumn>
-
-                <CountrySelectControlled
-                    formName={formMeta.formName}
-                    formProviderMethods={formProviderMethods}
-                    label={formMeta.fields.country.label}
-                    name={formMeta.fields.country.name}
-                />
-            </FormBlockWrapper>
-        </>
+            <CountrySelectControlled
+                formName={formMeta.formName}
+                formProviderMethods={formProviderMethods}
+                label={formMeta.fields.country.label}
+                name={formMeta.fields.country.name}
+            />
+        </FormBlockWrapper>
     );
 };
