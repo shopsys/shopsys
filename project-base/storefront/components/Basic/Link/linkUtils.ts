@@ -49,3 +49,14 @@ export const getLinkClassName = ({ variant = 'text', tone }: LinkStyleOptions = 
         LINK_TONE_CLASS_NAMES[resolvedTone],
     );
 };
+
+/**
+ * A product row link wraps the product image and its name (cart, add to cart popup, order detail, complaint, my
+ * reviews). The row is not a text link: only the name reacts, it is underlined on hover and highlighted on keyboard
+ * focus. Put `PRODUCT_ROW_LINK_NAME_CLASS_NAME` on the span with the name and `data-focus-color="preserve"` on the link.
+ */
+export const PRODUCT_ROW_LINK_CLASS_NAME =
+    'group/product-link text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden';
+
+export const PRODUCT_ROW_LINK_NAME_CLASS_NAME =
+    '-mx-1 rounded-detail box-decoration-clone px-1 group-hover/product-link:underline group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default!';
