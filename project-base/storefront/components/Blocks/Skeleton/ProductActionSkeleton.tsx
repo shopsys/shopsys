@@ -25,7 +25,9 @@ export const ProductActionSkeleton: FC<ProductActionSkeletonProps> = ({
             className,
         )}
     >
-        {isWithAddToCart && <Skeleton className={twMergeCustom('w-full', getButtonHeightClassName(buttonSize))} />}
+        {isWithAddToCart && (
+            <Skeleton className={twMergeCustom('w-full rounded-button', getButtonHeightClassName(buttonSize))} />
+        )}
 
         {isWithProductListButtons && (
             <>

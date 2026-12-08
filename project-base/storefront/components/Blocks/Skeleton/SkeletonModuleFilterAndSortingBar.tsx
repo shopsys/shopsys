@@ -4,8 +4,8 @@ export const SkeletonModuleFilterAndSortingBar: FC = () => (
     <>
         {/* Mirrors the loaded mobile bar: the sort button and the view toggle in one row, the count is next to the heading. */}
         <div className="flex vl:hidden items-center gap-2">
-            <Skeleton className="h-11 min-w-0 flex-1 sm:max-w-80" />
-            <Skeleton className="ml-auto h-11 w-22" />
+            <Skeleton className="h-11 min-w-0 flex-1 rounded-button sm:max-w-80" />
+            <Skeleton className="ml-auto h-11 w-22 rounded-button" />
         </div>
 
         <div className="vl:flex hidden h-11 w-full items-center gap-5">
@@ -14,7 +14,7 @@ export const SkeletonModuleFilterAndSortingBar: FC = () => (
             <Skeleton className="h-5 w-24 rounded-detail" />
 
             <Skeleton className="ml-auto h-4 w-20 rounded-detail" />
-            <Skeleton className="h-9 w-18" />
+            <Skeleton className="h-9 w-18 rounded-button" />
         </div>
     </>
 );

@@ -33,7 +33,7 @@ export const SkeletonPageProductDetail: FC<SkeletonPageProductDetailProps> = ({ 
 
                     <div className="order-2 vl:col-start-1 vl:row-span-2 vl:row-start-1 flex w-full flex-col items-center gap-6">
                         <div className="flex w-full flex-col items-center justify-center gap-6">
-                            <Skeleton className="vl:size-125 h-80 w-full lg:h-125" />
+                            <Skeleton className="vl:size-125 h-80 w-full rounded-card lg:h-125" />
                         </div>
 
                         <div className="mx-auto flex w-fit max-w-full gap-2 overflow-hidden">
@@ -135,7 +135,7 @@ export const SkeletonPageProductDetail: FC<SkeletonPageProductDetailProps> = ({ 
                                             <Skeleton className="size-8" />
                                             <Skeleton className="size-8" />
                                         </div>
-                                        <Skeleton className="h-9 w-40 shrink-0 sm:w-44" />
+                                        <Skeleton className="h-9 w-40 shrink-0 rounded-button sm:w-44" />
                                     </div>
                                 </div>
                             </div>

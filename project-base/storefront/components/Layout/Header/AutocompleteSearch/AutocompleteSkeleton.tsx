@@ -36,7 +36,7 @@ export const AutocompleteSkeleton: FC = () => {
                 </SearchResultSectionGroup>
             </div>
 
-            <Skeleton className="mx-auto h-9 w-32" />
+            <Skeleton className="mx-auto h-9 w-32 rounded-button" />
         </div>
     );
 };
