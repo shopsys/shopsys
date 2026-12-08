@@ -93,7 +93,7 @@ export const InquiryPopup: FC<InquiryPopupProps> = ({ productUuid }) => {
             <FormProvider {...formProviderMethods}>
                 <Form formName={formMeta.formName} onSubmit={formProviderMethods.handleSubmit(inquiryHandler)}>
                     <FormContentWrapper>
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             <TextInputControlled
                                 control={formProviderMethods.control}
                                 formName={formMeta.formName}
