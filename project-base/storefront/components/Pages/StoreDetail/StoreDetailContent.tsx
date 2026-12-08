@@ -1,5 +1,6 @@
 import { Image } from 'components/Basic/Image/Image';
 import { Infobox } from 'components/Basic/Infobox/Infobox';
+import { Tooltip } from 'components/Basic/Tooltip/Tooltip';
 import { OpeningHours } from 'components/Blocks/OpeningHours/OpeningHours';
 import { OpeningStatus } from 'components/Blocks/OpeningHours/OpeningStatus';
 import { StoreContact } from 'components/Blocks/StoreList/StoreContact';
@@ -130,29 +131,32 @@ export const StoreDetailContent: FC<StoreDetailContentProps> = ({ store }) => {
                         data-tid={TIDs.store_gallery_images}
                     >
                         {store.storeImages.map((image, index) => (
-                            <button
-                                key={image.url}
-                                aria-label={t('Open image gallery of store {{ storeName }}, image {{ imageNumber }}', {
-                                    ns: 'accessibility',
-                                    storeName: store.storeName,
-                                    imageNumber: index + 1,
-                                })}
-                                className="group m-0.5 flex h-48 w-70 cursor-pointer snap-start justify-center overflow-hidden rounded-card border-0 bg-transparent p-0"
-                                data-src={image.url}
-                                tabIndex={0}
-                                title={t('View store image')}
-                                type="button"
-                                onClick={() => openGallery(index)}
-                            >
-                                <Image
-                                    alt={getImageAlt(image.name, store.storeName)}
-                                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-                                    height={190}
-                                    loading="lazy"
-                                    src={image.url}
-                                    width={280}
-                                />
-                            </button>
+                            <Tooltip key={image.url} label={t('View store image')}>
+                                <button
+                                    aria-label={t(
+                                        'Open image gallery of store {{ storeName }}, image {{ imageNumber }}',
+                                        {
+                                            ns: 'accessibility',
+                                            storeName: store.storeName,
+                                            imageNumber: index + 1,
+                                        },
+                                    )}
+                                    className="group m-0.5 flex h-48 w-70 cursor-pointer snap-start justify-center overflow-hidden rounded-card border-0 bg-transparent p-0"
+                                    data-src={image.url}
+                                    tabIndex={0}
+                                    type="button"
+                                    onClick={() => openGallery(index)}
+                                >
+                                    <Image
+                                        alt={getImageAlt(image.name, store.storeName)}
+                                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                                        height={190}
+                                        loading="lazy"
+                                        src={image.url}
+                                        width={280}
+                                    />
+                                </button>
+                            </Tooltip>
                         ))}
                     </div>
                 </Webline>
