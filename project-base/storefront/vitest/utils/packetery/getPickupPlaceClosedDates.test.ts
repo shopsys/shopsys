@@ -58,6 +58,24 @@ describe('getPickupPlaceClosedDates', () => {
         expect(closedDates[0]).toBe('2026-11-29');
     });
 
+    it('considers a regularly closed day open when an exception day gives it opening times', () => {
+        const pickupPlaceOpenOnSunday = {
+            openingHours: {
+                ...pickupPlace.openingHours,
+                exceptionDays: [{ from: '2026-12-13T00:00:00', to: null, times: [{ open: '08:00', close: '12:00' }] }],
+            },
+        } as unknown as StoreOrPacketeryPoint;
+
+        const closedDates = getPickupPlaceClosedDates(
+            pickupPlaceOpenOnSunday,
+            new Date('2026-11-27T10:00:00Z'),
+            TIMEZONE,
+        );
+
+        expect(closedDates).toContain('2026-12-06');
+        expect(closedDates).not.toContain('2026-12-13');
+    });
+
     it('returns no dates when the opening hours of the place are unknown', () => {
         const pickupPlaceWithoutOpeningHours = {
             openingHours: { openingHoursOfDays: [] },

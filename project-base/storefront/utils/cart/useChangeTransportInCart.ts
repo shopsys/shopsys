@@ -26,16 +26,18 @@ export const useChangeTransportInCart = () => {
     const gtmCart = useLatest(gtmCartInfo);
 
     const changeTransportInCart: ChangeTransportInCart = async (newTransport, newPickupPlace, options) => {
+        // only the opening hours of a carrier's pickup place are unknown to the API, the stores' ones are not
+        const isPacketeryPickupPlace = !!newPickupPlace && isPacketeryTransport(newTransport?.transportTypeCode);
+        const pickupPlaceClosedDates = isPacketeryPickupPlace
+            ? getPickupPlaceClosedDates(newPickupPlace, new Date(), displayTimezone)
+            : [];
+
         const changeTransportResult = await changeTransportInCartMutation(
             {
                 input: {
                     transportUuid: newTransport?.uuid ?? null,
                     pickupPlaceIdentifier: newPickupPlace?.identifier ?? null,
-                    // only the opening hours of a carrier's pickup place are unknown to the API, the stores' ones are not
-                    pickupPlaceClosedDates:
-                        newPickupPlace && isPacketeryTransport(newTransport?.transportTypeCode)
-                            ? getPickupPlaceClosedDates(newPickupPlace, new Date(), displayTimezone)
-                            : [],
+                    pickupPlaceClosedDates,
                     cartUuid,
                 },
             },

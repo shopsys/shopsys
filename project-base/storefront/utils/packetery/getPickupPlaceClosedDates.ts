@@ -2,7 +2,8 @@ import { createIntlDateTimeFormatter } from 'utils/formaters/createIntlDateTimeF
 import { StoreOrPacketeryPoint } from './types';
 
 /**
- * The regular opening hours hold for any date, exception days are known only as far ahead as Packeta publishes them
+ * The regular opening hours hold for any date, exception days are known only as far ahead as Packeta publishes them;
+ * the API accepts at most 60 dates, so raising the limit makes every Packeta pickup point selection fail
  */
 const CLOSED_DATES_DAYS_AHEAD = 60;
 
