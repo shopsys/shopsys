@@ -29,7 +29,7 @@ export const MyReviewItem: FC<MyReviewItemProps> = ({ productReview }) => {
 
     return (
         <ProductReviewItem
-            arePhotosOnGreyBackground
+            isCard
             className="scroll-mt-fixed-header"
             id={getProductReviewHtmlId(productReview.uuid)}
             leadingContent={
