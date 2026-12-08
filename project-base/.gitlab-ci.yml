@@ -688,18 +688,17 @@ service:merge_request:
         - chmod +x ./deploy/deploy-project.sh && ./deploy/deploy-project.sh deploy
 
 sentry-release-commits:
-    image:
-        name: getsentry/sentry-cli:latest
-        entrypoint: [""]
+    image: node:24.22.3-alpine3.23
     stage: deploy
     needs: []
     tags:
         - deploy
     variables:
-        GIT_DEPTH: 0
         SENTRY_ORG: shopsys
         SENTRY_RELEASE: ${CI_COMMIT_SHORT_SHA}
-    before_script: []
+        SENTRY_CLI_NO_TELEMETRY: "1"
+    before_script:
+        - npm install --global --ignore-scripts --no-audit --no-fund @sentry/cli@4.7.0
     rules:
         -   if: '$MIRROR_ONLY == "true"'
             when: never
@@ -709,9 +708,9 @@ sentry-release-commits:
         -   if: '$CI_COMMIT_BRANCH == "devel" || $CI_COMMIT_BRANCH =~ /^devel-.*$/'
         -   if: '$CI_COMMIT_BRANCH == "alpha" || $CI_COMMIT_BRANCH =~ /^alpha-.*$/'
     script:
-        - sentry-cli releases new "${SENTRY_RELEASE}" || sentry-cli releases info "${SENTRY_RELEASE}"
-        - sentry-cli releases set-commits "${SENTRY_RELEASE}" --auto --ignore-missing
-        - sentry-cli releases finalize "${SENTRY_RELEASE}"
+        - sentry release create "${SENTRY_RELEASE}" || sentry release view "${SENTRY_RELEASE}"
+        - sentry release set-commits "${SENTRY_RELEASE}" --auto
+        - sentry release finalize "${SENTRY_RELEASE}"
 
 deploy:production:
     <<: *deploy
