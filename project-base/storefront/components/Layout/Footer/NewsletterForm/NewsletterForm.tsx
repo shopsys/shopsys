@@ -1,3 +1,4 @@
+import { MailIcon } from 'components/Basic/Icon/MailIcon';
 import { SubmitButton } from 'components/Forms/Button/SubmitButton';
 import { Form } from 'components/Forms/Form/Form';
 import { TextInputControlled } from 'components/Forms/TextInput/TextInputControlled';
@@ -39,10 +40,16 @@ export const NewsletterForm: FC = () => {
     return (
         <FooterContainer className="border-t-0! bg-background-brand text-text-inverted">
             <div className="grid grid-cols-1 vl:grid-cols-[minmax(20rem,28rem)_minmax(0,32rem)] items-center vl:justify-center gap-4 vl:gap-12">
-                <div className="flex flex-col gap-1.5">
-                    <span className="font-semibold text-text-inverted text-xs uppercase tracking-widest">
-                        {t('Newsletter')}
-                    </span>
+                {/* the envelope in a circle repeats the icon of the page heroes instead of a generic eyebrow label */}
+                <div className="flex items-center gap-4">
+                    <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-white-alpha-700 lg:size-16">
+                        <MailIcon
+                            aria-hidden="true"
+                            className="size-7 text-icon-inverted lg:size-8"
+                            focusable="false"
+                        />
+                    </div>
+
                     <h2 className="text-balance font-secondary font-semibold text-text-inverted text-xl leading-tight tracking-tight lg:text-2xl">
                         {t('Sign up for our newsletter and get 15% off your next purchase')}
                     </h2>
