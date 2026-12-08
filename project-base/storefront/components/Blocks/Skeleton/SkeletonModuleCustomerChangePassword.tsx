@@ -1,11 +1,15 @@
-import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
+import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { SkeletonModuleCustomer } from './SkeletonModuleCustomer';
+import { SkeletonModuleForm } from './SkeletonModuleForm';
 import { SkeletonModulePageHero } from './SkeletonModulePageHero';
 
-export const SkeletonModuleCustomerChangePassword: FC = () => (
-    <SkeletonModuleCustomer>
-        <SkeletonModulePageHero />
+export const SkeletonModuleCustomerChangePassword: FC = () => {
+    const { t } = useTranslation();
 
-        <Skeleton className="h-62.5 rounded-card" />
-    </SkeletonModuleCustomer>
-);
+    return (
+        <SkeletonModuleCustomer>
+            <SkeletonModulePageHero />
+            <SkeletonModuleForm sections={[{ rows: ['field', ['half', 'half']] }]} submitLabel={t('Change password')} />
+        </SkeletonModuleCustomer>
+    );
+};

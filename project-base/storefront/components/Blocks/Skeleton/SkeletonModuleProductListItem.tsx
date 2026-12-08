@@ -65,10 +65,8 @@ const SkeletonModuleProductGridListItem: FC<SkeletonModuleProductGridListItemPro
         )}
     >
         {size === 'large' && (visibleItemsConfig?.productListButtons ?? visibleItemsConfig === undefined) && (
-            <div className="-mb-2.5 flex h-6 justify-end gap-1">
-                <Skeleton className="size-5" />
-                <Skeleton className="size-5" />
-            </div>
+            // keeps the row of the comparison and wishlist icons empty, so the image starts where it does on the loaded card
+            <div className="-mb-2.5 h-6" />
         )}
 
         <Skeleton
