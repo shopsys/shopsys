@@ -1,0 +1,29 @@
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 1rem;
+}
+
+.media-tile-checkbox {
+    opacity: 0;
+
+    .media-tile:hover &,
+    &:checked,
+    &:focus-visible {
+        opacity: 1;
+    }
+}
+
+.media-tile-preview {
+    aspect-ratio: 4 / 3;
+}
+
+.media-drop-zone-active,
+.media-drop-target {
+    outline: 2px dashed var(--tblr-primary);
+    outline-offset: -2px;
+}
+
+.media-move-folders {
+    max-height: 20rem;
+}

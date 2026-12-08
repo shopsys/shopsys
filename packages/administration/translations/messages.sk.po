@@ -4,6 +4,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sk\n"
 
+msgid "\"%name%\" already exists in the folder. Do you want to overwrite it, or save it as \"%suggestedName%\"?"
+msgstr "\"%name%\" už v priečinku existuje. Chcete ho prepísať, alebo uložiť ako \"%suggestedName%\"?"
+
+msgid "\"%name%\" already exists."
+msgstr "\"%name%\" už existuje."
+
 msgid "%categoryName% - Combinations"
 msgstr "%categoryName% - Kombinácie"
 
@@ -135,6 +141,9 @@ msgstr "Všetky ceny musia byť spracované manuálne ak je zaškrtnuté, inak b
 
 msgid "All statuses"
 msgstr "Všetky stavy"
+
+msgid "Allowed extensions: %extensions%"
+msgstr "Povolené prípony: %extensions%"
 
 msgid "Alternate language"
 msgstr "Alternatívny jazyk"
@@ -349,6 +358,9 @@ msgstr "Zmeniť za"
 msgid "Change log"
 msgstr "Log zmien"
 
+msgid "Change the extension?"
+msgstr "Zmeniť príponu?"
+
 msgid "Choose"
 msgstr "Vybrať"
 
@@ -465,6 +477,9 @@ msgstr "Skopírované"
 
 msgid "Copy JSON"
 msgstr "Skopírovať JSON"
+
+msgid "Copy URL"
+msgstr "Kopírovať URL"
 
 msgid "Copy the entire JSON document"
 msgstr "Skopírovať celý JSON dokument"
@@ -739,6 +754,12 @@ msgstr "Zobrazuje sa"
 msgid "Do you really want to change order status to <strong>%s</strong>?"
 msgstr "Naozaj chcete zmeniť stav objednávky na <strong>%s</strong>?"
 
+msgid "Do you really want to delete \"%name%\"?"
+msgstr "Naozaj chcete zmazať \"%name%\"?"
+
+msgid "Do you really want to delete %count% item?|Do you really want to delete %count% items?"
+msgstr "Naozaj chcete zmazať %count% položku?|Naozaj chcete zmazať %count% položky?|Naozaj chcete zmazať %count% položiek?"
+
 msgid "Do you really want to delete this category?"
 msgstr "Naozaj chcete odstrániť túto kategóriu?"
 
@@ -787,6 +808,9 @@ msgstr "Naozaj chcete odstrániť tento obchod? Tento krok je nezvratný!"
 msgid "Do you really want to send the order to Packetery again? Remove the cause of the rejection first, otherwise Packetery will reject it again."
 msgstr "Naozaj chcete objednávku znova odoslať do Packetery? Najskôr odstráňte príčinu odmietnutia, inak ju Packetery znova odmietne."
 
+msgid "Do you want to change the extension from \".%oldExtension%\" to \".%newExtension%\"?"
+msgstr "Chcete zmeniť príponu z \".%oldExtension%\" na \".%newExtension%\"?"
+
 msgid "Domain"
 msgstr "Doména"
 
@@ -810,6 +834,9 @@ msgstr "Pretiahnite sem váš súbor"
 
 msgid "Drag your files here"
 msgstr "Pretiahnite sem vaše súbory"
+
+msgid "Drop files here or upload them."
+msgstr "Pretiahnite sem súbory, alebo ich nahrajte."
 
 msgid "Duration (seconds)"
 msgstr "Trvánie (sekundy)"
@@ -997,6 +1024,9 @@ msgstr "Vložte 6-miestny overovací kód z e-mailu"
 msgid "Enter a 6 digit authentication from your two factor authentication mobile application."
 msgstr "Zadajte 6-miestny autentifikačný kód z vašej mobilnej aplikácie pre dvojfaktorovú autentifikáciu."
 
+msgid "Enter a name."
+msgstr "Zadajte názov."
+
 msgid "Enter one-time passcode."
 msgstr "Vložte jednorazový prístupový kód."
 
@@ -1008,6 +1038,9 @@ msgstr "Chyba"
 
 msgid "Error message of the last run"
 msgstr "Chybové hlásenie posledného behu"
+
+msgid "Error occurred, try again please."
+msgstr "Nastala chyba, skúste to prosím znovu."
 
 msgid "Error while importing CSV file."
 msgstr "Chyba pri importe CSV súboru."
@@ -1057,6 +1090,12 @@ msgstr "Feedy"
 msgid "File"
 msgstr "Súbor"
 
+msgid "File \"%name%\" is too big."
+msgstr "Súbor \"%name%\" je príliš veľký."
+
+msgid "File already exists"
+msgstr "Súbor už existuje"
+
 msgid "File will be removed from the record after saving"
 msgstr "Súbor bude po uložení odobraný zo záznamu"
 
@@ -1065,6 +1104,12 @@ msgstr "Súbory"
 
 msgid "Fill in the withdrawal data and save this form to change the order status to withdrawn. Closing the window will keep the current status."
 msgstr "Vyplňte údaje o odstúpení a uložte tento formulár, čím zmeníte stav objednávky na Odstúpené od zmluvy. Zatvorením okna zostane zachovaný aktuálny stav."
+
+msgid "Filter by name"
+msgstr "Filtrovať podľa názvu"
+
+msgid "First modified first"
+msgstr "Najskôr upravené"
 
 msgid "First name"
 msgstr "Krstné meno"
@@ -1077,6 +1122,12 @@ msgstr "Príznaky"
 
 msgid "Flags overview"
 msgstr "Prehľad značiek"
+
+msgid "Folder names separated by a slash must not be empty."
+msgstr "Názvy priečinkov oddelené lomkou nesmú byť prázdne."
+
+msgid "Folders are deleted with all their content."
+msgstr "Priečinky sa zmažú aj s celým obsahom."
 
 msgid "For security reasons, password reset links are only valid for a limited time."
 msgstr "Z bezpečnostných dôvodov je odkaz na reset hesla platný iba určitú dobu."
@@ -1240,6 +1291,9 @@ msgstr "Názov položky"
 msgid "Items"
 msgstr "Položky"
 
+msgid "Keep .%extension%"
+msgstr "Ponechať .%extension%"
+
 msgid "Keep empty if you do not want to limit the price by products' weight"
 msgstr "Nechajte prázdne, ak nechcete obmedziť cenu podľa hmotnosti produktov"
 
@@ -1249,6 +1303,9 @@ msgstr "Preklad jazykovej konštanty"
 msgid "Language constants"
 msgstr "Jazykové konštanty"
 
+msgid "Largest first"
+msgstr "Od najväčšieho"
+
 msgid "Last %limit% customer orders"
 msgstr "Posledných %limit% objednávok zákazníka"
 
@@ -1257,6 +1314,9 @@ msgstr "Posledných 7 dní"
 
 msgid "Last action"
 msgstr "Posledná akcia"
+
+msgid "Last modified first"
+msgstr "Naposledy upravené"
 
 msgid "Last name"
 msgstr "Priezvisko"
@@ -1369,11 +1429,23 @@ msgstr "Pondelok"
 msgid "Move"
 msgstr "Presunúť"
 
+msgid "Move here"
+msgstr "Presunúť sem"
+
+msgid "Move to folder"
+msgstr "Presunúť do priečinka"
+
 msgid "My account"
 msgstr "Môj účet"
 
 msgid "Name"
 msgstr "Názov"
+
+msgid "Name A–Z"
+msgstr "Názov A–Z"
+
+msgid "Name Z–A"
+msgstr "Názov Z–A"
 
 msgid "Navigation"
 msgstr "Navigácia"
@@ -1425,6 +1497,9 @@ msgstr "Nová dodacia adresa"
 
 msgid "New flag"
 msgstr "Nová značka"
+
+msgid "New folder"
+msgstr "Nový priečinok"
 
 msgid "New gift plan"
 msgstr "Nový darčekový plán"
@@ -1542,6 +1617,9 @@ msgstr "Neboli nahrané žiadne obrázky pre túto recenziu."
 
 msgid "No inquiries found."
 msgstr "Neboli nájdené žiadne poptávky."
+
+msgid "No items match the filter."
+msgstr "Filtru nezodpovedá žiadna položka."
 
 msgid "No logs created so far."
 msgstr "Žiadne protokoly nie sú zatiaľ vytvorené."
@@ -1717,6 +1795,9 @@ msgstr "Pôvod"
 msgid "Overview"
 msgstr "Prehľad"
 
+msgid "Overwrite"
+msgstr "Prepísať"
+
 msgid "Packetery rejected the order"
 msgstr "Packetery objednávku odmietla"
 
@@ -1746,6 +1827,9 @@ msgstr "Parametre"
 
 msgid "Parameters overview"
 msgstr "Prehľad parametrov"
+
+msgid "Parent folder"
+msgstr "Nadradený priečinok"
 
 msgid "Payment"
 msgstr "Platba"
@@ -1966,11 +2050,20 @@ msgstr "Refundovaná čiastka bola zmenená."
 msgid "Rejected"
 msgstr "Zamietnuto"
 
+msgid "Reload"
+msgstr "Načítať znova"
+
 msgid "Remove"
 msgstr "Odstrániť"
 
 msgid "Remove rule"
 msgstr "Odstrániť pravidlo"
+
+msgid "Rename"
+msgstr "Premenovať"
+
+msgid "Rename \"%name%\""
+msgstr "Premenovať \"%name%\""
 
 msgid "Replace file"
 msgstr "Nahradiť súbor"
@@ -2073,6 +2166,9 @@ msgstr "Uložiť korekciu"
 
 msgid "Save items"
 msgstr "Uložiť položky"
+
+msgid "Save under the new name"
+msgstr "Uložiť pod novým názvom"
 
 msgid "Saving correction..."
 msgstr "Ukladanie korekcie..."
@@ -2203,6 +2299,9 @@ msgstr "Vybrať kategóriu"
 msgid "Select new value"
 msgstr "Vybrať novú hodnotu"
 
+msgid "Select none"
+msgstr "Zrušiť výber"
+
 msgid "Select row"
 msgstr "Vybrať riadok"
 
@@ -2290,11 +2389,17 @@ msgstr "Banner"
 msgid "Slider items"
 msgstr "Bannery"
 
+msgid "Smallest first"
+msgstr "Od najmenšieho"
+
 msgid "Some data may not be localized or serve the technical administrators of the e-shop."
 msgstr "Niektoré údaje nemusia byť lokalizované alebo slúžia technickým administrátorom e-shopu."
 
 msgid "Some items cannot be imported due to errors:"
 msgstr "Niečé položky nemôžu byť importované kvôli chybám:"
+
+msgid "Sort"
+msgstr "Zoradenie"
 
 msgid "Special price"
 msgstr "Špeciálna cena"
@@ -2386,6 +2491,15 @@ msgstr "Aktuálny zoznam URL adries sa nachádza v repozitári projektu v súbor
 msgid "The days are used to display proper stores opening hours, to calculate order withdrawal deadline, and to calculate the expected delivery date of transports."
 msgstr "Tieto dni sa používajú na zobrazenie správnych otváracích hodín obchodov, na výpočet lehoty na odstúpenie od objednávky a na výpočet predpokladaného dátumu doručenia dopráv."
 
+msgid "The name must not contain a backslash."
+msgstr "Názov nesmie obsahovať spätnú lomku."
+
+msgid "The name must not contain a slash or a backslash."
+msgstr "Názov nesmie obsahovať lomku ani spätnú lomku."
+
+msgid "The name must not start with a dot."
+msgstr "Názov nesmie začínať bodkou."
+
 msgid "The password reset link you used is invalid, expired, or has already been used."
 msgstr "Odkaz na resetovanie hesla je neplatný, expirovaný alebo už bol použitý."
 
@@ -2427,6 +2541,12 @@ msgstr "Táto značka nemôže byť odstránená, pretože sa používa v defin�
 
 msgid "This flag cannot be deleted."
 msgstr "Tento príznak nie je možné odstrániť."
+
+msgid "This folder has no subfolders."
+msgstr "Tento priečinok nemá žiadne podpriečinky."
+
+msgid "This folder is empty."
+msgstr "Tento priečinok je prázdny."
 
 msgid "This is the last customer user. It will remove all its related data. Do you really want to delete it ?"
 msgstr "Toto je posledný používateľ zákazníka. Odstráni to všetky súvisísie údaje. Naozaj to chcete odstrániť?"
@@ -2545,6 +2665,12 @@ msgstr "Typ"
 msgid "URL addresses"
 msgstr "URL adresy"
 
+msgid "URL could not be copied to the clipboard."
+msgstr "URL sa nepodarilo skopírovať do schránky."
+
+msgid "URL of \"%name%\" was copied to the clipboard."
+msgstr "URL súboru \"%name%\" bolo skopírované do schránky."
+
 msgid "URL will be deleted after saving."
 msgstr "URL bude vymazané po uložení."
 
@@ -2593,6 +2719,9 @@ msgstr "Zoznam nepoužívaných pekných URL"
 msgid "Upload files"
 msgstr "Nahrať súbory"
 
+msgid "Uploading \"%name%\" (%current% of %total%)…"
+msgstr "Nahrávam \"%name%\" (%current% z %total%)…"
+
 msgid "Upon inquiry"
 msgstr "Na dopytovanie"
 
@@ -2601,6 +2730,12 @@ msgstr "?"
 
 msgid "Use"
 msgstr "Používať"
+
+msgid "Use .%extension%"
+msgstr "Použiť .%extension%"
+
+msgid "Use this name"
+msgstr "Použiť tento názov"
 
 msgid "Used: %currentLength% characters. Recommended max. %recommendedLength%"
 msgstr "Využité: %currentLength% znakov. Odporúčané max. %recommendedLength%"
@@ -2698,6 +2833,9 @@ msgstr "Na tejto URL adrese nemáme nič, čo by sme Vám ukázali."
 msgid "Weak"
 msgstr "Slabé"
 
+msgid "Web-safe name:"
+msgstr "Názov vhodný pre web:"
+
 msgid "Wednesday"
 msgstr "Streda"
 
@@ -2724,6 +2862,9 @@ msgstr "Áno"
 
 msgid "You are not allowed to access the requested page. Please ask your administrator to grant you access to the requested page."
 msgstr "Nemáte povolený prístup k požadovanej stránke. Požiadajte, prosím, svojho administrátora o udelenie prístupu k požadovanej stránke."
+
+msgid "You can also drop files and folders here. Drag items onto a folder to move them."
+msgstr "Súbory a priečinky sem môžete aj pretiahnuť. Položky presuniete pretiahnutím na priečinok."
 
 msgid "You can change the settings <a href=\"%linkUrl%\">here</a>."
 msgstr "Nastavenia môžete zmeniť <a href=\"%linkUrl%\">tu</a>."
