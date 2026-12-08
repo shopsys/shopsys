@@ -2,6 +2,7 @@ import { OpeningStatus } from 'components/Blocks/OpeningHours/OpeningStatus';
 import { TIDs } from 'cypress/tids';
 import { TypeOpeningHours } from 'graphql/types';
 import { Fragment } from 'react';
+import { twJoin } from 'tailwind-merge';
 import { formatAccessibleTime } from 'utils/accessibility/formatAccessibleTime';
 import { useFormatDate } from 'utils/formatting/useFormatDate';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -12,13 +13,12 @@ import { twMergeCustom } from 'utils/twMerge';
 export const OpeningHours: FC<{
     openingHours: StoreOrPacketeryPoint['openingHours'] | TypeOpeningHours;
     className?: string;
-    variant?: 'default' | 'compact';
     /**
      * When set (even to null), the days are shown as a standard Monday-Sunday week without dates
      * and the day of the pickup is highlighted instead of today
      */
     pickupDate?: Date | null;
-}> = ({ openingHours, className, variant = 'default', pickupDate }) => {
+}> = ({ openingHours, className, pickupDate }) => {
     const { t, lang } = useTranslation();
     const { formatDate } = useFormatDate();
     const isStandardWeek = pickupDate !== undefined;
@@ -92,14 +92,13 @@ export const OpeningHours: FC<{
 
             <ul
                 aria-label={t('Opening hours', { ns: 'accessibility' })}
-                className={twMergeCustom('flex flex-col gap-1 self-baseline text-text-default text-xs', className)}
+                className={twMergeCustom('flex flex-col gap-1 self-baseline text-sm text-text-default', className)}
                 data-tid={TIDs.opening_hours}
             >
                 {openingHoursOfDays.map(({ date, dayOfWeek, openingHoursRanges }) => {
                     const isHighlighted = highlightedDayOfWeek === dayOfWeek;
                     const isToday = !isStandardWeek && isHighlighted;
                     const isClosedWholeDay = openingHoursRanges.length === 0;
-                    const isCompact = variant === 'compact';
                     const dayLabel = isStandardWeek
                         ? getDayName(openingHours.dayOfWeek, dayOfWeek)
                         : `${getDayName(openingHours.dayOfWeek, dayOfWeek)} ${formatDate(date)}`;
@@ -121,22 +120,17 @@ export const OpeningHours: FC<{
                             key={dayOfWeek}
                             aria-current={isToday ? 'date' : undefined}
                             aria-label={dayAriaText}
-                            className={twMergeCustom(
-                                'flex list-none flex-col flex-wrap gap-x-5 gap-y-2 rounded-card sm:flex-row sm:items-center',
-                                isCompact ? 'px-3 py-2' : 'p-2',
-                                isHighlighted && !isCompact && 'bg-background-accent-less',
-                                isHighlighted && isCompact && 'bg-background-default',
-                                !isHighlighted && 'hover:bg-background-more',
+                            // the highlighted day is white with a border so it stands out on a white page and in a grey card alike
+                            className={twJoin(
+                                'flex list-none flex-col flex-wrap gap-x-5 gap-y-1 rounded-detail px-3 py-2 sm:flex-row sm:items-center',
+                                isHighlighted && 'bg-background-default ring-1 ring-border-less ring-inset',
                             )}
                         >
-                            <span
-                                aria-hidden="true"
-                                className={twMergeCustom('font-semibold', isCompact ? 'w-36 text-xs' : 'h6 w-44')}
-                            >
+                            <span aria-hidden="true" className="w-44 font-ui">
                                 {dayLabel}
                             </span>
 
-                            <span aria-hidden="true" className={twMergeCustom(isCompact && 'text-xs')}>
+                            <span aria-hidden="true">
                                 {isClosedWholeDay
                                     ? t('Closed')
                                     : openingHoursRanges.map(({ openingTime, closingTime }, index) => {
@@ -152,10 +146,7 @@ export const OpeningHours: FC<{
                             </span>
 
                             {isToday && (
-                                <OpeningStatus
-                                    className={twMergeCustom('self-baseline sm:self-auto', isCompact && 'text-xs')}
-                                    status={openingHours.status}
-                                />
+                                <OpeningStatus className="self-baseline sm:self-auto" status={openingHours.status} />
                             )}
                         </li>
                     );

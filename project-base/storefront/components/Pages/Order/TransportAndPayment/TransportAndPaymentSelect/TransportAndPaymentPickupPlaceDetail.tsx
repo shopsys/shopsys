@@ -117,11 +117,7 @@ export const TransportAndPaymentPickupPlaceDetail: FC<TransportAndPaymentPickupP
                                     id={openingHoursId}
                                     keyName="store-opening-hours"
                                 >
-                                    <OpeningHours
-                                        className="w-full"
-                                        openingHours={pickupPlace.openingHours}
-                                        variant="compact"
-                                    />
+                                    <OpeningHours className="w-full" openingHours={pickupPlace.openingHours} />
                                 </AnimateCollapseDiv>
                             )}
                         </AnimatePresence>

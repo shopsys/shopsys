@@ -83,7 +83,9 @@ export const ContactInformationDeliveryPickUpAddress: FC = () => {
                     <AnimatePresence initial={false}>
                         {isWeekOpeningHoursVisible && (
                             <AnimateCollapseDiv className="block!" id={weekOpeningHoursId} keyName="week-opening-hours">
-                                <OpeningHours openingHours={nextDaysOpeningHours} variant="compact" />
+                                {/* the days keep side padding for the highlighted today, which is not in this list,
+                                    so they move by it to line up with today's hours above */}
+                                <OpeningHours className="-mx-3" openingHours={nextDaysOpeningHours} />
                             </AnimateCollapseDiv>
                         )}
                     </AnimatePresence>
