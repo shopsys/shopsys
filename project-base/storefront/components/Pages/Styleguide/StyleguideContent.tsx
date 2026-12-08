@@ -4,9 +4,14 @@ import { createRef, ReactNode, RefObject, useMemo } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { isEnvironment } from 'utils/isEnvironment';
 import { useHashNavigation } from 'utils/ui/useHashNavigation';
+import { StyleguideAlerts } from './StyleguideAlerts';
+import { StyleguideCountBadges, StyleguideFlags, StyleguideStatusBadges } from './StyleguideBadges';
+import { StyleguideBreadcrumbs } from './StyleguideBreadcrumbs';
 import { StyleguideButtons } from './StyleguideButtons';
 import { StyleguideCheckboxes } from './StyleguideCheckboxes';
 import { StyleguideColors } from './StyleguideColors';
+import { StyleguideDrawer } from './StyleguideDrawer';
+import { StyleguideDropzone } from './StyleguideDropzone';
 import { StyleguideCode, StyleguideSection } from './StyleguideElements';
 import { StyleguideForms } from './StyleguideForms';
 import { StyleguideHeaderFooterThemes } from './StyleguideHeaderFooterThemes';
@@ -14,14 +19,18 @@ import { StyleguideIconButtons } from './StyleguideIconButtons';
 import { StyleguideIcons } from './StyleguideIcons.generated';
 import { StyleguideInfobox } from './StyleguideInfobox';
 import { StyleguideLinks } from './StyleguideLinks';
+import { StyleguideLoading } from './StyleguideLoading';
 import { StyleguideNavigation, StyleguideNavigationGroup } from './StyleguideNavigation';
 import { StyleguideNotImplementedYet } from './StyleguideNotImplementedYet';
+import { StyleguidePagination } from './StyleguidePagination';
 import { StyleguidePopups } from './StyleguidePopups';
 import { StyleguideRadiogroup } from './StyleguideRadiogroup';
 import { StyleguideRadius } from './StyleguideRadius';
+import { StyleguideRangeSlider } from './StyleguideRangeSlider';
 import { StyleguideSelects } from './StyleguideSelects';
 import { StyleguideSpinboxes } from './StyleguideSpinboxes';
 import { StyleguideTables } from './StyleguideTables';
+import { StyleguideTabs } from './StyleguideTabs';
 import { StyleguideToasts } from './StyleguideToasts';
 import { StyleguideTooltips } from './StyleguideTooltips';
 import { StyleguideTypography } from './StyleguideTypography';
@@ -31,6 +40,7 @@ import { ThemeColorBlock } from './themeColors';
 const STYLEGUIDE_GROUPS = [
     'Foundations',
     'Actions',
+    'Navigation',
     'Forms',
     'Feedback and overlays',
     'Data display',
@@ -120,6 +130,29 @@ const getStyleguideSections = (
         content: <StyleguideLinks />,
     },
     {
+        id: 'tabs',
+        group: 'Navigation',
+        title: 'Tabs',
+        description:
+            'Tabs switch the order or the visible part of the content on the same page: the product list and review sorting and the product detail sections.',
+        content: <StyleguideTabs />,
+    },
+    {
+        id: 'breadcrumbs',
+        group: 'Navigation',
+        title: 'Breadcrumbs',
+        description: 'The path from the home page to the current page, rendered above the page heading.',
+        content: <StyleguideBreadcrumbs />,
+    },
+    {
+        id: 'pagination',
+        group: 'Navigation',
+        title: 'Pagination',
+        description:
+            'Pages of a product or article list, with the optional button that loads the next page under the list.',
+        content: <StyleguidePagination />,
+    },
+    {
         id: 'forms',
         group: 'Forms',
         title: 'Form layout',
@@ -156,6 +189,27 @@ const getStyleguideSections = (
         content: <StyleguideSpinboxes />,
     },
     {
+        id: 'range-slider',
+        group: 'Forms',
+        title: 'Range slider',
+        description: 'Two thumbs and two fields for a range of numbers, e.g. the price in the product filter.',
+        content: <StyleguideRangeSlider />,
+    },
+    {
+        id: 'dropzone',
+        group: 'Forms',
+        title: 'Dropzone',
+        description: 'A form field for attaching images by dropping them or picking them from the device.',
+        content: <StyleguideDropzone />,
+    },
+    {
+        id: 'alerts',
+        group: 'Feedback and overlays',
+        title: 'Alerts',
+        description: 'Messages in the page about a situation that lasts, in four tones.',
+        content: <StyleguideAlerts />,
+    },
+    {
         id: 'infobox',
         group: 'Feedback and overlays',
         title: 'Infobox',
@@ -182,6 +236,41 @@ const getStyleguideSections = (
         title: 'Popups',
         description: 'Modal dialog rendered into the portal.',
         content: <StyleguidePopups />,
+    },
+    {
+        id: 'drawer',
+        group: 'Feedback and overlays',
+        title: 'Drawer',
+        description: 'A mobile panel that slides in from the right side of the screen.',
+        content: <StyleguideDrawer />,
+    },
+    {
+        id: 'loading',
+        group: 'Feedback and overlays',
+        title: 'Loading states',
+        description: 'Loaders for running actions and skeletons for content that is loading.',
+        content: <StyleguideLoading />,
+    },
+    {
+        id: 'status-badges',
+        group: 'Data display',
+        title: 'Status badges',
+        description: 'The state of a record, such as an order, a payment or a review, in five tones.',
+        content: <StyleguideStatusBadges />,
+    },
+    {
+        id: 'flags',
+        group: 'Data display',
+        title: 'Flags',
+        description: 'Labels of products and blog articles, in the color set in the administration or by their type.',
+        content: <StyleguideFlags />,
+    },
+    {
+        id: 'count-badges',
+        group: 'Data display',
+        title: 'Count badges',
+        description: 'A small number on an icon or a label, such as the items in the cart or the active filters.',
+        content: <StyleguideCountBadges />,
     },
     {
         id: 'tables',
