@@ -48,7 +48,7 @@ describe('ProductReviewItem', () => {
     test('renders an explicitly provided moderation status on the right', () => {
         render(<ProductReviewItem productReview={productReview} reviewStatus={TypeProductReviewStatusEnum.Approved} />);
 
-        expect(screen.getByText('Moderation status').parentElement).toHaveClass('ml-auto');
+        expect(screen.getByText('Moderation status').parentElement).toHaveClass('md:ml-auto');
     });
 
     test('can replace the reviewer avatar and name', () => {
