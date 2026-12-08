@@ -1,6 +1,6 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
-import { getLinkClassName } from 'components/Basic/Link/linkUtils';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
 import { Tooltip } from 'components/Basic/Tooltip/Tooltip';
 import { AdditionalServiceSummaryList } from 'components/Blocks/Product/AdditionalServices/AdditionalServiceSummaryList';
@@ -41,21 +41,27 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
     );
     const complaintItemUnit = complaintItem.orderItem?.unit;
     const complaintItemTotalPrice = complaintItem.orderItem?.totalPrice;
-    const productLink = complaintItem.product?.isVisible ? (
-        <ExtendedNextLink
-            className={twJoin(getLinkClassName({ variant: 'navigation' }), 'vl:w-fit w-full text-sm wrap-break-word')}
-            href={complaintItem.product.slug}
-            skeletonType="product"
-            type="product"
-            aria-label={t('Go to product {{ productName }}', {
-                ns: 'accessibility',
-                productName: complaintItem.productName,
-            })}
-        >
-            {complaintItem.productName}
-        </ExtendedNextLink>
-    ) : (
-        complaintItem.productName
+    // the image is a part of the name link, so it is placed absolutely next to the name
+    const productIdentityContent = (
+        <>
+            <div className="absolute top-0 left-0 flex size-20">
+                <Image
+                    alt={generateProductImageAlt(
+                        complaintItem.product?.fullName ?? complaintItem.productName,
+                        complaintItem.product?.mainCategory?.name,
+                        complaintItem.product?.mainImage?.name,
+                    )}
+                    className="size-full object-contain mix-blend-multiply"
+                    height={80}
+                    src={complaintItem.product?.mainImage?.url}
+                    width={80}
+                />
+            </div>
+
+            <span className={twJoin(PRODUCT_ROW_LINK_NAME_CLASS_NAME, 'font-product-name text-sm wrap-break-word')}>
+                {complaintItem.productName}
+            </span>
+        </>
     );
 
     const openGallery = (initialIndex: number) => {
@@ -76,22 +82,24 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
     return (
         <div className="border-b-border-default flex flex-col gap-4 border-b pb-5 last:border-none last:pb-0">
             <div className="vl:grid vl:grid-cols-[minmax(0,3fr)_minmax(8rem,2fr)_1fr_2fr] vl:gap-5 flex w-full flex-wrap items-center justify-between gap-3">
-                <div className="vl:w-auto flex w-full min-w-0 items-center gap-5">
-                    <div className="flex size-20 shrink-0">
-                        <Image
-                            alt={generateProductImageAlt(
-                                complaintItem.product?.fullName ?? complaintItem.productName,
-                                complaintItem.product?.mainCategory?.name,
-                                complaintItem.product?.mainImage?.name,
-                            )}
-                            className="size-full object-contain mix-blend-multiply"
-                            height={80}
-                            src={complaintItem.product?.mainImage?.url}
-                            width={80}
-                        />
-                    </div>
-
-                    <div className="font-product-name min-w-0 text-sm wrap-break-word">{productLink}</div>
+                <div className="vl:w-auto relative flex min-h-20 w-full min-w-0 flex-col justify-center pl-25">
+                    {complaintItem.product?.isVisible ? (
+                        <ExtendedNextLink
+                            className={twJoin(PRODUCT_ROW_LINK_CLASS_NAME, 'w-fit max-w-full')}
+                            data-focus-color="preserve"
+                            href={complaintItem.product.slug}
+                            skeletonType="product"
+                            type="product"
+                            aria-label={t('Go to product {{ productName }}', {
+                                ns: 'accessibility',
+                                productName: complaintItem.productName,
+                            })}
+                        >
+                            {productIdentityContent}
+                        </ExtendedNextLink>
+                    ) : (
+                        <div>{productIdentityContent}</div>
+                    )}
                 </div>
 
                 {complaintItem.catnum && (
