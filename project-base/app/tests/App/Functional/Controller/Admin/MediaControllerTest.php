@@ -15,6 +15,7 @@ use Tests\App\Test\ApplicationTestCase;
 final class MediaControllerTest extends ApplicationTestCase
 {
     private const string MEDIA_PAGE_PATH = '/admin/media/';
+    private const string MEDIA_PICKER_PATH = '/admin/media/picker';
 
     /**
      * @inject
@@ -179,6 +180,18 @@ final class MediaControllerTest extends ApplicationTestCase
         self::getCurrentClient()->xmlHttpRequest('GET', $urls['items'], ['path' => $this->directory]);
 
         $this->assertResponseStatusCodeSame(403);
+    }
+
+    public function testPickerRendersManagerInPickerMode(): void
+    {
+        $client = $this->configureCurrentClient('admin', 'admin123');
+
+        $crawler = $client->request('GET', self::MEDIA_PICKER_PATH);
+
+        $this->assertResponseStatusCodeSame(200);
+        $manager = $crawler->filter('[data-controller="media-manager"]');
+        $this->assertSame('picker', $manager->attr('data-media-manager-mode-value'));
+        $this->assertCount(1, $manager->filter('[data-media-manager-target="selectButton"]'));
     }
 
     /**

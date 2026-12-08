@@ -1,3 +1,4 @@
+{% set mode = mode ?? 'page' %}
 <div
     class="media-manager"
     data-controller="media-manager"
@@ -10,9 +11,17 @@
     data-media-manager-download-url-value="{{ url('admin_media_download') }}"
     data-media-manager-allowed-extensions-value="{{ allowedExtensions|json_encode }}"
     data-media-manager-max-upload-size-value="{{ maxUploadSizeInBytes }}"
+    data-media-manager-mode-value="{{ mode }}"
     data-action="dragstart->media-manager#startDrag dragend->media-manager#endDrag dragover->media-manager#dragOver dragleave->media-manager#dragLeave drop->media-manager#drop"
 >
     <div class="btn-toolbar gap-2 mb-3" role="toolbar" aria-label="{{ 'Media'|trans }}">
+        {% if mode == 'picker' %}
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-primary" data-media-manager-target="selectButton" data-action="media-manager#selectFile" disabled>
+                    {{ 'Choose'|trans }}
+                </button>
+            </div>
+        {% endif %}
         <div class="btn-group" role="group">
             <button type="button" class="btn btn-icon" title="{{ 'Reload'|trans }}" aria-label="{{ 'Reload'|trans }}" data-action="media-manager#reload">
                 {{ ux_icon('refresh') }}
