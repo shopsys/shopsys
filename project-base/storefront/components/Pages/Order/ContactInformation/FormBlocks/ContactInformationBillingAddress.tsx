@@ -22,10 +22,10 @@ export const ContactInformationBillingAddress: FC = () => {
     const customerValue = useWatch({ name: formMeta.fields.customer.name, control: formProviderMethods.control });
 
     return (
-        <div className="flex flex-col">
+        <>
             <ContactInformationCustomer />
 
-            <FormBlockWrapper className="rounded-t-none pt-5">
+            <FormBlockWrapper>
                 <FormHeading>{t('Billing address')}</FormHeading>
 
                 <AnimatePresence initial={false}>
@@ -94,6 +94,6 @@ export const ContactInformationBillingAddress: FC = () => {
                     onCountryChange={(country) => updateContactInformation({ country })}
                 />
             </FormBlockWrapper>
-        </div>
+        </>
     );
 };

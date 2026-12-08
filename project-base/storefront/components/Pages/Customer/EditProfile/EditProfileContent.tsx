@@ -100,6 +100,7 @@ export const EditProfileContent: FC<EditProfileContentProps> = ({ currentCustome
     return (
         <FormProvider {...formProviderMethods}>
             <Form
+                className="mx-auto w-full max-w-xl"
                 formName={formMeta.formName}
                 onSubmit={formProviderMethods.handleSubmit(onSubmitCustomerChangeProfileFormHandler)}
             >

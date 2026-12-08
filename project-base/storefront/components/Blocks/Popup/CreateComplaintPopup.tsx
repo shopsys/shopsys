@@ -185,7 +185,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
             <FormProvider {...formProviderMethods}>
                 <Form formName={formMeta.formName} onSubmit={formProviderMethods.handleSubmit(createComplaintHandler)}>
                     <FormContentWrapper>
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             {isCreationWithoutOrder && (
                                 <TextInputControlled
                                     control={formProviderMethods.control}
@@ -258,7 +258,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                             />
                         </FormBlockWrapper>
 
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             <FormHeading className="h5">{t('Attachments')}</FormHeading>
 
                             <DropzoneControlled
@@ -281,7 +281,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                             />
                         </FormBlockWrapper>
 
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             <FormHeading className="h5">{t('Email')}</FormHeading>
 
                             <TextInputControlled
@@ -297,7 +297,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                             />
                         </FormBlockWrapper>
 
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             <FormHeading className="h5">{t('Resolution')}</FormHeading>
 
                             <Controller
@@ -336,7 +336,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                             )}
                         </FormBlockWrapper>
 
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             <FormHeading className="h5">{t('Delivery address')}</FormHeading>
 
                             {user && user.deliveryAddresses.length > 0 && !showNewAddressForm && (

@@ -59,7 +59,7 @@ export const ResetPasswordContent: FC = () => {
                 {!isSuccess && (
                     <FormProvider {...formProviderMethods}>
                         <Form
-                            className="flex w-full justify-center"
+                            className="mx-auto flex w-full max-w-xl justify-center"
                             formName={formMeta.formName}
                             onSubmit={formProviderMethods.handleSubmit(onResetPasswordHandler)}
                         >

@@ -144,7 +144,7 @@ export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({
                     onSubmit={formProviderMethods.handleSubmit(onSubmitCustomerUserManageProfileFormHandler)}
                 >
                     <FormContentWrapper>
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             <FormHeading className="h5">{t('Personal data')}</FormHeading>
 
                             <TextInputControlled
@@ -198,7 +198,7 @@ export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({
                             />
                         </FormBlockWrapper>
 
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             <FormHeading className="h5">{formMeta.fields.roleGroup.label}</FormHeading>
 
                             <div
