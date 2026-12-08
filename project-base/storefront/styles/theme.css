@@ -459,7 +459,7 @@
     --color-skeleton-less: var(--color-neutral-100);
 
     --color-overlay-default: #25283d80;
-    --color-overlay-image: #c9c9c980;
+    --color-overlay-loading: #ffffffb3;
 
     /* Domain */
     --color-availability-in-stock: var(--color-green-600);
