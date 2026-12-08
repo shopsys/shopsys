@@ -49,9 +49,7 @@ export const ContactInformationSendOrderButton: FC = () => {
                 )}
             </FormBlockAgreements>
 
-            <div className="vl:mx-20 border-border-default mx-5 border-b" />
-
-            <FormBlockAgreements className="pb-0">
+            <FormBlockAgreements className="pt-0 pb-0">
                 <div className="font-secondary text-sm font-semibold">
                     <Trans
                         defaultTrans="By clicking on the Send order button, you agree with <lnk1>terms and conditions</lnk1> of the e-shop and with the <lnk2>processing of privacy policy</lnk2>."

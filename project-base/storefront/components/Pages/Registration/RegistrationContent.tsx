@@ -74,7 +74,7 @@ export const RegistrationContent: FC = () => {
 
                 <FormProvider {...formProviderMethods}>
                     <Form
-                        className="flex w-full max-w-3xl justify-center"
+                        className="mx-auto flex w-full max-w-xl justify-center"
                         formName={formMeta.formName}
                         onSubmit={formProviderMethods.handleSubmit(onRegistrationHandler)}
                     >

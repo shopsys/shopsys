@@ -119,8 +119,9 @@ export const StyleguidePopups: FC = () => {
                     'On mobile the actions stack and take the full width.',
                     'A confirmation of a destructive action uses role="alertdialog", the small size and the danger variant.',
                     <>
-                        A form in a popup uses <StyleguideCode>{'<FormBlockWrapper variant="plain">'}</StyleguideCode>{' '}
-                        without the gray surface and the small size, so its fields align with the title and the actions.
+                        A form in a popup uses the small size and the same{' '}
+                        <StyleguideCode>FormBlockWrapper</StyleguideCode> sections as a page, so its fields align with
+                        the title and the actions.
                     </>,
                     <>
                         The popup is at most 80 % of the viewport high. Long content needs{' '}

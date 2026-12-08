@@ -18,10 +18,10 @@ export const RegistrationBillingAddress: FC = () => {
     const customerValue = useWatch({ name: formMeta.fields.customer.name, control: formProviderMethods.control });
 
     return (
-        <div className="flex flex-col">
+        <>
             <RegistrationCustomer />
 
-            <FormBlockWrapper className="rounded-t-none pt-5">
+            <FormBlockWrapper>
                 <FormHeading>{t('Billing address')}</FormHeading>
 
                 <AnimatePresence initial={false}>
@@ -83,6 +83,6 @@ export const RegistrationBillingAddress: FC = () => {
                     name={formMeta.fields.country.name}
                 />
             </FormBlockWrapper>
-        </div>
+        </>
     );
 };
