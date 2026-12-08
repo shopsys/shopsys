@@ -13,7 +13,7 @@ import {
     getFieldStateClassName,
 } from 'components/Forms/Lib/fieldUtils';
 import { AnimatePresence } from 'framer-motion';
-import { KeyboardEvent, ReactElement, ReactNode, useRef, useState } from 'react';
+import { KeyboardEvent, ReactElement, ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { FunctionComponentProps } from 'types/globals';
 import { SelectOptionType } from 'types/selectOptions';
@@ -83,9 +83,21 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
     const { t } = useTranslation();
     const wrapperRef = useRef(null);
     const additionalItemRef = useRef(null);
+    const searchInputRef = useRef<HTMLInputElement>(null);
     const [isOpen, setIsOpen] = useState(false);
     const [initialFocusedIndex, setInitialFocusedIndex] = useState<number>();
     const listboxId = `${tid}-listbox`;
+
+    const hasSearchField = !!comboBoxConfig;
+
+    // the search field takes the cursor when the dropdown opens (or when it appears in an open dropdown), not when it
+    // mounts, because a combobox can stay mounted while closed and would take the focus and scroll the page to itself;
+    // a layout effect runs before the focus trap of the list is set up, which would pull the focus into the list
+    useLayoutEffect(() => {
+        if (isOpen && hasSearchField) {
+            searchInputRef.current?.focus();
+        }
+    }, [isOpen, hasSearchField]);
 
     const onSelectToggleOpenHandler = (isOpenFromArguments: boolean) => {
         if (!isOpenFromArguments) {
@@ -165,11 +177,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                 data-tid={tid}
                                 id={tid}
                                 placeholder={placeholder}
-                                // Input mounts only when the dropdown opens, so focusing on mount
-                                // lands the cursor into the search field right after the user opens it.
-                                ref={(node) => {
-                                    node?.focus();
-                                }}
+                                ref={searchInputRef}
                                 role="combobox"
                                 value={comboBoxConfig.searchValue}
                                 className={twMergeCustom(
