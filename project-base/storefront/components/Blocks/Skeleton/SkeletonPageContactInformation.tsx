@@ -18,8 +18,8 @@ export const SkeletonPageContactInformation: FC = () => {
                         <SkeletonModuleForm
                             sections={[
                                 { hasHeading: true, rows: ['field', ['half', 'half'], ['narrow', 'wide']] },
-                                { hasHeading: true, rows: ['checkbox', 'field', ['wide', 'narrow'], 'field', 'checkbox', 'field'] },
-                                { rows: ['checkbox'] },
+                                { hasHeading: true, rows: ['checkbox', 'field', ['wide', 'narrow'], 'field'] },
+                                { rows: ['checkbox', 'checkbox', 'checkbox'] },
                             ]}
                         />
                         <SkeletonModuleOrderAction buttonNext={t('Submit order')} />

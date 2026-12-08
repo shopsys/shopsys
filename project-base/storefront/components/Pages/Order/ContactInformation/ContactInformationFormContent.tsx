@@ -1,19 +1,12 @@
-import { FormBlockWrapper } from 'components/Forms/Form/Form';
-import { TextInputControlled } from 'components/Forms/TextInput/TextInputControlled';
-import { useContactInformationFormMeta } from 'components/Pages/Order/ContactInformation/contactInformationFormMeta';
 import { ContactInformationDeliveryAddress } from 'components/Pages/Order/ContactInformation/FormBlocks/ContactInformationDeliveryAddress';
 import { ContactInformationPersonalInformation } from 'components/Pages/Order/ContactInformation/FormBlocks/ContactInformationPersonalInformation';
-import { useFormContext } from 'react-hook-form';
-import { ContactInformation } from 'store/slices/createContactInformationSlice';
-import { usePersistStore } from 'store/usePersistStore';
+import { twJoin } from 'tailwind-merge';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { isEmailTransport } from 'utils/packetery';
 import { ContactInformationBillingAddress } from './FormBlocks/ContactInformationBillingAddress';
+import { ContactInformationOptions } from './FormBlocks/ContactInformationOptions';
 
 export const ContactInformationFormContent: FC = () => {
-    const updateContactInformation = usePersistStore((store) => store.updateContactInformation);
-    const formProviderMethods = useFormContext<ContactInformation>();
-    const formMeta = useContactInformationFormMeta();
     const { transport } = useCurrentCart();
     const isDeliveryByEmail = isEmailTransport(transport?.transportTypeCode);
 
@@ -25,19 +18,8 @@ export const ContactInformationFormContent: FC = () => {
 
             {!isDeliveryByEmail && <ContactInformationDeliveryAddress />}
 
-            <FormBlockWrapper>
-                <TextInputControlled
-                    control={formProviderMethods.control}
-                    formName={formMeta.formName}
-                    name={formMeta.fields.note.name}
-                    textInputProps={{
-                        label: formMeta.fields.note.label,
-                        type: 'text',
-                        autoComplete: 'note',
-                        onChange: (event) => updateContactInformation({ note: event.currentTarget.value }),
-                    }}
-                />
-            </FormBlockWrapper>
+            {/* the options follow the checkbox of the delivery address as one group of checkboxes */}
+            <ContactInformationOptions className={twJoin(!isDeliveryByEmail && 'not-first:pt-0')} />
         </>
     );
 };
