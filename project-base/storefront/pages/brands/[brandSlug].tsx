@@ -20,6 +20,7 @@ import { useRouter } from 'next/router';
 import { createClient } from 'urql/createClient';
 import { handleServerSideErrorResponseForFriendlyUrls } from 'utils/errors/handleServerSideErrorResponseForFriendlyUrls';
 import { getMappedProductFilter } from 'utils/filterOptions/getMappedProductFilter';
+import { getRedirectWithValidFilter } from 'utils/filterOptions/getRedirectWithValidFilter';
 import { mapParametersFilter } from 'utils/filterOptions/mapParametersFilter';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getRedirectWithOffsetPage } from 'utils/loadMore/getRedirectWithOffsetPage';
@@ -82,7 +83,9 @@ export const getServerSideProps = getServerSidePropsWrapper(
             const urlSlug = getSlugFromServerSideUrl(context.req.url ?? '', context.req.headers);
             const page = getNumberFromUrlQuery(context.query[PAGE_QUERY_PARAMETER_NAME], 1);
             const loadMore = getNumberFromUrlQuery(context.query[LOAD_MORE_QUERY_PARAMETER_NAME], 0);
-            const redirect = getRedirectWithOffsetPage(page, loadMore, urlSlug, context.query);
+            const redirect =
+                getRedirectWithOffsetPage(page, loadMore, urlSlug, context.query) ??
+                getRedirectWithValidFilter(urlSlug, context.query);
 
             if (redirect) {
                 return redirect;
