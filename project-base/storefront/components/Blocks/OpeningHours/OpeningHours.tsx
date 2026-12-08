@@ -6,7 +6,7 @@ import { formatAccessibleTime } from 'utils/accessibility/formatAccessibleTime';
 import { useFormatDate } from 'utils/formatting/useFormatDate';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getIsoDayOfWeek } from 'utils/openingHours/openingHoursOfDay';
-import { StoreOrPacketeryPoint } from 'utils/packetery/types';
+import { PacketeryExceptionDay, StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { twMergeCustom } from 'utils/twMerge';
 
 export const OpeningHours: FC<{
@@ -58,37 +58,15 @@ export const OpeningHours: FC<{
         }
     };
 
-    const formatExceptionDayText = (exceptionDay: {
-        from: string;
-        to?: string | null;
-        times: { open: string; close: string }[];
-    }): string => {
-        const dateRange = exceptionDay.to
-            ? `${formatDate(exceptionDay.from)} - ${formatDate(exceptionDay.to)}`
-            : formatDate(exceptionDay.from);
-
-        const timeRanges = exceptionDay.times.length
-            ? exceptionDay.times.map(({ open, close }) => `${open} - ${close}`).join(', ')
-            : t('Closed');
-
-        return `${dateRange} ${timeRanges}`;
-    };
-
     if (openingHours.openingHoursOfDays.length === 0) {
         return null;
     }
 
     return (
         <>
-            {'exceptionDays' in openingHours &&
-                openingHours.exceptionDays?.map((exceptionDay) => (
-                    <div
-                        key={exceptionDay.from}
-                        className={twMergeCustom('px-3 pt-0 pb-3 text-text-error text-xs', className)}
-                    >
-                        {formatExceptionDayText(exceptionDay)}
-                    </div>
-                ))}
+            {'exceptionDays' in openingHours && (
+                <OpeningHoursExceptions className={className} exceptionDays={openingHours.exceptionDays} />
+            )}
 
             <ul
                 aria-label={t('Opening hours', { ns: 'accessibility' })}
@@ -166,4 +144,35 @@ export const OpeningHours: FC<{
             </ul>
         </>
     );
+};
+
+type OpeningHoursExceptionsProps = {
+    exceptionDays: PacketeryExceptionDay[] | undefined;
+    className?: string;
+};
+
+/**
+ * Holidays and other changes of the regular opening hours of a pickup point, one line each.
+ */
+export const OpeningHoursExceptions: FC<OpeningHoursExceptionsProps> = ({ exceptionDays, className }) => {
+    const { t } = useTranslation();
+    const { formatDate } = useFormatDate();
+
+    const formatExceptionDayText = (exceptionDay: PacketeryExceptionDay): string => {
+        const dateRange = exceptionDay.to
+            ? `${formatDate(exceptionDay.from)} - ${formatDate(exceptionDay.to)}`
+            : formatDate(exceptionDay.from);
+
+        const timeRanges = exceptionDay.times.length
+            ? exceptionDay.times.map(({ open, close }) => `${open} - ${close}`).join(', ')
+            : t('Closed');
+
+        return `${dateRange} ${timeRanges}`;
+    };
+
+    return exceptionDays?.map((exceptionDay) => (
+        <div key={exceptionDay.from} className={twMergeCustom('px-3 pt-0 pb-3 text-text-error text-xs', className)}>
+            {formatExceptionDayText(exceptionDay)}
+        </div>
+    ));
 };
