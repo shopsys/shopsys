@@ -87,6 +87,7 @@ export const ContactContent: FC = () => {
 
                         <FormProvider {...formProviderMethods}>
                             <Form
+                                className="mx-auto w-full max-w-xl"
                                 formName={formMeta.formName}
                                 honeyPot={honeyPot}
                                 onSubmit={formProviderMethods.handleSubmit(onSubmitHandler)}
