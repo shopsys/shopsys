@@ -69,6 +69,7 @@
     "Gallery thumbnails": "Miniatúry galérie",
     "Go back to shop": "Prejsť späť do obchodu",
     "Go to {{ step }} step": "Prejsť na krok {{ step }}",
+    "Go to {{ step }} step, completed": "Prejsť na krok {{ step }}, dokončené",
     "Go to all articles page": "Prejsť na stránku so všetkými článkami",
     "Go to article page of {{ articleName }}": "Prejsť na stránku článku {{ articleName }}",
     "Go to bestseller product page of {{ productName }}": "Prejsť na stránku najprodávanejšieho produktu {{ productName }}",
