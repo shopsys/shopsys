@@ -51,7 +51,7 @@ export const SalesRepresentative: FC<SalesRepresentativeProps> = ({ onContactCli
                     <PhoneIcon className="size-6" />
                     <a
                         aria-label={t('Call sales representative', { ns: 'accessibility' })}
-                        className={twJoin(getLinkClassName({ variant: 'navigation' }), 'text-sm font-semibold')}
+                        className={twJoin(getLinkClassName({ variant: 'navigation' }), 'font-ui text-sm')}
                         href={`tel:${telephone}`}
                         tabIndex={0}
                         onClick={onContactClick}
@@ -68,7 +68,7 @@ export const SalesRepresentative: FC<SalesRepresentativeProps> = ({ onContactCli
                         aria-label={t('Send email to sales representative', { ns: 'accessibility' })}
                         className={twJoin(
                             getLinkClassName({ variant: 'navigation' }),
-                            'thin-scrollbar max-w-64 overflow-x-auto text-sm font-semibold whitespace-nowrap',
+                            'thin-scrollbar font-ui max-w-64 overflow-x-auto text-sm whitespace-nowrap',
                         )}
                         href={`mailto:${email}`}
                         tabIndex={0}
