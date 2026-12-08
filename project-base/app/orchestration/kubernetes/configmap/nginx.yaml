@@ -284,6 +284,19 @@ data:
                 proxy_hide_header       Content-Disposition;
 
                 proxy_pass              {{S3_ENDPOINT}}/{{PROJECT_NAME}}/web$request_uri;
+
+                # WYSIWYG images, send to imageResizer if there are width/height args
+                location ~* ^/content/wysiwyg/.+\.(?:jpe?g|png|gif|webp)$ {
+                    # error_page and proxy_pass are not inherited by nested locations
+                    error_page              403 404 = $custom_error_target;
+                    error_page              468 = @imageResizer;
+
+                    if ($is_args != '') {
+                        return 468; # send to @imageResizer
+                    }
+
+                    proxy_pass              {{S3_ENDPOINT}}/{{PROJECT_NAME}}/web$request_uri;
+                }
             }
 
             # location for backend routes used by customers
