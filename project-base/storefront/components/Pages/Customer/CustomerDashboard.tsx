@@ -210,9 +210,7 @@ const DashboardSection: FC<DashboardSectionProps> = ({
                         <h2 className="h4">{title}</h2>
                         <p className="font-secondary text-text-less mt-1 flex items-center gap-2 text-sm font-semibold">
                             {openLabel}{' '}
-                            <CountBadge className="bg-background-accent-less text-icon-accent">
-                                {hasError || openCount === undefined ? '—' : openCount}
-                            </CountBadge>
+                            {!hasError && openCount !== undefined && <CountBadge count={openCount} variant="tag" />}
                         </p>
                     </div>
                 </div>
