@@ -96,7 +96,7 @@ export const MyReviewsContent: FC<MyReviewsContentProps> = ({ paginationScrollTa
 
     return (
         <div className="flex scroll-mt-5 flex-col gap-5" ref={paginationScrollTargetRef}>
-            <ul className="m-0 flex list-none flex-col p-0">
+            <ul className="m-0 flex list-none flex-col gap-5 p-0">
                 {myReviews.map((productReview) => (
                     <MyReviewItem key={productReview.uuid} productReview={productReview} />
                 ))}
