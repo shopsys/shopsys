@@ -1,6 +1,7 @@
 import { ExtendedNextLink, type ExtendedNextLinkProps } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
 import { WriteIcon } from 'components/Basic/Icon/WriteIcon';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { ProductReviewPhotos } from 'components/Blocks/ProductReviews/ProductReviewPhotos';
 import { ProductReviewStatus } from 'components/Blocks/ProductReviews/ProductReviewStatus';
 import { ProductReviewDisplayStatus } from 'components/Blocks/ProductReviews/productReviewTypes';
@@ -10,6 +11,7 @@ import { ReviewStatus } from 'components/Blocks/ProductReviews/ReviewStatus';
 import { TypeProductReviewFragment } from 'graphql/requests/productReviews/fragments/ProductReviewFragment.generated';
 import { TypeProductReviewStatusEnum } from 'graphql/types';
 import { type ReactNode } from 'react';
+import { twJoin } from 'tailwind-merge';
 import { useFormatDate } from 'utils/formatting/useFormatDate';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
@@ -62,15 +64,13 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                     <ExtendedNextLink
                         {...reviewSubjectLink}
                         preventRedirectOnTextSelection
-                        className="group/product-link contents text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden"
+                        className={twJoin(PRODUCT_ROW_LINK_CLASS_NAME, 'contents')}
                         data-focus-color="preserve"
                     >
                         <div className="row-span-2">{leadingContent}</div>
 
-                        <span className="w-fit min-w-0 font-semibold">
-                            <span className="-mx-1 rounded-detail box-decoration-clone px-1 group-hover/product-link:underline group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default!">
-                                {reviewTitle}
-                            </span>
+                        <span className="w-fit min-w-0 font-product-name text-sm">
+                            <span className={PRODUCT_ROW_LINK_NAME_CLASS_NAME}>{reviewTitle}</span>
                         </span>
                     </ExtendedNextLink>
                 ) : (
@@ -86,7 +86,11 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                             )}
                         </div>
 
-                        <span className="min-w-0 font-semibold">{reviewTitle ?? reviewerDisplayName}</span>
+                        <span
+                            className={twJoin('min-w-0', reviewTitle ? 'font-product-name text-sm' : 'font-semibold')}
+                        >
+                            {reviewTitle ?? reviewerDisplayName}
+                        </span>
                     </>
                 )}
 

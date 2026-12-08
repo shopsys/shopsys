@@ -2,6 +2,7 @@ import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNext
 import { GiftBadge } from 'components/Basic/GiftBadge/GiftBadge';
 import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
 import { Image } from 'components/Basic/Image/Image';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
 import { AdditionalServices } from 'components/Blocks/Product/AdditionalServices/AdditionalServices';
 import { CartItemPartialAvailability } from 'components/Blocks/Product/CartItemPartialAvailability';
@@ -196,9 +197,7 @@ export const CartListItem: FC<CartListItemProps> = ({
                 data-tid={TIDs.pages_cart_list_item_name}
                 id={`product-${uuid}-name`}
             >
-                <span className="-mx-1 rounded-detail box-decoration-clone px-1 group-hover/product-link:underline group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default!">
-                    {product.fullName}
-                </span>
+                <span className={PRODUCT_ROW_LINK_NAME_CLASS_NAME}>{product.fullName}</span>
             </h3>
         </>
     );
@@ -223,7 +222,7 @@ export const CartListItem: FC<CartListItemProps> = ({
                             {hasProductDetailLink ? (
                                 <ExtendedNextLink
                                     preventRedirectOnTextSelection
-                                    className="group/product-link w-fit max-w-full select-text text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden"
+                                    className={twJoin(PRODUCT_ROW_LINK_CLASS_NAME, 'w-fit max-w-full select-text')}
                                     data-focus-color="preserve"
                                     draggable={false}
                                     href={productSlug}

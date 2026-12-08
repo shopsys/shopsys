@@ -1,5 +1,6 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { ShowMoreButton } from 'components/Basic/ShowMoreButton/ShowMoreButton';
 import { OrderItemGiftCard } from 'components/Blocks/OrderItemGiftCard/OrderItemGiftCard';
 import { AdditionalServiceSummaryList } from 'components/Blocks/Product/AdditionalServices/AdditionalServiceSummaryList';
@@ -11,6 +12,7 @@ import { TypeCartItemTypeEnum } from 'graphql/types';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { MouseEventHandler, useState } from 'react';
+import { twJoin } from 'tailwind-merge';
 import { CartProductGift } from 'utils/cart/groupCartItemsWithGifts';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -105,7 +107,11 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                 {hasProductDetailLink ? (
                     <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
                         <ExtendedNextLink
-                            className="group/product-link flex w-full min-w-0 cursor-pointer items-center gap-x-6 text-text-default no-underline outline-hidden hover:text-text-default hover:no-underline"
+                            className={twJoin(
+                                PRODUCT_ROW_LINK_CLASS_NAME,
+                                'flex w-full min-w-0 cursor-pointer items-center gap-x-6',
+                            )}
+                            data-focus-color="preserve"
                             href={productSlug}
                             type="product"
                             aria-label={t('Go to product page of {{ productName }}', {
@@ -130,8 +136,8 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                                 />
                             </div>
 
-                            <span className="min-w-0 flex-1 font-product-name text-sm group-hover/product-link:underline group-focus-visible/product-link:underline">
-                                {product.fullName}
+                            <span className="min-w-0 flex-1 font-product-name text-sm">
+                                <span className={PRODUCT_ROW_LINK_NAME_CLASS_NAME}>{product.fullName}</span>
                             </span>
                         </ExtendedNextLink>
 

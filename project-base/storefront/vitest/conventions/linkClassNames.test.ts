@@ -45,14 +45,11 @@ const OWN_LINK_STYLE_PATHS = new Set([
     'components/Forms/DatePicker/datePickerUtils.ts',
     'components/Pages/ProductDetail/ProductDetailGallery/ProductDetailGalleryThumbnails.tsx',
 
-    // availability keeps its status color; a row link (a product image with its name) underlines only the name
-    'components/Blocks/Popup/AddToCartPopup.tsx',
+    // availability keeps its status color, the review count link underlines only its label, an uploaded file name
+    // turns to the link color on hover
     'components/Blocks/Product/ProductAvailability.tsx',
     'components/Blocks/ProductReviews/ProductListReviewsSummaryLink.tsx',
-    'components/Blocks/ProductReviews/ProductReviewItem.tsx',
     'components/Forms/Dropzone/DropzoneControlled.tsx',
-    'components/Layout/Header/Cart/CartInHeaderListItem.tsx',
-    'components/Pages/Cart/CartList/CartListItem.tsx',
 
     // waiting for a design decision: the label of a choice reacts to hover like a link
     'components/Forms/Lib/LabelWrapper.tsx',

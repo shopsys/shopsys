@@ -1,13 +1,14 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { GiftIcon } from 'components/Basic/Icon/GiftIcon';
 import { Image } from 'components/Basic/Image/Image';
-import { getLinkClassName } from 'components/Basic/Link/linkUtils';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
 import { OrderItemPrice } from 'components/Blocks/OrderItemProductCard/OrderItemPrice';
 import { ProductAvailability } from 'components/Blocks/Product/ProductAvailability';
 import { TIDs } from 'cypress/tids';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
 import { TypeAvailability } from 'graphql/types';
+import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { generateProductImageAlt } from 'utils/productAltText';
 import { twMergeCustom } from 'utils/twMerge';
@@ -56,6 +57,25 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
         </span>
     );
 
+    // the image is a part of the name link, so it is placed absolutely next to the name and its details
+    const productIdentityContent = (
+        <>
+            <div className="absolute top-0 left-0 flex size-20 items-center justify-center" data-tid={imageTid}>
+                <Image
+                    alt={generateProductImageAlt(fullName, categoryName, mainImage?.name)}
+                    className="size-auto max-h-20 max-w-20 object-contain mix-blend-multiply"
+                    height={80}
+                    src={mainImage?.url}
+                    width={80}
+                />
+            </div>
+
+            <span className={twJoin(PRODUCT_ROW_LINK_NAME_CLASS_NAME, 'wrap-break-word font-product-name text-sm')}>
+                {fullName}
+            </span>
+        </>
+    );
+
     return (
         <li
             data-tid={tid}
@@ -71,34 +91,27 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
             </div>
             <div
                 className={twMergeCustom(
-                    'grid min-w-0 grid-cols-[5rem_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1',
-                    isWide && 'md:grid-cols-[5rem_minmax(0,1fr)_auto_minmax(10rem,auto)]',
-                    isQuantityInPriceRow && 'grid-cols-[5rem_minmax(0,1fr)]',
+                    'grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1',
+                    isWide && 'md:grid-cols-[minmax(0,1fr)_auto_minmax(10rem,auto)]',
+                    isQuantityInPriceRow && 'grid-cols-[minmax(0,1fr)]',
                 )}
             >
-                <div className="flex size-20 items-center justify-center" data-tid={imageTid}>
-                    <Image
-                        alt={generateProductImageAlt(fullName, categoryName, mainImage?.name)}
-                        className="size-auto max-h-20 max-w-20 object-contain mix-blend-multiply"
-                        height={80}
-                        src={mainImage?.url}
-                        width={80}
-                    />
-                </div>
-                <div className="min-w-0">
+                <div className="relative flex min-h-20 min-w-0 flex-col justify-center pl-22.5">
                     {productUrl ? (
                         <ExtendedNextLink
+                            className={twJoin(PRODUCT_ROW_LINK_CLASS_NAME, 'w-fit max-w-full')}
+                            data-focus-color="preserve"
                             href={productUrl}
                             skeletonType="product"
-                            className={twMergeCustom(
-                                getLinkClassName({ variant: 'navigation' }),
-                                'wrap-break-words font-product-name text-sm',
-                            )}
+                            aria-label={t('Go to product {{ productName }}', {
+                                ns: 'accessibility',
+                                productName: fullName,
+                            })}
                         >
-                            {fullName}
+                            {productIdentityContent}
                         </ExtendedNextLink>
                     ) : (
-                        <span className="wrap-break-words font-product-name text-sm">{fullName}</span>
+                        <div>{productIdentityContent}</div>
                     )}
                     {availability && (
                         <ProductAvailability
@@ -123,12 +136,12 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
                     )}
                 </div>
                 {!isQuantityInPriceRow && (
-                    <div className={twMergeCustom('col-start-3 row-start-1', isWide && 'md:px-4')}>
+                    <div className={twMergeCustom('col-start-2 row-start-1', isWide && 'md:px-4')}>
                         {quantityContent}
                     </div>
                 )}
                 <div
-                    className={twMergeCustom('col-span-full', isWide && 'md:col-span-1 md:col-start-4 md:row-start-1')}
+                    className={twMergeCustom('col-span-full', isWide && 'md:col-span-1 md:col-start-3 md:row-start-1')}
                 >
                     <OrderItemPrice hideFreeUnitPrice totalPrice={totalPrice} unit={unit} unitPrice={unitPrice}>
                         {isQuantityInPriceRow ? quantityContent : undefined}
