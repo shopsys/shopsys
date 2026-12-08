@@ -7,6 +7,7 @@ namespace Shopsys\FrameworkBundle\Migrations;
 use Doctrine\DBAL\Schema\Schema;
 use Override;
 use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPage;
+use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPageNameEnum;
 use Shopsys\MigrationBundle\Component\Doctrine\Migrations\AbstractMigration;
 
 final class Version20240108154625 extends AbstractMigration implements DomainAwareInterface
@@ -14,39 +15,39 @@ final class Version20240108154625 extends AbstractMigration implements DomainAwa
     use MultidomainMigrationTrait;
 
     private const PREDEFINED_SEO_PAGES = [
-        'Homepage' => [
+        SeoPageNameEnum::HOMEPAGE => [
             'cs' => SeoPage::SEO_PAGE_HOMEPAGE_SLUG,
             'en' => SeoPage::SEO_PAGE_HOMEPAGE_SLUG,
         ],
-        'Nákupní košík' => [
+        SeoPageNameEnum::CART => [
             'cs' => 'kosik',
             'en' => 'cart',
         ],
-        'Napište nám' => [
+        SeoPageNameEnum::CONTACT_FORM => [
             'cs' => 'kontakt',
             'en' => 'contact',
         ],
-        'Zapomenuté heslo' => [
+        SeoPageNameEnum::RESET_PASSWORD => [
             'cs' => 'zapomenute-heslo',
             'en' => 'forgot-password',
         ],
-        'Registrace' => [
+        SeoPageNameEnum::REGISTRATION => [
             'cs' => 'registrace',
             'en' => 'registration',
         ],
-        'Prodejny' => [
+        SeoPageNameEnum::STORES => [
             'cs' => 'obchodni-domy',
             'en' => 'stores',
         ],
-        'Značky' => [
+        SeoPageNameEnum::BRANDS => [
             'cs' => 'prehled-znacek',
             'en' => 'brands',
         ],
-        'Přihlášení' => [
+        SeoPageNameEnum::LOGIN => [
             'cs' => 'prihlaseni',
             'en' => 'login',
         ],
-        'Souhlas se soubory cookies' => [
+        SeoPageNameEnum::USER_CONSENT => [
             'cs' => 'souhlas-se-soubory-cookies',
             'en' => 'cookie-consent',
         ],

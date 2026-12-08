@@ -13,6 +13,15 @@ msgstr ""
 msgid "%brandName% SEO Title"
 msgstr ""
 
+msgid "%pageName% (meta description)"
+msgstr ""
+
+msgid "%pageName% (og description)"
+msgstr ""
+
+msgid "%pageName% (og title)"
+msgstr ""
+
 msgid "%topic%: answers to the most frequent questions"
 msgstr "%topic%: answers to the most frequent questions"
 
@@ -451,6 +460,9 @@ msgstr ""
 msgid "Bookworm"
 msgstr ""
 
+msgid "Brands"
+msgstr ""
+
 msgid "Bring your story to life with photographs of electronics in everyday settings. For publication-ready files and image credits, contact our press team and let us know which pictures you would like to use."
 msgstr "Bring your story to life with photographs of electronics in everyday settings. For publication-ready files and image credits, contact our press team and let us know which pictures you would like to use."
 
@@ -558,6 +570,9 @@ msgstr "Care and maintenance"
 
 msgid "Care and maintenance | Demo shop"
 msgstr "Care and maintenance | Demo shop"
+
+msgid "Cart"
+msgstr ""
 
 msgid "Cash"
 msgstr ""
@@ -673,6 +688,12 @@ msgstr ""
 msgid "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 msgstr "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 
+msgid "Contact us"
+msgstr ""
+
+msgid "Cookie consent"
+msgstr ""
+
 msgid "Cooperation"
 msgstr ""
 
@@ -692,6 +713,30 @@ msgid "Crevice nozzle VP-4290"
 msgstr ""
 
 msgid "Custom engraving"
+msgstr ""
+
+msgid "Customer - change password"
+msgstr ""
+
+msgid "Customer - complaint detail"
+msgstr ""
+
+msgid "Customer - complaints"
+msgstr ""
+
+msgid "Customer - edit profile"
+msgstr ""
+
+msgid "Customer - new complaint"
+msgstr ""
+
+msgid "Customer - order detail"
+msgstr ""
+
+msgid "Customer - orders"
+msgstr ""
+
+msgid "Customer - users"
 msgstr ""
 
 msgid "Customer activation"
@@ -973,6 +1018,9 @@ msgstr ""
 msgid "Find practical guides, architecture concepts, and step-by-step instructions for building with Shopsys Platform."
 msgstr "Find practical guides, architecture concepts, and step-by-step instructions for building with Shopsys Platform."
 
+msgid "First demo SEO page"
+msgstr ""
+
 msgid "First subsection %locale%"
 msgstr "Buying guides"
 
@@ -1007,6 +1055,9 @@ msgid "Food is any substance consumed to provide nutritional support for the bod
 msgstr ""
 
 msgid "For press"
+msgstr ""
+
+msgid "Forgotten password"
 msgstr ""
 
 msgid "Frequently Asked Questions FAQ"
@@ -1171,6 +1222,9 @@ msgstr "Home cinema systems"
 msgid "Home office"
 msgstr "Home office"
 
+msgid "Homepage"
+msgstr ""
+
 msgid "Hose VP-9241"
 msgstr ""
 
@@ -1307,6 +1361,9 @@ msgid "Limited-time Samsung Smart TV promotion. Purchase three televisions and r
 msgstr ""
 
 msgid "Localization"
+msgstr ""
+
+msgid "Login"
 msgstr ""
 
 msgid "Logitech S120 black"
@@ -1480,6 +1537,9 @@ msgstr ""
 msgid "New features make sense when they solve a real need. Compare them with the equipment you already own and the way you use it."
 msgstr "New features make sense when they solve a real need. Compare them with the equipment you already own and the way you use it."
 
+msgid "New password"
+msgstr ""
+
 msgid "Nikon COS 700D"
 msgstr ""
 
@@ -1579,6 +1639,15 @@ msgstr ""
 msgid "Orava LT-823 C82C"
 msgstr ""
 
+msgid "Order - contact information"
+msgstr ""
+
+msgid "Order - transport and payment"
+msgstr ""
+
+msgid "Order confirmation"
+msgstr ""
+
 msgid "Orders are available at the pickup counter next to the checkout area. Short-term parking is possible in front of the store."
 msgstr ""
 
@@ -1658,6 +1727,12 @@ msgid "Personal Computers & accessories"
 msgstr ""
 
 msgid "Personal collection"
+msgstr ""
+
+msgid "Personal data export"
+msgstr ""
+
+msgid "Personal data overview"
 msgstr ""
 
 msgid "Photographer's dream. Main camera with 13-megapixel front camera and a 5 megapixel guarantee photos in high definition on each side. Thanks to the built-in tools for editing and sharing can capture moving images in HD and combine the results to show from multiple angles."
@@ -1759,6 +1834,9 @@ msgstr ""
 msgid "Product care"
 msgstr "Product care"
 
+msgid "Product comparison"
+msgstr ""
+
 msgid "Product does not match description, I want to return the entire order."
 msgstr ""
 
@@ -1832,6 +1910,9 @@ msgid "Reduction Avg. OPK OPO 150/120 mm"
 msgstr ""
 
 msgid "Reflective tape for safe movement on the road"
+msgstr ""
+
+msgid "Registration"
 msgstr ""
 
 msgid "Regular care helps electronics remain safe, reliable, and pleasant to use for longer."
@@ -1922,6 +2003,9 @@ msgid "Screen technologies | Demo shop"
 msgstr "Screen technologies | Demo shop"
 
 msgid "Seamless Control"
+msgstr ""
+
+msgid "Search"
 msgstr ""
 
 msgid "Second Christmas Day"
@@ -2058,6 +2142,9 @@ msgstr ""
 
 msgid "Start with your everyday needs"
 msgstr "Start with your everyday needs"
+
+msgid "Stores"
+msgstr ""
 
 msgid "Stores and locations"
 msgstr "Stores and locations"
@@ -2549,6 +2636,9 @@ msgid "Windows 2000/XP/Vista/7"
 msgstr ""
 
 msgid "Wired"
+msgstr ""
+
+msgid "Wishlist"
 msgstr ""
 
 msgid "Withdrawal from contract"
