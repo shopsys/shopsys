@@ -6,17 +6,6 @@ const { transportTypeCodeMock } = vi.hoisted(() => ({
     transportTypeCodeMock: { value: 'common' },
 }));
 
-vi.mock('components/Forms/TextInput/TextInputControlled', () => ({
-    TextInputControlled: () => <span>Note input</span>,
-}));
-
-vi.mock('components/Pages/Order/ContactInformation/contactInformationFormMeta', () => ({
-    useContactInformationFormMeta: () => ({
-        fields: { note: { label: 'Note', name: 'note' } },
-        formName: 'contact-information-form',
-    }),
-}));
-
 vi.mock('components/Pages/Order/ContactInformation/FormBlocks/ContactInformationPersonalInformation', () => ({
     ContactInformationPersonalInformation: () => <span>Personal information</span>,
 }));
@@ -29,12 +18,8 @@ vi.mock('components/Pages/Order/ContactInformation/FormBlocks/ContactInformation
     ContactInformationDeliveryAddress: () => <span>Delivery address</span>,
 }));
 
-vi.mock('react-hook-form', () => ({
-    useFormContext: () => ({ control: {}, getValues: vi.fn() }),
-}));
-
-vi.mock('store/usePersistStore', () => ({
-    usePersistStore: () => vi.fn(),
+vi.mock('components/Pages/Order/ContactInformation/FormBlocks/ContactInformationOptions', () => ({
+    ContactInformationOptions: () => <span>Order options</span>,
 }));
 
 vi.mock('utils/cart/useCurrentCart', () => ({
