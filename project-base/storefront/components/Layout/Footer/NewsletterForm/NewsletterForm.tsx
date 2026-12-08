@@ -76,12 +76,11 @@ export const NewsletterForm: FC = () => {
 
                             <SubmitButton
                                 size="large"
-                                aria-label={t('Send. Sign up for newsletter', { ns: 'accessibility' })}
+                                aria-label={t('Subscribe to the newsletter', { ns: 'accessibility' })}
                                 className="min-h-14"
-                                title={t('Sign up')}
                                 variant="inverted"
                             >
-                                {t('Send')}
+                                {t('Subscribe')}
                             </SubmitButton>
                         </div>
 
