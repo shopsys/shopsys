@@ -61,7 +61,7 @@ describe('OpeningHours', () => {
         expect(screen.queryByText('Current opening status')).not.toBeInTheDocument();
 
         const fridayRow = screen.getAllByRole('listitem')[4];
-        expect(fridayRow.className).toContain('bg-background-accent-less');
+        expect(fridayRow).toHaveClass('bg-background-default', 'ring-border-less');
     });
 
     test('highlights no day of the standard week when the pickup date is unknown', () => {
