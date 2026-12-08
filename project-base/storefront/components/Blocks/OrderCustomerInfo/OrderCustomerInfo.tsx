@@ -32,11 +32,7 @@ export const OrderCustomerInfo: FC<OrderCustomerInfoProps> = ({ order }) => {
                 <ExtendedNextLink
                     aria-label={t('Send email to {{ email }}', { ns: 'accessibility', email: order.email })}
                     href={`mailto:${order.email}`}
-                    className={twJoin(
-                        getLinkClassName(),
-                        'overflow-x-auto whitespace-nowrap',
-                        '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-background-most [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:h-1',
-                    )}
+                    className={twJoin(getLinkClassName(), 'thin-scrollbar overflow-x-auto whitespace-nowrap')}
                 >
                     {order.email}
                 </ExtendedNextLink>

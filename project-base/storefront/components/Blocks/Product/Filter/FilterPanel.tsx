@@ -268,7 +268,7 @@ export const FilterPanel: FC<FilterPanelProps & FilterPanelLayoutProps> = ({
                         onClick={closeFilterPanel}
                     />
                 </div>
-                <div className="h-full overflow-y-scroll px-5">
+                <div className="thin-scrollbar h-full overflow-y-auto px-5">
                     <div className="divide-y divide-border-less">
                         {filterGroups.map((group) => (
                             <div key={group.id}>{group.content}</div>

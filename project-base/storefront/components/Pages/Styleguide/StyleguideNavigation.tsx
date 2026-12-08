@@ -13,7 +13,7 @@ type StyleguideNavigationProps = {
 export const StyleguideNavigation: FC<StyleguideNavigationProps> = ({ activeSectionId, groups }) => (
     <nav
         aria-label="Styleguide sections"
-        className="vl:sticky vl:top-[calc(var(--sticky-navigation-offset,0px)+var(--spacing-5))] flex vl:max-h-[calc(100vh-var(--sticky-navigation-offset,0px)-var(--spacing-10))] flex-col gap-5 vl:overflow-y-auto vl:overscroll-contain rounded-card bg-background-more px-2 py-4"
+        className="thin-scrollbar vl:sticky vl:top-[calc(var(--sticky-navigation-offset,0px)+var(--spacing-5))] flex vl:max-h-[calc(100vh-var(--sticky-navigation-offset,0px)-var(--spacing-10))] flex-col gap-5 vl:overflow-y-auto vl:overscroll-contain rounded-card bg-background-more px-2 py-4"
     >
         <div className="grid grid-cols-2 vl:grid-cols-1 gap-5 md:grid-cols-3">
             {groups.map((group) => (
