@@ -23,6 +23,7 @@ export const SelectListInfiniteScroll: FC<SelectListInfiniteScrollProps> = ({
             keyName={tid}
         >
             <InfiniteScroll
+                className="thin-scrollbar"
                 dataLength={infinityScrollConfig.dataLength}
                 hasMore={infinityScrollConfig.hasMore}
                 height={200}

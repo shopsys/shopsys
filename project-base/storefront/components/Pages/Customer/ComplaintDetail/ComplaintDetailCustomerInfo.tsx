@@ -24,11 +24,7 @@ export const ComplaintDetailCustomerInfo: FC<ComplaintDetailCustomerInfoProps> =
 
                 <ExtendedNextLink
                     href={`mailto:${complaint.email}`}
-                    className={twJoin(
-                        getLinkClassName(),
-                        'overflow-x-auto whitespace-nowrap',
-                        '[&::-webkit-scrollbar-thumb]:bg-background-most [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent',
-                    )}
+                    className={twJoin(getLinkClassName(), 'thin-scrollbar overflow-x-auto whitespace-nowrap')}
                 >
                     {complaint.email}
                 </ExtendedNextLink>

@@ -208,7 +208,8 @@ export const Popup: React.FC<PopupProps> = ({
                                 </p>
                             )}
 
-                            <div className={twMergeCustom(contentClassName)}>{children}</div>
+                            {/* a popup whose content scrolls (contentClassName with overflow) gets the thin scrollbar of the storefront */}
+                            <div className={twMergeCustom('thin-scrollbar', contentClassName)}>{children}</div>
                         </m.div>
                     )}
                 </AnimatePresence>

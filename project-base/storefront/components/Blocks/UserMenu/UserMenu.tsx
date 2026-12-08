@@ -93,8 +93,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
                 {user?.companyName && <span className="h6 text-text-less">{user.companyName}</span>}
                 <span
                     className={twJoin(
-                        'max-w-64 overflow-x-auto text-sm font-semibold whitespace-nowrap',
-                        '[&::-webkit-scrollbar-thumb]:bg-background-most [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent',
+                        'thin-scrollbar max-w-64 overflow-x-auto text-sm font-semibold whitespace-nowrap',
                     )}
                 >
                     {user?.email}

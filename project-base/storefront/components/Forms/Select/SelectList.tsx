@@ -190,10 +190,9 @@ export const SelectList = <T extends string | number | undefined | Record<any, a
         <AnimateCollapseDiv
             keyName={tid}
             className={twMergeCustom(
-                'overflow-y-auto!',
+                'thin-scrollbar overflow-y-auto!',
                 'z-above rounded-input bg-background-default absolute right-0 left-0 mt-1 block! max-h-36 shadow-lg lg:max-h-50',
                 'border-input-border-default border',
-                '[&::-webkit-scrollbar-thumb]:bg-input-placeholder-default [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full',
                 listClassName,
             )}
         >
