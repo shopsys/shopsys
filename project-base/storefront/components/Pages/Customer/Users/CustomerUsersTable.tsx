@@ -1,7 +1,7 @@
 import { PlusIcon } from 'components/Basic/Icon/PlusIcon';
 import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { StatusBadge } from 'components/Basic/StatusBadge/StatusBadge';
-import { Cell, Row, Table } from 'components/Basic/Table/Table';
+import { Cell, CellHead, Row, Table } from 'components/Basic/Table/Table';
 import { SkeletonCustomerUsersTable } from 'components/Blocks/Skeleton/SkeletonModuleCustomerUsers';
 import { Button } from 'components/Forms/Button/Button';
 import { useAuthorization } from 'components/providers/AuthorizationProvider';
@@ -106,32 +106,21 @@ export const CustomerUsersTable: FC = () => {
                     className="w-full"
                     tableClassName="table-fixed"
                     head={
-                        <Row className="hidden border-border-less/50 border-b bg-background-default odd:bg-background-default sm:table-row">
-                            <Cell
-                                isHead
-                                scope="col"
-                                className="w-1/2 py-3 text-left font-semibold text-text-less text-xs"
-                            >
+                        <Row className="hidden sm:table-row">
+                            <CellHead className="w-1/2" scope="col">
                                 {t('User')}
-                            </Cell>
-                            <Cell isHead scope="col" className="py-3 text-left font-semibold text-text-less text-xs">
-                                {t('Role group')}
-                            </Cell>
-                            <Cell
-                                isHead
-                                scope="col"
-                                align="right"
-                                className="w-28 py-3 font-semibold text-text-less text-xs"
-                            >
+                            </CellHead>
+                            <CellHead scope="col">{t('Role group')}</CellHead>
+                            <CellHead align="right" className="w-28" scope="col">
                                 {t('Actions')}
-                            </Cell>
+                            </CellHead>
                         </Row>
                     }
                 >
                     {customerUsers.map((user) => (
                         <Row
                             key={user.uuid}
-                            className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-border-less/50 border-b bg-background-default py-3 transition-colors odd:bg-background-default hover:bg-background-more sm:table-row sm:py-0"
+                            className="grid grid-cols-[minmax(0,1fr)_auto] items-center py-3 transition-colors hover:bg-background-more sm:table-row sm:py-0"
                         >
                             <Cell className="col-span-2 py-2 sm:py-4">
                                 <div className="flex flex-wrap items-center gap-2 font-semibold">

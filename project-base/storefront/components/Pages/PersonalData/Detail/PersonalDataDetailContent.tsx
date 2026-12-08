@@ -39,7 +39,7 @@ export const PersonalDataDetailContent: FC<PersonalDataDetailContentProps> = ({ 
 
                         <Table>
                             <Row className="flex flex-col md:flex-row">
-                                <Cell className="flex-1">
+                                <Cell className="flex-1 p-0">
                                     <Table className="border-0 p-0">
                                         {!!userData.firstName && (
                                             <CellMinor>
@@ -81,7 +81,7 @@ export const PersonalDataDetailContent: FC<PersonalDataDetailContentProps> = ({ 
                                 </Cell>
 
                                 {userData.__typename === 'CompanyCustomerUser' && (
-                                    <Cell className="flex-1">
+                                    <Cell className="flex-1 border-border-less border-t p-0 md:border-t-0 md:border-l">
                                         <Table className="border-0 p-0">
                                             <Row>
                                                 <CellMinor>{t('Company name')}</CellMinor>

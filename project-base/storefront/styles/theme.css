@@ -487,6 +487,8 @@
     --color-table-bg-contrast: var(--color-background-more);
     --color-table-bg-default: var(--color-base-white);
     --color-table-bg-header: var(--color-background-brand-less);
+    --color-table-head-bg: var(--color-background-more);
+    --color-table-head-text: var(--color-text-less);
 
     --color-header-background: var(--color-background-brand);
     --color-header-foreground: var(--color-link-inverted-default);
