@@ -68,9 +68,7 @@ export const ComplaintDetailBasicInfo: FC<ComplaintDetailBasicInfoProps> = ({ co
                         tid={TIDs.complaint_detail_bank_account_number}
                         title={t('Bank account number')}
                         valueClassName={twMergeCustom(
-                            'max-w-52 xxs:max-w-64 overflow-x-auto overflow-y-hidden whitespace-nowrap sm:max-w-fit',
-                            '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-background-most',
-                            '[&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:h-1',
+                            'thin-scrollbar max-w-52 xxs:max-w-64 overflow-x-auto overflow-y-hidden whitespace-nowrap sm:max-w-fit',
                         )}
                     >
                         {complaint.bankAccountNumber}
