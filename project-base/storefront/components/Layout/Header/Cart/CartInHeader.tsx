@@ -119,7 +119,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                 >
                     <span className="relative flex">
                         <CartIcon className="size-6" />
-                        {!!cart?.items.length && <CartCount>{cart.items.length}</CartCount>}
+                        <CartCount count={cart?.items.length ?? 0} />
                     </span>
 
                     {isPriceVisibleOrEmtpyCart && (
@@ -151,7 +151,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                     onClick={() => setIsActive(!isActive)}
                 >
                     <CartIcon className="size-6" />
-                    <CartCount>{cart?.items.length ?? 0}</CartCount>
+                    <CartCount count={cart?.items.length ?? 0} />
                 </button>
 
                 <Drawer

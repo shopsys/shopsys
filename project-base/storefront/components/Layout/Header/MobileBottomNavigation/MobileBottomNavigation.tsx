@@ -141,7 +141,7 @@ export const MobileBottomNavigation: FC = () => {
                         label={t('Cart')}
                         onClick={() => togglePanel(MobileNavigationPanelEnum.Cart)}
                     >
-                        <CartCount>{cart?.items.length ?? 0}</CartCount>
+                        <CartCount count={cart?.items.length ?? 0} />
                     </MobileBottomNavigationButton>
 
                     <MobileBottomNavigationButton

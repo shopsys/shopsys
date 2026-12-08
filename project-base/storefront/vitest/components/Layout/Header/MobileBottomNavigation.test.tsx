@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MobileBottomNavigation } from 'components/Layout/Header/MobileBottomNavigation/MobileBottomNavigation';
-import { type ReactNode } from 'react';
 import { useSessionStore } from 'store/useSessionStore';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
@@ -64,7 +63,7 @@ vi.mock('components/Layout/Header/MobileMenu/MobileMenu', () => ({
 }));
 
 vi.mock('components/Layout/Header/Cart/CartCount', () => ({
-    CartCount: ({ children }: { children: ReactNode }) => <span>{children}</span>,
+    CartCount: ({ count }: { count: number }) => <span>{count}</span>,
 }));
 
 vi.mock('components/Layout/Header/MobileBottomNavigation/MobileBottomCartDrawer', () => ({
