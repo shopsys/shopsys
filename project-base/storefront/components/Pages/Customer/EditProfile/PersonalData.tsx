@@ -18,24 +18,27 @@ export const PersonalData: FC = () => {
         <FormBlockWrapper>
             <FormHeading>{t('Personal data')}</FormHeading>
 
-            <TextInputControlled
-                control={formProviderMethods.control}
-                formName={formMeta.formName}
-                name={formMeta.fields.email.name}
-                textInputProps={{
-                    label: formMeta.fields.email.label,
-                    required: false,
-                    disabled: true,
-                    type: 'email',
-                    autoComplete: 'email',
-                }}
-            />
+            {/* the note belongs to the e-mail field, so it sits closer to it than the gap between the fields */}
+            <div className="flex flex-col gap-2">
+                <TextInputControlled
+                    control={formProviderMethods.control}
+                    formName={formMeta.formName}
+                    name={formMeta.fields.email.name}
+                    textInputProps={{
+                        label: formMeta.fields.email.label,
+                        required: false,
+                        disabled: true,
+                        type: 'email',
+                        autoComplete: 'email',
+                    }}
+                />
 
-            <p className="text-sm">
-                {t(
-                    'To prevent the possibility of account theft, it is necessary to deal with the change of e-mail individually. If your e-mail address has changed, please contact us.',
-                )}
-            </p>
+                <p className="text-sm">
+                    {t(
+                        'To prevent the possibility of account theft, it is necessary to deal with the change of e-mail individually. If your e-mail address has changed, please contact us.',
+                    )}
+                </p>
+            </div>
 
             <FormColumn>
                 <TextInputControlled
