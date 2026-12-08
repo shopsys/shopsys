@@ -80,6 +80,21 @@ final class PickupPlaceClosedDatesTest extends GraphQlTestCase
         );
     }
 
+    public function testClosedDatesAreIgnoredForTransportOtherThanPacketa(): void
+    {
+        $czechPostTransport = $this->getReference(TransportDataFixture::TRANSPORT_CZECH_POST, Transport::class);
+        $deliveryDate = $this->getExpectedDeliveryDateOfDemoCart($czechPostTransport);
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/../_graphql/mutation/ChangeTransportInCartMutation.graphql', [
+            'cartUuid' => CartDataFixture::CART_UUID,
+            'transportUuid' => $czechPostTransport->getUuid(),
+            'pickupPlaceClosedDates' => [$this->formatDate($deliveryDate)],
+        ]);
+
+        $this->assertResponseContainsArrayOfDataForGraphQlType($response, 'ChangeTransportInCart');
+        $this->assertEquals($deliveryDate, $this->getExpectedDeliveryDateOfDemoCart($czechPostTransport));
+    }
+
     public function testClosedDateInAnInvalidFormatIsRejected(): void
     {
         $packeteryTransport = $this->getReference(TransportDataFixture::TRANSPORT_PACKETERY, Transport::class);

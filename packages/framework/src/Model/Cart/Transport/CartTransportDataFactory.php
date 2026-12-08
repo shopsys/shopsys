@@ -37,7 +37,8 @@ class CartTransportDataFactory
         $cartTransportData->transport = $transport;
         $cartTransportData->watchedPrice = $watchedPrice;
         $cartTransportData->pickupPlaceIdentifier = $pickupPlaceIdentifier;
-        $cartTransportData->pickupPlaceClosedDates = $pickupPlaceClosedDates;
+        // only the opening hours of a Packeta pickup point are unknown to the API, the client cannot postpone other transports
+        $cartTransportData->pickupPlaceClosedDates = $transport->isPacketery() ? $pickupPlaceClosedDates : [];
 
         return $cartTransportData;
     }
