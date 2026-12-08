@@ -4,6 +4,7 @@ import {
     changeElementText,
     checkAndHideSuccessToast,
     checkUrl,
+    clickOnLabel,
     getHeaderElementByTID,
     translations,
     t,
@@ -223,6 +224,13 @@ export const mouseOverUserMenuButton = () => {
 };
 
 export const fillInNoteInThirdStep = (note: string) => {
+    // the note is shown on demand, a note kept from before is already shown
+    cy.get('body').then((body) => {
+        if (!body.find('#contact-information-form-note').length) {
+            clickOnLabel('contact-information-form-isNoteVisible');
+        }
+    });
+
     cy.get('#contact-information-form-note')
         .should('have.attr', 'placeholder', translations.placeholder.note)
         .type(note);
