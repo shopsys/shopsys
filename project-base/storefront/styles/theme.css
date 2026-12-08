@@ -481,6 +481,8 @@
     --color-table-bg-contrast: var(--color-background-more);
     --color-table-bg-default: var(--color-base-white);
     --color-table-bg-header: var(--color-background-brand-less);
+    --color-table-head-bg: var(--color-background-more);
+    --color-table-head-text: var(--color-text-less);
 
     /* the blog panel on the homepage and the header of a blog category; the photo of the category under it takes its
        hue, so the panel stays one tone whatever photo is uploaded */
