@@ -107,7 +107,9 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
     return (
         <div className={twMergeCustom('relative', className)}>
             {isAddingToCart && (
-                <Loader className="absolute inset-0 z-overlay flex h-full w-full items-center justify-center rounded-detail bg-background-more py-2 opacity-50" />
+                <div className="absolute inset-0 z-overlay flex items-center justify-center rounded-detail bg-background-more py-2 opacity-50">
+                    <Loader className="aspect-square h-full w-auto" />
+                </div>
             )}
 
             <Button
