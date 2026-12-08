@@ -23,7 +23,7 @@ import { ContactInformationDeliveryPickUpForm } from './ContactInformationDelive
 export const ContactInformationDeliveryAddress: FC = () => {
     const updateContactInformation = usePersistStore((store) => store.updateContactInformation);
     const { t } = useTranslation();
-    const { transport, pickupPlace } = useCurrentCart();
+    const { pickupPlace } = useCurrentCart();
     const user = useCurrentCustomerData();
     const formProviderMethods = useFormContext<ContactInformation>();
     const formMeta = useContactInformationFormMeta();
@@ -101,9 +101,7 @@ export const ContactInformationDeliveryAddress: FC = () => {
 
     return (
         <FormBlockWrapper>
-            <FormHeading>
-                {pickupPlace ? `${t('Personal pickup')} - ${transport?.name}: ${pickupPlace.name}` : ''}
-            </FormHeading>
+            <FormHeading>{pickupPlace ? t('Personal pickup') : ''}</FormHeading>
 
             <ContactInformationDeliveryPickUpAddress />
 
