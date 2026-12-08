@@ -12,6 +12,7 @@ import { CountrySelectControlled } from 'components/Forms/Select/CountrySelectCo
 import { Select } from 'components/Forms/Select/Select';
 import { TextareaControlled } from 'components/Forms/Textarea/TextareaControlled';
 import { TextInputControlled } from 'components/Forms/TextInput/TextInputControlled';
+import { VALIDATION_CONSTANTS } from 'components/Forms/validationConstants';
 import { Popup } from 'components/Layout/Popup/Popup';
 import { PopupActions } from 'components/Layout/Popup/PopupActions';
 import { useComplaintForm, useComplaintFormMeta } from 'components/Pages/Customer/Complaints/complaintFormMeta';
@@ -30,6 +31,7 @@ import { ComplaintFormType } from 'types/form';
 import { isResolutionMoneyReturn } from 'utils/complaints/isResolutionMoneyReturn';
 import { useComplaintResolutionsAsSelectOptions } from 'utils/complaints/useComplaintResolutionsAsSelectOptions';
 import { useErrorHandler } from 'utils/errors/useErrorHandler';
+import { formatBytes } from 'utils/formaters/formatBytes';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import { blurInput } from 'utils/forms/blurInput';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -268,6 +270,14 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                                 label={t('Drag & drop some files here, or click to select files')}
                                 name={formMeta.fields.files.name}
                                 render={(dropzone) => <FormLine>{dropzone}</FormLine>}
+                                legend={t(
+                                    'Please attach JPG or PNG images of the claimed goods with a maximum file size of {{ max }}. Maximum total file size is {{ maxTotal }}. Maximum files count is {{ maxFilesCount }}.',
+                                    {
+                                        max: formatBytes(VALIDATION_CONSTANTS.fileMaxSize),
+                                        maxTotal: formatBytes(VALIDATION_CONSTANTS.totalFilesMaxSize),
+                                        maxFilesCount: VALIDATION_CONSTANTS.maxFilesCount,
+                                    },
+                                )}
                             />
                         </FormBlockWrapper>
 
