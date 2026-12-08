@@ -94,12 +94,9 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                 }}
             >
                 {isCartFetchingOrUnavailable && (
-                    <Loader
-                        className={twJoin(
-                            'absolute inset-0 z-overlay flex h-full w-full items-center',
-                            'justify-center rounded-control bg-background-more py-2 opacity-50',
-                        )}
-                    />
+                    <div className="absolute inset-0 z-overlay flex items-center justify-center rounded-control bg-background-more py-2 opacity-50">
+                        <Loader className="aspect-square h-full w-auto" />
+                    </div>
                 )}
 
                 <ExtendedNextLink
