@@ -134,7 +134,7 @@ export default class GrapesWebEditor {
                     currentModal: null,
 
                     open(props) {
-                        const iframeContent = `<iframe src="${elfinderUrl}" style="width: 100%; height: 800px; border: none;"></iframe>`;
+                        const iframeContent = `<iframe src="${elfinderUrl}" style="display: block; width: 100%; height: 800px; border: none;"></iframe>`;
 
                         this.currentModal = new ModalWindow({
                             content: iframeContent,

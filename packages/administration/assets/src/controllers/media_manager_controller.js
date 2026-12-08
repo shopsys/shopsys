@@ -34,6 +34,7 @@ export default class extends Controller {
         'icon',
         'moveButton',
         'renameButton',
+        'selectButton',
         'sentinel',
         'sort',
         'status',
@@ -49,6 +50,7 @@ export default class extends Controller {
         downloadUrl: String,
         allowedExtensions: Array,
         maxUploadSize: Number,
+        mode: String,
     };
 
     connect() {
@@ -481,8 +483,26 @@ export default class extends Controller {
 
         if (item.isDirectory) {
             this.navigate(item.path);
+        } else if (this.modeValue === 'picker') {
+            this.pickFile(item);
         } else {
             window.open(item.url, '_blank', 'noopener');
+        }
+    }
+
+    selectFile() {
+        const [item] = this.getSelectedItems();
+        this.pickFile(item);
+    }
+
+    pickFile(item) {
+        const ckEditorFuncNum = new URL(window.location.href).searchParams.get('CKEditorFuncNum');
+
+        if (ckEditorFuncNum !== null) {
+            window.opener.CKEDITOR.tools.callFunction(ckEditorFuncNum, item.url);
+            window.close();
+        } else {
+            window.parent.document.fileManagerInsertImageCallback('media', item.url);
         }
     }
 
@@ -516,6 +536,10 @@ export default class extends Controller {
         this.moveButtonTarget.disabled = selectedItems.length === 0 || this.isQueueRunning;
         this.deleteButtonTarget.disabled = selectedItems.length === 0 || this.isQueueRunning;
         this.createDirectoryButtonTarget.disabled = this.isQueueRunning;
+
+        if (this.hasSelectButtonTarget) {
+            this.selectButtonTarget.disabled = !isOneFileSelected;
+        }
     }
 
     getSelectedItems() {

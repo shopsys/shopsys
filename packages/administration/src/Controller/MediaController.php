@@ -45,10 +45,16 @@ class MediaController extends AdminBaseController
     {
         $this->mediaAccessChecker->denyUnlessHasAccess();
 
-        return $this->render('@ShopsysAdministration/content/media/list.html.twig', [
-            'allowedExtensions' => $this->mediaConfig->getAllowedExtensions(),
-            'maxUploadSizeInBytes' => $this->mediaConfig->getMaxUploadSizeInBytes(),
-        ]);
+        return $this->render('@ShopsysAdministration/content/media/list.html.twig', $this->getManagerViewParameters());
+    }
+
+    #[Route(path: '/media/picker', name: 'admin_media_picker', methods: ['get'])]
+    #[RequireRole(SystemRole::ADMIN)]
+    public function pickerAction(): Response
+    {
+        $this->mediaAccessChecker->denyUnlessHasAccess();
+
+        return $this->render('@ShopsysAdministration/content/media/picker.html.twig', $this->getManagerViewParameters());
     }
 
     #[Route(path: '/media/items', name: 'admin_media_items', methods: ['get'], condition: 'request.isXmlHttpRequest()')]
@@ -162,6 +168,17 @@ class MediaController extends AdminBaseController
             ),
             'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    /**
+     * @return array{allowedExtensions: string[], maxUploadSizeInBytes: int}
+     */
+    protected function getManagerViewParameters(): array
+    {
+        return [
+            'allowedExtensions' => $this->mediaConfig->getAllowedExtensions(),
+            'maxUploadSizeInBytes' => $this->mediaConfig->getMaxUploadSizeInBytes(),
+        ];
     }
 
     protected function executeMediaOperation(callable $operation): Response

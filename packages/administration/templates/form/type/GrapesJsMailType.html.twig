@@ -5,7 +5,7 @@
             class="btn btn-info js-grapesjs-mail-button"
             data-textarea-id="{{ form.vars.id }}"
             data-template="{{ getMailTemplate('')|escape }}"
-            data-elfinder-url="{{ url('elfinder', {instance: 'grapesJs'}) }}"
+            data-elfinder-url="{{ url('admin_media_picker') }}"
             data-variables="{{ form.vars.body_variables|json_encode }}"
             data-custom-plugins="{{ form.vars.custom_plugins|json_encode }}"
     >

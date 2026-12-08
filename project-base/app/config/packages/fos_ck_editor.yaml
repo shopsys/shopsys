@@ -6,7 +6,7 @@ fos_ck_editor:
             entities_greek: false
             entities_latin: false
             shiftEnterMode: 1
-            filebrowserBrowseRoute: elfinder
+            filebrowserBrowseRoute: admin_media_picker
             bodyClass: 'user-text'
             height: 400
             removePlugins: 'magicline'
@@ -32,7 +32,7 @@ fos_ck_editor:
             entities_latin: false
             enterMode: 2
             shiftEnterMode: 1
-            filebrowserBrowseRoute: elfinder
+            filebrowserBrowseRoute: admin_media_picker
             removePlugins: 'magicline'
             toolbar:
                 - ['Bold', 'Italic', 'Underline', 'Strike', 'Superscript', 'Subscript', '-', 'RemoveFormat']
