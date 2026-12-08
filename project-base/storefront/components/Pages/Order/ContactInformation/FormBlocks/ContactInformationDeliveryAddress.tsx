@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { ContactInformation } from 'store/slices/createContactInformationSlice';
 import { usePersistStore } from 'store/usePersistStore';
+import { twJoin } from 'tailwind-merge';
 import { DeliveryAddressType } from 'types/customer';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
@@ -105,56 +106,66 @@ export const ContactInformationDeliveryAddress: FC = () => {
 
             <ContactInformationDeliveryPickUpAddress />
 
-            <CheckboxControlled
-                control={formProviderMethods.control}
-                formName={formMeta.formName}
-                name={formMeta.fields.isDeliveryAddressDifferentFromBilling.name}
-                render={(checkbox) => <FormLine>{checkbox}</FormLine>}
-                checkboxProps={{
-                    label: formMeta.fields.isDeliveryAddressDifferentFromBilling.label,
-                }}
-                onChange={(event) => {
-                    updateContactInformation({ isDeliveryAddressDifferentFromBilling: event.target.checked });
+            {/* the gaps are inside the animated height, so the expanded form opens and closes smoothly
+                and is followed by the section gap, the next options then start a new group;
+                below the pickup place card the checkboxes start after the section gap too, like below the billing address */}
+            <div className={twJoin(!!pickupPlace && 'pt-5')}>
+                <CheckboxControlled
+                    control={formProviderMethods.control}
+                    formName={formMeta.formName}
+                    name={formMeta.fields.isDeliveryAddressDifferentFromBilling.name}
+                    render={(checkbox) => <FormLine>{checkbox}</FormLine>}
+                    checkboxProps={{
+                        label: formMeta.fields.isDeliveryAddressDifferentFromBilling.label,
+                    }}
+                    onChange={(event) => {
+                        updateContactInformation({ isDeliveryAddressDifferentFromBilling: event.target.checked });
 
-                    if (!event.target.checked) {
-                        formProviderMethods.clearErrors(deliveryAddressUuidFieldName);
-                    }
-                }}
-            />
+                        if (!event.target.checked) {
+                            formProviderMethods.clearErrors(deliveryAddressUuidFieldName);
+                        }
+                    }}
+                />
 
-            <AnimatePresence initial={false}>
-                {isDeliveryAddressDifferentFromBilling && (
-                    <AnimateCollapseDiv className="block!">
-                        {!pickupPlace && isUserLoggedIn && (
-                            <>
-                                <p className="h4 mb-5">{t('Choose delivery address')}</p>
+                <AnimatePresence initial={false}>
+                    {isDeliveryAddressDifferentFromBilling && (
+                        <AnimateCollapseDiv className="block!">
+                            <div className="pt-5 pb-5">
+                                {!pickupPlace && isUserLoggedIn && (
+                                    <>
+                                        <p className="h4 mb-5">{t('Choose delivery address')}</p>
 
-                                <div
-                                    className="flex flex-col gap-2"
-                                    id={`${formMeta.formName}-${deliveryAddressUuidFieldName}`}
-                                >
-                                    <AddressList
-                                        defaultDeliveryAddress={user?.defaultDeliveryAddress}
-                                        deliveryAddresses={user?.deliveryAddresses ?? []}
-                                        orderSelectAddressHandler={handleChangeDeliveryAddressForOrder}
-                                        orderSelectedAddress={deliveryAddressUuid}
-                                    />
+                                        <div
+                                            className="flex flex-col gap-2"
+                                            id={`${formMeta.formName}-${deliveryAddressUuidFieldName}`}
+                                        >
+                                            <AddressList
+                                                defaultDeliveryAddress={user?.defaultDeliveryAddress}
+                                                deliveryAddresses={user?.deliveryAddresses ?? []}
+                                                orderSelectAddressHandler={handleChangeDeliveryAddressForOrder}
+                                                orderSelectedAddress={deliveryAddressUuid}
+                                            />
 
-                                    {deliveryAddressUuidError?.message !== undefined && (
-                                        <FormLineError error={deliveryAddressUuidError} inputType="text-input" />
-                                    )}
-                                </div>
-                            </>
-                        )}
+                                            {deliveryAddressUuidError?.message !== undefined && (
+                                                <FormLineError
+                                                    error={deliveryAddressUuidError}
+                                                    inputType="text-input"
+                                                />
+                                            )}
+                                        </div>
+                                    </>
+                                )}
 
-                        {!pickupPlace && !isUserLoggedIn && canManagePersonalData && (
-                            <ContactInformationDeliveryAddressForm />
-                        )}
+                                {!pickupPlace && !isUserLoggedIn && canManagePersonalData && (
+                                    <ContactInformationDeliveryAddressForm />
+                                )}
 
-                        {pickupPlace && canManagePersonalData && <ContactInformationDeliveryPickUpForm />}
-                    </AnimateCollapseDiv>
-                )}
-            </AnimatePresence>
+                                {pickupPlace && canManagePersonalData && <ContactInformationDeliveryPickUpForm />}
+                            </div>
+                        </AnimateCollapseDiv>
+                    )}
+                </AnimatePresence>
+            </div>
         </FormBlockWrapper>
     );
 };
