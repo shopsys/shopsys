@@ -62,7 +62,7 @@ export const OrderSummary: FC<OrderSummaryProps> = ({ activeStep, isTransportOrP
             <div className="relative">
                 <ul
                     className={twJoin(
-                        'flex max-h-125 flex-col gap-2 overflow-y-auto',
+                        'thin-scrollbar flex max-h-125 flex-col gap-2 overflow-y-auto pr-1',
                         cart.items.length > 3 && 'pb-10',
                     )}
                 >
