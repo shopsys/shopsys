@@ -14,7 +14,7 @@ export const SkeletonPageResetPassword: FC = () => (
 
                 <Skeleton className="h-30 rounded-card" />
 
-                <Skeleton className="mx-auto h-9 w-32" />
+                <Skeleton className="mx-auto h-9 w-32 rounded-button" />
             </VerticalStack>
         </Webline>
     </>
