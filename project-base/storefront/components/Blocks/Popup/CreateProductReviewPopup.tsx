@@ -122,7 +122,7 @@ export const CreateProductReviewPopup: FC<CreateProductReviewPopupProps> = ({
                     onSubmit={formProviderMethods.handleSubmit(createProductReviewHandler)}
                 >
                     <FormContentWrapper>
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             {isVariantSelectShown && (
                                 <Controller
                                     name={formMeta.fields.productUuid.name}

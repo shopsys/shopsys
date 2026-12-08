@@ -123,7 +123,7 @@ export const DeliveryAddressPopup: FC<DeliveryAddressPopupProps> = ({ deliveryAd
             <FormProvider {...formProviderMethods}>
                 <Form formName={formMeta.formName} onSubmit={formProviderMethods.handleSubmit(deliveryAddressHandler)}>
                     <FormContentWrapper>
-                        <FormBlockWrapper variant="plain">
+                        <FormBlockWrapper>
                             <FormColumn>
                                 <TextInputControlled
                                     control={formProviderMethods.control}

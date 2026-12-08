@@ -81,7 +81,7 @@ export const WatchdogPopup: FC<WatchdogPopupProps> = ({ product, listIndex }) =>
                 <Form formName={formMeta.formName} onSubmit={formProviderMethods.handleSubmit(watchdogHandler)}>
                     <FormContentWrapper>
                         {/* the consent belongs to the email, so it sits closer to it than the fields are to each other */}
-                        <FormBlockWrapper className="gap-3" variant="plain">
+                        <FormBlockWrapper className="gap-3">
                             <TextInputControlled
                                 control={formProviderMethods.control}
                                 formName={formMeta.formName}
