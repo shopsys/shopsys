@@ -47,10 +47,7 @@ class GraphqlMutationErrorRollbackSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $operationType = $this->graphqlOperationTypeResolver->resolveOperationTypeFromPayload([
-            'query' => $event->getExecutorArguments()->getRequestString(),
-            'operationName' => $event->getExecutorArguments()->getOperationName(),
-        ]);
+        $operationType = $this->graphqlOperationTypeResolver->resolveOperationTypeFromExecutorArguments($event->getExecutorArguments());
 
         if ($operationType !== static::MUTATION_OPERATION) {
             return;
