@@ -112,6 +112,14 @@ final class SliderItemFormType extends AbstractType
             ])
             ->add('hidden', YesNoType::class, [
                 'label' => 'Hide',
+            ])
+            ->add('datetimeVisibleFrom', DatePickerType::class, [
+                'required' => false,
+                'label' => 'Display date FROM',
+            ])
+            ->add('datetimeVisibleTo', DatePickerType::class, [
+                'required' => false,
+                'label' => 'Display date TO',
             ]);
 
         $builderImageGroup = $builder->create('image', GroupType::class, [
@@ -152,14 +160,6 @@ final class SliderItemFormType extends AbstractType
         $builder
             ->add($builderSettingsGroup)
             ->add($builderImageGroup)
-            ->add('datetimeVisibleFrom', DatePickerType::class, [
-                'required' => false,
-                'label' => 'Display date FROM',
-            ])
-            ->add('datetimeVisibleTo', DatePickerType::class, [
-                'required' => false,
-                'label' => 'Display date TO',
-            ])
             ->add('actionBar', ActionBarType::class, [
                 'back_route' => 'admin_crud_slider_list',
                 'entity' => $options['slider_item'],
