@@ -183,6 +183,22 @@ class CategoriesQuery extends AbstractQuery
 }
 ```
 
+#### Queries must not write to the database
+
+A request with a query runs without a database transaction, so a write made by a query is neither atomic nor rolled back when the query fails.
+Every operation that writes to the database must be a mutation.
+A request with a mutation runs in a database transaction that is rolled back when the response contains an error.
+
+An operation that returns data is a mutation too when it saves something on the way.
+For example, `GetCart` returns the cart, but it also checks it and saves the changes it finds (removed products, changed prices), so it is a mutation and not a query.
+
+A query that flushes changes of entities to the database is reported:
+
+- in the `dev` and `test` environments, the query fails with the `graphql-query-database-write` error that lists the changed entity classes,
+- in the `prod` environment, the query is finished and the same message is logged as an error.
+
+The check covers changes flushed by the entity manager. It does not detect SQL statements executed directly on the database connection.
+
 ### Mutations
 
 Mutations are normal Symfony services.
