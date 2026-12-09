@@ -105,19 +105,10 @@ class CartFacade
         $this->em->flush();
     }
 
-    /**
-     * Every read of the cart counts as activity, so that carts the customer keeps using are not deleted as old
-     */
     public function findCartByCustomerUserIdentifier(
         CustomerUserIdentifier $customerUserIdentifier,
     ): ?Cart {
-        $cart = $this->cartRepository->findByCustomerUserIdentifier($customerUserIdentifier);
-
-        if ($cart !== null && $cart->updateLastActivityDate()) {
-            $this->em->flush();
-        }
-
-        return $cart;
+        return $this->cartRepository->findByCustomerUserIdentifier($customerUserIdentifier);
     }
 
     public function getCartByCustomerUserIdentifierCreateIfNotExists(
