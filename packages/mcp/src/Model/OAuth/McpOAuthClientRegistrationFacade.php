@@ -92,6 +92,13 @@ class McpOAuthClientRegistrationFacade
         return $this->hasMatchingRedirectUriComponents($expectedRedirectUriParts, $redirectUriParts);
     }
 
+    public function isLoopbackRedirectUri(string $redirectUri): bool
+    {
+        $host = parse_url($redirectUri, PHP_URL_HOST);
+
+        return is_string($host) && $this->isAllowedLoopbackHost($host);
+    }
+
     /**
      * @param array<string, string|null> $query
      */

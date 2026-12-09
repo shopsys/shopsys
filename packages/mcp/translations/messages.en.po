@@ -19,6 +19,12 @@ msgstr ""
 msgid "7 days"
 msgstr ""
 
+msgid "<strong>“%name%”</strong> from <strong>%host%</strong> is requesting access to the Shopsys MCP server with your administrator account."
+msgstr ""
+
+msgid "<strong>“%name%”</strong> on your computer is requesting access to the Shopsys MCP server with your administrator account."
+msgstr ""
+
 msgid "Active"
 msgstr ""
 
@@ -26,6 +32,9 @@ msgid "Add the server once, then authenticate it in Claude Code when prompted."
 msgstr ""
 
 msgid "Allow access"
+msgstr ""
+
+msgid "Allow access only if you started connecting the client yourself in <strong>%host%</strong>. Never allow access from a link that someone sent you in an e-mail or a message."
 msgstr ""
 
 msgid "Approve"
@@ -50,9 +59,6 @@ msgid "Categories (%domainName%)"
 msgstr ""
 
 msgid "Claude Code client setup"
-msgstr ""
-
-msgid "Client"
 msgstr ""
 
 msgid "Close"
@@ -262,7 +268,7 @@ msgstr ""
 msgid "There are no MCP change requests waiting for your approval."
 msgstr ""
 
-msgid "This client is requesting access to the Shopsys MCP server with your administrator account."
+msgid "This client cannot be verified"
 msgstr ""
 
 msgid "Type"

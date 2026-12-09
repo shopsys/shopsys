@@ -19,6 +19,12 @@ msgstr "31 dní"
 msgid "7 days"
 msgstr "7 dní"
 
+msgid "<strong>“%name%”</strong> from <strong>%host%</strong> is requesting access to the Shopsys MCP server with your administrator account."
+msgstr "<strong>„%name%“</strong> z <strong>%host%</strong> požaduje prístup k Shopsys MCP serveru pod vaším administrátorským účtom."
+
+msgid "<strong>“%name%”</strong> on your computer is requesting access to the Shopsys MCP server with your administrator account."
+msgstr "<strong>„%name%“</strong> na vašom počítači požaduje prístup k Shopsys MCP serveru pod vaším administrátorským účtom."
+
 msgid "Active"
 msgstr "Aktívny"
 
@@ -27,6 +33,9 @@ msgstr "Pridajte server raz a potom ho v Claude Code po vyzvaní overte."
 
 msgid "Allow access"
 msgstr "Povoliť prístup"
+
+msgid "Allow access only if you started connecting the client yourself in <strong>%host%</strong>. Never allow access from a link that someone sent you in an e-mail or a message."
+msgstr "Povoľte prístup, iba ak ste pripojenie klienta sami začali v <strong>%host%</strong>. Nikdy nepovoľujte prístup z odkazu, ktorý vám niekto poslal e-mailom alebo správou."
 
 msgid "Approve"
 msgstr "Schváliť"
@@ -51,9 +60,6 @@ msgstr "Kategórie (%domainName%)"
 
 msgid "Claude Code client setup"
 msgstr "Nastavenie klienta Claude Code"
-
-msgid "Client"
-msgstr "Klient"
 
 msgid "Close"
 msgstr "Zavrieť"
@@ -262,8 +268,8 @@ msgstr "Požadovaný aktívny MCP token nebol nájdený."
 msgid "There are no MCP change requests waiting for your approval."
 msgstr "Žiadne požiadavky MCP nečakajú na vaše schválenie."
 
-msgid "This client is requesting access to the Shopsys MCP server with your administrator account."
-msgstr "Tento klient požaduje prístup k Shopsys MCP serveru pod vaším administrátorským účtom."
+msgid "This client cannot be verified"
+msgstr "Tohto klienta nie je možné overiť"
 
 msgid "Type"
 msgstr "Typ"

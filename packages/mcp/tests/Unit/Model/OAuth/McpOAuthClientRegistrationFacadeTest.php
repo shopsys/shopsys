@@ -118,6 +118,30 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
         $this->assertSame($expectedClientName, $registration->clientName);
     }
 
+    /**
+     * @return iterable<string, array{redirectUri: string, expectedIsLoopback: bool}>
+     */
+    public static function getLoopbackRedirectUriData(): iterable
+    {
+        yield 'localhost' => ['redirectUri' => 'http://localhost:8765/callback', 'expectedIsLoopback' => true];
+
+        yield 'IPv4 loopback range' => ['redirectUri' => 'http://127.0.0.2:8765/callback', 'expectedIsLoopback' => true];
+
+        yield 'IPv6 loopback' => ['redirectUri' => 'http://[::1]:8765/callback', 'expectedIsLoopback' => true];
+
+        yield 'remote host' => ['redirectUri' => 'https://claude.ai/api/mcp/auth_callback', 'expectedIsLoopback' => false];
+
+        yield 'remote host containing localhost' => ['redirectUri' => 'https://localhost.attacker.example/callback', 'expectedIsLoopback' => false];
+    }
+
+    #[DataProvider('getLoopbackRedirectUriData')]
+    public function testIsLoopbackRedirectUri(string $redirectUri, bool $expectedIsLoopback): void
+    {
+        $registrationFacade = $this->createRegistrationFacade();
+
+        $this->assertSame($expectedIsLoopback, $registrationFacade->isLoopbackRedirectUri($redirectUri));
+    }
+
     public function testFindClientRegistrationByClientIdAndRedirectUriReturnsRegistrationOnlyForMatchingRedirectUri(): void
     {
         $registrationFacade = $this->createRegistrationFacade();

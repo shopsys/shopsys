@@ -11,12 +11,21 @@
             <h3 class="card-title">{{ 'Approve MCP access'|trans }}</h3>
         </div>
         <div class="card-body">
-            <p>{{ 'This client is requesting access to the Shopsys MCP server with your administrator account.'|trans }}</p>
+            {% if isLoopbackRedirectUri %}
+                <p>{{ '<strong>“%name%”</strong> on your computer is requesting access to the Shopsys MCP server with your administrator account.'|trans({'%name%': clientRegistration.clientName|e})|raw }}</p>
+            {% else %}
+                <p>{{ '<strong>“%name%”</strong> from <strong>%host%</strong> is requesting access to the Shopsys MCP server with your administrator account.'|trans({'%name%': clientRegistration.clientName|e, '%host%': redirectHost|e})|raw }}</p>
 
-            <p>
-                <span class="fw-semibold">{{ 'Client'|trans }}:</span>
-                {{ clientRegistration.clientName }}
-            </p>
+                <div class="alert alert-warning d-flex" role="alert">
+                    <div>
+                        {{ ux_icon('warning', {class: 'alert-icon'}) }}
+                    </div>
+                    <div>
+                        <div class="fw-semibold">{{ 'This client cannot be verified'|trans }}</div>
+                        <div>{{ 'Allow access only if you started connecting the client yourself in <strong>%host%</strong>. Never allow access from a link that someone sent you in an e-mail or a message.'|trans({'%host%': redirectHost|e})|raw }}</div>
+                    </div>
+                </div>
+            {% endif %}
 
             {{ form_start(form) }}
                 {{ form_widget(form.approve, { attr: { class: 'btn btn-primary' } }) }}
