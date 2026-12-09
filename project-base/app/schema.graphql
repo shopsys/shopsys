@@ -2878,8 +2878,6 @@ type Query {
   brands: [Brand!]!
   "Returns list of searched brands"
   brandSearch(searchInput: SearchInput!): [Brand!]!
-  "Return cart of logged customer or cart by UUID for anonymous user"
-  cart(cartInput: CartInput): Cart
   "Returns complete list of categories"
   categories: [Category!]!
   "Returns list of searched categories that can be paginated using `first`, `last`, `before` and `after` keywords"

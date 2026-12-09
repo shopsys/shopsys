@@ -519,20 +519,6 @@ Returns list of searched brands
 <td></td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong id="query.cart">cart</strong></td>
-<td valign="top"><a href="#cart">Cart</a></td>
-<td>
-
-Return cart of logged customer or cart by UUID for anonymous user
-
-</td>
-</tr>
-<tr>
-<td colspan="2" align="right" valign="top">cartInput</td>
-<td valign="top"><a href="#cartinput">CartInput</a></td>
-<td></td>
-</tr>
-<tr>
 <td colspan="2" valign="top"><strong id="query.categories">categories</strong></td>
 <td valign="top">[<a href="#category">Category</a>!]!</td>
 <td>
