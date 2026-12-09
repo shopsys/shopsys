@@ -26,7 +26,7 @@ class CartTotalItemsPriceTest extends GraphQlTestCase
         $this->addTransportPplToCart($cartUuid);
 
         $response = $this->getCartResponse($cartUuid);
-        $responseData = $this->getResponseDataForGraphQlType($response, 'cart');
+        $responseData = $this->getResponseDataForGraphQlType($response, 'GetCart');
         $expectedPrice = $this->getSerializedPriceConvertedToDomainDefaultCurrency('2891.70', $vatHigh);
 
         $this->assertSame($expectedPrice, $responseData['totalItemsPrice']);
@@ -38,7 +38,7 @@ class CartTotalItemsPriceTest extends GraphQlTestCase
         $this->addPaymentCardToCart($cartUuid);
         $this->addTransportPplToCart($cartUuid);
 
-        $responseData = $this->getResponseDataForGraphQlType($this->getCartPricesResponse($cartUuid), 'cart');
+        $responseData = $this->getResponseDataForGraphQlType($this->getCartPricesResponse($cartUuid), 'GetCart');
 
         $totalPriceWithVat = Money::create($responseData['totalPrice']['priceWithVat']);
         $totalItemsPriceWithVat = Money::create($responseData['totalItemsPrice']['priceWithVat']);
@@ -56,7 +56,7 @@ class CartTotalItemsPriceTest extends GraphQlTestCase
      */
     private function getCartPricesResponse(string $cartUuid): array
     {
-        return $this->getResponseContentForGql(__DIR__ . '/graphql/CartPricesQuery.graphql', [
+        return $this->getResponseContentForGql(__DIR__ . '/graphql/CartPricesMutation.graphql', [
             'cartUuid' => $cartUuid,
         ]);
     }

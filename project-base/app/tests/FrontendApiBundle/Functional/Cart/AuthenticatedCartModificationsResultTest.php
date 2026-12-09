@@ -126,7 +126,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         $this->hideTestingProduct();
 
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql');
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
         $itemModifications = $data['modifications']['itemModifications'];
 
         self::assertNotEmpty($itemModifications['noLongerListableCartItems']);
@@ -143,7 +143,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         $this->modifyPriceOfTestingProduct();
 
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql');
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
         $itemModifications = $data['modifications']['itemModifications'];
 
         self::assertNotEmpty($itemModifications['cartItemsWithModifiedPrice']);
@@ -160,7 +160,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         $this->addTransportToExistingCart($transport);
         $this->changeTransportPrice($referenceName);
 
-        $transportModifications = $this->getTransportModificationsForCartQuery();
+        $transportModifications = $this->getTransportModifications();
         self::assertTrue($transportModifications['transportPriceChanged']);
     }
 
@@ -172,7 +172,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         $this->addTransportToExistingCart($transport, $store->getUuid());
         $this->storeFacade->delete($store->getId());
 
-        $transportModifications = $this->getTransportModificationsForCartQuery();
+        $transportModifications = $this->getTransportModifications();
         self::assertTrue($transportModifications['personalPickupStoreUnavailable']);
     }
 
@@ -184,7 +184,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         $store = $this->getReferenceForDomain(StoreDataFixture::STORE_FIRST, $this->domain->getId(), Store::class);
         $this->addTransportToExistingCart($transport, $store->getUuid());
 
-        $transportModifications = $this->getTransportModificationsForCartQuery();
+        $transportModifications = $this->getTransportModifications();
         self::assertFalse($transportModifications['personalPickupStoreUnavailable']);
     }
 
@@ -195,7 +195,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         $this->addTransportToExistingCart($transport);
         $this->transportFacade->deleteById($transport->getId());
 
-        $transportModifications = $this->getTransportModificationsForCartQuery();
+        $transportModifications = $this->getTransportModifications();
         self::assertTrue($transportModifications['transportUnavailable']);
     }
 
@@ -206,7 +206,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         $this->addTransportToExistingCart($transport);
         $this->setTransportAsExcludedForTestingProduct($transport);
 
-        $transportModifications = $this->getTransportModificationsForCartQuery();
+        $transportModifications = $this->getTransportModifications();
         self::assertTrue($transportModifications['transportUnavailable']);
     }
 
@@ -218,7 +218,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         $this->addTransportToExistingCart($transport);
         $this->hideTransport($referenceName);
 
-        $transportModifications = $this->getTransportModificationsForCartQuery();
+        $transportModifications = $this->getTransportModifications();
         self::assertTrue($transportModifications['transportUnavailable']);
     }
 
@@ -228,7 +228,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         $transport = $this->getReference(TransportDataFixture::TRANSPORT_CZECH_POST, Transport::class);
         $this->addTransportToExistingCart($transport);
 
-        $transportModifications = $this->getTransportModificationsForCartQuery();
+        $transportModifications = $this->getTransportModifications();
         self::assertFalse($transportModifications['transportWeightLimitExceeded']);
 
         $transportModifications = $this->addTestingProductToExistingCartAndGetTransportModifications(3);
@@ -307,10 +307,10 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
         return $data['cart']['modifications']['transportModifications'];
     }
 
-    private function getTransportModificationsForCartQuery(): array
+    private function getTransportModifications(): array
     {
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql');
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         return $data['modifications']['transportModifications'];
     }
@@ -318,7 +318,7 @@ class AuthenticatedCartModificationsResultTest extends GraphQlWithLoginTestCase
     private function getPaymentModifications(): array
     {
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql');
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         return $data['modifications']['paymentModifications'];
     }

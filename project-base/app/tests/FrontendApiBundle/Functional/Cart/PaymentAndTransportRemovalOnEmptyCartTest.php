@@ -126,8 +126,8 @@ class PaymentAndTransportRemovalOnEmptyCartTest extends GraphQlTestCase
      */
     private function getCart(string $cartUuid): array
     {
-        $getCartQuery = '{
-            cart(cartInput: {cartUuid: "' . $cartUuid . '"}) {
+        $getCartMutation = 'mutation {
+            GetCart(input: {cartUuid: "' . $cartUuid . '"}) {
                 transport {
                     uuid
                 }
@@ -138,8 +138,8 @@ class PaymentAndTransportRemovalOnEmptyCartTest extends GraphQlTestCase
         }';
 
         return $this->getResponseDataForGraphQlType(
-            $this->getResponseContentForQuery($getCartQuery),
-            'cart',
+            $this->getResponseContentForQuery($getCartMutation),
+            'GetCart',
         );
     }
 

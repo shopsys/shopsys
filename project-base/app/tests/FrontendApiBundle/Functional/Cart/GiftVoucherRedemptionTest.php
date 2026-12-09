@@ -51,7 +51,7 @@ final class GiftVoucherRedemptionTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GiftVoucherCartModifications.graphql', [
             'cartUuid' => CartDataFixture::CART_UUID,
         ]);
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         self::assertSame([], $data['giftVouchers']);
         self::assertSame(
@@ -301,11 +301,11 @@ final class GiftVoucherRedemptionTest extends GraphQlTestCase
 
     private function getRemainingAmountForFreeTransport(string $cartUuid): string
     {
-        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/RemainingAmountForFreeTransportQuery.graphql', [
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/RemainingAmountForFreeTransportMutation.graphql', [
             'cartUuid' => $cartUuid,
         ]);
 
-        return $this->getResponseDataForGraphQlType($response, 'cart')['remainingAmountForFreeTransport'];
+        return $this->getResponseDataForGraphQlType($response, 'GetCart')['remainingAmountForFreeTransport'];
     }
 
     private function changeTransportInCartToCzechPost(string $cartUuid): void
@@ -376,11 +376,11 @@ final class GiftVoucherRedemptionTest extends GraphQlTestCase
      */
     private function getCartPrices(): array
     {
-        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/CartPricesQuery.graphql', [
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/CartPricesMutation.graphql', [
             'cartUuid' => CartDataFixture::CART_UUID,
         ]);
 
-        return $this->getResponseDataForGraphQlType($response, 'cart');
+        return $this->getResponseDataForGraphQlType($response, 'GetCart');
     }
 
     private function createUnredeemedGiftVoucherWithValue(Money $value): GiftVoucher

@@ -1859,6 +1859,20 @@ Edit delivery address by Uuid
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="mutation.getcart">GetCart</strong></td>
+<td valign="top"><a href="#cart">Cart</a></td>
+<td>
+
+Check the cart of the logged customer or the cart with the given UUID, save the changes found and return the cart
+
+</td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">input</td>
+<td valign="top"><a href="#cartinput">CartInput</a></td>
+<td></td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="mutation.login">Login</strong></td>
 <td valign="top"><a href="#loginresult">LoginResult</a>!</td>
 <td>

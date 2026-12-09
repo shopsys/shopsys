@@ -1767,6 +1767,8 @@ export type TypeMutation = {
   EditCustomerUserPersonalData: TypeBaseCustomerUser;
   /** Edit delivery address by Uuid */
   EditDeliveryAddress: Array<TypeDeliveryAddress>;
+  /** Check the cart of the logged customer or the cart with the given UUID, save the changes found and return the cart */
+  GetCart: Maybe<TypeCart>;
   /** Login user and return login result data (consisting of access and refresh tokens, and information about cart merge) */
   Login: TypeLoginResult;
   /** Exchange one-time token for access and refresh tokens */
@@ -1923,6 +1925,11 @@ export type TypeMutationEditCustomerUserPersonalDataArgs = {
 
 export type TypeMutationEditDeliveryAddressArgs = {
   input: TypeDeliveryAddressInput;
+};
+
+
+export type TypeMutationGetCartArgs = {
+  input: InputMaybe<TypeCartInput>;
 };
 
 

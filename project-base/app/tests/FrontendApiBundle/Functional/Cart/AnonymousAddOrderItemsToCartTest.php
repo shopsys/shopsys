@@ -401,7 +401,7 @@ class AnonymousAddOrderItemsToCartTest extends GraphQlTestCase
             ['cartUuid' => $cartUuid],
         );
 
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
         $this->assertArrayHasKey('items', $data);
         $this->assertArrayElements($expectedItems, $data['items']);
     }

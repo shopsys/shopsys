@@ -1536,6 +1536,8 @@ type Mutation {
   EditCustomerUserPersonalData(input: EditCustomerUserPersonalDataInput!): BaseCustomerUser!
   "Edit delivery address by Uuid"
   EditDeliveryAddress(input: DeliveryAddressInput!): [DeliveryAddress!]!
+  "Check the cart of the logged customer or the cart with the given UUID, save the changes found and return the cart"
+  GetCart(input: CartInput): Cart
   "Login user and return login result data (consisting of access and refresh tokens, and information about cart merge)"
   Login(input: LoginInput!): LoginResult!
   "Exchange one-time token for access and refresh tokens"
