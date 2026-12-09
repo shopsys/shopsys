@@ -298,7 +298,6 @@
     "Extends delivery by {{ count }} working days_few": "Prodlouží dodání o {{ count }} pracovní dny",
     "Extends delivery by {{ count }} working days_many": "Prodlouží dodání o {{ count }} pracovních dní",
     "Extends delivery by {{ count }} working days_other": "Prodlouží dodání o {{ count }} pracovních dní",
-    "Failed": "Chyba",
     "Failed to initialize payment gateway. Please try again.": "Nepodařilo se inicializovat platební bránu. Zkuste to prosím znovu.",
     "Failed to load Packeta widget. Please try again later.": "Nepodařilo se načíst widget Packeta. Zkuste to prosím později.",
     "Failed to load payment gateway. Please try again.": "Nepodařilo se načíst platební bránu. Zkuste to prosím znovu.",

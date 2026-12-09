@@ -276,7 +276,6 @@
     "Expected delivery date": "Expected delivery date",
     "Extends delivery by {{ count }} working days_one": "Extends delivery by {{ count }} working day",
     "Extends delivery by {{ count }} working days_other": "Extends delivery by {{ count }} working days",
-    "Failed": "Failed",
     "Failed to initialize payment gateway. Please try again.": "Failed to initialize payment gateway. Please try again.",
     "Failed to load Packeta widget. Please try again later.": "Failed to load Packeta widget. Please try again later.",
     "Failed to load payment gateway. Please try again.": "Failed to load payment gateway. Please try again.",
