@@ -7,6 +7,7 @@ namespace Shopsys\FrontendApiBundle\Component\HttpFoundation;
 use GraphQL\Error\SyntaxError;
 use GraphQL\Language\AST\OperationDefinitionNode;
 use GraphQL\Language\Parser;
+use Overblog\GraphQLBundle\Event\ExecutorArgumentsEvent;
 
 class GraphqlOperationTypeResolver
 {
@@ -32,6 +33,14 @@ class GraphqlOperationTypeResolver
         }
 
         return $this->resolveOperationType($query, $operationName);
+    }
+
+    public function resolveOperationTypeFromExecutorArguments(ExecutorArgumentsEvent $executorArgumentsEvent): ?string
+    {
+        return $this->resolveOperationType(
+            $executorArgumentsEvent->getRequestString(),
+            $executorArgumentsEvent->getOperationName(),
+        );
     }
 
     protected function resolveOperationType(string $query, ?string $operationName): ?string
