@@ -29,6 +29,10 @@ services:
 
     Shopsys\FrontendApiBundle\Component\HttpFoundation\GraphqlOperationTypeResolver: ~
 
+    Shopsys\FrontendApiBundle\Component\HttpFoundation\TransactionalMasterRequestConditionProvider:
+        arguments:
+            $requestParser: '@Overblog\GraphQLBundle\Request\Parser'
+
     Shopsys\FrontendApiBundle\Controller\Admin\CustomerUserController:
         tags: [ 'controller.service_arguments' ]
 
