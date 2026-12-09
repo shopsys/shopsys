@@ -669,7 +669,13 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                group: [ authentication, b2b, cart, comparison, complaints, customerUsers, filterAndSort, freeShipping, limitedUser, order, seoCategory, ssr, stores, transportAndPayment, visits, others ]
+                groups:
+                    - order ssr
+                    - cart limitedUser freeShipping
+                    - others customerUsers
+                    - visits b2b seoCategory
+                    - transportAndPayment comparison complaints
+                    - authentication filterAndSort stores
         steps:
             -   name: GIT checkout branch - ${{ github.ref }}
                 uses: actions/checkout@v7
@@ -699,10 +705,10 @@ jobs:
                         docker compose exec -T -e COMPOSER_GITHUB_TOKEN php-fpm sh -c 'composer config --global github-oauth.github.com "$COMPOSER_GITHUB_TOKEN"'
                     fi
                     ./.github/scripts/run-build-demo-dev-quick-with-retry.sh
-            -   name: Run Cypress tests for ${{ matrix.group }}
-                run: docker compose run cypress
+            -   name: Run Cypress tests for ${{ matrix.groups }}
+                run: ./.github/scripts/run-cypress-groups.sh $CYPRESS_GROUPS
                 env:
-                    GROUP: ${{ matrix.group }}
+                    CYPRESS_GROUPS: ${{ matrix.groups }}
                     TEST_LOCALE: en
                     B2B_DOMAIN_ID: 2
                     B2B_BASE_URL: http://127.0.0.2:8000
@@ -710,20 +716,20 @@ jobs:
                 if: ${{ failure() }}
                 uses: actions/upload-artifact@v7
                 with:
-                    name: cypress-videos-${{ matrix.group }}
-                    path: ./videos
+                    name: cypress-videos-${{ matrix.groups }}
+                    path: ./videos-*
             -   name: Upload Cypress screenshots to artifacts
                 if: ${{ failure() }}
                 uses: actions/upload-artifact@v7
                 with:
-                    name: cypress-screenshots-${{ matrix.group }}
-                    path: ./screenshots
+                    name: cypress-screenshots-${{ matrix.groups }}
+                    path: ./screenshots-*
             -   name: Upload Cypress snapshot diffs to artifacts
                 if: ${{ failure() }}
                 uses: actions/upload-artifact@v7
                 with:
-                    name: cypress-snapshot-diffs-${{ matrix.group }}
-                    path: ./snapshotDiffs
+                    name: cypress-snapshot-diffs-${{ matrix.groups }}
+                    path: ./snapshotDiffs-*
             -   name: PHP-FPM container logs
                 if: ${{ failure() }}
                 run: docker compose logs php-fpm
