@@ -5,7 +5,6 @@ import { TypeSimplePaymentFragment } from 'graphql/requests/payments/fragments/S
 import { TypePriceFragment } from 'graphql/requests/prices/fragments/PriceFragment.generated';
 import { TypeTransportWithAvailablePaymentsAndStoresFragment } from 'graphql/requests/transports/fragments/TransportWithAvailablePaymentsAndStoresFragment.generated';
 import { Maybe, TypeAppliedGiftVoucher } from 'graphql/types';
-import { UseQueryExecute } from 'urql';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 
 export type AppliedGiftVoucherType = Pick<TypeAppliedGiftVoucher, 'code' | 'valueWithVat'>;
@@ -18,8 +17,8 @@ export type CurrentCartType = {
     paymentGoPayBankSwift: Maybe<string>;
     promoCodes: TypePromoCodeFragment[];
     giftVouchers: AppliedGiftVoucherType[];
-    isCartFetchingOrUnavailable: boolean;
+    isCartUnavailable: boolean;
     modifications: Maybe<TypeCartModificationsFragment>;
     roundingPrice: Maybe<TypePriceFragment>;
-    fetchCart: UseQueryExecute;
+    fetchCart: () => void;
 };

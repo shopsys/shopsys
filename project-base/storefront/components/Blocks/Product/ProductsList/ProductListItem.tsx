@@ -29,7 +29,7 @@ export type ProductVisibleItemsConfigType = {
 export type { ProductListViewModeType } from 'types/product';
 
 export type ProductItemProps = {
-    currentCart: Pick<CurrentCartType, 'cart' | 'isCartFetchingOrUnavailable'>;
+    currentCart: Pick<CurrentCartType, 'cart' | 'isCartUnavailable'>;
     product: TypeListedProductFragment;
     listIndex: number;
     gtmProductListName: GtmProductListNameType;
@@ -84,8 +84,7 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
         const { canCreateOrder, canSeePrices } = useAuthorization();
         const isProductActionDependentOnCart =
             visibleItemsConfig.addToCart && canCreateOrder && isProductSellable(product);
-        const shouldShowProductActionSkeleton =
-            !!isProductActionDependentOnCart && currentCart.isCartFetchingOrUnavailable;
+        const shouldShowProductActionSkeleton = !!isProductActionDependentOnCart && currentCart.isCartUnavailable;
 
         const handleProductClick = () => {
             onGtmProductClickEventHandler(product, gtmProductListName, listIndex, url, !canSeePrices);

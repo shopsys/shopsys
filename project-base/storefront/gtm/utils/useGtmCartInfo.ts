@@ -12,13 +12,13 @@ export const useGtmCartInfo = (): {
     isCartLoaded: boolean;
     pickupPlace: StoreOrPacketeryPoint | null;
 } => {
-    const { cart, promoCodes, isCartFetchingOrUnavailable, pickupPlace } = useCurrentCart();
+    const { cart, promoCodes, isCartUnavailable, pickupPlace } = useCurrentCart();
     const cartUuid = usePersistStore((store) => store.cartUuid);
     const isUserLoggedIn = useIsUserLoggedIn();
     const domainConfig = useDomainConfig();
     const { canCreateOrder } = useAuthorization();
     // the cart of a customer who cannot create orders is never fetched, so there is nothing to wait for
-    const isCartLoaded = !canCreateOrder || !isCartFetchingOrUnavailable;
+    const isCartLoaded = !canCreateOrder || !isCartUnavailable;
 
     if (!cart) {
         return { gtmCartInfo: null, isCartLoaded, pickupPlace };

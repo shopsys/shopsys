@@ -9,10 +9,7 @@ import type { CurrentCartType } from 'types/cart';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({
-    cart: { cart: undefined, isCartFetchingOrUnavailable: true } as Pick<
-        CurrentCartType,
-        'cart' | 'isCartFetchingOrUnavailable'
-    >,
+    cart: { cart: undefined, isCartUnavailable: true } as Pick<CurrentCartType, 'cart' | 'isCartUnavailable'>,
     canCreateOrder: true,
     useCurrentCart: vi.fn(),
 }));
@@ -86,7 +83,7 @@ describe.each(['grid', 'list'] as const)('ProductsListContent in %s view', (prod
     );
 
     beforeEach(() => {
-        state.cart = { cart: undefined, isCartFetchingOrUnavailable: true };
+        state.cart = { cart: undefined, isCartUnavailable: true };
         state.canCreateOrder = true;
     });
 
@@ -101,21 +98,21 @@ describe.each(['grid', 'list'] as const)('ProductsListContent in %s view', (prod
         const { rerender } = render(renderList());
         expect(screen.getAllByRole('listitem').every((item) => item.getAttribute('aria-busy') === 'true')).toBe(true);
 
-        state.cart = { cart: null, isCartFetchingOrUnavailable: false };
+        state.cart = { cart: null, isCartUnavailable: false };
         rerender(renderList());
         for (const item of screen.getAllByRole('listitem')) {
             expect(item).toHaveAttribute('aria-busy', 'false');
             expect(item).toHaveTextContent('empty');
         }
 
-        state.cart = { cart: { uuid: 'updated-cart' } as CurrentCartType['cart'], isCartFetchingOrUnavailable: true };
+        state.cart = { cart: { uuid: 'updated-cart' } as CurrentCartType['cart'], isCartUnavailable: true };
         rerender(renderList());
         for (const item of screen.getAllByRole('listitem')) {
             expect(item).toHaveAttribute('aria-busy', 'true');
             expect(item).toHaveTextContent('updated-cart');
         }
 
-        state.cart = { ...state.cart, isCartFetchingOrUnavailable: false };
+        state.cart = { ...state.cart, isCartUnavailable: false };
         rerender(renderList());
         expect(screen.getAllByRole('listitem').every((item) => item.getAttribute('aria-busy') === 'false')).toBe(true);
     });

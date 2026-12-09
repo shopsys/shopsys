@@ -6,7 +6,7 @@ import { useCurrentCart } from './useCurrentCart';
 
 export const useOrderPagesAccess = (page: 'transport-and-payment' | 'contact-information') => {
     const router = useRouter();
-    const { cart, isCartFetchingOrUnavailable } = useCurrentCart();
+    const { cart, isCartUnavailable } = useCurrentCart();
     const { url } = useDomainConfig();
     const [canContentBeDisplayed, setCanContentBeDisplayed] = useState<boolean | undefined>(undefined);
     const [cartUrl, transportAndPaymentUrl] = getInternationalizedStaticUrls(
@@ -15,7 +15,7 @@ export const useOrderPagesAccess = (page: 'transport-and-payment' | 'contact-inf
     );
 
     useEffect(() => {
-        if (!isCartFetchingOrUnavailable) {
+        if (!isCartUnavailable) {
             if (cart === null || !cart?.items.length) {
                 setCanContentBeDisplayed(false);
                 router.replace(cartUrl);
@@ -26,7 +26,7 @@ export const useOrderPagesAccess = (page: 'transport-and-payment' | 'contact-inf
                 setCanContentBeDisplayed(true);
             }
         }
-    }, [cart, isCartFetchingOrUnavailable, cartUrl, transportAndPaymentUrl, page, router]);
+    }, [cart, isCartUnavailable, cartUrl, transportAndPaymentUrl, page, router]);
 
     return canContentBeDisplayed;
 };

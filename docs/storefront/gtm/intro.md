@@ -19,12 +19,12 @@ export const useGtmCartInfo = (): { gtmCartInfo: GtmCartInfoType | null; isCartL
 
   return useMemo(() => {
     if (!cart) {
-      return { gtmCartInfo: null, isCartLoaded: !isCartFetchingOrUnavailable };
+      return { gtmCartInfo: null, isCartLoaded: !isCartUnavailable };
     }
 
     return {
       gtmCartInfo: getGtmMappedCart(cart, promoCode, isUserLoggedIn, domainConfig, cartUuid),
-      isCartLoaded: !isCartFetchingOrUnavailable,
+      isCartLoaded: !isCartUnavailable,
     };
   }, [/* code omitted for simplification */]);
 };

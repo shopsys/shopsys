@@ -21,7 +21,7 @@ vi.mock('components/providers/AuthorizationProvider', () => ({
 }));
 
 vi.mock('utils/cart/useCurrentCart', () => ({
-    useCurrentCart: () => ({ cart: null, isCartFetchingOrUnavailable: false }),
+    useCurrentCart: () => ({ cart: null, isCartUnavailable: false }),
 }));
 
 vi.mock('utils/cart/useAddToCartHandler', () => ({
