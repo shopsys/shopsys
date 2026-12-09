@@ -57,16 +57,16 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
             'Actual remaining price has to be null for disabled free transport and payment',
         );
 
-        $query = '{
-            cart(
-                cartInput: {cartUuid: "' . $newlyCreatedCart['uuid'] . '"}
+        $query = 'mutation {
+            GetCart(
+                input: {cartUuid: "' . $newlyCreatedCart['uuid'] . '"}
             ) {
                 remainingAmountForFreeTransport
             }
         }';
 
         $response = $this->getResponseContentForQuery($query);
-        $cart = $response['data']['cart'];
+        $cart = $response['data']['GetCart'];
 
         self::assertNull(
             $cart['remainingAmountForFreeTransport'],
@@ -115,11 +115,11 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
             $totalItemsPriceWithAdditionalService,
         );
 
-        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/RemainingAmountForFreeTransportQuery.graphql', [
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/RemainingAmountForFreeTransportMutation.graphql', [
             'cartUuid' => $cartUuid,
         ]);
 
-        $cart = $this->getResponseDataForGraphQlType($response, 'cart');
+        $cart = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         self::assertTrue(
             Money::create($cart['remainingAmountForFreeTransport'])->isZero(),
@@ -131,11 +131,11 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
 
         $this->addPplTransportToCart($cartUuid);
 
-        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/RemainingAmountForFreeTransportQuery.graphql', [
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/RemainingAmountForFreeTransportMutation.graphql', [
             'cartUuid' => $cartUuid,
         ]);
 
-        $cart = $this->getResponseDataForGraphQlType($response, 'cart');
+        $cart = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         self::assertSame(
             $cart['totalItemsPrice']['priceWithVat'],
@@ -206,9 +206,9 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
         $this->addCardPaymentToCart($newlyCreatedCartUuid);
         $this->addPplTransportToCart($newlyCreatedCartUuid);
 
-        $query = '{
-            cart(
-                cartInput: {cartUuid: "' . $newlyCreatedCartUuid . '"}
+        $query = 'mutation {
+            GetCart(
+                input: {cartUuid: "' . $newlyCreatedCartUuid . '"}
             ) {
                 remainingAmountForFreeTransport
                 totalItemsPrice {
@@ -219,7 +219,7 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
         }';
 
         $response = $this->getResponseContentForQuery($query);
-        $cart = $response['data']['cart'];
+        $cart = $response['data']['GetCart'];
 
         if ($this->pricingSetting->getInputPriceType() === PricingSetting::PRICE_TYPE_WITH_VAT) {
             $totalItemsPriceWithVat = Money::create($newlyCreatedCart['totalItemsPrice']['priceWithVat']);
@@ -275,9 +275,9 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
             ),
         );
 
-        $query = '{
-            cart(
-                cartInput: {cartUuid: "' . $newlyCreatedCart['uuid'] . '"}
+        $query = 'mutation {
+            GetCart(
+                input: {cartUuid: "' . $newlyCreatedCart['uuid'] . '"}
             ) {
                 remainingAmountForFreeTransport
                 totalPrice {
@@ -287,7 +287,7 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
         }';
 
         $response = $this->getResponseContentForQuery($query);
-        $cart = $response['data']['cart'];
+        $cart = $response['data']['GetCart'];
 
         self::assertTrue(
             Money::create($cart['remainingAmountForFreeTransport'])->isZero(),

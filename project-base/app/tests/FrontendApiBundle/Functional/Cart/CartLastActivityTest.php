@@ -28,7 +28,7 @@ class CartLastActivityTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => CartDataFixture::CART_UUID,
         ]);
-        $this->getResponseDataForGraphQlType($response, 'cart');
+        $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         $this->em->refresh($cart);
         $this->assertEquals(new DatePoint('today'), $cart->getLastActivityAt());

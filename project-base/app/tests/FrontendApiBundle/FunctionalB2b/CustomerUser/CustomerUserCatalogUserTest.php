@@ -19,13 +19,6 @@ class CustomerUserCatalogUserTest extends GraphQlB2bDomainWithLoginTestCase
     protected const string FAKE_UUID = '00000000-0000-0000-0000-000000000000';
     protected const string VALID_UUID = 'a5801a3e-48fe-40bb-a1af-f0719f40b632';
 
-    public function testCartQueryIsNotAllowed(): void
-    {
-        $response = $this->getResponseContentForGql(__DIR__ . '/../_graphql/CartQuery.graphql');
-
-        $this->assertAccessDeniedWarning($response);
-    }
-
     public function testPaymentsQueryIsNotAllowed(): void
     {
         $response = $this->getResponseContentForGql(__DIR__ . '/../../Functional/Payment/graphql/PaymentsQuery.graphql');
@@ -170,6 +163,13 @@ class CustomerUserCatalogUserTest extends GraphQlB2bDomainWithLoginTestCase
                 'paymentUuid' => self::FAKE_UUID,
             ],
         ]);
+
+        $this->assertAccessDeniedError($response);
+    }
+
+    public function testGetCartMutationIsNotAllowed(): void
+    {
+        $response = $this->getResponseContentForGql(__DIR__ . '/../_graphql/GetCartMutation.graphql');
 
         $this->assertAccessDeniedError($response);
     }

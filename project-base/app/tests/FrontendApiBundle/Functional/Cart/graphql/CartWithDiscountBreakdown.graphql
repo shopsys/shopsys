@@ -1,7 +1,7 @@
-query CartWithDiscountBreakdown (
+mutation CartWithDiscountBreakdown (
     $cartUuid: Uuid,
 ) {
-    cart (cartInput: {
+    GetCart (input: {
         cartUuid: $cartUuid
     }){
         uuid

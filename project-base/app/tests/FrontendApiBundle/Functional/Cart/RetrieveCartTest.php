@@ -234,8 +234,8 @@ class RetrieveCartTest extends GraphQlTestCase
         $response = $this->getResponseContentForQuery($mutation);
         $newlyCreatedCart = $response['data']['AddToCart']['cart'];
 
-        $getCartQuery = '{
-            cart(cartInput: {cartUuid: "' . $newlyCreatedCart['uuid'] . '"}) {
+        $getCartMutation = 'mutation {
+            GetCart(input: {cartUuid: "' . $newlyCreatedCart['uuid'] . '"}) {
                 items {
                     product {
                         ' . $this->getAllProductAttributes() . '
@@ -245,8 +245,8 @@ class RetrieveCartTest extends GraphQlTestCase
             }
         }';
 
-        $response = $this->getResponseContentForQuery($getCartQuery);
-        $data = $response['data']['cart'];
+        $response = $this->getResponseContentForQuery($getCartMutation);
+        $data = $response['data']['GetCart'];
 
         self::assertEquals($this->getExpectedProductDetailWithAllAttributes(), $data['items'][0]['product']);
         self::assertEquals($desiredQuantity, $data['items'][0]['quantity']);

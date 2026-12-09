@@ -146,6 +146,15 @@ MutationDecorator:
                         validation: cascade
                 resolve: "@=mutation('changePaymentInOrderMutation', args)"
                 access: "@=(isGranted('ROLE_API_CART_AND_ORDER_CREATION') || not isAuthenticated())"
+            GetCart:
+                type: Cart
+                description: "Check the cart of the logged customer or the cart with the given UUID, save the changes found and return the cart"
+                args:
+                    input:
+                        type: CartInput
+                        validation: cascade
+                resolve: "@=mutation('getCartMutation', args)"
+                access: "@=(isGranted('ROLE_API_CART_AND_ORDER_CREATION') || not isAuthenticated())"
             AddToCart:
                 type: AddToCartResult!
                 description: "Add product to cart for future checkout"
