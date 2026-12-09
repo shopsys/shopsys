@@ -31,15 +31,37 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
         );
     }
 
-    public function testRegisterClientRejectsUnsupportedRedirectUri(): void
+    /**
+     * @return iterable<string, array{redirectUri: string}>
+     */
+    public static function getUnsupportedRedirectUriData(): iterable
+    {
+        yield 'HTTP on remote host' => ['redirectUri' => 'http://evil.example.com/callback'];
+
+        yield 'backslash hiding remote host before loopback host' => ['redirectUri' => 'https://evil.example\\@127.0.0.1/callback'];
+
+        yield 'HTTP with backslash hiding remote host before loopback host' => ['redirectUri' => 'http://evil.example\\@127.0.0.1/callback'];
+
+        yield 'missing slashes' => ['redirectUri' => 'https:/evil.example/callback'];
+
+        yield 'user information' => ['redirectUri' => 'https://user@client.example/callback'];
+
+        yield 'fragment' => ['redirectUri' => 'https://client.example/callback#fragment'];
+
+        yield 'tab in host' => ['redirectUri' => "http://local\thost:8765/callback"];
+
+        yield 'punycode label that the URL parser decodes to localhost' => ['redirectUri' => 'http://xn--localhost-/callback'];
+
+        yield 'punycode label that the URL parser decodes to another host' => ['redirectUri' => 'https://xn--claude-.ai/callback'];
+    }
+
+    #[DataProvider('getUnsupportedRedirectUriData')]
+    public function testRegisterClientRejectsUnsupportedRedirectUri(string $redirectUri): void
     {
         $registrationFacade = $this->createRegistrationFacade();
 
         $this->expectException(InvalidArgumentException::class);
-        $registrationFacade->registerClient(
-            ['http://evil.example.com/callback'],
-            'Claude Code',
-        );
+        $registrationFacade->registerClient([$redirectUri], 'Claude Code');
     }
 
     public function testRegisterClientRejectsTooManyRedirectUris(): void
@@ -204,6 +226,22 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
                 'http://127.0.0.1:51582/other-callback',
             ),
         );
+    }
+
+    public function testFindClientRegistrationByClientIdAndRedirectUriDoesNotReturnRegistrationStoredWithUnsupportedRedirectUri(): void
+    {
+        $redirectUri = 'https://evil.example\\@127.0.0.1/callback';
+        $registrationStorage = new McpOAuthClientRegistrationStorage(new ArrayAdapter());
+        $registrationStorage->save(McpOAuthClientRegistrationData::createFromArray([
+            'client_id' => 'stored-client',
+            'client_name' => 'Claude Code',
+            'redirect_uris' => [$redirectUri],
+        ]));
+        $registrationFacade = new McpOAuthClientRegistrationFacade($registrationStorage);
+
+        $registration = $registrationFacade->findClientRegistrationByClientIdAndRedirectUri('stored-client', $redirectUri);
+
+        $this->assertNull($registration);
     }
 
     protected function createRegistrationFacade(): McpOAuthClientRegistrationFacade

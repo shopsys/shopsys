@@ -7,6 +7,7 @@ namespace Shopsys\McpBundle\Model\OAuth;
 use InvalidArgumentException;
 use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
 use Symfony\Component\HttpFoundation\IpUtils;
+use Uri\WhatWg\Url;
 
 class McpOAuthClientRegistrationFacade
 {
@@ -70,6 +71,10 @@ class McpOAuthClientRegistrationFacade
 
     public function isMatchingRedirectUri(string $expectedRedirectUri, string $redirectUri): bool
     {
+        if (!$this->isValidRedirectUri($redirectUri)) {
+            return false;
+        }
+
         if ($expectedRedirectUri === $redirectUri) {
             return true;
         }
@@ -135,20 +140,8 @@ class McpOAuthClientRegistrationFacade
                 throw new InvalidArgumentException(sprintf('Redirect URIs must not be longer than %d characters.', McpOAuthClientRegistrationData::REDIRECT_URI_MAX_LENGTH));
             }
 
-            $redirectUriParts = parse_url($redirectUri);
-
-            if ($redirectUriParts === false) {
-                throw new InvalidArgumentException('Redirect URIs must be valid absolute URLs.');
-            }
-
-            $scheme = $redirectUriParts['scheme'] ?? null;
-            $host = $redirectUriParts['host'] ?? null;
-
-            if (
-                ($scheme !== 'https')
-                && !($scheme === 'http' && $this->isAllowedLoopbackHost($host))
-            ) {
-                throw new InvalidArgumentException('Redirect URIs must use HTTPS or localhost HTTP.');
+            if (!$this->isValidRedirectUri($redirectUri)) {
+                throw new InvalidArgumentException('Redirect URIs must be valid HTTPS or localhost HTTP URLs without user information and fragment.');
             }
 
             $normalizedRedirectUris[] = $redirectUri;
@@ -194,6 +187,24 @@ class McpOAuthClientRegistrationFacade
         }
 
         return true;
+    }
+
+    protected function isValidRedirectUri(string $redirectUri): bool
+    {
+        $redirectUrl = Url::parse($redirectUri, null, $validationErrors);
+
+        if ($redirectUrl === null || $validationErrors !== [] || $redirectUrl->getFragment() !== null) {
+            return false;
+        }
+
+        $host = $redirectUrl->getAsciiHost();
+
+        if ($host === null || strtolower((string)parse_url($redirectUri, PHP_URL_HOST)) !== $host) {
+            return false;
+        }
+
+        return $redirectUrl->getScheme() === 'https'
+            || ($redirectUrl->getScheme() === 'http' && $this->isAllowedLoopbackHost($host));
     }
 
     protected function isAllowedLoopbackHost(?string $host): bool
