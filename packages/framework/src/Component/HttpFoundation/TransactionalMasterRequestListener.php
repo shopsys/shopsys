@@ -51,6 +51,11 @@ class TransactionalMasterRequestListener
         $this->rollbackTransaction();
     }
 
+    public function isInTransaction(): bool
+    {
+        return $this->inTransaction;
+    }
+
     protected function rollbackTransaction(): void
     {
         if (!$this->inTransaction) {
