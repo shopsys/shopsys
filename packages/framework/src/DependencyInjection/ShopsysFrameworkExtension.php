@@ -13,6 +13,7 @@ use Shopsys\FrameworkBundle\Component\EntityLog\ParentResolver\EntityLogParentRe
 use Shopsys\FrameworkBundle\Component\Environment\EnvironmentType;
 use Shopsys\FrameworkBundle\Component\Grid\InlineEdit\GridInlineEditInterface;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\TransactionalMasterRequestConditionProviderInterface;
+use Shopsys\FrameworkBundle\Component\Media\DeleteElFinderThumbnailsTask;
 use Shopsys\FrameworkBundle\Component\Media\MediaConfig;
 use Shopsys\FrameworkBundle\Component\PostDeploy\Task\PostDeployTaskConfig;
 use Shopsys\FrameworkBundle\Component\PostDeploy\Task\PostDeployTaskDescriptor;
@@ -142,6 +143,11 @@ class ShopsysFrameworkExtension extends Extension implements PrependExtensionInt
                         'run' => PostDeployTaskRunEnum::ONE_TIME,
                         'priority' => 110,
                         'service' => WebalizeUploadedFileNamesTask::class,
+                    ],
+                    'delete_elfinder_thumbnails' => [
+                        'run' => PostDeployTaskRunEnum::ONE_TIME,
+                        'priority' => 90,
+                        'service' => DeleteElFinderThumbnailsTask::class,
                     ],
                 ],
             ],

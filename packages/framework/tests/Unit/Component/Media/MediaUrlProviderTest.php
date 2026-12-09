@@ -14,7 +14,7 @@ use Tests\FrameworkBundle\Test\DomainConfigHelper;
 
 final class MediaUrlProviderTest extends TestCase
 {
-    public function testUrlEncodesEachPathSegmentAsElFinderDid(): void
+    public function testUrlEncodesEachPathSegment(): void
     {
         $mediaUrlProvider = $this->createMediaUrlProvider('');
 

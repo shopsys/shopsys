@@ -48,16 +48,6 @@ services:
         class: Elasticsearch\ClientBuilder
         factory: [Shopsys\FrameworkBundle\Component\Elasticsearch\ElasticsearchClientFactory, create]
 
-    FM\ElfinderBundle\Configuration\ElFinderConfigurationReader:
-        alias: fm_elfinder.configurator.default
-
-    FM\ElfinderBundle\Controller\ElFinderController:
-        arguments:
-            $params: '%fm_elfinder%'
-            $loader: '@fm_elfinder.loader'
-        class: Shopsys\FrameworkBundle\Controller\ElFinder\ElfinderController
-        tags: ['controller.service_arguments']
-
     Faker\Generator:
         calls:
             - [seed, ['%faker.seed%']]
@@ -399,6 +389,10 @@ services:
             $adminDisplayTimeZone: '%shopsys.admin_display_timezone%'
         class: Shopsys\FrameworkBundle\Component\Localization\DisplayTimeZoneProvider
 
+    Shopsys\FrameworkBundle\Component\Media\DeleteElFinderThumbnailsTask:
+        arguments:
+            $filesystem: '@wysiwyg_filesystem'
+
     Shopsys\FrameworkBundle\Component\Media\MediaAccessChecker: ~
 
     Shopsys\FrameworkBundle\Component\Media\MediaConfig: ~
@@ -578,8 +572,6 @@ services:
         arguments:
             $url: '%env(string:VEVERKA_URL)%'
             $apiToken: '%env(string:VEVERKA_API_TOKEN)%'
-
-    Shopsys\FrameworkBundle\Controller\ElFinder\ElfinderController: ~
 
     Shopsys\FrameworkBundle\Form\Constraints\NotSelectedDomainToShowValidator:
         tags:
@@ -1026,5 +1018,3 @@ services:
             - '%shopsys.filemanager_upload_dir%'
         class: League\Flysystem\FilesystemOperator
         factory: ['@Shopsys\FrameworkBundle\Component\Filesystem\MainFilesystemFactory', create]
-        # public service is necessary for ElFinderBundle
-        public: true
