@@ -85,6 +85,8 @@ class McpOAuthAuthorizationController extends AdminBaseController
 
         return $this->render('@ShopsysMcp/content/superadmin/mcpOauthAuthorize.html.twig', [
             'clientRegistration' => $clientRegistrationData,
+            'redirectHost' => parse_url($authorizationRequestData->redirectUri, PHP_URL_HOST),
+            'isLoopbackRedirectUri' => $this->mcpOauthClientRegistrationFacade->isLoopbackRedirectUri($authorizationRequestData->redirectUri),
             'form' => $form->createView(),
         ]);
     }
