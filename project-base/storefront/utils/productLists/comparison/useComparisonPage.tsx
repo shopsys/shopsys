@@ -25,8 +25,13 @@ export const useComparisonPage = () => {
     const { t } = useTranslation();
     const emptyStateRef = useRef<HTMLDivElement>(null);
     const focusEmptyStateAfterRemoval = useRef(false);
-    const removedProducts = useRef(new Map<string, { product: TypeProductInProductListFragment; index: number }>());
-    const [restoringProduct, setRestoringProduct] = useState<{ uuid: string; index: number } | null>(null);
+    const removedProducts = useRef(
+        new Map<string, { product: TypeProductInProductListFragment; previousProductUuid: string | null }>(),
+    );
+    const [restoringProduct, setRestoringProduct] = useState<{
+        uuid: string;
+        previousProductUuid: string | null;
+    } | null>(null);
     const {
         comparisonSummary,
         removeComparison,
@@ -63,7 +68,11 @@ export const useComparisonPage = () => {
 
         // Adding and reordering are separate requests; hide the intermediate server order.
         const ordered = items.filter((item) => item.uuid !== restoredProduct.uuid);
-        ordered.splice(Math.min(restoringProduct.index, ordered.length), 0, restoredProduct);
+        ordered.splice(
+            ordered.findIndex((item) => item.uuid === restoringProduct.previousProductUuid) + 1,
+            0,
+            restoredProduct,
+        );
         return ordered;
     }, [comparison?.products, restoringProduct]);
 
@@ -78,8 +87,11 @@ export const useComparisonPage = () => {
 
     useGtmSliderProductListViewEvent(comparison?.products, GtmProductListNameType.product_comparison_page);
 
-    async function undoRemoval(product: TypeProductInProductListFragment, index: number): Promise<boolean> {
-        setRestoringProduct({ uuid: product.uuid, index });
+    async function undoRemoval(
+        product: TypeProductInProductListFragment,
+        previousProductUuid: string | null,
+    ): Promise<boolean> {
+        setRestoringProduct({ uuid: product.uuid, previousProductUuid });
         try {
             const actions = latestComparisonActions.current;
             const cachedList = actions.getCachedSummary();
@@ -88,9 +100,9 @@ export const useComparisonPage = () => {
                 : await actions.restoreProductInComparison(product);
             if (!list) return false;
             // The added product lands on top; move it back after the product that preceded it
-            const others = list.productUuids.filter((uuid) => uuid !== product.uuid);
-            const afterProduct = others[Math.min(index, others.length) - 1];
-            return afterProduct ? await moveProduct(product.uuid, afterProduct, list.uuid) : true;
+            return previousProductUuid && list.productUuids.includes(previousProductUuid)
+                ? await moveProduct(product.uuid, previousProductUuid, list.uuid)
+                : true;
         } finally {
             setRestoringProduct(null);
         }
@@ -99,8 +111,11 @@ export const useComparisonPage = () => {
     function handleProductRemoved(productUuid: string): void {
         const removedProduct = removedProducts.current.get(productUuid);
         removedProducts.current.delete(productUuid);
-        const index = removedProduct?.index ?? products.findIndex((item) => item.uuid === productUuid);
+        const index = products.findIndex((item) => item.uuid === productUuid);
         const product = removedProduct?.product ?? products[index];
+        const previousProductUuid = removedProduct
+            ? removedProduct.previousProductUuid
+            : (products[index - 1]?.uuid ?? null);
         if (product?.__typename === 'MainVariant') {
             showSuccessMessage(t('{{ productName }} was removed from comparison.', { productName: product.fullName }));
             return;
@@ -110,16 +125,21 @@ export const useComparisonPage = () => {
                 toastId: COMPARISON_UNDO_TOAST_ID,
                 autoClose: 10000,
                 updateExisting: true,
-                action: <ProductComparisonUndoAction key={product.uuid} onUndo={() => undoRemoval(product, index)} />,
+                action: (
+                    <ProductComparisonUndoAction
+                        key={product.uuid}
+                        onUndo={() => undoRemoval(product, previousProductUuid)}
+                    />
+                ),
             });
         }
     }
 
-    const handleRemove = (product: TypeProductInProductListFragment, index: number) => {
+    const handleRemove = (product: TypeProductInProductListFragment, previousProductUuid: string | null = null) => {
         focusEmptyStateAfterRemoval.current =
             products.length === 1 &&
             !!document.activeElement?.closest('[data-comparison-product], [data-comparison-variant-group]');
-        removedProducts.current.set(product.uuid, { product, index });
+        removedProducts.current.set(product.uuid, { product, previousProductUuid });
         toggleProductInComparison(
             product,
             GtmProductListNameType.product_comparison_page,

@@ -17,19 +17,17 @@ import { ProductComparisonHead } from './ProductComparisonHead';
 import { ProductComparisonHeadSticky } from './ProductComparisonHeadSticky';
 
 type ProductComparisonContentProps = {
-    comparedProducts: TypeProductInProductListFragment[];
+    products: TypeProductInProductListFragment[];
     onMoveProduct: (productUuid: string, afterProductUuid: string | null) => Promise<boolean>;
-    onRemove: (product: TypeProductInProductListFragment, index: number) => void;
+    onRemove: (product: TypeProductInProductListFragment, previousProductUuid: string | null) => void;
 };
 
-export const ProductComparisonContent: FC<ProductComparisonContentProps> = ({
-    comparedProducts,
-    onRemove,
-    onMoveProduct,
-}) => {
+export const ProductComparisonContent: FC<ProductComparisonContentProps> = ({ products, onRemove, onMoveProduct }) => {
     const { t } = useTranslation();
     const [onlyDifferences, setOnlyDifferences] = useState(false);
     const {
+        comparedProducts,
+        getPreviousProductUuid,
         mobileProducts,
         visibleProducts,
         selectMobileProduct,
@@ -37,7 +35,7 @@ export const ProductComparisonContent: FC<ProductComparisonContentProps> = ({
         canReorder,
         saveProductMove,
         parameterSourceProducts,
-    } = useComparisonProducts(comparedProducts, onMoveProduct);
+    } = useComparisonProducts(products, onMoveProduct);
     const { contentRef, handleFocusCapture } = useComparisonFocus(visibleProducts);
     const parameters = getComparisonParameters(visibleProducts, parameterSourceProducts);
     const table = useComparisonTable(visibleProducts.length);
@@ -154,7 +152,7 @@ export const ProductComparisonContent: FC<ProductComparisonContentProps> = ({
                         <ProductComparisonHead
                             allProducts={comparedProducts}
                             comparedProducts={visibleProducts}
-                            onRemove={onRemove}
+                            onRemove={(product) => onRemove(product, getPreviousProductUuid(product.uuid))}
                             onReorder={reorderProducts}
                             onReorderEnd={saveProductMove}
                             canReorder={canReorder}

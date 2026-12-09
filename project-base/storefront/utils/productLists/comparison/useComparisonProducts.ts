@@ -1,6 +1,6 @@
 import { TypeProductInProductListFragment } from 'graphql/requests/productLists/fragments/ProductInProductListFragment.generated';
 import { TypeProductListTypeEnum } from 'graphql/types';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { usePersistStore } from 'store/usePersistStore';
 import { mobileFirstSizes } from 'utils/mediaQueries';
 
@@ -11,10 +11,19 @@ const subscribeToResize = (onChange: () => void) => {
 const getIsDesktop = () => window.innerWidth >= mobileFirstSizes.md;
 const getServerIsDesktop = () => true;
 
+const orderItems = <T extends TypeProductInProductListFragment>(uuids: string[], items: T[]) => [
+    ...uuids.map((uuid) => items.find((item) => item.uuid === uuid)).filter((item) => item !== undefined),
+    ...items.filter((item) => !uuids.includes(item.uuid)),
+];
+
 export const useComparisonProducts = (
-    comparedProducts: TypeProductInProductListFragment[],
+    products: TypeProductInProductListFragment[],
     onMoveProduct?: (productUuid: string, afterProductUuid: string | null) => Promise<boolean>,
 ) => {
+    const comparedProducts = useMemo(
+        () => products.filter((product) => product.__typename !== 'MainVariant'),
+        [products],
+    );
     const isDesktop = useSyncExternalStore(subscribeToResize, getIsDesktop, getServerIsDesktop);
     const [productOrder, setProductOrder] = useState<string[]>([]);
     const latestOrder = useRef<string[]>([]);
@@ -33,7 +42,7 @@ export const useComparisonProducts = (
     const parameterSourceProducts = [
         ...parameterOrder
             .map((uuid) => comparedProducts.find((product) => product.uuid === uuid))
-            .filter((product): product is TypeProductInProductListFragment => !!product),
+            .filter((product) => product !== undefined),
         ...comparedProducts.filter((product) => !parameterOrder.includes(product.uuid)),
     ];
 
@@ -46,8 +55,13 @@ export const useComparisonProducts = (
         const order = latestOrder.current;
         const index = order.indexOf(productUuid);
         if (!onMoveProduct || index === -1) return;
-        pendingMoves.current.push({ productUuid, afterProductUuid: order[index - 1] ?? null });
-        lastMovedOrder.current = order;
+        const afterProductUuid = order[index - 1] ?? null;
+        pendingMoves.current.push({ productUuid, afterProductUuid });
+        // Apply the same move to the full list, including groups hidden from the table.
+        const fullOrder = savedOrder.filter((item) => item.uuid !== productUuid).map((item) => item.uuid);
+        fullOrder.splice(afterProductUuid ? fullOrder.indexOf(afterProductUuid) + 1 : 0, 0, productUuid);
+        lastMovedOrder.current = fullOrder;
+        reorderProducts(fullOrder);
         if (savingOrder.current) return;
         savingOrder.current = true;
         try {
@@ -64,12 +78,10 @@ export const useComparisonProducts = (
         }
     };
 
-    const orderedProducts = [
-        ...productOrder
-            .map((uuid) => comparedProducts.find((product) => product.uuid === uuid))
-            .filter((product): product is TypeProductInProductListFragment => !!product),
-        ...comparedProducts.filter((product) => !productOrder.includes(product.uuid)),
-    ];
+    const savedOrder = savingOrder.current ? orderItems(lastMovedOrder.current, products) : products;
+    const getPreviousProductUuid = (uuid: string) =>
+        savedOrder[savedOrder.findIndex((item) => item.uuid === uuid) - 1]?.uuid ?? null;
+    const orderedProducts = orderItems(productOrder, comparedProducts);
 
     const listUuid = usePersistStore((s) => s.productListUuids[TypeProductListTypeEnum.Comparison]);
     const selection = usePersistStore((s) => s.comparisonSelection);
@@ -77,7 +89,7 @@ export const useComparisonProducts = (
     const mobileSelection = selection?.listUuid === listUuid ? (selection?.productUuids ?? []) : [];
     const mobileProducts = mobileSelection
         .map((uuid) => comparedProducts.find((product) => product.uuid === uuid))
-        .filter((product): product is TypeProductInProductListFragment => !!product);
+        .filter((product) => product !== undefined);
     orderedProducts.forEach((product) => {
         if (mobileProducts.length < 2 && !mobileProducts.some((item) => item.uuid === product.uuid)) {
             mobileProducts.push(product);
@@ -94,6 +106,8 @@ export const useComparisonProducts = (
     };
 
     return {
+        getPreviousProductUuid,
+        comparedProducts,
         mobileProducts,
         visibleProducts,
         selectMobileProduct,

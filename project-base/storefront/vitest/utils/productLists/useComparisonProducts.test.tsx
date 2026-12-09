@@ -92,6 +92,30 @@ describe('useComparisonProducts ordering', () => {
         act(() => result.current.selectMobileProduct(0, 'd'));
         expect(result.current.visibleProducts.map((p) => p.uuid)).toEqual(['d', 'b']);
     });
+    test('captures the full-list neighbor for removal during a move, including hidden variant groups', async () => {
+        const group = { ...products[0], uuid: 'group', __typename: 'MainVariant' as const, variantsCount: 2 };
+        let finish!: (success: boolean) => void;
+        const save = () =>
+            new Promise<boolean>((resolve) => {
+                finish = resolve;
+            });
+        const items = [products[0], group, products[1], products[2]];
+        const { result } = renderHook(() => useComparisonProducts(items, save));
+        act(() => result.current.reorderProducts(['b', 'a', 'c']));
+        let pending!: Promise<void>;
+        act(() => {
+            pending = result.current.saveProductMove('b');
+        });
+        expect(result.current.visibleProducts.map((product) => product.uuid)).toEqual(['b', 'a', 'c']);
+        expect(result.current.getPreviousProductUuid('a')).toBe('b');
+        expect(result.current.getPreviousProductUuid('c')).toBe('group');
+        expect(result.current.getPreviousProductUuid('b')).toBeNull();
+        await act(async () => {
+            finish(true);
+            await pending;
+        });
+    });
+
     test('queues moves and sends each of them after the in-flight request', async () => {
         viewport.width = 1200;
         let finishFirst: (success: boolean) => void = () => {};

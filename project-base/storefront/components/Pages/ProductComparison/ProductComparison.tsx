@@ -74,23 +74,13 @@ export const ProductComparison: FC = () => {
                                 key={product.uuid}
                                 product={product}
                                 listIndex={products.findIndex((item) => item.uuid === product.uuid)}
-                                onRemove={() =>
-                                    handleRemove(
-                                        product,
-                                        products.findIndex((item) => item.uuid === product.uuid),
-                                    )
-                                }
+                                onRemove={() => handleRemove(product)}
                             />
                         ))}
                         {concreteProducts.length > 0 && (
                             <ProductComparisonContent
-                                comparedProducts={concreteProducts}
-                                onRemove={(product) =>
-                                    handleRemove(
-                                        product,
-                                        products.findIndex((item) => item.uuid === product.uuid),
-                                    )
-                                }
+                                products={products}
+                                onRemove={handleRemove}
                                 onMoveProduct={moveProduct}
                             />
                         )}

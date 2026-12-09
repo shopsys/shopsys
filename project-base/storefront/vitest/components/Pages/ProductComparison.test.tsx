@@ -11,7 +11,9 @@ const state = vi.hoisted(() => ({
     openVariantsPopup: vi.fn(),
     toggle: vi.fn(),
     remove: vi.fn(),
+    move: vi.fn(),
 }));
+vi.mock('store/usePersistStore', () => ({ usePersistStore: () => undefined }));
 vi.mock('utils/productLists/comparison/useComparisonPage', () => ({
     useComparisonPage: () => ({
         products: state.products,
@@ -19,7 +21,7 @@ vi.mock('utils/productLists/comparison/useComparisonPage', () => ({
         emptyStateRef: { current: null },
         handleRemove: state.remove,
         handleRemoveAll: vi.fn(),
-        moveProduct: vi.fn(),
+        moveProduct: state.move,
     }),
 }));
 vi.mock('utils/productLists/comparison/useComparison', () => ({
@@ -28,21 +30,22 @@ vi.mock('utils/productLists/comparison/useComparison', () => ({
 vi.mock('components/Blocks/Popup/useOpenProductVariantsPopup', () => ({
     useOpenProductVariantsPopup: () => state.openVariantsPopup,
 }));
-vi.mock('components/Pages/ProductComparison/ProductComparisonContent', () => ({
-    ProductComparisonContent: ({
-        comparedProducts,
-        onRemove,
+vi.mock('components/Pages/ProductComparison/ProductComparisonHeadSticky', () => ({
+    ProductComparisonHeadSticky: () => null,
+}));
+vi.mock('components/Pages/ProductComparison/ProductComparisonHeadItem', () => ({
+    ProductComparisonHeadItem: ({
+        product,
+        onMove,
+        toggleProductInComparison,
     }: {
-        comparedProducts: TypeProductInProductListFragment[];
-        onRemove: (product: TypeProductInProductListFragment, index: number) => void;
+        product: TypeProductInProductListFragment;
+        onMove: (direction: number) => void;
+        toggleProductInComparison: () => void;
     }) => (
-        <div role="table">
-            {comparedProducts.map((product, index) => (
-                <div key={product.uuid}>
-                    <span>{product.fullName}</span>
-                    <button onClick={() => onRemove(product, index)}>Remove {product.fullName}</button>
-                </div>
-            ))}
+        <div>
+            <button onClick={() => onMove(-1)}>Move {product.fullName} left</button>
+            <button onClick={toggleProductInComparison}>Remove {product.fullName}</button>
         </div>
     ),
 }));
@@ -68,6 +71,13 @@ const group = {
 
 beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubGlobal(
+        'ResizeObserver',
+        class {
+            observe() {}
+            disconnect() {}
+        },
+    );
     state.products = [concrete, group];
 });
 
@@ -104,7 +114,7 @@ test('can remove the saved group and restores focus to a stable heading after it
     const remove = screen.getByRole('button', { name: 'Remove from comparison product Product family' });
     remove.focus();
     fireEvent.click(remove);
-    expect(state.remove).toHaveBeenCalledWith(group, 1);
+    expect(state.remove).toHaveBeenCalledWith(group);
 
     state.products = [concrete];
     rerender(<ProductComparison />);
@@ -119,5 +129,29 @@ test('preserves the original position for undo when a saved group precedes the r
 
     fireEvent.click(within(screen.getByRole('table')).getByRole('button', { name: 'Remove Concrete SKU' }));
 
-    expect(state.remove).toHaveBeenCalledWith(concrete, 1);
+    expect(state.remove).toHaveBeenCalledWith(concrete, group.uuid);
+});
+
+test('removing a product before its neighbor finishes moving captures the displayed predecessor', async () => {
+    const television = { ...concrete, uuid: 'tv', fullName: 'Television' };
+    state.products = [concrete, television];
+    let finish!: (success: boolean) => void;
+    state.move.mockImplementationOnce(
+        () =>
+            new Promise<boolean>((resolve) => {
+                finish = resolve;
+            }),
+    );
+    render(<ProductComparison />);
+    const headers = () =>
+        within(screen.getByRole('table'))
+            .getAllByRole('columnheader')
+            .slice(1, 3)
+            .map((header) => header.textContent);
+    expect(headers()).toEqual(['Concrete SKU', 'Television']);
+    fireEvent.click(screen.getByRole('button', { name: 'Move Television left' }));
+    expect(headers()).toEqual(['Television', 'Concrete SKU']);
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Concrete SKU' }));
+    expect(state.remove).toHaveBeenCalledWith(concrete, television.uuid);
+    await act(async () => finish(true));
 });

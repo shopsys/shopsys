@@ -175,7 +175,7 @@ test('uses the displayed position when a product is removed before the reordered
     mocks.comparison = list(['b', 'a']);
     const { result } = renderHook(() => useComparisonPage());
 
-    act(() => result.current.handleRemove({ uuid: 'b', fullName: 'b' } as TypeProductInProductListFragment, 1));
+    act(() => result.current.handleRemove({ uuid: 'b', fullName: 'b' } as TypeProductInProductListFragment, 'a'));
     act(() => mocks.callbacks.onProductRemoved('b'));
     mocks.comparison = list(['a']);
     const finishAdd = deferAdd();
@@ -294,7 +294,7 @@ test('focuses the empty state after removing the last saved variant group by key
         const { products, emptyStateRef, handleRemove } = useComparisonPage();
         return products.length ? (
             <div data-comparison-variant-group>
-                <button type="button" onClick={() => handleRemove(products[0], 0)}>
+                <button type="button" onClick={() => handleRemove(products[0])}>
                     Remove group
                 </button>
             </div>
