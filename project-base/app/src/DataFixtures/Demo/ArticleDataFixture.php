@@ -77,11 +77,7 @@ class ArticleDataFixture extends AbstractReferenceFixture
             [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'About us',
                 self::ATTRIBUTE_NAME_KEY => t('About us', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('Demo shop is a sample electronics retailer built to demonstrate a complete modern shopping experience.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                    $heading,
-                    t('We focus on clear product information, straightforward ordering, and helpful customer care from selection to delivery.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                ),
+                self::ATTRIBUTE_TEXT_KEY => $this->createAboutUsArticleText($locale),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_1,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Job at Shopsys',
@@ -95,11 +91,7 @@ class ArticleDataFixture extends AbstractReferenceFixture
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Cooperation',
                 self::ATTRIBUTE_NAME_KEY => t('Cooperation', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('We work with manufacturers, distributors, service partners, and creators who can bring useful products and knowledge to customers.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                    $heading,
-                    t('A good partnership starts with reliable data, clear commercial terms, and responsible customer support. Potential partners can contact our demo purchasing team.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                ),
+                self::ATTRIBUTE_TEXT_KEY => $this->createCooperationArticleText($locale),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_1,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'For press',
@@ -253,6 +245,92 @@ class ArticleDataFixture extends AbstractReferenceFixture
     private function createArticleText(string $intro, string $heading, string $detail): string
     {
         return sprintf('<div class="gjs-text-ckeditor"><p>%s</p><h2>%s</h2><p>%s</p></div>', $intro, $heading, $detail);
+    }
+
+    private function createAboutUsArticleText(string $locale): string
+    {
+        $intro = t('Demo shop runs on Shopsys Platform, an e-commerce platform for mid-sized and large online stores that need to be customised and scaled as the business grows.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $audienceHeading = t('Who the platform is for', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $audienceText = t('Shopsys Platform powers both B2C stores selling to consumers and B2B portals with complex pricing, customer roles, multiple warehouses, and ERP integration.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $featuresHeading = t('What the platform offers', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $headless = t('A Next.js storefront that communicates with the application through a typed GraphQL API, which can also serve mobile apps', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $domains = t('Multiple domains, languages, and currencies managed from a single administration', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $search = t('Full-text search powered by Elasticsearch with relevance tuning', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $content = t('A visual content editor for pages like this one, with no developer needed', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $queues = t('Demanding operations such as product recalculation, order processing, and e-mail sending processed asynchronously in queues', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $integrations = t('Integrations with payment gateways, carriers, and analytics, and custom connections to ERP, warehouse, and accounting systems', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $scalingHeading = t('Built to scale', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $scalingText = t('The storefront and the backend are decoupled, so each scales on its own. The platform runs in containers on Kubernetes and handles traffic peaks with automatic scaling.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $technologyHeading = t('Technology', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $technologyText = t('PHP and Symfony, Next.js with React and TypeScript, PostgreSQL, Elasticsearch, RabbitMQ, and Redis.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+
+        return str_replace(['    ', PHP_EOL], '', trim(<<<EOT
+            <div class="gjs-text-ckeditor">
+                <p>{$intro}</p>
+                <h2>{$audienceHeading}</h2>
+                <p>{$audienceText}</p>
+                <h2>{$featuresHeading}</h2>
+                <ul>
+                    <li>{$headless}</li>
+                    <li>{$domains}</li>
+                    <li>{$search}</li>
+                    <li>{$content}</li>
+                    <li>{$queues}</li>
+                    <li>{$integrations}</li>
+                </ul>
+                <h2>{$scalingHeading}</h2>
+                <p>{$scalingText}</p>
+                <h2>{$technologyHeading}</h2>
+                <p>{$technologyText}</p>
+            </div>
+        EOT));
+    }
+
+    private function createCooperationArticleText(string $locale): string
+    {
+        $intro = t('Would you like to build your own online store on Shopsys Platform, or help others build theirs? These are the best places to start.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $documentationHeading = t('Documentation', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $documentationText = t('The official documentation covers installation, the data model, the Frontend API, the storefront, extending the platform, and integrations.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $documentationLink = t('Open the documentation', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $sourceCodeHeading = t('Source code', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $sourceCodeText = t('Shopsys Platform is developed in a public GitHub repository with its complete change history, upgrade notes, and changelog. New projects start from the Project Base repository.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $platformRepositoryLink = t('Shopsys Platform on GitHub', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $projectBaseRepositoryLink = t('Project Base on GitHub', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $communityHeading = t('Questions and ideas', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $communityText = t('Ask questions and share ideas with the team and other developers in GitHub Discussions. Report bugs in GitHub Issues.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $discussionsLink = t('GitHub Discussions', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $issuesLink = t('GitHub Issues', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $partnersHeading = t('Partner program', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $partnersText = t('Software houses, consultants, and extension authors can join the partner program and deliver projects together with the Shopsys team.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $partnersLink = t('Learn about the partner program', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        $contactLink = t('Contact Shopsys', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+
+        return str_replace(['    ', PHP_EOL], '', trim(<<<EOT
+            <div class="gjs-text-ckeditor">
+                <p>{$intro}</p>
+                <h2>{$documentationHeading}</h2>
+                <p>{$documentationText}</p>
+                <p><a href="https://docs.shopsys.com/">{$documentationLink}</a></p>
+                <h2>{$sourceCodeHeading}</h2>
+                <p>{$sourceCodeText}</p>
+                <ul>
+                    <li><a href="https://github.com/shopsys/shopsys">{$platformRepositoryLink}</a></li>
+                    <li><a href="https://github.com/shopsys/project-base">{$projectBaseRepositoryLink}</a></li>
+                </ul>
+                <h2>{$communityHeading}</h2>
+                <p>{$communityText}</p>
+                <ul>
+                    <li><a href="https://github.com/shopsys/shopsys/discussions">{$discussionsLink}</a></li>
+                    <li><a href="https://github.com/shopsys/shopsys/issues">{$issuesLink}</a></li>
+                </ul>
+                <h2>{$partnersHeading}</h2>
+                <p>{$partnersText}</p>
+                <ul>
+                    <li><a href="https://www.shopsys.com/partners/">{$partnersLink}</a></li>
+                    <li><a href="https://www.shopsys.com/contact/">{$contactLink}</a></li>
+                </ul>
+            </div>
+        EOT));
     }
 
     private function createForPressArticleText(string $locale, string $homepageUrl, string $categoryUrl): string

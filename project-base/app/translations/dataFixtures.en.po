@@ -295,6 +295,9 @@ msgstr ""
 msgid "A"
 msgstr ""
 
+msgid "A Next.js storefront that communicates with the application through a typed GraphQL API, which can also serve mobile apps"
+msgstr ""
+
 msgid "A and micro B"
 msgstr ""
 
@@ -312,9 +315,6 @@ msgstr ""
 
 msgid "A garden tool is any one of many tools made for gardens and gardening and overlaps with the range of tools made for agriculture and horticulture. Garden tools can also be hand tools and power tools."
 msgstr ""
-
-msgid "A good partnership starts with reliable data, clear commercial terms, and responsible customer support. Potential partners can contact our demo purchasing team."
-msgstr "A good partnership starts with reliable data, clear commercial terms, and responsible customer support. Potential partners can contact our demo purchasing team."
 
 msgid "A great product for a very reasonable price."
 msgstr ""
@@ -344,6 +344,9 @@ msgid "A telephone is a telecommunications device that permits two or more users
 msgstr ""
 
 msgid "A toy is an item that can be used for play. Toys are generally played with by children and pets. Playing with toys is an enjoyable means of training young children for life in society. Different materials are used to make toys enjoyable to all ages."
+msgstr ""
+
+msgid "A visual content editor for pages like this one, with no developer needed"
 msgstr ""
 
 msgid "A3"
@@ -401,6 +404,9 @@ msgid "Aquila Aquagym non-carbonated spring water"
 msgstr ""
 
 msgid "Aquila Aquagym non-carbonated spring water, description."
+msgstr ""
+
+msgid "Ask questions and share ideas with the team and other developers in GitHub Discussions. Report bugs in GitHub Issues."
 msgstr ""
 
 msgid "Audio and headphones"
@@ -477,6 +483,9 @@ msgstr "Build the idea around your space"
 
 msgid "Building sets"
 msgstr "Building sets"
+
+msgid "Built to scale"
+msgstr ""
 
 msgid "Bundle promotion – buy three and get one Samsung Smart TV for free."
 msgstr ""
@@ -688,6 +697,9 @@ msgstr ""
 msgid "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 msgstr "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 
+msgid "Contact Shopsys"
+msgstr ""
+
 msgid "Contact us"
 msgstr ""
 
@@ -808,17 +820,20 @@ msgstr ""
 msgid "Defender SPK-480, easy to fit into any bag or backpack"
 msgstr ""
 
+msgid "Demanding operations such as product recalculation, order processing, and e-mail sending processed asynchronously in queues"
+msgstr ""
+
 msgid "Demo advert"
 msgstr ""
 
 msgid "Demo category advert"
 msgstr ""
 
-msgid "Demo shop is a sample electronics retailer built to demonstrate a complete modern shopping experience."
-msgstr "Demo shop is a sample electronics retailer built to demonstrate a complete modern shopping experience."
-
 msgid "Demo shop presentation"
 msgstr "Demo shop presentation"
+
+msgid "Demo shop runs on Shopsys Platform, an e-commerce platform for mid-sized and large online stores that need to be customised and scaled as the business grows."
+msgstr ""
 
 msgid "Demo stores provide personal collection, product advice, and selected customer-care services."
 msgstr "Demo stores provide personal collection, product advice, and selected customer-care services."
@@ -890,6 +905,9 @@ msgid "Display size"
 msgstr ""
 
 msgid "Display type"
+msgstr ""
+
+msgid "Documentation"
 msgstr ""
 
 msgid "Done"
@@ -1072,6 +1090,9 @@ msgstr ""
 msgid "Full HD Electronics with LED technology and USB"
 msgstr ""
 
+msgid "Full-text search powered by Elasticsearch with relevance tuning"
+msgstr ""
+
 msgid "Functions"
 msgstr ""
 
@@ -1121,6 +1142,12 @@ msgid "Gift voucher for purchases in our online store. The voucher can be redeem
 msgstr ""
 
 msgid "Gift wrapping"
+msgstr ""
+
+msgid "GitHub Discussions"
+msgstr ""
+
+msgid "GitHub Issues"
 msgstr ""
 
 msgid "Glass cleaner and a glass-ceramic plates (4019786908123)"
@@ -1285,6 +1312,9 @@ msgstr ""
 msgid "Installment plan"
 msgstr ""
 
+msgid "Integrations with payment gateways, carriers, and analytics, and custom connections to ERP, warehouse, and accounting systems"
+msgstr ""
+
 msgid "Interface"
 msgstr ""
 
@@ -1350,6 +1380,9 @@ msgstr "Laptops"
 
 msgid "Laser printers"
 msgstr "Laser printers"
+
+msgid "Learn about the partner program"
+msgstr ""
 
 msgid "Let us help with your story"
 msgstr "Let us help with your story"
@@ -1498,6 +1531,9 @@ msgstr ""
 msgid "Multimedia"
 msgstr ""
 
+msgid "Multiple domains, languages, and currencies managed from a single administration"
+msgstr ""
+
 msgid "My daughter loves it and the Full HD picture is surprisingly good for this size."
 msgstr ""
 
@@ -1627,6 +1663,9 @@ msgstr "Online shopping"
 msgid "Open"
 msgstr ""
 
+msgid "Open the documentation"
+msgstr ""
+
 msgid "Optical"
 msgstr ""
 
@@ -1687,6 +1726,9 @@ msgstr ""
 msgid "PANASONIC DMC FT5EP"
 msgstr ""
 
+msgid "PHP and Symfony, Next.js with React and TypeScript, PostgreSQL, Elasticsearch, RabbitMQ, and Redis."
+msgstr ""
+
 msgid "PLASMA"
 msgstr ""
 
@@ -1712,6 +1754,9 @@ msgid "Pantry staples"
 msgstr "Pantry staples"
 
 msgid "Parallel port"
+msgstr ""
+
+msgid "Partner program"
 msgstr ""
 
 msgid "Pay by bank transfer {qr_code}"
@@ -1867,6 +1912,9 @@ msgstr "Products worth comparing"
 msgid "Professional assembly"
 msgstr ""
 
+msgid "Project Base on GitHub"
+msgstr ""
+
 msgid "Promoted products"
 msgstr ""
 
@@ -1877,6 +1925,9 @@ msgid "Quality digital camera with CMOS sensor with a resolution of 18 megapixel
 msgstr ""
 
 msgid "Quality set keyboard and optical mouse from Gigabyte. Both components are color-matched to the sleek glossy black color."
+msgstr ""
+
+msgid "Questions and ideas"
 msgstr ""
 
 msgid "Quick and Safe payment via bank account transfer."
@@ -2044,6 +2095,15 @@ msgstr "Shopsys Platform"
 msgid "Shopsys Platform is an e-commerce platform for growing online stores. This demo shop presents its features on a catalog of electronics, books, toys and more."
 msgstr ""
 
+msgid "Shopsys Platform is developed in a public GitHub repository with its complete change history, upgrade notes, and changelog. New projects start from the Project Base repository."
+msgstr ""
+
+msgid "Shopsys Platform on GitHub"
+msgstr ""
+
+msgid "Shopsys Platform powers both B2C stores selling to consumers and B2B portals with complex pricing, customer roles, multiple warehouses, and ERP integration."
+msgstr ""
+
 msgid "Shopsys logo"
 msgstr ""
 
@@ -2100,6 +2160,12 @@ msgstr ""
 
 msgid "Snacks"
 msgstr "Snacks"
+
+msgid "Software houses, consultants, and extension authors can join the partner program and deliver projects together with the Shopsys team."
+msgstr ""
+
+msgid "Source code"
+msgstr ""
 
 msgid "Spare paper bags for vacuum cleaners CONCEPT Clipper 9030/31/32/33 VP and VP 9130/31/32"
 msgstr ""
@@ -2338,6 +2404,9 @@ msgstr ""
 msgid "The most useful innovations improve picture, sound, comfort, or energy efficiency without making everyday operation more complicated."
 msgstr "The most useful innovations improve picture, sound, comfort, or energy efficiency without making everyday operation more complicated."
 
+msgid "The official documentation covers installation, the data model, the Frontend API, the storefront, extending the platform, and integrations."
+msgstr ""
+
 msgid "The photo does not meet our review guidelines."
 msgstr ""
 
@@ -2375,6 +2444,9 @@ msgid "The store is located in the city center close to the tram stop. Larger or
 msgstr ""
 
 msgid "The store is located near the main road with convenient access by car. Heavy items can be collected from the loading zone."
+msgstr ""
+
+msgid "The storefront and the backend are decoupled, so each scales on its own. The platform runs in containers on Kubernetes and handles traffic peaks with automatic scaling."
 msgstr ""
 
 msgid "The switch provides a cost-effective way to create a small network or extend existing ones. Connect not only computers, but also a number of network devices such as IP cameras, network printers and more."
@@ -2569,9 +2641,6 @@ msgstr ""
 msgid "We can help you select products for a comparison, explain their features, and prepare supporting materials. Tell us who you are writing for so we can tailor the selection to your readers."
 msgstr "We can help you select products for a comparison, explain their features, and prepare supporting materials. Tell us who you are writing for so we can tailor the selection to your readers."
 
-msgid "We focus on clear product information, straightforward ordering, and helpful customer care from selection to delivery."
-msgstr "We focus on clear product information, straightforward ordering, and helpful customer care from selection to delivery."
-
 msgid "We publish reviews after checking that they comply with our review guidelines. Reviews from customers whose purchase we can confirm are marked as verified purchases."
 msgstr ""
 
@@ -2583,9 +2652,6 @@ msgstr ""
 
 msgid "We will engrave a text of your choice on the product."
 msgstr ""
-
-msgid "We work with manufacturers, distributors, service partners, and creators who can bring useful products and knowledge to customers."
-msgstr "We work with manufacturers, distributors, service partners, and creators who can bring useful products and knowledge to customers."
 
 msgid "Weekend photography"
 msgstr "Weekend photography"
@@ -2611,6 +2677,9 @@ msgstr "What is new in wireless headphones"
 msgid "What it means in everyday use"
 msgstr "What it means in everyday use"
 
+msgid "What the platform offers"
+msgstr ""
+
 msgid "What to include in your request"
 msgstr "What to include in your request"
 
@@ -2618,6 +2687,9 @@ msgid "What you should know"
 msgstr "What you should know"
 
 msgid "Where to find us"
+msgstr ""
+
+msgid "Who the platform is for"
 msgstr ""
 
 msgid "Who will benefit most"
@@ -2645,6 +2717,9 @@ msgid "Withdrawal from contract"
 msgstr ""
 
 msgid "Withdrawn"
+msgstr ""
+
+msgid "Would you like to build your own online store on Shopsys Platform, or help others build theirs? These are the best places to start."
 msgstr ""
 
 msgid "Write down the features you need, the limits of your space, and a realistic budget. This quickly separates useful options from unnecessary extras."
