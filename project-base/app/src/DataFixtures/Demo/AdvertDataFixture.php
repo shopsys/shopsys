@@ -10,6 +10,9 @@ use Doctrine\Persistence\ObjectManager;
 use Override;
 use Ramsey\Uuid\Uuid;
 use Shopsys\FrameworkBundle\Component\DataFixture\AbstractReferenceFixture;
+use Shopsys\FrameworkBundle\Component\Router\DomainRouter;
+use Shopsys\FrameworkBundle\Component\Router\DomainRouterFactory;
+use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlRouteNameEnum;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Advert\Advert;
 use Shopsys\FrameworkBundle\Model\Advert\AdvertDataFactory;
@@ -26,6 +29,7 @@ class AdvertDataFixture extends AbstractReferenceFixture implements DependentFix
     public function __construct(
         private readonly AdvertFacade $advertFacade,
         private readonly AdvertDataFactory $advertDataFactory,
+        private readonly DomainRouterFactory $domainRouterFactory,
     ) {
     }
 
@@ -54,9 +58,14 @@ class AdvertDataFixture extends AbstractReferenceFixture implements DependentFix
             $advertData->type = Advert::TYPE_IMAGE;
             $advertData->hidden = false;
             $advertData->positionName = AdvertPositionRegistry::POSITION_CATEGORIES_SECOND_ROW_PRODUCT_LIST;
-            $advertData->link = 'https://www.shopsys.com/';
+            $electronicsCategory = $this->getReference(CategoryDataFixture::CATEGORY_ELECTRONICS, Category::class);
+            $advertData->link = $this->domainRouterFactory->getRouter($domainId)->generate(
+                FriendlyUrlRouteNameEnum::FRONT_PRODUCT_LIST,
+                ['id' => $electronicsCategory->getId()],
+                DomainRouter::SLUG,
+            );
             $advertData->categories = [
-                $this->getReference(CategoryDataFixture::CATEGORY_ELECTRONICS, Category::class),
+                $electronicsCategory,
                 $this->getReference(CategoryDataFixture::CATEGORY_BOOKS, Category::class),
             ];
             $categoryAdvert = $this->advertFacade->create($advertData);
