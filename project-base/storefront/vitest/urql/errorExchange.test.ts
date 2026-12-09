@@ -271,6 +271,29 @@ describe('getErrorExchange', () => {
         ]);
     });
 
+    test('neither shows nor logs an error when the cart to load is not found', async () => {
+        const operation = {
+            key: 1,
+            kind: 'mutation',
+            query: parse('mutation GetCartMutation { __typename }'),
+            variables: {},
+            context: {},
+        } as Operation;
+        const error = new CombinedError({
+            response: new Response(null, { status: 200 }),
+            graphQLErrors: [{ message: 'Cart could not be loaded.', extensions: { userCode: 'cart-not-found' } }],
+        });
+        const exchange = getErrorExchange(
+            ((value: string) => value) as never,
+            { url: 'http://example.com' } as never,
+        )({ forward: () => fromValue({ operation, error } as never) } as never);
+
+        await toPromise(exchange(fromValue(operation)));
+
+        expect(showErrorMessageMock).not.toHaveBeenCalled();
+        expect(logExceptionMock).not.toHaveBeenCalled();
+    });
+
     test('preserves the network error details when a mutation fails', async () => {
         const networkError = new TypeError('Failed to fetch');
         const error = new CombinedError({ networkError });

@@ -1,18 +1,18 @@
 import { act, renderHook } from '@testing-library/react';
+import { TypeCartFragment } from 'graphql/requests/cart/fragments/CartFragment.generated';
 import { useSessionStore } from 'store/useSessionStore';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { useOrderPagesAccess } from 'utils/cart/useOrderPagesAccess';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-const { state, router, fetchCartMock, useCartQueryMock } = vi.hoisted(() => ({
+const { state, router, loadCartMock } = vi.hoisted(() => ({
     state: {
         cartUuid: 'guest-cart' as string | null,
         isUserLoggedIn: false,
         packeteryPickupPoint: null,
     },
     router: { replace: vi.fn() },
-    fetchCartMock: vi.fn(),
-    useCartQueryMock: vi.fn(),
+    loadCartMock: vi.fn(),
 }));
 
 vi.mock('components/providers/AuthorizationProvider', () => ({
@@ -29,8 +29,8 @@ vi.mock('utils/staticUrls/getInternationalizedStaticUrls', () => ({
     getInternationalizedStaticUrls: (urls: string[]) => urls,
 }));
 
-vi.mock('graphql/requests/cart/queries/CartQuery.generated', () => ({
-    useCartQuery: useCartQueryMock,
+vi.mock('utils/cart/useLoadCart', () => ({
+    useLoadCart: () => loadCartMock,
 }));
 
 vi.mock('store/usePersistStore', () => ({
@@ -41,7 +41,12 @@ vi.mock('utils/auth/useIsUserLoggedIn', () => ({
     useIsUserLoggedIn: () => state.isUserLoggedIn,
 }));
 
-const cart = { uuid: 'guest-cart', items: [{ uuid: 'cart-item' }], transport: {}, payment: {} };
+const cart = {
+    uuid: 'guest-cart',
+    items: [{ uuid: 'cart-item' }],
+    transport: {},
+    payment: {},
+} as unknown as TypeCartFragment;
 const initialSessionState = useSessionStore.getState();
 
 describe('cart availability during login', () => {
@@ -49,7 +54,7 @@ describe('cart availability during login', () => {
         state.cartUuid = 'guest-cart';
         state.isUserLoggedIn = false;
         useSessionStore.setState(initialSessionState, true);
-        useCartQueryMock.mockReturnValue([{ data: { cart }, fetching: false }, fetchCartMock]);
+        useSessionStore.getState().setCart(cart, 'guest-cart');
     });
 
     afterEach(() => {
@@ -70,14 +75,14 @@ describe('cart availability during login', () => {
         expect(result.current.isCartFetchingOrUnavailable).toBe(true);
     });
 
-    test('pauses cart requests and refetches while the customer identity is changing', () => {
+    test('does not load the cart while the customer identity is changing', () => {
+        useSessionStore.getState().resetCart();
         useSessionStore.getState().setCartStale(true);
         const { result } = renderHook(() => useCurrentCart());
 
         act(() => result.current.fetchCart());
 
-        expect(useCartQueryMock).toHaveBeenLastCalledWith(expect.objectContaining({ pause: true }));
-        expect(fetchCartMock).not.toHaveBeenCalled();
+        expect(loadCartMock).not.toHaveBeenCalled();
     });
 
     test('keeps checkout open instead of redirecting to an empty cart during login', () => {
@@ -108,8 +113,55 @@ describe('cart availability during login', () => {
         state.isUserLoggedIn = true;
         const { result } = renderHook(() => useCurrentCart());
 
-        expect(useCartQueryMock).toHaveBeenLastCalledWith(expect.objectContaining({ pause: false }));
+        expect(loadCartMock).toHaveBeenCalledTimes(1);
+        expect(result.current.isCartFetchingOrUnavailable).toBe(true);
+
+        act(() => useSessionStore.getState().setCart(cart, null));
+
         expect(result.current.cart).toBe(cart);
         expect(result.current.isCartFetchingOrUnavailable).toBe(false);
+    });
+});
+
+describe('cart loading', () => {
+    beforeEach(() => {
+        state.cartUuid = 'guest-cart';
+        state.isUserLoggedIn = false;
+        useSessionStore.setState(initialSessionState, true);
+    });
+
+    afterEach(() => {
+        act(() => useSessionStore.setState(initialSessionState, true));
+    });
+
+    test('uses the already loaded cart without loading it again', () => {
+        useSessionStore.getState().setCart(cart, 'guest-cart');
+        const { result } = renderHook(() => useCurrentCart());
+
+        expect(result.current.cart).toBe(cart);
+        expect(loadCartMock).not.toHaveBeenCalled();
+    });
+
+    test('does not report a cart loaded for another cart UUID and loads the current one', () => {
+        useSessionStore.getState().setCart(cart, 'previous-guest-cart');
+        const { result } = renderHook(() => useCurrentCart());
+
+        expect(result.current.cart).toBeUndefined();
+        expect(loadCartMock).toHaveBeenCalledTimes(1);
+    });
+
+    test('loads the cart again when the page does not accept the already loaded one', () => {
+        useSessionStore.getState().setCart(cart, 'guest-cart');
+        renderHook(() => useCurrentCart(false));
+
+        expect(loadCartMock).toHaveBeenCalledTimes(1);
+    });
+
+    test('reports no cart to a guest without a cart UUID without loading anything', () => {
+        state.cartUuid = null;
+        const { result } = renderHook(() => useCurrentCart());
+
+        expect(result.current.cart).toBeNull();
+        expect(loadCartMock).not.toHaveBeenCalled();
     });
 });

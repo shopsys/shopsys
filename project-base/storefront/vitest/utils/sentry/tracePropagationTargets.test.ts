@@ -16,7 +16,7 @@ describe('tracePropagationTargets', () => {
 
         expect(targets).toHaveLength(3);
         expect(targets[0]).toBeInstanceOf(RegExp);
-        expect((targets[0] as RegExp).test('/graphql/CartQuery')).toBe(true);
+        expect((targets[0] as RegExp).test('/graphql/SettingsQuery')).toBe(true);
         expect((targets[0] as RegExp).test('/sgtm/g/collect')).toBe(false);
         expect(targets.slice(1).map((target) => (target as RegExp).source)).toEqual([
             '^https:\\/\\/example\\.com\\/graphql(?:[/?#]|$)',
@@ -27,8 +27,8 @@ describe('tracePropagationTargets', () => {
     it('matches public GraphQL endpoint variants and rejects unrelated URLs', () => {
         const target = getTracePropagationTargetFromGraphqlEndpoint('https://example.com/graphql/');
 
-        expect(target?.test('https://example.com/graphql/CartQuery')).toBe(true);
-        expect(target?.test('https://example.com/graphql?operationName=CartQuery')).toBe(true);
+        expect(target?.test('https://example.com/graphql/SettingsQuery')).toBe(true);
+        expect(target?.test('https://example.com/graphql?operationName=SettingsQuery')).toBe(true);
         expect(target?.test('https://example.com/graphql#fragment')).toBe(true);
         expect(target?.test('https://example.com/graphql-other')).toBe(false);
         expect(target?.test('https://example.com/sgtm/g/collect')).toBe(false);
@@ -42,9 +42,9 @@ describe('tracePropagationTargets', () => {
     it('matches default and localized internal GraphQL endpoint URLs', () => {
         const target = getTracePropagationTargetFromInternalEndpoint('http://internal:8000/');
 
-        expect(target?.test('http://internal:8000/graphql/CartQuery')).toBe(true);
-        expect(target?.test('http://internal:8000/sk/graphql/CartQuery')).toBe(true);
-        expect(target?.test('http://internal:8000/cs/graphql?operationName=CartQuery')).toBe(true);
+        expect(target?.test('http://internal:8000/graphql/SettingsQuery')).toBe(true);
+        expect(target?.test('http://internal:8000/sk/graphql/SettingsQuery')).toBe(true);
+        expect(target?.test('http://internal:8000/cs/graphql?operationName=SettingsQuery')).toBe(true);
         expect(target?.test('http://internal:8000/api/log-exception')).toBe(false);
         expect(target?.test('http://internal:8000/sgtm/g/collect')).toBe(false);
     });
