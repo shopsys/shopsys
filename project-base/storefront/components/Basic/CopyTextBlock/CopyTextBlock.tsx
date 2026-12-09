@@ -11,6 +11,7 @@ import {
 } from 'utils/errors/parseGraphqlError';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
+import { CopyToClipboardState, useCopyToClipboard } from 'utils/useCopyToClipboard';
 
 type CopyTextBlockProps = {
     textToCopy: string;
@@ -57,36 +58,26 @@ const parseErrorForDisplay = (text: string): DisplayError => {
     };
 };
 
-type CopyButtonState = 'default' | 'copied' | 'failed';
 type IgnoreButtonState = 'default' | 'ignored';
 
 export const CopyTextBlock: FC<CopyTextBlockProps> = ({ textToCopy, onIgnore }) => {
     const { t } = useTranslation();
-    const [copyButtonState, setCopyButtonState] = useState<CopyButtonState>('default');
+    const { copyState, copyToClipboard } = useCopyToClipboard();
     const [ignoreButtonState, setIgnoreButtonState] = useState<IgnoreButtonState>('default');
     const [isDetailsExpanded, setIsDetailsExpanded] = useState(false);
 
     const { errorCode, userCode, message, fullDetails, hasDetails } = parseErrorForDisplay(textToCopy);
     const errorIdentifier = getErrorIdentifier(userCode, message);
 
-    const copyButtonTextMap = {
+    const copyButtonTextMap: Record<CopyToClipboardState, string> = {
         default: t('Copy'),
         copied: t('Copied'),
-        failed: t('Failed'),
+        failed: t('Copying failed'),
     };
 
     const ignoreButtonTextMap = {
         default: t('Ignore this error type'),
         ignored: t('Ignored! Dismissing...'),
-    };
-
-    const handleCopy = async () => {
-        try {
-            await navigator.clipboard.writeText(fullDetails);
-            setCopyButtonState('copied');
-        } catch {
-            setCopyButtonState('failed');
-        }
     };
 
     const handleIgnore = () => {
@@ -149,8 +140,8 @@ export const CopyTextBlock: FC<CopyTextBlockProps> = ({ textToCopy, onIgnore }) 
                 >
                     {ignoreButtonTextMap[ignoreButtonState]}
                 </button>
-                <Button size="small" variant="secondary" onClick={handleCopy}>
-                    {copyButtonTextMap[copyButtonState]}
+                <Button size="small" variant="secondary" onClick={() => copyToClipboard(fullDetails)}>
+                    {copyButtonTextMap[copyState]}
                 </Button>
             </div>
         </div>
