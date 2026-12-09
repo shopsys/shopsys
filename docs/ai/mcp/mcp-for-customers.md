@@ -68,6 +68,7 @@ For a remote redirect URI, the consent page therefore names its host in the main
 For a loopback redirect URI (`localhost`, `127.0.0.0/8`, `::1`), the page says the assistant runs on the customer's computer and shows no warning, because the code stays there.
 
 The registration accepts any HTTPS redirect URI, so that every AI client can connect.
+It rejects redirect URIs with user information, a fragment or characters that browsers read differently from the server (e.g. `\`), so that the host on the consent page is always the host the browser goes to.
 
 ## Limits and logging
 
