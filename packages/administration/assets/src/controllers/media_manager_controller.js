@@ -9,6 +9,10 @@ import { formatSize, getParentPath, joinPath, splitFileName, toWebSafeName } fro
 const CHUNK_SIZE = 100;
 const DRAG_DATA_TYPE = 'application/x-shopsys-media-paths';
 const CONFLICT_ASK = 'ask';
+const VIEW_STORAGE_KEY = 'admin-media-view';
+const VIEW_TILES = 'tiles';
+const VIEW_LIST = 'list';
+const ROW_CLASS_NAME = 'list-group-item list-group-item-action d-flex align-items-center gap-3 py-2';
 
 class MediaOperationError extends Error {
     constructor(message, status = null) {
@@ -38,6 +42,7 @@ export default class extends Controller {
         'sentinel',
         'sort',
         'status',
+        'viewInput',
     ];
 
     static values = {
@@ -72,6 +77,8 @@ export default class extends Controller {
         this.errorLines = [];
         this.internalDrag = null;
         this.clickedTile = null;
+        this.view = this.readView();
+        this.applyView();
 
         this.sentinelObserver = new IntersectionObserver(entries => {
             if (entries.some(entry => entry.isIntersecting) && this.renderedCount < this.visibleItems.length) {
@@ -185,6 +192,36 @@ export default class extends Controller {
         this.render();
     }
 
+    readView() {
+        try {
+            return window.localStorage.getItem(VIEW_STORAGE_KEY) === VIEW_LIST ? VIEW_LIST : VIEW_TILES;
+        } catch {
+            return VIEW_TILES;
+        }
+    }
+
+    changeView(event) {
+        this.view = event.target.value;
+
+        try {
+            window.localStorage.setItem(VIEW_STORAGE_KEY, this.view);
+        } catch {}
+
+        this.applyView();
+        this.render();
+    }
+
+    applyView() {
+        this.viewInputTargets.forEach(input => {
+            input.checked = input.value === this.view;
+        });
+        this.gridTarget.className = this.view === VIEW_LIST ? 'media-list list-group list-group-flush' : 'media-grid';
+    }
+
+    getSelectedClass() {
+        return this.view === VIEW_LIST ? 'active' : 'card-active';
+    }
+
     changeFilter() {
         this.render();
 
@@ -236,7 +273,7 @@ export default class extends Controller {
         this.gridTarget.replaceChildren();
 
         if (this.currentPath !== '') {
-            this.gridTarget.append(this.createUpTile());
+            this.gridTarget.append(this.view === VIEW_LIST ? this.createUpRow() : this.createUpTile());
         }
 
         this.renderNextChunk();
@@ -254,31 +291,53 @@ export default class extends Controller {
         const chunk = this.visibleItems.slice(this.renderedCount, this.renderedCount + CHUNK_SIZE);
 
         for (const item of chunk) {
-            fragment.append(this.createTile(item));
+            fragment.append(this.view === VIEW_LIST ? this.createRow(item) : this.createTile(item));
         }
         this.gridTarget.append(fragment);
         this.renderedCount += chunk.length;
     }
 
-    createTile(item) {
-        const tile = document.createElement('div');
-        tile.className = 'card card-sm media-tile position-relative mb-0 cursor-pointer user-select-none';
-        tile.draggable = true;
-        tile.dataset.path = item.path;
-        tile.setAttribute('aria-label', item.name);
-        tile.title = this.getTooltip(item);
+    createItemElement(item, className, checkboxClassName) {
+        const element = document.createElement('div');
+        element.className = `${className} media-tile cursor-pointer user-select-none`;
+        element.draggable = true;
+        element.dataset.path = item.path;
+        element.setAttribute('aria-label', item.name);
+        element.title = this.getTooltip(item);
 
         if (item.isDirectory) {
-            tile.dataset.mediaDropPath = item.path;
+            element.dataset.mediaDropPath = item.path;
         }
 
         const isSelected = this.selectedPaths.has(item.path);
-        tile.classList.toggle('card-active', isSelected);
+        element.classList.toggle(this.getSelectedClass(), isSelected);
 
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
-        checkbox.className = 'form-check-input media-tile-checkbox position-absolute top-0 start-0 m-2 z-1';
+        checkbox.className = `form-check-input media-tile-checkbox ${checkboxClassName}`;
         checkbox.checked = isSelected;
+        element.append(checkbox);
+
+        return element;
+    }
+
+    createUpElement(className) {
+        const element = document.createElement('div');
+        element.className = `${className} media-tile cursor-pointer user-select-none`;
+        element.dataset.mediaUp = '';
+        element.dataset.mediaDropPath = getParentPath(this.currentPath);
+        element.title = Translator.trans('Parent folder');
+        element.setAttribute('aria-label', Translator.trans('Parent folder'));
+
+        return element;
+    }
+
+    createTile(item) {
+        const tile = this.createItemElement(
+            item,
+            'card card-sm position-relative mb-0',
+            'position-absolute top-0 start-0 m-2 z-1',
+        );
 
         const preview = document.createElement('div');
         preview.className =
@@ -293,7 +352,7 @@ export default class extends Controller {
         name.textContent = item.name;
         body.append(name);
 
-        tile.append(checkbox, preview, body);
+        tile.append(preview, body);
 
         const { extension } = splitFileName(item.name);
 
@@ -308,12 +367,7 @@ export default class extends Controller {
     }
 
     createUpTile() {
-        const tile = document.createElement('div');
-        tile.className = 'card card-sm media-tile position-relative mb-0 cursor-pointer user-select-none';
-        tile.dataset.mediaUp = '';
-        tile.dataset.mediaDropPath = getParentPath(this.currentPath);
-        tile.title = Translator.trans('Parent folder');
-        tile.setAttribute('aria-label', Translator.trans('Parent folder'));
+        const tile = this.createUpElement('card card-sm position-relative mb-0');
 
         const preview = document.createElement('div');
         preview.className =
@@ -327,6 +381,61 @@ export default class extends Controller {
         tile.append(preview, body);
 
         return tile;
+    }
+
+    createRow(item) {
+        const row = this.createItemElement(item, ROW_CLASS_NAME, 'm-0 flex-shrink-0');
+        const isFile = !item.isDirectory;
+
+        row.append(
+            this.createRowPreview(this.createPreview(item)),
+            this.createRowCell('media-row-name text-truncate', item.name),
+            this.createRowCell(
+                'media-row-extension text-secondary text-truncate',
+                isFile ? splitFileName(item.name).extension.toUpperCase() : '',
+            ),
+            this.createRowCell(
+                'media-row-size text-secondary text-end',
+                isFile && item.size !== null ? formatSize(item.size, this.locale) : '',
+            ),
+            this.createRowCell(
+                'media-row-modified text-secondary text-end',
+                isFile && item.lastModified !== null ? this.formatLastModified(item.lastModified) : '',
+            ),
+        );
+
+        return row;
+    }
+
+    createUpRow() {
+        const row = this.createUpElement(ROW_CLASS_NAME);
+        const checkboxPlaceholder = document.createElement('span');
+        checkboxPlaceholder.className = 'form-check-input invisible m-0 flex-shrink-0';
+
+        row.append(
+            checkboxPlaceholder,
+            this.createRowPreview(this.createIcon('folder-up')),
+            this.createRowCell('media-row-name', '..'),
+        );
+
+        return row;
+    }
+
+    createRowPreview(content) {
+        const preview = document.createElement('div');
+        preview.className =
+            'media-row-preview d-flex align-items-center justify-content-center flex-shrink-0 overflow-hidden';
+        preview.append(content);
+
+        return preview;
+    }
+
+    createRowCell(className, text) {
+        const cell = document.createElement('span');
+        cell.className = className;
+        cell.textContent = text;
+
+        return cell;
     }
 
     createPreview(item) {
@@ -368,11 +477,15 @@ export default class extends Controller {
             }
 
             if (item.lastModified !== null) {
-                lines.push(this.dateFormatter.format(new Date(item.lastModified * 1000)));
+                lines.push(this.formatLastModified(item.lastModified));
             }
         }
 
         return lines.join('\n');
+    }
+
+    formatLastModified(lastModified) {
+        return this.dateFormatter.format(new Date(lastModified * 1000));
     }
 
     renderBreadcrumb(element, path, isDropTarget) {
@@ -517,9 +630,11 @@ export default class extends Controller {
     }
 
     updateSelectionView() {
+        const selectedClass = this.getSelectedClass();
+
         this.gridTarget.querySelectorAll('.media-tile[data-path]').forEach(tile => {
             const isSelected = this.selectedPaths.has(tile.dataset.path);
-            tile.classList.toggle('card-active', isSelected);
+            tile.classList.toggle(selectedClass, isSelected);
             tile.querySelector('.media-tile-checkbox').checked = isSelected;
         });
 

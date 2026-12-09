@@ -1339,6 +1339,9 @@ msgstr "L"
 msgid "Link to the overview of brands"
 msgstr ""
 
+msgid "List"
+msgstr ""
+
 msgid "List of language constants"
 msgstr ""
 
@@ -2576,6 +2579,9 @@ msgid "This will send an email to customer user for resetting password. Do you r
 msgstr ""
 
 msgid "Thursday"
+msgstr ""
+
+msgid "Tiles"
 msgstr ""
 
 msgid "To delete this value there has to be selected another one, which will be used instead of the existing one. Unfortunately there is no other value available, you have to create new value before deleting this one."

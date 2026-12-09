@@ -1339,6 +1339,9 @@ msgstr "O"
 msgid "Link to the overview of brands"
 msgstr "Odkaz na prehľad značiek"
 
+msgid "List"
+msgstr "Zoznam"
+
 msgid "List of language constants"
 msgstr "Zoznam jazykových konštant"
 
@@ -2577,6 +2580,9 @@ msgstr "Toto pošle e-mail používateľovi zákazníka na obnovu hesla. Naozaj 
 
 msgid "Thursday"
 msgstr "Štvrtok"
+
+msgid "Tiles"
+msgstr "Dlaždice"
 
 msgid "To delete this value there has to be selected another one, which will be used instead of the existing one. Unfortunately there is no other value available, you have to create new value before deleting this one."
 msgstr "Na odstránenie tejto hodnoty musí byť vybraná iná, ktorá sa použije namiesto existujúcej. Bohužiaľ nie je dostupná žiadna iná hodnota, musíte vytvoriť novú hodnotu pred odstránením tejto."

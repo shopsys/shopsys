@@ -23,7 +23,7 @@
             </div>
         {% endif %}
         <div class="btn-group" role="group">
-            <button type="button" class="btn btn-icon" title="{{ 'Reload'|trans }}" aria-label="{{ 'Reload'|trans }}" data-action="media-manager#reload">
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Reload'|trans }}" aria-label="{{ 'Reload'|trans }}" data-action="media-manager#reload">
                 {{ ux_icon('refresh') }}
             </button>
         </div>
@@ -38,27 +38,27 @@
             </button>
         </div>
         <div class="btn-group" role="group">
-            <button type="button" class="btn btn-icon" title="{{ 'Select all'|trans }}" aria-label="{{ 'Select all'|trans }}" data-action="media-manager#selectAll">
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Select all'|trans }}" aria-label="{{ 'Select all'|trans }}" data-action="media-manager#selectAll">
                 {{ ux_icon('select-all') }}
             </button>
-            <button type="button" class="btn btn-icon" title="{{ 'Select none'|trans }}" aria-label="{{ 'Select none'|trans }}" data-action="media-manager#selectNone">
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Select none'|trans }}" aria-label="{{ 'Select none'|trans }}" data-action="media-manager#selectNone">
                 {{ ux_icon('unselect-all') }}
             </button>
         </div>
         <div class="btn-group" role="group">
-            <button type="button" class="btn btn-icon" title="{{ 'Copy URL'|trans }}" aria-label="{{ 'Copy URL'|trans }}" data-media-manager-target="copyUrlButton" data-action="media-manager#copyUrl" disabled>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Copy URL'|trans }}" aria-label="{{ 'Copy URL'|trans }}" data-media-manager-target="copyUrlButton" data-action="media-manager#copyUrl" disabled>
                 {{ ux_icon('duplicate') }}
             </button>
-            <button type="button" class="btn btn-icon" title="{{ 'Download'|trans }}" aria-label="{{ 'Download'|trans }}" data-media-manager-target="downloadButton" data-action="media-manager#download" disabled>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Download'|trans }}" aria-label="{{ 'Download'|trans }}" data-media-manager-target="downloadButton" data-action="media-manager#download" disabled>
                 {{ ux_icon('download') }}
             </button>
-            <button type="button" class="btn btn-icon" title="{{ 'Rename'|trans }}" aria-label="{{ 'Rename'|trans }}" data-media-manager-target="renameButton" data-action="media-manager#rename" disabled>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Rename'|trans }}" aria-label="{{ 'Rename'|trans }}" data-media-manager-target="renameButton" data-action="media-manager#rename" disabled>
                 {{ ux_icon('pencil') }}
             </button>
-            <button type="button" class="btn btn-icon" title="{{ 'Move'|trans }}" aria-label="{{ 'Move'|trans }}" data-media-manager-target="moveButton" data-action="media-manager#move" disabled>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Move'|trans }}" aria-label="{{ 'Move'|trans }}" data-media-manager-target="moveButton" data-action="media-manager#move" disabled>
                 {{ ux_icon('folder-move') }}
             </button>
-            <button type="button" class="btn btn-icon" title="{{ 'Delete'|trans }}" aria-label="{{ 'Delete'|trans }}" data-media-manager-target="deleteButton" data-action="media-manager#delete" disabled>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Delete'|trans }}" aria-label="{{ 'Delete'|trans }}" data-media-manager-target="deleteButton" data-action="media-manager#delete" disabled>
                 {{ ux_icon('trash', { class: 'icon text-danger' }) }}
             </button>
         </div>
@@ -70,6 +70,16 @@
             <option value="size-asc">{{ 'Smallest first'|trans }}</option>
             <option value="size-desc">{{ 'Largest first'|trans }}</option>
         </select>
+        <div class="btn-group" role="group">
+            <input type="radio" class="btn-check" name="media-view" id="media-view-tiles" value="tiles" autocomplete="off" checked data-media-manager-target="viewInput" data-action="media-manager#changeView">
+            <label class="btn btn-icon" for="media-view-tiles" data-bs-toggle="tooltip" title="{{ 'Tiles'|trans }}" aria-label="{{ 'Tiles'|trans }}">
+                {{ ux_icon('layout-grid') }}
+            </label>
+            <input type="radio" class="btn-check" name="media-view" id="media-view-list" value="list" autocomplete="off" data-media-manager-target="viewInput" data-action="media-manager#changeView">
+            <label class="btn btn-icon" for="media-view-list" data-bs-toggle="tooltip" title="{{ 'List'|trans }}" aria-label="{{ 'List'|trans }}">
+                {{ ux_icon('list') }}
+            </label>
+        </div>
         <div class="input-icon ms-auto">
             <span class="input-icon-addon">{{ ux_icon('search') }}</span>
             <input
