@@ -21,7 +21,6 @@ use Shopsys\CodingStandards\Sniffs\General\ForceLateStaticBindingForProtectedCon
 use Shopsys\CodingStandards\Sniffs\General\ObjectIsCreatedByFactorySniff;
 use Shopsys\CodingStandards\Sniffs\General\ValidVariableNameSniff;
 use SlevomatCodingStandard\Sniffs\Classes\ClassLengthSniff;
-use SlevomatCodingStandard\Sniffs\Classes\ParentCallSpacingSniff;
 use SlevomatCodingStandard\Sniffs\ControlStructures\DisallowEmptySniff;
 use SlevomatCodingStandard\Sniffs\ControlStructures\EarlyExitSniff;
 use SlevomatCodingStandard\Sniffs\Functions\FunctionLengthSniff;
@@ -92,7 +91,6 @@ return ECSConfig::configure()
     ->withSkip(array_merge_recursive(
         include __DIR__ . '/project-base/app/ecs-skip-rules.php',
         [
-            __DIR__ . '/packages/framework/src/Component/Filesystem/Flysystem/VolumeDriver.php',
             __DIR__ . '/packages/coding-standards/tests/Unit/**/wrong/*',
             __DIR__ . '/packages/coding-standards/tests/Unit/**/Wrong/*',
             __DIR__ . '/packages/coding-standards/tests/Unit/**/correct/*',
@@ -144,7 +142,6 @@ return ECSConfig::configure()
                 __DIR__ . '/packages/framework/src/Migrations/Version*.php',
             ],
             DisallowEmptySniff::class => [
-                __DIR__ . '/packages/framework/src/Component/Filesystem/Flysystem/VolumeDriver.php',
                 __DIR__ . '/packages/framework/src/Model/AdminNavigation/RoutingExtension.php',
             ],
             ForbiddenDumpFixer::class => [
@@ -198,9 +195,6 @@ return ECSConfig::configure()
             MissingButtonTypeFixer::class => [
                 // the type attribute is a part of the attributes bag passed to the button
                 __DIR__ . '/packages/administration/templates/components/live_action_button.html.twig',
-            ],
-            ParentCallSpacingSniff::class . '.IncorrectLinesCountBeforeControlStructure' => [
-                __DIR__ . '/packages/framework/src/Component/Filesystem/Flysystem/VolumeDriver.php',
             ],
             PhpCsValidVariableNameSniff::class => [
                 __DIR__ . '/packages/product-feed-heureka/src/Model/HeurekaCategory/HeurekaCategoryDownloader.php',
