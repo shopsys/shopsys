@@ -29,6 +29,12 @@ services:
 
     Shopsys\FrontendApiBundle\Component\HttpFoundation\GraphqlOperationTypeResolver: ~
 
+    Shopsys\FrontendApiBundle\Component\HttpFoundation\GraphqlQueryDatabaseWriteSubscriber:
+        arguments:
+            $environment: '%kernel.environment%'
+        tags:
+            - { name: doctrine.event_listener, event: onFlush }
+
     Shopsys\FrontendApiBundle\Component\HttpFoundation\TransactionalMasterRequestConditionProvider:
         arguments:
             $requestParser: '@Overblog\GraphQLBundle\Request\Parser'
