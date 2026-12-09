@@ -1,0 +1,5 @@
+query AccessPersonalDataExportLink($hash: String!) {
+    accessPersonalData(hash: $hash) {
+        exportLink
+    }
+}
