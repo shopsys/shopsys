@@ -29,6 +29,7 @@ import {
     initializePersistStoreInLocalStorageToDefaultValues,
     loseFocus,
     SNAPSHOT_GROUP,
+    t,
     takeSnapshotAndCompare,
     translations,
 } from 'support';
@@ -291,6 +292,10 @@ describe('Create Order Tests', () => {
                 translations.transport.czechPost,
                 translations.payment.onDelivery,
             );
+
+            cy.getByTID([TIDs.breadcrumbs]).find(`a[href="${url.customer.overview}"]`).click();
+            cy.location('pathname').should('eq', url.customer.overview);
+            t('Account overview').then((title) => cy.contains('h1', title).should('be.visible'));
 
             goToEditProfileFromHeader();
             takeSnapshotAndCompare(getSnapshotFullIndexAsString(), 'customer edit page', {
