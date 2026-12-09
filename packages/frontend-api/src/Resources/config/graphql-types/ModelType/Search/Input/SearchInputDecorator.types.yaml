@@ -16,3 +16,7 @@ SearchInputDecorator:
                 type: "[Uuid!]"
                 defaultValue: []
                 description: "Ordered list of parameters used in Luigi's Box to ensure same order of parameters in search results"
+            sessionId:
+                type: "String"
+                defaultValue: null
+                description: "Random identifier that groups the search queries sent since the last full page load (e.g. autocomplete queries followed by a search) in search statistics. It must not identify the user. A value longer than 64 characters is ignored."

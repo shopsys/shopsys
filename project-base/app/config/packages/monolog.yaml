@@ -15,6 +15,7 @@ monolog:
         - mcp
         - queue
         - deprecation
+        - veverka
     handlers:
         deprecated:
             type: "null"
@@ -36,6 +37,17 @@ monolog:
         sentry:
             type: service
             id: Sentry\Monolog\Handler
+            channels: [ "!veverka" ]
+        # A failure of Veverka would repeat in every search, so the same error is sent to Sentry at most once per minute
+        veverka_sentry:
+            type: deduplication
+            handler: veverka_sentry_target
+            time: 60
+            channels: [ "veverka" ]
+        veverka_sentry_target:
+            type: service
+            id: Sentry\Monolog\Handler
+            nested: true
         jobs_output:
             type: stream
             level: '%shopsys.monolog.cron_level%'

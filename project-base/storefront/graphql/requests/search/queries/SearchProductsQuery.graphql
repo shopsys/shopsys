@@ -7,6 +7,7 @@ query SearchProductsQuery(
     $isAutocomplete: Boolean!
     $userIdentifier: Uuid!
     $parameters: [Uuid!] = []
+    $sessionId: String
 ) {
     productsSearch(
         after: $endCursor
@@ -18,6 +19,7 @@ query SearchProductsQuery(
             isAutocomplete: $isAutocomplete
             userIdentifier: $userIdentifier
             parameters: $parameters
+            sessionId: $sessionId
         }
     ) {
         ...SearchResultsConnectionFragment
