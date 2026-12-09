@@ -26,6 +26,9 @@ class ArticleDataFixture extends AbstractReferenceFixture
     public const string ARTICLE_PRIVACY_POLICY = 'article_privacy_policy';
     public const string USER_CONSENT_POLICY_ARTICLE = 'article_user_consent_policy';
     public const string PRODUCT_REVIEW_POLICY_ARTICLE = 'article_product_review_policy';
+    public const string ARTICLE_ABOUT_US = 'article_about_us';
+    public const string ARTICLE_JOB_AT_SHOPSYS = 'article_job_at_shopsys';
+    public const string ARTICLE_COOPERATION = 'article_cooperation';
 
     private const array ARTICLES_MANDATORY_ON_ALL_DOMAINS = [
         self::ARTICLE_TERMS_AND_CONDITIONS,
@@ -79,6 +82,7 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 self::ATTRIBUTE_NAME_KEY => t('About us', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createAboutUsArticleText($locale),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_1,
+                self::REFERENCE_NAME_KEY => self::ARTICLE_ABOUT_US,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Job at Shopsys',
                 self::ATTRIBUTE_NAME_KEY => t('Job at Shopsys', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
@@ -88,11 +92,13 @@ class ArticleDataFixture extends AbstractReferenceFixture
                     t('Our demo team brings together technology, logistics, content, and customer care. Open roles would normally be listed here with responsibilities and contact details.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 ),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_1,
+                self::REFERENCE_NAME_KEY => self::ARTICLE_JOB_AT_SHOPSYS,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Cooperation',
                 self::ATTRIBUTE_NAME_KEY => t('Cooperation', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createCooperationArticleText($locale),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_1,
+                self::REFERENCE_NAME_KEY => self::ARTICLE_COOPERATION,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'For press',
                 self::ATTRIBUTE_NAME_KEY => t('For press', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
