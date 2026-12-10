@@ -4920,7 +4920,7 @@ Street name for delivery
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="complaint.deliverytelephone">deliveryTelephone</strong></td>
-<td valign="top"><a href="#string">String</a>!</td>
+<td valign="top"><a href="#string">String</a></td>
 <td>
 
 Contact telephone number for delivery
@@ -4929,7 +4929,7 @@ Contact telephone number for delivery
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="complaint.deliverytelephonedata">deliveryTelephoneData</strong></td>
-<td valign="top"><a href="#phonedata">PhoneData</a>!</td>
+<td valign="top"><a href="#phonedata">PhoneData</a></td>
 <td>
 
 Structured delivery telephone data with prefix and number

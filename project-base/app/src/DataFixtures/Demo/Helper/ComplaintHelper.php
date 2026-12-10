@@ -67,7 +67,7 @@ class ComplaintHelper
         $complaintData->deliveryCity = $deliveryAddress?->getCity() ?? $billingAddress->getCity();
         $complaintData->deliveryPostcode = $deliveryAddress?->getPostcode() ?? $billingAddress->getPostcode();
         $complaintData->deliveryCountry = $deliveryAddress?->getCountry() ?? $billingAddress->getCountry();
-        $complaintData->deliveryTelephone = $deliveryAddress?->getTelephoneData();
+        $complaintData->deliveryTelephone = $deliveryAddress?->getTelephoneData() ?? $customerUser->getTelephoneData();
         $complaintData->deliveryCompanyName = $deliveryAddress?->getCompanyName();
 
         $complaintData->preferredResolution = $preferredResolution;

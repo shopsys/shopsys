@@ -22,10 +22,10 @@ ComplaintDecorator:
                 type: "String"
                 description: "Company name for delivery"
             deliveryTelephone:
-                type: "String!"
+                type: "String"
                 description: "Contact telephone number for delivery"
             deliveryTelephoneData:
-                type: "PhoneData!"
+                type: "PhoneData"
                 description: "Structured delivery telephone data with prefix and number"
             deliveryStreet:
                 type: "String!"

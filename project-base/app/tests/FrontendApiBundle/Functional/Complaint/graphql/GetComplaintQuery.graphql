@@ -10,6 +10,9 @@ query GetComplaintQuery ($complaintNumber: String!) {
         deliveryLastName
         deliveryCompanyName
         deliveryTelephone
+        deliveryTelephoneData {
+            number
+        }
         deliveryStreet
         deliveryCity
         deliveryPostcode
