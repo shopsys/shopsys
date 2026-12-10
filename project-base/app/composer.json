@@ -37,6 +37,7 @@
         "ext-pg_query": "*",
         "ext-redis": "*",
         "ext-xml": "*",
+        "composer-plugin-api": "^2.11",
         "arvenil/ninja-mutex": "^0.6",
         "commerceguys/intl": "^2.0.0",
         "composer/composer": "^2.2.12",

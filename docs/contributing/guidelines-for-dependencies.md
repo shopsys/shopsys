@@ -17,6 +17,7 @@ Please do it in a separate commit with an explanation in the commit message.
 
 New versions of external dependencies are withheld for 7 days after their release before `composer update` or `composer require` installs them.
 The period is set in `config.policy.cooldown` in `composer.json` and needs Composer 2.11 or newer.
+An older Composer would silently ignore the policy, so `composer.json` and `project-base/app/composer.json` require `composer-plugin-api` `^2.11` and such Composer refuses to install the dependencies.
 It limits the exposure to a compromised release, as most malicious versions are detected and removed within hours or days after publication.
 
 - `composer install` is not affected, it always installs the versions from `composer.lock`
