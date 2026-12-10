@@ -498,16 +498,29 @@
     --color-footer-background: var(--color-neutral-50);
     --color-footer-background-accent-less: var(--color-background-accent-less);
     --color-footer-background-order: transparent;
-    --color-footer-bg-dark: var(--color-background-brand-less);
+    --color-footer-bg-dark: var(--color-background-dark);
     --color-footer-foreground: var(--color-text-default);
+    /* light enough for the muted footer links to darken visibly on hover, still 4.5:1 on the footer background */
+    --color-footer-foreground-less: var(--color-neutral-500);
     --color-footer-surface: var(--color-background-default);
     --color-footer-surface-hovered: var(--color-background-more);
     --color-footer-border: var(--color-border-less);
     --color-footer-icon: var(--color-icon-less);
+    /* the icons of the phone and the e-mail in the help row */
+    --color-footer-accent: var(--color-icon-accent);
     --color-footer-link: var(--color-link-default);
     --color-footer-link-hovered: var(--color-link-hovered);
+    --color-footer-error: var(--color-text-error);
     --color-footer-logo: transparent;
     --color-footer-bg-light: var(--color-primary-50);
+    /* the line over the footer, which parts it from the page or the newsletter band */
+    --color-footer-border-top: var(--color-footer-border);
+    /* the newsletter band above the footer and the envelopes drawn on it */
+    --color-footer-newsletter-background: var(--color-primary-50);
+    --color-footer-newsletter-decoration: var(--color-primary-100);
+    --color-footer-newsletter-decoration-strong: var(--color-primary-200);
+    /* the muted text of the band, darker than the one of the footer, because the band is darker than the footer */
+    --color-footer-newsletter-foreground-less: var(--color-neutral-600);
   }
 
 [data-header-theme='light'] {
@@ -522,11 +535,27 @@
     --color-footer-background-accent-less: var(--color-footer-background);
     --color-footer-background-order: var(--color-footer-background);
     --color-footer-foreground: var(--color-text-inverted);
+    --color-footer-foreground-less: var(--color-neutral-300);
     --color-footer-surface: var(--color-neutral-800);
     --color-footer-surface-hovered: var(--color-neutral-700);
-    --color-footer-border: var(--color-neutral-500);
+    --color-footer-border: var(--color-neutral-700);
     --color-footer-icon: var(--color-text-inverted);
+    --color-footer-accent: var(--color-text-inverted);
     --color-footer-link: var(--color-link-inverted-default);
     --color-footer-link-hovered: var(--color-link-inverted-hovered);
+    --color-footer-error: var(--color-text-error-inverted);
     --color-footer-logo: var(--color-base-white);
+    /* the dark footer parts from the page and the band by its color */
+    --color-footer-border-top: transparent;
+    /* the band is one step lighter than the dark footer and its envelopes show the brand color through, so the
+       primary button stays the only saturated color */
+    --color-footer-newsletter-background: var(--color-neutral-800);
+    --color-footer-newsletter-decoration: color-mix(in oklab, var(--color-primary-500) 22%, transparent);
+    --color-footer-newsletter-decoration-strong: color-mix(in oklab, var(--color-primary-500) 38%, transparent);
+    --color-footer-newsletter-foreground-less: var(--color-neutral-300);
+}
+
+/* the muted text keeps 4.5:1 on the band in both footer themes */
+[data-footer-newsletter] {
+    --color-footer-foreground-less: var(--color-footer-newsletter-foreground-less);
 }

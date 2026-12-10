@@ -574,6 +574,9 @@ msgstr "Care and maintenance"
 msgid "Care and maintenance | Demo shop"
 msgstr "Care and maintenance | Demo shop"
 
+msgid "Careers"
+msgstr ""
+
 msgid "Cart"
 msgstr ""
 
@@ -664,7 +667,7 @@ msgstr ""
 msgid "Compare dimensions, controls, connectivity, energy consumption, and warranty conditions before making the final choice."
 msgstr "Compare dimensions, controls, connectivity, energy consumption, and warranty conditions before making the final choice."
 
-msgid "Complaint"
+msgid "Complaints"
 msgstr ""
 
 msgid "Computer accessories"
@@ -695,9 +698,6 @@ msgid "Contact us"
 msgstr ""
 
 msgid "Cookie consent"
-msgstr ""
-
-msgid "Cooperation"
 msgstr ""
 
 msgid "Coupon valued to 100 Czech crowns."
@@ -825,9 +825,6 @@ msgstr "Demo shop presentation"
 
 msgid "Demo stores provide personal collection, product advice, and selected customer-care services."
 msgstr "Demo stores provide personal collection, product advice, and selected customer-care services."
-
-msgid "Department stores services"
-msgstr ""
 
 msgid "Desktop computers"
 msgstr "Desktop computers"
@@ -1006,6 +1003,9 @@ msgstr ""
 msgid "Extension rod plastic TM-4610"
 msgstr ""
 
+msgid "FAQ"
+msgstr ""
+
 msgid "Family entertainment"
 msgstr "Family entertainment"
 
@@ -1060,13 +1060,7 @@ msgstr ""
 msgid "Food is any substance consumed to provide nutritional support for the body. It is usually of plant or animal origin, and contains essential nutrients, such as fats, proteins, vitamins, or minerals. The substance is ingested by an organism and assimilated by the organism's cells to provide energy, maintain life, or stimulate growth."
 msgstr ""
 
-msgid "For press"
-msgstr ""
-
 msgid "Forgotten password"
-msgstr ""
-
-msgid "Frequently Asked Questions FAQ"
 msgstr ""
 
 msgid "From a cosy film night to capturing a weekend away, the right technology makes everyday moments more enjoyable. Explore our selection of televisions and accessories for your next story."
@@ -1136,9 +1130,6 @@ msgid "GoPay - Payment By Card"
 msgstr ""
 
 msgid "GoPay - Quick Bank Account Transfer"
-msgstr ""
-
-msgid "Goods care"
 msgstr ""
 
 msgid "Growing"
@@ -1291,9 +1282,6 @@ msgstr "Inkjet printers"
 msgid "Innovative Technology"
 msgstr ""
 
-msgid "Installment plan"
-msgstr ""
-
 msgid "Interface"
 msgstr ""
 
@@ -1307,9 +1295,6 @@ msgid "Items on sale"
 msgstr ""
 
 msgid "JURA Impressa J9 TFT Carbon"
-msgstr ""
-
-msgid "Job at Shopsys"
 msgstr ""
 
 msgid "Join our team"
@@ -1687,6 +1672,9 @@ msgstr "Our electronics include devices used for entertainment (flat screen TVs,
 msgid "Our sample stores combine personal collection with practical assistance before and after purchase."
 msgstr "Our sample stores combine personal collection with practical assistance before and after purchase."
 
+msgid "Our stores"
+msgstr ""
+
 msgid "Outdoor toys"
 msgstr "Outdoor toys"
 
@@ -1723,7 +1711,13 @@ msgstr "Pantry staples"
 msgid "Parallel port"
 msgstr ""
 
+msgid "Partnerships"
+msgstr ""
+
 msgid "Pay by bank transfer {qr_code}"
+msgstr ""
+
+msgid "Pay in instalments"
 msgstr ""
 
 msgid "Pay later"
@@ -1799,6 +1793,9 @@ msgid "Premium Performance"
 msgstr ""
 
 msgid "PremiumCord micro USB, A-B, 1m"
+msgstr ""
+
+msgid "Press"
 msgstr ""
 
 msgid "Pressure"
@@ -1951,6 +1948,9 @@ msgstr ""
 msgid "Return the product complete, safely packed, and with its accessories. This demonstration text is not a substitute for the legally required instructions of a real merchant."
 msgstr "Return the product complete, safely packed, and with its accessories. This demonstration text is not a substitute for the legally required instructions of a real merchant."
 
+msgid "Returns"
+msgstr ""
+
 msgid "Right-handed"
 msgstr ""
 
@@ -2046,6 +2046,9 @@ msgstr "Set priorities before comparing models"
 
 msgid "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
 msgstr "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
+
+msgid "Shipping and payment"
+msgstr ""
 
 msgid "Shopsys Platform"
 msgstr "Shopsys Platform"
@@ -2151,6 +2154,12 @@ msgstr ""
 
 msgid "Start with your everyday needs"
 msgstr "Start with your everyday needs"
+
+msgid "Store services"
+msgstr ""
+
+msgid "Store terms"
+msgstr ""
 
 msgid "Stores"
 msgstr ""
@@ -2293,10 +2302,7 @@ msgstr "Televisions and displays"
 msgid "Televisions and displays | Demo shop"
 msgstr "Televisions and displays | Demo shop"
 
-msgid "Terms and conditions of department stores"
-msgstr ""
-
-msgid "Terms and conditions of eshop"
+msgid "Terms and conditions"
 msgstr ""
 
 msgid "Thank you for the feedback. We have passed your note about the remote control to the manufacturer."
@@ -2485,9 +2491,6 @@ msgstr ""
 msgid "Toys"
 msgstr ""
 
-msgid "Transport and payment"
-msgstr ""
-
 msgid "Tube type: Universal. Diameter: 32mm."
 msgstr ""
 
@@ -2635,9 +2638,6 @@ msgstr "What to include in your request"
 msgid "What you should know"
 msgstr "What you should know"
 
-msgid "Where to find us"
-msgstr ""
-
 msgid "Who will benefit most"
 msgstr "Who will benefit most"
 
@@ -2657,9 +2657,6 @@ msgid "Wired"
 msgstr ""
 
 msgid "Wishlist"
-msgstr ""
-
-msgid "Withdrawal from contract"
 msgstr ""
 
 msgid "Withdrawn"

@@ -1,12 +1,18 @@
 import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
-import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { AnimatePresence } from 'framer-motion';
 import { TypeSimpleNotBlogArticleFragment } from 'graphql/requests/articlesInterface/articles/fragments/SimpleNotBlogArticleFragment.generated';
 import { useState } from 'react';
 import { createAriaParameter } from 'utils/accessibility/createAriaParameter';
 import { twMergeCustom } from 'utils/twMerge';
+import {
+    FOOTER_ACCORDION_CLASS_NAME,
+    FOOTER_ACCORDION_TITLE_CLASS_NAME,
+    FOOTER_COLUMN_CLASS_NAME,
+    FOOTER_COLUMN_LINK_CLASS_NAME,
+    FOOTER_COLUMN_TITLE_CLASS_NAME,
+} from './footerUtils';
 
 type FooterMenuItemProps = {
     title: string;
@@ -24,10 +30,10 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
     return (
         <>
             {/* Desktop layout */}
-            <div className="hidden lg:flex lg:flex-1 lg:flex-col lg:gap-6">
-                <FooterMenuItemTitle title={title} />
+            <div className={FOOTER_COLUMN_CLASS_NAME}>
+                <span className={FOOTER_COLUMN_TITLE_CLASS_NAME}>{title}</span>
 
-                <ul className="space-y-2 lg:space-y-4">
+                <ul className="flex flex-col gap-2.5">
                     {items.map((item) => (
                         <li key={item.uuid}>
                             <FooterMenuItemLink item={item} />
@@ -37,7 +43,7 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
             </div>
 
             {/* Mobile accordion layout */}
-            <div className="rounded-card bg-footer-surface px-5 py-4 lg:hidden">
+            <div className={FOOTER_ACCORDION_CLASS_NAME}>
                 <button
                     aria-controls={contentId}
                     aria-expanded={isExpanded}
@@ -46,7 +52,7 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
                     type="button"
                     onClick={toggleExpanded}
                 >
-                    <FooterMenuItemTitle title={title} />
+                    <span className={FOOTER_ACCORDION_TITLE_CLASS_NAME}>{title}</span>
 
                     <ArrowIcon
                         className={twMergeCustom(
@@ -60,7 +66,7 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
                     <AnimatePresence initial={false}>
                         {isExpanded && (
                             <AnimateCollapseDiv className="block!" keyName={`footer-menu-${title}`}>
-                                <ul className="space-y-5 pt-5">
+                                <ul className="space-y-4 pt-4">
                                     {items.map((item) => (
                                         <li key={item.uuid}>
                                             <FooterMenuItemLink item={item} />
@@ -76,10 +82,6 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
     );
 };
 
-const FooterMenuItemTitle: FC<{ title: string }> = ({ title }) => {
-    return <span className="font-semibold text-xs uppercase tracking-wider">{title}</span>;
-};
-
 const FooterMenuItemLink: FC<{ item: TypeSimpleNotBlogArticleFragment }> = ({ item }) => {
     // ArticleLink can point to any URL (product, category, external site, ...), so it must not be
     // routed as an article detail page and has to go through the friendly URL resolution instead
@@ -87,10 +89,7 @@ const FooterMenuItemLink: FC<{ item: TypeSimpleNotBlogArticleFragment }> = ({ it
 
     return (
         <ExtendedNextLink
-            className={twMergeCustom(
-                getLinkClassName({ variant: 'navigation' }),
-                'block text-footer-foreground text-sm hover:text-footer-foreground active:text-footer-foreground',
-            )}
+            className={FOOTER_COLUMN_LINK_CLASS_NAME}
             href={isArticleSite ? item.slug : item.url}
             rel={item.external ? 'nofollow noreferrer noopener' : undefined}
             skeletonType={isArticleSite ? 'article' : undefined}

@@ -215,15 +215,12 @@
     "Toggle promo code": "Toggle promo code",
     "Toggle statistics consent": "Toggle statistics consent",
     "Unit price with VAT: {{ price }}.": "Unit price with VAT: {{ price }}.",
-    "Update your consent. Go to user consent update page": "Update your consent. Go to user consent update page",
     "User account information": "User account information",
     "User account navigation": "User account navigation",
     "User tools navigation": "User tools navigation",
     "View {{file}}": "View {{file}}",
     "View complaint images in gallery": "View complaint images in gallery",
     "View review photos in gallery": "View review photos in gallery",
-    "Visit Shopsys.com": "Visit Shopsys.com",
     "Write a review for product {{ productName }}": "Write a review for product {{ productName }}",
-    "Write to us at {{ email }}. {{ emailSubtitle }}": "Write to us at {{ email }}. {{ emailSubtitle }}",
     "You are on {{pageTitle}} page": "You are on {{pageTitle}} page"
 }

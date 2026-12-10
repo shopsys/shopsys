@@ -1,8 +1,6 @@
 import { SkeletonModuleCartInHeader } from 'components/Blocks/Skeleton/SkeletonModuleCartInHeader';
 import { SearchInput } from 'components/Forms/TextInput/SearchInput';
-import { FooterCopyright } from 'components/Layout/Footer/FooterCopyright';
-import { FooterExtras } from 'components/Layout/Footer/FooterExtras';
-import { FooterMenu } from 'components/Layout/Footer/FooterMenu';
+import { Footer } from 'components/Layout/Footer/Footer';
 import { useFooterArticles } from 'components/Layout/Footer/footerUtils';
 import { Logo } from 'components/Layout/Header/Logo/Logo';
 import { MenuIconicPlaceholder } from 'components/Layout/Header/MenuIconic/MenuIconicPlaceholder';
@@ -94,11 +92,7 @@ export const StyleguideHeaderFooterThemes: FC = () => {
                         className="overflow-hidden rounded-card border border-border-less bg-footer-background text-footer-foreground"
                         data-footer-theme={theme}
                     >
-                        <FooterMenu footerArticles={footerArticles} />
-
-                        <FooterExtras />
-
-                        <FooterCopyright theme={theme} />
+                        <Footer footerArticles={footerArticles} theme={theme} />
                     </div>
                 </StyleguideSubSection>
             ))}
