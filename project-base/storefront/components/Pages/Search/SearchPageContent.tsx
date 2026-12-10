@@ -1,4 +1,5 @@
-import { InfoIcon } from 'components/Basic/Icon/InfoIcon';
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { DeferredLastVisitedProducts } from 'components/Blocks/Product/LastVisitedProducts/DeferredLastVisitedProducts';
 import { SkeletonPageSearch } from 'components/Blocks/Skeleton/SkeletonPageSearch';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
@@ -36,10 +37,13 @@ export const SearchPageContent: FC<SearchPageContentProps> = ({ searchData, isSe
             </Webline>
 
             {!searchString && (
-                <div className="my-28 flex items-center justify-center">
-                    <InfoIcon className="mr-4 w-8" />
-                    <div className="h3">{t('There are no results as you have searched with an empty query...')}</div>
-                </div>
+                <Webline>
+                    <EmptyState
+                        description={t('Search for products, categories, brands and articles.')}
+                        icon={SearchIcon}
+                        title={t('Write what you are looking for')}
+                    />
+                </Webline>
             )}
 
             {!!searchData && !isSearchPageFetching && searchString && <SearchContent searchResults={searchData} />}
