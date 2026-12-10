@@ -13,6 +13,7 @@ import { StyleguideColors } from './StyleguideColors';
 import { StyleguideDrawer } from './StyleguideDrawer';
 import { StyleguideDropzone } from './StyleguideDropzone';
 import { StyleguideCode, StyleguideSection } from './StyleguideElements';
+import { StyleguideEmptyStates } from './StyleguideEmptyStates';
 import { StyleguideForms } from './StyleguideForms';
 import { StyleguideHeaderFooterThemes } from './StyleguideHeaderFooterThemes';
 import { StyleguideIconButtons } from './StyleguideIconButtons';
@@ -250,6 +251,13 @@ const getStyleguideSections = (
         title: 'Loading states',
         description: 'Loaders for running actions and skeletons for content that is loading.',
         content: <StyleguideLoading />,
+    },
+    {
+        id: 'empty-states',
+        group: 'Feedback and overlays',
+        title: 'Empty states',
+        description: 'A list or an area of a page that has nothing to show yet.',
+        content: <StyleguideEmptyStates />,
     },
     {
         id: 'status-badges',

@@ -1,3 +1,5 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { DeliveryAddressIcon } from 'components/Basic/Icon/DeliveryAddressIcon';
 import { AddAddressAction } from 'components/Blocks/AddressList/Actions/AddAddressAction';
 import { AddressList } from 'components/Blocks/AddressList/AddressList';
 import { FormBlockWrapper, FormHeading } from 'components/Forms/Form/Form';
@@ -29,7 +31,13 @@ export const DeliveryAddress: FC<DeliveryAddressProps> = ({ defaultDeliveryAddre
                     deliveryAddresses={deliveryAddresses}
                 />
             ) : (
-                <p className="w-full">{t('You have no saved delivery addresses')}</p>
+                <EmptyState
+                    className="w-full"
+                    description={t('Save an address to choose it quickly when you order.')}
+                    icon={DeliveryAddressIcon}
+                    size="compact"
+                    title={t('You have no saved delivery addresses')}
+                />
             )}
         </FormBlockWrapper>
     );
