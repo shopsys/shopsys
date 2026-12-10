@@ -166,6 +166,8 @@ export enum TIDs {
     reset_transport_button = 'reset_transport_button',
     reset_payment_button = 'reset_payment_button',
     contact_information_form = 'contact_information_form',
+    contact_information_selected_delivery_address = 'contact_information_selected_delivery_address',
+    contact_information_change_delivery_address_button = 'contact_information_change_delivery_address_button',
     transport_and_payment_list_item_image = 'transport_and_payment_list_item_image',
     transport_and_payment_price = 'transport_and_payment_price',
     expected_delivery_date_message = 'expected_delivery_date_message',
@@ -243,7 +245,7 @@ export enum TIDs {
     contact_form_success = 'contact_form_success',
 
     // Delivery Address
-    blocks_addresslist_addresscard_ = 'blocks_addresslist_addresscard_',
+    blocks_addresslist_item_ = 'blocks_addresslist_item_',
     blocks_addresslist = 'blocks_addresslist',
     blocks_addresslist_add_address_button = 'blocks_addresslist_add_address_button',
     delivery_address_form_submit_button = 'delivery_address_form_submit_button',

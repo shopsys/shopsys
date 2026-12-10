@@ -15,7 +15,8 @@ import {
     checkOrderConfirmationStatusText,
     checkOrderDetailFromOrderPage,
     checkOrderDetailFromOrderPageWithComplaintButton,
-    selectDeliveryAddressCard,
+    selectSavedDeliveryAddress,
+    openDeliveryAddressSelection,
     checkSelectedDeliveryAddress,
     clickAddNewAddressButton,
     fillAndSaveNewDeliveryAddressInPopup,
@@ -154,9 +155,9 @@ describe('Delivery Address In Order Tests (Logged-in User)', { retries: { runMod
             blackout: [{ tid: TIDs.order_summary_cart_item_image }, { tid: TIDs.footer_copyright }],
         });
 
+        openDeliveryAddressSelection();
         clickAddNewAddressButton();
         fillAndSaveNewDeliveryAddressInPopup(staticData.deliveryAddress2);
-        selectDeliveryAddressCard(staticData.deliveryAddress2);
         checkSelectedDeliveryAddress(staticData.deliveryAddress2);
         cy.reloadAndWaitForStableAndInteractiveDOM();
         checkSelectedDeliveryAddress(staticData.deliveryAddress2);
@@ -186,15 +187,15 @@ describe('Delivery Address In Order Tests (Logged-in User)', { retries: { runMod
         loseFocus();
         checkSelectedDeliveryAddress(staticData.deliveryAddress);
 
+        openDeliveryAddressSelection();
         clickAddNewAddressButton();
         fillAndSaveNewDeliveryAddressInPopup(staticData.deliveryAddress2);
-        selectDeliveryAddressCard(staticData.deliveryAddress2);
         checkSelectedDeliveryAddress(staticData.deliveryAddress2);
 
-        selectDeliveryAddressCard(staticData.deliveryAddress);
+        selectSavedDeliveryAddress(staticData.deliveryAddress);
         checkSelectedDeliveryAddress(staticData.deliveryAddress);
         loseFocus();
-        selectDeliveryAddressCard(staticData.deliveryAddress2);
+        selectSavedDeliveryAddress(staticData.deliveryAddress2);
         checkSelectedDeliveryAddress(staticData.deliveryAddress2);
         loseFocus();
         takeSnapshotAndCompare(

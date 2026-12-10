@@ -51,6 +51,7 @@ import { MinusIcon } from 'components/Basic/Icon/MinusIcon';
 import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { PackageDeliveredIcon } from 'components/Basic/Icon/PackageDeliveredIcon';
 import { PackageUnavailableIcon } from 'components/Basic/Icon/PackageUnavailableIcon';
+import { PencilIcon } from 'components/Basic/Icon/PencilIcon';
 import { PhoneIcon } from 'components/Basic/Icon/PhoneIcon';
 import { PlayIcon } from 'components/Basic/Icon/PlayIcon';
 import { PlusIcon } from 'components/Basic/Icon/PlusIcon';
@@ -274,6 +275,10 @@ export const StyleguideIcons = () => (
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <PackageUnavailableIcon className="size-8" />
             <code className="text-center text-xs break-all">PackageUnavailableIcon</code>
+        </div>
+        <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
+            <PencilIcon className="size-8" />
+            <code className="text-center text-xs break-all">PencilIcon</code>
         </div>
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <PhoneIcon className="size-8" />

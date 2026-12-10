@@ -7,6 +7,7 @@ import { Form, FormBlockWrapper, FormContentWrapper, FormHeading } from 'compone
 import { FormColumn } from 'components/Forms/Lib/FormColumn';
 import { FormLine } from 'components/Forms/Lib/FormLine';
 import { FormLineError } from 'components/Forms/Lib/FormLineError';
+import { FIELD_BOX_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
 import { PhoneNumberInputControlled } from 'components/Forms/PhonePrefixSelect/PhoneNumberInputControlled';
 import { CountrySelectControlled } from 'components/Forms/Select/CountrySelectControlled';
 import { Select } from 'components/Forms/Select/Select';
@@ -27,6 +28,7 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { Controller, FormProvider, SubmitHandler, useWatch } from 'react-hook-form';
 import { useSessionStore } from 'store/useSessionStore';
+import { DeliveryAddressType } from 'types/customer';
 import { ComplaintFormType } from 'types/form';
 import { isResolutionMoneyReturn } from 'utils/complaints/isResolutionMoneyReturn';
 import { useComplaintResolutionsAsSelectOptions } from 'utils/complaints/useComplaintResolutionsAsSelectOptions';
@@ -88,8 +90,8 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
     const isNewDeliveryAddressSelected = deliveryAddressUuid === '';
     const isMoneyBackResolutionSelected = isResolutionMoneyReturn(preferredResolution);
 
-    const handleChangeDeliveryAddressForComplaint = (value: string) => {
-        setValue(formMeta.fields.deliveryAddressUuid.name, value);
+    const handleChangeDeliveryAddressForComplaint = (deliveryAddress: DeliveryAddressType) => {
+        setValue(formMeta.fields.deliveryAddressUuid.name, deliveryAddress.uuid);
         setShowNewAddressForm(false);
     };
 
@@ -342,11 +344,11 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                             {user && user.deliveryAddresses.length > 0 && !showNewAddressForm && (
                                 <>
                                     <AddressList
-                                        hideAddAddressAction
+                                        className={FIELD_BOX_CLASS_NAME}
                                         defaultDeliveryAddress={user.defaultDeliveryAddress}
                                         deliveryAddresses={user.deliveryAddresses}
-                                        orderSelectAddressHandler={handleChangeDeliveryAddressForComplaint}
-                                        orderSelectedAddress={deliveryAddressUuid ?? undefined}
+                                        selectedAddressUuid={deliveryAddressUuid ?? undefined}
+                                        onSelectAddress={handleChangeDeliveryAddressForComplaint}
                                     />
 
                                     <Button

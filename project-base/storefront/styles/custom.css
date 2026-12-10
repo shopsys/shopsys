@@ -46,10 +46,20 @@
     }
 }
 
+/* A value changed elsewhere (e.g. in a popup) gets the info highlight, which holds while the popup closes and then fades
+ * out, so the eye finds it; only the colour changes, so it runs without `motion-safe:` too. */
+@keyframes highlightFade {
+    0%,
+    30% {
+        background-color: var(--color-status-badge-bg-info);
+    }
+}
+
 @theme {
     --animate-icon-pop: iconPop 300ms ease-out;
     --animate-fade-in: fadeIn 200ms ease-out;
     --animate-dropdown-in: dropdownIn 150ms ease-out;
+    --animate-highlight-fade: highlightFade 2s ease-out;
     --text-zero: [0, 0];
     --keyframes-fadeIn: fadeIn 0.2s ease-in-out;
     --animation-fadeIn: fadeIn 0.2s ease-in-out;

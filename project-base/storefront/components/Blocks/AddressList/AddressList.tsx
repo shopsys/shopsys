@@ -2,23 +2,31 @@ import { TIDs } from 'cypress/tids';
 import { useSetDefaultDeliveryAddressMutation } from 'graphql/requests/customer/mutations/SetDefaultDeliveryAddressMutation.generated';
 import { useEffect } from 'react';
 import { DeliveryAddressType } from 'types/customer';
-import { AddAddressAction } from './Actions/AddAddressAction';
-import { AddressCard } from './AddressCard';
+import { twMergeCustom } from 'utils/twMerge';
+import { AddressListItem } from './AddressListItem';
 
 type AddressListProps = {
     defaultDeliveryAddress: DeliveryAddressType | undefined;
     deliveryAddresses: DeliveryAddressType[];
-    orderSelectAddressHandler?: (addressUuid: string) => void;
-    orderSelectedAddress?: string;
-    hideAddAddressAction?: boolean;
+    /**
+     * Makes every address a choice that calls this when clicked; the actions that manage the addresses
+     * (set as default, edit, delete) are then left out
+     */
+    onSelectAddress?: (address: DeliveryAddressType) => void;
+    selectedAddressUuid?: string;
+    /**
+     * Offers the edit action next to each choice; a list inside a popup leaves it out, as the edit popup would replace it
+     */
+    withEditAction?: boolean;
 };
 
 export const AddressList: FC<AddressListProps> = ({
     defaultDeliveryAddress,
     deliveryAddresses,
-    orderSelectAddressHandler,
-    orderSelectedAddress,
-    hideAddAddressAction = false,
+    onSelectAddress,
+    selectedAddressUuid,
+    withEditAction = false,
+    className,
 }) => {
     const [, setDefaultDeliveryAddress] = useSetDefaultDeliveryAddressMutation();
 
@@ -28,24 +36,26 @@ export const AddressList: FC<AddressListProps> = ({
         }
     }, [defaultDeliveryAddress, deliveryAddresses, setDefaultDeliveryAddress]);
 
-    return (
-        <div className="flex flex-col gap-5">
-            {deliveryAddresses.length > 0 && (
-                <div className="grid w-full vl:grid-cols-2 gap-4" data-tid={TIDs.blocks_addresslist}>
-                    {deliveryAddresses.map((address) => (
-                        <AddressCard
-                            key={address.uuid}
-                            address={address}
-                            defaultDeliveryAddress={defaultDeliveryAddress}
-                            hideActions={hideAddAddressAction}
-                            orderSelectAddressHandler={orderSelectAddressHandler}
-                            orderSelectedAddress={orderSelectedAddress === address.uuid}
-                        />
-                    ))}
-                </div>
-            )}
+    if (deliveryAddresses.length === 0) {
+        return null;
+    }
 
-            {!hideAddAddressAction && <AddAddressAction />}
-        </div>
+    return (
+        // the list sits in a box bordered like a field (FIELD_BOX_CLASS_NAME), whose rows are its addresses
+        <ul
+            className={twMergeCustom('flex flex-col divide-y divide-border-less', className)}
+            data-tid={TIDs.blocks_addresslist}
+        >
+            {deliveryAddresses.map((address) => (
+                <AddressListItem
+                    key={address.uuid}
+                    address={address}
+                    defaultDeliveryAddress={defaultDeliveryAddress}
+                    isSelected={address.uuid === selectedAddressUuid}
+                    withEditAction={withEditAction}
+                    onSelectAddress={onSelectAddress}
+                />
+            ))}
+        </ul>
     );
 };
