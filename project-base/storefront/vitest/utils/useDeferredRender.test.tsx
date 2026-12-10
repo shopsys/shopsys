@@ -26,19 +26,19 @@ describe('deferred render readiness', () => {
 
     test('stays pending until every deferred wave has committed', async () => {
         const footer = renderHook(() => useDeferredRender('footer'));
-        const newsletter = renderHook(() => useDeferredRender('newsletter'));
+        const userConsent = renderHook(() => useDeferredRender('user_consent'));
         expect(document.body).toHaveAttribute('data-deferred-render-pending', '2');
         await act(() => vi.advanceTimersByTimeAsync(300));
         expect(footer.result.current).toBe(true);
-        expect(newsletter.result.current).toBe(false);
+        expect(userConsent.result.current).toBe(false);
         expect(document.body).toHaveAttribute('data-deferred-render-pending', '1');
         await act(() => vi.advanceTimersByTimeAsync(600));
-        expect(newsletter.result.current).toBe(true);
+        expect(userConsent.result.current).toBe(true);
         expect(document.body).not.toHaveAttribute('data-deferred-render-pending');
     });
 
     test('cancels pending work on unmount, including Strict Mode effect replay', () => {
-        const { result, unmount } = renderHook(() => useDeferredRender('newsletter'), { wrapper: StrictMode });
+        const { result, unmount } = renderHook(() => useDeferredRender('user_consent'), { wrapper: StrictMode });
         expect(result.current).toBe(false);
         expect(document.body).toHaveAttribute('data-deferred-render-pending', '1');
         unmount();
@@ -58,7 +58,7 @@ describe('deferred render readiness', () => {
 
     test('keeps the product page final wave pending for its full delay', async () => {
         state.pathname = FriendlyPagesDestinations.product;
-        const { result } = renderHook(() => useDeferredRender('newsletter'));
+        const { result } = renderHook(() => useDeferredRender('user_consent'));
         await act(() => vi.advanceTimersByTimeAsync(900));
         expect(result.current).toBe(false);
         expect(document.body).toHaveAttribute('data-deferred-render-pending', '1');

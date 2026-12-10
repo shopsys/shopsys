@@ -48,3 +48,6 @@ export const DEFAULT_ORDERED_ITEMS_FILTER = {
 };
 
 export const DRAWER_WIDTH_CLASS_NAME = 'w-[calc(100vw-2.5rem)] min-w-0 max-w-100';
+
+// an e-shop that does not send a newsletter turns it off, and the footer then has no newsletter band above it
+export const IS_FOOTER_NEWSLETTER_ENABLED = true;
