@@ -192,7 +192,23 @@
             "cooldown": {
                 "period": "7 days",
                 "ignore": {
-                    "shopsys/*": "Our own packages, projects need to install new releases right after they are tagged"
+                    "shopsys/*": "Our own packages, projects need to install new releases right after they are tagged",
+                    "composer/composer": {
+                        "constraint": "2.11.4",
+                        "reason": "security release fixing PKSA-t92s-1vck-jm9n, removable after 2026-12-16"
+                    },
+                    "guzzlehttp/guzzle": {
+                        "constraint": "7.17.4",
+                        "reason": "security release fixing PKSA-3vmw-783p-b41f, removable after 2026-12-14"
+                    },
+                    "guzzlehttp/psr7": {
+                        "constraint": "2.13.7",
+                        "reason": "required by guzzlehttp/guzzle 7.17.4 fixing PKSA-3vmw-783p-b41f, removable after 2026-12-12"
+                    },
+                    "spomky-labs/otphp": {
+                        "constraint": "11.5.2",
+                        "reason": "security release fixing PKSA-17pz-5sr9-gx5v, removable after 2026-12-12"
+                    }
                 }
             }
         }
