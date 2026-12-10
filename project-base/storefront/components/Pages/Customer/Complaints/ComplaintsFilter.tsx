@@ -86,7 +86,7 @@ export const ComplaintsFilter: FC<ComplaintsFilterProps> = ({ complaintStatusCou
 
     const clearFilters = () => {
         setValues(emptyComplaintsFilterFormValues);
-        pushFilterValues(router, emptyComplaintsFilterFormValues, true);
+        clearComplaintListFilters(router);
     };
 
     return (
@@ -146,6 +146,13 @@ const getComplaintsFilterFormValuesFromUrlQuery = (query: UrlQueries): Complaint
     createdAfter: getStringFromUrlQuery(query[COMPLAINT_CREATED_AFTER_QUERY_PARAMETER_NAME]),
     createdBefore: getStringFromUrlQuery(query[COMPLAINT_CREATED_BEFORE_QUERY_PARAMETER_NAME]),
 });
+
+/**
+ * Removes the search, the dates and the status from the URL, so the complaint list shows all complaints again.
+ */
+export const clearComplaintListFilters = (router: ReturnType<typeof useRouter>) => {
+    pushFilterValues(router, emptyComplaintsFilterFormValues, true);
+};
 
 const pushFilterValues = (
     router: ReturnType<typeof useRouter>,

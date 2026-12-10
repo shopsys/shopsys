@@ -1,4 +1,7 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
+import { FilteredProductsEmptyState } from 'components/Blocks/Product/FilteredProductsEmptyState/FilteredProductsEmptyState';
 import { ProductsList } from 'components/Blocks/Product/ProductsList/ProductsList';
 import { productListTwClass } from 'components/Blocks/Product/ProductsList/productsListConstants';
 import { SkeletonModuleProductListItem } from 'components/Blocks/Skeleton/SkeletonModuleProductListItem';
@@ -7,7 +10,6 @@ import { TypeSearchResultsConnectionFragment } from 'graphql/requests/search/fra
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { useGtmPaginatedProductListViewEvent } from 'gtm/utils/pageReadyEvents/productList/useGtmPaginatedProductListViewEvent';
-import Trans from 'next-translate/Trans';
 import { createEmptyArray } from 'utils/arrays/createEmptyArray';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getMappedProducts } from 'utils/mappers/products';
@@ -54,23 +56,14 @@ export const SearchProductsContent: FC<SearchProductsContentProps> = ({
                         />
                     )}
 
-                    {!isWithProductsShown && !noProductsFound && (
-                        <div className="p-12 text-center">
-                            <div className="mb-5">
-                                <strong>{t('No results match the filter')}</strong>
-                            </div>
-                            <div>
-                                <Trans components={{ 0: <br /> }} i18nKey="ProductsNoResults" />
-                            </div>
-                        </div>
-                    )}
+                    {!isWithProductsShown && !noProductsFound && <FilteredProductsEmptyState />}
 
                     {noProductsFound && (
-                        <div className="p-12 text-center">
-                            <div className="mb-5">
-                                <strong>{t('No products matched your search')}</strong>
-                            </div>
-                        </div>
+                        <EmptyState
+                            description={t('Check the spelling or try a more general word.')}
+                            icon={SearchIcon}
+                            title={t('No products matched your search')}
+                        />
                     )}
                 </>
             )}

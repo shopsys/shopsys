@@ -1,3 +1,6 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
+import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { Cell, CellHead, CellMinor, Row, Table } from 'components/Basic/Table/Table';
 import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
@@ -232,7 +235,7 @@ export const PersonalDataDetailContent: FC<PersonalDataDetailContentProps> = ({ 
                             })}
                         </div>
                     ) : (
-                        <p>{t('You have no orders')}</p>
+                        <EmptyState icon={OrderIcon} size="compact" title={t('You have no orders')} />
                     )}
                 </div>
 
@@ -313,7 +316,7 @@ export const PersonalDataDetailContent: FC<PersonalDataDetailContentProps> = ({ 
                             ))}
                         </div>
                     ) : (
-                        <p>{t('You have no complaints')}</p>
+                        <EmptyState icon={DocumentIcon} size="compact" title={t('You have no complaints')} />
                     )}
                 </div>
 
