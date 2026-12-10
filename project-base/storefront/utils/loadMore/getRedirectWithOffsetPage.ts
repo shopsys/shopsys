@@ -7,7 +7,7 @@ import { getOffsetPage } from './getOffsetPage';
 export const getRedirectWithOffsetPage = (
     currentPage: number,
     currentLoadMore: number,
-    currentSlug: string,
+    currentPath: string,
     currentQuery: ParsedUrlQuery,
 ): { redirect: Redirect } | undefined => {
     const updatedQueries = getOffsetPage(currentPage, currentLoadMore);
@@ -32,7 +32,7 @@ export const getRedirectWithOffsetPage = (
 
     return {
         redirect: {
-            destination: `${currentSlug}?${searchParams.toString()}`,
+            destination: `${currentPath}?${searchParams.toString()}`,
             permanent: false,
         },
     };

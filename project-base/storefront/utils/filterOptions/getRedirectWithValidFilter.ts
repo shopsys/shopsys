@@ -13,7 +13,7 @@ const parseFilter = (filterUrlQuery: string): unknown => {
 };
 
 export const getRedirectWithValidFilter = (
-    currentSlug: string,
+    currentPath: string,
     currentQuery: ParsedUrlQuery,
 ): { redirect: Redirect } | undefined => {
     const filterUrlQuery = currentQuery[FILTER_QUERY_PARAMETER_NAME];
@@ -43,7 +43,7 @@ export const getRedirectWithValidFilter = (
 
     return {
         redirect: {
-            destination: search ? `${currentSlug}?${search}` : currentSlug,
+            destination: search ? `${currentPath}?${search}` : currentPath,
             permanent: false,
         },
     };
