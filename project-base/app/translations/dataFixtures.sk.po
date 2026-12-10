@@ -697,9 +697,6 @@ msgstr "Konštrukcia"
 msgid "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 msgstr ""
 
-msgid "Contact Shopsys"
-msgstr "Kontaktovať Shopsys"
-
 msgid "Contact us"
 msgstr "Napíšte nám"
 
@@ -1381,9 +1378,6 @@ msgstr "Notebooky"
 msgid "Laser printers"
 msgstr "Laserové tlačiarne"
 
-msgid "Learn about the partner program"
-msgstr "Viac o partnerskom programe"
-
 msgid "Let us help with your story"
 msgstr "Pomôžeme vám s vaším článkom"
 
@@ -1755,9 +1749,6 @@ msgstr "Trvanlivé potraviny"
 
 msgid "Parallel port"
 msgstr "Paralelný port"
-
-msgid "Partner program"
-msgstr "Partnerský program"
 
 msgid "Pay by bank transfer {qr_code}"
 msgstr "Plaťte bankovým prevodom {qr_code}"
@@ -2160,9 +2151,6 @@ msgstr "Niečo na zub"
 
 msgid "Snacks"
 msgstr "Pochutiny"
-
-msgid "Software houses, consultants, and extension authors can join the partner program and deliver projects together with the Shopsys team."
-msgstr "Softvérové firmy, konzultanti a autori rozšírení sa môžu zapojiť do partnerského programu a realizovať projekty spoločne s tímom Shopsys."
 
 msgid "Source code"
 msgstr "Zdrojový kód"

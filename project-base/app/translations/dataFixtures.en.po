@@ -697,9 +697,6 @@ msgstr ""
 msgid "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 msgstr "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 
-msgid "Contact Shopsys"
-msgstr ""
-
 msgid "Contact us"
 msgstr ""
 
@@ -1381,9 +1378,6 @@ msgstr "Laptops"
 msgid "Laser printers"
 msgstr "Laser printers"
 
-msgid "Learn about the partner program"
-msgstr ""
-
 msgid "Let us help with your story"
 msgstr "Let us help with your story"
 
@@ -1754,9 +1748,6 @@ msgid "Pantry staples"
 msgstr "Pantry staples"
 
 msgid "Parallel port"
-msgstr ""
-
-msgid "Partner program"
 msgstr ""
 
 msgid "Pay by bank transfer {qr_code}"
@@ -2160,9 +2151,6 @@ msgstr ""
 
 msgid "Snacks"
 msgstr "Snacks"
-
-msgid "Software houses, consultants, and extension authors can join the partner program and deliver projects together with the Shopsys team."
-msgstr ""
 
 msgid "Source code"
 msgstr ""

@@ -306,10 +306,6 @@ class ArticleDataFixture extends AbstractReferenceFixture
         $communityText = t('Ask questions and share ideas with the team and other developers in GitHub Discussions. Report bugs in GitHub Issues.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
         $discussionsLink = t('GitHub Discussions', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
         $issuesLink = t('GitHub Issues', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
-        $partnersHeading = t('Partner program', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
-        $partnersText = t('Software houses, consultants, and extension authors can join the partner program and deliver projects together with the Shopsys team.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
-        $partnersLink = t('Learn about the partner program', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
-        $contactLink = t('Contact Shopsys', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
 
         return str_replace(['    ', PHP_EOL], '', trim(<<<EOT
             <div class="gjs-text-ckeditor">
@@ -328,12 +324,6 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 <ul>
                     <li><a href="https://github.com/shopsys/shopsys/discussions">{$discussionsLink}</a></li>
                     <li><a href="https://github.com/shopsys/shopsys/issues">{$issuesLink}</a></li>
-                </ul>
-                <h2>{$partnersHeading}</h2>
-                <p>{$partnersText}</p>
-                <ul>
-                    <li><a href="https://www.shopsys.com/partners/">{$partnersLink}</a></li>
-                    <li><a href="https://www.shopsys.com/contact/">{$contactLink}</a></li>
                 </ul>
             </div>
         EOT));
