@@ -11,7 +11,7 @@ export type ButtonBaseProps = {
 
 export type ButtonProps = ButtonBaseProps & ButtonHTMLAttributes<HTMLButtonElement>;
 
-export const Button: FC<ButtonProps> = forwardRef(
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     (
         {
             children,
@@ -24,12 +24,13 @@ export const Button: FC<ButtonProps> = forwardRef(
             type = 'button',
             ...props
         },
-        _,
+        ref,
     ) => {
         return (
             <button
                 data-tid={tid}
                 disabled={disabled}
+                ref={ref}
                 tabIndex={0}
                 type={type}
                 className={twMergeCustom(getButtonClassName(variant, size, hasDisabledLook), className)}

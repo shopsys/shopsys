@@ -1,5 +1,5 @@
 import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
-import { AddressActionButton } from 'components/Blocks/AddressList/AddressActionButton';
+import { IconButton } from 'components/Forms/Button/IconButton';
 import { useDeleteDeliveryAddressMutation } from 'graphql/requests/customer/mutations/DeleteDeliveryAddressMutation.generated';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import dynamic from 'next/dynamic';
@@ -41,19 +41,24 @@ export const DeleteAddressAction: FC<DeleteAddressActionProps> = ({ address }) =
         showSuccessMessage(t('Your delivery address has been deleted'));
     };
 
-    const handleDeleteDeliveryAddress = (e: React.MouseEvent<HTMLButtonElement>) => {
-        e.stopPropagation();
+    const openDeleteDeliveryAddressPopup = () => {
         updatePortalContent(
             <DeleteDeliveryAddressPopup deleteDeliveryAddressHandler={() => deleteItemHandler(address.uuid)} />,
         );
     };
 
     return (
-        <AddressActionButton
+        <IconButton
+            Icon={TrashCanIcon}
+            aria-haspopup="dialog"
             ariaLabel={t('Delete this delivery address', { ns: 'accessibility' })}
-            onClick={handleDeleteDeliveryAddress}
-        >
-            <TrashCanIcon className="size-6" /> {t('Delete address')}
-        </AddressActionButton>
+            iconClassName="size-5"
+            shape="rounded"
+            size="small"
+            title={t('Delete address')}
+            tooltipLabel={t('Delete address')}
+            variant="ghost"
+            onClick={openDeleteDeliveryAddressPopup}
+        />
     );
 };
