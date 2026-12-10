@@ -6,6 +6,16 @@ import { twMergeCustom } from 'utils/twMerge';
 export const FIELD_HEIGHT_CLASS_NAME = 'h-14';
 
 /**
+ * A small field is 48px high and shows its label as the placeholder, for a form of a single field beside its button,
+ * such as the newsletter or a discount code. The button beside it takes the height of the field.
+ */
+export type FieldSize = 'default' | 'small';
+
+export const FIELD_SMALL_HEIGHT_CLASS_NAME = 'h-12';
+
+export const FIELD_SMALL_BUTTON_HEIGHT_CLASS_NAME = 'min-h-12';
+
+/**
  * The floating label of a field is 16px text on a 20px line, and only its transform changes between the states, so
  * the animation never lays out the page. Raised, it stays 8px below the top edge and shrinks to 12px towards its left
  * edge; resting, it moves down to the middle of the field at full size.

@@ -1,4 +1,6 @@
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
+import { FIELD_SMALL_HEIGHT_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
+import { twJoin } from 'tailwind-merge';
 import { FooterNewsletterBand } from './FooterNewsletterBand';
 import { FooterNewsletterForm } from './NewsletterForm/FooterNewsletterForm';
 import { FooterNewsletterAgreement } from './NewsletterForm/FooterNewsletterText';
@@ -15,7 +17,7 @@ export const FooterNewsletter: FC = () => (
 export const FooterNewsletterPlaceholder: FC = () => (
     <FooterNewsletterBand>
         <div className="flex flex-col gap-2.5">
-            <Skeleton className="h-14 w-full rounded-input" />
+            <Skeleton className={twJoin(FIELD_SMALL_HEIGHT_CLASS_NAME, 'w-full rounded-input')} />
             <FooterNewsletterAgreement />
         </div>
     </FooterNewsletterBand>
