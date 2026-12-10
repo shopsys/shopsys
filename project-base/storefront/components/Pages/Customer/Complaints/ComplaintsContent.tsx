@@ -27,11 +27,7 @@ export const ComplaintsContent: FC<ComplaintsContentProps> = ({
 }) => {
     const { t } = useTranslation();
 
-    if (areComplaintsFetching || items === undefined) {
-        return <SkeletonModuleCustomerComplaints />;
-    }
-
-    if (items.length === 0) {
+    if (!areComplaintsFetching && items?.length === 0) {
         const emptyContent = getEmptyContent(t, hasActiveFilters, hasActiveStatus);
 
         return <CustomerEmptyContent title={emptyContent.title} description={emptyContent.description} />;
@@ -39,13 +35,19 @@ export const ComplaintsContent: FC<ComplaintsContentProps> = ({
 
     return (
         <>
-            <VerticalStack gap="sm" data-tid={TIDs.complaints_list}>
-                {items.map((item) => (
-                    <ComplaintItem key={item.uuid} complaintItem={item} />
-                ))}
-            </VerticalStack>
+            {areComplaintsFetching || items === undefined ? (
+                <SkeletonModuleCustomerComplaints />
+            ) : (
+                <VerticalStack gap="sm" data-tid={TIDs.complaints_list}>
+                    {items.map((item) => (
+                        <ComplaintItem key={item.uuid} complaintItem={item} />
+                    ))}
+                </VerticalStack>
+            )}
 
-            <Pagination hasNextPage={hasNextPage} pageSize={DEFAULT_ORDERS_SIZE} totalCount={filteredTotalCount || 0} />
+            {filteredTotalCount !== undefined && (
+                <Pagination hasNextPage={hasNextPage} pageSize={DEFAULT_ORDERS_SIZE} totalCount={filteredTotalCount} />
+            )}
         </>
     );
 };

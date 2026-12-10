@@ -2,7 +2,7 @@ import { Button } from 'components/Forms/Button/Button';
 import { usePaginationContext } from 'components/providers/PaginationProvider';
 import { DEFAULT_PAGE_SIZE } from 'config/constants';
 import { useRouter } from 'next/router';
-import { Fragment, forwardRef, MouseEventHandler } from 'react';
+import { Fragment, forwardRef, MouseEventHandler, useEffect, useRef } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getUrlQueriesWithoutDynamicPageQueries } from 'utils/parsing/getUrlQueriesWithoutDynamicPageQueries';
 import { useCurrentLoadMoreQuery } from 'utils/queryParams/useCurrentLoadMoreQuery';
@@ -29,7 +29,10 @@ export const Pagination: FC<PaginationProps> = ({
     pageSize = DEFAULT_PAGE_SIZE,
     type = 'default',
 }) => {
-    const { paginationScrollTargetRef } = usePaginationContext();
+    const pendingFocus = useRef<{ button: HTMLButtonElement; index: number; page: number; loadMore: number } | null>(
+        null,
+    );
+    const { listRef, paginationScrollTargetRef } = usePaginationContext();
     const router = useRouter();
     const isDesktop = useMediaMin('sm');
     const currentPage = useCurrentPageQuery();
@@ -43,6 +46,32 @@ export const Pagination: FC<PaginationProps> = ({
     useScrollRestoration({
         scrollTargetRef: paginationScrollTargetRef,
         shouldScroll: currentPage > 1,
+    });
+
+    useEffect(() => {
+        const target = pendingFocus.current;
+        if (!target) {
+            return;
+        }
+
+        if (document.activeElement === target.button) {
+            return;
+        }
+
+        if (
+            document.activeElement !== document.body ||
+            currentPage !== target.page ||
+            currentLoadMore !== target.loadMore
+        ) {
+            pendingFocus.current = null;
+            return;
+        }
+
+        const link = listRef.current?.children[target.index]?.querySelector<HTMLElement>('[data-pagination-item-link]');
+        if (link) {
+            pendingFocus.current = null;
+            link.focus();
+        }
     });
 
     if (!paginationButtons || paginationButtons.length === 1) {
@@ -70,7 +99,20 @@ export const Pagination: FC<PaginationProps> = ({
     return (
         <div className="mt-5 flex vl:flex-row flex-col items-center justify-between gap-5">
             {isWithLoadMore && hasNextPage && loadMoreCount > 0 && (
-                <Button variant="secondary" onClick={loadMore}>
+                <Button
+                    variant="secondary"
+                    onClick={(event) => {
+                        if (document.activeElement === event.currentTarget && remainingProducts <= pageSize) {
+                            pendingFocus.current = {
+                                button: event.currentTarget,
+                                index: (currentLoadMore + 1) * pageSize,
+                                page: currentPage,
+                                loadMore: currentLoadMore + 1,
+                            };
+                        }
+                        loadMore();
+                    }}
+                >
                     {t('Load {{ count }} more {{ items }}', { count: loadMoreCount, items: itemsLabel })}
                 </Button>
             )}
@@ -128,10 +170,8 @@ const PaginationButton: FC<PaginationButtonProps> = forwardRef(
             }
         };
 
-        const Tag = isActive ? 'span' : 'a';
-
         return (
-            <Tag
+            <a
                 aria-current={isActive ? 'page' : undefined}
                 aria-label={!isActive ? t('Go to page {{ page }}', { ns: 'accessibility', page: children }) : undefined}
                 href={href}
@@ -146,7 +186,7 @@ const PaginationButton: FC<PaginationButtonProps> = forwardRef(
                 onClick={handleOnClick}
             >
                 {children}
-            </Tag>
+            </a>
         );
     },
 );

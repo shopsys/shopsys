@@ -39,17 +39,17 @@ export const BlogCategoryArticlesWrapper: FC<BlogCategoryArticlesWrapperProps> =
 
     return (
         <div className="scroll-mt-fixed-header" data-tid={TIDs.blog_article_list} ref={paginationScrollTargetRef}>
-            {areBlogCategoryArticlesFetching ? (
-                <div className="flex flex-1 flex-col gap-y-5">
-                    {createEmptyArray(DEFAULT_BLOG_PAGE_SIZE).map((_, index) => (
-                        <SkeletonModuleArticleBlog key={index} />
-                    ))}
-                </div>
-            ) : (
-                articlesContent
-            )}
-
             <PaginationProvider paginationScrollTargetRef={paginationScrollTargetRef}>
+                {areBlogCategoryArticlesFetching ? (
+                    <div className="flex flex-1 flex-col gap-y-5">
+                        {createEmptyArray(DEFAULT_BLOG_PAGE_SIZE).map((_, index) => (
+                            <SkeletonModuleArticleBlog key={index} />
+                        ))}
+                    </div>
+                ) : (
+                    articlesContent
+                )}
+
                 <Pagination
                     isWithLoadMore
                     hasNextPage={hasNextPage}
