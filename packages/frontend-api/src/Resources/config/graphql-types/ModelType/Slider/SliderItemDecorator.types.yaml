@@ -18,6 +18,9 @@ SliderItemDecorator:
             description:
                 type: "String"
                 description: "Slider description"
+            buttonText:
+                type: "String"
+                description: "Custom text for the slider button"
             rgbBackgroundColor:
                 type: "String!"
                 description: "RGB color code for the background of the slider description box"

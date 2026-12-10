@@ -4264,6 +4264,8 @@ export type TypeSettings = {
 
 export type TypeSliderItem = {
   __typename?: 'SliderItem';
+  /** Custom text for the slider button */
+  buttonText: Maybe<Scalars['String']['output']>;
   /** Slider description */
   description: Maybe<Scalars['String']['output']>;
   /** Slider item images */

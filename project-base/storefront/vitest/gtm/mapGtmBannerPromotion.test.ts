@@ -9,6 +9,7 @@ const banner = {
     link: '/christmas-sale/',
     routeName: null,
     description: null,
+    buttonText: null,
     rgbBackgroundColor: '#ffffff',
     opacity: 1,
     webMainImage: { __typename: 'Image', name: 'Desktop banner', url: '/desktop.jpg' },

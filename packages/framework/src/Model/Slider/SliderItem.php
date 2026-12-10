@@ -91,6 +91,13 @@ class SliderItem implements OrderableEntityInterface, DomainSeparatedEntityInter
     protected $description;
 
     /**
+     * @var string|null
+     */
+    #[AsMcpColumn]
+    #[ORM\Column(type: 'text', nullable: true)]
+    protected $buttonText;
+
+    /**
      * @var string
      */
     #[AsMcpColumn]
@@ -143,6 +150,7 @@ class SliderItem implements OrderableEntityInterface, DomainSeparatedEntityInter
         $this->link = $sliderItemData->link;
         $this->hidden = $sliderItemData->hidden;
         $this->description = $sliderItemData->description;
+        $this->buttonText = $sliderItemData->buttonText;
         $this->rgbBackgroundColor = $sliderItemData->rgbBackgroundColor;
         $this->opacity = $sliderItemData->opacity;
         $this->datetimeVisibleFrom = $sliderItemData->datetimeVisibleFrom;
@@ -221,6 +229,14 @@ class SliderItem implements OrderableEntityInterface, DomainSeparatedEntityInter
     public function getDescription()
     {
         return $this->description;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getButtonText()
+    {
+        return $this->buttonText;
     }
 
     /**

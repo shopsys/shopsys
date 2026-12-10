@@ -11759,6 +11759,15 @@ Returns User consent policy article's url
 </thead>
 <tbody>
 <tr>
+<td colspan="2" valign="top"><strong id="slideritem.buttontext">buttonText</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Custom text for the slider button
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="slideritem.description">description</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td>
