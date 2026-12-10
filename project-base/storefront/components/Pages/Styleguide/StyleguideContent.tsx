@@ -9,6 +9,7 @@ import { StyleguideCheckboxes } from './StyleguideCheckboxes';
 import { StyleguideColorRoles } from './StyleguideColorRoles';
 import { StyleguideColors } from './StyleguideColors';
 import { StyleguideCode, StyleguideSection } from './StyleguideElements';
+import { StyleguideEmptyStates } from './StyleguideEmptyStates';
 import { StyleguideForms } from './StyleguideForms';
 import { StyleguideIconButtons } from './StyleguideIconButtons';
 import { StyleguideIcons } from './StyleguideIcons.generated';
@@ -196,6 +197,13 @@ const getStyleguideSections = (
         title: 'Tables',
         description: 'Table cells with alignment and wrapping options, and a key and value table.',
         content: <StyleguideTables />,
+    },
+    {
+        id: 'empty-states',
+        group: 'Feedback and overlays',
+        title: 'Empty states',
+        description: 'A list or an area of a page that has nothing to show yet.',
+        content: <StyleguideEmptyStates />,
     },
     {
         id: 'not-implemented-yet',
