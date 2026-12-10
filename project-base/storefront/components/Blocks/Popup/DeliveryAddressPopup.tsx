@@ -11,6 +11,7 @@ import {
     useDeliveryAddressForm,
     useDeliveryAddressFormMeta,
 } from 'components/Pages/Customer/EditProfile/deliveryAddressFormMeta';
+import { mapDeliveryAddress } from 'connectors/customer/CurrentCustomer';
 import { TIDs } from 'cypress/tids';
 import { useCreateDeliveryAddressMutation } from 'graphql/requests/customer/mutations/CreateDeliveryAddressMutation.generated';
 import { useEditDeliveryAddressMutation } from 'graphql/requests/customer/mutations/EditDeliveryAddressMutation.generated';
@@ -23,16 +24,28 @@ import { useErrorHandler } from 'utils/errors/useErrorHandler';
 import { blurInput } from 'utils/forms/blurInput';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
+import { v4 as uuidV4 } from 'uuid';
 
 type DeliveryAddressPopupProps = {
+    /**
+     * The address to edit; without it the popup creates a new address
+     */
     deliveryAddress?: DeliveryAddressType;
+    /**
+     * Receives the created address, e.g. to select it for the order
+     */
+    onCreate?: (createdDeliveryAddress: DeliveryAddressType) => void;
 };
 
-export const DeliveryAddressPopup: FC<DeliveryAddressPopupProps> = ({ deliveryAddress }) => {
+/**
+ * A failed save keeps the popup open with the errors
+ */
+export const DeliveryAddressPopup: FC<DeliveryAddressPopupProps> = ({ deliveryAddress, onCreate }) => {
     const { t } = useTranslation();
     const [, editDeliveryAddress] = useEditDeliveryAddressMutation();
     const [, createDeliveryAddress] = useCreateDeliveryAddressMutation();
     const closePortalContent = useSessionStore((s) => s.closePortalContent);
+    const clearStoredFocus = useSessionStore((s) => s.clearStoredFocus);
 
     const [formProviderMethods] = useDeliveryAddressForm({
         companyName: deliveryAddress?.companyName ?? '',
@@ -89,37 +102,57 @@ export const DeliveryAddressPopup: FC<DeliveryAddressPopupProps> = ({ deliveryAd
                 },
             });
 
-            closePortalContent();
-
             if (editDeliveryAddressResult.error !== undefined) {
                 handleEditError(editDeliveryAddressResult.error);
                 return;
             }
 
             showSuccessMessage(t('Your delivery address has been edited'));
+            closePortalContent();
 
             return;
         }
 
+        // the API returns all addresses of the customer, so the new address gets its UUID here and is found by it,
+        // even when another window added an address in the meantime
+        const createdDeliveryAddressUuid = uuidV4();
+
         const createDeliveryAddressResult = await createDeliveryAddress({
             input: {
-                uuid: null,
+                uuid: createdDeliveryAddressUuid,
                 ...mutationInput,
             },
         });
-
-        closePortalContent();
 
         if (createDeliveryAddressResult.error !== undefined) {
             handleCreateError(createDeliveryAddressResult.error);
             return;
         }
 
+        const createdDeliveryAddress = createDeliveryAddressResult.data?.CreateDeliveryAddress.find(
+            (savedDeliveryAddress) => savedDeliveryAddress.uuid === createdDeliveryAddressUuid,
+        );
+
         showSuccessMessage(t('Your delivery address has been created'));
+
+        if (createdDeliveryAddress && onCreate) {
+            // the caller focuses the created address, the button that opened the popup leaves with the address list
+            clearStoredFocus();
+            closePortalContent();
+            onCreate(mapDeliveryAddress(createdDeliveryAddress));
+
+            return;
+        }
+
+        closePortalContent();
     };
 
     return (
-        <Popup size="small" contentClassName="-mx-1 overflow-y-auto px-1" title={t('Delivery address')}>
+        <Popup
+            contentClassName="-mx-1 overflow-y-auto px-1"
+            size="small"
+            title={deliveryAddress ? t('Edit delivery address') : t('New delivery address')}
+        >
             <FormProvider {...formProviderMethods}>
                 <Form formName={formMeta.formName} onSubmit={formProviderMethods.handleSubmit(deliveryAddressHandler)}>
                     <FormContentWrapper>

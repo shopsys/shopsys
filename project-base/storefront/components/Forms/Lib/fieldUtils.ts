@@ -27,6 +27,14 @@ export const FIELD_VALUE_PADDING_CLASS_NAME = 'pt-4';
 const FIELD_BASE_CLASS_NAME =
     'border border-input-border-default bg-input-bg-default text-input-text-default transition hover:border-input-border-hovered';
 
+/**
+ * A block of several lines in a form, such as the saved delivery addresses, is bordered like a field,
+ * so it reads as a part of the form; it has more padding than a field, as it holds whole paragraphs.
+ * Its rows keep the side padding themselves (FIELD_BOX_ROW_CLASS_NAME), so a line between them runs across the box.
+ */
+export const FIELD_BOX_CLASS_NAME = 'rounded-input border border-input-border-default bg-input-bg-default py-4';
+export const FIELD_BOX_ROW_CLASS_NAME = 'px-4';
+
 type FieldStateOptions = {
     hasError?: boolean;
     hasWarning?: boolean;

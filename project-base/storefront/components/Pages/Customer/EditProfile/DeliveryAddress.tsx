@@ -1,5 +1,8 @@
+import { AddAddressAction } from 'components/Blocks/AddressList/Actions/AddAddressAction';
 import { AddressList } from 'components/Blocks/AddressList/AddressList';
 import { FormBlockWrapper, FormHeading } from 'components/Forms/Form/Form';
+import { FIELD_BOX_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
+import { twJoin } from 'tailwind-merge';
 import { DeliveryAddressType } from 'types/customer';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 
@@ -12,10 +15,22 @@ export const DeliveryAddress: FC<DeliveryAddressProps> = ({ defaultDeliveryAddre
     const { t } = useTranslation();
 
     return (
-        <FormBlockWrapper>
+        // the add action sits in the heading row and the list wraps under them, the legend has to stay
+        // a direct child of the fieldset to name it, so the fieldset wraps instead of a row around the legend
+        <FormBlockWrapper className="flex-row flex-wrap items-center justify-between gap-x-4">
             <FormHeading>{t('Delivery address')}</FormHeading>
 
-            <AddressList defaultDeliveryAddress={defaultDeliveryAddress} deliveryAddresses={deliveryAddresses} />
+            <AddAddressAction />
+
+            {deliveryAddresses.length > 0 ? (
+                <AddressList
+                    className={twJoin('w-full', FIELD_BOX_CLASS_NAME)}
+                    defaultDeliveryAddress={defaultDeliveryAddress}
+                    deliveryAddresses={deliveryAddresses}
+                />
+            ) : (
+                <p className="w-full">{t('You have no saved delivery addresses')}</p>
+            )}
         </FormBlockWrapper>
     );
 };
