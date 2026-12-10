@@ -3395,6 +3395,8 @@ type Settings {
 }
 
 type SliderItem {
+  "Custom text for the slider button"
+  buttonText: String
   "Slider description"
   description: String
   "Slider item images"

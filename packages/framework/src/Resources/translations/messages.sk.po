@@ -553,6 +553,9 @@ msgstr "Hromadné upravovanie dokončené"
 msgid "Bulk promo code generation"
 msgstr "Hromadné generovanie promo kódov"
 
+msgid "Button text"
+msgstr "Text tlačidla"
+
 msgid "Buy quantity"
 msgstr "Kupované množstvo"
 
@@ -2224,9 +2227,6 @@ msgstr "Názov musí byť definovaný."
 msgid "Name prefix"
 msgstr "Predpona názvu"
 
-msgid "Name serves only for internal use within the administration"
-msgstr "Názov slúži iba pre interné použitie v rámci administrácie"
-
 msgid "Name serves only for internal use within the administration."
 msgstr "Názov slúži iba pre interné použitie v rámci administrácie."
 
@@ -3357,6 +3357,9 @@ msgstr "Zobrazovať vo feedoch pre porovnávače tovaru"
 
 msgid "Show in the category"
 msgstr "Zobraziť in the category"
+
+msgid "Show more"
+msgstr "Zobraziť viac"
 
 msgid "Site"
 msgstr "Stránka"
