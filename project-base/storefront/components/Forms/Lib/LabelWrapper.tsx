@@ -1,5 +1,5 @@
 import { ChoiceIndicator } from 'components/Forms/Lib/ChoiceIndicator';
-import { FIELD_LABEL_CLASS_NAME, FIELD_LABEL_RAISED_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
+import { FIELD_LABEL_CLASS_NAME, FIELD_LABEL_RAISED_CLASS_NAME, FieldSize } from 'components/Forms/Lib/fieldUtils';
 import { LabelHTMLAttributes, ReactNode } from 'react';
 import { ExtractNativePropsFromDefault } from 'types/ExtractNativePropsFromDefault';
 import { twMergeCustom } from 'utils/twMerge';
@@ -14,6 +14,8 @@ type LabelWrapperProps = NativeProps & {
     required?: boolean;
     checked?: boolean;
     disabled?: boolean;
+    // a small field shows its label as the placeholder, the label stays for screen readers
+    inputSize?: FieldSize;
 };
 
 /**
@@ -31,13 +33,19 @@ export const LabelWrapper: FC<LabelWrapperProps> = ({
     required,
     checked,
     disabled,
+    inputSize,
     htmlFor,
     children,
     className,
 }) => (
     <div className="relative w-full select-none">
         {children}
-        {!!label && (
+        {!!label && inputSize === 'small' && (
+            <label className="sr-only" htmlFor={htmlFor}>
+                {label}
+            </label>
+        )}
+        {!!label && inputSize !== 'small' && (
             <label
                 htmlFor={htmlFor}
                 // "peer" here is input passed from parent component

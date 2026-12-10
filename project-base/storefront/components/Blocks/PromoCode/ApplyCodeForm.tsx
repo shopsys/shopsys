@@ -1,8 +1,10 @@
 import { SubmitButton } from 'components/Forms/Button/SubmitButton';
 import { Form } from 'components/Forms/Form/Form';
+import { FIELD_SMALL_BUTTON_HEIGHT_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
 import { TextInputControlled } from 'components/Forms/TextInput/TextInputControlled';
 import { TIDs } from 'cypress/tids';
 import { FormProvider, SubmitHandler } from 'react-hook-form';
+import { twJoin } from 'tailwind-merge';
 import { ApplyCodeFormType } from 'types/form';
 import { useApplyCodeToCart } from 'utils/cart/useApplyCodeToCart';
 import { blurInput } from 'utils/forms/blurInput';
@@ -44,13 +46,14 @@ export const ApplyCodeForm: FC<ApplyCodeFormProps> = ({ isContentVisible }) => {
                             textInputProps={{
                                 label: formMeta.fields.code.label,
                                 required: true,
+                                inputSize: 'small',
                             }}
                         />
                     </div>
 
                     <SubmitButton
                         aria-label={t('Apply discount coupon or gift voucher code', { ns: 'accessibility' })}
-                        className="min-h-14 w-full whitespace-nowrap sm:w-auto"
+                        className={twJoin(FIELD_SMALL_BUTTON_HEIGHT_CLASS_NAME, 'w-full whitespace-nowrap sm:w-auto')}
                         size="large"
                         tid={TIDs.blocks_promocode_apply_button}
                     >
