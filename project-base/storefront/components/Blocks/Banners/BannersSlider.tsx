@@ -5,18 +5,17 @@ import { onGtmPromotionClickEventHandler } from 'gtm/handlers/onGtmPromotionClic
 import { mapGtmBannerPromotion } from 'gtm/mappers/mapGtmBannerPromotion';
 import { GtmPromotionType } from 'gtm/types/events';
 import { useGtmPromotionListViewEvent } from 'gtm/utils/pageReadyEvents/useGtmPromotionListViewEvent';
-import { startTransition, useEffect, useEffectEvent, useReducer, useRef } from 'react';
+import { type TouchEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSwipeable } from 'react-swipeable';
-import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { clamp } from 'utils/numbers/clamp';
 import { getPageTypeKey } from 'utils/page/getPageTypeKey';
 import { getSkeletonTypeFromLink } from 'utils/skeleton/getSkeletonTypeFromLink';
 import { isTextSelected } from 'utils/ui/isTextSelected';
 import { Banner } from './Banner';
 import { BannersDot } from './BannersDot';
-import { bannersReducer, getBannerOrderCSSProperty } from './bannersUtils';
 
-const SLIDER_STOP_SLIDE_TIMEOUT = 300 as const;
+const SLIDE_DURATION_MS = 500;
 const SLIDER_AUTOMATIC_SLIDE_INTERVAL = 5000 as const;
 
 type BannersSliderProps = {
@@ -26,170 +25,201 @@ type BannersSliderProps = {
 export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
     const { t } = useTranslation();
     const numItems = sliderItems.length;
-    const [bannerSliderState, dispatchBannerSliderStateChange] = useReducer(bannersReducer, {
-        sliderPosition: 0,
-        isSliding: false,
-        slideDirection: 'NEXT',
-    });
-    const intervalRef = useRef<NodeJS.Timeout | null>(null);
+    const [activeIndex, setActiveIndex] = useState(0);
+    const [focused, setFocused] = useState(false);
+    const [hovered, setHovered] = useState(false);
+    const [touching, setTouching] = useState(false);
+    const paused = focused || hovered || touching;
+    const focusAfterMove = useRef(false);
+    const suppressDragClick = useRef(false);
 
-    const checkAndClearInterval = () => {
-        if (intervalRef.current) {
-            clearInterval(intervalRef.current);
+    const slideAnimations = useRef<Animation[]>([]);
+    const trackRef = useRef<HTMLDivElement>(null);
+    const focusActiveBanner = () => {
+        trackRef.current?.querySelector<HTMLAnchorElement>('a[tabindex="0"]')?.focus({ preventScroll: true });
+    };
+
+    useLayoutEffect(() => {
+        if (focusAfterMove.current || trackRef.current?.contains(document.activeElement)) {
+            focusAfterMove.current = false;
+            focusActiveBanner();
         }
-    };
+    }, [activeIndex]);
 
-    const startInterval = () => {
-        checkAndClearInterval();
-        intervalRef.current = setInterval(() => {
-            dispatchBannerSliderStateChange({ type: 'NEXT', numItems: numItems });
-            setTimeout(() => {
-                startTransition(() => {
-                    dispatchBannerSliderStateChange({ type: 'STOP_SLIDING' });
-                });
-            }, SLIDER_STOP_SLIDE_TIMEOUT);
-        }, SLIDER_AUTOMATIC_SLIDE_INTERVAL);
-    };
+    const moveToSlide = useCallback(
+        (index: number, focusBanner = false, direction = Math.sign(index - activeIndex)) => {
+            const track = trackRef.current;
+            if (!track) {
+                return;
+            }
 
-    const slide = (dir: 'PREV' | 'NEXT') => {
-        checkAndClearInterval();
-        dispatchBannerSliderStateChange({ type: dir, numItems });
-        setTimeout(() => {
-            startTransition(() => {
-                dispatchBannerSliderStateChange({ type: 'STOP_SLIDING' });
-            });
-        }, SLIDER_STOP_SLIDE_TIMEOUT);
-        startInterval();
-    };
+            if (index === activeIndex) {
+                if (focusBanner) {
+                    focusActiveBanner();
+                }
+                return;
+            }
 
-    const onStartInterval = useEffectEvent(() => {
-        startInterval();
-    });
+            focusAfterMove.current = focusBanner;
+            const interrupted = slideAnimations.current.some((animation) => animation.playState === 'running');
+            slideAnimations.current.forEach((animation) => animation.cancel());
+            track.scrollLeft = index * track.clientWidth;
 
-    const onClearInterval = useEffectEvent(() => {
-        checkAndClearInterval();
-    });
+            if (!interrupted && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                // Animate the banner content while its link stays at its native scroll snap position.
+                const outgoing = track.children[activeIndex].firstElementChild!;
+                const incoming = track.children[index].firstElementChild!;
+                const offset = index - activeIndex;
+                const timing = { duration: SLIDE_DURATION_MS, easing: 'ease-in-out' };
+                slideAnimations.current = [
+                    outgoing.animate(
+                        [
+                            { transform: `translateX(${offset * 100}%)` },
+                            { transform: `translateX(${(offset - direction) * 100}%)` },
+                        ],
+                        timing,
+                    ),
+                    incoming.animate([{ transform: `translateX(${direction * 100}%)` }, { transform: 'none' }], timing),
+                ];
+            }
+            setActiveIndex(index);
+        },
+        [activeIndex],
+    );
 
     useEffect(() => {
-        onStartInterval();
+        if (paused || numItems < 2) {
+            return;
+        }
 
-        return () => onClearInterval();
-    }, []);
+        const timeout = setTimeout(
+            () => moveToSlide((activeIndex + 1) % numItems, false, 1),
+            SLIDER_AUTOMATIC_SLIDE_INTERVAL,
+        );
 
-    const moveToSlide = (slideToMoveTo: number) => {
-        checkAndClearInterval();
-        dispatchBannerSliderStateChange({ type: 'MOVE_TO', slideToMoveTo });
-        startInterval();
+        return () => clearTimeout(timeout);
+    }, [activeIndex, moveToSlide, numItems, paused]);
+
+    const handleTouchChange = (event: TouchEvent<HTMLDivElement>) => {
+        setTouching(
+            Array.from(event.touches).some(
+                (touch) => touch.target instanceof Node && event.currentTarget.contains(touch.target),
+            ),
+        );
     };
 
-    const moveToSlideWithKeyboard = (slideToMoveTo: number) => {
-        setTimeout(() => {
-            const bannerLink = document.getElementById(`banner-link-${slideToMoveTo}`);
-            if (bannerLink) {
-                bannerLink.focus();
-            }
-        }, 50);
+    const handleSwipe = (direction: 1 | -1, eventType: string) => {
+        if (isTextSelected()) {
+            return;
+        }
+
+        suppressDragClick.current = eventType === 'mouseup';
+        moveToSlide((activeIndex + direction + numItems) % numItems, false, direction);
     };
 
     const handlers = useSwipeable({
-        onSwipedLeft: () => !isTextSelected() && slide('NEXT'),
-        onSwipedRight: () => !isTextSelected() && slide('PREV'),
+        onTouchStartOrOnMouseDown: () => {
+            suppressDragClick.current = false;
+        },
+        onSwipedLeft: ({ event }) => handleSwipe(1, event.type),
+        onSwipedRight: ({ event }) => handleSwipe(-1, event.type),
         preventScrollOnSwipe: true,
-        onTouchStartOrOnMouseDown: checkAndClearInterval,
         trackMouse: true,
     });
 
-    const slidingButtonsTwClass = twJoin(
-        'hide-scrollbar vl:grid vl:snap-x snap-mandatory vl:auto-cols-[21%] vl:grid-flow-col vl:justify-start vl:overflow-x-auto vl:overscroll-x-contain',
-    );
-
-    const currentBanner = sliderItems[bannerSliderState.sliderPosition];
     const promotions: GtmPromotionType[] = sliderItems.map(mapGtmBannerPromotion);
-    const currentPromotion = promotions[bannerSliderState.sliderPosition];
-
-    const skeletonType = currentBanner.routeName
-        ? getPageTypeKey(currentBanner.routeName)
-        : getSkeletonTypeFromLink(currentBanner.link);
-
     useGtmPromotionListViewEvent(promotions);
 
     return (
-        <div className="flex flex-col" data-tid={TIDs.banners_slider}>
-            <div {...handlers}>
-                <ExtendedNextLink
-                    preventRedirectOnTextSelection
-                    className="group no-underline! block select-text rounded-t-xl rounded-b-none"
-                    draggable={false}
-                    href={currentBanner.link}
-                    id={`banner-link-${bannerSliderState.sliderPosition}`}
-                    skeletonType={skeletonType}
-                    aria-label={t('{{ slideName }}, slide {{ current }} of {{ total }}', {
-                        slideName: currentBanner.name,
-                        current: bannerSliderState.sliderPosition + 1,
-                        total: sliderItems.length,
-                    })}
-                    onFocus={checkAndClearInterval}
-                    onMouseEnter={checkAndClearInterval}
-                    onMouseLeave={startInterval}
-                    onClick={() => onGtmPromotionClickEventHandler(currentPromotion, currentBanner.link)}
-                >
-                    <div className="w-full overflow-hidden rounded-xl vl:rounded-b-none">
-                        <div
-                            className={twJoin(
-                                'flex',
-                                sliderItems.length > 1 &&
-                                    (!bannerSliderState.isSliding
-                                        ? `translate-x-[calc(-100%)] duration-500 ease-in-out [transition-property:translate] motion-reduce:duration-0`
-                                        : bannerSliderState.slideDirection === 'PREV'
-                                          ? 'translate-x-[calc(2*(-100%))]'
-                                          : 'translate-x-0'),
-                            )}
-                        >
-                            {sliderItems.map((item, index) => {
-                                const order = getBannerOrderCSSProperty(
-                                    index,
-                                    bannerSliderState.sliderPosition,
-                                    numItems,
-                                );
-
-                                return <Banner key={item.uuid} banner={item} isFirst={index === 0} order={order} />;
-                            })}
-                        </div>
-                    </div>
-                </ExtendedNextLink>
-            </div>
+        <div
+            className="flex flex-col"
+            data-tid={TIDs.banners_slider}
+            onTouchCancel={handleTouchChange}
+            onTouchEnd={handleTouchChange}
+            onTouchStart={handleTouchChange}
+            onFocusCapture={() => setFocused(true)}
+            onBlurCapture={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setFocused(false);
+                }
+            }}
+            onPointerEnter={(event) => {
+                if (event.pointerType === 'mouse') {
+                    setHovered(true);
+                }
+            }}
+            onPointerLeave={(event) => {
+                if (event.pointerType === 'mouse') {
+                    setHovered(false);
+                }
+            }}
+        >
             <div
-                className={twJoin(
-                    'relative',
-                    sliderItems.length > 4 &&
-                        "vl:after:absolute vl:after:top-0 vl:after:right-0 vl:after:block vl:after:h-full vl:after:w-3 vl:after:bg-background-dark vl:after:bg-linear-to-r/srgb vl:after:from-background-default vl:after:to-transparent vl:after:opacity-25 vl:after:content-['']",
-                )}
+                {...handlers}
+                className="overflow-clip rounded-xl vl:hover:shadow-lg vl:motion-safe:transition-shadow vl:motion-safe:duration-300"
             >
                 <div
-                    className={twJoin(
-                        'relative mt-3 flex justify-center gap-5 overflow-hidden',
-                        'vl:mt-0 vl:gap-0',
-                        sliderItems.length > 4 && slidingButtonsTwClass,
-                    )}
+                    ref={trackRef}
+                    className="hide-scrollbar flex touch-pan-y touch-pinch-zoom snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+                    onScroll={(event) => {
+                        const { scrollLeft, clientWidth } = event.currentTarget;
+                        if (clientWidth > 0) {
+                            setActiveIndex(clamp(Math.round(scrollLeft / clientWidth), 0, numItems - 1));
+                        }
+                    }}
                 >
-                    {sliderItems.map((sliderItem, index) => {
-                        const isActive = index === bannerSliderState.sliderPosition;
+                    {sliderItems.map((item, index) => {
+                        const isActive = index === activeIndex;
 
                         return (
-                            <BannersDot
-                                key={sliderItem.uuid}
-                                index={index}
-                                isActive={isActive}
-                                moveToSlide={moveToSlide}
-                                moveToSlideWithKeyboard={moveToSlideWithKeyboard}
-                                slideInterval={SLIDER_AUTOMATIC_SLIDE_INTERVAL}
-                                sliderItem={sliderItem}
-                                totalItems={sliderItems.length}
-                            />
+                            <ExtendedNextLink
+                                key={item.uuid}
+                                preventRedirectOnTextSelection
+                                aria-hidden={!isActive || undefined}
+                                className="group no-underline! grid min-w-0 flex-[0_0_100%] select-none snap-start rounded-xl focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:-outline-offset-2"
+                                data-focus-color="preserve"
+                                draggable={false}
+                                href={item.link}
+                                skeletonType={
+                                    item.routeName ? getPageTypeKey(item.routeName) : getSkeletonTypeFromLink(item.link)
+                                }
+                                tabIndex={isActive ? 0 : -1}
+                                aria-label={t('{{ slideName }}, slide {{ current }} of {{ total }}', {
+                                    slideName:
+                                        item.description || item.buttonText
+                                            ? `${item.name}, ${item.buttonText || t('Show more')}`
+                                            : item.name,
+                                    current: index + 1,
+                                    total: numItems,
+                                })}
+                                onClick={() => onGtmPromotionClickEventHandler(promotions[index], item.link)}
+                                onClickCapture={(event) => {
+                                    if (suppressDragClick.current && event.detail > 0) {
+                                        suppressDragClick.current = false;
+                                        event.preventDefault();
+                                        event.stopPropagation();
+                                    }
+                                }}
+                            >
+                                <Banner banner={item} isFirst={index === 0} />
+                            </ExtendedNextLink>
                         );
                     })}
                 </div>
             </div>
+            {numItems > 1 && (
+                <div className="mt-1 flex flex-wrap items-center justify-center lg:gap-x-5">
+                    {sliderItems.map((sliderItem, index) => (
+                        <BannersDot
+                            key={sliderItem.uuid}
+                            index={index}
+                            isActive={index === activeIndex}
+                            moveToSlide={moveToSlide}
+                            sliderItem={sliderItem}
+                        />
+                    ))}
+                </div>
+            )}
         </div>
     );
 };
