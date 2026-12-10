@@ -32,6 +32,7 @@ module.exports = {
         '../gtm/**/*.{ts,tsx}',
         '../pages/**/*.{ts,tsx}',
         '../store/**/*.{ts,tsx}',
+        '../urql/**/*.{ts,tsx}',
         '../utils/**/*.{ts,tsx}',
     ],
     sort: true,
