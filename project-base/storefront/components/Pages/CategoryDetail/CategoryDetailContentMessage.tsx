@@ -1,17 +1,15 @@
-import Trans from 'next-translate/Trans';
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { FilterIcon } from 'components/Basic/Icon/FilterIcon';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 
 export const CategoryDetailContentMessage: FC = () => {
     const { t } = useTranslation();
 
     return (
-        <div className="p-12 text-center">
-            <div className="mb-5">
-                <strong>{t('No results match the filter')}</strong>
-            </div>
-            <div>
-                <Trans components={{ 0: <br /> }} i18nKey="ProductsNoResults" />
-            </div>
-        </div>
+        <EmptyState
+            description={t('Try removing some of the filters to see more products.')}
+            icon={FilterIcon}
+            title={t('No results match the filter')}
+        />
     );
 };

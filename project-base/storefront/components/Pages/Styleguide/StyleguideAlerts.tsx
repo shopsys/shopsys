@@ -45,14 +45,14 @@ export const StyleguideAlerts: FC = () => (
 
             <StyleguideSpecimen className="w-full" hint="one line, without a title" label="no title">
                 <Alert icon={InfoIcon} variant="info">
-                    No variants are available.
+                    The prices include VAT.
                 </Alert>
             </StyleguideSpecimen>
         </StyleguidePreview>
 
         <StyleguideRules
             rules={[
-                'An alert stays in the page while the situation lasts; the result of an action that the customer only needs to notice is a toast.',
+                'An alert stays in the page while the situation lasts; the result of an action that the customer only needs to notice is a toast, and a list with nothing to show is an empty state.',
                 'The variant says the tone: info for something to know, success for a done or covered step, warning for something the customer should do, error for something that failed.',
                 'The 24px icon sits on the first line of the text without a badge around it; the title is optional and bold.',
                 <>

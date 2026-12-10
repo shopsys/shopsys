@@ -353,7 +353,7 @@ describe('ProductVariantsPopup', () => {
 
         render(<ProductVariantsPopup {...props} />);
 
-        expect(await screen.findByText('No variants are available.')).toBeInTheDocument();
+        expect(await screen.findByText('No variants are available')).toBeInTheDocument();
     });
 
     test.each([null, { __typename: 'RegularProduct' }])('handles a missing or changed product', async (product) => {
