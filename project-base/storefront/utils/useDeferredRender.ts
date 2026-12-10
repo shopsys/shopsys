@@ -87,7 +87,7 @@ const HOMEPAGE_DEFER_WAVES = [
     [300, ['secondary_loaders', 'blog_preview', 'footer', 'recommended_products', 'promoted_products', 'last_visited']],
     [500, ['tertiary_loaders', 'autocomplete_search', 'cart_in_header', 'menu_iconic']],
     [700, ['navigation', 'mobile_menu']],
-    [900, ['newsletter', 'user_consent', 'gtm_head_script']],
+    [900, ['user_consent', 'gtm_head_script']],
 ] as const;
 
 const CATEGORY_PAGE_DEFER_WAVES = [
@@ -95,7 +95,7 @@ const CATEGORY_PAGE_DEFER_WAVES = [
     [300, ['secondary_loaders', 'footer', 'product_list', 'filter_panel', 'sorting_bar', 'selected_filters']],
     [500, ['tertiary_loaders', 'recommended_products', 'last_visited']],
     [700, ['autocomplete_search', 'cart_in_header', 'menu_iconic', 'navigation', 'mobile_menu']],
-    [900, ['newsletter', 'user_consent', 'gtm_head_script']],
+    [900, ['user_consent', 'gtm_head_script']],
 ] as const;
 
 const PRODUCT_PAGE_DEFER_WAVES = [
@@ -104,7 +104,7 @@ const PRODUCT_PAGE_DEFER_WAVES = [
     [500, ['tertiary_loaders', 'related_products_tab', 'recommended_products', 'accessories', 'last_visited']],
     [700, ['autocomplete_search', 'cart_in_header', 'menu_iconic']],
     [850, ['navigation', 'mobile_menu']],
-    [1000, ['newsletter', 'user_consent', 'gtm_head_script']],
+    [1000, ['user_consent', 'gtm_head_script']],
 ] as const;
 
 type DeferWave = readonly [number, readonly string[]];
