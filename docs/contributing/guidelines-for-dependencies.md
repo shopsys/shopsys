@@ -22,6 +22,9 @@ It limits the exposure to a compromised release, as most malicious versions are 
 
 - `composer install` is not affected, it always installs the versions from `composer.lock`
 - `shopsys/*` packages are exempt, as they are our own releases and projects need to install them right after they are tagged
+- every package has the same policy in its own `composer.json` for the CI of its split repository
+- packages require `composer-plugin-api` `^2.11` in `require-dev`, so an older Composer is refused in their split repositories, but the requirement does not reach the projects that install them
+- Composer reads `config` only from the root package, so the policy of a package never applies in a project that requires the package
 - `composer outdated` marks the versions that are still in cooldown
 - to install a version that is still in cooldown (e.g., a security fix you have reviewed), update only that package with `composer update --no-cooldown vendor/package`
 - a later full `composer update` replaces such a version with the newest one outside the cooldown, or fails when no other version satisfies the constraints, so wait for the cooldown to pass or update the other packages partially
