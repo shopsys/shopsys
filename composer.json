@@ -93,6 +93,7 @@
         "ext-simplexml": "*",
         "ext-tokenizer": "*",
         "ext-xml": "*",
+        "composer-plugin-api": "^2.11",
         "arvenil/ninja-mutex": "^0.6",
         "aws/aws-sdk-php": "^3.220.0",
         "barryvdh/elfinder-flysystem-driver": "^0.5",
