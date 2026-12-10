@@ -3,6 +3,7 @@ import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { ExpectedDeliveryDateInfo } from 'components/Blocks/ExpectedDeliveryDateInfo/ExpectedDeliveryDateInfo';
 import { OpeningHours } from 'components/Blocks/OpeningHours/OpeningHours';
+import { Button } from 'components/Forms/Button/Button';
 import { AnimatePresence } from 'framer-motion';
 import { ButtonHTMLAttributes, MouseEvent, ReactNode, useId, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
@@ -125,13 +126,16 @@ export const TransportAndPaymentPickupPlaceDetail: FC<TransportAndPaymentPickupP
                 )}
 
                 {showChangeButton && (
-                    <TransportAndPaymentPickupPlaceDetailActionButton
+                    <Button
                         aria-haspopup="dialog"
+                        className="shrink-0"
                         disabled={disabled}
+                        size="small"
+                        variant="outline"
                         onClick={openPickupPlacePopupWithoutChangingTransport}
                     >
                         {t('Change pickup place')}
-                    </TransportAndPaymentPickupPlaceDetailActionButton>
+                    </Button>
                 )}
             </div>
 
