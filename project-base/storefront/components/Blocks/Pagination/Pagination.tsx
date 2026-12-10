@@ -128,10 +128,8 @@ const PaginationButton: FC<PaginationButtonProps> = forwardRef(
             }
         };
 
-        const Tag = isActive ? 'span' : 'a';
-
         return (
-            <Tag
+            <a
                 aria-current={isActive ? 'page' : undefined}
                 aria-label={!isActive ? t('Go to page {{ page }}', { ns: 'accessibility', page: children }) : undefined}
                 href={href}
@@ -146,7 +144,7 @@ const PaginationButton: FC<PaginationButtonProps> = forwardRef(
                 onClick={handleOnClick}
             >
                 {children}
-            </Tag>
+            </a>
         );
     },
 );

@@ -1,7 +1,7 @@
 import { getEndCursor } from 'components/Blocks/Product/Filter/utils/getEndCursor';
 import { OrdersContent } from 'components/Pages/Customer/Orders/OrdersContent';
 import { OrdersFilter } from 'components/Pages/Customer/Orders/OrdersFilter';
-import { OrderStatusCount } from 'components/Pages/Customer/Orders/OrdersStatusTabs';
+import { getOrderCountByStatus, OrderStatusCount } from 'components/Pages/Customer/Orders/OrdersStatusTabs';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { DEFAULT_ORDERS_SIZE } from 'config/constants';
 import { useOrdersQuery } from 'graphql/requests/orders/queries/OrdersQuery.generated';
@@ -45,13 +45,17 @@ export const OrdersPageContent: FC<OrdersPageContentProps> = ({ paginationScroll
         count,
     }));
 
+    // The cache can return status counts before it has the requested page of orders.
+    const filteredTotalCount =
+        ordersData?.orders?.totalCount ?? getOrderCountByStatus(orderStatusCounts, activeStatusCode);
+
     return (
         <div className="flex scroll-mt-fixed-header flex-col gap-5" ref={paginationScrollTargetRef}>
             <OrdersFilter orderStatusCounts={orderStatusCounts} />
 
             <OrdersContent
                 areOrdersFetching={areOrdersFetching}
-                filteredTotalCount={ordersData?.orders?.totalCount}
+                filteredTotalCount={filteredTotalCount}
                 hasActiveFilters={hasActiveFilters}
                 hasActiveStatus={activeStatusCode !== null}
                 hasNextPage={ordersData?.orders?.pageInfo.hasNextPage}
