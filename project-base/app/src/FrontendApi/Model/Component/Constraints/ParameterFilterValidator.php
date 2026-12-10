@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\FrontendApi\Model\Component\Constraints;
 
 use Override;
+use Shopsys\FrameworkBundle\Model\Product\Parameter\Exception\ParameterNotFoundException;
 use Shopsys\FrameworkBundle\Model\Product\Parameter\ParameterFacade;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
@@ -30,7 +31,12 @@ class ParameterFilterValidator extends ConstraintValidator
             throw new UnexpectedTypeException($constraint, ParameterFilter::class);
         }
         $parameterUuid = $value->parameter;
-        $parameter = $this->parameterFacade->getByUuid($parameterUuid);
+
+        try {
+            $parameter = $this->parameterFacade->getByUuid($parameterUuid);
+        } catch (ParameterNotFoundException) {
+            return;
+        }
 
         if ($parameter->isSlider() && count($value->values) > 0) {
             $this->context->buildViolation($constraint->valuesNotSupportedForSliderTypeMessage)

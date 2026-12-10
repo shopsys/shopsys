@@ -289,6 +289,31 @@ class ProductsFilteringTest extends ProductsGraphQlTestCase
         $this->assertInvalidUuidError($response);
     }
 
+    public function testUnknownParameterInFilterIsIgnored(): void
+    {
+        $query = '
+            query ($filter: ProductFilter) {
+                products (first: 1, filter: $filter) {
+                    totalCount
+                }
+            }
+        ';
+
+        $filterWithUnknownParameter = [
+            'parameters' => [
+                ['parameter' => '11111111-1111-4111-8111-111111111111', 'values' => []],
+            ],
+        ];
+
+        $responseWithoutFilter = $this->getResponseContentForQuery($query);
+        $responseWithUnknownParameter = $this->getResponseContentForQuery($query, ['filter' => $filterWithUnknownParameter]);
+
+        $this->assertSame(
+            $this->getResponseDataForGraphQlType($responseWithoutFilter, 'products'),
+            $this->getResponseDataForGraphQlType($responseWithUnknownParameter, 'products'),
+        );
+    }
+
     /**
      * @param array<string, mixed> $response
      */
