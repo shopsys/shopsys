@@ -16,6 +16,14 @@ framework:
             limit: 3
             interval: '5 minutes'
             cache_pool: form_spam_protection_rate_limiter_cache
+        frontend_api_login_ip:
+            policy: fixed_window
+            limit: 25
+            interval: '1 minute'
+        frontend_api_login_username_ip:
+            policy: fixed_window
+            limit: 5
+            interval: '1 minute'
         frontend_api_order_withdrawal_request:
             policy: fixed_window
             limit: 5
