@@ -25,8 +25,6 @@ export const Header: FC<HeaderProps> = ({ hreflangLinks, simpleHeader }) => {
                 <div className="flex items-center py-3 lg:py-7.5" data-tid={TIDs.header}>
                     <Logo />
 
-                    <LanguageSwitcher hreflangLinks={hreflangLinks} />
-
                     <HeaderContact />
                 </div>
             ) : (
