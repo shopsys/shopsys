@@ -295,6 +295,9 @@ msgstr "<ul><li>Typ hubice: Univerzální</li><li>Průměr: 32 mm</li><li>Turbok
 msgid "A"
 msgstr "A"
 
+msgid "A Next.js storefront that communicates with the application through a typed GraphQL API, which can also serve mobile apps"
+msgstr "Storefront v Next.js, který s aplikací komunikuje přes typované GraphQL API, jež může obsluhovat i mobilní aplikace"
+
 msgid "A and micro B"
 msgstr "A a micro B"
 
@@ -312,9 +315,6 @@ msgstr "Kompaktní městská prodejna pro rychlé vyzvednutí zásilek. Pokud js
 
 msgid "A garden tool is any one of many tools made for gardens and gardening and overlaps with the range of tools made for agriculture and horticulture. Garden tools can also be hand tools and power tools."
 msgstr "Oddělení zahradního náčiní je jedno z největších oddělení v naší nabídce. Za pozornost stojí zejména naše filtry různých druhů nečistot, avšak doporučujeme popatřit zrakem i na naše boční držáky plechů."
-
-msgid "A good partnership starts with reliable data, clear commercial terms, and responsible customer support. Potential partners can contact our demo purchasing team."
-msgstr "Dobré partnerství začíná spolehlivými daty, jasnými obchodními podmínkami a odpovědnou zákaznickou podporou. Zájemci mohou kontaktovat náš ukázkový nákupní tým."
 
 msgid "A great product for a very reasonable price."
 msgstr "Skvělý produkt za velmi rozumnou cenu."
@@ -345,6 +345,9 @@ msgstr "Mobilní telefony umožňují nejen komunikaci v rámci mobilní sítě,
 
 msgid "A toy is an item that can be used for play. Toys are generally played with by children and pets. Playing with toys is an enjoyable means of training young children for life in society. Different materials are used to make toys enjoyable to all ages."
 msgstr "Hračka je předmět používaný ke hře dětí, ale někdy i dospělých. Slouží k upoutání pozornosti dítěte, jeho zabavení, ale také k rozvíjení jeho motorických a psychických schopností. Hračky existují již po tisíce let. Panenky, zvířátka, vojáčci a miniatury nástrojů dospělých jsou nacházeny v archeologických vykopávkách od nepaměti."
+
+msgid "A visual content editor for pages like this one, with no developer needed"
+msgstr "Vizuální editor obsahu pro stránky, jako je tato, bez nutnosti vývojáře"
 
 msgid "A3"
 msgstr "A3"
@@ -402,6 +405,9 @@ msgstr "Aquila Aquagym Pramenitá voda neperlivá"
 
 msgid "Aquila Aquagym non-carbonated spring water, description."
 msgstr "Aquila Aquagym non-carbonated pramenitá voda, popis."
+
+msgid "Ask questions and share ideas with the team and other developers in GitHub Discussions. Report bugs in GitHub Issues."
+msgstr "Ptejte se a sdílejte nápady s týmem i dalšími vývojáři v GitHub Discussions. Chyby hlaste v GitHub Issues."
 
 msgid "Audio and headphones"
 msgstr "Audio a sluchátka"
@@ -477,6 +483,9 @@ msgstr "Přizpůsobte nápad svému prostoru"
 
 msgid "Building sets"
 msgstr "Stavebnice"
+
+msgid "Built to scale"
+msgstr "Připraveno na růst"
 
 msgid "Bundle promotion – buy three and get one Samsung Smart TV for free."
 msgstr "Promo balíček – kupte tři a získejte jeden Samsung Smart TV zdarma."
@@ -808,17 +817,20 @@ msgstr "Defender 2.0 SPK-480"
 msgid "Defender SPK-480, easy to fit into any bag or backpack"
 msgstr "reproduktory 2.0, jednopásmové, výkon 2x2W RMS, 90Hz až 20kHz, USB napájení"
 
+msgid "Demanding operations such as product recalculation, order processing, and e-mail sending processed asynchronously in queues"
+msgstr "Náročné operace, jako je přepočet produktů, zpracování objednávek a odesílání e-mailů, zpracovávané asynchronně ve frontách"
+
 msgid "Demo advert"
 msgstr "Demo reklama"
 
 msgid "Demo category advert"
 msgstr "Demo reklama kategorie"
 
-msgid "Demo shop is a sample electronics retailer built to demonstrate a complete modern shopping experience."
-msgstr "Demo shop je ukázkový prodejce elektroniky vytvořený pro předvedení kompletního moderního nákupního procesu."
-
 msgid "Demo shop presentation"
 msgstr "Představení Demo shopu"
+
+msgid "Demo shop runs on Shopsys Platform, an e-commerce platform for mid-sized and large online stores that need to be customised and scaled as the business grows."
+msgstr "Demo shop běží na Shopsys Platform, e-commerce platformě pro středně velké a velké e-shopy, které je potřeba přizpůsobovat a škálovat spolu s růstem byznysu."
 
 msgid "Demo stores provide personal collection, product advice, and selected customer-care services."
 msgstr "Ukázkové prodejny nabízejí osobní odběr, poradenství k produktům a vybrané služby zákaznické péče."
@@ -891,6 +903,9 @@ msgstr "Velikost displeje"
 
 msgid "Display type"
 msgstr "Typ displeje"
+
+msgid "Documentation"
+msgstr "Dokumentace"
 
 msgid "Done"
 msgstr "Vyřízena"
@@ -1072,6 +1087,9 @@ msgstr "Přední pohled na %productName%"
 msgid "Full HD Electronics with LED technology and USB"
 msgstr "Elektro ve Full HD s technologií LED a USB"
 
+msgid "Full-text search powered by Elasticsearch with relevance tuning"
+msgstr "Fulltextové vyhledávání postavené na Elasticsearch s laděním relevance"
+
 msgid "Functions"
 msgstr "Funkce"
 
@@ -1122,6 +1140,12 @@ msgstr "Dárkový poukaz na nákup v našem e-shopu. Poukaz lze uplatnit v koš�
 
 msgid "Gift wrapping"
 msgstr "Dárkové balení"
+
+msgid "GitHub Discussions"
+msgstr "GitHub Discussions"
+
+msgid "GitHub Issues"
+msgstr "GitHub Issues"
 
 msgid "Glass cleaner and a glass-ceramic plates (4019786908123)"
 msgstr "Čistič skla a sklokeramických desek ( 4019786908123 )"
@@ -1284,6 +1308,9 @@ msgstr "Inovativní technologie"
 
 msgid "Installment plan"
 msgstr "Nákup na splátky"
+
+msgid "Integrations with payment gateways, carriers, and analytics, and custom connections to ERP, warehouse, and accounting systems"
+msgstr "Integrace platebních bran, dopravců a analytiky a napojení na míru na ERP, skladové a účetní systémy"
 
 msgid "Interface"
 msgstr "Rozhraní"
@@ -1498,6 +1525,9 @@ msgstr ""
 msgid "Multimedia"
 msgstr "Multimédia"
 
+msgid "Multiple domains, languages, and currencies managed from a single administration"
+msgstr "Více domén, jazyků a měn spravovaných z jedné administrace"
+
 msgid "My daughter loves it and the Full HD picture is surprisingly good for this size."
 msgstr "Moje dcera ji miluje a Full HD obraz je na tuto velikost překvapivě dobrý."
 
@@ -1627,6 +1657,9 @@ msgstr "Nakupování online"
 msgid "Open"
 msgstr "Otevřená"
 
+msgid "Open the documentation"
+msgstr "Otevřít dokumentaci"
+
 msgid "Optical"
 msgstr "Optická"
 
@@ -1686,6 +1719,9 @@ msgstr "Celkový výkon"
 
 msgid "PANASONIC DMC FT5EP"
 msgstr "PANASONIC DMC FT5EP"
+
+msgid "PHP and Symfony, Next.js with React and TypeScript, PostgreSQL, Elasticsearch, RabbitMQ, and Redis."
+msgstr "PHP a Symfony, Next.js s Reactem a TypeScriptem, PostgreSQL, Elasticsearch, RabbitMQ a Redis."
 
 msgid "PLASMA"
 msgstr "PLAZMOVÁ"
@@ -1867,6 +1903,9 @@ msgstr "Produkty, které stojí za porovnání"
 msgid "Professional assembly"
 msgstr "Odborná montáž"
 
+msgid "Project Base on GitHub"
+msgstr "Project Base na GitHubu"
+
 msgid "Promoted products"
 msgstr "Promované produkty"
 
@@ -1878,6 +1917,9 @@ msgstr "Kvalitní digitální zrcadlovka s CMOS snímačem s rozlišením 18 meg
 
 msgid "Quality set keyboard and optical mouse from Gigabyte. Both components are color-matched to the sleek glossy black color."
 msgstr "klávesnice s myší, multimediální, bezdrátová rádiová 2.4GHz, nano přijímač na USB, 15 multimediálních kláves, dosah až 5m, napájení klávesnice a myši 4x AAA, hmotnost 518 a 60 gramů, klávesnice obsahuje české znaky"
+
+msgid "Questions and ideas"
+msgstr "Otázky a nápady"
 
 msgid "Quick and Safe payment via bank account transfer."
 msgstr "Rychlá a bezpečná platba převodem mezi účty."
@@ -2044,6 +2086,15 @@ msgstr "Shopsys Platform"
 msgid "Shopsys Platform is an e-commerce platform for growing online stores. This demo shop presents its features on a catalog of electronics, books, toys and more."
 msgstr "Shopsys Platform je e-commerce platforma pro rostoucí internetové obchody. Tento demo obchod představuje její funkce na katalogu elektroniky, knih, hraček a dalších produktů."
 
+msgid "Shopsys Platform is developed in a public GitHub repository with its complete change history, upgrade notes, and changelog. New projects start from the Project Base repository."
+msgstr "Shopsys Platform se vyvíjí ve veřejném repozitáři na GitHubu s kompletní historií změn, upgrade notes a changelogem. Nové projekty začínají z repozitáře Project Base."
+
+msgid "Shopsys Platform on GitHub"
+msgstr "Shopsys Platform na GitHubu"
+
+msgid "Shopsys Platform powers both B2C stores selling to consumers and B2B portals with complex pricing, customer roles, multiple warehouses, and ERP integration."
+msgstr "Shopsys Platform pohání B2C e-shopy prodávající koncovým zákazníkům i B2B portály se složitými cenami, zákaznickými rolemi, více sklady a napojením na ERP."
+
 msgid "Shopsys logo"
 msgstr "Logo Shopsys"
 
@@ -2100,6 +2151,9 @@ msgstr "Něco na zub"
 
 msgid "Snacks"
 msgstr "Pochutiny"
+
+msgid "Source code"
+msgstr "Zdrojový kód"
 
 msgid "Spare paper bags for vacuum cleaners CONCEPT Clipper 9030/31/32/33 VP and VP 9130/31/32"
 msgstr "Náhradní papírové sáčky pro vysavače CONCEPT Clipper VP 9030/31/32/33 a VP 9130/31/32"
@@ -2338,6 +2392,9 @@ msgstr "Minimální prostorovou náročností vyniká podstavný odsavač par OP
 msgid "The most useful innovations improve picture, sound, comfort, or energy efficiency without making everyday operation more complicated."
 msgstr "Nejužitečnější inovace zlepšují obraz, zvuk, pohodlí nebo úspornost, aniž by komplikovaly běžné ovládání."
 
+msgid "The official documentation covers installation, the data model, the Frontend API, the storefront, extending the platform, and integrations."
+msgstr "Oficiální dokumentace popisuje instalaci, datový model, Frontend API, storefront, rozšiřování platformy a integrace."
+
 msgid "The photo does not meet our review guidelines."
 msgstr "Fotografie neodpovídá našim pravidlům pro recenze."
 
@@ -2376,6 +2433,9 @@ msgstr "Prodejna se nachází v centru města blízko tramvajové zastávky. Vě
 
 msgid "The store is located near the main road with convenient access by car. Heavy items can be collected from the loading zone."
 msgstr "Prodejna se nachází poblíž hlavní silnice s pohodlným příjezdem autem. Těžké zboží si můžete vyzvednout u nakládací zóny."
+
+msgid "The storefront and the backend are decoupled, so each scales on its own. The platform runs in containers on Kubernetes and handles traffic peaks with automatic scaling."
+msgstr "Storefront a backend jsou oddělené, takže každý škáluje samostatně. Platforma běží v kontejnerech na Kubernetes a špičky návštěvnosti zvládá díky automatickému škálování."
 
 msgid "The switch provides a cost-effective way to create a small network or extend existing ones. Connect not only computers, but also a number of network devices such as IP cameras, network printers and more."
 msgstr "Prvni, Druha, Treti"
@@ -2569,9 +2629,6 @@ msgstr "Mrzí nás, že zvuk nesplnil vaše očekávání. Naše podpora vám po
 msgid "We can help you select products for a comparison, explain their features, and prepare supporting materials. Tell us who you are writing for so we can tailor the selection to your readers."
 msgstr "Pomůžeme vám vybrat produkty do srovnání, vysvětlit jejich funkce a připravit doprovodné podklady. Dejte nám vědět, pro koho píšete, abychom výběr přizpůsobili vašim čtenářům."
 
-msgid "We focus on clear product information, straightforward ordering, and helpful customer care from selection to delivery."
-msgstr "Zaměřujeme se na srozumitelné informace o produktech, jednoduchou objednávku a užitečnou péči od výběru po doručení."
-
 msgid "We publish reviews after checking that they comply with our review guidelines. Reviews from customers whose purchase we can confirm are marked as verified purchases."
 msgstr ""
 
@@ -2583,9 +2640,6 @@ msgstr "Odvezeme a ekologicky zlikvidujeme váš starý spotřebič."
 
 msgid "We will engrave a text of your choice on the product."
 msgstr "Na produkt vygravírujeme text dle vašeho přání."
-
-msgid "We work with manufacturers, distributors, service partners, and creators who can bring useful products and knowledge to customers."
-msgstr "Spolupracujeme s výrobci, distributory, servisními partnery a tvůrci, kteří zákazníkům přinášejí užitečné produkty a znalosti."
 
 msgid "Weekend photography"
 msgstr "Víkendové fotografování"
@@ -2611,6 +2665,9 @@ msgstr "Co je nového u bezdrátových sluchátek"
 msgid "What it means in everyday use"
 msgstr "Co to znamená při každodenním používání"
 
+msgid "What the platform offers"
+msgstr "Co platforma nabízí"
+
 msgid "What to include in your request"
 msgstr "Co uvést v žádosti"
 
@@ -2619,6 +2676,9 @@ msgstr "Co byste měli vědět"
 
 msgid "Where to find us"
 msgstr "Kde nás najdete"
+
+msgid "Who the platform is for"
+msgstr "Pro koho je platforma určena"
 
 msgid "Who will benefit most"
 msgstr "Komu novinka prospěje nejvíce"
@@ -2646,6 +2706,9 @@ msgstr "Odstoupení od smlouvy"
 
 msgid "Withdrawn"
 msgstr "Odstoupeno od smlouvy"
+
+msgid "Would you like to build your own online store on Shopsys Platform, or help others build theirs? These are the best places to start."
+msgstr "Chcete na Shopsys Platform postavit vlastní e-shop, nebo pomáhat se stavbou ostatním? Tady je nejlepší začít."
 
 msgid "Write down the features you need, the limits of your space, and a realistic budget. This quickly separates useful options from unnecessary extras."
 msgstr "Sepište si potřebné funkce, prostorová omezení a realistický rozpočet. Rychle tak oddělíte užitečné možnosti od zbytečností."

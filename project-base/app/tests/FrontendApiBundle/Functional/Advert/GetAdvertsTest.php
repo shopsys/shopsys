@@ -14,6 +14,8 @@ use Shopsys\FrameworkBundle\Component\FileUpload\FileUpload;
 use Shopsys\FrameworkBundle\Component\FileUpload\ImageUploadData;
 use Shopsys\FrameworkBundle\Component\Image\Image;
 use Shopsys\FrameworkBundle\Component\Image\ImageFacade;
+use Shopsys\FrameworkBundle\Component\Router\DomainRouter;
+use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlRouteNameEnum;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Advert\Advert;
 use Shopsys\FrameworkBundle\Model\Advert\AdvertDataFactory;
@@ -225,7 +227,11 @@ final class GetAdvertsTest extends GraphQlTestCase
                         t('Demo category advert', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
                     ),
                 ],
-                'link' => 'https://www.shopsys.com/',
+                'link' => $this->getLocalizedPathOnFirstDomainByRouteName(
+                    FriendlyUrlRouteNameEnum::FRONT_PRODUCT_LIST,
+                    ['id' => $this->getReference(CategoryDataFixture::CATEGORY_ELECTRONICS, Category::class)->getId()],
+                    DomainRouter::SLUG,
+                ),
             ],
             [
                 'name' => 'Test advert footer 1',
