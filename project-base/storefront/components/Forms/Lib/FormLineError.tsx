@@ -1,4 +1,5 @@
 import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
+import { FieldSize } from 'components/Forms/Lib/fieldUtils';
 import { TIDs } from 'cypress/tids';
 import { FieldError } from 'react-hook-form';
 import { twJoin } from 'tailwind-merge';
@@ -7,9 +8,10 @@ type FormLineErrorProps = {
     inputType: 'textarea' | 'text-input' | 'checkbox' | 'text-input-password' | 'select' | 'dropzone';
     error?: FieldError;
     id?: string;
+    textInputSize?: FieldSize;
 };
 
-export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id }) => {
+export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id, textInputSize = 'default' }) => {
     if (error === undefined) {
         return null;
     }
@@ -19,6 +21,7 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id }) 
     const isCheckbox = inputType === 'checkbox';
     const isSelect = inputType === 'select';
     const isDropzone = inputType === 'dropzone';
+    const isSmallField = textInputSize === 'small';
 
     // a checkbox has no field to hold the icon, so the icon leads the message, which lines up with the label text
     // (20px indicator + 8px gap) and keeps a small gap from the checkbox
@@ -41,8 +44,9 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id }) 
                 aria-hidden="true"
                 className={twJoin(
                     'absolute flex size-5 text-text-error',
-                    // Centred in the 56px field above the error.
-                    isInputOrTextArea && '-top-9.5 right-3.5',
+                    // Centred in the field above the error, 56px or 48px when small.
+                    isInputOrTextArea && 'right-3.5',
+                    isInputOrTextArea && (isSmallField ? '-top-8.5' : '-top-9.5'),
                     isInputPassword && '-top-9 right-12',
                     isSelect && '-top-9 right-11 z-2',
                     isDropzone && 'top-1 right-0',

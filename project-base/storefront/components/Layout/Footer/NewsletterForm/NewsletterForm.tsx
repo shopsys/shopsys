@@ -1,8 +1,10 @@
 import { SubmitButton } from 'components/Forms/Button/SubmitButton';
 import { Form } from 'components/Forms/Form/Form';
+import { FIELD_SMALL_BUTTON_HEIGHT_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
 import { TextInputControlled } from 'components/Forms/TextInput/TextInputControlled';
 import { FooterContainer } from 'components/Layout/Footer/FooterContainer';
 import { FormProvider } from 'react-hook-form';
+import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { useNewsletterSubscriptionAgreement } from './newsletterFormMeta';
 import { useNewsletterSubscription } from './useNewsletterSubscription';
@@ -44,6 +46,7 @@ export const NewsletterForm: FC = () => {
                                         className: 'rounded-r-none border-white aria-invalid:border-input-border-error',
                                         label: formMeta.fields.email.label,
                                         required: true,
+                                        inputSize: 'small',
                                         type: 'email',
                                         autoComplete: 'email',
                                     }}
@@ -53,7 +56,7 @@ export const NewsletterForm: FC = () => {
                             <SubmitButton
                                 size="large"
                                 aria-label={t('Subscribe to the newsletter', { ns: 'accessibility' })}
-                                className="min-h-14 rounded-l-none"
+                                className={twJoin(FIELD_SMALL_BUTTON_HEIGHT_CLASS_NAME, 'rounded-l-none')}
                             >
                                 {t('Subscribe')}
                             </SubmitButton>
