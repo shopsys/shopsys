@@ -25,7 +25,7 @@ const getValidItems = <T>(items: unknown, getValidItem: (item: unknown) => T | u
 
 const getValidUuids = (uuids: unknown) => getValidItems(uuids, (uuid) => (isUuid(uuid) ? uuid : undefined));
 
-const removeInvalidValue = (object: UnknownObject, key: string, getValidValue: (value: unknown) => unknown) => {
+const keepOnlyValidValue = (object: UnknownObject, key: string, getValidValue: (value: unknown) => unknown) => {
     if (!(key in object)) {
         return;
     }
@@ -45,9 +45,9 @@ const getValidParameter = (parameter: unknown): UnknownObject | undefined => {
     }
 
     const validParameter = { ...parameter };
-    removeInvalidValue(validParameter, 'values', getValidUuids);
-    removeInvalidValue(validParameter, 'minimalValue', getValidNumber);
-    removeInvalidValue(validParameter, 'maximalValue', getValidNumber);
+    keepOnlyValidValue(validParameter, 'values', getValidUuids);
+    keepOnlyValidValue(validParameter, 'minimalValue', getValidNumber);
+    keepOnlyValidValue(validParameter, 'maximalValue', getValidNumber);
 
     const hasValues = Array.isArray(validParameter.values) && validParameter.values.length > 0;
     const hasRange = 'minimalValue' in validParameter || 'maximalValue' in validParameter;
@@ -61,12 +61,12 @@ export const getFilterWithValidValues = (filter: unknown): FilterOptionsUrlQuery
     }
 
     const validFilter = { ...filter };
-    removeInvalidValue(validFilter, 'brands', getValidUuids);
-    removeInvalidValue(validFilter, 'flags', getValidUuids);
-    removeInvalidValue(validFilter, 'minimalPrice', getValidNumber);
-    removeInvalidValue(validFilter, 'maximalPrice', getValidNumber);
-    removeInvalidValue(validFilter, 'onlyInStock', getValidBoolean);
-    removeInvalidValue(validFilter, 'parameters', (parameters) => getValidItems(parameters, getValidParameter));
+    keepOnlyValidValue(validFilter, 'brands', getValidUuids);
+    keepOnlyValidValue(validFilter, 'flags', getValidUuids);
+    keepOnlyValidValue(validFilter, 'minimalPrice', getValidNumber);
+    keepOnlyValidValue(validFilter, 'maximalPrice', getValidNumber);
+    keepOnlyValidValue(validFilter, 'onlyInStock', getValidBoolean);
+    keepOnlyValidValue(validFilter, 'parameters', (parameters) => getValidItems(parameters, getValidParameter));
 
     if (JSON.stringify(validFilter) === JSON.stringify(filter)) {
         return filter as FilterOptionsUrlQueryType;
