@@ -373,6 +373,9 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
+msgid "Active speakers have a built-in amplifier. Passive speakers need an external amplifier."
+msgstr "Active speakers have a built-in amplifier. Passive speakers need an external amplifier."
+
 msgid "Active/Passive"
 msgstr ""
 
@@ -985,6 +988,9 @@ msgstr ""
 msgid "Ergonomics"
 msgstr ""
 
+msgid "Estimated electricity use in one year, measured in kilowatt-hours."
+msgstr "Estimated electricity use in one year, measured in kilowatt-hours."
+
 msgid "Expect delivery by the end of next month"
 msgstr ""
 
@@ -1275,6 +1281,9 @@ msgstr ""
 
 msgid "In Progress"
 msgstr ""
+
+msgid "Indicates whether the device can connect wirelessly to nearby Bluetooth devices."
+msgstr "Indicates whether the device can connect wirelessly to nearby Bluetooth devices."
 
 msgid "Inkjet printers"
 msgstr "Inkjet printers"
@@ -2302,17 +2311,26 @@ msgstr ""
 msgid "The TV monitor PLS LED, 1000:1, 5ms, 1920x1080, tuner DVB-T/C, PiP +, 2x HDMI, MHL, USB, CI, Scart, 2x 5W speakers, remote control"
 msgstr ""
 
+msgid "The amount of data the device can store."
+msgstr "The amount of data the device can store."
+
 msgid "The best technology saves time, reduces energy consumption, or improves comfort while remaining simple to control and maintain."
 msgstr "The best technology saves time, reduces energy consumption, or improves comfort while remaining simple to control and maintain."
 
 msgid "The branch is close to the business center entrance. Staff will prepare your order at the front desk after you show the order number."
 msgstr ""
 
+msgid "The camera design, such as a compact camera or a digital SLR."
+msgstr "The camera design, such as a compact camera or a digital SLR."
+
 msgid "The checkout always shows the current price and estimated delivery time before the order is confirmed."
 msgstr "The checkout always shows the current price and estimated delivery time before the order is confirmed."
 
 msgid "The colors are vivid and the size is just right for a desk."
 msgstr ""
+
+msgid "The colour of the product exterior."
+msgstr "The colour of the product exterior."
 
 msgid "The design is lovely, but the built-in speakers sound weaker than I expected."
 msgstr ""

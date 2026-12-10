@@ -31,15 +31,22 @@ export const useComparisonPage = () => {
         comparisonSummary,
         removeComparison,
         toggleProductInComparison,
-        isProductInComparison,
+        getCachedSummary,
+        restoreProductInComparison,
         moveProductInComparison,
     } = useComparison({
+        beforeProductRemove: (uuid, order) => {
+            // The preceding move is committed before the queued removal, even if React still shows older query data.
+            const removal = removedProducts.current.get(uuid);
+            const index = order.indexOf(uuid);
+            if (removal && index >= 0) removal.index = index;
+        },
         onProductRemoved: handleProductRemoved,
         onProductRemoveError: (uuid) => removedProducts.current.delete(uuid),
         showAddSuccessMessage: false,
     });
     const { comparison, isProductListFetching, hasProductListError } = useComparisonDetails();
-    const latestComparisonActions = useLatest({ toggleProductInComparison, isProductInComparison, comparisonSummary });
+    const latestComparisonActions = useLatest({ restoreProductInComparison, getCachedSummary });
 
     useEffect(
         () => () => {
@@ -75,9 +82,10 @@ export const useComparisonPage = () => {
         setRestoringProduct({ uuid: product.uuid, index });
         try {
             const actions = latestComparisonActions.current;
-            const list = actions.isProductInComparison(product.uuid)
-                ? actions.comparisonSummary
-                : await actions.toggleProductInComparison(product, GtmProductListNameType.product_comparison_page);
+            const cachedList = actions.getCachedSummary();
+            const list = cachedList?.productUuids.includes(product.uuid)
+                ? cachedList
+                : await actions.restoreProductInComparison(product);
             if (!list) return false;
             // The added product lands on top; move it back after the product that preceded it
             const others = list.productUuids.filter((uuid) => uuid !== product.uuid);

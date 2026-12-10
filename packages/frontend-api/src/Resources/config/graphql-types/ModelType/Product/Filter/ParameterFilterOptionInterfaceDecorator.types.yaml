@@ -10,6 +10,9 @@ ParameterFilterOptionInterfaceDecorator:
             isCollapsed:
                 type: "Boolean!"
                 description: "Indicator whether the parameter should be collapsed based on the current category setting"
+            explanation:
+                type: "String"
+                description: "Localized explanation of the parameter"
             name:
                 type: "String!"
                 description: "The parameter name"

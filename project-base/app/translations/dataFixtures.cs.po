@@ -373,6 +373,9 @@ msgstr "Akce"
 msgid "Active"
 msgstr "Aktivní"
 
+msgid "Active speakers have a built-in amplifier. Passive speakers need an external amplifier."
+msgstr "Aktivní reproduktory mají vestavěný zesilovač. Pasivní reproduktory potřebují externí zesilovač."
+
 msgid "Active/Passive"
 msgstr "Aktivní/Pasivní"
 
@@ -985,6 +988,9 @@ msgstr "Excelentní ergonomie"
 msgid "Ergonomics"
 msgstr "Ergonomie"
 
+msgid "Estimated electricity use in one year, measured in kilowatt-hours."
+msgstr "Odhadovaná spotřeba elektřiny za rok v kilowatthodinách."
+
 msgid "Expect delivery by the end of next month"
 msgstr "Očekávejte dodávku koncem příštího měsíce"
 
@@ -1275,6 +1281,9 @@ msgstr "Rozlišení, co tě vtáhne"
 
 msgid "In Progress"
 msgstr "Vyřizuje se"
+
+msgid "Indicates whether the device can connect wirelessly to nearby Bluetooth devices."
+msgstr "Udává, zda se zařízení může bezdrátově připojit k okolním zařízením přes Bluetooth."
 
 msgid "Inkjet printers"
 msgstr "Inkoustové tiskárny"
@@ -2302,17 +2311,26 @@ msgstr "To rádi slyšíme. Děkujeme, že jste si vybrali náš obchod."
 msgid "The TV monitor PLS LED, 1000:1, 5ms, 1920x1080, tuner DVB-T/C, PiP +, 2x HDMI, MHL, USB, CI, Scart, 2x 5W speakers, remote control"
 msgstr "Televizní monitor PLS LED, 1000:1, 5ms, 1920x1080, tuner DVB-T/C, PiP+, 2x HDMI, MHL, USB, CI, Scart, 2x 5W repro, dálkový ovladač"
 
+msgid "The amount of data the device can store."
+msgstr "Množství dat, které lze do zařízení uložit."
+
 msgid "The best technology saves time, reduces energy consumption, or improves comfort while remaining simple to control and maintain."
 msgstr "Nejlepší technologie šetří čas, snižují spotřebu nebo zvyšují pohodlí a přitom zůstávají snadno ovladatelné i udržovatelné."
 
 msgid "The branch is close to the business center entrance. Staff will prepare your order at the front desk after you show the order number."
 msgstr "Pobočka je blízko vchodu do business centra. Po předložení čísla objednávky vám personál připraví objednávku u předního pultu."
 
+msgid "The camera design, such as a compact camera or a digital SLR."
+msgstr "Konstrukční typ fotoaparátu, například kompakt nebo digitální zrcadlovka."
+
 msgid "The checkout always shows the current price and estimated delivery time before the order is confirmed."
 msgstr "Košík před potvrzením objednávky vždy zobrazí aktuální cenu a odhadovaný čas doručení."
 
 msgid "The colors are vivid and the size is just right for a desk."
 msgstr "Barvy jsou živé a velikost je tak akorát na stůl."
+
+msgid "The colour of the product exterior."
+msgstr "Barva vnějšího povrchu výrobku."
 
 msgid "The design is lovely, but the built-in speakers sound weaker than I expected."
 msgstr "Design je krásný, ale vestavěné reproduktory znějí slaběji, než jsem očekávala."

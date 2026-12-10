@@ -155,6 +155,7 @@ export const FilterPanel: FC<FilterPanelProps> = ({
             const unitName = 'unit' in parameter ? parameter.unit?.name : undefined;
             filterGroups.push({
                 id: parameter.uuid,
+                explanation: parameter.explanation,
                 title: parameter.name + (unitName ? ` (${unitName})` : ''),
                 isActive,
                 isAvailable,
@@ -252,11 +253,9 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                 data-tid={TIDs.filter_panel}
                 id="filter-panel"
             >
-                <div className="grid grid-cols-[2.25rem_1fr_2.25rem] items-center p-5">
+                <div className="grid grid-cols-[2.25rem_1fr_2.25rem] items-center border-border-less border-b bg-background-more p-5">
                     <span aria-hidden="true" />
-                    <span className="min-w-0 truncate text-center font-secondary font-semibold">
-                        {t('Product filter')}
-                    </span>
+                    <h2 className="min-w-0 truncate text-center font-secondary font-semibold">{t('Filters')}</h2>
                     <DrawerCloseButton
                         aria-label={t('Close filter panel', { ns: 'accessibility' })}
                         title={t('Close filter panel')}
@@ -290,6 +289,9 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                     href="#product-list"
                     title={t('Skip filters', { ns: 'accessibility' })}
                 />
+                <h2 className="h5 rounded-t-md border-border-less border-b bg-background-more px-4 py-3">
+                    {t('Filters')}
+                </h2>
                 <div>
                     {primaryGroups.find((group) => group.id === 'availability')?.content}
                     <div className="divide-y divide-border-less">
@@ -318,7 +320,7 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                         className="h-[min(44rem,calc(100dvh-4rem))] max-h-[calc(100dvh-4rem)]"
                         contentClassName="flex min-h-0 flex-1 flex-col"
                         size="medium"
-                        title={t('Product filter')}
+                        title={t('Filters')}
                         onClose={closeFilterPanel}
                     >
                         <section

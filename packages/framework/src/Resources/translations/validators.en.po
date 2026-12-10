@@ -166,6 +166,9 @@ msgstr ""
 msgid "Opening hours setting is not valid"
 msgstr ""
 
+msgid "Parameter explanation cannot be longer than {{ limit }} characters"
+msgstr ""
+
 msgid "Parameter group name cannot be longer than {{ limit }} characters"
 msgstr ""
 

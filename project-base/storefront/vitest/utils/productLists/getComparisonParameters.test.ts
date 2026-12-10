@@ -22,6 +22,15 @@ describe('getComparisonParameters', () => {
         expect(result[0].isDifferent).toBe(false);
     });
 
+    test.each(['Supported connections', null])('preserves the shared parameter explanation %j', (explanation) => {
+        const result = getComparisonParameters([
+            product([{ ...parameter('ports', ['USB']), explanation }]),
+            product([{ ...parameter('ports', ['HDMI']), explanation }]),
+        ]);
+
+        expect(result[0].explanation).toBe(explanation);
+    });
+
     test('keeps missing values in the correct product column and distinguishes them from No', () => {
         const result = getComparisonParameters([product([]), product([parameter('ports', ['No'])]), product([])]);
 
