@@ -1,6 +1,8 @@
+import { Button } from 'components/Forms/Button/Button';
 import { SubmitButton } from 'components/Forms/Button/SubmitButton';
 import { Form, FormBlockWrapper, FormButtonWrapper, FormContentWrapper, FormHeading } from 'components/Forms/Form/Form';
 import { FormLine } from 'components/Forms/Lib/FormLine';
+import { FIELD_SMALL_BUTTON_HEIGHT_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
 import { Textarea } from 'components/Forms/Textarea/Textarea';
 import { TextInput } from 'components/Forms/TextInput/TextInput';
 import { TextInputControlled } from 'components/Forms/TextInput/TextInputControlled';
@@ -17,6 +19,8 @@ import { StyleguidePreview, StyleguideSpecimen, StyleguideSubSection } from './S
 export const StyleguideForms: FC = () => (
     <>
         <StyleguideFieldStates />
+
+        <StyleguideSmallField />
 
         <StyleguideSubSection description="Submit the empty form to see the error state." title="Form layout">
             <StyleguidePreview className="max-w-xl">
@@ -97,6 +101,38 @@ const StyleguideFieldStates: FC = () => {
                         value={note}
                         onChange={handleNoteChange}
                     />
+                </StyleguideSpecimen>
+            </StyleguidePreview>
+        </StyleguideSubSection>
+    );
+};
+
+const StyleguideSmallField: FC = () => {
+    const [code, setCode] = useState('');
+
+    const handleCodeChange = (event: ChangeEvent<HTMLInputElement>) => setCode(event.target.value);
+
+    return (
+        <StyleguideSubSection
+            description="For a form of a single field and its button side by side with a small gap, such as a discount code or the newsletter. The label is the placeholder, screen readers still read the label, and the button takes the height of the field."
+            title="Small field"
+        >
+            <StyleguidePreview className="max-w-xl">
+                <StyleguideSpecimen className="w-full" label='inputSize="small"'>
+                    <div className="flex items-start gap-2">
+                        <div className="min-w-0 flex-1">
+                            <TextInput
+                                id="styleguide-field-small"
+                                label="Discount code"
+                                inputSize="small"
+                                value={code}
+                                onChange={handleCodeChange}
+                            />
+                        </div>
+                        <Button className={FIELD_SMALL_BUTTON_HEIGHT_CLASS_NAME} size="large">
+                            Apply code
+                        </Button>
+                    </div>
                 </StyleguideSpecimen>
             </StyleguidePreview>
         </StyleguideSubSection>
