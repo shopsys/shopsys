@@ -65,6 +65,7 @@ export const PasswordInputControlled = <TFieldValues extends FieldValues, TTrans
                 aria-label={passwordInputProps['aria-label']}
                 aria-labelledby={passwordInputProps['aria-labelledby']}
                 autoComplete={passwordInputProps.autoComplete}
+                hasTrailingIconButton
                 hasError={!!error}
                 id={passwordInputId}
                 label={passwordInputProps.label}

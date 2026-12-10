@@ -34,6 +34,8 @@ export type TextInputProps = NativeProps & {
     label?: ReactNode;
     hasError?: boolean;
     hasWarning?: boolean;
+    // an icon button inside the field at its right end, like the password visibility toggle
+    hasTrailingIconButton?: boolean;
 };
 
 export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
@@ -42,6 +44,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
             label,
             hasError,
             hasWarning,
+            hasTrailingIconButton,
             name,
             id,
             disabled,
@@ -90,6 +93,10 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
                     '[&:-webkit-autofill]:focus:bg-input-bg-default! [&:-webkit-autofill]:focus:shadow-inner!',
                     FIELD_HEIGHT_CLASS_NAME,
                     FIELD_VALUE_PADDING_CLASS_NAME,
+                    // the value stops before the icons at the right end of the field: the error icon of FormLineError,
+                    // and an icon button with the error icon left of it
+                    hasError && 'pr-10',
+                    hasTrailingIconButton && (hasError ? 'pr-18' : 'pr-12'),
                     type === 'password' && 'text-input-text-default',
                     className,
                 )}
