@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Tests\FrontendApiBundle\Functional\Settings;
 
 use App\DataFixtures\Demo\OrganizationDataFixture;
+use PHPUnit\Framework\Attributes\Group;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Mail\Setting\MailSettingFacade;
+use Shopsys\FrameworkBundle\Model\Seo\SeoSettingFacade;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
 class SeoSettingTest extends GraphQlTestCase
@@ -16,6 +18,20 @@ class SeoSettingTest extends GraphQlTestCase
      * @inject
      */
     private MailSettingFacade $mailSettingFacade;
+
+    /**
+     * @inject
+     */
+    private SeoSettingFacade $seoSettingFacade;
+
+    #[Group('multidomain')]
+    public function testOnlyOtherDomainsInCurrentGroupAreReturned(): void
+    {
+        $this->seoSettingFacade->setAllAlternativeDomains([[2, Domain::FIRST_DOMAIN_ID]]);
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/SeoSettingsQuery.graphql');
+
+        self::assertSame([2], $this->getResponseDataForGraphQlType($response, 'settings')['seo']['alternativeDomainIds']);
+    }
 
     public function testGetSeoSettings(): void
     {

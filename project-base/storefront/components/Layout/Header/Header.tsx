@@ -1,19 +1,22 @@
 import { Webline } from 'components/Layout/Webline/Webline';
 import { TIDs } from 'cypress/tids';
+import { TypeHreflangLink } from 'graphql/types';
 import dynamic from 'next/dynamic';
 import { useMediaMin } from 'utils/ui/useMediaMin';
 import { DeferredAutocompleteSearch } from './AutocompleteSearch/DeferredAutocompleteSearch';
 import { DeferredCartInHeader } from './Cart/DeferredCartInHeader';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo/Logo';
 import { DeferredMenuIconic } from './MenuIconic/DeferredMenuIconic';
 
 const HeaderContact = dynamic(() => import('./Contact/HeaderContact').then((component) => component.HeaderContact));
 
 type HeaderProps = {
+    hreflangLinks?: TypeHreflangLink[];
     simpleHeader?: boolean;
 };
 
-export const Header: FC<HeaderProps> = ({ simpleHeader }) => {
+export const Header: FC<HeaderProps> = ({ hreflangLinks, simpleHeader }) => {
     const isDesktop = useMediaMin('vl');
 
     return (
@@ -38,6 +41,8 @@ export const Header: FC<HeaderProps> = ({ simpleHeader }) => {
                     <div className="order-2 ml-auto vl:flex hidden">
                         <DeferredMenuIconic isDesktop={isDesktop} />
                     </div>
+
+                    <LanguageSwitcher hreflangLinks={hreflangLinks} />
 
                     <DeferredCartInHeader isDesktop={isDesktop} />
                 </div>

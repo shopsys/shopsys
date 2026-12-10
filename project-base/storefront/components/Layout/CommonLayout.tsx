@@ -84,7 +84,8 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
     bottomContent,
 }) => {
     const { t } = useTranslation();
-    const { isNoindex } = useSeo({ seo, defaultMetaRobots });
+    const { isNoindex, hreflangLinks: seoPageLinks } = useSeo({ seo, defaultMetaRobots });
+    const languageLinks = seoPageLinks ?? hreflangLinks;
     const isPageLoading = useSessionStore((s) => s.isPageLoading);
     const setIsUserMenuOpen = useSessionStore((s) => s.setIsUserMenuOpen);
     const router = useRouter();
@@ -149,6 +150,7 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                 {isDesktop && (
                     <FixedHeader
                         fixedHeaderRef={fixedHeaderRef}
+                        hreflangLinks={languageLinks}
                         isVisible={isFixedHeaderVisible}
                         navigation={navigationData?.navigation}
                     />
@@ -163,7 +165,7 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                     ref={siteHeaderRef}
                     tabIndex={-1}
                 >
-                    <Header />
+                    <Header hreflangLinks={languageLinks} />
                     <DeferredNavigation
                         isDesktop={isDesktop}
                         isNavigationFetching={isNavigationFetching}

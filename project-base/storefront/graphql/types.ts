@@ -4206,6 +4206,8 @@ export type TypeSeoPage = TypeHreflang & TypeSeo & {
 /** Represents settings of SEO */
 export type TypeSeoSetting = {
   __typename?: 'SeoSetting';
+  /** IDs of the other domains in the current domain's alternative language group */
+  alternativeDomainIds: Array<Scalars['Int']['output']>;
   /** Organization details for structured data on the current domain */
   organization: TypeOrganizationSetting;
   /** Robots.txt's file content */

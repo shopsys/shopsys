@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\Seo;
 
 use Nette\Utils\Json;
+use Shopsys\FrameworkBundle\Component\Redis\CleanStorefrontCacheFacade;
 use Shopsys\FrameworkBundle\Component\Setting\Setting;
 use Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch\BlogArticleExportQueueFacade;
 use Shopsys\FrameworkBundle\Model\Product\Recalculation\ProductRecalculationDispatcher;
@@ -19,6 +20,7 @@ class SeoSettingFacade
         protected readonly Setting $setting,
         protected readonly ProductRecalculationDispatcher $productRecalculationDispatcher,
         protected readonly BlogArticleExportQueueFacade $blogArticleExportQueueFacade,
+        protected readonly CleanStorefrontCacheFacade $cleanStorefrontCacheFacade,
     ) {
     }
 
@@ -77,6 +79,8 @@ class SeoSettingFacade
     {
         $this->setting->set(self::SEO_ALTERNATIVE_DOMAINS, Json::encode($alternativeLanguageDomains));
 
+        $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::SETTINGS_QUERY_KEY_PART);
+        $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::SEO_PAGE_QUERY_KEY_PART);
         $this->productRecalculationDispatcher->dispatchAllProducts();
 
         foreach ($alternativeLanguageDomains as $alternativeLanguageDomain) {

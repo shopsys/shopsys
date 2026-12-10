@@ -11547,6 +11547,15 @@ Represents settings of SEO
 </thead>
 <tbody>
 <tr>
+<td colspan="2" valign="top"><strong id="seosetting.alternativedomainids">alternativeDomainIds</strong></td>
+<td valign="top">[<a href="#int">Int</a>!]!</td>
+<td>
+
+IDs of the other domains in the current domain's alternative language group
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="seosetting.organization">organization</strong></td>
 <td valign="top"><a href="#organizationsetting">OrganizationSetting</a>!</td>
 <td>
