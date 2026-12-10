@@ -1,7 +1,8 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { SkeletonModuleCustomerOrders } from 'components/Blocks/Skeleton/SkeletonModuleCustomerOrders';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
-import { CustomerEmptyContent } from 'components/Pages/Customer/CustomerEmptyContent';
 import { DEFAULT_ORDERS_SIZE } from 'config/constants';
 import { TypeListedOrderFragment } from 'graphql/requests/orders/fragments/ListedOrderFragment.generated';
 import { useAddOrderItemsToCart } from 'utils/cart/useAddOrderItemsToCart';
@@ -33,13 +34,14 @@ export const OrdersContent: FC<OrdersContentProps> = ({
     }
 
     if (orders.length === 0) {
+        const isFiltered = hasActiveFilters || hasActiveStatus;
+
         return (
-            <CustomerEmptyContent
-                title={
-                    hasActiveFilters || hasActiveStatus ? t('No orders match your filters') : t('You have no orders')
-                }
+            <EmptyState
+                icon={OrderIcon}
+                title={isFiltered ? t('No orders match your filters') : t('You have no orders')}
                 description={
-                    hasActiveFilters || hasActiveStatus
+                    isFiltered
                         ? t('Try adjusting or clearing your filters to see more orders.')
                         : t('Your order history will appear here after your first purchase.')
                 }

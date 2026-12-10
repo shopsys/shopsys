@@ -1,4 +1,5 @@
-import { InfoIcon } from 'components/Basic/Icon/InfoIcon';
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { SkeletonModuleCustomerComplaints } from 'components/Blocks/Skeleton/SkeletonModuleCustomerComplaints';
 import { PaginationProvider } from 'components/providers/PaginationProvider';
@@ -19,10 +20,12 @@ export const OrderedItemsContent: FC<OrderedItemsContentProps> = ({ areOrderedIt
 
     if (!items?.length && !areOrderedItemsFetching) {
         return (
-            <div className="flex gap-2 text-lg vl:text-xl">
-                <InfoIcon className="w-5" />
-                {t('You have no ordered items')}
-            </div>
+            <EmptyState
+                description={t('Products from your orders will appear here.')}
+                icon={OrderIcon}
+                size="compact"
+                title={t('You have no ordered items')}
+            />
         );
     }
 
