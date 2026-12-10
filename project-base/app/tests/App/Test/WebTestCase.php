@@ -292,7 +292,7 @@ abstract class WebTestCase extends BaseWebTestCase implements ServiceContainerTe
      * DelayedEnvelope/DispatchCollectedEnvelopesSubscriber.
      * Until the subscriber is called, the messages are collected only in the DelayedEnvelopesCollector.
      */
-    private function dispatchFakeKernelResponseEventToTriggerSendMessageToTransport(): void
+    protected function dispatchFakeKernelResponseEventToTriggerSendMessageToTransport(): void
     {
         $fakeKernelResponseEvent = new ResponseEvent(
             self::$kernel,

@@ -502,7 +502,7 @@ describe('getAuthExchangeOptions', () => {
             vi.stubGlobal('fetch', backendFetch);
             const redisClient = {
                 isReady: true,
-                get: vi.fn().mockResolvedValue(JSON.stringify(anonymousData)),
+                get: vi.fn().mockResolvedValueOnce('1').mockResolvedValueOnce(JSON.stringify(anonymousData)),
                 set: vi.fn(),
             };
             const client = new Client({
@@ -548,7 +548,7 @@ describe('getAuthExchangeOptions', () => {
                 expect(removeTokensMock).toHaveBeenCalledExactlyOnceWith(domainConfig, context);
                 expect(setTokensMock).not.toHaveBeenCalled();
                 expect(backendFetch).toHaveBeenCalledTimes(refreshTokenStatus === 'missing' ? 0 : 1);
-                expect(redisClient.get).toHaveBeenCalledTimes(1);
+                expect(redisClient.get).toHaveBeenCalledTimes(2);
             }
         },
     );

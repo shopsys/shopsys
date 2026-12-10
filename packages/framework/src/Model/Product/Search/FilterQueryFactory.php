@@ -14,6 +14,7 @@ use Shopsys\FrameworkBundle\Model\Pricing\PricingSetting;
 use Shopsys\FrameworkBundle\Model\Product\Brand\Brand;
 use Shopsys\FrameworkBundle\Model\Product\Elasticsearch\ProductIndex;
 use Shopsys\FrameworkBundle\Model\Product\Filter\ProductFilterData;
+use Shopsys\FrameworkBundle\Model\Product\TopProduct\TopProductRepository;
 
 class FilterQueryFactory
 {
@@ -24,6 +25,7 @@ class FilterQueryFactory
         protected readonly Domain $domain,
         protected readonly CategoryAutomatedFilterFacade $categoryAutomatedFilterFacade,
         protected readonly PricingSetting $pricingSetting,
+        protected readonly TopProductRepository $topProductRepository,
     ) {
     }
 
@@ -279,16 +281,10 @@ class FilterQueryFactory
 
     public function createPromotedOnDomainFilter(?int $limit = null): FilterQuery
     {
-        $filterQuery = $this->createVisible()
-            ->filterOnlySellable()
-            ->filterOnlyPromoted()
-            ->applyOrderingByTopProductPosition();
-
-        if ($limit !== null) {
-            $filterQuery = $filterQuery->setLimit($limit);
-        }
-
-        return $filterQuery;
+        return $this->createSellableProductsByProductIdsFilter(
+            $this->topProductRepository->getOrderedProductIdsForDomain($this->domain->getId()),
+            $limit,
+        );
     }
 
     protected function filterByCategory(FilterQuery $filterQuery, Category $category): FilterQuery
