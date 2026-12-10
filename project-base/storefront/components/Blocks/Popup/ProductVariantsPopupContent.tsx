@@ -1,5 +1,6 @@
 import { Alert } from 'components/Basic/Alert/Alert';
-import { InfoIcon } from 'components/Basic/Icon/InfoIcon';
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { VariantIcon } from 'components/Basic/Icon/VariantIcon';
 import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
 import { ProductListItemButtons } from 'components/Blocks/Product/ProductsList/ProductListItemActions';
 import { TIDs } from 'cypress/tids';
@@ -81,11 +82,7 @@ export const ProductVariantsPopupContent: FC<ProductVariantsPopupContentProps> =
     }
 
     if (product.variants.length === 0) {
-        return (
-            <Alert icon={InfoIcon} variant="info">
-                {t('No variants are available.')}
-            </Alert>
-        );
+        return <EmptyState icon={VariantIcon} size="compact" title={t('No variants are available')} />;
     }
 
     return (
