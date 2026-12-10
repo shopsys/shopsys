@@ -66,7 +66,7 @@ export const StyleguideLinks: FC = () => (
                 </>,
                 'Cards are not text links: they react to hover by their surface, never by an underline.',
                 'A product image with its name inside a row with other content is a row link: only the name is underlined on hover.',
-                'Exceptions: the main menu in the header responds with color only, and the icon actions on a product (wishlist, compare, ask a question) stay muted until hover.',
+                'Exceptions: the main menu in the header and the muted links of the footer respond with color only, and the icon actions on a product (wishlist, compare, ask a question) stay muted until hover.',
                 'Focus keeps the orange background. Do not style links with underline or text link classes by hand.',
             ]}
         />

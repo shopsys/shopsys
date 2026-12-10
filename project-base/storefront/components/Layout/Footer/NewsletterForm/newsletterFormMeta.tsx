@@ -1,8 +1,10 @@
 import { Link } from 'components/Basic/Link/Link';
 import { validateEmail } from 'components/Forms/validationRules';
+import { FOOTER_LINK_COLOR_CLASS_NAME } from 'components/Layout/Footer/footerUtils';
 import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
 import Trans from 'next-translate/Trans';
 import { UseFormReturn } from 'react-hook-form';
+import { twJoin } from 'tailwind-merge';
 import { NewsletterFormType } from 'types/form';
 import { FormMeta } from 'types/formMeta';
 import { createFields } from 'utils/forms/createFields';
@@ -10,8 +12,6 @@ import { useFormWrapper } from 'utils/forms/useFormWrapper';
 import { yupResolver } from 'utils/forms/yupResolver';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import * as Yup from 'yup';
-
-const newsletterAgreementTextTwClass = 'text-text-inverted text-sm';
 
 export const useNewsletterForm = (): [UseFormReturn<NewsletterFormType>, NewsletterFormType] => {
     const { t } = useTranslation();
@@ -46,13 +46,19 @@ export const useNewsletterSubscriptionAgreement = () => {
 
     return (
         <Trans
-            defaultTrans="By submitting, you agree to receive our newsletter. <lnk1>Personal data processing</lnk1>."
+            defaultTrans="You agree to receive our newsletter and can unsubscribe at any time. See our <lnk1>privacy policy</lnk1>."
             i18nKey="NewsletterSubscriptionAgreement"
             components={{
                 lnk1: privacyPolicyArticleUrl ? (
-                    <Link className="text-sm" tone="inverted" href={privacyPolicyArticleUrl} target="_blank" />
+                    // the link does not break, so a longer translation wraps before it instead of splitting it in two lines
+                    <Link
+                        className={twJoin('whitespace-nowrap', FOOTER_LINK_COLOR_CLASS_NAME)}
+                        href={privacyPolicyArticleUrl}
+                        target="_blank"
+                        tone="subtle"
+                    />
                 ) : (
-                    <span className={newsletterAgreementTextTwClass} />
+                    <span />
                 ),
             }}
         />

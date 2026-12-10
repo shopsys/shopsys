@@ -574,6 +574,9 @@ msgstr "Starostlivosť a údržba"
 msgid "Care and maintenance | Demo shop"
 msgstr "Starostlivosť a údržba | Demo obchod"
 
+msgid "Careers"
+msgstr "Kariéra"
+
 msgid "Cart"
 msgstr "Košík"
 
@@ -664,8 +667,8 @@ msgstr "Kompaktný, jednoducho sa nastavuje a je ideálny do menšej izby."
 msgid "Compare dimensions, controls, connectivity, energy consumption, and warranty conditions before making the final choice."
 msgstr ""
 
-msgid "Complaint"
-msgstr "Reklamcia"
+msgid "Complaints"
+msgstr "Reklamácie"
 
 msgid "Computer accessories"
 msgstr "Počítačové príslušenstvo"
@@ -696,9 +699,6 @@ msgstr "Napíšte nám"
 
 msgid "Cookie consent"
 msgstr "Súhlas so súbormi cookies"
-
-msgid "Cooperation"
-msgstr "Spolupráca"
 
 msgid "Coupon valued to 100 Czech crowns."
 msgstr "Kupón v hodnote 100 českých korún."
@@ -825,9 +825,6 @@ msgstr "Predstavenie Demo shopu"
 
 msgid "Demo stores provide personal collection, product advice, and selected customer-care services."
 msgstr ""
-
-msgid "Department stores services"
-msgstr "Služby obchodných domov"
 
 msgid "Desktop computers"
 msgstr "Stolové počítače"
@@ -1006,6 +1003,9 @@ msgstr "Predĺžená záruka na 5 rokov"
 msgid "Extension rod plastic TM-4610"
 msgstr "Predlžovacia tyč plastová TM-4610"
 
+msgid "FAQ"
+msgstr "Časté otázky"
+
 msgid "Family entertainment"
 msgstr "Rodinná zábava"
 
@@ -1060,14 +1060,8 @@ msgstr "Jedlo"
 msgid "Food is any substance consumed to provide nutritional support for the body. It is usually of plant or animal origin, and contains essential nutrients, such as fats, proteins, vitamins, or minerals. The substance is ingested by an organism and assimilated by the organism's cells to provide energy, maintain life, or stimulate growth."
 msgstr "Potrava je akákoľvek látka konzumovaná na poskytnutie výživovej podpory telu. Je zvyčajne rastlinného alebo živočíšneho pôvodu a obsahuje základné živiny, ako sú tuky, bielkoviny, vitamíny alebo minerály. Látka je prijímaná organizmom a asimilovaná bunkami organizmu na poskytnutie energie, udržanie života alebo stimuláciu rastu."
 
-msgid "For press"
-msgstr "Pre tlač"
-
 msgid "Forgotten password"
 msgstr "Zabudnuté heslo"
-
-msgid "Frequently Asked Questions FAQ"
-msgstr "Často kladené otázky FAQ"
 
 msgid "From a cosy film night to capturing a weekend away, the right technology makes everyday moments more enjoyable. Explore our selection of televisions and accessories for your next story."
 msgstr "Od pohodového filmového večera po zachytenie víkendových zážitkov – správna technika spríjemní každodenné chvíle. Pozrite si náš výber televízorov a príslušenstva pre svoj ďalší článok."
@@ -1137,9 +1131,6 @@ msgstr "GoPay - Platba kartou"
 
 msgid "GoPay - Quick Bank Account Transfer"
 msgstr "GoPay - Rýchly bankový prevod"
-
-msgid "Goods care"
-msgstr "Starostlivosť o tovar"
 
 msgid "Growing"
 msgstr "Rastie"
@@ -1291,9 +1282,6 @@ msgstr "Atramentové tlačiarne"
 msgid "Innovative Technology"
 msgstr "Inovatívna technológia"
 
-msgid "Installment plan"
-msgstr "Splátkový plán"
-
 msgid "Interface"
 msgstr "Rozhranie"
 
@@ -1308,9 +1296,6 @@ msgstr "Tovary v akci"
 
 msgid "JURA Impressa J9 TFT Carbon"
 msgstr "JURA Impressa J9 TFT Carbon"
-
-msgid "Job at Shopsys"
-msgstr "Práca v Shopsys"
 
 msgid "Join our team"
 msgstr "Pridajte sa k nášmu tímu"
@@ -1687,6 +1672,9 @@ msgstr "Spotrebná elektronika zahŕňa elektronické zariadenia každodenného 
 msgid "Our sample stores combine personal collection with practical assistance before and after purchase."
 msgstr ""
 
+msgid "Our stores"
+msgstr "Kde nás nájdete"
+
 msgid "Outdoor toys"
 msgstr "Vonkajšie hračky"
 
@@ -1723,8 +1711,14 @@ msgstr "Trvanlivé potraviny"
 msgid "Parallel port"
 msgstr "Paralelný port"
 
+msgid "Partnerships"
+msgstr "Spolupráca"
+
 msgid "Pay by bank transfer {qr_code}"
 msgstr "Plaťte bankovým prevodom {qr_code}"
+
+msgid "Pay in instalments"
+msgstr "Nákup na splátky"
 
 msgid "Pay later"
 msgstr "Zaplatiť neskôr"
@@ -1801,6 +1795,9 @@ msgstr "Prémiový výkon"
 msgid "PremiumCord micro USB, A-B, 1m"
 msgstr "PremiumCord micro USB, A-B, 1m"
 
+msgid "Press"
+msgstr "Pre médiá"
+
 msgid "Pressure"
 msgstr "Tlak"
 
@@ -1841,7 +1838,7 @@ msgid "Processor frequency"
 msgstr "Frekvencia procesora"
 
 msgid "Product care"
-msgstr "Starostlivosť o produkty"
+msgstr "Starostlivosť o tovar"
 
 msgid "Product comparison"
 msgstr "Porovnanie produktov"
@@ -1951,6 +1948,9 @@ msgstr "Vysoká odozva a spoločhlivosť"
 msgid "Return the product complete, safely packed, and with its accessories. This demonstration text is not a substitute for the legally required instructions of a real merchant."
 msgstr ""
 
+msgid "Returns"
+msgstr "Vrátenie tovaru"
+
 msgid "Right-handed"
 msgstr "Pravoruká"
 
@@ -2046,6 +2046,9 @@ msgstr ""
 
 msgid "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
 msgstr ""
+
+msgid "Shipping and payment"
+msgstr "Doprava a platba"
 
 msgid "Shopsys Platform"
 msgstr "Shopsys Platform"
@@ -2151,6 +2154,12 @@ msgstr "Štandardná sadzba"
 
 msgid "Start with your everyday needs"
 msgstr ""
+
+msgid "Store services"
+msgstr "Služby predajní"
+
+msgid "Store terms"
+msgstr "Podmienky predajní"
 
 msgid "Stores"
 msgstr "Predajne"
@@ -2293,11 +2302,8 @@ msgstr "Televízory a obrazovky"
 msgid "Televisions and displays | Demo shop"
 msgstr "Televízory a obrazovky | Demo shop"
 
-msgid "Terms and conditions of department stores"
-msgstr "Obchodné podmienky obchodných domov"
-
-msgid "Terms and conditions of eshop"
-msgstr "Obchodné podmienky e-shopu"
+msgid "Terms and conditions"
+msgstr "Obchodné podmienky"
 
 msgid "Thank you for the feedback. We have passed your note about the remote control to the manufacturer."
 msgstr "Ďakujeme za spätnú väzbu. Vašu pripomienku k diaľkovému ovládaču sme odovzdali výrobcovi."
@@ -2485,9 +2491,6 @@ msgstr "OKI MC861cdxn+, farebná A3 34/26 ppm ProQ2400 dpi PCL/PS,USB 2.0,LPT,LA
 msgid "Toys"
 msgstr "Hračky"
 
-msgid "Transport and payment"
-msgstr "Doprava a platba"
-
 msgid "Tube type: Universal. Diameter: 32mm."
 msgstr "Typ hubice: Univerzálna. Priemer: 32 mm."
 
@@ -2635,9 +2638,6 @@ msgstr "Čo uviesť v žiadosti"
 msgid "What you should know"
 msgstr ""
 
-msgid "Where to find us"
-msgstr "Kde nás nájdete"
-
 msgid "Who will benefit most"
 msgstr ""
 
@@ -2658,9 +2658,6 @@ msgstr "Drôtový"
 
 msgid "Wishlist"
 msgstr "Obľúbené produkty"
-
-msgid "Withdrawal from contract"
-msgstr "Odstúpenie od zmluvy"
 
 msgid "Withdrawn"
 msgstr "Odstúpené od zmluvy"

@@ -1,152 +1,119 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
-import { getLinkClassName } from 'components/Basic/Link/linkUtils';
+import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
-import { useDomainConfig } from 'components/providers/DomainConfigProvider';
+import { IS_FOOTER_NEWSLETTER_ENABLED } from 'config/constants';
 import { TIDs } from 'cypress/tids';
+import { Fragment } from 'react';
+import { twJoin } from 'tailwind-merge';
+import { FooterArticle } from 'types/footerArticle';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { removeSpaces } from 'utils/removeSpaces';
-import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
-import { twMergeCustom } from 'utils/twMerge';
-import { useContacts } from 'utils/useContacts';
 import { FooterProps } from './Footer';
 import { FooterContainer } from './FooterContainer';
+import { FooterCopyright } from './FooterCopyright';
+import { FooterCarriersSkeleton } from './FooterExtras';
+import { FooterHelp } from './FooterHelp';
+import { FooterNewsletterPlaceholder } from './FooterNewsletter';
+import {
+    FOOTER_ACCORDION_CLASS_NAME,
+    FOOTER_ACCORDION_TITLE_CLASS_NAME,
+    FOOTER_COLUMN_CLASS_NAME,
+    FOOTER_COLUMN_LINK_CLASS_NAME,
+    FOOTER_COLUMN_TITLE_CLASS_NAME,
+    FOOTER_EXTRAS_CLASS_NAME,
+    FOOTER_GRID_CLASS_NAME,
+    FOOTER_NAVIGATION_CLASS_NAME,
+} from './footerUtils';
 
+/**
+ * Has the layout of the footer, so nothing moves when the footer renders, and the links for crawlers. The newsletter
+ * form, the carriers and the social icons wait for the footer as skeletons.
+ */
 export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticles }) => {
-    const { t } = useTranslation();
-    const { url } = useDomainConfig();
-    const [userConsentUrl] = getInternationalizedStaticUrls(['/user-consent'], url);
-    const currentYear = new Date().getFullYear();
-    const { phone, openingHours, email, emailSubtitle } = useContacts();
-    const cleanPhone = removeSpaces(phone);
+    if (simpleFooter) {
+        return (
+            <FooterContainer paddingClassName="">
+                <FooterCopyright />
+            </FooterContainer>
+        );
+    }
 
     return (
         <>
-            {!simpleFooter && !!footerArticles?.length && (
-                <FooterContainer>
-                    <nav className="flex vl:flex-row flex-col gap-7 lg:gap-6">
-                        <div className="flex flex-1 flex-col gap-1.5 lg:flex-row lg:gap-6">
-                            {footerArticles.map((item) => (
-                                <div key={item.title} className="hidden lg:flex lg:flex-1 lg:flex-col lg:gap-6">
-                                    <h3 className="font-default font-semibold text-xs uppercase tracking-wider">
-                                        {item.title}
-                                    </h3>
+            {IS_FOOTER_NEWSLETTER_ENABLED && <FooterNewsletterPlaceholder />}
 
-                                    <ul className="space-y-2 lg:space-y-4">
-                                        {item.items.map((article) => (
-                                            <li key={article.uuid}>
-                                                <ExtendedNextLink
-                                                    className={twMergeCustom(
-                                                        getLinkClassName({ variant: 'navigation' }),
-                                                        'block text-footer-foreground text-sm hover:text-footer-foreground active:text-footer-foreground',
-                                                    )}
-                                                    rel={article.external ? 'nofollow noreferrer noopener' : undefined}
-                                                    target={article.external ? '_blank' : undefined}
-                                                    href={
-                                                        article.__typename === 'ArticleSite'
-                                                            ? article.slug
-                                                            : article.url
-                                                    }
-                                                >
-                                                    {article.name}
-                                                </ExtendedNextLink>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))}
-                        </div>
+            <FooterContainer paddingClassName="pt-10 lg:pt-12">
+                <div className={FOOTER_GRID_CLASS_NAME}>
+                    <FooterHelp />
 
-                        {/* Contacts skeleton with data for crawlers */}
-                        <div className="flex flex-col gap-4">
-                            <div className="relative flex gap-4 rounded-card bg-footer-surface p-4">
-                                <a
-                                    aria-label={t('Call us at {{ phone }}. {{ openingHours }}', {
-                                        ns: 'accessibility',
-                                        phone,
-                                        openingHours,
-                                    })}
-                                    className="sr-only"
-                                    href={`tel:${cleanPhone}`}
-                                >
-                                    {phone} - {openingHours}
-                                </a>
-                                <Skeleton className="size-6" />
-                                <div className="flex flex-col gap-1">
-                                    <Skeleton className="h-5 w-32" />
-                                    <Skeleton className="h-3 w-24" />
-                                </div>
-                            </div>
-
-                            <div className="relative flex gap-4 rounded-card bg-footer-surface p-4">
-                                <a
-                                    aria-label={t('Write to us at {{ email }}. {{ emailSubtitle }}', {
-                                        ns: 'accessibility',
-                                        email,
-                                        emailSubtitle,
-                                    })}
-                                    className="sr-only"
-                                    href={`mailto:${email}`}
-                                >
-                                    {email} - {emailSubtitle}
-                                </a>
-                                <Skeleton className="size-6" />
-                                <div className="flex flex-col gap-1">
-                                    <Skeleton className="h-5 w-36" />
-                                    <Skeleton className="h-3 w-28" />
-                                </div>
-                            </div>
-                        </div>
-                    </nav>
-                </FooterContainer>
-            )}
-
-            {!simpleFooter && (
-                <FooterContainer>
-                    <div className="flex flex-col items-center justify-between gap-5 lg:flex-row">
-                        <Skeleton className="h-16 w-64 rounded-card" />
-
-                        <div data-tid={TIDs.footer_social_links}>
-                            <span className="sr-only">
-                                <a href="/" rel="noreferrer" target="_blank">
-                                    Instagram
-                                </a>
-                                <a href="/" rel="noreferrer" target="_blank">
-                                    Facebook
-                                </a>
-                                <a href="/" rel="noreferrer" target="_blank">
-                                    Youtube
-                                </a>
-                            </span>
-                            <Skeleton className="h-10 w-32 rounded-button" />
-                        </div>
-                    </div>
-                </FooterContainer>
-            )}
-
-            <FooterContainer>
-                <div className="flex flex-col items-center gap-5 lg:gap-2">
-                    <div
-                        className="flex w-full items-center justify-center text-center text-footer-foreground text-sm"
-                        data-tid={TIDs.footer_copyright}
-                    >
-                        {t('footerCopyright', { currentYear })}
-                    </div>
-
-                    <div className="flex items-center justify-center gap-1.5 text-footer-foreground text-sm">
-                        <a className="sr-only" href="https://www.shopsys.com" rel="noreferrer" target="_blank">
-                            {t('Customized E-shop by')} Shopsys
-                        </a>
-                        <Skeleton className="h-6 w-48" />
-                    </div>
-
-                    <ExtendedNextLink
-                        className="text-footer-link text-sm leading-6 hover:text-footer-link-hovered"
-                        href={userConsentUrl}
-                    >
-                        {t('User consent update')}
-                    </ExtendedNextLink>
+                    {!!footerArticles?.length && <FooterMenuPlaceholder footerArticles={footerArticles} />}
                 </div>
+
+                <div className={FOOTER_EXTRAS_CLASS_NAME}>
+                    <FooterCarriersSkeleton />
+                    <FooterSocialLinksPlaceholder />
+                </div>
+
+                <FooterCopyright className="border-footer-border border-t" />
             </FooterContainer>
         </>
+    );
+};
+
+const FooterSocialLinksPlaceholder: FC = () => (
+    <div className="lg:ml-auto" data-tid={TIDs.footer_social_links}>
+        <span className="sr-only">
+            <a href="https://example.com/demo-shop/instagram" rel="noreferrer" target="_blank">
+                Instagram
+            </a>
+            <a href="https://example.com/demo-shop/facebook" rel="noreferrer" target="_blank">
+                Facebook
+            </a>
+            <a href="https://example.com/demo-shop/youtube" rel="noreferrer" target="_blank">
+                Youtube
+            </a>
+        </span>
+        <Skeleton className="h-6 w-26" />
+    </div>
+);
+
+const FooterMenuPlaceholder: FC<{ footerArticles: FooterArticle[] }> = ({ footerArticles }) => {
+    const { t } = useTranslation();
+
+    return (
+        <nav aria-label={t('Footer navigation', { ns: 'accessibility' })} className={FOOTER_NAVIGATION_CLASS_NAME}>
+            {footerArticles.map((item) => (
+                <Fragment key={item.key}>
+                    <div className={FOOTER_COLUMN_CLASS_NAME}>
+                        <span className={FOOTER_COLUMN_TITLE_CLASS_NAME}>{item.title}</span>
+
+                        <ul className="flex flex-col gap-2.5">
+                            {item.items.map((article) => (
+                                <li key={article.uuid}>
+                                    <ExtendedNextLink
+                                        className={FOOTER_COLUMN_LINK_CLASS_NAME}
+                                        href={article.__typename === 'ArticleSite' ? article.slug : article.url}
+                                        rel={article.external ? 'nofollow noreferrer noopener' : undefined}
+                                        target={article.external ? '_blank' : undefined}
+                                    >
+                                        {article.name}
+                                    </ExtendedNextLink>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* the closed accordion of the mobile layout */}
+                    <div
+                        className={twJoin(
+                            FOOTER_ACCORDION_CLASS_NAME,
+                            'flex items-center justify-between text-footer-foreground',
+                        )}
+                    >
+                        <span className={FOOTER_ACCORDION_TITLE_CLASS_NAME}>{item.title}</span>
+                        <ArrowIcon className="size-6 text-footer-icon" />
+                    </div>
+                </Fragment>
+            ))}
+        </nav>
     );
 };
