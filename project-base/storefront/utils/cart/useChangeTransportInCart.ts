@@ -5,6 +5,7 @@ import { useGtmCartInfo } from 'gtm/utils/useGtmCartInfo';
 import { usePersistStore } from 'store/usePersistStore';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { useLatest } from 'utils/ui/useLatest';
+import { useLoadCart } from './useLoadCart';
 
 export type ChangeTransportInCart = (
     newTransportUuid: string | null,
@@ -17,6 +18,7 @@ export const useChangeTransportInCart = () => {
     const cartUuid = usePersistStore((store) => store.cartUuid);
     const { gtmCartInfo } = useGtmCartInfo();
     const { canSeePrices } = useAuthorization();
+    const loadCart = useLoadCart();
 
     const gtmCart = useLatest(gtmCartInfo);
 
@@ -35,6 +37,8 @@ export const useChangeTransportInCart = () => {
         // EXTEND TRANSPORT MODIFICATIONS HERE
 
         if (changeTransportResult.error !== undefined) {
+            loadCart();
+
             return null;
         }
 

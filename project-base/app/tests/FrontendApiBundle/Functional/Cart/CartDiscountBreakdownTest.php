@@ -222,6 +222,6 @@ class CartDiscountBreakdownTest extends GraphQlTestCase
             'cartUuid' => $cartUuid,
         ]);
 
-        return $this->getResponseDataForGraphQlType($result, 'cart');
+        return $this->getResponseDataForGraphQlType($result, 'GetCart');
     }
 }

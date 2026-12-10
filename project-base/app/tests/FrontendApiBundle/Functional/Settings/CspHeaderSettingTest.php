@@ -12,7 +12,7 @@ class CspHeaderSettingTest extends GraphQlTestCase
     public function testGetCspHeaderSetting(): void
     {
         $graphQlType = 'settings';
-        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/CspHeaderSettingsQuery.graphql');
+        $response = $this->getResponseContentForGql(__DIR__ . '/../_graphql/query/CspHeaderSettingsQuery.graphql');
         $responseData = $this->getResponseDataForGraphQlType($response, $graphQlType);
         $expectedData = ['cspHeader' => $this->setting->get(Setting::CSP_HEADER)];
 

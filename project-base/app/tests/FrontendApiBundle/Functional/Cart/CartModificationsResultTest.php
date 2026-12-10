@@ -157,7 +157,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $newlyCreatedCart['uuid'],
         ]);
-        $modifications = $response['data']['cart']['modifications'];
+        $modifications = $response['data']['GetCart']['modifications'];
         $itemModifications = $modifications['itemModifications'];
 
         self::assertNotEmpty($itemModifications['noLongerListableCartItems']);
@@ -178,7 +178,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $newlyCreatedCart['uuid'],
         ]);
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         self::assertSame([], $data['items']);
         self::assertSame([], $data['modifications']['itemModifications']['noLongerListableCartItems']);
@@ -195,7 +195,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $newlyCreatedCart['uuid'],
         ]);
-        $modifications = $response['data']['cart']['modifications'];
+        $modifications = $response['data']['GetCart']['modifications'];
         $itemModifications = $modifications['itemModifications'];
 
         self::assertNotEmpty($itemModifications['cartItemsWithModifiedPrice']);
@@ -218,7 +218,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $newlyCreatedCart['uuid'],
         ]);
-        $itemModifications = $response['data']['cart']['modifications']['itemModifications'];
+        $itemModifications = $response['data']['GetCart']['modifications']['itemModifications'];
 
         self::assertNotEmpty($itemModifications['cartItemsWithRemovedAdditionalServices']);
         self::assertEquals(
@@ -243,7 +243,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $newlyCreatedCart['uuid'],
         ]);
-        $itemModifications = $response['data']['cart']['modifications']['itemModifications'];
+        $itemModifications = $response['data']['GetCart']['modifications']['itemModifications'];
 
         self::assertNotEmpty($itemModifications['cartItemsWithRemovedAdditionalServices']);
         self::assertEquals(
@@ -267,7 +267,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $newlyCreatedCart['uuid'],
         ]);
-        $itemModifications = $response['data']['cart']['modifications']['itemModifications'];
+        $itemModifications = $response['data']['GetCart']['modifications']['itemModifications'];
 
         self::assertNotEmpty($itemModifications['cartItemsWithModifiedAdditionalServicePrices']);
         self::assertEquals(
@@ -283,7 +283,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $newlyCreatedCart['uuid'],
         ]);
-        $itemModifications = $response['data']['cart']['modifications']['itemModifications'];
+        $itemModifications = $response['data']['GetCart']['modifications']['itemModifications'];
 
         self::assertEmpty(
             $itemModifications['cartItemsWithModifiedAdditionalServicePrices'],
@@ -299,7 +299,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $this->addTransportToCart($newlyCreatedCart['uuid'], $transport);
         $this->changeTransportPrice($referenceName);
 
-        $transportModifications = $this->getTransportModificationsForCartQuery($newlyCreatedCart['uuid']);
+        $transportModifications = $this->getTransportModifications($newlyCreatedCart['uuid']);
         self::assertTrue($transportModifications['transportPriceChanged']);
     }
 
@@ -312,7 +312,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $this->addTransportToCart($newlyCreatedCart['uuid'], $transport, $store->getUuid());
         $this->storeFacade->delete($store->getId());
 
-        $transportModifications = $this->getTransportModificationsForCartQuery($newlyCreatedCart['uuid']);
+        $transportModifications = $this->getTransportModifications($newlyCreatedCart['uuid']);
         self::assertTrue($transportModifications['personalPickupStoreUnavailable']);
     }
 
@@ -324,7 +324,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $store = $this->getReferenceForDomain(StoreDataFixture::STORE_FIRST, $this->domain->getId(), Store::class);
         $this->addTransportToCart($newlyCreatedCart['uuid'], $transport, $store->getUuid());
 
-        $transportModifications = $this->getTransportModificationsForCartQuery($newlyCreatedCart['uuid']);
+        $transportModifications = $this->getTransportModifications($newlyCreatedCart['uuid']);
         self::assertFalse($transportModifications['personalPickupStoreUnavailable']);
     }
 
@@ -335,7 +335,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $this->addTransportToCart($newlyCreatedCart['uuid'], $transport);
         $this->transportFacade->deleteById($transport->getId());
 
-        $transportModifications = $this->getTransportModificationsForCartQuery($newlyCreatedCart['uuid']);
+        $transportModifications = $this->getTransportModifications($newlyCreatedCart['uuid']);
         self::assertTrue($transportModifications['transportUnavailable']);
     }
 
@@ -346,7 +346,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $this->addTransportToCart($newlyCreatedCart['uuid'], $transport);
         $this->setTransportAsExcludedForTestingProduct($transport);
 
-        $transportModifications = $this->getTransportModificationsForCartQuery($newlyCreatedCart['uuid']);
+        $transportModifications = $this->getTransportModifications($newlyCreatedCart['uuid']);
         self::assertTrue($transportModifications['transportUnavailable']);
     }
 
@@ -357,7 +357,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $this->addTransportToCart($newlyCreatedCart['uuid'], $transport);
         $this->setTestingProductAsPersonalPickupOnly();
 
-        $transportModifications = $this->getTransportModificationsForCartQuery($newlyCreatedCart['uuid']);
+        $transportModifications = $this->getTransportModifications($newlyCreatedCart['uuid']);
         self::assertTrue($transportModifications['transportUnavailable']);
     }
 
@@ -369,7 +369,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $this->addTransportToCart($newlyCreatedCart['uuid'], $transport, $store->getUuid());
         $this->setTestingProductAsPersonalPickupOnly();
 
-        $transportModifications = $this->getTransportModificationsForCartQuery($newlyCreatedCart['uuid']);
+        $transportModifications = $this->getTransportModifications($newlyCreatedCart['uuid']);
         self::assertFalse($transportModifications['transportUnavailable']);
     }
 
@@ -381,7 +381,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $this->addTransportToCart($newlyCreatedCart['uuid'], $transport);
         $this->hideTransport($referenceName);
 
-        $transportModifications = $this->getTransportModificationsForCartQuery($newlyCreatedCart['uuid']);
+        $transportModifications = $this->getTransportModifications($newlyCreatedCart['uuid']);
         self::assertTrue($transportModifications['transportUnavailable']);
     }
 
@@ -394,7 +394,7 @@ class CartModificationsResultTest extends GraphQlTestCase
 
         $this->addTransportToCart($cartUuid, $transport);
 
-        $transportModifications = $this->getTransportModificationsForCartQuery($newlyCreatedCart['uuid']);
+        $transportModifications = $this->getTransportModifications($newlyCreatedCart['uuid']);
         self::assertFalse($transportModifications['transportWeightLimitExceeded']);
 
         if ($promoCodeReference !== null) {
@@ -551,12 +551,12 @@ class CartModificationsResultTest extends GraphQlTestCase
         return $data['cart']['modifications']['transportModifications'];
     }
 
-    private function getTransportModificationsForCartQuery(string $cartUuid): array
+    private function getTransportModifications(string $cartUuid): array
     {
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $cartUuid,
         ]);
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         return $data['modifications']['transportModifications'];
     }
@@ -566,7 +566,7 @@ class CartModificationsResultTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $cartUuid,
         ]);
-        $modifications = $response['data']['cart']['modifications'];
+        $modifications = $response['data']['GetCart']['modifications'];
 
         return $modifications['paymentModifications'];
     }

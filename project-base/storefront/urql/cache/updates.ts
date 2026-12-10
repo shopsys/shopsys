@@ -5,47 +5,19 @@ import {
     TypeLogoutMutationVariables,
 } from 'graphql/requests/auth/mutations/LogoutMutation.generated';
 import { TypeCartFragment } from 'graphql/requests/cart/fragments/CartFragment.generated';
+import { TypeAddOrderItemsToCartMutation } from 'graphql/requests/cart/mutations/AddOrderItemsToCartMutation.generated';
+import { TypeAddToCartMutation } from 'graphql/requests/cart/mutations/AddToCartMutation.generated';
+import { TypeApplyCodeToCartMutation } from 'graphql/requests/cart/mutations/ApplyCodeToCartMutation.generated';
+import { TypeChangePaymentInCartMutation } from 'graphql/requests/cart/mutations/ChangePaymentInCartMutation.generated';
+import { TypeChangeTransportInCartMutation } from 'graphql/requests/cart/mutations/ChangeTransportInCartMutation.generated';
 import {
-    TypeAddOrderItemsToCartMutation,
-    TypeAddOrderItemsToCartMutationVariables,
-} from 'graphql/requests/cart/mutations/AddOrderItemsToCartMutation.generated';
-import {
-    TypeAddToCartMutation,
-    TypeAddToCartMutationVariables,
-} from 'graphql/requests/cart/mutations/AddToCartMutation.generated';
-import {
-    TypeApplyCodeToCartMutation,
-    TypeApplyCodeToCartMutationVariables,
-} from 'graphql/requests/cart/mutations/ApplyCodeToCartMutation.generated';
-import {
-    TypeChangePaymentInCartMutation,
-    TypeChangePaymentInCartMutationVariables,
-} from 'graphql/requests/cart/mutations/ChangePaymentInCartMutation.generated';
-import {
-    TypeChangeTransportInCartMutation,
-    TypeChangeTransportInCartMutationVariables,
-} from 'graphql/requests/cart/mutations/ChangeTransportInCartMutation.generated';
-import {
-    TypeRemoveCodeFromCartMutation,
-    TypeRemoveCodeFromCartMutationVariables,
-} from 'graphql/requests/cart/mutations/RemoveCodeFromCartMutation.generated';
-import {
-    TypeRemoveFromCartMutation,
-    TypeRemoveFromCartMutationVariables,
-} from 'graphql/requests/cart/mutations/RemoveFromCartMutation.generated';
-import {
-    TypeRestoreCartGiftMutation,
-    TypeRestoreCartGiftMutationVariables,
-} from 'graphql/requests/cart/mutations/RestoreCartGiftMutation.generated';
-import {
-    TypeSetCartItemAdditionalServicesMutation,
-    TypeSetCartItemAdditionalServicesMutationVariables,
-} from 'graphql/requests/cart/mutations/SetCartItemAdditionalServicesMutation.generated';
-import {
-    CartQueryDocument,
-    TypeCartQuery,
-    TypeCartQueryVariables,
-} from 'graphql/requests/cart/queries/CartQuery.generated';
+    TypeGetCartMutation,
+    TypeGetCartMutationVariables,
+} from 'graphql/requests/cart/mutations/GetCartMutation.generated';
+import { TypeRemoveCodeFromCartMutation } from 'graphql/requests/cart/mutations/RemoveCodeFromCartMutation.generated';
+import { TypeRemoveFromCartMutation } from 'graphql/requests/cart/mutations/RemoveFromCartMutation.generated';
+import { TypeRestoreCartGiftMutation } from 'graphql/requests/cart/mutations/RestoreCartGiftMutation.generated';
+import { TypeSetCartItemAdditionalServicesMutation } from 'graphql/requests/cart/mutations/SetCartItemAdditionalServicesMutation.generated';
 import {
     TypeCreateDeliveryAddressMutation,
     TypeCreateDeliveryAddressMutationVariables,
@@ -95,6 +67,7 @@ import {
     TypeRegistrationMutationVariables,
 } from 'graphql/requests/registration/mutations/RegistrationMutation.generated';
 import { Maybe, TypeProductListInput } from 'graphql/types';
+import { useSessionStore } from 'store/useSessionStore';
 import { invalidateFields } from './cacheUtils';
 
 type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
@@ -134,66 +107,45 @@ export const cacheUpdates: UpdatesConfig = {
         ) {
             manuallyUpdateCurrentCustomerUserDeliveryAddresses(cache, result.CreateDeliveryAddress);
         },
-        AddToCart(result: TypeAddToCartMutation, _args: TypeAddToCartMutationVariables, cache) {
-            manuallyUpdateCartQuery(cache, result.AddToCart.cart, result.AddToCart.cart.uuid);
+        GetCart(result: TypeGetCartMutation, args: TypeGetCartMutationVariables) {
+            updateCartInStore(result.GetCart ?? null, args.input?.cartUuid ?? null);
         },
-        AddOrderItemsToCart(
-            result: TypeAddOrderItemsToCartMutation,
-            _args: TypeAddOrderItemsToCartMutationVariables,
-            cache,
-        ) {
-            manuallyUpdateCartQuery(cache, result.AddOrderItemsToCart, result.AddOrderItemsToCart.uuid);
+        AddToCart(result: TypeAddToCartMutation) {
+            updateCartInStore(result.AddToCart.cart, result.AddToCart.cart.uuid);
+        },
+        AddOrderItemsToCart(result: TypeAddOrderItemsToCartMutation) {
+            updateCartInStore(result.AddOrderItemsToCart, result.AddOrderItemsToCart.uuid);
         },
         // Because we use dedup on this mutation, if the mutation is cancelled
         // mid-flight, it calls this updater with the resulting object being null,
         // even though it should not happen
-        ChangeTransportInCart(
-            result: MakeMaybe<TypeChangeTransportInCartMutation, 'ChangeTransportInCart'>,
-            _args: TypeChangeTransportInCartMutationVariables,
-            cache,
-        ) {
+        ChangeTransportInCart(result: MakeMaybe<TypeChangeTransportInCartMutation, 'ChangeTransportInCart'>) {
             if (result.ChangeTransportInCart) {
-                manuallyUpdateCartQuery(cache, result.ChangeTransportInCart, result.ChangeTransportInCart.uuid);
+                updateCartInStore(result.ChangeTransportInCart, result.ChangeTransportInCart.uuid);
             }
         },
         // Because we use dedup on this mutation, if the mutation is cancelled
         // mid-flight, it calls this updater with the resulting object being null,
         // even though it should not happen
-        ChangePaymentInCart(
-            result: MakeMaybe<TypeChangePaymentInCartMutation, 'ChangePaymentInCart'>,
-            _args: TypeChangePaymentInCartMutationVariables,
-            cache,
-        ) {
+        ChangePaymentInCart(result: MakeMaybe<TypeChangePaymentInCartMutation, 'ChangePaymentInCart'>) {
             if (result.ChangePaymentInCart) {
-                manuallyUpdateCartQuery(cache, result.ChangePaymentInCart, result.ChangePaymentInCart.uuid);
+                updateCartInStore(result.ChangePaymentInCart, result.ChangePaymentInCart.uuid);
             }
         },
-        RemoveFromCart(result: TypeRemoveFromCartMutation, _args: TypeRemoveFromCartMutationVariables, cache) {
-            manuallyUpdateCartQuery(cache, result.RemoveFromCart, result.RemoveFromCart.uuid);
+        RemoveFromCart(result: TypeRemoveFromCartMutation) {
+            updateCartInStore(result.RemoveFromCart, result.RemoveFromCart.uuid);
         },
-        RestoreCartGift(result: TypeRestoreCartGiftMutation, _args: TypeRestoreCartGiftMutationVariables, cache) {
-            manuallyUpdateCartQuery(cache, result.RestoreCartGift, result.RestoreCartGift.uuid);
+        RestoreCartGift(result: TypeRestoreCartGiftMutation) {
+            updateCartInStore(result.RestoreCartGift, result.RestoreCartGift.uuid);
         },
-        SetCartItemAdditionalServices(
-            result: TypeSetCartItemAdditionalServicesMutation,
-            _args: TypeSetCartItemAdditionalServicesMutationVariables,
-            cache,
-        ) {
-            manuallyUpdateCartQuery(
-                cache,
-                result.SetCartItemAdditionalServices,
-                result.SetCartItemAdditionalServices.uuid,
-            );
+        SetCartItemAdditionalServices(result: TypeSetCartItemAdditionalServicesMutation) {
+            updateCartInStore(result.SetCartItemAdditionalServices, result.SetCartItemAdditionalServices.uuid);
         },
-        ApplyCodeToCart(result: TypeApplyCodeToCartMutation, _args: TypeApplyCodeToCartMutationVariables, cache) {
-            manuallyUpdateCartQuery(cache, result.ApplyCodeToCart, result.ApplyCodeToCart.uuid);
+        ApplyCodeToCart(result: TypeApplyCodeToCartMutation) {
+            updateCartInStore(result.ApplyCodeToCart, result.ApplyCodeToCart.uuid);
         },
-        RemoveCodeFromCart(
-            result: TypeRemoveCodeFromCartMutation,
-            _args: TypeRemoveCodeFromCartMutationVariables,
-            cache,
-        ) {
-            manuallyUpdateCartQuery(cache, result.RemoveCodeFromCart, result.RemoveCodeFromCart.uuid);
+        RemoveCodeFromCart(result: TypeRemoveCodeFromCartMutation) {
+            updateCartInStore(result.RemoveCodeFromCart, result.RemoveCodeFromCart.uuid);
         },
         MoveProductInList(
             result: TypeMoveProductInListMutation,
@@ -260,18 +212,13 @@ export const cacheUpdates: UpdatesConfig = {
 };
 
 const invalidateAuthenticationDependentFields = (cache: Cache) => {
-    invalidateFields(cache, ['cart', 'currentCustomerUser']);
+    invalidateFields(cache, ['currentCustomerUser']);
     cache.invalidate('ProductPrice');
+    useSessionStore.getState().resetCart();
 };
 
-const manuallyUpdateCartQuery = (cache: Cache, newCart: TypeCartFragment, cartUuid: string | null) => {
-    cache.updateQuery<TypeCartQuery, TypeCartQueryVariables>(
-        { query: CartQueryDocument, variables: { cartUuid } },
-        () => ({
-            __typename: 'Query',
-            cart: newCart,
-        }),
-    );
+const updateCartInStore = (cart: TypeCartFragment | null, cartUuid: string | null) => {
+    useSessionStore.getState().setCart(cart, cartUuid);
 };
 
 const manuallyUpdateCurrentCustomerUserDeliveryAddresses = (

@@ -39,8 +39,8 @@ The cache is configured with:
 
 1. **Schema**: The GraphQL introspection schema.
 2. **Keys**: This is a mapping between GraphQL types and their keying functions.
-3. **Updates** (located in `updates.ts`): This provides update logic after mutations. It determines how the cache should be invalidated or updated after specific mutations like `Login`, `Logout`, `AddToCart`, etc.
-4. **Optimistic** (located in `optimistic.ts`): The module provides optimistic updates for some mutations like `ChangeTransportInCart` and `ChangePaymentInCart`. This means even before the mutation result comes back from the server, the cache is updated in an optimistic manner based on certain assumptions.
+3. **Updates** (located in `updates.ts`): This provides update logic after mutations. It determines how the cache should be invalidated or updated after specific mutations like `Login`, `Logout`, `CreateDeliveryAddress`, etc. Updaters of cart mutations do not write to the cache, they store the returned cart in the [session store](../store-management.md#cart).
+4. **Optimistic** (located in `optimistic.ts`): The module provides optimistic updates for some mutations like `ChangeTransportInCart` and `ChangePaymentInCart`. This means even before the mutation result comes back from the server, the updater of the mutation gets an optimistic result based on certain assumptions and stores the optimistic cart in the session store.
 
 ## Utility Functions (located in `helpers.ts`)
 
@@ -50,8 +50,9 @@ The cache is configured with:
 
 ### Examples
 
--   `manuallyUpdateCartQuery`: Manually updates the cart query in the cache.
 -   `manuallyRemoveProductListQuery` & `manuallyUpdateProductListQuery`: Updaters for product lists and related queries.
+
+The cart is not updated in the cache. It is loaded by the `GetCart` mutation and Graphcache does not keep results of mutations, so the updaters of cart mutations store the returned cart in the [session store](../store-management.md#cart) with `updateCartInStore`.
 
 ### Mutations called with `dedup` additional type
 
@@ -61,13 +62,9 @@ In our application, we call some mutations with the `dedup` additional type (cha
 // Because we use dedup on this mutation, if the mutation is cancelled
 // mid-flight, it calls this updater with the resulting object being null,
 // even though it should not happen
-ChangeTransportInCart(
-    result: MakeMaybe<ChangeTransportInCartMutationApi, 'ChangeTransportInCart'>,
-    _args: ChangeTransportInCartMutationVariablesApi,
-    cache,
-) {
-    if (result.ChangeTransportInCart?.uuid) {
-        manuallyUpdateCartQuery(cache, result.ChangeTransportInCart, result.ChangeTransportInCart.uuid);
+ChangeTransportInCart(result: MakeMaybe<TypeChangeTransportInCartMutation, 'ChangeTransportInCart'>) {
+    if (result.ChangeTransportInCart) {
+        updateCartInStore(result.ChangeTransportInCart, result.ChangeTransportInCart.uuid);
     }
 }
 ```

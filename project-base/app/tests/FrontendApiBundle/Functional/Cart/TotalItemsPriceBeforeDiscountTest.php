@@ -66,12 +66,12 @@ class TotalItemsPriceBeforeDiscountTest extends GraphQlTestCase
         $this->addPaymentToCart($newlyCreatedCart, $testingPayment);
 
         $response = $this->getResponseContentForGql(
-            __DIR__ . '/../_graphql/query/TotalItemsPriceBeforeDiscountQuery.graphql',
+            __DIR__ . '/../_graphql/mutation/TotalItemsPriceBeforeDiscountMutation.graphql',
             [
                 'cartUuid' => $newlyCreatedCart['uuid'],
             ],
         );
-        $responseData = $this->getResponseDataForGraphQlType($response, 'cart');
+        $responseData = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         $expectedPriceWithVat = $this->priceConverter->convertPriceWithVatToDomainDefaultCurrencyPrice(
             Money::create('17858'),

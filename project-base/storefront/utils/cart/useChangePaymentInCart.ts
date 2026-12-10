@@ -4,6 +4,7 @@ import { useChangePaymentInCartMutation } from 'graphql/requests/cart/mutations/
 import { useGtmCartInfo } from 'gtm/utils/useGtmCartInfo';
 import { usePersistStore } from 'store/usePersistStore';
 import { useLatest } from 'utils/ui/useLatest';
+import { useLoadCart } from './useLoadCart';
 
 export type ChangePaymentInCart = (
     newPaymentUuid: string | null,
@@ -15,6 +16,7 @@ export const useChangePaymentInCart = () => {
     const cartUuid = usePersistStore((store) => store.cartUuid);
     const { gtmCartInfo } = useGtmCartInfo();
     const { canSeePrices } = useAuthorization();
+    const loadCart = useLoadCart();
 
     const gtmCart = useLatest(gtmCartInfo);
 
@@ -29,6 +31,8 @@ export const useChangePaymentInCart = () => {
         // EXTEND PAYMENT MODIFICATIONS HERE
 
         if (changePaymentResult.error !== undefined) {
+            loadCart();
+
             return null;
         }
 

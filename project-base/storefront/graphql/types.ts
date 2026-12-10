@@ -1767,6 +1767,8 @@ export type TypeMutation = {
   EditCustomerUserPersonalData: TypeBaseCustomerUser;
   /** Edit delivery address by Uuid */
   EditDeliveryAddress: Array<TypeDeliveryAddress>;
+  /** Check the cart of the logged customer or the cart with the given UUID, save the changes found and return the cart */
+  GetCart: Maybe<TypeCart>;
   /** Login user and return login result data (consisting of access and refresh tokens, and information about cart merge) */
   Login: TypeLoginResult;
   /** Exchange one-time token for access and refresh tokens */
@@ -1923,6 +1925,11 @@ export type TypeMutationEditCustomerUserPersonalDataArgs = {
 
 export type TypeMutationEditDeliveryAddressArgs = {
   input: TypeDeliveryAddressInput;
+};
+
+
+export type TypeMutationGetCartArgs = {
+  input: InputMaybe<TypeCartInput>;
 };
 
 
@@ -3459,8 +3466,6 @@ export type TypeQuery = {
   brandSearch: Array<TypeBrand>;
   /** Returns complete list of brands */
   brands: Array<TypeBrand>;
-  /** Return cart of logged customer or cart by UUID for anonymous user */
-  cart: Maybe<TypeCart>;
   /** Returns complete list of categories */
   categories: Array<TypeCategory>;
   /** Returns list of searched categories that can be paginated using `first`, `last`, `before` and `after` keywords */
@@ -3622,11 +3627,6 @@ export type TypeQueryBrandArgs = {
 
 export type TypeQueryBrandSearchArgs = {
   searchInput: TypeSearchInput;
-};
-
-
-export type TypeQueryCartArgs = {
-  cartInput: InputMaybe<TypeCartInput>;
 };
 
 

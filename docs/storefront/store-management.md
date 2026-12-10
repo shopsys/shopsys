@@ -166,3 +166,12 @@ As the name suggests, this store only works for the duration of the session, whi
 ### When should it be used?
 
 Here you should store things which do not benefit from being remembered, such as momentary global state, which can be understood as global `useState`. If you need to store data long-term and persist them, you should look into [persist store](#persist-store) or [cookie store](#cookie-store).
+
+### Cart
+
+The cart is kept in the session store, because it is loaded by the `GetCart` mutation and results of mutations are not kept in the Graphcache cache.
+The slice holds the `cart` and `loadedCartUuid`, the cart UUID the cart was loaded for (`null` for a logged-in customer, `undefined` when no cart is loaded).
+
+- Read the cart with the `useCurrentCart` hook. It loads the cart when the stored one does not belong to the current cart UUID.
+- Reload the cart from the server with the function returned by the `useLoadCart` hook.
+- Results of cart mutations are stored by `updateCartInStore` in `urql/cache/updates.ts`, so a new cart mutation needs its updater there.

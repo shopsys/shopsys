@@ -62,6 +62,12 @@ class PersonalDataQuery extends AbstractQuery
         }
 
         $email = $personalDataAccessRequest->getEmail();
+        $personalDataExportRequest = $this->personalDataAccessRequestFacade->findNewestExportRequestByEmailAndDomainId($email, $domainId);
+
+        if ($personalDataExportRequest === null) {
+            throw new PersonalDataHashInvalidUserError('Provided hash does not exists or is no longer valid.');
+        }
+
         $customerUser = $this->customerUserFacade->findCustomerUserByEmailAndDomain($email, $domainId);
         $orders = $this->orderFacade->getOrderListForEmailByDomainId($email, $domainId);
         $newsletterSubscriber = $this->newsletterFacade->findNewsletterSubscriberByEmailAndDomainId($email, $domainId);
@@ -75,7 +81,7 @@ class PersonalDataQuery extends AbstractQuery
             'orders' => $orders,
             'customerUser' => $customerUser,
             'newsletterSubscriber' => $newsletterSubscriber,
-            'exportLink' => $this->personalDataExportFacade->generateExportRequestAndGetLink($email),
+            'exportLink' => $this->personalDataExportFacade->getPersonalDataExportLink($personalDataExportRequest->getHash()),
             'complaints' => $complaints,
         ];
     }

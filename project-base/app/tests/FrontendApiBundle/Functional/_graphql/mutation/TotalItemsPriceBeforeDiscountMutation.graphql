@@ -1,7 +1,7 @@
-query CartQuery(
+mutation TotalItemsPriceBeforeDiscount(
     $cartUuid: Uuid
 ) {
-    cart(cartInput: {
+    GetCart(input: {
         cartUuid: $cartUuid
     }) {
         items {

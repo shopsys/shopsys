@@ -1,6 +1,6 @@
-query RemainingAmountForFreeTransport($cartUuid: Uuid) {
-    cart(
-        cartInput: {
+mutation RemainingAmountForFreeTransport($cartUuid: Uuid) {
+    GetCart(
+        input: {
             cartUuid: $cartUuid
         }) {
         remainingAmountForFreeTransport

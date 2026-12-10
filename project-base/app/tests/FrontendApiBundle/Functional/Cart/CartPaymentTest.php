@@ -16,8 +16,8 @@ class CartPaymentTest extends GraphQlTestCase
         $paymentGoPay = $this->getReference(PaymentDataFixture::PAYMENT_GOPAY_CARD, Payment::class);
         $swift = 'ABCDEFGH';
         $this->addPaymentToDemoCart($paymentGoPay, $swift);
-        $getCartQuery = '{
-            cart(cartInput: {
+        $getCartMutation = 'mutation {
+            GetCart(input: {
                     cartUuid: "' . CartDataFixture::CART_UUID . '"
                 }
             ) {
@@ -27,8 +27,8 @@ class CartPaymentTest extends GraphQlTestCase
                 }
             }
         }';
-        $response = $this->getResponseContentForQuery($getCartQuery);
-        $responseData = $this->getResponseDataForGraphQlType($response, 'cart');
+        $response = $this->getResponseContentForQuery($getCartMutation);
+        $responseData = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         $this->assertSame($paymentGoPay->getUuid(), $responseData['payment']['uuid']);
         $this->assertSame($swift, $responseData['paymentGoPayBankSwift']);

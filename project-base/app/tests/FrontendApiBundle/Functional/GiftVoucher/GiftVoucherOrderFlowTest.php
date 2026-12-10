@@ -430,11 +430,11 @@ final class GiftVoucherOrderFlowTest extends GraphQlWithLoginTestCase
 
     private function getCurrentCartTotalPriceWithVat(): Money
     {
-        $response = $this->getResponseContentForGql(__DIR__ . '/../Cart/graphql/CartPricesQuery.graphql', [
+        $response = $this->getResponseContentForGql(__DIR__ . '/../Cart/graphql/CartPricesMutation.graphql', [
             'cartUuid' => null,
         ]);
 
-        return Money::create($this->getResponseDataForGraphQlType($response, 'cart')['totalPrice']['priceWithVat']);
+        return Money::create($this->getResponseDataForGraphQlType($response, 'GetCart')['totalPrice']['priceWithVat']);
     }
 
     private function popCollectedSendEmailMessagesCount(): int

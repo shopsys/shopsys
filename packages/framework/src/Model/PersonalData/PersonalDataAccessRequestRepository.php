@@ -32,6 +32,27 @@ class PersonalDataAccessRequestRepository
             ->getQuery()->getOneOrNullResult();
     }
 
+    public function findNewestExportRequestByEmailAndDomainId(
+        string $email,
+        int $domainId,
+    ): ?PersonalDataAccessRequest {
+        $dateTime = $this->clock->now()->modify('-1 day');
+
+        return $this->getQueryBuilder()
+            ->where('pdar.email = :email')
+            ->andWhere('pdar.domainId = :domainId')
+            ->andWhere('pdar.type = :type')
+            ->andWhere('pdar.createdAt >= :createdAt')
+            ->orderBy('pdar.createdAt', 'DESC')
+            ->addOrderBy('pdar.id', 'DESC')
+            ->setMaxResults(1)
+            ->setParameter('email', $email)
+            ->setParameter('domainId', $domainId)
+            ->setParameter('type', PersonalDataAccessRequest::TYPE_EXPORT)
+            ->setParameter('createdAt', $dateTime)
+            ->getQuery()->getOneOrNullResult();
+    }
+
     public function isHashUsed(string $hash): bool
     {
         return (bool)$this->getQueryBuilder()

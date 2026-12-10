@@ -4,40 +4,44 @@ declare(strict_types=1);
 
 namespace Tests\FrontendApiBundle\Functional\PersonalData;
 
-use Override;
 use Shopsys\FrameworkBundle\Model\PersonalData\PersonalDataAccessRequest;
+use Shopsys\FrameworkBundle\Model\PersonalData\PersonalDataAccessRequestData;
 use Shopsys\FrameworkBundle\Model\PersonalData\PersonalDataAccessRequestDataFactory;
 use Shopsys\FrameworkBundle\Model\PersonalData\PersonalDataAccessRequestFacade;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
 class AccessPersonalDataTest extends GraphQlTestCase
 {
-    private PersonalDataAccessRequest $personalDataAccessRequest;
+    use ClockSensitiveTrait;
 
-    #[Override]
-    protected function setUp(): void
-    {
-        parent::setUp();
+    private const string EMAIL = 'no-reply@shopsys.com';
+    private const string EMAIL_WITHOUT_EXPORT_REQUEST = 'without-export-request@shopsys.com';
 
-        /** @var \Shopsys\FrameworkBundle\Model\PersonalData\PersonalDataAccessRequestDataFactory $personalDataAccessRequestDataFactory */
-        $personalDataAccessRequestDataFactory = self::getContainer()->get(PersonalDataAccessRequestDataFactory::class);
-        /** @var \Shopsys\FrameworkBundle\Model\PersonalData\PersonalDataAccessRequestFacade $personalDataAccessRequestFacade */
-        $personalDataAccessRequestFacade = self::getContainer()->get(PersonalDataAccessRequestFacade::class);
+    /**
+     * @inject
+     */
+    private PersonalDataAccessRequestDataFactory $personalDataAccessRequestDataFactory;
 
-        $personalDataAccessRequest = $personalDataAccessRequestDataFactory->createForDisplay();
-        $personalDataAccessRequest->email = 'no-reply@shopsys.com';
-
-        $this->personalDataAccessRequest = $personalDataAccessRequestFacade->createPersonalDataAccessRequest(
-            $personalDataAccessRequest,
-            $this->domain->getId(),
-        );
-    }
+    /**
+     * @inject
+     */
+    private PersonalDataAccessRequestFacade $personalDataAccessRequestFacade;
 
     public function testAccessPersonalData(): void
     {
+        $personalDataDisplayRequest = $this->createPersonalDataAccessRequest(
+            $this->personalDataAccessRequestDataFactory->createForDisplay(),
+            self::EMAIL,
+        );
+        $personalDataExportRequest = $this->createPersonalDataAccessRequest(
+            $this->personalDataAccessRequestDataFactory->createForExport(),
+            self::EMAIL,
+        );
+
         $query = '
             query accessPersonalData {
-                accessPersonalData(hash: "' . $this->personalDataAccessRequest->getHash() . '") {
+                accessPersonalData(hash: "' . $personalDataDisplayRequest->getHash() . '") {
                     orders {
                         uuid
                     }
@@ -62,17 +66,65 @@ class AccessPersonalDataTest extends GraphQlTestCase
         $expectedCustomerUser = [
             'firstName' => 'Jaromír',
             'lastName' => 'Jágr',
-            'email' => 'no-reply@shopsys.com',
+            'email' => self::EMAIL,
         ];
 
         $this->assertSame($expectedCustomerUser, $accessPersonalDataData['customerUser']);
 
         $expectedNewsletterSubscriber = [
-            'email' => 'no-reply@shopsys.com',
+            'email' => self::EMAIL,
         ];
 
         $this->assertSame($expectedNewsletterSubscriber, $accessPersonalDataData['newsletterSubscriber']);
 
-        $this->assertMatchesRegularExpression('/.*\/personal-overview-export\/xml\/.*/', $accessPersonalDataData['exportLink']);
+        $this->assertStringEndsWith(
+            '/personal-overview-export/xml/' . $personalDataExportRequest->getHash(),
+            $accessPersonalDataData['exportLink'],
+        );
+    }
+
+    public function testAccessPersonalDataWithoutExportRequestIsDenied(): void
+    {
+        $personalDataDisplayRequest = $this->createPersonalDataAccessRequest(
+            $this->personalDataAccessRequestDataFactory->createForDisplay(),
+            self::EMAIL_WITHOUT_EXPORT_REQUEST,
+        );
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/AccessPersonalDataExportLinkQuery.graphql', [
+            'hash' => $personalDataDisplayRequest->getHash(),
+        ]);
+
+        $this->assertUserError($response, 'personal-data-hash-invalid');
+    }
+
+    public function testAccessPersonalDataWithExpiredExportRequestIsDenied(): void
+    {
+        $this->createPersonalDataAccessRequest(
+            $this->personalDataAccessRequestDataFactory->createForExport(),
+            self::EMAIL_WITHOUT_EXPORT_REQUEST,
+        );
+        static::mockTime('+2 days');
+        $personalDataDisplayRequest = $this->createPersonalDataAccessRequest(
+            $this->personalDataAccessRequestDataFactory->createForDisplay(),
+            self::EMAIL_WITHOUT_EXPORT_REQUEST,
+        );
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/AccessPersonalDataExportLinkQuery.graphql', [
+            'hash' => $personalDataDisplayRequest->getHash(),
+        ]);
+
+        $this->assertUserError($response, 'personal-data-hash-invalid');
+    }
+
+    private function createPersonalDataAccessRequest(
+        PersonalDataAccessRequestData $personalDataAccessRequestData,
+        string $email,
+    ): PersonalDataAccessRequest {
+        $personalDataAccessRequestData->email = $email;
+
+        return $this->personalDataAccessRequestFacade->createPersonalDataAccessRequest(
+            $personalDataAccessRequestData,
+            $this->domain->getId(),
+        );
     }
 }

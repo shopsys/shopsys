@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\FrontendApiBundle\Unit\Component\HttpFoundation;
 
+use ArrayObject;
+use GraphQL\Type\SchemaConfig;
+use Overblog\GraphQLBundle\Definition\Type\ExtensibleSchema;
+use Overblog\GraphQLBundle\Event\ExecutorArgumentsEvent;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Shopsys\FrontendApiBundle\Component\HttpFoundation\GraphqlOperationTypeResolver;
@@ -21,6 +25,22 @@ class GraphqlOperationTypeResolverTest extends TestCase
         $actualOperationType = $graphqlOperationTypeResolver->resolveOperationTypeFromPayload($payload);
 
         $this->assertSame($expectedOperationType, $actualOperationType);
+    }
+
+    public function testResolveOperationTypeFromExecutorArgumentsUsesOperationName(): void
+    {
+        $executorArgumentsEvent = ExecutorArgumentsEvent::create(
+            'default',
+            new ExtensibleSchema(SchemaConfig::create([])),
+            'query SettingsQuery { settings { cspHeader } } mutation LogoutMutation { Logout }',
+            new ArrayObject(),
+            operationName: 'LogoutMutation',
+        );
+        $graphqlOperationTypeResolver = new GraphqlOperationTypeResolver();
+
+        $actualOperationType = $graphqlOperationTypeResolver->resolveOperationTypeFromExecutorArguments($executorArgumentsEvent);
+
+        $this->assertSame('mutation', $actualOperationType);
     }
 
     /**

@@ -38,8 +38,8 @@ class CartWithPromoCodeTest extends GraphQlTestCase
         ]);
         $this->getResponseDataForGraphQlType($response, 'ApplyCodeToCart');
 
-        $query = 'query {
-            cart (cartInput: {
+        $query = 'mutation {
+            GetCart (input: {
                 cartUuid: "' . $cartUuid . '"
             }){
                 uuid
@@ -62,7 +62,7 @@ class CartWithPromoCodeTest extends GraphQlTestCase
 
         $vatHigh = $this->getReferenceForDomain(VatDataFixture::VAT_HIGH, $this->domain->getId(), Vat::class);
 
-        $cartData = $this->getResponseContentForQuery($query)['data']['cart'];
+        $cartData = $this->getResponseContentForQuery($query)['data']['GetCart'];
         $this->assertSame($this->getSerializedPriceConvertedToDomainDefaultCurrency('2602.48', $vatHigh), $cartData['totalPrice']);
         $this->assertSame($this->getSerializedPriceConvertedToDomainDefaultCurrency('289.26', $vatHigh), $cartData['totalDiscountPrice']);
 

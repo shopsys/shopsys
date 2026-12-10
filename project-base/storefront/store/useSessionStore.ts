@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { CartSlice, createCartSlice } from './slices/createCartSlice';
 import { CartStaleSlice, createCartStaleSlice } from './slices/createCartStaleSlice';
 import { createFilterPanelSlice, FilterPanelSlice } from './slices/createFilterPanelSlice';
 import { createFocusManagementSlice, FocusManagementSlice } from './slices/createFocusManagementSlice';
@@ -9,7 +10,8 @@ import { createPortalSlice, PortalSlice } from './slices/createPortalSlice';
 import { createSeoCategorySlice, SeoCategorySlice } from './slices/createSeoCategorySlice';
 import { createUserMenuSlice, UserMenuSlice } from './slices/createUserMenuSlice';
 
-type SessionStore = CartStaleSlice &
+type SessionStore = CartSlice &
+    CartStaleSlice &
     SeoCategorySlice &
     PageLoadingStateSlice &
     PortalSlice &
@@ -20,6 +22,7 @@ type SessionStore = CartStaleSlice &
     FocusManagementSlice;
 
 export const useSessionStore = create<SessionStore>()((...store) => ({
+    ...createCartSlice(...store),
     ...createCartStaleSlice(...store),
     ...createSeoCategorySlice(...store),
     ...createPageLoadingStateSlice(...store),

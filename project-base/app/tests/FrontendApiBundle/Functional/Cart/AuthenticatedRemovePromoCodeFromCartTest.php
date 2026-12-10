@@ -44,7 +44,7 @@ class AuthenticatedRemovePromoCodeFromCartTest extends GraphQlWithLoginTestCase
         $this->em->flush();
 
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql');
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         self::assertCount(0, $data['promoCodes']);
 

@@ -20,6 +20,11 @@ export type TypeAvailabilityStatusEnum =
   /** Product availability status out of stock */
   | 'OutOfStock';
 
+export type TypeCartInput = {
+  /** Cart identifier, new cart will be created if not provided and customer is not logged in */
+  cartUuid?: string | null | undefined;
+};
+
 /** One of possible types of the cart item */
 export type TypeCartItemTypeEnum =
   | 'product'
@@ -83,12 +88,12 @@ export type TypeTransportUnavailabilityReasonInCartEnum =
   | 'excluded_for_product'
   | 'personal_pickup_required';
 
-export type TypeCartQueryVariables = Exact<{
-  cartUuid?: string | null | undefined;
+export type TypeGetCartMutationVariables = Exact<{
+  input?: Types.TypeCartInput | null | undefined;
 }>;
 
 
-export type TypeCartQuery = { cart: { __typename: 'Cart', uuid: string | null, remainingAmountForFreeTransport: string | null, remainingAmountToPay: string, remainingItemsAmountToPay: string, isNothingLeftToPay: boolean, giftVouchersExceedPayableAmount: boolean, selectedPickupPlaceIdentifier: string | null, paymentGoPayBankSwift: string | null, items: Array<{ __typename: 'CartItem', uuid: string, quantity: number, type: Types.TypeCartItemTypeEnum, freeQuantity: number, product:
+export type TypeGetCartMutation = { GetCart: { __typename: 'Cart', uuid: string | null, remainingAmountForFreeTransport: string | null, remainingAmountToPay: string, remainingItemsAmountToPay: string, isNothingLeftToPay: boolean, giftVouchersExceedPayableAmount: boolean, selectedPickupPlaceIdentifier: string | null, paymentGoPayBankSwift: string | null, items: Array<{ __typename: 'CartItem', uuid: string, quantity: number, type: Types.TypeCartItemTypeEnum, freeQuantity: number, product:
         | { __typename: 'MainVariant', id: number, uuid: string, slug: string, fullName: string, catalogNumber: string, isInquiryType: boolean, productType: Types.TypeProductTypeEnum, stockQuantity: number | null, isAllowedNegativeStock: boolean, expectedRestockingDate: string | null, promotionBuyQuantity: number | null, promotionFreeQuantity: number | null, availableStoresCount: number | null, isPersonalPickupOnly: boolean, vatPercent: string, gifts: Array<
             | { uuid: string }
             | { uuid: string }
@@ -139,14 +144,14 @@ export type TypeCartQuery = { cart: { __typename: 'Cart', uuid: string | null, r
         > }> } | null, payment: { __typename: 'Payment', uuid: string, name: string, description: string | null, instructions: string | null, type: Types.TypePaymentTypeEnum, price: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, mainImage: { __typename: 'Image', name: string | null, url: string } | null, goPayPaymentMethod: { __typename: 'GoPayPaymentMethod', identifier: string, name: string, paymentGroup: string } | null } | null, promoCodes: Array<{ __typename: 'PromoCode', code: string, type: Types.TypePromoCodeTypeEnum, discountPrice: { priceWithVat: string, priceWithoutVat: string, vatAmount: string } }>, giftVouchers: Array<{ __typename: 'AppliedGiftVoucher', code: string, valueWithVat: string, valueWithoutVat: string, productName: string | null }>, roundingPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string } | null } | null };
 
 
-export const CartQueryDocument = gql`
-    query CartQuery($cartUuid: Uuid) {
-  cart(cartInput: {cartUuid: $cartUuid}) {
+export const GetCartMutationDocument = gql`
+    mutation GetCartMutation($input: CartInput) {
+  GetCart(input: $input) {
     ...CartFragment
   }
 }
     ${CartFragment}`;
 
-export function useCartQuery(options?: Omit<Urql.UseQueryArgs<TypeCartQueryVariables>, 'query'>) {
-  return Urql.useQuery<TypeCartQuery, TypeCartQueryVariables>({ query: CartQueryDocument, ...options });
+export function useGetCartMutation() {
+  return Urql.useMutation<TypeGetCartMutation, TypeGetCartMutationVariables>(GetCartMutationDocument);
 };

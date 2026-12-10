@@ -1536,6 +1536,8 @@ type Mutation {
   EditCustomerUserPersonalData(input: EditCustomerUserPersonalDataInput!): BaseCustomerUser!
   "Edit delivery address by Uuid"
   EditDeliveryAddress(input: DeliveryAddressInput!): [DeliveryAddress!]!
+  "Check the cart of the logged customer or the cart with the given UUID, save the changes found and return the cart"
+  GetCart(input: CartInput): Cart
   "Login user and return login result data (consisting of access and refresh tokens, and information about cart merge)"
   Login(input: LoginInput!): LoginResult!
   "Exchange one-time token for access and refresh tokens"
@@ -2876,8 +2878,6 @@ type Query {
   brands: [Brand!]!
   "Returns list of searched brands"
   brandSearch(searchInput: SearchInput!): [Brand!]!
-  "Return cart of logged customer or cart by UUID for anonymous user"
-  cart(cartInput: CartInput): Cart
   "Returns complete list of categories"
   categories: [Category!]!
   "Returns list of searched categories that can be paginated using `first`, `last`, `before` and `after` keywords"
