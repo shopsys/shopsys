@@ -25,7 +25,9 @@ export const getRedirectWithValidFilter = (
     const filter = Array.isArray(filterUrlQuery) ? undefined : parseFilter(filterUrlQuery);
     const validFilter = getFilterWithValidValues(filter);
 
-    if (validFilter !== null && validFilter === filter) {
+    const isFilterValid = validFilter !== null && validFilter === filter;
+
+    if (isFilterValid) {
         return undefined;
     }
 
