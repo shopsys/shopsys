@@ -20,11 +20,39 @@ The period is set in `config.policy.cooldown` in `composer.json` and needs Compo
 An older Composer would silently ignore the policy, so `composer.json` and `project-base/app/composer.json` require `composer-plugin-api` `^2.11` and such Composer refuses to install the dependencies.
 It limits the exposure to a compromised release, as most malicious versions are detected and removed within hours or days after publication.
 
-- `composer install` is not affected, it always installs the versions from `composer.lock`
+- `composer install` is not affected when `composer.lock` exists, it installs the versions from the lock file
+- without `composer.lock` (the monorepo), `composer install` resolves the dependencies and the cooldown applies
 - `shopsys/*` packages are exempt, as they are our own releases and projects need to install them right after they are tagged
+- the packages do not carry the policy in their own `composer.json`: Composer reads `config` only from the root package, so it would apply only in the CI of their split repositories, and there it would not hold during a collision with a security advisory (see below)
 - `composer outdated` marks the versions that are still in cooldown
 - to install a version that is still in cooldown (e.g., a security fix you have reviewed), update only that package with `composer update --no-cooldown vendor/package`
 - a later full `composer update` replaces such a version with the newest one outside the cooldown, or fails when no other version satisfies the constraints, so wait for the cooldown to pass or update the other packages partially
+
+### Collision with a security advisory
+
+Composer also refuses to install versions affected by a security advisory.
+Right after a security release, the vulnerable versions are blocked by the advisory and the fixed version is still in cooldown, so the dependencies cannot be resolved:
+
+```text
+- v7.4.0, ..., v7.4.22: affected by security advisories ("PKSA-jvt1-tggb-8w72")
+- v7.4.23: still in the cooldown period configured in "policy.cooldown" (available in 6 days 3 hours)
+```
+
+The monorepo has no `composer.lock`, so every build resolves the dependencies and fails until the cooldown of the fixed version passes.
+To install the fix earlier, review the release and add a temporary exception for the fixed version into `config.policy.cooldown.ignore` in both `composer.json` and `project-base/app/composer.json`:
+
+```json
+"symfony/*": {
+    "constraint": "7.4.23",
+    "reason": "security release fixing PKSA-jvt1-tggb-8w72, removable after 2026-11-12"
+}
+```
+
+- always limit the exception to the exact fixed version with `constraint`, an entry without it exempts every version of the package
+- name the advisory and the day the cooldown of that version ends in the reason
+- when the fixed version requires a version of another package that is still in cooldown, that version needs its own exception
+- remove the exception after that day, it has no effect anymore
+- with `minimum-stability` set to `dev`, the collision does not fail, Composer silently installs the unreleased dev branch of the package instead, as it is neither affected by the advisory nor withheld by the cooldown
 
 ## Working with dependencies
 
