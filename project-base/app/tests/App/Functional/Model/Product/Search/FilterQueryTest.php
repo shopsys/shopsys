@@ -13,6 +13,7 @@ use App\DataFixtures\Demo\PricingGroupDataFixture;
 use App\Model\Category\Category;
 use App\Model\Product\Brand\Brand;
 use App\Model\Product\Flag\Flag;
+use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Money\Money;
 use Shopsys\FrameworkBundle\Model\Pricing\Currency\Currency;
@@ -227,6 +228,9 @@ class FilterQueryTest extends ParameterTransactionFunctionalTestCase
         $kittyFilter = $filter->search('kitty');
         $this->assertIdsWithFilter($kittyFilter, [1]);
 
+        $partiallyTypedLastWordFilter = $filter->search('hello k');
+        $this->assertIdsWithFilter($partiallyTypedLastWordFilter, [1]);
+
         $mg3550Filer = $filter->search('mg3550');
         $this->assertIdsWithFilter($mg3550Filer, [9]);
     }
@@ -341,7 +345,7 @@ class FilterQueryTest extends ParameterTransactionFunctionalTestCase
     protected function createFilter(): FilterQuery
     {
         $indexDefinition = $this->indexDefinitionLoader->getIndexDefinition(
-            ProductIndex::getName(),
+            ExtendedClassNameResolver::resolve(ProductIndex::class)::getName(),
             Domain::FIRST_DOMAIN_ID,
         );
         $filter = $this->filterQueryFactory->create($indexDefinition->getIndexAlias());
