@@ -72,8 +72,5 @@ security:
             pattern: ^/([^/]+/)?(graphql)
             provider: frontend_api_user_identities
             stateless: true
-            login_throttling:
-                max_attempts: 5
-                interval: '1 minute'
             custom_authenticators:
                 - App\FrontendApi\Model\Token\TokenAuthenticator

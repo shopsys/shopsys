@@ -93,7 +93,7 @@ services:
 
     App\FrontendApi\Mutation\Login\LoginMutation:
         arguments:
-            $loginRateLimiter: '@security.login_throttling.frontend_api.limiter'
+            $loginRateLimiter: '@frontend_api_login_rate_limiter'
 
     App\FrontendApi\Resolver\Products\DataMapper\ProductArrayFieldMapper:
         arguments:
