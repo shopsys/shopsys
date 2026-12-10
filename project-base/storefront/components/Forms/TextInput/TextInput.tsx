@@ -90,6 +90,8 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
                     '[&:-webkit-autofill]:focus:bg-input-bg-default! [&:-webkit-autofill]:focus:shadow-inner!',
                     FIELD_HEIGHT_CLASS_NAME,
                     FIELD_VALUE_PADDING_CLASS_NAME,
+                    // the error icon of FormLineError sits at the right end of the field, the value stops before it
+                    hasError && 'pr-10',
                     type === 'password' && 'text-input-text-default',
                     className,
                 )}
