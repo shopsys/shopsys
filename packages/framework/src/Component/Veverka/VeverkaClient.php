@@ -18,6 +18,7 @@ use Throwable;
  * Read queries are only passed to Veverka, which validates and limits them itself.
  * Failures that need an action of a developer, including an overloaded or unavailable Veverka, are logged to the "veverka" channel, so they can be deduplicated before they are sent to Sentry.
  * An invalid read query is not logged there, it is a mistake of the caller (the MCP server logs it as a rejected tool call), not a failure of the integration.
+ * Only the messages of exceptions are logged, their traces keep the arguments of the calls, including the request options with the token, and Sentry would send them.
  */
 #[WithMonologChannel('veverka')]
 class VeverkaClient
@@ -59,7 +60,7 @@ class VeverkaClient
                 $this->logger->error('Veverka did not accept the search events.', ['statusCode' => $statusCode]);
             }
         } catch (Throwable $exception) {
-            $this->logger->error('Sending search events to Veverka failed.', ['exception' => $exception]);
+            $this->logger->error('Sending search events to Veverka failed.', ['error' => $exception->getMessage()]);
         }
     }
 
@@ -104,7 +105,6 @@ class VeverkaClient
             $content = $response->toArray(false);
             $retryAfter = $response->getHeaders(false)['retry-after'][0] ?? null;
         } catch (ExceptionInterface $exception) {
-            // only the message is logged, the trace of the exception keeps the arguments of the calls, including the request options with the token
             $this->logger->error('Reading from Veverka failed.', ['error' => $exception->getMessage()]);
 
             throw new VeverkaReadException(static::UNAVAILABLE_MESSAGE);
