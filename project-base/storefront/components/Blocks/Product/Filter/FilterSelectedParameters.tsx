@@ -280,7 +280,7 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
 };
 
 const SelectedParametersIcon: FC = () => (
-    <CloseIcon className="size-5 cursor-pointer text-icon-less group-hover:text-icon-error" />
+    <CloseIcon className="size-5 cursor-pointer text-icon-less group-hover:text-icon-accent" />
 );
 
 const getCheckedFlags = (

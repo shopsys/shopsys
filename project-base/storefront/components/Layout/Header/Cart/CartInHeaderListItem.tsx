@@ -173,7 +173,6 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                             ns: 'accessibility',
                             productName: product.fullName,
                         })}
-                        className="cursor-pointer text-icon-less hover:text-icon-default"
                         disabled={isRemovingFromCart}
                         title={t('Remove from cart')}
                         onRemoveFromCart={onRemoveFromCart}

@@ -51,6 +51,14 @@ export const getLinkClassName = ({ variant = 'text', tone }: LinkStyleOptions = 
 };
 
 /**
+ * The current item of a navigation (`aria-current`: the current section of an article, the current blog category) is
+ * marked by the weight and the accent and does not react to hover, because it leads where the customer already is.
+ * Merge it over `getLinkClassName({ variant: 'navigation' })` with `twMergeCustom`.
+ */
+export const CURRENT_NAVIGATION_LINK_CLASS_NAME =
+    'font-semibold text-text-accent hover:text-text-accent hover:no-underline active:text-text-accent';
+
+/**
  * A product row link wraps the product image and its name (cart, add to cart popup, order detail, complaint, my
  * reviews). The row is not a text link: only the name reacts, it is underlined on hover and highlighted on keyboard
  * focus. Put `PRODUCT_ROW_LINK_NAME_CLASS_NAME` on the span with the name and `data-focus-color="preserve"` on the link.

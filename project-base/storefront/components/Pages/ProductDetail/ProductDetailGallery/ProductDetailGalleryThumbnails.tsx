@@ -61,8 +61,9 @@ export const ProductDetailGalleryThumbnails: FC<ProductDetailGalleryThumbnailsPr
                             })}
                             data-focus-style="ring"
                             className={twJoin(
-                                'relative flex size-12 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-control border-2 border-transparent bg-background-more outline-hidden transition-colors hover:border-border-default focus-visible:outline-2 focus-visible:outline-border-default focus-visible:-outline-offset-2 sm:size-16',
-                                isSelected && 'border-border-active',
+                                'relative flex size-12 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-control border-2 bg-background-more outline-hidden transition-colors focus-visible:outline-2 focus-visible:outline-border-default focus-visible:-outline-offset-2 sm:size-16',
+                                // the selected thumbnail is the current image, so it does not react to hover
+                                isSelected ? 'border-border-active' : 'border-transparent hover:border-border-default',
                             )}
                             ref={(element) => {
                                 thumbnailRefs.current[index] = element;

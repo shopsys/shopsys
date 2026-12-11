@@ -36,11 +36,9 @@ const OWN_LINK_STYLE_PATHS = new Set([
     'components/Layout/Header/Navigation/NavigationItem.tsx',
     'components/Layout/Header/Navigation/NavigationPlaceholder.tsx',
 
-    // own interactive families with a selected state: sorting tabs, blog category pills, calendar days, accordions
-    'components/Blocks/BlogSignpost/BlogSignpostCategoryLink.tsx',
+    // own interactive families with a selected state: sorting tabs, calendar days, gallery thumbnails
     'components/Blocks/CartSteps/CartStep.tsx',
     'components/Blocks/Product/ProductsList/ProductListViewModeToggle.tsx',
-    'components/Blocks/PromoCode/PromoCode.tsx',
     'components/Blocks/SortingBar/SortingBarTabs.tsx',
     'components/Forms/DatePicker/datePickerUtils.ts',
     'components/Pages/ProductDetail/ProductDetailGallery/ProductDetailGalleryThumbnails.tsx',
@@ -51,7 +49,7 @@ const OWN_LINK_STYLE_PATHS = new Set([
     'components/Blocks/ProductReviews/ProductListReviewsSummaryLink.tsx',
     'components/Forms/Dropzone/DropzoneControlled.tsx',
 
-    // waiting for a design decision: the label of a choice reacts to hover like a link
+    // a link inside the label of a checkbox (the consents) keeps the link colors over the color of the label
     'components/Forms/Lib/LabelWrapper.tsx',
 
     // developer tools, not part of the shop

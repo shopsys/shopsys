@@ -102,7 +102,7 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                     'group/category-card flex aspect-square size-full max-h-37.5 cursor-pointer flex-col items-center justify-center gap-0 rounded-card px-5 py-2.5 text-center no-underline transition-[box-shadow,border-color,background-color,color] duration-300 ease-in-out',
                     'border border-background-more bg-background-more text-text-default',
                     'group-hover:border-border-less group-hover:bg-background-default group-hover:text-text-default group-hover:no-underline',
-                    'pointer-fine:group-hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)] motion-reduce:duration-0',
+                    'pointer-fine:group-hover:shadow-card-hovered motion-reduce:duration-0',
                     'vl:aspect-auto vl:max-h-none vl:px-4 vl:py-2.5',
                     isLarge && 'vl:gap-4 vl:px-6 vl:py-5 xl:px-8',
                 )}
@@ -121,7 +121,7 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                 className={twMergeCustom(
                     'group/category-card flex h-full cursor-pointer flex-col items-center gap-4 rounded-card border border-background-more bg-background-more p-5 text-center text-text-default no-underline transition-[box-shadow,border-color,background-color,color] duration-200 ease-out hover:no-underline',
                     'hover:border-border-less hover:bg-background-default hover:text-text-default',
-                    'pointer-fine:hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)] motion-reduce:duration-0',
+                    'pointer-fine:hover:shadow-card-hovered motion-reduce:duration-0',
                 )}
             >
                 {primaryContent}
@@ -134,7 +134,7 @@ export const CategoryCard: FC<CategoryCardProps> = ({
             className={twMergeCustom(
                 'flex h-full flex-col rounded-card border border-background-more bg-background-more p-5 text-text-default transition-[box-shadow,border-color,background-color,color] duration-200 ease-out',
                 'hover:border-border-less hover:bg-background-default',
-                'pointer-fine:hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)] motion-reduce:duration-0',
+                'pointer-fine:hover:shadow-card-hovered motion-reduce:duration-0',
                 'justify-start',
             )}
         >
@@ -166,13 +166,13 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                         <ExtendedNextLink
                             className={twJoin(
                                 getLinkClassName({ variant: 'navigation' }),
-                                'inline-flex items-center gap-1 font-semibold text-xs',
+                                'group/next inline-flex items-center gap-1 font-semibold text-xs',
                             )}
                             href={href}
                             type={linkType}
                         >
                             {t('Next')}
-                            <ArrowSecondaryIcon className="size-2 -rotate-90" />
+                            <ArrowSecondaryIcon className="size-2 -rotate-90 transition-transform group-hover/next:translate-x-0.5" />
                         </ExtendedNextLink>
                     </li>
                 )}

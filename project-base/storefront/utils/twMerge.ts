@@ -20,6 +20,8 @@ export const twMergeCustom = extendTailwindMerge<'heading-level'>({
                 'tag',
                 'toast',
             ],
+            // Shadow tokens from styles/theme.css, so e.g. `shadow-card-hovered` is a shadow, not a shadow color.
+            shadow: ['card-hovered'],
         },
         classGroups: {
             // The heading classes from styles/base.css, so e.g. `h5` overrides the `h4` of `FormHeading`.

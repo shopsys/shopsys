@@ -61,10 +61,9 @@ export const LabelWrapper: FC<LabelWrapperProps> = ({
                     ],
                     (inputType === 'checkbox' || inputType === 'radio') && [
                         'group relative flex w-full cursor-pointer items-center gap-2 text-sm',
-                        checked
-                            ? 'text-link-default hover:text-link-hovered'
-                            : 'text-input-text-default hover:text-input-text-hovered',
-                        disabled && 'cursor-no-drop text-input-text-disabled opacity-50 hover:text-input-text-disabled',
+                        // a checked choice has the accent label; the ring of the indicator answers hover, so the label keeps its color
+                        checked ? 'text-text-accent' : 'text-input-text-default',
+                        disabled && 'cursor-no-drop text-input-text-disabled opacity-50',
                     ],
                     inputType === 'checkbox' && [
                         '[&>a]:text-link-default [&>a]:hover:text-link-hovered [&>a]:focus:text-link-hovered [&>a]:active:text-link-active',

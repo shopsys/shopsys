@@ -16,6 +16,7 @@ import { StyleguideCode, StyleguideSection } from './StyleguideElements';
 import { StyleguideEmptyStates } from './StyleguideEmptyStates';
 import { StyleguideForms } from './StyleguideForms';
 import { StyleguideHeaderFooterThemes } from './StyleguideHeaderFooterThemes';
+import { StyleguideHover } from './StyleguideHover';
 import { StyleguideIconButtons } from './StyleguideIconButtons';
 import { StyleguideIcons } from './StyleguideIcons.generated';
 import { StyleguideInfobox } from './StyleguideInfobox';
@@ -93,6 +94,13 @@ const getStyleguideSections = (
         title: 'Radius',
         description: 'Corner radius scale and the component tokens that use it.',
         content: <StyleguideRadius />,
+    },
+    {
+        id: 'hover',
+        group: 'Foundations',
+        title: 'Hover',
+        description: 'How an element answers the pointer. The answer follows what the element is, not where it stands.',
+        content: <StyleguideHover />,
     },
     {
         id: 'icons',
