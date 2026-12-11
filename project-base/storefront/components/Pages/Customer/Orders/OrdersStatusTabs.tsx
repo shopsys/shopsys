@@ -70,10 +70,8 @@ const getStatusTabs = (
     orderStatusCounts: OrderStatusCount[],
     activeStatusCode: string | null,
 ) => {
-    const allOrdersCount = orderStatusCounts.reduce((totalCount, { count }) => totalCount + count, 0);
-
     return [
-        { statusCode: null, label: t('All'), count: allOrdersCount },
+        { statusCode: null, label: t('All'), count: getOrderCountByStatus(orderStatusCounts, null) },
         ...orderStatusCounts
             .filter(({ statusCode, count }) => count > 0 || statusCode === activeStatusCode)
             .map(({ statusCode, label, count }) => ({
@@ -83,3 +81,8 @@ const getStatusTabs = (
             })),
     ];
 };
+
+export const getOrderCountByStatus = (orderStatusCounts: OrderStatusCount[], statusCode: string | null): number =>
+    statusCode === null
+        ? orderStatusCounts.reduce((total, status) => total + status.count, 0)
+        : (orderStatusCounts.find((status) => status.statusCode === statusCode)?.count ?? 0);

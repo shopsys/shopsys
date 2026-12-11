@@ -31,19 +31,17 @@ export const SearchProductsContent: FC<SearchProductsContentProps> = ({
     const isWithProductsShown = !!searchProductsData.totalCount;
     const noProductsFound = parseFloat(searchProductsData.productFilterOptions.maximalPrice) === 0;
 
-    if (areSearchProductsFetching) {
-        return (
-            <div className={productListTwClass}>
-                {createEmptyArray(DEFAULT_PAGE_SIZE).map((_, index) => (
-                    <SkeletonModuleProductListItem key={index} />
-                ))}
-            </div>
-        );
-    }
-
     return (
         <>
-            {searchResultProducts && (
+            {areSearchProductsFetching && (
+                <div className={productListTwClass}>
+                    {createEmptyArray(DEFAULT_PAGE_SIZE).map((_, index) => (
+                        <SkeletonModuleProductListItem key={index} />
+                    ))}
+                </div>
+            )}
+
+            {!areSearchProductsFetching && searchResultProducts && (
                 <>
                     {isWithProductsShown && (
                         <ProductsList
@@ -78,8 +76,8 @@ export const SearchProductsContent: FC<SearchProductsContentProps> = ({
             )}
 
             <Pagination
-                isWithLoadMore
                 hasNextPage={searchProductsData.pageInfo.hasNextPage}
+                isWithLoadMore={!areSearchProductsFetching}
                 totalCount={searchProductsData.totalCount}
             />
         </>
