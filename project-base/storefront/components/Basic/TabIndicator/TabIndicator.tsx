@@ -2,6 +2,7 @@ import { type RefObject, useEffect, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 
 type TabIndicatorProps = {
+    className?: string;
     containerRef: RefObject<HTMLElement | null>;
     // changes whenever another tab becomes the current one, so the indicator moves to it
     activeKey: string | null;
@@ -22,11 +23,11 @@ const INDICATOR_HEIGHT = 3;
 const INDICATOR_BASE_WIDTH = 100;
 
 /**
- * The line under the current tab, shared by a row of tabs (getSortingTabClassName), so it slides to a newly current tab
- * instead of jumping. Render it inside the row, which needs `relative`; the current tab is the one with `aria-current`
- * or `aria-pressed="true"`.
+ * The line under the current tab, shared by the rows of tabs (getSortingTabClassName, the slides of the banner), so it
+ * slides to a newly current tab instead of jumping. Render it inside the row, which needs `relative`; the current tab is
+ * the one with `aria-current` or `aria-pressed="true"`. Its tabs keep the horizontal padding of `px-1`.
  */
-export const TabIndicator: FC<TabIndicatorProps> = ({ containerRef, activeKey }) => {
+export const TabIndicator: FC<TabIndicatorProps> = ({ className, containerRef, activeKey }) => {
     const [position, setPosition] = useState<IndicatorPosition | null>(null);
     const [canAnimate, setCanAnimate] = useState(false);
 
@@ -85,6 +86,7 @@ export const TabIndicator: FC<TabIndicatorProps> = ({ containerRef, activeKey })
             className={twJoin(
                 'pointer-events-none absolute top-0 left-0 h-0.75 origin-left rounded-full bg-link-default',
                 canAnimate && 'transition-transform duration-300 ease-out motion-reduce:transition-none',
+                className,
             )}
             style={{
                 transform: `translate(${position.left}px, ${position.top}px) scaleX(${position.width / INDICATOR_BASE_WIDTH})`,

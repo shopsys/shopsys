@@ -1,4 +1,5 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
+import { TabIndicator } from 'components/Basic/TabIndicator/TabIndicator';
 import { TIDs } from 'cypress/tids';
 import { TypeSliderItemFragment } from 'graphql/requests/sliderItems/fragments/SliderItemFragment.generated';
 import { onGtmPromotionClickEventHandler } from 'gtm/handlers/onGtmPromotionClickEventHandler';
@@ -35,6 +36,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
 
     const slideAnimations = useRef<Animation[]>([]);
     const trackRef = useRef<HTMLDivElement>(null);
+    const tabsRef = useRef<HTMLDivElement>(null);
     const focusActiveBanner = () => {
         trackRef.current?.querySelector<HTMLAnchorElement>('a[tabindex="0"]')?.focus({ preventScroll: true });
     };
@@ -156,7 +158,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
         >
             <div
                 {...handlers}
-                className="overflow-clip rounded-surface transition-shadow duration-300 ease-out motion-reduce:transition-none pointer-fine:hover:shadow-card-hovered"
+                className="overflow-clip rounded-surface transition-shadow duration-300 ease-out pointer-fine:hover:shadow-card-hovered motion-reduce:transition-none"
             >
                 <div
                     ref={trackRef}
@@ -208,7 +210,10 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                 </div>
             </div>
             {numItems > 1 && (
-                <div className="mt-1 flex flex-wrap items-center justify-center lg:gap-x-5">
+                <div
+                    className="relative mt-1 flex flex-wrap items-center justify-center lg:items-stretch lg:gap-x-5"
+                    ref={tabsRef}
+                >
                     {sliderItems.map((sliderItem, index) => (
                         <BannersDot
                             key={sliderItem.uuid}
@@ -218,6 +223,13 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                             sliderItem={sliderItem}
                         />
                     ))}
+
+                    {/* the dots below lg mark the current slide themselves */}
+                    <TabIndicator
+                        activeKey={sliderItems[activeIndex]?.uuid ?? null}
+                        className="hidden lg:block"
+                        containerRef={tabsRef}
+                    />
                 </div>
             )}
         </div>
