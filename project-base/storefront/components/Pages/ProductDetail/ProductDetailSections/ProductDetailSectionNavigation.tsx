@@ -113,7 +113,7 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
             <div aria-hidden="true" className="h-0" ref={sentinelRef} />
             <div
                 className={twMergeCustom(
-                    'sticky top-(--sticky-navigation-offset,0px) z-menu bg-background-default transition-[top,box-shadow] duration-200',
+                    'sticky top-(--sticky-navigation-offset,0px) z-menu bg-background-default transition-shadow duration-200',
                     isNavigationSticky && 'shadow-md',
                     !isSectionNavigationVisible && 'h-0',
                 )}

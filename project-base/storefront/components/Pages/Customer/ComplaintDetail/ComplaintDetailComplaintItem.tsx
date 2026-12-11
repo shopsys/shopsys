@@ -146,7 +146,7 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
                                         <button
                                             aria-label={t('View complaint images in gallery', { ns: 'accessibility' })}
                                             className={twJoin(
-                                                'flex size-16 cursor-pointer items-center justify-center rounded-control border border-transparent bg-background-default p-2 transition-all hover:border-border-less',
+                                                'flex size-16 cursor-pointer items-center justify-center rounded-control border border-transparent bg-background-default p-2 transition-colors hover:border-border-less',
                                                 isWithAdditionalImages && 'relative',
                                             )}
                                             type="button"
