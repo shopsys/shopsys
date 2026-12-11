@@ -18,8 +18,9 @@ export const BannersDot: FC<BannersDotProps> = ({ index, isActive, sliderItem, m
             aria-current={isActive || undefined}
             aria-label={t('Go to slide {{ slideName }}', { slideName: sliderItem.name })}
             className={twJoin(
-                'rounded-detail hover:text-text-accent focus-visible:outline-text-accent relative flex size-11 cursor-pointer items-center justify-center text-sm font-medium focus-visible:outline-2 lg:h-auto lg:min-h-11 lg:w-auto lg:max-w-64 lg:px-2 lg:py-2',
-                isActive && 'text-text-accent',
+                // a dot below lg, from lg a tab with the name of the slide like the other tabs, underlined by the TabIndicator of its row
+                'rounded-detail text-md relative flex size-11 cursor-pointer items-center justify-center font-semibold transition-colors lg:h-auto lg:min-h-11 lg:w-auto lg:max-w-64 lg:px-1 lg:py-2',
+                isActive ? 'text-text-default' : 'text-text-less hover:text-text-default',
             )}
             onClick={(event) => moveToSlide(index, event.detail === 0)}
         >
@@ -27,8 +28,8 @@ export const BannersDot: FC<BannersDotProps> = ({ index, isActive, sliderItem, m
             <span
                 aria-hidden="true"
                 className={twJoin(
-                    'h-2 rounded-full transition-[width] motion-reduce:transition-none lg:absolute lg:bottom-0 lg:h-0.5',
-                    isActive ? 'bg-text-accent w-6' : 'bg-icon-less w-2 lg:hidden',
+                    'h-2 rounded-full transition-[width,background-color] motion-reduce:transition-none lg:hidden',
+                    isActive ? 'bg-link-default w-6' : 'bg-icon-less w-2',
                 )}
             />
         </button>
