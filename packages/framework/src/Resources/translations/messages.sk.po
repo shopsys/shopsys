@@ -2668,6 +2668,9 @@ msgstr "Percentá"
 msgid "Perex"
 msgstr "Perex"
 
+msgid "Permissions"
+msgstr "Oprávnenia"
+
 msgid "Personal data"
 msgstr "Osobné údaje"
 
