@@ -64,6 +64,7 @@ export const StyleguideTabs: FC = () => {
                 rules={[
                     'Tabs switch the order or the visible part of the content on the same page. A link to another page is a navigation link, not a tab.',
                     'The current tab has the darker text and a 3px line under it. Hover darkens the text and shows a grey line where the current line would move. Both states keep one weight, so the row never changes its width.',
+                    'Tabs that sort a list (products, reviews) have small text like the product count next to them; tabs that lead through the whole page (the product detail sections, the slides of the homepage banner) have the larger text.',
                     <>
                         A row of your own uses <StyleguideCode>getSortingTabClassName()</StyleguideCode> for the tabs
                         and renders <StyleguideCode>TabIndicator</StyleguideCode> inside the row, which needs{' '}

@@ -12,11 +12,12 @@ const MAX_VISIBLE_SORT_TABS = 4;
  * Tabs shared by the product list sorting, the review sorting and the product detail section navigation, so they
  * look the same: the active option has a darker text and the row's TabIndicator under it. Hover darkens the text and
  * shows a grey line where the TabIndicator would move. Both states keep one weight, so switching the active tab never
- * changes the width of the row.
+ * changes the width of the row. The sorting is a control above the list, so its text is as small as the product count
+ * next to it; the product detail section navigation leads through the whole page and sets text-md.
  */
 export const getSortingTabClassName = ({ isActive }: { isActive: boolean }) =>
     twJoin(
-        'relative inline-flex min-h-11 cursor-pointer items-center rounded-detail px-1 font-ui text-md no-underline transition-colors hover:no-underline',
+        'relative inline-flex min-h-11 cursor-pointer items-center rounded-detail px-1 font-ui text-sm no-underline transition-colors hover:no-underline',
         // the hover line has the place and the shape of the TabIndicator (inside the px-1 padding, 3px high); it stays
         // when the hovered tab becomes the current one, so the TabIndicator slides into it and covers it
         'after:absolute after:inset-x-1 after:bottom-0 after:h-0.75 after:rounded-full after:transition-colors hover:after:bg-border-less',

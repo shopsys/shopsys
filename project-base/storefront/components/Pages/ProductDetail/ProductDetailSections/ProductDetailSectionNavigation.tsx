@@ -158,7 +158,7 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                                                         type="button"
                                                         className={twMergeCustom(
                                                             getSortingTabClassName({ isActive }),
-                                                            'min-h-12 vl:min-h-14 shrink-0 whitespace-nowrap',
+                                                            'min-h-12 vl:min-h-14 shrink-0 whitespace-nowrap text-md',
                                                         )}
                                                         ref={(element) => {
                                                             if (element) {
