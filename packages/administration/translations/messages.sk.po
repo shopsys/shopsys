@@ -370,6 +370,9 @@ msgstr "Log zmien"
 msgid "Change the extension?"
 msgstr "Zmeniť príponu?"
 
+msgid "Changes saved."
+msgstr "Zmeny boli uložené."
+
 msgid "Choose"
 msgstr "Vybrať"
 

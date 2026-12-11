@@ -370,6 +370,9 @@ msgstr ""
 msgid "Change the extension?"
 msgstr ""
 
+msgid "Changes saved."
+msgstr ""
+
 msgid "Choose"
 msgstr ""
 
