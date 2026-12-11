@@ -2668,6 +2668,9 @@ msgstr ""
 msgid "Perex"
 msgstr ""
 
+msgid "Permissions"
+msgstr ""
+
 msgid "Personal data"
 msgstr ""
 
