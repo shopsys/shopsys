@@ -7,13 +7,13 @@ namespace Shopsys\FrontendApiBundle\Component\HttpFoundation;
 use Doctrine\ORM\Event\OnFlushEventArgs;
 use Doctrine\ORM\PersistentCollection;
 use Doctrine\ORM\UnitOfWork;
+use LogicException;
 use Overblog\GraphQLBundle\Event\Events;
 use Overblog\GraphQLBundle\Event\ExecutorArgumentsEvent;
 use Override;
 use Psr\Log\LoggerInterface;
 use Shopsys\FrameworkBundle\Component\Environment\EnvironmentType;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\TransactionalMasterRequestListener;
-use Shopsys\FrontendApiBundle\Model\Error\GraphqlQueryDatabaseWriteUserError;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class GraphqlQueryDatabaseWriteSubscriber implements EventSubscriberInterface
@@ -84,7 +84,7 @@ class GraphqlQueryDatabaseWriteSubscriber implements EventSubscriberInterface
         );
 
         if ($this->environment !== EnvironmentType::PRODUCTION) {
-            throw new GraphqlQueryDatabaseWriteUserError($message);
+            throw new LogicException($message);
         }
 
         $this->logger->error($message);

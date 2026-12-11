@@ -12,6 +12,7 @@ use Doctrine\ORM\Mapping\ManyToManyOwningSideMapping;
 use Doctrine\ORM\PersistentCollection;
 use Doctrine\ORM\UnitOfWork;
 use GraphQL\Type\SchemaConfig;
+use LogicException;
 use Overblog\GraphQLBundle\Definition\Type\ExtensibleSchema;
 use Overblog\GraphQLBundle\Event\ExecutorArgumentsEvent;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -22,7 +23,6 @@ use Shopsys\FrameworkBundle\Component\Environment\EnvironmentType;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\TransactionalMasterRequestListener;
 use Shopsys\FrontendApiBundle\Component\HttpFoundation\GraphqlOperationTypeResolver;
 use Shopsys\FrontendApiBundle\Component\HttpFoundation\GraphqlQueryDatabaseWriteSubscriber;
-use Shopsys\FrontendApiBundle\Model\Error\GraphqlQueryDatabaseWriteUserError;
 use stdClass;
 
 class GraphqlQueryDatabaseWriteSubscriberTest extends TestCase
@@ -34,14 +34,14 @@ class GraphqlQueryDatabaseWriteSubscriberTest extends TestCase
      * @param array<string, object[]> $scheduledChangesByUnitOfWorkMethod
      */
     #[DataProvider('reportedChangesDataProvider')]
-    public function testQueryWritingWithoutTransactionThrowsUserErrorOutsideProduction(
+    public function testQueryWritingWithoutTransactionThrowsLogicExceptionOutsideProduction(
         array $scheduledChangesByUnitOfWorkMethod,
         string $expectedReportedEntityClass,
     ): void {
         $subscriber = $this->createSubscriber(EnvironmentType::TEST, false, $this->createStub(LoggerInterface::class));
         $subscriber->onPreExecutor($this->createExecutorArgumentsEvent(self::QUERY));
 
-        $this->expectException(GraphqlQueryDatabaseWriteUserError::class);
+        $this->expectException(LogicException::class);
         $this->expectExceptionMessage(sprintf('GraphQL query writes to the database (%s)', $expectedReportedEntityClass));
 
         $subscriber->onFlush($this->createOnFlushEventArgs($scheduledChangesByUnitOfWorkMethod));

@@ -25,6 +25,9 @@ final class GraphqlQueryDatabaseWriteTest extends GraphQlTestCase
 
         $response = $this->getResponseContentForGql(__DIR__ . '/../_graphql/query/CspHeaderSettingsQuery.graphql');
 
-        $this->assertUserError($response, 'graphql-query-database-write');
+        $errors = $this->getErrorsFromResponse($response);
+        $this->assertCount(1, $errors);
+        $this->assertSame(['settings', 'cspHeader'], $errors[0]['path']);
+        $this->assertSame(500, $errors[0]['extensions']['code']);
     }
 }
