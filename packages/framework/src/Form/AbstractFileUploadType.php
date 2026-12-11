@@ -40,6 +40,7 @@ final class AbstractFileUploadType extends AbstractType implements DataTransform
                 'error_bubbling' => false,
                 'compound' => true,
                 'file_constraints' => [],
+                'file_content_constraints' => [],
                 'info_text' => null,
             ]);
     }
@@ -91,8 +92,12 @@ final class AbstractFileUploadType extends AbstractType implements DataTransform
                 ],
                 'constraints' => [
                     new Constraints\Callback(
-                        callback: [$this, 'validateUploadedFiles'],
-                        payload: $fileConstraints,
+                        callback: fn (?array $files, ExecutionContextInterface $context) => $this->validateUploadedFiles(
+                            $files,
+                            $context,
+                            $fileConstraints,
+                            $options['file_content_constraints'],
+                        ),
                     ),
                 ],
             ])
@@ -117,11 +122,13 @@ final class AbstractFileUploadType extends AbstractType implements DataTransform
     /**
      * @param string[]|null $uploadedFiles
      * @param \Symfony\Component\Validator\Constraint[] $fileConstraints
+     * @param \Symfony\Component\Validator\Constraint[] $fileContentConstraints
      */
     public function validateUploadedFiles(
         ?array $uploadedFiles,
         ExecutionContextInterface $context,
         array $fileConstraints,
+        array $fileContentConstraints = [],
     ): void {
         foreach ($uploadedFiles as $key => $uploadedFile) {
             $filepath = $this->fileUpload->getTemporaryFilepath($uploadedFile);
@@ -129,6 +136,10 @@ final class AbstractFileUploadType extends AbstractType implements DataTransform
 
             $validator = $context->getValidator();
             $violations = $validator->validate($file, $fileConstraints);
+
+            if (count($violations) === 0 && $fileContentConstraints !== []) {
+                $violations = $validator->validate($file, $fileContentConstraints);
+            }
 
             foreach ($violations as $violation) {
                 $context->buildViolation($violation->getMessageTemplate())
