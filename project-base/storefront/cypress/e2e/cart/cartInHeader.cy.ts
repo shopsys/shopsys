@@ -24,7 +24,7 @@ describe('Cart In Header Tests', () => {
         cy.visitAndWaitForStableAndInteractiveDOM('/');
     });
 
-    it('[Cart Header Remove] should remove products from cart using cart in header and then display empty cart message', () => {
+    it('[Cart Header Remove] should remove products from cart using cart in header and then close the empty cart', () => {
         changeBlogArticleDynamicPartsToStaticDemodata();
         openHeaderCartByMouseover();
         removeProductFromHeaderCartWithSpinbox(staticData.products.helloKitty.catnum, 2);
@@ -42,6 +42,9 @@ describe('Cart In Header Tests', () => {
             preserveFixed: [TIDs.header_cart],
         });
         removeProductFromHeaderCartWithSpinbox(staticData.products.philips32PFL4308.catnum, 1);
+        // an empty cart has nothing to preview, so the popover closes and the cart is only a link to the cart page
+        cy.getByTID([TIDs.header_cart_popover]).should('not.exist');
+        getHeaderElementByTID(TIDs.header_cart).should('not.have.attr', 'aria-expanded');
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(), 'after second remove', {
             wait: 2000,
             blackout: [

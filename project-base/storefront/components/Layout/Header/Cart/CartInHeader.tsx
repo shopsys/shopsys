@@ -5,7 +5,7 @@ import { Loader } from 'components/Basic/Loader/Loader';
 import { Overlay } from 'components/Basic/Overlay/Overlay';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
@@ -47,7 +47,9 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
     const isActiveDelayed = useDebounce(isActive, isActive ? 200 : 0);
     const isDesktop = useMediaMin('vl');
 
-    const isPriceVisibleOrEmtpyCart = isPriceVisible(cart?.totalItemsPrice.priceWithVat) || !cart?.items.length;
+    const isCartEmpty = !cart?.items.length;
+
+    const isPriceVisibleOrEmtpyCart = isPriceVisible(cart?.totalItemsPrice.priceWithVat) || isCartEmpty;
     const cartAccessibleLabel = cart?.items.length
         ? t('Cart, {{ count }} items, {{ price }}. Show cart popup', {
               ns: 'accessibility',
@@ -56,7 +58,14 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                   ? formatPrice(cart.totalItemsPrice.priceWithVat, { explicitZero: true })
                   : t('price hidden'),
           })
-        : t('0 items. Empty cart. Show cart popup', { ns: 'accessibility' });
+        : t('Empty cart. Go to cart page', { ns: 'accessibility' });
+
+    useEffect(() => {
+        // an empty cart has no popover, so the popover stays closed until the customer opens it again
+        if (isCartEmpty) {
+            setIsActive(false);
+        }
+    }, [isCartEmpty]);
 
     const handleOnKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
         if (e.key === 'Enter') {
@@ -68,6 +77,54 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
         }
     };
 
+    const cartLoader = isCartFetchingOrUnavailable && (
+        <div className="absolute inset-0 z-overlay flex items-center justify-center rounded-control bg-background-more py-2 opacity-50">
+            <Loader className="aspect-square h-full w-auto" />
+        </div>
+    );
+
+    const cartLink = (
+        <ExtendedNextLink
+            aria-label={isCartEmpty ? cartAccessibleLabel : undefined}
+            href={cartUrl}
+            skeletonType="cart"
+            tabIndex={isCartEmpty ? undefined : -1}
+            tid={TIDs.header_cart_link}
+            className={twJoin(
+                'vl:flex hidden cursor-pointer items-center justify-center gap-x-3 rounded-control border px-3 no-underline transition-all hover:no-underline group-hover:shadow-lg',
+                'group-focus-visible:bg-focus-background group-focus-visible:text-text-default',
+                isCompact ? 'h-10' : 'h-11',
+                isCartEmpty ? emptyCartTwClassName : nonEmptyCartTwClassName,
+                !isPriceVisible(cart?.totalItemsPrice.priceWithVat) && cart?.items.length ? 'min-w-14' : 'min-w-37',
+            )}
+        >
+            <span className="relative flex">
+                <CartIcon className="size-6" />
+                <CartCount count={cart?.items.length ?? 0} />
+            </span>
+
+            {isPriceVisibleOrEmtpyCart && (
+                <span className={twJoin('vl:block hidden font-secondary font-semibold text-sm')}>
+                    {cart?.items.length
+                        ? formatPrice(cart.totalItemsPrice.priceWithVat, {
+                              explicitZero: true,
+                          })
+                        : t('Empty')}
+                </span>
+            )}
+        </ExtendedNextLink>
+    );
+
+    // an empty cart has nothing to preview, so it is only a link to the cart page, without the popover
+    if (isCartEmpty) {
+        return (
+            <div className={twMergeCustom('group relative vl:flex', className)} data-tid={TIDs.header_cart}>
+                {cartLoader}
+                {cartLink}
+            </div>
+        );
+    }
+
     return (
         <>
             {/* biome-ignore lint/a11y/useSemanticElements: The cart wrapper coordinates hover state and nested interactive controls, so it cannot be replaced with a single semantic button. */}
@@ -77,7 +134,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                 aria-label={cartAccessibleLabel}
                 data-tid={TIDs.header_cart}
                 role="button"
-                tabIndex={!cart?.items.length ? -1 : 0}
+                tabIndex={0}
                 className={twMergeCustom(
                     'group relative vl:flex outline-hidden group-has-[[aria-haspopup=menu][aria-expanded=true]]/header:z-aboveOverlay',
                     className,
@@ -93,42 +150,8 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                     }
                 }}
             >
-                {isCartFetchingOrUnavailable && (
-                    <div className="absolute inset-0 z-overlay flex items-center justify-center rounded-control bg-background-more py-2 opacity-50">
-                        <Loader className="aspect-square h-full w-auto" />
-                    </div>
-                )}
-
-                <ExtendedNextLink
-                    href={cartUrl}
-                    skeletonType="cart"
-                    tabIndex={-1}
-                    tid={TIDs.header_cart_link}
-                    className={twJoin(
-                        'vl:flex hidden cursor-pointer items-center justify-center gap-x-3 rounded-control border px-3 no-underline transition-all hover:no-underline group-hover:shadow-lg',
-                        'group-focus-visible:bg-focus-background group-focus-visible:text-text-default',
-                        isCompact ? 'h-10' : 'h-11',
-                        cart?.items.length ? nonEmptyCartTwClassName : emptyCartTwClassName,
-                        !isPriceVisible(cart?.totalItemsPrice.priceWithVat) && cart?.items.length
-                            ? 'min-w-14'
-                            : 'min-w-37',
-                    )}
-                >
-                    <span className="relative flex">
-                        <CartIcon className="size-6" />
-                        <CartCount count={cart?.items.length ?? 0} />
-                    </span>
-
-                    {isPriceVisibleOrEmtpyCart && (
-                        <span className={twJoin('vl:block hidden font-secondary font-semibold text-sm')}>
-                            {cart?.items.length
-                                ? formatPrice(cart.totalItemsPrice.priceWithVat, {
-                                      explicitZero: true,
-                                  })
-                                : t('Empty')}
-                        </span>
-                    )}
-                </ExtendedNextLink>
+                {cartLoader}
+                {cartLink}
 
                 <button
                     aria-expanded={isActive}
@@ -160,7 +183,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                     <CartInHeaderList hideFocusTrap isDrawer />
                 </Drawer>
 
-                <CartInHeaderPopover isActive={isActiveDelayed} isCartEmpty={!cart?.items.length}>
+                <CartInHeaderPopover isActive={isActiveDelayed}>
                     <CartInHeaderList />
                 </CartInHeaderPopover>
             </div>
