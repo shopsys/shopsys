@@ -130,8 +130,13 @@ class CategoryDataFixture extends AbstractReferenceFixture
             $locale = $domainConfig->getLocale();
             $categoryData->name[$locale] = t('TV, audio', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
             $categoryData->descriptions[$domainConfig->getId()] = t(
-                'Television or TV is a telecommunication medium used for transmitting sound with moving images in monochrome '
-                    . '(black-and-white), or in color, and in two or three dimensions',
+                'Television or TV is often the centre of a home cinema setup. Start by measuring the space for the screen and '
+                    . 'checking how far the sofa is from it. If you watch films in the evening, pay attention to contrast and how '
+                    . 'much detail you can see in dark scenes. For sport, compare how smoothly the picture follows a fast pass across '
+                    . 'the pitch. Think about sound as well as the picture. A soundbar fits neatly below the screen, while separate '
+                    . 'speakers let you choose where voices and background effects come from. Before choosing a model, count the '
+                    . 'inputs you need for your games console, receiver and other devices. Leave room behind the television for the '
+                    . 'cables, especially if you plan to mount it on the wall.',
                 [],
                 Translator::DATA_FIXTURES_TRANSLATION_DOMAIN,
                 $locale,
@@ -171,10 +176,13 @@ class CategoryDataFixture extends AbstractReferenceFixture
             $locale = $domainConfig->getLocale();
             $categoryData->name[$locale] = t('Personal Computers & accessories', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
             $categoryData->descriptions[$domainConfig->getId()] = t(
-                'A personal computer (PC) is a general-purpose computer whose size, capabilities, and original sale price '
-                    . 'make it useful for individuals, and is intended to be operated directly by an end-user with no intervening computer '
-                    . 'time-sharing models that allowed larger, more expensive minicomputer and mainframe systems to be used by many people, '
-                    . 'usually at the same time.',
+                'A personal computer can serve as a writing desk, a photo studio or a place to play games. Choose a laptop if '
+                    . 'you carry your work between home and school, and compare its weight, battery life and keyboard before '
+                    . 'deciding. A desktop gives you more room to choose a separate screen and to replace individual parts over time. '
+                    . 'For photo editing, allow enough storage for the original pictures as well as the finished albums. If several '
+                    . 'applications need to stay open together, consider how much memory they will share. When choosing accessories, '
+                    . 'check that your monitor and docking station match the ports on your computer. Place the keyboard and mouse '
+                    . 'where your arms can rest comfortably, and leave space on the desk for the work you do away from the screen.',
                 [],
                 Translator::DATA_FIXTURES_TRANSLATION_DOMAIN,
                 $locale,
