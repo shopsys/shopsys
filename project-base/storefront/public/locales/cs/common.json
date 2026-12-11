@@ -278,7 +278,6 @@
     "Electronic gift voucher cannot be complained.": "Elektronický dárkový poukaz nelze reklamovat.",
     "Email": "E-mail",
     "Email must be at most {{ max }} characters": "Email nesmí být delší než {{ max }} znaků",
-    "Empty": "Prázdný",
     "EmptyCartSignInHint": "Máte účet? <lnk>Přihlaste se</lnk> a uvidíte produkty, které jste přidali dříve.",
     "EmptyWishlistSignInHint": "Máte účet? <lnk>Přihlaste se</lnk> a uvidíte produkty, které jste si uložili dříve.",
     "Enter your email and we'll let you know when this product is in stock.": "Zadejte svůj e-mail. Jakmile bude produkt skladem, dáme vám vědět.",
