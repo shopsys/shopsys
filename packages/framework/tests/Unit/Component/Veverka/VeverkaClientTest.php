@@ -17,7 +17,6 @@ use Shopsys\FrameworkBundle\Component\Veverka\SearchEvent;
 use Shopsys\FrameworkBundle\Component\Veverka\VeverkaClient;
 use Shopsys\FrameworkBundle\Component\Veverka\VeverkaConfig;
 use Symfony\Component\HttpClient\Exception\InvalidArgumentException;
-use Symfony\Component\HttpClient\Exception\TransportException;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
@@ -85,7 +84,7 @@ class VeverkaClientTest extends TestCase
 
         $this->assertSame(1, $httpClient->getRequestsCount());
         $this->assertTrue($this->logHandler->hasErrorRecords());
-        $this->assertInstanceOf(TransportException::class, $this->logHandler->getRecords()[0]->context['exception']);
+        $this->assertSame('Connection timed out.', $this->logHandler->getRecords()[0]->context['error']);
     }
 
     public function testErrorWhenCreatingRequestIsLoggedAsError(): void
@@ -98,7 +97,8 @@ class VeverkaClientTest extends TestCase
         $this->createClient($httpClient, self::URL)->sendSearchEvents([$this->createSearchEvent()]);
 
         $this->assertTrue($this->logHandler->hasErrorRecords());
-        $this->assertInstanceOf(InvalidArgumentException::class, $this->logHandler->getRecords()[0]->context['exception']);
+        $this->assertSame('Invalid URL: scheme is missing.', $this->logHandler->getRecords()[0]->context['error']);
+        $this->assertStringNotContainsString(self::API_WRITE_TOKEN, $this->getLoggedText());
     }
 
     public function testSchemaIsRead(): void
