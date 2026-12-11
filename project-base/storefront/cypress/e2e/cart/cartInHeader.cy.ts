@@ -45,6 +45,8 @@ describe('Cart In Header Tests', () => {
         // an empty cart has nothing to preview, so the popover closes and the cart is only a link to the cart page
         cy.getByTID([TIDs.header_cart_popover]).should('not.exist');
         getHeaderElementByTID(TIDs.header_cart).should('not.have.attr', 'aria-expanded');
+        // the removed control took the focus with it, so the focus stays in the cart on its link
+        getHeaderElementByTID(TIDs.header_cart_link).should('have.focus');
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(), 'after second remove', {
             wait: 2000,
             blackout: [
@@ -99,6 +101,17 @@ describe('Cart In Header Tests', () => {
             [TIDs.header_cart_list_item_, staticData.products.giftTicket100czk.catnum],
             TIDs.forms_spinbox_decrease,
         ]).should('not.exist');
+    });
+
+    it('[Cart Header Keyboard] should open the cart by Enter and close it by Escape', () => {
+        getHeaderElementByTID(TIDs.header_cart).focus();
+        cy.realPress('{enter}');
+        getHeaderElementByTID(TIDs.header_cart).should('have.attr', 'aria-expanded', 'true');
+        cy.getByTID([TIDs.header_cart_popover]).should('be.visible');
+
+        cy.realPress('{esc}');
+        getHeaderElementByTID(TIDs.header_cart).should('have.attr', 'aria-expanded', 'false');
+        cy.getByTID([TIDs.header_cart_popover]).should('not.exist');
     });
 
     it('[Cart Header Hover] should close the cart before opening the account dialog on click', () => {
