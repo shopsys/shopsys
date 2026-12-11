@@ -31,7 +31,8 @@ export const ApplyCodeForm: FC<ApplyCodeFormProps> = ({ isContentVisible }) => {
     };
 
     return (
-        <div id="apply-code-form" className={isContentVisible ? 'flex!' : 'hidden'}>
+        // the form fades in with a small slide each time it is shown, like a dropdown
+        <div id="apply-code-form" className={isContentVisible ? 'flex! motion-safe:animate-dropdown-in' : 'hidden'}>
             <FormProvider {...formProviderMethods}>
                 <Form
                     className="grid w-full grid-cols-1 items-start gap-2 px-3 pt-1 pb-3 sm:grid-cols-[minmax(0,1fr)_auto] [&>div:last-child]:w-full sm:[&>div:last-child]:w-fit"

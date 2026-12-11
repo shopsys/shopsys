@@ -47,7 +47,8 @@ export const FOOTER_SECTION_TEXT_CLASS_NAME = 'mt-1 text-footer-foreground-less 
 // from the lg breakpoint they are placed in the columns of the grid
 export const FOOTER_HELP_CONTACTS_CLASS_NAME = 'flex flex-wrap gap-x-5 gap-y-4 md:gap-x-8 lg:contents';
 
-export const FOOTER_HELP_CONTACT_CLASS_NAME = 'flex items-start gap-2.5 md:gap-3.5';
+// the link of the contact is stretched over it (see `FooterHelp`), so the contact is its positioned hover group
+export const FOOTER_HELP_CONTACT_CLASS_NAME = 'group relative flex items-start gap-2.5 md:gap-3.5';
 
 export const FOOTER_NAVIGATION_CLASS_NAME = 'flex flex-col lg:col-span-4 lg:grid lg:grid-cols-subgrid lg:pt-10';
 

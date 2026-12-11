@@ -25,11 +25,41 @@
  */
 @custom-variant choice-focus-visible (.peer:focus-visible ~ label &);
 
-/* Short feedback animations, used with `motion-safe:`: an icon pops when it is switched on, a loading overlay fades in
- * and a dropdown fades in with a small slide. */
+/*
+ * Hover of the enabled button or the link an icon is drawn in, so an animated icon (the lid of `TrashCanIcon`) answers
+ * it without a `group` on every button that uses it.
+ */
+@custom-variant control-hover {
+    @media (hover: hover) {
+        &:is(:where(button:enabled, a):hover *) {
+            @slot;
+        }
+    }
+}
+
+/* Short feedback animations, used with `motion-safe:`: an icon pops when it is switched on, the phone icon shakes (rings)
+ * when its contact is hovered, a loading overlay fades in and a dropdown fades in with a small slide. */
 @keyframes iconPop {
     40% {
         transform: scale(1.25);
+    }
+}
+
+@keyframes iconShake {
+    10%,
+    30%,
+    50% {
+        rotate: -12deg;
+    }
+
+    20%,
+    40%,
+    60% {
+        rotate: 12deg;
+    }
+
+    70% {
+        rotate: 0deg;
     }
 }
 
@@ -55,8 +85,31 @@
     }
 }
 
+/* The only looping animation: the envelopes on the newsletter band drift up and sway like flying mail, used with
+ * `motion-safe:` and on a decoration only. They move with `translate` and sway with `transform`, so each envelope keeps
+ * its own `rotate`. */
+@keyframes envelopeFloat {
+    0%,
+    100% {
+        translate: 0 0;
+        transform: rotate(-3deg);
+    }
+
+    40% {
+        translate: 0.25rem -0.625rem;
+        transform: rotate(3deg);
+    }
+
+    70% {
+        translate: -0.125rem -0.25rem;
+        transform: rotate(-1deg);
+    }
+}
+
 @theme {
     --animate-icon-pop: iconPop 300ms ease-out;
+    --animate-icon-shake: iconShake 600ms ease-in-out;
+    --animate-envelope-float: envelopeFloat 8s ease-in-out infinite;
     --animate-fade-in: fadeIn 200ms ease-out;
     --animate-dropdown-in: dropdownIn 150ms ease-out;
     --animate-highlight-fade: highlightFade 2s ease-out;
