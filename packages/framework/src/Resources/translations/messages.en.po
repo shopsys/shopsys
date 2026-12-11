@@ -625,6 +625,9 @@ msgstr ""
 msgid "Category name"
 msgstr ""
 
+msgid "Category settings on the main page successfully changed"
+msgstr ""
+
 msgid "Category with prefilled filters"
 msgstr ""
 
