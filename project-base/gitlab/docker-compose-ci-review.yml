@@ -49,6 +49,7 @@ services:
             PACKETERY_SENDER: ~
             VEVERKA_URL: ~
             VEVERKA_API_WRITE_TOKEN: ~
+            VEVERKA_API_READ_TOKEN: ~
             FORCE_ELASTIC_LIMITS: 1
             MESSENGER_TRANSPORT_VHOST: ${COMPOSE_PROJECT_NAME}
             FACEBOOK_CLIENT_ID: ~
@@ -82,6 +83,7 @@ services:
             PACKETERY_SENDER: ~
             VEVERKA_URL: ~
             VEVERKA_API_WRITE_TOKEN: ~
+            VEVERKA_API_READ_TOKEN: ~
             FORCE_ELASTIC_LIMITS: 1
             MESSENGER_TRANSPORT_VHOST: ${COMPOSE_PROJECT_NAME}
             FACEBOOK_CLIENT_ID: ~

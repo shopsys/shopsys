@@ -7,8 +7,11 @@ namespace Tests\FrameworkBundle\Unit\Component\Veverka;
 use DateTimeImmutable;
 use Monolog\Handler\TestHandler;
 use Monolog\Logger;
+use Monolog\LogRecord;
 use Override;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Shopsys\FrameworkBundle\Component\Veverka\Exception\VeverkaReadException;
 use Shopsys\FrameworkBundle\Component\Veverka\SearchEvent;
 use Shopsys\FrameworkBundle\Component\Veverka\VeverkaClient;
 use Shopsys\FrameworkBundle\Component\Veverka\VeverkaConfig;
@@ -20,7 +23,8 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 class VeverkaClientTest extends TestCase
 {
     private const string URL = 'https://veverka.test';
-    private const string API_WRITE_TOKEN = 'test-token';
+    private const string API_WRITE_TOKEN = 'test-write-token';
+    private const string API_READ_TOKEN = 'vvkr_secret-read-token';
 
     private TestHandler $logHandler;
 
@@ -96,9 +100,126 @@ class VeverkaClientTest extends TestCase
         $this->assertInstanceOf(InvalidArgumentException::class, $this->logHandler->getRecords()[0]->context['exception']);
     }
 
+    public function testSchemaIsRead(): void
+    {
+        $schema = [
+            'description' => 'Analytics data',
+            'time_zone' => 'UTC',
+            'tables' => [['name' => 'search_event']],
+        ];
+        $requests = [];
+        $httpClient = new MockHttpClient(static function (string $method, string $url, array $options) use (&$requests, $schema) {
+            $requests[] = ['method' => $method, 'url' => $url, 'options' => $options];
+
+            return new MockResponse(json_encode($schema, JSON_THROW_ON_ERROR));
+        });
+
+        $result = $this->createClient($httpClient, self::URL . '/')->getSchema();
+
+        $this->assertSame($schema, $result);
+        $this->assertSame('GET', $requests[0]['method']);
+        $this->assertSame(self::URL . '/api/v1/schema', $requests[0]['url']);
+        $this->assertContains('Authorization: Bearer ' . self::API_READ_TOKEN, $requests[0]['options']['headers']);
+    }
+
+    public function testQueryIsSent(): void
+    {
+        $queryResult = ['columns' => ['query', 'count'], 'rows' => [['iphone 16', 283]], 'row_count' => 1, 'truncated' => false, 'duration_ms' => 41.2];
+        $requests = [];
+        $httpClient = new MockHttpClient(static function (string $method, string $url, array $options) use (&$requests, $queryResult) {
+            $requests[] = ['method' => $method, 'url' => $url, 'options' => $options];
+
+            return new MockResponse(json_encode($queryResult, JSON_THROW_ON_ERROR));
+        });
+
+        $result = $this->createClient($httpClient, self::URL)->query('SELECT 1');
+
+        $this->assertSame($queryResult, $result);
+        $this->assertSame('POST', $requests[0]['method']);
+        $this->assertSame(self::URL . '/api/v1/query', $requests[0]['url']);
+        $this->assertContains('Authorization: Bearer ' . self::API_READ_TOKEN, $requests[0]['options']['headers']);
+        $this->assertSame(['sql' => 'SELECT 1'], json_decode($requests[0]['options']['body'], true, 512, JSON_THROW_ON_ERROR));
+    }
+
+    #[DataProvider('getFailedResponses')]
+    public function testFailedReadThrowsExceptionWithoutToken(
+        MockResponse $response,
+        string $expectedMessage,
+        bool $isLogged,
+    ): void {
+        $client = $this->createClient(new MockHttpClient($response), self::URL);
+
+        try {
+            $client->query('SELECT 1');
+            $this->fail('An exception was expected.');
+        } catch (VeverkaReadException $exception) {
+            $this->assertSame($expectedMessage, $exception->getMessage());
+        }
+
+        $this->assertSame($isLogged, $this->logHandler->hasErrorRecords());
+        $this->assertStringNotContainsString(self::API_READ_TOKEN, $this->getLoggedText());
+    }
+
+    /**
+     * @return iterable<string, array{response: \Symfony\Component\HttpClient\Response\MockResponse, expectedMessage: string, isLogged: bool}>
+     */
+    public static function getFailedResponses(): iterable
+    {
+        yield 'invalid query' => [
+            'response' => new MockResponse('{"error": "column \"foo\" does not exist"}', ['http_code' => 400]),
+            'expectedMessage' => 'column "foo" does not exist',
+            'isLogged' => false,
+        ];
+
+        yield 'overloaded Veverka' => [
+            'response' => new MockResponse('{"error": "Too many concurrent reads."}', ['http_code' => 503, 'response_headers' => ['Retry-After' => '5']]),
+            'expectedMessage' => 'Veverka is overloaded or its data database is unavailable, try it again in 5 seconds.',
+            'isLogged' => true,
+        ];
+
+        yield 'invalid token' => [
+            'response' => new MockResponse('{"error": "Invalid token."}', ['http_code' => 401]),
+            'expectedMessage' => 'The access to Veverka is not valid, the read token of the stage must be fixed in the configuration.',
+            'isLogged' => true,
+        ];
+
+        yield 'unexpected status' => [
+            'response' => new MockResponse('{"error": "Internal error."}', ['http_code' => 500]),
+            'expectedMessage' => 'Veverka is not available now, try it again later.',
+            'isLogged' => true,
+        ];
+
+        yield 'response that is not JSON' => [
+            'response' => new MockResponse('<html>Bad Gateway</html>', ['http_code' => 502]),
+            'expectedMessage' => 'Veverka is not available now, try it again later.',
+            'isLogged' => true,
+        ];
+
+        yield 'transport error' => [
+            'response' => new MockResponse('', ['error' => 'Connection timed out.']),
+            'expectedMessage' => 'Veverka is not available now, try it again later.',
+            'isLogged' => true,
+        ];
+    }
+
+    public function testReadIsRefusedWithoutReadToken(): void
+    {
+        $httpClient = new MockHttpClient();
+        $client = new VeverkaClient($httpClient, new Logger('test', [$this->logHandler]), new VeverkaConfig(self::URL, self::API_WRITE_TOKEN, ''));
+
+        $this->expectException(VeverkaReadException::class);
+        $this->expectExceptionMessage('Reading from Veverka is not configured on this stage.');
+
+        try {
+            $client->getSchema();
+        } finally {
+            $this->assertSame(0, $httpClient->getRequestsCount());
+        }
+    }
+
     private function createClient(MockHttpClient $httpClient, string $url): VeverkaClient
     {
-        return new VeverkaClient($httpClient, new Logger('test', [$this->logHandler]), new VeverkaConfig($url, self::API_WRITE_TOKEN));
+        return new VeverkaClient($httpClient, new Logger('test', [$this->logHandler]), new VeverkaConfig($url, self::API_WRITE_TOKEN, self::API_READ_TOKEN));
     }
 
     private function createSearchEvent(): SearchEvent
@@ -111,6 +232,14 @@ class VeverkaClientTest extends TestCase
             1,
             'https://www.example.com',
             'a1b2c3',
+        );
+    }
+
+    private function getLoggedText(): string
+    {
+        return json_encode(
+            array_map(static fn (LogRecord $logRecord) => [$logRecord->message, $logRecord->context], $this->logHandler->getRecords()),
+            JSON_THROW_ON_ERROR,
         );
     }
 }

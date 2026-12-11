@@ -566,6 +566,7 @@ services:
         arguments:
             $url: '%env(string:VEVERKA_URL)%'
             $apiWriteToken: '%env(string:VEVERKA_API_WRITE_TOKEN)%'
+            $apiReadToken: '%env(string:VEVERKA_API_READ_TOKEN)%'
 
     Shopsys\FrameworkBundle\Controller\ElFinder\ElfinderController: ~
 
