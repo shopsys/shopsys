@@ -8,6 +8,9 @@ export type PageLoadingStateSlice = {
     hadClientSideNavigation: boolean;
     isCartHydrated: boolean;
     isPageLoading: boolean;
+    shouldFocusPageTitle: boolean;
+    titleBeforeShallowNavigation: string | null;
+    shallowNavigationAnnouncement: string;
     isProductListHydrated: boolean;
     redirectPageType: PageType | undefined;
 
@@ -18,6 +21,9 @@ export const createPageLoadingStateSlice: StateCreator<PageLoadingStateSlice> = 
     hadClientSideNavigation: false,
     isCartHydrated: false,
     isPageLoading: false,
+    shouldFocusPageTitle: false,
+    titleBeforeShallowNavigation: null,
+    shallowNavigationAnnouncement: '',
     isProductListHydrated: false,
     redirectPageType: undefined,
 
