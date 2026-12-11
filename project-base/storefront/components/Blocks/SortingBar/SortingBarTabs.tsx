@@ -99,7 +99,8 @@ const SortingBarMoreOptions: FC<SortingBarMoreOptionsProps> = ({
                 data-tid={TIDs.blocks_sortingbar_more_button}
                 className={twMergeCustom(
                     getSortingTabClassName({ isActive: false }),
-                    'gap-1 text-link-default hover:text-link-hovered',
+                    // "More" opens a list and never becomes the current tab, so it has no hover line
+                    'gap-1 text-link-default after:hidden hover:text-link-hovered',
                 )}
                 ref={toggleButtonRef}
                 type="button"
