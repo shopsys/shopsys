@@ -1,0 +1,52 @@
+query GetCart {
+    cart {
+        items {
+            uuid
+            type
+            quantity
+            product {
+                uuid
+                fullName
+                catalogNumber
+                link
+                price {
+                    priceWithVat
+                    priceWithoutVat
+                }
+                giftPrice {
+                    priceWithVat
+                    priceWithoutVat
+                }
+                availability {
+                    name
+                    status
+                }
+            }
+        }
+        promoCodes {
+            code
+            discountPrice {
+                priceWithVat
+            }
+        }
+        totalItemsPrice {
+            priceWithVat
+            priceWithoutVat
+        }
+        totalDiscountPrice {
+            priceWithVat
+        }
+        totalPrice {
+            priceWithVat
+            priceWithoutVat
+            vatAmount
+        }
+        remainingAmountForFreeTransport
+        transport {
+            name
+        }
+        payment {
+            name
+        }
+    }
+}

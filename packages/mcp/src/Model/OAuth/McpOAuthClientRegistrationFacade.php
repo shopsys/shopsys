@@ -6,8 +6,8 @@ namespace Shopsys\McpBundle\Model\OAuth;
 
 use InvalidArgumentException;
 use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
-use Shopsys\McpBundle\Model\Administrator\McpToken\AdministratorMcpToken;
 use Symfony\Component\HttpFoundation\IpUtils;
+use Uri\WhatWg\Url;
 
 class McpOAuthClientRegistrationFacade
 {
@@ -71,6 +71,10 @@ class McpOAuthClientRegistrationFacade
 
     public function isMatchingRedirectUri(string $expectedRedirectUri, string $redirectUri): bool
     {
+        if (!$this->isValidRedirectUri($redirectUri)) {
+            return false;
+        }
+
         if ($expectedRedirectUri === $redirectUri) {
             return true;
         }
@@ -93,6 +97,24 @@ class McpOAuthClientRegistrationFacade
         return $this->hasMatchingRedirectUriComponents($expectedRedirectUriParts, $redirectUriParts);
     }
 
+    public function isLoopbackRedirectUri(string $redirectUri): bool
+    {
+        $host = parse_url($redirectUri, PHP_URL_HOST);
+
+        return is_string($host) && $this->isAllowedLoopbackHost($host);
+    }
+
+    /**
+     * @param array<string, string|null> $query
+     */
+    public function createClientRedirectUri(string $redirectUri, array $query): string
+    {
+        $filteredQuery = array_filter($query, static fn (?string $value): bool => $value !== null);
+        $separator = str_contains($redirectUri, '?') ? '&' : '?';
+
+        return $redirectUri . $separator . http_build_query($filteredQuery);
+    }
+
     /**
      * @param array<string> $redirectUris
      * @return array<string>
@@ -103,6 +125,10 @@ class McpOAuthClientRegistrationFacade
             throw new InvalidArgumentException('At least one redirect URI is required.');
         }
 
+        if (count($redirectUris) > McpOAuthClientRegistrationData::REDIRECT_URIS_MAX_COUNT) {
+            throw new InvalidArgumentException(sprintf('At most %d redirect URIs are allowed.', McpOAuthClientRegistrationData::REDIRECT_URIS_MAX_COUNT));
+        }
+
         $normalizedRedirectUris = [];
 
         foreach ($redirectUris as $redirectUri) {
@@ -110,20 +136,12 @@ class McpOAuthClientRegistrationFacade
                 throw new InvalidArgumentException('Redirect URIs must be non-empty strings.');
             }
 
-            $redirectUriParts = parse_url($redirectUri);
-
-            if ($redirectUriParts === false) {
-                throw new InvalidArgumentException('Redirect URIs must be valid absolute URLs.');
+            if (strlen($redirectUri) > McpOAuthClientRegistrationData::REDIRECT_URI_MAX_LENGTH) {
+                throw new InvalidArgumentException(sprintf('Redirect URIs must not be longer than %d characters.', McpOAuthClientRegistrationData::REDIRECT_URI_MAX_LENGTH));
             }
 
-            $scheme = $redirectUriParts['scheme'] ?? null;
-            $host = $redirectUriParts['host'] ?? null;
-
-            if (
-                ($scheme !== 'https')
-                && !($scheme === 'http' && $this->isAllowedLoopbackHost($host))
-            ) {
-                throw new InvalidArgumentException('Redirect URIs must use HTTPS or localhost HTTP.');
+            if (!$this->isValidRedirectUri($redirectUri)) {
+                throw new InvalidArgumentException('Redirect URIs must be valid HTTPS or localhost HTTP URLs without user information and fragment.');
             }
 
             $normalizedRedirectUris[] = $redirectUri;
@@ -134,10 +152,14 @@ class McpOAuthClientRegistrationFacade
 
     protected function normalizeAndValidateClientName(?string $clientName): string
     {
-        $normalizedClientName = $clientName ?? self::DEFAULT_CLIENT_NAME;
+        $normalizedClientName = (string)preg_replace('/[\p{Cc}\p{Cf}]/u', '', $clientName ?? '');
 
-        if (mb_strlen($normalizedClientName) > AdministratorMcpToken::LABEL_MAX_LENGTH) {
-            return mb_substr($normalizedClientName, 0, AdministratorMcpToken::LABEL_MAX_LENGTH);
+        if ($normalizedClientName === '') {
+            return self::DEFAULT_CLIENT_NAME;
+        }
+
+        if (mb_strlen($normalizedClientName) > McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH) {
+            return mb_substr($normalizedClientName, 0, McpOAuthClientRegistrationData::CLIENT_NAME_MAX_LENGTH);
         }
 
         return $normalizedClientName;
@@ -165,6 +187,24 @@ class McpOAuthClientRegistrationFacade
         }
 
         return true;
+    }
+
+    protected function isValidRedirectUri(string $redirectUri): bool
+    {
+        $redirectUrl = Url::parse($redirectUri, null, $validationErrors);
+
+        if ($redirectUrl === null || $validationErrors !== [] || $redirectUrl->getFragment() !== null) {
+            return false;
+        }
+
+        $host = $redirectUrl->getAsciiHost();
+
+        if ($host === null || strtolower((string)parse_url($redirectUri, PHP_URL_HOST)) !== $host) {
+            return false;
+        }
+
+        return $redirectUrl->getScheme() === 'https'
+            || ($redirectUrl->getScheme() === 'http' && $this->isAllowedLoopbackHost($host));
     }
 
     protected function isAllowedLoopbackHost(?string $host): bool

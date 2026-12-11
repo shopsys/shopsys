@@ -1,0 +1,19 @@
+mutation RepeatOrder($orderUuid: Uuid!, $shouldMerge: Boolean = true) {
+    AddOrderItemsToCart(input: { orderUuid: $orderUuid, shouldMerge: $shouldMerge }) {
+        items {
+            uuid
+            quantity
+            product {
+                uuid
+                fullName
+            }
+        }
+        promoCodes {
+            code
+        }
+        totalPrice {
+            priceWithVat
+            priceWithoutVat
+        }
+    }
+}

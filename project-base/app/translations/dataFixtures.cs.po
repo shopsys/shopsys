@@ -382,6 +382,9 @@ msgstr "Aktivní/Pasivní"
 msgid "Adaptive Sync Technology"
 msgstr "Technologie adaptivní synchronizace"
 
+msgid "Add products to your cart, apply a discount code, and repeat a previous order"
+msgstr "Přidá produkty do košíku, uplatní slevový kód a zopakuje předchozí objednávku"
+
 msgid "Advice for comparing headphones, speakers, and home audio equipment."
 msgstr "Rady pro porovnání sluchátek, reproduktorů a domácí audiotechniky."
 
@@ -393,6 +396,9 @@ msgstr "Alternativní pohled na %productName%"
 
 msgid "Annual energy consumption"
 msgstr "Roční spotřeba energie"
+
+msgid "Answer questions about delivery, payment, stores, and our terms"
+msgstr "Odpoví na otázky o dopravě, platbě, prodejnách a našich podmínkách"
 
 msgid "Any video footage or interview requirements"
 msgstr "Požadavky na videozáběry nebo rozhovor"
@@ -598,6 +604,9 @@ msgstr "Prověřte detaily ovlivňující každodenní používání"
 msgid "Check the store detail before visiting for its current address, opening hours, available services, and holiday schedule."
 msgstr "Před návštěvou zkontrolujte detail prodejny s aktuální adresou, otevírací dobou, službami a svátečním provozem."
 
+msgid "Check your orders and complaints and prepare a complaint form for you"
+msgstr "Zkontroluje vaše objednávky a reklamace a připraví vám formulář reklamace"
+
 msgid "Children's books"
 msgstr "Dětské knihy"
 
@@ -669,6 +678,9 @@ msgstr "Reklamace"
 
 msgid "Computer accessories"
 msgstr "Počítačové příslušenství"
+
+msgid "Connect your AI assistant to your customer account and shop by simply talking to it. The assistant can find and compare products, fill your cart, and check your orders. You always finish the order and pay yourself."
+msgstr "Připojte svého AI asistenta k zákaznickému účtu a nakupujte jednoduše rozhovorem. Asistent najde a porovná produkty, naplní košík a zkontroluje vaše objednávky. Objednávku dokončíte a zaplatíte vždy sami."
 
 msgid "Connection method"
 msgstr "Způsob připojení"
@@ -1249,6 +1261,9 @@ msgstr "Jak vybrat správnou televizi do obývacího pokoje"
 msgid "How to clean a television screen safely"
 msgstr "Jak bezpečně vyčistit obrazovku televize"
 
+msgid "How to connect your assistant"
+msgstr "Jak asistenta připojit"
+
 msgid "How we work with reviews"
 msgstr "Jak pracujeme s recenzemi"
 
@@ -1281,6 +1296,9 @@ msgstr "Rozlišení, co tě vtáhne"
 
 msgid "In Progress"
 msgstr "Vyřizuje se"
+
+msgid "In your AI assistant, add a custom connector (MCP server) with the address %mcpServerUrl%."
+msgstr "Ve svém AI asistentovi přidejte vlastní konektor (MCP server) s adresou %mcpServerUrl%."
 
 msgid "Indicates whether the device can connect wirelessly to nearby Bluetooth devices."
 msgstr "Udává, zda se zařízení může bezdrátově připojit k okolním zařízením přes Bluetooth."
@@ -1372,6 +1390,9 @@ msgstr "Časově omezená nabídka Samsung Smart TV. Nakupte tři televizory a �
 msgid "Localization"
 msgstr "Lokalizace"
 
+msgid "Log in to your customer account when the assistant asks you to and allow it access."
+msgstr "Až vás o to asistent požádá, přihlaste se ke svému zákaznickému účtu a povolte mu přístup."
+
 msgid "Login"
 msgstr "Přihlášení"
 
@@ -1425,6 +1446,9 @@ msgstr "Hlavní údaje"
 
 msgid "Main information mouse"
 msgstr "Hlavní údaje myš"
+
+msgid "Manage your wishlist and product comparison"
+msgstr "Spravuje vaše oblíbené produkty a porovnání"
 
 msgid "Material"
 msgstr "Materiál"
@@ -2017,6 +2041,9 @@ msgstr "Bezproblémové ovládání"
 msgid "Search"
 msgstr "Vyhledávání"
 
+msgid "Search products, compare their parameters, prices, and availability, and read reviews"
+msgstr "Vyhledá produkty, porovná jejich parametry, ceny a dostupnost a přečte recenze"
+
 msgid "Second Christmas Day"
 msgstr "Druhý svátek Vánoční"
 
@@ -2046,6 +2073,9 @@ msgstr "Před porovnáním modelů si stanovte priority"
 
 msgid "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
 msgstr "Kontroluje rozměry, kompatibilitu, záruční podmínky a možnosti dopravy, aby každý produkt odpovídal jejímu způsobu práce."
+
+msgid "Shopping with an AI assistant"
+msgstr "Nakupování s AI asistentem"
 
 msgid "Shopsys Platform"
 msgstr "Shopsys Platform"
@@ -2293,6 +2323,9 @@ msgstr "Televize a obrazovky"
 msgid "Televisions and displays | Demo shop"
 msgstr "Televize a obrazovky | Demo shop"
 
+msgid "Tell the assistant what you need, for example: Find a television up to 55 inches that is in stock and add it to my cart."
+msgstr "Řekněte asistentovi, co potřebujete, například: Najdi televizi do 55 palců, která je skladem, a přidej ji do košíku."
+
 msgid "Terms and conditions of department stores"
 msgstr "Obchodní podmínky obchodních domů"
 
@@ -2313,6 +2346,9 @@ msgstr "Televizní monitor PLS LED, 1000:1, 5ms, 1920x1080, tuner DVB-T/C, PiP+,
 
 msgid "The amount of data the device can store."
 msgstr "Množství dat, které lze do zařízení uložit."
+
+msgid "The assistant sees and does only what you can do in your account, and it cannot create an order or pay. When it is ready, it gives you a link to your cart. You can revoke its access at any time in your account in the AI assistants section."
+msgstr "Asistent vidí a dělá jen to, co můžete ve svém účtu vy, a nemůže vytvořit objednávku ani platit. Až bude hotovo, pošle vám odkaz do košíku. Přístup mu můžete kdykoli odebrat ve svém účtu v sekci AI asistenti."
 
 msgid "The best technology saves time, reduces energy consumption, or improves comfort while remaining simple to control and maintain."
 msgstr "Nejlepší technologie šetří čas, snižují spotřebu nebo zvyšují pohodlí a přitom zůstávají snadno ovladatelné i udržovatelné."
@@ -2629,6 +2665,9 @@ msgstr "Co je nového u bezdrátových sluchátek"
 msgid "What it means in everyday use"
 msgstr "Co to znamená při každodenním používání"
 
+msgid "What the assistant can do for you"
+msgstr "Co pro vás asistent udělá"
+
 msgid "What to include in your request"
 msgstr "Co uvést v žádosti"
 
@@ -2691,6 +2730,9 @@ msgstr "YENKEE YSP 1005WH bílé"
 
 msgid "Yes"
 msgstr "Ano"
+
+msgid "You stay in control"
+msgstr "Máte vše pod kontrolou"
 
 msgid "You will be welcomed by friendly staff!"
 msgstr "Uvítá Vás milý personál!"

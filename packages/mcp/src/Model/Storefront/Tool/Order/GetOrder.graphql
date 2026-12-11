@@ -1,0 +1,45 @@
+query GetOrder($orderNumber: String!) {
+    order(orderNumber: $orderNumber) {
+        uuid
+        number
+        creationDate
+        status
+        isPaid
+        expectedDeliveryDate
+        trackingNumber
+        trackingUrl
+        promoCode
+        note
+        items {
+            uuid
+            type
+            name
+            catnum
+            quantity
+            unit
+            unitPrice {
+                priceWithVat
+                priceWithoutVat
+            }
+            totalPrice {
+                priceWithVat
+                priceWithoutVat
+            }
+            remainingComplaintQuantity
+            product {
+                uuid
+            }
+        }
+        totalPrice {
+            priceWithVat
+            priceWithoutVat
+            vatAmount
+        }
+        deliveryFirstName
+        deliveryLastName
+        deliveryCompanyName
+        deliveryStreet
+        deliveryCity
+        deliveryPostcode
+    }
+}

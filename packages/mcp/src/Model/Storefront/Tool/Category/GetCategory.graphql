@@ -1,0 +1,52 @@
+query GetCategory(
+    $uuid: Uuid!
+    $onlyInStock: Boolean
+    $minimalPrice: Money
+    $maximalPrice: Money
+    $brands: [Uuid!]
+    $orderingMode: ProductOrderingModeEnum
+    $first: Int = 10
+    $after: String
+) {
+    category(uuid: $uuid) {
+        uuid
+        name
+        description
+        children {
+            uuid
+            name
+        }
+        products(
+            filter: { onlyInStock: $onlyInStock, minimalPrice: $minimalPrice, maximalPrice: $maximalPrice, brands: $brands }
+            orderingMode: $orderingMode
+            first: $first
+            after: $after
+        ) {
+            totalCount
+            pageInfo {
+                hasNextPage
+                endCursor
+            }
+            edges {
+                node {
+                    uuid
+                    fullName
+                    catalogNumber
+                    link
+                    isMainVariant
+                    isSellingDenied
+                    isInquiryType
+                    price {
+                        priceWithVat
+                        priceWithoutVat
+                        isPriceFrom
+                    }
+                    availability {
+                        name
+                        status
+                    }
+                }
+            }
+        }
+    }
+}

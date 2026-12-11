@@ -11,3 +11,8 @@ _mcp_endpoint:
 shopsys_mcp_oauth:
     resource: "@ShopsysMcpBundle/src/Controller/OAuth"
     type: attribute
+
+storefront_mcp_endpoint:
+    controller: shopsys_mcp.storefront.server_controller::handle
+    methods: [GET, POST, DELETE, OPTIONS]
+    path: /customer-mcp

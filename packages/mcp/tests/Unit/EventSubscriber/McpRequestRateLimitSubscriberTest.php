@@ -6,6 +6,7 @@ namespace Tests\McpBundle\Unit\EventSubscriber;
 
 use Nette\Utils\Json;
 use Override;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Shopsys\McpBundle\Component\Routing\McpRouteName;
 use Shopsys\McpBundle\EventSubscriber\McpRequestRateLimitSubscriber;
@@ -54,6 +55,27 @@ class McpRequestRateLimitSubscriberTest extends TestCase
         $this->assertTooManyRequestsResponse(
             $this->createAndLimitRequest(McpRouteName::MCP_OAUTH_TOKEN, '/mcp/oauth/token'),
         );
+    }
+
+    /**
+     * AI agents of all customers call the storefront endpoints from a few shared IP addresses, the token endpoint limits each customer
+     */
+    #[DataProvider('storefrontOauthRoutesProvider')]
+    public function testStorefrontOauthEndpointsAreNotLimitedByClientIp(string $route, string $path): void
+    {
+        for ($i = 0; $i <= self::RATE_LIMIT; $i++) {
+            $this->assertRequestIsAllowed($this->createAndLimitRequest($route, $path));
+        }
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function storefrontOauthRoutesProvider(): iterable
+    {
+        yield 'register' => [McpRouteName::STOREFRONT_MCP_OAUTH_REGISTER, '/customer-mcp/register'];
+
+        yield 'token' => [McpRouteName::STOREFRONT_MCP_OAUTH_TOKEN, '/customer-mcp/token'];
     }
 
     public function testMcpRuntimeEndpointIsLimitedByClientIpEvenWhenBearerTokenChanges(): void
