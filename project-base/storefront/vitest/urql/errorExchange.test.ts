@@ -271,6 +271,31 @@ describe('getErrorExchange', () => {
         ]);
     });
 
+    test('explains when the product being added to the cart is no longer available', async () => {
+        const operation = {
+            key: 1,
+            kind: 'mutation',
+            query: parse('mutation AddToCartMutation { __typename }'),
+            variables: {},
+            context: {},
+        } as Operation;
+        const error = new CombinedError({
+            graphQLErrors: [{ message: 'Product unavailable', extensions: { userCode: 'cart-item-invalid' } }],
+        });
+        const exchange = getErrorExchange(
+            ((value: string) => value) as never,
+            { url: 'http://example.com' } as never,
+        )({ forward: () => fromValue({ operation, error } as never) } as never);
+
+        await toPromise(exchange(fromValue(operation)));
+
+        expect(showErrorMessageMock).toHaveBeenCalledExactlyOnceWith(
+            'Sorry, this product is no longer available and cannot be added to your cart.',
+            expect.anything(),
+            { errorType: 'add-to-cart-error' },
+        );
+    });
+
     test('preserves the network error details when a mutation fails', async () => {
         const networkError = new TypeError('Failed to fetch');
         const error = new CombinedError({ networkError });
