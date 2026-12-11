@@ -497,6 +497,14 @@
     --color-header-foreground: var(--color-link-inverted-default);
     --color-header-hovered: var(--color-link-inverted-hovered);
     --color-header-search: var(--color-base-white);
+    /* the skeleton, a loading and an empty cart are a tone of the header, quieter than the primary button of a cart
+       with products */
+    --color-header-cart-background: var(--color-white-alpha-700);
+    /* the hovered empty cart is a lighter tone of the header and the pressed one is one more step, still 4.5:1 for
+       the white label */
+    --color-header-cart-background-hovered: color-mix(in oklab, var(--color-header-background), var(--color-base-white) 32%);
+    --color-header-cart-background-active: color-mix(in oklab, var(--color-header-background), var(--color-base-white) 36%);
+    --color-header-cart-foreground: var(--color-header-foreground);
 
     --color-footer-background: var(--color-neutral-50);
     --color-footer-background-accent-less: var(--color-background-accent-less);
@@ -531,6 +539,11 @@
     --color-header-foreground: var(--color-text-default);
     --color-header-hovered: var(--color-link-hovered);
     --color-header-search: var(--color-input-border-default);
+    /* a light tone of the brand, a grey tile would look disabled on the white header */
+    --color-header-cart-background: var(--color-primary-100);
+    --color-header-cart-background-hovered: var(--color-primary-200);
+    --color-header-cart-background-active: var(--color-primary-300);
+    --color-header-cart-foreground: var(--color-primary-800);
 }
 
 [data-footer-theme='dark'] {

@@ -254,7 +254,6 @@
     "Electronic gift voucher cannot be complained.": "Electronic gift voucher cannot be complained.",
     "Email": "Email",
     "Email must be at most {{ max }} characters": "Email must be at most {{ max }} characters",
-    "Empty": "Empty",
     "Enter your email and we'll let you know when this product is in stock.": "Enter your email and we'll let you know when this product is in stock.",
     "Error {{ errorCode }}": "Error {{ errorCode }}",
     "Error Debug Settings": "Error Debug Settings",

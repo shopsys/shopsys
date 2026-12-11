@@ -274,7 +274,6 @@
     "Electronic gift voucher cannot be complained.": "Elektronický dárkový poukaz nelze reklamovat.",
     "Email": "E-mail",
     "Email must be at most {{ max }} characters": "Email nesmí být delší než {{ max }} znaků",
-    "Empty": "Prázdný",
     "Enter your email and we'll let you know when this product is in stock.": "Zadejte svůj e-mail. Jakmile bude produkt skladem, dáme vám vědět.",
     "Error {{ errorCode }}": "Chyba {{ errorCode }}",
     "Error Debug Settings": "Nastavení zobrazování chyb",
