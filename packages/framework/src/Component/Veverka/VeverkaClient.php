@@ -12,7 +12,7 @@ use Throwable;
 
 /**
  * Sends data to the API of Veverka, the Shopsys analytics application.
- * Callers send data only when Veverka is enabled, see VeverkaConfig::isEnabled().
+ * Callers send data only when writing is enabled, see VeverkaConfig::isWritingEnabled().
  * Failures are logged to the "veverka" channel, so they can be deduplicated before they are sent to Sentry.
  */
 #[WithMonologChannel('veverka')]
@@ -35,7 +35,7 @@ class VeverkaClient
         // sending the events must never break the request it is sent from, e.g. a malformed URL throws already when the request is created
         try {
             $response = $this->httpClient->request('POST', rtrim($this->veverkaConfig->getUrl(), '/') . '/api/v1/search-events', [
-                'auth_bearer' => $this->veverkaConfig->getApiToken(),
+                'auth_bearer' => $this->veverkaConfig->getApiWriteToken(),
                 'json' => [
                     'events' => array_map(static fn (SearchEvent $searchEvent) => $searchEvent->toArray(), $searchEvents),
                 ],

@@ -20,7 +20,7 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 class VeverkaClientTest extends TestCase
 {
     private const string URL = 'https://veverka.test';
-    private const string API_TOKEN = 'test-token';
+    private const string API_WRITE_TOKEN = 'test-token';
 
     private TestHandler $logHandler;
 
@@ -45,7 +45,7 @@ class VeverkaClientTest extends TestCase
         $this->assertCount(1, $requests);
         $this->assertSame('POST', $requests[0]['method']);
         $this->assertSame(self::URL . '/api/v1/search-events', $requests[0]['url']);
-        $this->assertContains('Authorization: Bearer ' . self::API_TOKEN, $requests[0]['options']['headers']);
+        $this->assertContains('Authorization: Bearer ' . self::API_WRITE_TOKEN, $requests[0]['options']['headers']);
 
         $body = json_decode($requests[0]['options']['body'], true, 512, JSON_THROW_ON_ERROR);
         $this->assertCount(2, $body['events']);
@@ -98,7 +98,7 @@ class VeverkaClientTest extends TestCase
 
     private function createClient(MockHttpClient $httpClient, string $url): VeverkaClient
     {
-        return new VeverkaClient($httpClient, new Logger('test', [$this->logHandler]), new VeverkaConfig($url, self::API_TOKEN));
+        return new VeverkaClient($httpClient, new Logger('test', [$this->logHandler]), new VeverkaConfig($url, self::API_WRITE_TOKEN));
     }
 
     private function createSearchEvent(): SearchEvent
