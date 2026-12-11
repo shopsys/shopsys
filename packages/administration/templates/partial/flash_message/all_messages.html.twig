@@ -1,6 +1,7 @@
 <div {{ attributes }}>
     <div class="toast-container position-fixed start-50 translate-middle-x"
          data-controller="flash-messages"
+         data-action="admin:grid-row-saved@document->flash-messages#showGridRowSavedToast"
          data-flash-messages-live-value="true"
          data-flash-messages-target="stack"
          data-live-ignore>
@@ -11,5 +12,13 @@
             warningMessages: this.warningMessages,
             showOnRender: true,
         } only %}
+        <template data-flash-messages-target="gridRowSavedToast">
+            {% include '@ShopsysAdministration/partial/flash_message/_toasts.html.twig' with {
+                errorMessages: [],
+                infoMessages: [],
+                successMessages: ['Changes saved.'|trans],
+                warningMessages: [],
+            } only %}
+        </template>
     </div>
 </div>

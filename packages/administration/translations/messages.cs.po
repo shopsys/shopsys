@@ -349,6 +349,9 @@ msgstr "Změna pro"
 msgid "Change log"
 msgstr "Log změn"
 
+msgid "Changes saved."
+msgstr "Změny byly uloženy."
+
 msgid "Choose"
 msgstr "Vybrat"
 

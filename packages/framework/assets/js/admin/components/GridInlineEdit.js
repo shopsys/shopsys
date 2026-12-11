@@ -81,6 +81,7 @@ export default class GridInlineEdit {
                     const $newRow = $(saveResult.rowHtml);
                     $formRow.replaceWith($newRow).remove();
                     new Register().registerNewContent($newRow);
+                    document.dispatchEvent(new CustomEvent('admin:grid-row-saved'));
                 } else {
                     $buttons.show();
                     $saving.hide();

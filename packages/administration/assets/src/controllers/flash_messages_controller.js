@@ -7,7 +7,7 @@ const flashMessagesHeader = 'X-Admin-Flash-Messages';
 const processedLiveResponses = new WeakSet();
 
 export default class extends Controller {
-    static targets = ['stack'];
+    static targets = ['stack', 'gridRowSavedToast'];
 
     static values = {
         live: Boolean,
@@ -32,6 +32,10 @@ export default class extends Controller {
             document.removeEventListener('live:connect', this.registerLiveComponent);
             this.unregisterLiveComponentHooks();
         }
+    }
+
+    showGridRowSavedToast() {
+        this.addToastsFromHtml(this.gridRowSavedToastTarget.innerHTML);
     }
 
     addToastsFromHtml(html) {
