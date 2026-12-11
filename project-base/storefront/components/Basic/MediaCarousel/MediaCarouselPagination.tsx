@@ -70,7 +70,7 @@ export const MediaCarouselPagination: FC<MediaCarouselPaginationProps> = ({ item
                         <span
                             key={index}
                             className={twJoin(
-                                'flex h-2 shrink-0 items-center justify-center transition-all duration-200 ease-out motion-reduce:transition-none',
+                                'flex h-2 shrink-0 items-center justify-center transition-[width] duration-200 ease-out motion-reduce:transition-none',
                                 dotSize === 'regular' && 'w-3',
                                 dotSize === 'medium' && 'w-2.5',
                                 dotSize === 'small' && 'w-2',
@@ -79,7 +79,7 @@ export const MediaCarouselPagination: FC<MediaCarouselPaginationProps> = ({ item
                         >
                             <span
                                 className={twJoin(
-                                    'rounded-full transition-all duration-200 ease-out motion-reduce:transition-none',
+                                    'rounded-full transition-[width,height,background-color] duration-200 ease-out motion-reduce:transition-none',
                                     index === selectedIndex ? 'bg-background-accent' : 'bg-icon-less/40',
                                     dotSize === 'regular' && 'size-2',
                                     dotSize === 'medium' && 'size-1.5',
