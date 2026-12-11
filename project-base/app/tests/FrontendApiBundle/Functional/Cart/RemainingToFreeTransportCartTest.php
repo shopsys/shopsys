@@ -57,15 +57,9 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
             'Actual remaining price has to be null for disabled free transport and payment',
         );
 
-        $query = 'mutation {
-            GetCart(
-                input: {cartUuid: "' . $newlyCreatedCart['uuid'] . '"}
-            ) {
-                remainingAmountForFreeTransport
-            }
-        }';
-
-        $response = $this->getResponseContentForQuery($query);
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/RemainingAmountForFreeTransportMutation.graphql', [
+            'cartUuid' => $newlyCreatedCart['uuid'],
+        ]);
         $cart = $response['data']['GetCart'];
 
         self::assertNull(
@@ -206,19 +200,9 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
         $this->addCardPaymentToCart($newlyCreatedCartUuid);
         $this->addPplTransportToCart($newlyCreatedCartUuid);
 
-        $query = 'mutation {
-            GetCart(
-                input: {cartUuid: "' . $newlyCreatedCartUuid . '"}
-            ) {
-                remainingAmountForFreeTransport
-                totalItemsPrice {
-                    priceWithVat
-                    priceWithoutVat
-                }
-            }
-        }';
-
-        $response = $this->getResponseContentForQuery($query);
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/RemainingAmountForFreeTransportMutation.graphql', [
+            'cartUuid' => $newlyCreatedCartUuid,
+        ]);
         $cart = $response['data']['GetCart'];
 
         if ($this->pricingSetting->getInputPriceType() === PricingSetting::PRICE_TYPE_WITH_VAT) {
@@ -275,18 +259,9 @@ class RemainingToFreeTransportCartTest extends GraphQlTestCase
             ),
         );
 
-        $query = 'mutation {
-            GetCart(
-                input: {cartUuid: "' . $newlyCreatedCart['uuid'] . '"}
-            ) {
-                remainingAmountForFreeTransport
-                totalPrice {
-                    priceWithVat
-                }
-            }
-        }';
-
-        $response = $this->getResponseContentForQuery($query);
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/RemainingAmountForFreeTransportMutation.graphql', [
+            'cartUuid' => $newlyCreatedCart['uuid'],
+        ]);
         $cart = $response['data']['GetCart'];
 
         self::assertTrue(

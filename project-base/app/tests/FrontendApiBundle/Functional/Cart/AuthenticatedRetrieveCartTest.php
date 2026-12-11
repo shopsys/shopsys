@@ -27,19 +27,7 @@ class AuthenticatedRetrieveCartTest extends GraphQlWithLoginTestCase
             'quantity' => 2,
         ]);
 
-        $getCartMutation = 'mutation {
-            GetCart {
-                uuid
-                items {
-                    product {
-                        uuid
-                    }
-                    quantity
-                }
-            }
-        }';
-
-        $response = $this->getResponseContentForQuery($getCartMutation);
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCartWithoutArgumentsMutation.graphql');
         $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         self::assertNull($data['uuid']);
