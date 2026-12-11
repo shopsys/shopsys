@@ -300,11 +300,13 @@ export const FilterPanel: FC<FilterPanelProps & FilterPanelLayoutProps> = ({
                     ))}
                 </div>
                 {hasHiddenParameters && (
+                    // a visible way to more filters that does not compete with adding the listed products to the cart
                     <Button
                         aria-haspopup="dialog"
                         className="w-full"
                         size="large"
                         tid={TIDs.all_filters_button}
+                        variant="secondary"
                         onClick={() => setIsFilterPanelOpen(true)}
                     >
                         {t('All filters')} ({popupGroups.length})
