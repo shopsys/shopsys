@@ -194,7 +194,7 @@ For example, `GetCart` returns the cart, but it also checks it and saves the cha
 
 A query that flushes changes of entities to the database is reported:
 
-- in the `dev` and `test` environments, the query fails with the `graphql-query-database-write` error that lists the changed entity classes,
+- in the `dev` and `test` environments, the query fails with an internal server error caused by a `LogicException` that lists the changed entity classes,
 - in the `prod` environment, the query is finished and the same message is logged as an error.
 
 The check covers changes flushed by the entity manager. It does not detect SQL statements executed directly on the database connection.
