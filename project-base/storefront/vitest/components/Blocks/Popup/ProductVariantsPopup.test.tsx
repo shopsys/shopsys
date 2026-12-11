@@ -85,10 +85,10 @@ vi.mock('components/Forms/Button/LinkButton', () => ({
     LinkButton: ({
         children,
         href,
-        onClick,
+        onNavigate,
         'aria-label': ariaLabel,
-    }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-        <a href={href} aria-label={ariaLabel} onClick={onClick}>
+    }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { onNavigate?: () => void }) => (
+        <a href={href} aria-label={ariaLabel} onClick={onNavigate}>
             {children}
         </a>
     ),
@@ -353,7 +353,7 @@ describe('ProductVariantsPopup', () => {
 
         render(<ProductVariantsPopup {...props} />);
 
-        expect(await screen.findByText('No variants are available.')).toBeInTheDocument();
+        expect(await screen.findByText('No variants are available')).toBeInTheDocument();
     });
 
     test.each([null, { __typename: 'RegularProduct' }])('handles a missing or changed product', async (product) => {

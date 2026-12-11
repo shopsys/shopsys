@@ -9,6 +9,7 @@ import { WatchDogButton } from 'components/Blocks/Product/Watchdog/WatchDogButto
 import { useOpenReviewPopupFromUrl } from 'components/Blocks/ProductReviews/useOpenReviewPopupFromUrl';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { Webline } from 'components/Layout/Webline/Webline';
+import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { ProductAdditionalServicesSelectionProvider } from 'components/providers/ProductAdditionalServicesSelectionProvider';
 import { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
@@ -44,6 +45,7 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
     const router = useRouter();
 
     const { isLuigisBoxActive } = useDomainConfig();
+    const { canCreateOrder } = useAuthorization();
 
     const pageReadyEvent = useGtmFriendlyPageReadyEvent(product);
     useGtmPageReadyEvent(pageReadyEvent, isProductDetailFetching);
@@ -54,6 +56,9 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
     const isWatchdogButtonVisible = showWatchdogButton(product);
     const isPurchaseActionVisible =
         !product.isSellingDenied && (product.isInquiryType || !product.isCurrentlyOutOfStock);
+    // a product that can be ordered keeps add to cart as the main action and the watchdog follows it, while for a
+    // product that cannot be ordered the watchdog stands in for the purchase
+    const isWatchdogButtonSecondary = isPurchaseActionVisible && canCreateOrder;
     const isDeliveryOptionsVisible = showProductDeliveryOptionsPopup(product);
     const isEmailDeliveryInfoVisible =
         isProductSellable(product) && product.productType === TypeProductTypeEnum.ElectronicGiftVoucher;
@@ -94,7 +99,7 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
 
                         {product.usps.length > 0 && <ProductDetailUsps usps={product.usps} />}
 
-                        <div className="flex min-w-0 flex-col gap-6 rounded-xl bg-background-more p-4 sm:p-5">
+                        <div className="flex min-w-0 flex-col gap-6 rounded-surface bg-background-more p-4 sm:p-5">
                             <div className="flex flex-col gap-2">
                                 <ProductDetailPrice productPrice={product.price} />
                                 <ProductDetailAvailability product={product} />
@@ -102,15 +107,16 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
 
                             {(isWatchdogButtonVisible || isPurchaseActionVisible) && (
                                 <div className="flex w-full min-w-0 max-w-80 flex-col gap-3">
-                                    {isWatchdogButtonVisible && (
-                                        <WatchDogButton
-                                            className="h-auto min-h-14 w-full text-balance"
-                                            product={product}
-                                        />
-                                    )}
-
                                     {isPurchaseActionVisible && (
                                         <DeferredProductDetailAddToCart isFullWidth product={product} />
+                                    )}
+
+                                    {isWatchdogButtonVisible && (
+                                        <WatchDogButton
+                                            className="w-full text-balance"
+                                            product={product}
+                                            variant={isWatchdogButtonSecondary ? 'secondary' : 'primary'}
+                                        />
                                     )}
                                 </div>
                             )}
@@ -127,7 +133,7 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
                         </div>
 
                         {product.promotionBuyQuantity !== null && product.promotionFreeQuantity !== null && (
-                            <div className="flex flex-col gap-4 rounded-xl bg-background-more p-3 sm:p-6">
+                            <div className="flex flex-col gap-4 rounded-surface bg-background-more p-3 sm:p-6">
                                 <div className="font-semibold text-sm text-text-accent">
                                     {t('Buy {{ count }} pieces', { count: product.promotionBuyQuantity })}{' '}
                                     {t('and receive {{ count }} pieces for free.', {

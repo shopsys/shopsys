@@ -4,6 +4,7 @@ import {
     changeElementText,
     checkAndHideSuccessToast,
     checkUrl,
+    clickOnLabel,
     getHeaderElementByTID,
     translations,
     t,
@@ -223,6 +224,13 @@ export const mouseOverUserMenuButton = () => {
 };
 
 export const fillInNoteInThirdStep = (note: string) => {
+    // the note is shown on demand, a note kept from before is already shown
+    cy.get('body').then((body) => {
+        if (!body.find('#contact-information-form-note').length) {
+            clickOnLabel('contact-information-form-isNoteVisible');
+        }
+    });
+
     cy.get('#contact-information-form-note')
         .should('have.attr', 'placeholder', translations.placeholder.note)
         .type(note);
@@ -424,25 +432,30 @@ export const repeatOrderFromOrderDetail = (withMerge?: boolean) => {
     }
 };
 
-const getDeliveryAddressCard = (address: { firstName: string; lastName: string }) => {
-    return cy.getByTID([TIDs.blocks_addresslist]).contains('[role="button"]', `${address.firstName} ${address.lastName}`);
+export const openDeliveryAddressSelection = () => {
+    cy.getByTID([TIDs.contact_information_change_delivery_address_button]).click();
+    cy.waitForStableAndInteractiveDOM();
 };
 
-export const selectDeliveryAddressCard = (address: { firstName: string; lastName: string }) => {
-    getDeliveryAddressCard(address).click();
+export const selectSavedDeliveryAddress = (address: { firstName: string; lastName: string }) => {
+    openDeliveryAddressSelection();
+    cy.getByTID([TIDs.blocks_addresslist]).contains('button', `${address.firstName} ${address.lastName}`).click();
 };
 
 export const checkSelectedDeliveryAddress = (address: { firstName: string; lastName: string; street: string }) => {
     cy.get('#contact-information-form-isDeliveryAddressDifferentFromBilling').should('be.checked');
-    cy.getByTID([TIDs.blocks_addresslist]).find('[aria-pressed="true"]').should('have.length', 1);
     // The selected default can come from the account without being copied to localStorage.
-    getDeliveryAddressCard(address).should(($card) => {
-        expect($card).to.be.visible;
-        expect($card).to.contain.text(address.street);
-        expect($card).to.have.attr('aria-pressed', 'true');
+    cy.getByTID([TIDs.contact_information_selected_delivery_address]).should(($selectedAddress) => {
+        expect($selectedAddress).to.be.visible;
+        expect($selectedAddress).to.contain.text(`${address.firstName} ${address.lastName}`);
+        expect($selectedAddress).to.contain.text(address.street);
     });
 };
 
+/**
+ * Without a saved address the button is right under the checkbox, with saved addresses it is under the list
+ * opened by openDeliveryAddressSelection
+ */
 export const clickAddNewAddressButton = () => {
     cy.getByTID([TIDs.blocks_addresslist_add_address_button]).click();
     cy.waitForStableAndInteractiveDOM();

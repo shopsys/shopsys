@@ -40,7 +40,6 @@ export const EditProfileContent: FC<EditProfileContentProps> = ({ currentCustome
         },
     });
     const formMeta = useCustomerChangeProfileFormMeta();
-    const isSubmitting = formProviderMethods.formState.isSubmitting;
     const handleError = useErrorHandler({
         form: formProviderMethods,
         customMessage: formMeta.messages.error,
@@ -101,6 +100,7 @@ export const EditProfileContent: FC<EditProfileContentProps> = ({ currentCustome
     return (
         <FormProvider {...formProviderMethods}>
             <Form
+                className="mx-auto w-full max-w-xl"
                 formName={formMeta.formName}
                 onSubmit={formProviderMethods.handleSubmit(onSubmitCustomerChangeProfileFormHandler)}
             >
@@ -118,7 +118,7 @@ export const EditProfileContent: FC<EditProfileContentProps> = ({ currentCustome
 
                     {canManagePersonalData && (
                         <FormButtonWrapper>
-                            <SubmitButton data-tid={TIDs.edit_profile_save_button} hasDisabledLook={isSubmitting}>
+                            <SubmitButton size="large" data-tid={TIDs.edit_profile_save_button}>
                                 {t('Save profile')}
                             </SubmitButton>
                         </FormButtonWrapper>

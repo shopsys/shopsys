@@ -1,5 +1,30 @@
 export enum TIDs {
     all_filters_button = 'all_filters_button',
+
+    // Styleguide interaction contracts
+    styleguide_button_ = 'styleguide_button_',
+    styleguide_link_button_ = 'styleguide_link_button_',
+    styleguide_submit_button_ = 'styleguide_submit_button_',
+    styleguide_button_with_icon_ = 'styleguide_button_with_icon_',
+    styleguide_icon_button_ = 'styleguide_icon_button_',
+    styleguide_wrapping_button = 'styleguide_wrapping_button',
+    styleguide_loading_button = 'styleguide_loading_button',
+    styleguide_disabled_button = 'styleguide_disabled_button',
+    styleguide_cms_button = 'styleguide_cms_button',
+    styleguide_input_paired_button = 'styleguide_input_paired_button',
+    styleguide_input_button_pair = 'styleguide_input_button_pair',
+    styleguide_field_default = 'styleguide_field_default',
+    styleguide_content_link = 'styleguide_content_link',
+    styleguide_navigation_link = 'styleguide_navigation_link',
+    styleguide_subtle_link = 'styleguide_subtle_link',
+    styleguide_text_action = 'styleguide_text_action',
+    styleguide_inverted_link = 'styleguide_inverted_link',
+    styleguide_card_link = 'styleguide_card_link',
+    styleguide_card_title = 'styleguide_card_title',
+    styleguide_card_text = 'styleguide_card_text',
+    styleguide_row_link = 'styleguide_row_link',
+    styleguide_row_link_name = 'styleguide_row_link_name',
+
     // Layout & Header
     site_header = 'site_header',
     header = 'header',
@@ -35,6 +60,7 @@ export enum TIDs {
     product_variants_button = 'product_variants_button',
     product_variants_popup_loading = 'product_variants_popup_loading',
     product_variants_popup_list = 'product_variants_popup_list',
+    error_popup_message = 'error_popup_message',
     login_form = 'login_form',
     login_method_web = 'login_method_web',
     login_form_submit_button = 'login_form_submit_button',
@@ -67,6 +93,7 @@ export enum TIDs {
     blocks_product_addtocart = 'blocks_product_addtocart',
     blocks_product_watchdog_button = 'blocks_product_watchdog_button',
     blocks_product_slider_promoted_products = 'blocks_product_slider_promoted_products',
+    blocks_sortingbar_more_button = 'blocks_sortingbar_more_button',
     blocks_sortingbar_option_ = 'blocks_sortingbar_option_',
     blocks_simplenavigation_ = 'blocks_simplenavigation_',
     product_detail_main_image = 'product_detail_main_image',
@@ -139,6 +166,8 @@ export enum TIDs {
     reset_transport_button = 'reset_transport_button',
     reset_payment_button = 'reset_payment_button',
     contact_information_form = 'contact_information_form',
+    contact_information_selected_delivery_address = 'contact_information_selected_delivery_address',
+    contact_information_change_delivery_address_button = 'contact_information_change_delivery_address_button',
     transport_and_payment_list_item_image = 'transport_and_payment_list_item_image',
     transport_and_payment_price = 'transport_and_payment_price',
     expected_delivery_date_message = 'expected_delivery_date_message',
@@ -216,7 +245,7 @@ export enum TIDs {
     contact_form_success = 'contact_form_success',
 
     // Delivery Address
-    blocks_addresslist_addresscard_ = 'blocks_addresslist_addresscard_',
+    blocks_addresslist_item_ = 'blocks_addresslist_item_',
     blocks_addresslist = 'blocks_addresslist',
     blocks_addresslist_add_address_button = 'blocks_addresslist_add_address_button',
     delivery_address_form_submit_button = 'delivery_address_form_submit_button',
@@ -229,7 +258,7 @@ export enum TIDs {
     overlay = 'overlay',
     toast_success = 'toast_success',
     toast_error = 'toast_error',
-    toast_info = 'toast_info',
+    toast_warning = 'toast_warning',
     toast_close_button = 'toast_close_button',
 
     // Stores

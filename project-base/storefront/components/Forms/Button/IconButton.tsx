@@ -8,8 +8,9 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
     ariaLabel?: string;
     Icon: SvgFC;
     iconClassName?: string;
-    shape?: 'circle' | 'rounded';
-    size?: 'compact' | 'small' | 'medium' | 'large';
+    // circle: a standalone control over content; rounded: next to buttons; inset: inside a field
+    shape?: 'circle' | 'rounded' | 'inset';
+    size?: 'xsmall' | 'small' | 'medium' | 'large';
     tid?: string;
     tooltipLabel?: string;
     tooltipPlacement?: TooltipPlacement;
@@ -52,8 +53,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
                 <Icon
                     aria-hidden="true"
                     className={twMergeCustom(
-                        size === 'compact' && 'size-4',
-                        size !== 'compact' && 'size-6',
+                        size === 'xsmall' && 'size-4',
+                        size !== 'xsmall' && 'size-6',
                         iconClassName,
                     )}
                 />
@@ -79,8 +80,9 @@ const getIconButtonClassName = (
     twJoin(
         'inline-flex shrink-0 cursor-pointer items-center justify-center outline-hidden transition-[background-color,border-color,color,box-shadow,transform] active:scale-95 disabled:pointer-events-none disabled:scale-100 disabled:cursor-no-drop motion-reduce:transition-none',
         shape === 'circle' && 'rounded-full',
-        shape === 'rounded' && 'rounded-md',
-        size === 'compact' && 'size-6',
+        shape === 'rounded' && 'rounded-button',
+        shape === 'inset' && 'rounded-detail',
+        size === 'xsmall' && 'size-6',
         size === 'small' && 'size-8',
         size === 'medium' && 'size-10',
         size === 'large' && 'size-12',

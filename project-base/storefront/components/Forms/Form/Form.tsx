@@ -78,23 +78,19 @@ export const FormContentWrapper: FC = ({ children, className }) => {
     return <div className={twMergeCustom('flex w-full flex-col gap-5', className)}>{children}</div>;
 };
 
+// the sections of a form sit on the page background and the second and every next one is separated by a double gap,
+// so the fields align with the page or popup title; a scrolling popup content then needs `-mx-1 px-1`,
+// so it does not clip the hover rings and focus outlines
 export const FormBlockWrapper: FC = ({ children, className }) => {
     return (
-        <fieldset
-            className={twMergeCustom(
-                'flex min-w-0 flex-col gap-5 rounded-xl bg-background-more p-5 vl:px-20 py-8',
-                className,
-            )}
-        >
+        <fieldset className={twMergeCustom('flex min-w-0 flex-col gap-5 not-first:pt-5', className)}>
             {children}
         </fieldset>
     );
 };
 
 export const FormBlockAgreements: FC = ({ children, className }) => {
-    return (
-        <fieldset className={twMergeCustom('flex flex-col gap-4 px-5 vl:px-20 py-6', className)}>{children}</fieldset>
-    );
+    return <fieldset className={twMergeCustom('flex flex-col gap-4 py-6', className)}>{children}</fieldset>;
 };
 
 export const FormButtonWrapper: FC = ({ children, className }) => {

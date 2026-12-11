@@ -18,8 +18,11 @@ export const BannersDot: FC<BannersDotProps> = ({ index, isActive, sliderItem, m
             aria-current={isActive || undefined}
             aria-label={t('Go to slide {{ slideName }}', { slideName: sliderItem.name })}
             className={twJoin(
-                'relative flex size-11 cursor-pointer items-center justify-center rounded-sm font-medium text-sm hover:text-text-accent focus-visible:outline-2 focus-visible:outline-text-accent lg:h-auto lg:min-h-11 lg:w-auto lg:max-w-64 lg:px-2 lg:py-2',
-                isActive && 'text-text-accent',
+                // a dot below lg, from lg a tab with the name of the slide like the other tabs, underlined by the TabIndicator of its row
+                'relative flex size-11 cursor-pointer items-center justify-center rounded-detail font-ui text-md transition-colors lg:h-auto lg:min-h-11 lg:w-auto lg:max-w-64 lg:px-1 lg:py-2',
+                // the hover line of the tabs (getSortingTabClassName), where the TabIndicator would move
+                'lg:after:absolute lg:after:inset-x-1 lg:after:bottom-0 lg:after:h-0.75 lg:after:rounded-full lg:after:transition-colors lg:hover:after:bg-border-less',
+                isActive ? 'text-text-default' : 'text-text-less hover:text-text-default',
             )}
             onClick={(event) => moveToSlide(index, event.detail === 0)}
         >
@@ -27,8 +30,8 @@ export const BannersDot: FC<BannersDotProps> = ({ index, isActive, sliderItem, m
             <span
                 aria-hidden="true"
                 className={twJoin(
-                    'h-2 rounded-full transition-[width] motion-reduce:transition-none lg:absolute lg:bottom-0 lg:h-0.5',
-                    isActive ? 'w-6 bg-text-accent' : 'w-2 bg-icon-less lg:hidden',
+                    'h-2 rounded-full transition-[width,background-color] motion-reduce:transition-none lg:hidden',
+                    isActive ? 'w-6 bg-link-default' : 'w-2 bg-icon-less',
                 )}
             />
         </button>

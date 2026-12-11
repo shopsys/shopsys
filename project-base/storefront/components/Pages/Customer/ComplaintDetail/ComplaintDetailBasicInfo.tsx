@@ -49,7 +49,6 @@ export const ComplaintDetailBasicInfo: FC<ComplaintDetailBasicInfoProps> = ({ co
                     >
                         {complaintOrder && hasAccessToOrder ? (
                             <ExtendedNextLink
-                                className="text-sm"
                                 type="orderDetail"
                                 href={{
                                     pathname: customerOrderDetailUrl,
@@ -69,9 +68,7 @@ export const ComplaintDetailBasicInfo: FC<ComplaintDetailBasicInfoProps> = ({ co
                         tid={TIDs.complaint_detail_bank_account_number}
                         title={t('Bank account number')}
                         valueClassName={twMergeCustom(
-                            'max-w-52 xxs:max-w-64 overflow-x-auto overflow-y-hidden whitespace-nowrap sm:max-w-fit',
-                            '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-background-most',
-                            '[&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:h-1',
+                            'thin-scrollbar max-w-52 xxs:max-w-64 overflow-x-auto overflow-y-hidden whitespace-nowrap sm:max-w-fit',
                         )}
                     >
                         {complaint.bankAccountNumber}
@@ -79,7 +76,7 @@ export const ComplaintDetailBasicInfo: FC<ComplaintDetailBasicInfoProps> = ({ co
                 )}
             </CustomerRecordCard>
 
-            <div className="flex flex-col gap-4 rounded-xl bg-background-more p-5">
+            <div className="flex flex-col gap-4 rounded-card bg-background-more p-5">
                 <h2 className="h4">{t('Products')}</h2>
 
                 {complaint.items.map((complaintItem) => (

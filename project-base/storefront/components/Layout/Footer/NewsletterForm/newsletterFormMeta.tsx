@@ -1,8 +1,10 @@
 import { Link } from 'components/Basic/Link/Link';
 import { validateEmail } from 'components/Forms/validationRules';
+import { FOOTER_LINK_COLOR_CLASS_NAME } from 'components/Layout/Footer/footerUtils';
 import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
 import Trans from 'next-translate/Trans';
 import { UseFormReturn } from 'react-hook-form';
+import { twJoin } from 'tailwind-merge';
 import { NewsletterFormType } from 'types/form';
 import { FormMeta } from 'types/formMeta';
 import { createFields } from 'utils/forms/createFields';
@@ -10,10 +12,6 @@ import { useFormWrapper } from 'utils/forms/useFormWrapper';
 import { yupResolver } from 'utils/forms/yupResolver';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import * as Yup from 'yup';
-
-const newsletterAgreementLinkTwClass =
-    'text-link-inverted-default text-sm underline hover:text-link-inverted-default hover:underline';
-const newsletterAgreementTextTwClass = 'text-text-inverted text-sm';
 
 export const useNewsletterForm = (): [UseFormReturn<NewsletterFormType>, NewsletterFormType] => {
     const { t } = useTranslation();
@@ -27,11 +25,13 @@ export const useNewsletterForm = (): [UseFormReturn<NewsletterFormType>, Newslet
     return [useFormWrapper(resolver, defaultValues), defaultValues];
 };
 
-export const useNewsletterFormMeta = (): FormMeta<NewsletterFormType, { error: string; success: string }> => {
+export const useNewsletterFormMeta = (
+    formName = 'newsletter-form',
+): FormMeta<NewsletterFormType, { error: string; success: string }> => {
     const { t } = useTranslation();
 
     return {
-        formName: 'newsletter-form',
+        formName,
         messages: {
             error: t('Could not subscribe to newsletter'),
             success: t('You have successfully subscribed to our newsletter'),
@@ -42,25 +42,29 @@ export const useNewsletterFormMeta = (): FormMeta<NewsletterFormType, { error: s
     };
 };
 
-export const useNewsletterSubscriptionAgreement = () => {
-    const { t } = useTranslation();
+// `inverted` is for the newsletter band on the brand background, `footer` takes the colors of the footer theme
+type NewsletterSubscriptionAgreementTone = 'inverted' | 'footer';
+
+export const useNewsletterSubscriptionAgreement = (tone: NewsletterSubscriptionAgreementTone = 'inverted') => {
     const [{ data: settingsData }] = useSettingsQuery();
     const privacyPolicyArticleUrl = settingsData?.settings?.privacyPolicyArticleUrl;
+    const isFooterTone = tone === 'footer';
 
     return (
         <Trans
-            defaultTrans="By submitting, you agree to receive our newsletter. <lnk1>Personal data processing</lnk1>."
+            defaultTrans="You agree to receive our newsletter and can unsubscribe at any time. See our <lnk1>privacy policy</lnk1>."
             i18nKey="NewsletterSubscriptionAgreement"
             components={{
                 lnk1: privacyPolicyArticleUrl ? (
+                    // the link does not break, so a longer translation wraps before it instead of splitting it in two lines
                     <Link
-                        aria-label={t('Go to privacy policy article', { ns: 'accessibility' })}
-                        className={newsletterAgreementLinkTwClass}
+                        className={twJoin('whitespace-nowrap', isFooterTone && FOOTER_LINK_COLOR_CLASS_NAME)}
                         href={privacyPolicyArticleUrl}
                         target="_blank"
+                        tone={isFooterTone ? 'subtle' : 'inverted'}
                     />
                 ) : (
-                    <span className={newsletterAgreementTextTwClass} />
+                    <span />
                 ),
             }}
         />

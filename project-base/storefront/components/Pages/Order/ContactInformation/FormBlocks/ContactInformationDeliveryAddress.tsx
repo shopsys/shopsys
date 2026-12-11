@@ -1,5 +1,4 @@
 import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
-import { AddressList } from 'components/Blocks/AddressList/AddressList';
 import { CheckboxControlled } from 'components/Forms/Checkbox/CheckboxControlled';
 import { FormBlockWrapper, FormHeading } from 'components/Forms/Form/Form';
 import { FormLine } from 'components/Forms/Lib/FormLine';
@@ -12,6 +11,7 @@ import { useEffect } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { ContactInformation } from 'store/slices/createContactInformationSlice';
 import { usePersistStore } from 'store/usePersistStore';
+import { twJoin } from 'tailwind-merge';
 import { DeliveryAddressType } from 'types/customer';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
@@ -19,11 +19,12 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { ContactInformationDeliveryAddressForm } from './ContactInformationDeliveryAddressForm';
 import { ContactInformationDeliveryPickUpAddress } from './ContactInformationDeliveryPickUpAddress';
 import { ContactInformationDeliveryPickUpForm } from './ContactInformationDeliveryPickUpForm';
+import { ContactInformationSavedDeliveryAddress } from './ContactInformationSavedDeliveryAddress';
 
 export const ContactInformationDeliveryAddress: FC = () => {
     const updateContactInformation = usePersistStore((store) => store.updateContactInformation);
     const { t } = useTranslation();
-    const { transport, pickupPlace } = useCurrentCart();
+    const { pickupPlace } = useCurrentCart();
     const user = useCurrentCustomerData();
     const formProviderMethods = useFormContext<ContactInformation>();
     const formMeta = useContactInformationFormMeta();
@@ -33,28 +34,19 @@ export const ContactInformationDeliveryAddress: FC = () => {
     });
     const isUserLoggedIn = useIsUserLoggedIn();
     const { canManagePersonalData } = useAuthorization();
-    const { getValues, reset, setValue } = formProviderMethods;
+    const { clearErrors, getValues, reset, setValue } = formProviderMethods;
     const deliveryAddressUuidFieldName = formMeta.fields.deliveryAddressUuid.name;
     const deliveryAddressUuidError = formProviderMethods.formState.errors.deliveryAddressUuid;
     const defaultDeliveryAddressUuid = user?.defaultDeliveryAddress?.uuid;
     const firstDeliveryAddressUuid = user?.deliveryAddresses[0]?.uuid;
+    const selectedDeliveryAddress = user?.deliveryAddresses.find((address) => address.uuid === deliveryAddressUuid);
+    const isSavedDeliveryAddressChoice = !pickupPlace && isUserLoggedIn;
 
-    const handleChangeDeliveryAddressForOrder = (deliveryAddressUuid: string) => {
-        const deliveryAddress = user?.deliveryAddresses.find((address) => address.uuid === deliveryAddressUuid);
-
-        if (!deliveryAddress) {
-            setValue(deliveryAddressUuidFieldName, deliveryAddressUuid, { shouldValidate: true });
-            updateContactInformation({
-                deliveryAddressUuid,
-                isDeliveryAddressDifferentFromBilling: true,
-            });
-
-            return;
-        }
-
+    const selectDeliveryAddressForOrder = (deliveryAddress: DeliveryAddressType) => {
         const deliveryAddressContactInformation = mapSelectedDeliveryAddressToContactInformation(deliveryAddress);
 
         reset({ ...getValues(), ...deliveryAddressContactInformation }, { keepErrors: true, keepDirty: true });
+        clearErrors(deliveryAddressUuidFieldName);
         updateContactInformation(deliveryAddressContactInformation);
     };
 
@@ -101,62 +93,65 @@ export const ContactInformationDeliveryAddress: FC = () => {
 
     return (
         <FormBlockWrapper>
-            <FormHeading>
-                {pickupPlace ? `${t('Personal pickup')} - ${transport?.name}: ${pickupPlace.name}` : ''}
-            </FormHeading>
+            <FormHeading>{pickupPlace ? t('Personal pickup') : ''}</FormHeading>
 
             <ContactInformationDeliveryPickUpAddress />
 
-            <CheckboxControlled
-                control={formProviderMethods.control}
-                formName={formMeta.formName}
-                name={formMeta.fields.isDeliveryAddressDifferentFromBilling.name}
-                render={(checkbox) => <FormLine>{checkbox}</FormLine>}
-                checkboxProps={{
-                    label: formMeta.fields.isDeliveryAddressDifferentFromBilling.label,
-                }}
-                onChange={(event) => {
-                    updateContactInformation({ isDeliveryAddressDifferentFromBilling: event.target.checked });
+            {/* the gaps are inside the animated height, so the expanded form opens and closes smoothly
+                and is followed by the section gap, the next options then start a new group;
+                below the pickup place card the checkboxes start after the section gap too, like below the billing address */}
+            <div className={twJoin(!!pickupPlace && 'pt-5')}>
+                <CheckboxControlled
+                    control={formProviderMethods.control}
+                    formName={formMeta.formName}
+                    name={formMeta.fields.isDeliveryAddressDifferentFromBilling.name}
+                    render={(checkbox) => <FormLine>{checkbox}</FormLine>}
+                    checkboxProps={{
+                        label: formMeta.fields.isDeliveryAddressDifferentFromBilling.label,
+                    }}
+                    onChange={(event) => {
+                        updateContactInformation({ isDeliveryAddressDifferentFromBilling: event.target.checked });
 
-                    if (!event.target.checked) {
-                        formProviderMethods.clearErrors(deliveryAddressUuidFieldName);
-                    }
-                }}
-            />
+                        if (!event.target.checked) {
+                            formProviderMethods.clearErrors(deliveryAddressUuidFieldName);
+                        }
+                    }}
+                />
 
-            <AnimatePresence initial={false}>
-                {isDeliveryAddressDifferentFromBilling && (
-                    <AnimateCollapseDiv className="block!">
-                        {!pickupPlace && isUserLoggedIn && (
-                            <>
-                                <p className="h4 mb-5">{t('Choose delivery address')}</p>
+                <AnimatePresence initial={false}>
+                    {isDeliveryAddressDifferentFromBilling && (
+                        <AnimateCollapseDiv className="block!">
+                            {/* the saved address belongs to the checkbox, so it follows it closely,
+                                the fields of a new address start after the field gap */}
+                            <div className={twJoin('pb-5', isSavedDeliveryAddressChoice ? 'pt-3' : 'pt-5')}>
+                                {isSavedDeliveryAddressChoice && (
+                                    <div
+                                        className="flex flex-col gap-2"
+                                        id={`${formMeta.formName}-${deliveryAddressUuidFieldName}`}
+                                    >
+                                        <ContactInformationSavedDeliveryAddress
+                                            defaultDeliveryAddress={user?.defaultDeliveryAddress}
+                                            deliveryAddresses={user?.deliveryAddresses ?? []}
+                                            selectedDeliveryAddress={selectedDeliveryAddress}
+                                            onSelectDeliveryAddress={selectDeliveryAddressForOrder}
+                                        />
 
-                                <div
-                                    className="flex flex-col gap-2"
-                                    id={`${formMeta.formName}-${deliveryAddressUuidFieldName}`}
-                                >
-                                    <AddressList
-                                        defaultDeliveryAddress={user?.defaultDeliveryAddress}
-                                        deliveryAddresses={user?.deliveryAddresses ?? []}
-                                        orderSelectAddressHandler={handleChangeDeliveryAddressForOrder}
-                                        orderSelectedAddress={deliveryAddressUuid}
-                                    />
+                                        {deliveryAddressUuidError?.message !== undefined && (
+                                            <FormLineError error={deliveryAddressUuidError} inputType="text-input" />
+                                        )}
+                                    </div>
+                                )}
 
-                                    {deliveryAddressUuidError?.message !== undefined && (
-                                        <FormLineError error={deliveryAddressUuidError} inputType="text-input" />
-                                    )}
-                                </div>
-                            </>
-                        )}
+                                {!pickupPlace && !isUserLoggedIn && canManagePersonalData && (
+                                    <ContactInformationDeliveryAddressForm />
+                                )}
 
-                        {!pickupPlace && !isUserLoggedIn && canManagePersonalData && (
-                            <ContactInformationDeliveryAddressForm />
-                        )}
-
-                        {pickupPlace && canManagePersonalData && <ContactInformationDeliveryPickUpForm />}
-                    </AnimateCollapseDiv>
-                )}
-            </AnimatePresence>
+                                {pickupPlace && canManagePersonalData && <ContactInformationDeliveryPickUpForm />}
+                            </div>
+                        </AnimateCollapseDiv>
+                    )}
+                </AnimatePresence>
+            </div>
         </FormBlockWrapper>
     );
 };

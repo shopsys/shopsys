@@ -15,7 +15,6 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getPriceRounded, isPriceVisible } from 'utils/mappers/price';
 import { useCurrentFilterQuery } from 'utils/queryParams/useCurrentFilterQuery';
 import { useUpdateFilterQuery } from 'utils/queryParams/useUpdateFilterQuery';
-import { useMediaMin } from 'utils/ui/useMediaMin';
 import { FilterGroupGeneric } from './FilterGroupGeneric';
 import { FilterGroupInStock } from './FilterGroupInStock';
 import { FilterGroupParameters } from './FilterGroupParameters';
@@ -33,20 +32,27 @@ export type FilterPanelProps = {
     categoryAutomatedFilters?: string[];
 };
 
+type FilterPanelLayoutProps = {
+    // the drawer on mobile, the sidebar otherwise; DeferredFilterPanel decides, because a media query of the panel
+    // itself is unknown on the first render of every newly opened drawer
+    isInDrawer: boolean;
+};
+
 const Popup = dynamic(() => import('components/Layout/Popup/Popup').then((component) => component.Popup));
 
 const DEFAULT_NUMBER_OF_SHOWN_ITEMS = 5;
 
-export const FilterPanel: FC<FilterPanelProps> = ({
+export const FilterPanel: FC<FilterPanelProps & FilterPanelLayoutProps> = ({
     productFilterOptions: filterOptions,
     totalCount,
     categoryAutomatedFilters,
+    isInDrawer,
 }) => {
     const { t } = useTranslation();
     const router = useRouter();
     const { resetAllFilterQueries } = useUpdateFilterQuery();
     const currentFilter = useCurrentFilterQuery();
-    const isDesktop = useMediaMin('vl') === true;
+    const isDesktop = !isInDrawer;
     const popupId = useId();
     const showResultsButtonId = useId();
     const isFilterPanelOpen = useSessionStore((s) => s.isFilterPanelOpen);
@@ -233,7 +239,7 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                     aria-label={t('Clear all active filters', { ns: 'accessibility' })}
                     size="large"
                     tid={TIDs.clear_all_filters_button}
-                    variant="tertiary"
+                    variant="ghost"
                     onClick={handleClearAllFiltersClick}
                 >
                     {t('Clear all')}
@@ -255,21 +261,18 @@ export const FilterPanel: FC<FilterPanelProps> = ({
             >
                 <div className="grid grid-cols-[2.25rem_1fr_2.25rem] items-center border-border-less border-b bg-background-more p-5">
                     <span aria-hidden="true" />
-                    <h2 className="min-w-0 truncate text-center font-secondary font-semibold">{t('Filters')}</h2>
+                    <h2 className="min-w-0 truncate text-center font-semibold">{t('Filters')}</h2>
                     <DrawerCloseButton
                         aria-label={t('Close filter panel', { ns: 'accessibility' })}
                         title={t('Close filter panel')}
                         onClick={closeFilterPanel}
                     />
                 </div>
-                <div className="h-full overflow-y-scroll px-5">
-                    {shouldDisplayInStockFilter && <FilterGroupInStock inStockCount={filterOptions.inStock} />}
+                <div className="thin-scrollbar h-full overflow-y-auto px-5">
                     <div className="divide-y divide-border-less">
-                        {filterGroups
-                            .filter((group) => group.id !== 'availability')
-                            .map((group) => (
-                                <div key={group.id}>{group.content}</div>
-                            ))}
+                        {filterGroups.map((group) => (
+                            <div key={group.id}>{group.content}</div>
+                        ))}
                     </div>
                 </div>
                 {footer}
@@ -285,29 +288,25 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                 id="filter-sidebar"
             >
                 <AccessibleLink
-                    className="rounded-md"
+                    className="rounded-card"
                     href="#product-list"
                     title={t('Skip filters', { ns: 'accessibility' })}
                 />
-                <h2 className="h5 rounded-t-md border-border-less border-b bg-background-more px-4 py-3">
-                    {t('Filters')}
-                </h2>
-                <div>
-                    {primaryGroups.find((group) => group.id === 'availability')?.content}
-                    <div className="divide-y divide-border-less">
-                        {primaryGroups
-                            .filter((group) => group.id !== 'availability')
-                            .map((group) => (
-                                <div key={group.id}>{group.content}</div>
-                            ))}
-                    </div>
+                {/* a plain heading of the sidebar, its rows start at the same edge and are separated by their own dividers */}
+                <h2 className="h5 pb-4">{t('Filters')}</h2>
+                <div className="divide-y divide-border-less">
+                    {primaryGroups.map((group) => (
+                        <div key={group.id}>{group.content}</div>
+                    ))}
                 </div>
                 {hasHiddenParameters && (
+                    // a visible way to more filters that does not compete with adding the listed products to the cart
                     <Button
                         aria-haspopup="dialog"
                         className="w-full"
                         size="large"
                         tid={TIDs.all_filters_button}
+                        variant="secondary"
                         onClick={() => setIsFilterPanelOpen(true)}
                     >
                         {t('All filters')} ({popupGroups.length})

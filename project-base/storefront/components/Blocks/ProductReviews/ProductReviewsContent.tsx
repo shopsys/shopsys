@@ -1,5 +1,6 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { StarIcon } from 'components/Basic/Icon/StarIcon';
 import { ProductReviewsActions } from 'components/Blocks/ProductReviews/ProductReviewsActions';
-import { ProductReviewsEmptyState } from 'components/Blocks/ProductReviews/ProductReviewsEmptyState';
 import { ProductReviewsHeader } from 'components/Blocks/ProductReviews/ProductReviewsHeader';
 import { ProductReviewsList } from 'components/Blocks/ProductReviews/ProductReviewsList';
 import { ProductReviewsSorting } from 'components/Blocks/ProductReviews/ProductReviewsSorting';
@@ -93,18 +94,24 @@ export const ProductReviewsContent: FC<ProductReviewsContentProps> = ({
 
     if (totalCount === 0 && pendingOwnReviews.length === 0) {
         return (
-            <ProductReviewsEmptyState canWriteReview={canWriteReview}>
+            <EmptyState
+                description={canWriteReview ? t('Share your experience and help other customers decide.') : undefined}
+                icon={StarIcon}
+                title={t('No reviews yet')}
+            >
                 {hasReviewActions && (
-                    <ProductReviewsActions
-                        canWriteReview={canWriteReview}
-                        hasAlreadyReviewed={hasAlreadyReviewed}
-                        isLoading={isWriteReviewAvailabilityLoading}
-                        reviewedProductReviewUrl={reviewedProductReviewUrl}
-                        policyArticleUrl={productReviewPolicyArticleUrl}
-                        onWriteReview={handleWriteReview}
-                    />
+                    <div className="flex w-full flex-col-reverse items-center gap-2 sm:w-auto">
+                        <ProductReviewsActions
+                            canWriteReview={canWriteReview}
+                            hasAlreadyReviewed={hasAlreadyReviewed}
+                            isLoading={isWriteReviewAvailabilityLoading}
+                            reviewedProductReviewUrl={reviewedProductReviewUrl}
+                            policyArticleUrl={productReviewPolicyArticleUrl}
+                            onWriteReview={handleWriteReview}
+                        />
+                    </div>
                 )}
-            </ProductReviewsEmptyState>
+            </EmptyState>
         );
     }
 

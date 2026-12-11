@@ -1,7 +1,9 @@
 import { PhoneIcon } from 'components/Basic/Icon/PhoneIcon';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { TIDs } from 'cypress/tids';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { removeSpaces } from 'utils/removeSpaces';
+import { twMergeCustom } from 'utils/twMerge';
 import { useContacts } from 'utils/useContacts';
 
 export const HeaderContact: FC = () => {
@@ -19,9 +21,12 @@ export const HeaderContact: FC = () => {
                             phone,
                             openingHours,
                         })}
-                        className="rounded-md font-bold text-header-foreground no-underline hover:text-header-foreground focus-visible:ring-1"
+                        className={twMergeCustom(
+                            getLinkClassName({ variant: 'navigation' }),
+                            'font-bold text-header-foreground hover:text-header-hovered hover:no-underline active:text-header-hovered',
+                        )}
+                        data-tid={TIDs.simple_header_contact}
                         href={`tel:${cleanPhone}`}
-                        tid={TIDs.simple_header_contact}
                     >
                         <PhoneIcon className="size-6" />
                         {phone}

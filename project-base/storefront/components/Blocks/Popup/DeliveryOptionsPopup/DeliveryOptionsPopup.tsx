@@ -1,3 +1,4 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
 import { StoreIcon } from 'components/Basic/Icon/StoreIcon';
 import { TruckClockIcon } from 'components/Basic/Icon/TruckClockIcon';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
@@ -80,7 +81,14 @@ export const DeliveryOptionsPopup: FC<DeliveryOptionsPopupProps> = ({ products, 
                     </p>
                 );
             case 'empty':
-                return <p className="mt-5">{t('No delivery options are available for this product.')}</p>;
+                return (
+                    <EmptyState
+                        className="mt-5"
+                        icon={TruckClockIcon}
+                        size="compact"
+                        title={t('No delivery options are available for this product')}
+                    />
+                );
             case 'loading':
             case 'loaded':
                 return (
@@ -92,7 +100,7 @@ export const DeliveryOptionsPopup: FC<DeliveryOptionsPopupProps> = ({ products, 
                             data-tid={TIDs.delivery_options_address_panel}
                         >
                             <DeliveryOptionsPanel
-                                icon={<TruckClockIcon className="size-6" />}
+                                icon={<TruckClockIcon className="size-8" />}
                                 isDesktop={isDesktop === true}
                                 isOpen={openCollapsiblePanel === 'address'}
                                 panelId="delivery-options-address-panel-content"
@@ -117,7 +125,7 @@ export const DeliveryOptionsPopup: FC<DeliveryOptionsPopupProps> = ({ products, 
                             data-tid={TIDs.delivery_options_pickup_panel}
                         >
                             <DeliveryOptionsPanel
-                                icon={<StoreIcon className="size-6" />}
+                                icon={<StoreIcon className="size-8" />}
                                 isDesktop={isDesktop === true}
                                 isOpen={openCollapsiblePanel === 'pickup'}
                                 panelId="delivery-options-pickup-panel-content"
@@ -184,15 +192,15 @@ export const DeliveryOptionsPopup: FC<DeliveryOptionsPopupProps> = ({ products, 
 
 const DeliveryOptionsPanelSkeleton: FC = () => (
     <div className="flex flex-col gap-2.5">
-        <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-16 w-full" />
+        <Skeleton className="h-16 w-full rounded-card" />
+        <Skeleton className="h-16 w-full rounded-card" />
+        <Skeleton className="h-16 w-full rounded-card" />
     </div>
 );
 
 const getDeliveryOptionsPanelClassName = (isOpen: boolean): string =>
     twJoin(
-        'flex min-h-0 flex-col overflow-hidden max-lg:rounded-xl max-lg:border max-lg:transition',
+        'flex min-h-0 flex-col overflow-hidden max-lg:rounded-card max-lg:border max-lg:transition',
         isOpen
             ? 'max-lg:border-border-less max-lg:bg-background-default'
             : 'max-lg:border-transparent max-lg:bg-background-more max-lg:hover:border-border-less max-lg:hover:bg-background-default',

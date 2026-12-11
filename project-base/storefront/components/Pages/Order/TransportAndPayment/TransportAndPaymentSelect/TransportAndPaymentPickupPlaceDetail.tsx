@@ -1,7 +1,9 @@
 import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { ExpectedDeliveryDateInfo } from 'components/Blocks/ExpectedDeliveryDateInfo/ExpectedDeliveryDateInfo';
 import { OpeningHours } from 'components/Blocks/OpeningHours/OpeningHours';
+import { Button } from 'components/Forms/Button/Button';
 import { AnimatePresence } from 'framer-motion';
 import { ButtonHTMLAttributes, MouseEvent, ReactNode, useId, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
@@ -34,7 +36,8 @@ const TransportAndPaymentPickupPlaceDetailActionButton: FC<TransportAndPaymentPi
 }) => (
     <button
         className={twJoin(
-            'group flex cursor-pointer items-center gap-1 rounded-sm text-left text-sm underline hover:no-underline disabled:pointer-events-none disabled:opacity-50',
+            getLinkClassName({ variant: 'action' }),
+            'group flex text-left disabled:pointer-events-none disabled:opacity-50',
             className,
         )}
         type={type}
@@ -102,7 +105,7 @@ export const TransportAndPaymentPickupPlaceDetail: FC<TransportAndPaymentPickupP
                             <ArrowIcon
                                 aria-hidden="true"
                                 className={twJoin(
-                                    'size-4 min-w-4 text-link-default transition group-hover:text-link-hovered motion-reduce:transition-none',
+                                    'size-4 min-w-4 transition motion-reduce:transition-none',
                                     areOpeningHoursExpanded && 'rotate-180',
                                 )}
                             />
@@ -115,11 +118,7 @@ export const TransportAndPaymentPickupPlaceDetail: FC<TransportAndPaymentPickupP
                                     id={openingHoursId}
                                     keyName="store-opening-hours"
                                 >
-                                    <OpeningHours
-                                        className="w-full"
-                                        openingHours={pickupPlace.openingHours}
-                                        variant="compact"
-                                    />
+                                    <OpeningHours className="w-full" openingHours={pickupPlace.openingHours} />
                                 </AnimateCollapseDiv>
                             )}
                         </AnimatePresence>
@@ -127,13 +126,16 @@ export const TransportAndPaymentPickupPlaceDetail: FC<TransportAndPaymentPickupP
                 )}
 
                 {showChangeButton && (
-                    <TransportAndPaymentPickupPlaceDetailActionButton
+                    <Button
                         aria-haspopup="dialog"
+                        className="shrink-0"
                         disabled={disabled}
+                        size="small"
+                        variant="outline"
                         onClick={openPickupPlacePopupWithoutChangingTransport}
                     >
                         {t('Change pickup place')}
-                    </TransportAndPaymentPickupPlaceDetailActionButton>
+                    </Button>
                 )}
             </div>
 

@@ -149,6 +149,7 @@ export const OrderWithdrawalContent: FC<OrderWithdrawalContentProps> = ({ order 
 
                 <FormProvider {...formProviderMethods}>
                     <Form
+                        className="mx-auto w-full max-w-xl"
                         formName={formMeta.formName}
                         tid={TIDs.order_withdrawal_form}
                         onSubmit={formProviderMethods.handleSubmit(onSubmitHandler)}
@@ -223,10 +224,7 @@ export const OrderWithdrawalContent: FC<OrderWithdrawalContentProps> = ({ order 
                             </FormBlockWrapper>
 
                             <FormButtonWrapper>
-                                <SubmitButton
-                                    hasDisabledCursor={!formProviderMethods.formState.isValid}
-                                    tid={TIDs.order_withdrawal_submit_button}
-                                >
+                                <SubmitButton size="large" tid={TIDs.order_withdrawal_submit_button}>
                                     {t('Confirm withdrawal from contract')}
                                 </SubmitButton>
                             </FormButtonWrapper>

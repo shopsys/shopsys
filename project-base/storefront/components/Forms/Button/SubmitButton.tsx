@@ -1,4 +1,4 @@
-import { Loader } from 'components/Basic/Loader/Loader';
+import { LoaderWithOverlay } from 'components/Basic/Loader/LoaderWithOverlay';
 import { forwardRef } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { twMergeCustom } from 'utils/twMerge';
@@ -10,16 +10,22 @@ export const SubmitButton: FC<ButtonProps & { wrapperClassName?: string }> = for
 
         // formProviderMethods may be null probably when it is not used in FormProvider context - see https://github.com/react-hook-form/react-hook-form/discussions/3894
         const isFormSubmitting = formProviderMethods?.formState.isSubmitting || false;
-        const hasDisabledLook = isDisabledDefault || isFormSubmitting;
+        const isLoading = isFormSubmitting || !!shouldShowSpinner;
+        // a loading button keeps its color under the light overlay, the gray disabled look is for a button that cannot be used
+        const hasDisabledLook = !isLoading && isDisabledDefault;
         const isDisabled = disabled || isFormSubmitting;
 
         return (
             <div className={twMergeCustom('relative w-fit', wrapperClassName)}>
-                {(isFormSubmitting || shouldShowSpinner) && (
-                    <Loader className="absolute inset-0 z-overlay flex h-full w-full items-center justify-center rounded-sm bg-background-more py-2 opacity-50" />
-                )}
+                {isLoading && <LoaderWithOverlay className="size-5" overlayClassName="rounded-button" />}
 
-                <Button {...props} disabled={isDisabled} hasDisabledLook={hasDisabledLook} type="submit">
+                <Button
+                    {...props}
+                    aria-busy={isLoading || undefined}
+                    disabled={isDisabled}
+                    hasDisabledLook={hasDisabledLook}
+                    type="submit"
+                >
                     {children}
                 </Button>
             </div>

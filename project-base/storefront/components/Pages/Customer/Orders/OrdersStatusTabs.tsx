@@ -47,15 +47,7 @@ export const OrdersStatusTabs: FC<OrdersStatusTabsProps> = ({ orderStatusCounts 
                                 onClick={() => changeStatus(statusTab.statusCode)}
                             >
                                 <span>{statusTab.label}</span>
-                                <CountBadge
-                                    className={
-                                        isActive
-                                            ? 'bg-background-default text-link-default'
-                                            : 'bg-fill-accent-less text-link-default'
-                                    }
-                                >
-                                    {statusTab.count ?? 0}
-                                </CountBadge>
+                                <CountBadge count={statusTab.count ?? 0} isActive={isActive} variant="tag" />
                             </Tag>
                         );
                     })}

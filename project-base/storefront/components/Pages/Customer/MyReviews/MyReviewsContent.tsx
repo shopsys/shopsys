@@ -1,8 +1,9 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { StarIcon } from 'components/Basic/Icon/StarIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { getEndCursor } from 'components/Blocks/Product/Filter/utils/getEndCursor';
 import { getProductReviewHtmlId } from 'components/Blocks/ProductReviews/productReviewUtils';
 import { SkeletonModuleCustomerComplaints } from 'components/Blocks/Skeleton/SkeletonModuleCustomerComplaints';
-import { CustomerEmptyContent } from 'components/Pages/Customer/CustomerEmptyContent';
 import { MyReviewItem } from 'components/Pages/Customer/MyReviews/MyReviewItem';
 import { DEFAULT_ORDERS_SIZE } from 'config/constants';
 import { useCurrentCustomerUserProductReviewsQuery } from 'graphql/requests/productReviews/queries/CurrentCustomerUserProductReviewsQuery.generated';
@@ -87,7 +88,8 @@ export const MyReviewsContent: FC<MyReviewsContentProps> = ({ paginationScrollTa
 
     if (myReviews.length === 0) {
         return (
-            <CustomerEmptyContent
+            <EmptyState
+                icon={StarIcon}
                 description={t('You can write a review from a product detail or from your order detail.')}
                 title={t('You have not written any reviews yet')}
             />
@@ -96,7 +98,7 @@ export const MyReviewsContent: FC<MyReviewsContentProps> = ({ paginationScrollTa
 
     return (
         <div className="flex scroll-mt-5 flex-col gap-5" ref={paginationScrollTargetRef}>
-            <ul className="m-0 flex list-none flex-col p-0">
+            <ul className="m-0 flex list-none flex-col gap-5 p-0">
                 {myReviews.map((productReview) => (
                     <MyReviewItem key={productReview.uuid} productReview={productReview} />
                 ))}

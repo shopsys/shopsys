@@ -1,4 +1,3 @@
-import { FormColumn } from 'components/Forms/Lib/FormColumn';
 import { FormLine } from 'components/Forms/Lib/FormLine';
 import { FormLineError } from 'components/Forms/Lib/FormLineError';
 import { Select } from 'components/Forms/Select/Select';
@@ -65,20 +64,18 @@ export const CountrySelectControlled: FC<CountrySelectControlledProps> = ({
     }, [countriesAsSelectOptions, field.value?.label, field.value?.value, formProviderMethods, name]);
 
     return (
-        <FormColumn>
-            <FormLine width="wide">
-                <Select
-                    activeOption={activeOption}
-                    ariaLabel={t('Select country', { ns: 'accessibility' })}
-                    isDisabled={isDisabled}
-                    isRequired={isRequired}
-                    label={label}
-                    options={countriesAsSelectOptions}
-                    tid={`${formName}-${name}`}
-                    onSelectOption={onSelectOption}
-                />
-                <FormLineError error={error} inputType="select" />
-            </FormLine>
-        </FormColumn>
+        <FormLine>
+            <Select
+                activeOption={activeOption}
+                ariaLabel={t('Select country', { ns: 'accessibility' })}
+                isDisabled={isDisabled}
+                isRequired={isRequired}
+                label={label}
+                options={countriesAsSelectOptions}
+                tid={`${formName}-${name}`}
+                onSelectOption={onSelectOption}
+            />
+            <FormLineError error={error} inputType="select" />
+        </FormLine>
     );
 };

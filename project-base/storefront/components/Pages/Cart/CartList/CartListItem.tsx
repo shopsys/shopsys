@@ -2,6 +2,7 @@ import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNext
 import { GiftBadge } from 'components/Basic/GiftBadge/GiftBadge';
 import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
 import { Image } from 'components/Basic/Image/Image';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
 import { AdditionalServices } from 'components/Blocks/Product/AdditionalServices/AdditionalServices';
 import { CartItemPartialAvailability } from 'components/Blocks/Product/CartItemPartialAvailability';
@@ -192,13 +193,11 @@ export const CartListItem: FC<CartListItemProps> = ({
             </div>
 
             <h3
-                className="w-fit max-w-full font-secondary font-semibold text-sm group-hover/product-link:underline lg:text-sm"
+                className="w-fit max-w-full font-default font-product-name text-sm lg:text-sm"
                 data-tid={TIDs.pages_cart_list_item_name}
                 id={`product-${uuid}-name`}
             >
-                <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500 group-focus-visible/product-link:text-text-default!">
-                    {product.fullName}
-                </span>
+                <span className={PRODUCT_ROW_LINK_NAME_CLASS_NAME}>{product.fullName}</span>
             </h3>
         </>
     );
@@ -208,7 +207,7 @@ export const CartListItem: FC<CartListItemProps> = ({
             <section
                 aria-describedby={cartItemDescriptionId}
                 aria-labelledby={`product-${uuid}-name`}
-                className="relative vl:grid vl:grid-cols-[minmax(26rem,1fr)_8.75rem_minmax(7rem,8rem)_minmax(7rem,max-content)_1.5rem] items-center vl:gap-x-4 xxl:gap-x-10 rounded-xl bg-background-more p-4 vl:p-5 xl:grid-cols-[minmax(32rem,1fr)_8.75rem_minmax(8rem,10rem)_minmax(8rem,max-content)_1.5rem] xl:gap-x-8"
+                className="relative vl:grid vl:grid-cols-[minmax(26rem,1fr)_8.75rem_minmax(7rem,8rem)_minmax(7rem,max-content)_1.5rem] items-center vl:gap-x-4 xxl:gap-x-10 rounded-card bg-background-more p-4 vl:p-5 xl:grid-cols-[minmax(32rem,1fr)_8.75rem_minmax(8rem,10rem)_minmax(8rem,max-content)_1.5rem] xl:gap-x-8"
                 data-tid={TIDs.pages_cart_list_item_ + product.catalogNumber}
             >
                 <p className="sr-only" id={cartItemDescriptionId}>
@@ -223,7 +222,7 @@ export const CartListItem: FC<CartListItemProps> = ({
                             {hasProductDetailLink ? (
                                 <ExtendedNextLink
                                     preventRedirectOnTextSelection
-                                    className="group/product-link w-fit max-w-full select-text text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden"
+                                    className={twJoin(PRODUCT_ROW_LINK_CLASS_NAME, 'w-fit max-w-full select-text')}
                                     data-focus-color="preserve"
                                     draggable={false}
                                     href={productSlug}
@@ -304,6 +303,7 @@ export const CartListItem: FC<CartListItemProps> = ({
                                 minValueDecreaseTitle={t('Remove product from cart')}
                                 ref={spinboxRef}
                                 className="vl:col-start-2 vl:w-35 w-40"
+                                size="medium"
                                 step={1}
                                 onChangeValueCallback={(requestedQuantity) => {
                                     setVisibleQuantity(requestedQuantity);
@@ -316,14 +316,14 @@ export const CartListItem: FC<CartListItemProps> = ({
                         )}
 
                         {isProduct && isPriceVisible(product.price.priceWithVat) && (
-                            <div className="vl:col-start-3 whitespace-nowrap font-secondary xl:w-40">
+                            <div className="vl:col-start-3 whitespace-nowrap tabular-nums xl:w-40">
                                 <span className="font-semibold">{formatPrice(product.price.priceWithVat)}</span>
                                 <span className="text-sm text-text-less">&nbsp;/&nbsp;{product.unit.name}</span>
                             </div>
                         )}
 
                         {isProductGift && isPriceVisible(product.giftPrice.priceWithVat) && (
-                            <div className="vl:col-start-3 whitespace-nowrap font-secondary xl:w-40">
+                            <div className="vl:col-start-3 whitespace-nowrap tabular-nums xl:w-40">
                                 <span className="font-semibold">{formatPrice(product.giftPrice.priceWithVat)}</span>
                                 <span className="text-sm text-text-less">&nbsp;/&nbsp;{product.unit.name}</span>
                             </div>

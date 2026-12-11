@@ -1,86 +1,54 @@
-import { FacebookIcon } from 'components/Basic/Icon/FacebookIcon';
-import { InstagramIcon } from 'components/Basic/Icon/InstagramIcon';
-import { YoutubeIcon } from 'components/Basic/Icon/YoutubeIcon';
 import { Image } from 'components/Basic/Image/Image';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 import { Tooltip } from 'components/Basic/Tooltip/Tooltip';
-import { FooterContainer } from 'components/Layout/Footer/FooterContainer';
 import { TIDs } from 'cypress/tids';
 import { useTransportsImage } from 'graphql/requests/transports/queries/TransportsImage.generated';
-import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getImageAlt } from 'utils/imageAltText';
+import { FooterSocialLinks } from './FooterSocialLinks';
+import { FOOTER_CARRIERS_CLASS_NAME, FOOTER_EXTRAS_CLASS_NAME } from './footerUtils';
 
-export const FooterExtras = () => {
-    const { t } = useTranslation();
+/**
+ * The row under the columns: the logos of the carriers on the left, the social networks on the right.
+ */
+export const FooterExtras: FC = () => (
+    <div className={FOOTER_EXTRAS_CLASS_NAME}>
+        <FooterCarriers />
+        <FooterSocialLinks className="lg:ml-auto" />
+    </div>
+);
+
+const FooterCarriers: FC = () => {
     const [{ data: transportsImages, fetching: areTransportsImagesFetching }] = useTransportsImage();
 
     const transportsWithImages = transportsImages?.transports.filter((transport) => transport.mainImage) || [];
     const shouldShowTransportsImagesSkeleton = areTransportsImagesFetching && transportsWithImages.length === 0;
 
-    return (
-        <FooterContainer>
-            <div className="flex flex-col items-center justify-between gap-5 lg:flex-row">
-                {shouldShowTransportsImagesSkeleton ? (
-                    <Skeleton className="h-16 w-64 rounded-lg" />
-                ) : (
-                    transportsWithImages.length > 0 && (
-                        <div
-                            className="flex flex-wrap items-center justify-center gap-4 lg:flex-nowrap"
-                            data-tid={TIDs.footer_payment_images}
-                        >
-                            {transportsWithImages.map((transport, index) => (
-                                <Tooltip key={transport.mainImage?.name || index} label={transport.name}>
-                                    <div className="flex items-center rounded-sm bg-footer-logo">
-                                        <Image
-                                            alt={getImageAlt(transport.mainImage?.name, transport.name)}
-                                            className="h-8 w-16 object-contain object-center"
-                                            height={32}
-                                            src={transport.mainImage?.url}
-                                            width={64}
-                                        />
-                                    </div>
-                                </Tooltip>
-                            ))}
-                        </div>
-                    )
-                )}
+    if (shouldShowTransportsImagesSkeleton) {
+        return <FooterCarriersSkeleton />;
+    }
 
-                <div className="flex gap-4 lg:ml-auto" data-tid={TIDs.footer_social_links}>
-                    <Tooltip label="Instagram">
-                        <a
-                            aria-label={t('Go to Instagram', { ns: 'accessibility' })}
-                            href="https://example.com/demo-shop/instagram"
-                            rel="noopener"
-                            tabIndex={0}
-                            target="_blank"
-                        >
-                            <InstagramIcon className="size-10" />
-                        </a>
-                    </Tooltip>
-                    <Tooltip label="Facebook">
-                        <a
-                            aria-label={t('Go to Facebook', { ns: 'accessibility' })}
-                            href="https://example.com/demo-shop/facebook"
-                            rel="noopener"
-                            tabIndex={0}
-                            target="_blank"
-                        >
-                            <FacebookIcon className="size-10" />
-                        </a>
-                    </Tooltip>
-                    <Tooltip label="Youtube">
-                        <a
-                            aria-label={t('Go to Youtube', { ns: 'accessibility' })}
-                            href="https://example.com/demo-shop/youtube"
-                            rel="noopener"
-                            tabIndex={0}
-                            target="_blank"
-                        >
-                            <YoutubeIcon className="size-10" />
-                        </a>
-                    </Tooltip>
-                </div>
-            </div>
-        </FooterContainer>
+    if (transportsWithImages.length === 0) {
+        return null;
+    }
+
+    return (
+        <div className={FOOTER_CARRIERS_CLASS_NAME} data-tid={TIDs.footer_payment_images}>
+            {transportsWithImages.map((transport, index) => (
+                <Tooltip key={transport.mainImage?.name || index} label={transport.name}>
+                    <div className="flex h-9 min-w-20 items-center justify-center rounded-detail bg-footer-logo px-3">
+                        <Image
+                            alt={getImageAlt(transport.mainImage?.name, transport.name)}
+                            className="h-6 w-14 object-contain object-center"
+                            height={24}
+                            src={transport.mainImage?.url}
+                            width={56}
+                        />
+                    </div>
+                </Tooltip>
+            ))}
+        </div>
     );
 };
+
+// on a narrow phone the tiles of the demo carriers wrap into two rows
+export const FooterCarriersSkeleton: FC = () => <Skeleton className="h-20 w-full max-w-108 sm:h-9" />;

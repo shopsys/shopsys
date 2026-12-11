@@ -37,6 +37,7 @@ export const ContactInformationContent: FC = () => {
             <FormProvider {...formProviderMethods}>
                 <Form
                     preventEnterSubmission
+                    className="mx-auto w-full max-w-xl"
                     formName={formMeta.formName}
                     tid={TIDs.contact_information_form}
                     onSubmit={formProviderMethods.handleSubmit(createOrder)}
@@ -58,8 +59,6 @@ export const ContactInformationContent: FC = () => {
                             backStepClickHandler={goToPreviousStepFromContactInformationPage}
                             buttonBack={t('Back')}
                             buttonNext={t('Submit order')}
-                            hasDisabledCursor={!formProviderMethods.formState.isValid}
-                            hasDisabledLook={!formProviderMethods.formState.isValid || giftVouchersExceedPayableAmount}
                             isDisabled={giftVouchersExceedPayableAmount}
                         />
                     </FormContentWrapper>

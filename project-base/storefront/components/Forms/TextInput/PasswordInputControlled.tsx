@@ -14,7 +14,6 @@ type NativeProps = ExtractNativePropsFromDefault<InputHTMLAttributes<HTMLInputEl
 
 type PasswordInputProps = NativeProps & {
     label: ReactNode;
-    inputSize?: 'small' | 'default';
     'aria-describedby'?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
@@ -68,7 +67,6 @@ export const PasswordInputControlled = <TFieldValues extends FieldValues, TTrans
                 autoComplete={passwordInputProps.autoComplete}
                 hasError={!!error}
                 id={passwordInputId}
-                inputSize={passwordInputProps.inputSize}
                 label={passwordInputProps.label}
                 name={name}
                 ref={fieldRef}
@@ -80,19 +78,14 @@ export const PasswordInputControlled = <TFieldValues extends FieldValues, TTrans
                 <IconButton
                     Icon={PasswordVisibilityIcon}
                     className="absolute top-1/2 right-2 -translate-y-1/2"
-                    shape="rounded"
+                    shape="inset"
                     title={passwordVisibilityLabel}
                     tooltipLabel={passwordVisibilityLabel}
                     variant="ghost"
                     onClick={togglePasswordVisibilityHandler}
                 />
             </TextInput>
-            <FormLineError
-                error={error}
-                id={errorId}
-                inputType="text-input-password"
-                textInputSize={passwordInputProps.inputSize}
-            />
+            <FormLineError error={error} id={errorId} inputType="text-input-password" />
         </>
     );
 

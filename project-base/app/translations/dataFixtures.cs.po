@@ -574,6 +574,9 @@ msgstr "Péče a údržba"
 msgid "Care and maintenance | Demo shop"
 msgstr "Péče a údržba | Demo obchod"
 
+msgid "Careers"
+msgstr "Kariéra"
+
 msgid "Cart"
 msgstr "Košík"
 
@@ -664,7 +667,7 @@ msgstr "Kompaktní, snadno se nastavuje a je ideální do menšího pokoje."
 msgid "Compare dimensions, controls, connectivity, energy consumption, and warranty conditions before making the final choice."
 msgstr "Před konečným výběrem porovnejte rozměry, ovládání, konektivitu, spotřebu energie a záruční podmínky."
 
-msgid "Complaint"
+msgid "Complaints"
 msgstr "Reklamace"
 
 msgid "Computer accessories"
@@ -696,9 +699,6 @@ msgstr "Napište nám"
 
 msgid "Cookie consent"
 msgstr "Souhlas se soubory cookies"
-
-msgid "Cooperation"
-msgstr "Spolupráce"
 
 msgid "Coupon valued to 100 Czech crowns."
 msgstr "Poukázka na 100 Kč."
@@ -825,9 +825,6 @@ msgstr "Představení Demo shopu"
 
 msgid "Demo stores provide personal collection, product advice, and selected customer-care services."
 msgstr "Ukázkové prodejny nabízejí osobní odběr, poradenství k produktům a vybrané služby zákaznické péče."
-
-msgid "Department stores services"
-msgstr "Služby obchodních domů"
 
 msgid "Desktop computers"
 msgstr "Stolní počítače"
@@ -1006,6 +1003,9 @@ msgstr "Prodloužená záruka na 5 let"
 msgid "Extension rod plastic TM-4610"
 msgstr "Nástavec tyčový plast TM-4610"
 
+msgid "FAQ"
+msgstr "Časté dotazy"
+
 msgid "Family entertainment"
 msgstr "Rodinná zábava"
 
@@ -1060,14 +1060,8 @@ msgstr "Jídlo"
 msgid "Food is any substance consumed to provide nutritional support for the body. It is usually of plant or animal origin, and contains essential nutrients, such as fats, proteins, vitamins, or minerals. The substance is ingested by an organism and assimilated by the organism's cells to provide energy, maintain life, or stimulate growth."
 msgstr "Potravina je výrobek nebo látka určená pro výživu lidí a konzumovaná ústy v nezměněném nebo upraveném stavu. Potraviny se dělí na poživatiny a pochutiny. Potraviny mohou být rostlinného, živočišného nebo jiného původu."
 
-msgid "For press"
-msgstr "Pro média"
-
 msgid "Forgotten password"
 msgstr "Zapomenuté heslo"
-
-msgid "Frequently Asked Questions FAQ"
-msgstr "Nejčastější dotazy FAQ"
 
 msgid "From a cosy film night to capturing a weekend away, the right technology makes everyday moments more enjoyable. Explore our selection of televisions and accessories for your next story."
 msgstr "Od pohodového filmového večera po zachycení víkendových zážitků – správná technika zpříjemní každodenní chvíle. Prohlédněte si náš výběr televizorů a příslušenství pro svůj další článek."
@@ -1137,9 +1131,6 @@ msgstr "GoPay - Platba kartou"
 
 msgid "GoPay - Quick Bank Account Transfer"
 msgstr "GoPay - Rychlý bankovní převod"
-
-msgid "Goods care"
-msgstr "Péče o výrobky"
 
 msgid "Growing"
 msgstr "Pěstování"
@@ -1291,9 +1282,6 @@ msgstr "Inkoustové tiskárny"
 msgid "Innovative Technology"
 msgstr "Inovativní technologie"
 
-msgid "Installment plan"
-msgstr "Nákup na splátky"
-
 msgid "Interface"
 msgstr "Rozhraní"
 
@@ -1308,9 +1296,6 @@ msgstr "Produkty ve výprodeji"
 
 msgid "JURA Impressa J9 TFT Carbon"
 msgstr "JURA Impressa J9 TFT Carbon"
-
-msgid "Job at Shopsys"
-msgstr "Práce v Shopsys"
 
 msgid "Join our team"
 msgstr "Přidejte se k našemu týmu"
@@ -1687,6 +1672,9 @@ msgstr "Spotřební elektronika zahrnuje elektronická zařízení každodenníh
 msgid "Our sample stores combine personal collection with practical assistance before and after purchase."
 msgstr "Naše ukázkové prodejny spojují osobní odběr s praktickou pomocí před nákupem i po něm."
 
+msgid "Our stores"
+msgstr "Kde nás najdete"
+
 msgid "Outdoor toys"
 msgstr "Venkovní hračky"
 
@@ -1723,8 +1711,14 @@ msgstr "Trvanlivé potraviny"
 msgid "Parallel port"
 msgstr "Paralelní port"
 
+msgid "Partnerships"
+msgstr "Spolupráce"
+
 msgid "Pay by bank transfer {qr_code}"
 msgstr "Platba pomocí bankovního převodu {qr_code}"
+
+msgid "Pay in instalments"
+msgstr "Nákup na splátky"
 
 msgid "Pay later"
 msgstr "Zaplaťte později"
@@ -1801,6 +1795,9 @@ msgstr "Prémiový výkon"
 msgid "PremiumCord micro USB, A-B, 1m"
 msgstr "PremiumCord micro USB, A-B, 1m"
 
+msgid "Press"
+msgstr "Pro média"
+
 msgid "Pressure"
 msgstr "Tlak"
 
@@ -1841,7 +1838,7 @@ msgid "Processor frequency"
 msgstr "Frekvence procesoru"
 
 msgid "Product care"
-msgstr "Péče o produkty"
+msgstr "Péče o zboží"
 
 msgid "Product comparison"
 msgstr "Porovnání produktů"
@@ -1951,6 +1948,9 @@ msgstr "Vysoká odezva a spolehlivost"
 msgid "Return the product complete, safely packed, and with its accessories. This demonstration text is not a substitute for the legally required instructions of a real merchant."
 msgstr "Produkt vraťte kompletní, bezpečně zabalený a s příslušenstvím. Tento ukázkový text nenahrazuje zákonné pokyny skutečného obchodníka."
 
+msgid "Returns"
+msgstr "Vrácení zboží"
+
 msgid "Right-handed"
 msgstr "Pravoruká"
 
@@ -2046,6 +2046,9 @@ msgstr "Před porovnáním modelů si stanovte priority"
 
 msgid "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
 msgstr "Kontroluje rozměry, kompatibilitu, záruční podmínky a možnosti dopravy, aby každý produkt odpovídal jejímu způsobu práce."
+
+msgid "Shipping and payment"
+msgstr "Doprava a platba"
 
 msgid "Shopsys Platform"
 msgstr "Shopsys Platform"
@@ -2151,6 +2154,12 @@ msgstr "Standardní sazba"
 
 msgid "Start with your everyday needs"
 msgstr "Začněte každodenními potřebami"
+
+msgid "Store services"
+msgstr "Služby prodejen"
+
+msgid "Store terms"
+msgstr "Podmínky prodejen"
 
 msgid "Stores"
 msgstr "Prodejny"
@@ -2293,11 +2302,8 @@ msgstr "Televize a obrazovky"
 msgid "Televisions and displays | Demo shop"
 msgstr "Televize a obrazovky | Demo shop"
 
-msgid "Terms and conditions of department stores"
-msgstr "Obchodní podmínky obchodních domů"
-
-msgid "Terms and conditions of eshop"
-msgstr "Obchodní podmínky e-shopu"
+msgid "Terms and conditions"
+msgstr "Obchodní podmínky"
 
 msgid "Thank you for the feedback. We have passed your note about the remote control to the manufacturer."
 msgstr "Děkujeme za zpětnou vazbu. Vaši připomínku k dálkovému ovladači jsme předali výrobci."
@@ -2485,9 +2491,6 @@ msgstr "OKI MC861cdxn+, barevná A3 34/26 ppm ProQ2400 dpi PCL/PS,USB 2.0,LPT,LA
 msgid "Toys"
 msgstr "Hračky"
 
-msgid "Transport and payment"
-msgstr "Doprava a platba"
-
 msgid "Tube type: Universal. Diameter: 32mm."
 msgstr "Typ hubice: Univerzální. Průměr: 32 mm."
 
@@ -2635,9 +2638,6 @@ msgstr "Co uvést v žádosti"
 msgid "What you should know"
 msgstr "Co byste měli vědět"
 
-msgid "Where to find us"
-msgstr "Kde nás najdete"
-
 msgid "Who will benefit most"
 msgstr "Komu novinka prospěje nejvíce"
 
@@ -2658,9 +2658,6 @@ msgstr "Drátová"
 
 msgid "Wishlist"
 msgstr "Oblíbené produkty"
-
-msgid "Withdrawal from contract"
-msgstr "Odstoupení od smlouvy"
 
 msgid "Withdrawn"
 msgstr "Odstoupeno od smlouvy"

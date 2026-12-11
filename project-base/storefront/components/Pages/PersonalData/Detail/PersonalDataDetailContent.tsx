@@ -1,3 +1,6 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
+import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { Cell, CellHead, CellMinor, Row, Table } from 'components/Basic/Table/Table';
 import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
@@ -29,7 +32,7 @@ export const PersonalDataDetailContent: FC<PersonalDataDetailContentProps> = ({ 
             <VerticalStack gap="sm">
                 <h1>{t('Personal data')}</h1>
 
-                <LinkButton href={exportLink} size="small" variant="secondary">
+                <LinkButton href={exportLink} size="medium" variant="outline">
                     {t('Download as XML')}
                 </LinkButton>
 
@@ -39,7 +42,7 @@ export const PersonalDataDetailContent: FC<PersonalDataDetailContentProps> = ({ 
 
                         <Table>
                             <Row className="flex flex-col md:flex-row">
-                                <Cell className="flex-1">
+                                <Cell className="flex-1 p-0">
                                     <Table className="border-0 p-0">
                                         {!!userData.firstName && (
                                             <CellMinor>
@@ -81,7 +84,7 @@ export const PersonalDataDetailContent: FC<PersonalDataDetailContentProps> = ({ 
                                 </Cell>
 
                                 {userData.__typename === 'CompanyCustomerUser' && (
-                                    <Cell className="flex-1">
+                                    <Cell className="flex-1 border-border-less border-t p-0 md:border-t-0 md:border-l">
                                         <Table className="border-0 p-0">
                                             <Row>
                                                 <CellMinor>{t('Company name')}</CellMinor>
@@ -232,7 +235,7 @@ export const PersonalDataDetailContent: FC<PersonalDataDetailContentProps> = ({ 
                             })}
                         </div>
                     ) : (
-                        <p>{t('You have no orders')}</p>
+                        <EmptyState icon={OrderIcon} size="compact" title={t('You have no orders')} />
                     )}
                 </div>
 
@@ -313,7 +316,7 @@ export const PersonalDataDetailContent: FC<PersonalDataDetailContentProps> = ({ 
                             ))}
                         </div>
                     ) : (
-                        <p>{t('You have no complaints')}</p>
+                        <EmptyState icon={DocumentIcon} size="compact" title={t('You have no complaints')} />
                     )}
                 </div>
 

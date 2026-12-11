@@ -1,6 +1,7 @@
 import { ExtendedNextLink, type ExtendedNextLinkProps } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
 import { WriteIcon } from 'components/Basic/Icon/WriteIcon';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { ProductReviewPhotos } from 'components/Blocks/ProductReviews/ProductReviewPhotos';
 import { ProductReviewStatus } from 'components/Blocks/ProductReviews/ProductReviewStatus';
 import { ProductReviewDisplayStatus } from 'components/Blocks/ProductReviews/productReviewTypes';
@@ -10,12 +11,14 @@ import { ReviewStatus } from 'components/Blocks/ProductReviews/ReviewStatus';
 import { TypeProductReviewFragment } from 'graphql/requests/productReviews/fragments/ProductReviewFragment.generated';
 import { TypeProductReviewStatusEnum } from 'graphql/types';
 import { type ReactNode } from 'react';
+import { twJoin } from 'tailwind-merge';
 import { useFormatDate } from 'utils/formatting/useFormatDate';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
 
 type ProductReviewItemProps = {
-    arePhotosOnGreyBackground?: boolean;
+    // a review shown on its own grey card (my reviews) instead of a row of a divided list (product detail)
+    isCard?: boolean;
     id?: string;
     leadingContent?: ReactNode;
     productReview: Pick<
@@ -31,10 +34,10 @@ type ProductReviewItemProps = {
 };
 
 export const ProductReviewItem: FC<ProductReviewItemProps> = ({
-    arePhotosOnGreyBackground,
     children,
     className,
     id,
+    isCard = false,
     leadingContent,
     productName,
     productReview,
@@ -52,7 +55,8 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
     return (
         <li
             className={twMergeCustom(
-                'flex flex-col gap-2 border-b border-b-border-less py-5 last:border-b-0',
+                'flex flex-col gap-2',
+                isCard ? 'rounded-card bg-background-more p-5' : 'border-b border-b-border-less py-5 last:border-b-0',
                 className,
             )}
             id={id}
@@ -62,15 +66,13 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                     <ExtendedNextLink
                         {...reviewSubjectLink}
                         preventRedirectOnTextSelection
-                        className="group/product-link contents text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden"
+                        className={twJoin(PRODUCT_ROW_LINK_CLASS_NAME, 'contents')}
                         data-focus-color="preserve"
                     >
                         <div className="row-span-2">{leadingContent}</div>
 
-                        <span className="w-fit min-w-0 font-semibold group-hover/product-link:text-link-hovered group-hover/product-link:underline">
-                            <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500 group-focus-visible/product-link:text-text-default!">
-                                {reviewTitle}
-                            </span>
+                        <span className="w-fit min-w-0 font-product-name text-sm">
+                            <span className={PRODUCT_ROW_LINK_NAME_CLASS_NAME}>{reviewTitle}</span>
                         </span>
                     </ExtendedNextLink>
                 ) : (
@@ -86,17 +88,30 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                             )}
                         </div>
 
-                        <span className="min-w-0 font-semibold">{reviewTitle ?? reviewerDisplayName}</span>
+                        <span
+                            className={twJoin('min-w-0', reviewTitle ? 'font-product-name text-sm' : 'font-semibold')}
+                        >
+                            {reviewTitle ?? reviewerDisplayName}
+                        </span>
                     </>
                 )}
 
+                {/* on mobile the status sits under the title, so a long product name keeps the whole width */}
                 {reviewStatus && (
-                    <div className="col-start-3 row-start-1 ml-auto shrink-0">
+                    <div className="col-start-2 row-start-2 mt-1 shrink-0 justify-self-start md:col-start-3 md:row-start-1 md:mt-0 md:ml-auto md:justify-self-auto">
                         <ReviewStatus status={reviewStatus} />
                     </div>
                 )}
 
-                <div className="col-start-2 col-end-4 row-start-2 flex min-w-0 flex-col gap-3">
+                <div
+                    className={twJoin(
+                        'col-end-4 flex min-w-0 flex-col gap-3',
+                        // a card uses the whole width on mobile, under the product image, title and status
+                        isCard
+                            ? 'col-start-1 row-start-3 mt-3 md:col-start-2 md:row-start-2 md:mt-0'
+                            : 'col-start-2 row-start-2',
+                    )}
+                >
                     <div className="flex flex-wrap items-center gap-2">
                         <ReviewStars
                             ariaLabel={t('Rated {{ rating }} out of 5 stars', {
@@ -120,13 +135,18 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                     {productReview.text && <p className="m-0 whitespace-pre-line">{productReview.text}</p>}
 
                     <ProductReviewPhotos
-                        isOnGreyBackground={arePhotosOnGreyBackground}
+                        isOnGreyBackground={isCard}
                         galleryName={productReview.product?.fullName ?? productReview.productName}
                         images={productReview.images}
                     />
 
                     {productReview.responseText && (
-                        <div className="flex flex-col gap-1 rounded-md bg-background-more p-4">
+                        <div
+                            className={twJoin(
+                                'flex flex-col gap-1 rounded-card p-4',
+                                isCard ? 'bg-background-default' : 'bg-background-more',
+                            )}
+                        >
                             <div className="flex flex-wrap items-center gap-2 font-semibold text-sm">
                                 <div className="flex items-center gap-1">
                                     <WriteIcon aria-hidden className="size-4" focusable="false" />

@@ -77,7 +77,7 @@ export const PersonalDataExportContent: FC<PersonalDataExportContentProps> = ({ 
 
                         <FormProvider {...formProviderMethods}>
                             <Form
-                                className="flex w-full justify-center"
+                                className="mx-auto flex w-full max-w-xl justify-center"
                                 formName={formMeta.formName}
                                 onSubmit={formProviderMethods.handleSubmit(onPersonalDataExportHandler)}
                             >
@@ -98,6 +98,7 @@ export const PersonalDataExportContent: FC<PersonalDataExportContentProps> = ({ 
 
                                     <FormButtonWrapper>
                                         <SubmitButton
+                                            size="large"
                                             aria-label={t('Send. Submit personal data export request', {
                                                 ns: 'accessibility',
                                             })}

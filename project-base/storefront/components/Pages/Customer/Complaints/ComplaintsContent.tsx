@@ -1,7 +1,8 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { SkeletonModuleCustomerComplaints } from 'components/Blocks/Skeleton/SkeletonModuleCustomerComplaints';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
-import { CustomerEmptyContent } from 'components/Pages/Customer/CustomerEmptyContent';
 import { DEFAULT_ORDERS_SIZE } from 'config/constants';
 import { TIDs } from 'cypress/tids';
 import { TypeComplaintListItemFragment } from 'graphql/requests/complaints/fragments/ComplaintListItemFragment.generated';
@@ -34,7 +35,7 @@ export const ComplaintsContent: FC<ComplaintsContentProps> = ({
     if (items.length === 0) {
         const emptyContent = getEmptyContent(t, hasActiveFilters, hasActiveStatus);
 
-        return <CustomerEmptyContent title={emptyContent.title} description={emptyContent.description} />;
+        return <EmptyState description={emptyContent.description} icon={DocumentIcon} title={emptyContent.title} />;
     }
 
     return (

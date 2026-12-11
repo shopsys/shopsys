@@ -42,15 +42,7 @@ export const ComplaintsStatusTabs: FC<ComplaintsStatusTabsProps> = ({ complaintS
                                 onClick={() => changeStatus(statusTab.statusCode)}
                             >
                                 <span>{statusTab.label}</span>
-                                <CountBadge
-                                    className={
-                                        isActive
-                                            ? 'bg-background-default text-link-default'
-                                            : 'bg-fill-accent-less text-link-default'
-                                    }
-                                >
-                                    {statusTab.count}
-                                </CountBadge>
+                                <CountBadge count={statusTab.count ?? 0} isActive={isActive} variant="tag" />
                             </Tag>
                         );
                     })}

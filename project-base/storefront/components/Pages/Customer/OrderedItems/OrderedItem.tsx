@@ -1,5 +1,6 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { Button } from 'components/Forms/Button/Button';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
@@ -7,6 +8,7 @@ import { TypeComplaintOrderedItemFragment } from 'graphql/requests/complaints/fr
 import dynamic from 'next/dynamic';
 import { ReactNode } from 'react';
 import { useSessionStore } from 'store/useSessionStore';
+import { twJoin } from 'tailwind-merge';
 import { useFormatDate } from 'utils/formatting/useFormatDate';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -43,9 +45,10 @@ export const OrderedItem: FC<OrderedItemProps> = ({ orderedItem }) => {
         updatePortalContent(<CreateComplaintPopup orderItem={orderItem} orderUuid={orderUuid} />);
     };
 
-    return (
-        <div className="flex flex-col gap-5 rounded-md bg-background-more p-4 vl:p-6">
-            <div className="flex vl:flex-row flex-col vl:items-start gap-4">
+    // the image is a part of the name link: above the name on mobile, next to the name and the order info on desktop
+    const productIdentityContent = (
+        <>
+            <div className="vl:absolute vl:top-0 vl:left-0 flex size-20">
                 <Image
                     priority
                     alt={generateProductImageAlt(
@@ -59,16 +62,37 @@ export const OrderedItem: FC<OrderedItemProps> = ({ orderedItem }) => {
                     tid={TIDs.ordered_item_image}
                     width={80}
                 />
-                <div className="flex flex-col gap-1">
-                    <span className="h5">
-                        {orderedItem.product?.isVisible ? (
-                            <ExtendedNextLink href={orderedItem.product.slug} type="product">
-                                {orderedItem.name}
-                            </ExtendedNextLink>
-                        ) : (
-                            orderedItem.name
-                        )}
-                    </span>
+            </div>
+
+            <span>
+                <span className={twJoin(PRODUCT_ROW_LINK_NAME_CLASS_NAME, 'font-product-name text-sm')}>
+                    {orderedItem.name}
+                </span>
+            </span>
+        </>
+    );
+
+    return (
+        <div className="flex flex-col gap-5 rounded-card bg-background-more p-4 vl:p-6">
+            <div className="flex vl:flex-row flex-col vl:items-start gap-4">
+                <div className="relative flex vl:min-h-20 min-w-0 flex-col gap-1 vl:pl-24">
+                    {orderedItem.product?.isVisible ? (
+                        <ExtendedNextLink
+                            className={twJoin(PRODUCT_ROW_LINK_CLASS_NAME, 'flex w-fit max-w-full flex-col gap-4')}
+                            data-focus-color="preserve"
+                            href={orderedItem.product.slug}
+                            type="product"
+                            aria-label={t('Go to product {{ productName }}', {
+                                ns: 'accessibility',
+                                productName: orderedItem.name,
+                            })}
+                        >
+                            {productIdentityContent}
+                        </ExtendedNextLink>
+                    ) : (
+                        <div className="flex flex-col gap-4">{productIdentityContent}</div>
+                    )}
+
                     <div className="flex flex-wrap gap-x-8 gap-y-2">
                         <OrderedItemColumnInfo
                             tid={TIDs.ordered_item_number}
@@ -76,7 +100,6 @@ export const OrderedItem: FC<OrderedItemProps> = ({ orderedItem }) => {
                             value={
                                 <ExtendedNextLink
                                     type="orderDetail"
-                                    className="text-sm"
                                     href={{
                                         pathname: customerOrderDetailUrl,
                                         query: { orderNumber: orderedItem.order.number },
@@ -100,7 +123,7 @@ export const OrderedItem: FC<OrderedItemProps> = ({ orderedItem }) => {
                             <OrderedItemColumnInfo
                                 title={t('Price')}
                                 value={formatPrice(orderedItem.totalPrice.priceWithVat)}
-                                valueClassName="text-price-default"
+                                valueClassName="font-price text-price-default"
                                 wrapperClassName="min-w-20"
                             />
                         )}
@@ -111,7 +134,7 @@ export const OrderedItem: FC<OrderedItemProps> = ({ orderedItem }) => {
                         <Button
                             aria-haspopup="dialog"
                             className="w-full md:w-auto"
-                            size="small"
+                            size="medium"
                             variant="secondary"
                             onClick={(e) => openCreateComplaintPopup(e, orderedItem.order.uuid, orderedItem)}
                         >
@@ -141,8 +164,8 @@ const OrderedItemColumnInfo: FC<OrderedItemColumnInfoProps> = ({
 }) => {
     return (
         <div className={twMergeCustom('flex flex-col gap-1', wrapperClassName)}>
-            <span className="text-sm">{title}</span>
-            <span className={twMergeCustom('font-bold', valueClassName)} data-tid={tid}>
+            <span className="text-sm text-text-less">{title}</span>
+            <span className={twMergeCustom('font-ui', valueClassName)} data-tid={tid}>
                 {value}
             </span>
         </div>

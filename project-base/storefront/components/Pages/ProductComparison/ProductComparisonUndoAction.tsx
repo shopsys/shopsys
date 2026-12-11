@@ -66,11 +66,11 @@ export const ProductComparisonUndoAction: FC<{ onUndo: () => Promise<boolean> }>
                 disabled={pending}
                 size="small"
                 tid={TIDs.comparison_undo_button}
-                variant="tertiary"
+                variant="ghost"
                 onClick={handleUndo}
             >
                 {pending ? (
-                    <SpinnerIcon aria-hidden="true" className="size-4 animate-spin" />
+                    <SpinnerIcon aria-hidden="true" className="size-4" />
                 ) : (
                     <UndoIcon aria-hidden="true" className="size-4" />
                 )}

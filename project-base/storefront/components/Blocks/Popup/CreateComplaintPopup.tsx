@@ -3,16 +3,19 @@ import { AdditionalServiceSummaryList } from 'components/Blocks/Product/Addition
 import { Button } from 'components/Forms/Button/Button';
 import { SubmitButton } from 'components/Forms/Button/SubmitButton';
 import { DropzoneControlled } from 'components/Forms/Dropzone/DropzoneControlled';
-import { Form, FormBlockWrapper, FormButtonWrapper, FormContentWrapper, FormHeading } from 'components/Forms/Form/Form';
+import { Form, FormBlockWrapper, FormContentWrapper, FormHeading } from 'components/Forms/Form/Form';
 import { FormColumn } from 'components/Forms/Lib/FormColumn';
 import { FormLine } from 'components/Forms/Lib/FormLine';
 import { FormLineError } from 'components/Forms/Lib/FormLineError';
+import { FIELD_BOX_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
 import { PhoneNumberInputControlled } from 'components/Forms/PhonePrefixSelect/PhoneNumberInputControlled';
 import { CountrySelectControlled } from 'components/Forms/Select/CountrySelectControlled';
 import { Select } from 'components/Forms/Select/Select';
 import { TextareaControlled } from 'components/Forms/Textarea/TextareaControlled';
 import { TextInputControlled } from 'components/Forms/TextInput/TextInputControlled';
+import { VALIDATION_CONSTANTS } from 'components/Forms/validationConstants';
 import { Popup } from 'components/Layout/Popup/Popup';
+import { PopupActions } from 'components/Layout/Popup/PopupActions';
 import { useComplaintForm, useComplaintFormMeta } from 'components/Pages/Customer/Complaints/complaintFormMeta';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { useCurrentCustomerData } from 'connectors/customer/CurrentCustomer';
@@ -24,10 +27,13 @@ import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { Controller, FormProvider, SubmitHandler, useWatch } from 'react-hook-form';
+import { useSessionStore } from 'store/useSessionStore';
+import { DeliveryAddressType } from 'types/customer';
 import { ComplaintFormType } from 'types/form';
 import { isResolutionMoneyReturn } from 'utils/complaints/isResolutionMoneyReturn';
 import { useComplaintResolutionsAsSelectOptions } from 'utils/complaints/useComplaintResolutionsAsSelectOptions';
 import { useErrorHandler } from 'utils/errors/useErrorHandler';
+import { formatBytes } from 'utils/formaters/formatBytes';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import { blurInput } from 'utils/forms/blurInput';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -45,6 +51,7 @@ type CreateComplaintPopupProps = {
 export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid = null, orderItem = null }) => {
     const router = useRouter();
     const { t } = useTranslation();
+    const closePortalContent = useSessionStore((s) => s.closePortalContent);
     const { url } = useDomainConfig();
     const [customerComplaintsUrl] = getInternationalizedStaticUrls(['/customer/complaints'], url);
     const [, createComplaint] = useCreateComplaint();
@@ -83,8 +90,8 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
     const isNewDeliveryAddressSelected = deliveryAddressUuid === '';
     const isMoneyBackResolutionSelected = isResolutionMoneyReturn(preferredResolution);
 
-    const handleChangeDeliveryAddressForComplaint = (value: string) => {
-        setValue(formMeta.fields.deliveryAddressUuid.name, value);
+    const handleChangeDeliveryAddressForComplaint = (deliveryAddress: DeliveryAddressType) => {
+        setValue(formMeta.fields.deliveryAddressUuid.name, deliveryAddress.uuid);
         setShowNewAddressForm(false);
     };
 
@@ -176,7 +183,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
     };
 
     return (
-        <Popup contentClassName="overflow-y-auto" title={t('Create complaint')}>
+        <Popup size="small" contentClassName="-mx-1 overflow-y-auto px-1" title={t('Create complaint')}>
             <FormProvider {...formProviderMethods}>
                 <Form formName={formMeta.formName} onSubmit={formProviderMethods.handleSubmit(createComplaintHandler)}>
                     <FormContentWrapper>
@@ -254,7 +261,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                         </FormBlockWrapper>
 
                         <FormBlockWrapper>
-                            <FormHeading>{t('Attachments')}</FormHeading>
+                            <FormHeading className="h5">{t('Attachments')}</FormHeading>
 
                             <DropzoneControlled
                                 required
@@ -265,11 +272,19 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                                 label={t('Drag & drop some files here, or click to select files')}
                                 name={formMeta.fields.files.name}
                                 render={(dropzone) => <FormLine>{dropzone}</FormLine>}
+                                legend={t(
+                                    'Please attach JPG or PNG images of the claimed goods with a maximum file size of {{ max }}. Maximum total file size is {{ maxTotal }}. Maximum files count is {{ maxFilesCount }}.',
+                                    {
+                                        max: formatBytes(VALIDATION_CONSTANTS.fileMaxSize),
+                                        maxTotal: formatBytes(VALIDATION_CONSTANTS.totalFilesMaxSize),
+                                        maxFilesCount: VALIDATION_CONSTANTS.maxFilesCount,
+                                    },
+                                )}
                             />
                         </FormBlockWrapper>
 
                         <FormBlockWrapper>
-                            <FormHeading>{t('Email')}</FormHeading>
+                            <FormHeading className="h5">{t('Email')}</FormHeading>
 
                             <TextInputControlled
                                 control={formProviderMethods.control}
@@ -285,7 +300,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                         </FormBlockWrapper>
 
                         <FormBlockWrapper>
-                            <FormHeading>{t('Resolution')}</FormHeading>
+                            <FormHeading className="h5">{t('Resolution')}</FormHeading>
 
                             <Controller
                                 name={formMeta.fields.preferredResolution.name}
@@ -324,22 +339,22 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                         </FormBlockWrapper>
 
                         <FormBlockWrapper>
-                            <FormHeading>{t('Delivery address')}</FormHeading>
+                            <FormHeading className="h5">{t('Delivery address')}</FormHeading>
 
                             {user && user.deliveryAddresses.length > 0 && !showNewAddressForm && (
                                 <>
                                     <AddressList
-                                        hideAddAddressAction
+                                        className={FIELD_BOX_CLASS_NAME}
                                         defaultDeliveryAddress={user.defaultDeliveryAddress}
                                         deliveryAddresses={user.deliveryAddresses}
-                                        orderSelectAddressHandler={handleChangeDeliveryAddressForComplaint}
-                                        orderSelectedAddress={deliveryAddressUuid ?? undefined}
+                                        selectedAddressUuid={deliveryAddressUuid ?? undefined}
+                                        onSelectAddress={handleChangeDeliveryAddressForComplaint}
                                     />
 
                                     <Button
                                         className="self-start"
                                         size="small"
-                                        variant="secondary"
+                                        variant="outline"
                                         onClick={handleShowNewAddressForm}
                                     >
                                         {t('Add different delivery address')}
@@ -353,7 +368,7 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                                         <Button
                                             className="self-start"
                                             size="small"
-                                            variant="secondary"
+                                            variant="outline"
                                             onClick={() => {
                                                 setShowNewAddressForm(false);
                                                 setValue(
@@ -475,11 +490,19 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                             )}
                         </FormBlockWrapper>
 
-                        <FormButtonWrapper>
-                            <SubmitButton data-tid={TIDs.complaint_create_submit_button}>
+                        <PopupActions>
+                            <Button className="w-full sm:w-auto" variant="outline" onClick={closePortalContent}>
+                                {t('Cancel')}
+                            </Button>
+
+                            <SubmitButton
+                                className="w-full sm:w-auto"
+                                wrapperClassName="w-full sm:w-fit"
+                                data-tid={TIDs.complaint_create_submit_button}
+                            >
                                 {t('Send complaint')}
                             </SubmitButton>
-                        </FormButtonWrapper>
+                        </PopupActions>
                     </FormContentWrapper>
                 </Form>
             </FormProvider>

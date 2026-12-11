@@ -54,6 +54,9 @@ export const RangeSlider: FC<RangeSliderProps> = ({
 }) => {
     const { t } = useTranslation();
     const step = getStep(min, max);
+    // with a single value the thumbs have nowhere to move, so they sit at the ends and the whole track is the range,
+    // instead of both piling up at the start
+    const hasSingleValue = min === max;
 
     const clampedMinValue = Math.max(min, Math.min(minValue, maxValue));
     const clampedMaxValue = Math.min(max, Math.max(maxValue, minValue));
@@ -101,14 +104,14 @@ export const RangeSlider: FC<RangeSliderProps> = ({
     useEffect(() => {
         const getPercent = (value: number) => Math.round(((value - min) / (max - min)) * 100);
 
-        const minPercent = getPercent(minValueThumb);
-        const maxPercent = getPercent(maxValueThumb);
+        const minPercent = hasSingleValue ? 0 : getPercent(minValueThumb);
+        const maxPercent = hasSingleValue ? 100 : getPercent(maxValueThumb);
 
         if (range.current) {
             range.current.style.left = `${minPercent}%`;
             range.current.style.width = `${maxPercent - minPercent}%`;
         }
-    }, [min, max, minValueThumb, maxValueThumb]);
+    }, [min, max, hasSingleValue, minValueThumb, maxValueThumb]);
 
     const onBlurMinHandler: FocusEventHandler<HTMLInputElement> = (event) => {
         const value = parseFloat(event.currentTarget.value);
@@ -176,13 +179,14 @@ export const RangeSlider: FC<RangeSliderProps> = ({
     const handleMaxValueThumbCallback = () => setMaxValueCallback(maxValueThumb);
 
     return (
-        <>
+        // keeps its own space between the slider and the fields instead of relying on the gap of its parent
+        <div className="flex flex-col gap-3">
             <div className="relative flex h-4 w-full items-center justify-center">
                 <RangeSliderThumb
                     aria-label={t('Minimum value', { ns: 'accessibility' })}
                     className="pr-4"
                     disabled={isDisabled}
-                    max={max}
+                    max={hasSingleValue ? max + step : max}
                     min={min}
                     step={step}
                     type="range"
@@ -196,7 +200,7 @@ export const RangeSlider: FC<RangeSliderProps> = ({
                     className="pl-4"
                     disabled={isDisabled}
                     max={max}
-                    min={min}
+                    min={hasSingleValue ? min - step : min}
                     step={step}
                     type="range"
                     value={maxValueThumb}
@@ -205,9 +209,15 @@ export const RangeSlider: FC<RangeSliderProps> = ({
                     onTouchEnd={handleMaxValueThumbCallback}
                 />
                 <div className="relative w-full">
-                    <div className="absolute z-1 h-0.5 w-full rounded-sm bg-border-less" />
+                    <div className="absolute z-1 h-0.5 w-full rounded-detail bg-border-less" />
                     <div className="relative mx-auto flex w-[calc(100%-32px)]">
-                        <div className="absolute z-2 h-0.5 bg-input-fill" ref={range} />
+                        <div
+                            className={twJoin(
+                                'absolute z-2 h-0.5',
+                                isDisabled ? 'bg-input-border-disabled' : 'bg-input-fill',
+                            )}
+                            ref={range}
+                        />
                     </div>
                 </div>
             </div>
@@ -245,7 +255,7 @@ export const RangeSlider: FC<RangeSliderProps> = ({
                     />
                 </div>
             </div>
-        </>
+        </div>
     );
 };
 
@@ -266,11 +276,21 @@ const RangeSliderThumb: FC<RangeSliderThumbProps> = ({ disabled, className, ...p
     const msBgClass =
         '[&::-ms-thumb]:bg-input-bg-default hover:[&::-ms-thumb]:bg-input-fill [&::-ms-thumb]:border-2 [&::-ms-thumb]:border-input-fill [&::-ms-thumb]:border-solid';
 
-    let bgClass = twJoin(mozBgClass, msBgClass, webkitBgClass);
+    // the same hover ring as checkboxes, radio buttons and switches, a little wider while the thumb is dragged
+    const ringClass = twJoin(
+        '[&::-webkit-slider-thumb]:transition-shadow hover:[&::-webkit-slider-thumb]:shadow-[0_0_0_4px_var(--color-input-glow-hovered)] active:[&::-webkit-slider-thumb]:shadow-[0_0_0_6px_var(--color-input-glow-hovered)]',
+        '[&::-moz-range-thumb]:transition-shadow hover:[&::-moz-range-thumb]:shadow-[0_0_0_4px_var(--color-input-glow-hovered)] active:[&::-moz-range-thumb]:shadow-[0_0_0_6px_var(--color-input-glow-hovered)]',
+    );
 
+    let bgClass = twJoin(mozBgClass, msBgClass, webkitBgClass, ringClass);
+
+    // outlined in gray like a disabled checkbox, so it keeps the shape of the thumb, without the hover fill and ring
     if (disabled) {
-        bgClass =
-            '[&::-moz-range-thumb]:bg-input-border-disabled [&::-ms-thumb]:bg-input-border-disabled [&::-webkit-slider-thumb]:bg-input-border-disabled';
+        bgClass = twJoin(
+            '[&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-input-border-disabled [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:bg-input-bg-default',
+            '[&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-input-border-disabled [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:bg-input-bg-default',
+            '[&::-ms-thumb]:border-2 [&::-ms-thumb]:border-input-border-disabled [&::-ms-thumb]:border-solid [&::-ms-thumb]:bg-input-bg-default',
+        );
     }
 
     return (

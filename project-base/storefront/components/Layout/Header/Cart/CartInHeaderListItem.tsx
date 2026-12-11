@@ -1,5 +1,7 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
+import { ShowMoreButton } from 'components/Basic/ShowMoreButton/ShowMoreButton';
 import { OrderItemGiftCard } from 'components/Blocks/OrderItemGiftCard/OrderItemGiftCard';
 import { AdditionalServiceSummaryList } from 'components/Blocks/Product/AdditionalServices/AdditionalServiceSummaryList';
 import { CartItemQuantityControls } from 'components/Blocks/Product/CartItemQuantityControls';
@@ -10,6 +12,7 @@ import { TypeCartItemTypeEnum } from 'graphql/types';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { MouseEventHandler, useState } from 'react';
+import { twJoin } from 'tailwind-merge';
 import { CartProductGift } from 'utils/cart/groupCartItemsWithGifts';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -54,14 +57,13 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
     const [areAdditionalServicesShown, setAreAdditionalServicesShown] = useState(false);
 
     const additionalServicesToggle = hasAdditionalServices ? (
-        <button
-            aria-expanded={areAdditionalServicesShown}
-            className="w-fit cursor-pointer text-left font-secondary text-link-default text-xs outline-hidden hover:text-link-hovered hover:underline"
-            type="button"
+        <ShowMoreButton
+            className="text-left"
+            isExpanded={areAdditionalServicesShown}
             onClick={() => setAreAdditionalServicesShown((isShown) => !isShown)}
         >
             {t('+ {{ count }} additional services', { count: cartItem.additionalServices.length })}
-        </button>
+        </ShowMoreButton>
     ) : null;
 
     const renderGift = (gift: TypeCartItemFragment, relatedProductNames?: string[], isNested = false) => (
@@ -105,7 +107,11 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                 {hasProductDetailLink ? (
                     <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
                         <ExtendedNextLink
-                            className="group/product-link flex w-full min-w-0 cursor-pointer items-center gap-x-6 text-text-default no-underline outline-hidden hover:text-text-default hover:no-underline"
+                            className={twJoin(
+                                PRODUCT_ROW_LINK_CLASS_NAME,
+                                'flex w-full min-w-0 cursor-pointer items-center gap-x-6',
+                            )}
+                            data-focus-color="preserve"
                             href={productSlug}
                             type="product"
                             aria-label={t('Go to product page of {{ productName }}', {
@@ -130,8 +136,8 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                                 />
                             </div>
 
-                            <span className="min-w-0 flex-1 font-secondary font-semibold text-sm group-hover/product-link:underline group-focus-visible/product-link:underline">
-                                {product.fullName}
+                            <span className="min-w-0 flex-1 font-product-name text-sm">
+                                <span className={PRODUCT_ROW_LINK_NAME_CLASS_NAME}>{product.fullName}</span>
                             </span>
                         </ExtendedNextLink>
 
@@ -154,9 +160,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                         </div>
 
                         <div className="flex flex-1 flex-col items-start gap-1">
-                            <span className="font-secondary font-semibold text-sm text-text-default">
-                                {product.fullName}
-                            </span>
+                            <span className="font-product-name text-sm text-text-default">{product.fullName}</span>
 
                             {additionalServicesToggle}
                         </div>
@@ -169,7 +173,6 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                             ns: 'accessibility',
                             productName: product.fullName,
                         })}
-                        className="cursor-pointer text-icon-less hover:text-icon-default"
                         disabled={isRemovingFromCart}
                         title={t('Remove from cart')}
                         onRemoveFromCart={onRemoveFromCart}
@@ -212,11 +215,11 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                         />
                     </div>
                 ) : (
-                    <div className="font-secondary font-semibold text-sm">{`${quantity} ${product.unit.name}`}</div>
+                    <div className="text-sm">{`${quantity} ${product.unit.name}`}</div>
                 )}
 
                 {isProduct && isPriceVisible(product.price.priceWithVat) && (
-                    <div className="wrap-break-word w-28 text-right font-bold font-secondary text-price-default">
+                    <div className="wrap-break-word w-28 text-right font-price text-price-default tabular-nums">
                         {formatPrice(productLinePrice)}
                     </div>
                 )}

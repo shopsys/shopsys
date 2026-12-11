@@ -1,8 +1,10 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 import { NavigationItemContent } from 'components/Layout/Header/Navigation/NavigationItemContent';
 import { DEFAULT_SKELETON_TYPE } from 'config/constants';
 import { getPageTypeKey } from 'utils/page/getPageTypeKey';
+import { twMergeCustom } from 'utils/twMerge';
 import type { NavigationProps } from './Navigation';
 import { isNavigationItemLink, isNavigationItemWithCategories } from './navigationUtils';
 
@@ -10,14 +12,15 @@ const SKELETON_COUNT = 5;
 
 type NavigationPlaceholderProps = {
     navigation?: NavigationProps['navigation'];
+    id?: string;
 };
 
-export const NavigationPlaceholder: FC<NavigationPlaceholderProps> = ({ navigation }) => {
+export const NavigationPlaceholder: FC<NavigationPlaceholderProps> = ({ navigation, id = 'main-navigation' }) => {
     return (
         <nav
             aria-hidden={navigation?.length ? undefined : true}
             className="focus-visible:outline-hidden"
-            id="main-navigation"
+            id={id}
             tabIndex={-1}
         >
             <ul className="mask-[linear-gradient(to_right,black_calc(100%-32px),transparent_100%)] relative vl:flex hidden w-full overflow-hidden">
@@ -28,8 +31,12 @@ export const NavigationPlaceholder: FC<NavigationPlaceholderProps> = ({ navigati
                           const isDropdownTrigger = isNavigationItemWithCategories(navigationItem);
                           const isExternalLink =
                               link !== null && (link.startsWith('http://') || link.startsWith('https://'));
-                          const navigationItemClassName =
-                              'relative m-0 flex cursor-pointer items-center whitespace-nowrap rounded-sm border-0 bg-transparent p-5 font-secondary font-semibold text-header-foreground text-sm vl:text-base no-underline hover:text-header-hovered hover:no-underline active:text-header-hovered disabled:text-link-inverted-disabled group-first-of-type:pl-0 group-last-of-type:pr-0 group-hover:text-header-hovered group-hover:no-underline';
+                          const navigationItemClassName = twMergeCustom(
+                              getLinkClassName({ variant: 'navigation' }),
+                              'relative m-0 flex items-center whitespace-nowrap border-0 bg-transparent p-5 font-ui text-header-foreground text-sm vl:text-base hover:text-header-hovered active:text-header-hovered disabled:text-link-inverted-disabled group-first-of-type:pl-0 group-last-of-type:pr-0 group-hover:text-header-hovered',
+                              // The main menu signals hover by color only, without an underline.
+                              'hover:no-underline group-hover:no-underline',
+                          );
                           const content = (
                               <NavigationItemContent
                                   isDropdownTrigger={isDropdownTrigger}

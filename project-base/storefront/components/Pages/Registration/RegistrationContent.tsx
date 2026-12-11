@@ -74,7 +74,7 @@ export const RegistrationContent: FC = () => {
 
                 <FormProvider {...formProviderMethods}>
                     <Form
-                        className="flex w-full max-w-3xl justify-center"
+                        className="mx-auto flex w-full max-w-xl justify-center"
                         formName={formMeta.formName}
                         onSubmit={formProviderMethods.handleSubmit(onRegistrationHandler)}
                     >
@@ -88,7 +88,9 @@ export const RegistrationContent: FC = () => {
                             <RegistrationAgreements />
 
                             <FormButtonWrapper>
-                                <SubmitButton tid={TIDs.registration_submit_button}>{t('Sign up')}</SubmitButton>
+                                <SubmitButton size="large" tid={TIDs.registration_submit_button}>
+                                    {t('Sign up')}
+                                </SubmitButton>
                             </FormButtonWrapper>
                         </FormContentWrapper>
                     </Form>

@@ -3,7 +3,7 @@ import { Loader } from 'components/Basic/Loader/Loader';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 import { CartItemQuantityControls } from 'components/Blocks/Product/CartItemQuantityControls';
 import { Button } from 'components/Forms/Button/Button';
-import { getButtonIconClassName } from 'components/Forms/Button/buttonUtils';
+import { getButtonHeightClassName, getButtonIconClassName } from 'components/Forms/Button/buttonUtils';
 import { TIDs } from 'cypress/tids';
 import { TypeCartItemTypeEnum } from 'graphql/types';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
@@ -88,7 +88,11 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
     });
 
     if (isCartFetchingOrUnavailable) {
-        return <Skeleton className={twMergeCustom('h-9 w-1/2', className)} />;
+        return (
+            <Skeleton
+                className={twMergeCustom('w-full rounded-button', getButtonHeightClassName(buttonSize), className)}
+            />
+        );
     }
 
     if (cartItem) {
@@ -107,7 +111,9 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
     return (
         <div className={twMergeCustom('relative', className)}>
             {isAddingToCart && (
-                <Loader className="absolute inset-0 z-overlay flex h-full w-full items-center justify-center rounded-sm bg-background-more py-2 opacity-50" />
+                <div className="absolute inset-0 z-overlay flex items-center justify-center rounded-button bg-background-more py-2 opacity-50">
+                    <Loader className="aspect-square h-full w-auto" />
+                </div>
             )}
 
             <Button

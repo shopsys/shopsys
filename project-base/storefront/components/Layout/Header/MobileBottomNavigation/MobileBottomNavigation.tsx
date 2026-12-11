@@ -13,7 +13,7 @@ import { MobileBottomSearchWithOverlay } from 'components/Layout/Header/MobileBo
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { HEADER_THEME } from 'config/theme';
 import dynamic from 'next/dynamic';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useSessionStore } from 'store/useSessionStore';
 import { MobileNavigationPanelEnum } from 'types/mobileNavigation';
@@ -21,6 +21,7 @@ import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
+import { useMediaMin } from 'utils/ui/useMediaMin';
 import { useKeypress } from 'utils/useKeyPress';
 
 const MobileBottomAccountDrawer = dynamic(
@@ -49,6 +50,21 @@ export const MobileBottomNavigation: FC = () => {
     const openedPanelsRef = useRef(new Set<MobileNavigationPanelEnum>());
     const [openPanel, setOpenPanel] = useState<MobileNavigationPanelEnum | null>(null);
     const [homeUrl] = getInternationalizedStaticUrls(['/'], url);
+    const isDesktop = useMediaMin('vl');
+    const isUserMenuOpen = useSessionStore((store) => store.isUserMenuOpen);
+    const setIsUserMenuOpen = useSessionStore((store) => store.setIsUserMenuOpen);
+
+    // "My menu" in the customer area asks for the user menu through the session store; below vl the header menu is not
+    // mounted, so this navigation opens its account drawer instead
+    useEffect(() => {
+        if (!isUserMenuOpen || !isUserLoggedIn || isDesktop !== false) {
+            return;
+        }
+
+        openedPanelsRef.current.add(MobileNavigationPanelEnum.Account);
+        setOpenPanel(MobileNavigationPanelEnum.Account);
+        setIsUserMenuOpen(false);
+    }, [isUserMenuOpen, isUserLoggedIn, isDesktop]);
 
     const closeOpenPanel = () => setOpenPanel(null);
 
@@ -114,7 +130,7 @@ export const MobileBottomNavigation: FC = () => {
                         {isUserLoggedIn && (
                             <span
                                 aria-hidden="true"
-                                className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-green-400 shadow-sm"
+                                className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-icon-success-inverted shadow-sm"
                             />
                         )}
                     </MobileBottomNavigationButton>
@@ -125,7 +141,7 @@ export const MobileBottomNavigation: FC = () => {
                         label={t('Cart')}
                         onClick={() => togglePanel(MobileNavigationPanelEnum.Cart)}
                     >
-                        <CartCount>{cart?.items.length ?? 0}</CartCount>
+                        <CartCount count={cart?.items.length ?? 0} />
                     </MobileBottomNavigationButton>
 
                     <MobileBottomNavigationButton

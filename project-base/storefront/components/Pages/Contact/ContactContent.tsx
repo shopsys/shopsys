@@ -87,6 +87,7 @@ export const ContactContent: FC = () => {
 
                         <FormProvider {...formProviderMethods}>
                             <Form
+                                className="mx-auto w-full max-w-xl"
                                 formName={formMeta.formName}
                                 honeyPot={honeyPot}
                                 onSubmit={formProviderMethods.handleSubmit(onSubmitHandler)}
@@ -140,10 +141,7 @@ export const ContactContent: FC = () => {
                                     </FormBlockWrapper>
 
                                     <FormButtonWrapper>
-                                        <SubmitButton
-                                            data-tid={TIDs.contact_form_submit_button}
-                                            hasDisabledCursor={!formProviderMethods.formState.isValid}
-                                        >
+                                        <SubmitButton size="large" data-tid={TIDs.contact_form_submit_button}>
                                             {t('Send message')}
                                         </SubmitButton>
                                     </FormButtonWrapper>

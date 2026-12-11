@@ -4,7 +4,13 @@ import { FillIcon } from 'components/Basic/Icon/FillIcon';
 import { StarIcon } from 'components/Basic/Icon/StarIcon';
 import { Image } from 'components/Basic/Image/Image';
 import { Link } from 'components/Basic/Link/Link';
+import {
+    getLinkClassName,
+    PRODUCT_ROW_LINK_CLASS_NAME,
+    PRODUCT_ROW_LINK_NAME_CLASS_NAME,
+} from 'components/Basic/Link/linkUtils';
 import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
+import { TextButton } from 'components/Basic/TextButton/TextButton';
 import { OrderItemGiftCard } from 'components/Blocks/OrderItemGiftCard/OrderItemGiftCard';
 import { AdditionalServiceSummaryList } from 'components/Blocks/Product/AdditionalServices/AdditionalServiceSummaryList';
 import { useAuthorization } from 'components/providers/AuthorizationProvider';
@@ -115,7 +121,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
                 <span className="font-semibold text-sm">{orderItem.name}</span>
 
                 {isPriceVisible(orderItem.totalPrice.priceWithVat) && (
-                    <div className="whitespace-nowrap font-bold font-secondary text-price-discounted">
+                    <div className="whitespace-nowrap font-price text-price-discounted tabular-nums">
                         {formatPrice(mapPriceForCalculations(orderItem.totalPrice.priceWithVat))}
                     </div>
                 )}
@@ -143,91 +149,96 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
         );
     }
 
+    // the image and the name are one link to the product like in the cart, its actions stay outside of the link
+    const productIdentityContent = (
+        <>
+            <div className="absolute top-0 left-0 flex size-20" data-tid={TIDs.order_detail_item_image}>
+                <Image
+                    alt={generateProductImageAlt(
+                        orderItem.product?.fullName ?? orderItem.name,
+                        orderItem.product?.mainCategory?.name,
+                        orderItem.product?.mainImage?.name,
+                    )}
+                    className="size-20 object-contain mix-blend-multiply"
+                    height={80}
+                    src={orderItem.product?.mainImage?.url}
+                    width={80}
+                />
+            </div>
+
+            <span className={twJoin(PRODUCT_ROW_LINK_NAME_CLASS_NAME, 'font-product-name text-sm')}>
+                {orderItem.name}
+            </span>
+        </>
+    );
+
     return (
-        <div
-            className={twJoin(
-                'font-secondary font-semibold first:border-none',
-                'border-t border-t-border-default py-5 first:pt-0 last:pb-0',
-            )}
-        >
+        <div className="border-t border-t-border-default py-5 first:border-none first:pt-0 last:pb-0">
             <div className="relative flex flex-col gap-3">
                 <div
                     className={twMergeCustom(
                         'flex vl:grid w-full vl:grid-cols-[3fr_2fr_1fr_2fr] flex-wrap items-center justify-between gap-3 vl:gap-5',
                     )}
                 >
-                    <div className="flex vl:w-auto w-full items-center gap-5">
-                        <div className="flex size-20 shrink-0" data-tid={TIDs.order_detail_item_image}>
-                            <Image
-                                alt={generateProductImageAlt(
-                                    orderItem.product?.fullName ?? orderItem.name,
-                                    orderItem.product?.mainCategory?.name,
-                                    orderItem.product?.mainImage?.name,
+                    <div className="relative flex min-h-20 vl:w-auto w-full flex-col justify-center gap-2 pl-25">
+                        {orderItem.product?.isVisible ? (
+                            <ExtendedNextLink
+                                className={twJoin(PRODUCT_ROW_LINK_CLASS_NAME, 'w-fit max-w-full')}
+                                data-focus-color="preserve"
+                                href={orderItem.product.slug}
+                                skeletonType="product"
+                                aria-label={t('Go to product {{ productName }}', {
+                                    ns: 'accessibility',
+                                    productName: orderItem.name,
+                                })}
+                            >
+                                {productIdentityContent}
+                            </ExtendedNextLink>
+                        ) : (
+                            <div>{productIdentityContent}</div>
+                        )}
+
+                        {showComplaintButton && (
+                            <TextButton
+                                aria-haspopup="dialog"
+                                className="self-baseline whitespace-nowrap"
+                                tid={TIDs.order_detail_create_complaint_button}
+                                aria-label={t('Create complaint for product {{ productName }}', {
+                                    ns: 'accessibility',
+                                    productName: orderItem.name,
+                                })}
+                                onClick={(e) => openCreateComplaintPopup(e, orderUuid, orderItem)}
+                            >
+                                <FillIcon aria-hidden="true" className="size-4" />
+                                {t('Create complaint')}
+                            </TextButton>
+                        )}
+
+                        {showWriteReviewButton && (
+                            <ExtendedNextLink
+                                className={twMergeCustom(
+                                    getLinkClassName({ variant: 'action' }),
+                                    'self-baseline whitespace-nowrap',
                                 )}
-                                className="size-20 object-contain mix-blend-multiply"
-                                height={80}
-                                src={orderItem.product?.mainImage?.url}
-                                width={80}
-                            />
-                        </div>
+                                href={getWriteReviewUrl()}
+                                tid={TIDs.order_detail_write_review_button}
+                                skeletonType="product"
+                                aria-label={t('Write a review for product {{ productName }}', {
+                                    ns: 'accessibility',
+                                    productName: orderItem.name,
+                                })}
+                            >
+                                <StarIcon aria-hidden="true" className="size-4" />
+                                {t('Write a review')}
+                            </ExtendedNextLink>
+                        )}
 
-                        <div className="flex flex-col gap-2">
-                            {orderItem.product?.isVisible ? (
-                                <ExtendedNextLink
-                                    className="vl:w-fit w-full text-sm text-text-default no-underline hover:text-text-hovered hover:underline"
-                                    href={orderItem.product.slug}
-                                    skeletonType="product"
-                                    aria-label={t('Go to product {{ productName }}', {
-                                        ns: 'accessibility',
-                                        productName: orderItem.name,
-                                    })}
-                                >
-                                    {orderItem.name}
-                                </ExtendedNextLink>
-                            ) : (
-                                <span className="text-sm text-text-default">{orderItem.name}</span>
-                            )}
-
-                            {showComplaintButton && (
-                                <button
-                                    aria-haspopup="dialog"
-                                    className="inline-flex cursor-pointer items-center self-baseline whitespace-nowrap rounded-sm text-link-default text-sm underline outline-hidden hover:text-link-hovered"
-                                    data-tid={TIDs.order_detail_create_complaint_button}
-                                    tabIndex={0}
-                                    aria-label={t('Create complaint for product {{ productName }}', {
-                                        ns: 'accessibility',
-                                        productName: orderItem.name,
-                                    })}
-                                    onClick={(e) => openCreateComplaintPopup(e, orderUuid, orderItem)}
-                                >
-                                    <FillIcon className="mr-1 size-5" />
-                                    {t('Create complaint')}
-                                </button>
-                            )}
-
-                            {showWriteReviewButton && (
-                                <ExtendedNextLink
-                                    className="inline-flex items-center self-baseline whitespace-nowrap rounded-sm text-link-default text-sm hover:text-link-hovered"
-                                    href={getWriteReviewUrl()}
-                                    tid={TIDs.order_detail_write_review_button}
-                                    skeletonType="product"
-                                    aria-label={t('Write a review for product {{ productName }}', {
-                                        ns: 'accessibility',
-                                        productName: orderItem.name,
-                                    })}
-                                >
-                                    <StarIcon className="mr-1 size-5" />
-                                    {t('Write a review')}
-                                </ExtendedNextLink>
-                            )}
-
-                            {hasAlreadyReviewed && (
-                                <p className="inline-flex items-center self-baseline whitespace-nowrap text-sm text-text-less">
-                                    <StarIcon aria-hidden className="mr-1 size-5" />
-                                    {t('Already reviewed.')}
-                                </p>
-                            )}
-                        </div>
+                        {hasAlreadyReviewed && (
+                            <p className="inline-flex items-center self-baseline whitespace-nowrap text-sm text-text-less">
+                                <StarIcon aria-hidden className="mr-1 size-5" />
+                                {t('Already reviewed.')}
+                            </p>
+                        )}
                     </div>
 
                     {orderItem.catnum && (
@@ -243,7 +254,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
                     </span>
 
                     {isPriceVisible(orderItem.totalPrice.priceWithVat) && (
-                        <span className="text-right font-bold">{formatPrice(orderItem.totalPrice.priceWithVat)}</span>
+                        <span className="text-right font-price">{formatPrice(orderItem.totalPrice.priceWithVat)}</span>
                     )}
                 </div>
 
@@ -254,7 +265,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
                                 key={giftVoucher.pdfUrl}
                                 isButton
                                 isExternal
-                                buttonVariant="tertiary"
+                                buttonVariant="ghost"
                                 href={giftVoucher.pdfUrl}
                                 tid={TIDs.order_detail_download_gift_voucher_button_ + giftVoucherIndex}
                             >

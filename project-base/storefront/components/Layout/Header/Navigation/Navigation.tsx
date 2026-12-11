@@ -1,4 +1,5 @@
 import { AnimateNavigationMenu } from 'components/Basic/Animations/AnimateNavigationMenu';
+import { HEADER_PANEL_OPEN_DELAY } from 'components/Layout/Header/headerUtils';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { TypeCategoriesByColumnFragment } from 'graphql/requests/navigation/fragments/CategoriesByColumnsFragment.generated';
@@ -19,8 +20,6 @@ import {
     isNavigationItemWithCategories,
 } from './navigationUtils';
 import { useNavigationOverflow } from './useNavigationOverflow';
-
-const HOVER_MENU_DELAY = 400;
 
 export type NavigationProps = {
     navigation: TypeCategoriesByColumnFragment[];
@@ -46,13 +45,13 @@ export const Navigation: FC<NavigationProps> = ({ navigation, id = 'main-navigat
     const moreMenuId = `${id}-more-menu`;
     const isMoreMenuOpenedDelayed = useDebounce(
         isMoreMenuOpened,
-        !isMoreMenuOpened || hasMoreMenuBeenOpened ? 0 : HOVER_MENU_DELAY,
+        !isMoreMenuOpened || hasMoreMenuBeenOpened ? 0 : HEADER_PANEL_OPEN_DELAY,
     );
     const activeNavigationItemKeyDelayed = useDebounce(
         activeNavigationItemKey,
         activeNavigationItemKey === null || hasNavigationMenuBeenOpened || shouldOpenMenuImmediately
             ? 0
-            : HOVER_MENU_DELAY,
+            : HEADER_PANEL_OPEN_DELAY,
     );
     const {
         hasOverflowNavigationItems,

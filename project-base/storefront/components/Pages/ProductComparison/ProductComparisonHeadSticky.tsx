@@ -1,5 +1,6 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { ProductPrice } from 'components/Blocks/Product/ProductPrice';
 import {
     PRODUCT_COMPARISON_END_TRIGGER_ID,
@@ -70,7 +71,8 @@ export const ProductComparisonHeadSticky: FC<ProductComparisonHeadStickyProps> =
                                 style={{ '--product-column-width': `${productColumnWidth}px` } as React.CSSProperties}
                             >
                                 <ExtendedNextLink
-                                    className="flex items-center gap-2 text-text-default no-underline hover:underline"
+                                    className={twJoin(PRODUCT_ROW_LINK_CLASS_NAME, 'flex items-center gap-2')}
+                                    data-focus-color="preserve"
                                     onFocus={() => onProductFocus?.(index)}
                                     href={product.slug}
                                     type="product"
@@ -90,7 +92,9 @@ export const ProductComparisonHeadSticky: FC<ProductComparisonHeadStickyProps> =
                                         src={product.mainImage?.url}
                                         width={40}
                                     />
-                                    <span className="line-clamp-2 font-semibold text-xs">{product.fullName}</span>
+                                    <span className="line-clamp-2 font-product-name text-xs">
+                                        <span className={PRODUCT_ROW_LINK_NAME_CLASS_NAME}>{product.fullName}</span>
+                                    </span>
                                 </ExtendedNextLink>
                                 <ProductPrice
                                     className="mt-1"

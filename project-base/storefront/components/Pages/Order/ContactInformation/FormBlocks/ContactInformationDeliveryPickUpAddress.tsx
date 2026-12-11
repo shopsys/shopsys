@@ -1,36 +1,89 @@
+import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
+import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
+import { TextButton } from 'components/Basic/TextButton/TextButton';
 import { OpeningHours } from 'components/Blocks/OpeningHours/OpeningHours';
+import OpeningHoursToday from 'components/Blocks/OpeningHours/OpeningHoursToday';
+import { OpeningStatus } from 'components/Blocks/OpeningHours/OpeningStatus';
+import { FIELD_BOX_CLASS_NAME, FIELD_BOX_ROW_CLASS_NAME } from 'components/Forms/Lib/fieldUtils';
 import { TIDs } from 'cypress/tids';
+import { AnimatePresence } from 'framer-motion';
+import { useId, useState } from 'react';
+import { twJoin } from 'tailwind-merge';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 
+// the chosen pickup place in a box bordered like a field, like the saved delivery address in its place: the place and its address,
+// today's opening hours and status, and the next days on demand, so the opening hours do not outweigh the form around it
 export const ContactInformationDeliveryPickUpAddress: FC = () => {
     const { t } = useTranslation();
     const { pickupPlace } = useCurrentCart();
+    const [isWeekOpeningHoursVisible, setIsWeekOpeningHoursVisible] = useState(false);
+    const weekOpeningHoursId = useId();
 
     if (!pickupPlace) {
         return null;
     }
 
-    return (
-        <div className="flex flex-col gap-5 md:flex-row">
-            <div className="flex flex-col gap-2.5">
-                <p className="font-secondary font-semibold">{t('Address')}</p>
+    const hasTodayOpeningHours = pickupPlace.openingHours.openingHoursOfDays[0]?.openingHoursRanges.length > 0;
+    // today is already shown above the toggle, so the week lists only the next days
+    const nextDaysOpeningHours = {
+        ...pickupPlace.openingHours,
+        openingHoursOfDays: pickupPlace.openingHours.openingHoursOfDays.filter(
+            ({ dayOfWeek }) => dayOfWeek !== pickupPlace.openingHours.dayOfWeek,
+        ),
+    };
 
-                <p className="text-sm">
-                    {pickupPlace.street}
-                    <br />
-                    {pickupPlace.postcode}
-                    <br />
-                    {pickupPlace.city}
-                    <br />
-                    {pickupPlace.country.name}
+    return (
+        <div className={twJoin('flex flex-col gap-4', FIELD_BOX_CLASS_NAME)}>
+            <div className={FIELD_BOX_ROW_CLASS_NAME}>
+                <p className="font-semibold">{pickupPlace.name}</p>
+
+                <p>
+                    {pickupPlace.street}, {pickupPlace.postcode} {pickupPlace.city}, {pickupPlace.country.name}
                 </p>
             </div>
 
-            <div className="flex flex-1 flex-col gap-2.5" data-tid={TIDs.opening_hours_in_contact_information}>
-                <p className="font-secondary font-semibold">{t('Opening hours')}</p>
+            {/* today's status and hours change with the date, so the snapshots black out this part through the tid */}
+            <div
+                className={twJoin('flex flex-col gap-4 border-t border-t-border-less pt-4', FIELD_BOX_ROW_CLASS_NAME)}
+                data-tid={TIDs.opening_hours_in_contact_information}
+            >
+                <div className="flex flex-wrap items-center gap-2">
+                    {hasTodayOpeningHours && (
+                        <div className="flex items-center gap-1 text-sm">
+                            <span aria-hidden="true">{t('Today')}</span>
+                            <OpeningHoursToday className="ml-0 text-sm" openingHours={pickupPlace.openingHours} />
+                        </div>
+                    )}
 
-                <OpeningHours className="text-sm" openingHours={pickupPlace.openingHours} />
+                    {/* the status follows the hours like on the today row of the opening hours list */}
+                    <OpeningStatus status={pickupPlace.openingHours.status} />
+                </div>
+
+                <div className="flex flex-col gap-3">
+                    <TextButton
+                        aria-controls={weekOpeningHoursId}
+                        aria-expanded={isWeekOpeningHoursVisible}
+                        className="w-fit"
+                        onClick={() => setIsWeekOpeningHoursVisible((isVisible) => !isVisible)}
+                    >
+                        {t('Opening hours this week')}
+                        <ArrowIcon
+                            aria-hidden="true"
+                            className={twJoin('size-4 transition-transform', isWeekOpeningHoursVisible && 'rotate-180')}
+                        />
+                    </TextButton>
+
+                    <AnimatePresence initial={false}>
+                        {isWeekOpeningHoursVisible && (
+                            <AnimateCollapseDiv className="block!" id={weekOpeningHoursId} keyName="week-opening-hours">
+                                {/* the days keep side padding for the highlighted today, which is not in this list,
+                                    so they move by it to line up with today's hours above */}
+                                <OpeningHours className="-mx-3" openingHours={nextDaysOpeningHours} />
+                            </AnimateCollapseDiv>
+                        )}
+                    </AnimatePresence>
+                </div>
             </div>
         </div>
     );

@@ -18,7 +18,6 @@ type TextInputControlledProps<TFieldValues extends FieldValues, TTransformedValu
         | 'onChange'
         | 'type'
         | 'label'
-        | 'inputSize'
         | 'autoComplete'
         | 'className'
         | 'inputMode'
@@ -26,6 +25,7 @@ type TextInputControlledProps<TFieldValues extends FieldValues, TTransformedValu
         | 'aria-label'
         | 'aria-labelledby'
         | 'hasWarning'
+        | 'inputSize'
     >;
     control: Control<TFieldValues, any, TTransformedValues>;
     formName: string;
@@ -83,9 +83,9 @@ export const TextInputControlled = <TFieldValues extends FieldValues, TTransform
             {!isWithoutFormLineError && (
                 <FormLineError
                     error={error}
+                    textInputSize={textInputProps.inputSize}
                     id={errorId}
                     inputType="text-input"
-                    textInputSize={textInputProps.inputSize}
                 />
             )}
         </>

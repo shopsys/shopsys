@@ -1,3 +1,4 @@
+import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
 import { PageType } from 'store/slices/createPageLoadingStateSlice';
 import { twJoin } from 'tailwind-merge';
 import { useCartStepNavigation } from 'utils/cart/useCartStepNavigation';
@@ -24,6 +25,7 @@ export const CartStep: FC<CartStepProps> = ({
 }) => {
     const { t } = useTranslation();
     const isDisabled = (activeStep === 1 && step === 3 && !isClickable) || activeStep === step;
+    const isCompleted = step < activeStep;
 
     return (
         <li>
@@ -33,7 +35,7 @@ export const CartStep: FC<CartStepProps> = ({
                 tabIndex={0}
                 className={twJoin(
                     'group flex max-w-17.5 flex-col items-center gap-2.5 outline-hidden md:max-w-none lg:flex-row lg:gap-5',
-                    'rounded-md',
+                    'rounded-control',
                     isDisabled ? 'cursor-default' : 'cursor-pointer',
                 )}
                 onClick={() => onClickHandler(step, url, pageType)(activeStep)}
@@ -46,14 +48,20 @@ export const CartStep: FC<CartStepProps> = ({
                             : 'bg-background-accent-less text-text-accent',
                     )}
                 >
-                    <span className="h4">{step}</span>
+                    {/* a finished step shows a checkmark, the step number stays in the accessible name of the button */}
+                    {isCompleted ? (
+                        <CheckmarkIcon aria-hidden="true" className="size-5" />
+                    ) : (
+                        <span className="h4">{step}</span>
+                    )}
                 </span>
 
                 <span
                     className={twJoin(
-                        'font-secondary font-semibold text-xs lg:text-lg',
+                        // the current step stands out by the accent color and the interface weight, the other steps are regular text
+                        'text-xs lg:text-lg',
                         !isDisabled && 'group-hover:text-link-hovered',
-                        step === activeStep ? 'text-link-default' : '',
+                        step === activeStep && 'font-ui text-text-accent',
                     )}
                 >
                     {label}
