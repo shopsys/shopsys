@@ -2,6 +2,7 @@ import { Drawer } from 'components/Basic/Drawer/Drawer';
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { CartIcon } from 'components/Basic/Icon/CartIcon';
 import { Overlay } from 'components/Basic/Overlay/Overlay';
+import { HEADER_PANEL_OPEN_DELAY } from 'components/Layout/Header/headerUtils';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
 import { useEffect, useState } from 'react';
@@ -43,7 +44,8 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
     const [cartUrl] = getInternationalizedStaticUrls(['/cart'], url);
 
     const [isActive, setIsActive] = useState(false);
-    const isActiveDelayed = useDebounce(isActive, isActive ? 200 : 0);
+    const [shouldOpenImmediately, setShouldOpenImmediately] = useState(false);
+    const isActiveDelayed = useDebounce(isActive, isActive && !shouldOpenImmediately ? HEADER_PANEL_OPEN_DELAY : 0);
     const isDesktop = useMediaMin('vl');
 
     const isCartEmpty = !cart?.items.length;
@@ -68,13 +70,24 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
     }, [isCartEmpty]);
 
     const handleOnKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+        // the keyboard asks for the popover on purpose, so it does not wait like a passing pointer
         if (e.key === 'Enter') {
+            setShouldOpenImmediately(true);
             setIsActive(true);
         }
 
         if (e.key === 'Escape') {
             setIsActive(false);
         }
+    };
+
+    const openOnHover = () => {
+        if (!isDesktop) {
+            return;
+        }
+
+        setShouldOpenImmediately(false);
+        setIsActive(true);
     };
 
     // only a cart with products opens, its tile keeps the hover look while open, also when the keyboard opened it
@@ -126,7 +139,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                 )}
                 onClick={() => !isDesktop && setIsActive(!isActive)}
                 onKeyDown={(e) => handleOnKeyDown(e)}
-                onMouseEnter={() => isDesktop && setIsActive(true)}
+                onMouseEnter={openOnHover}
                 onMouseLeave={() => isDesktop && setIsActive(false)}
                 onTouchEnd={(e) => {
                     if (!isActive) {

@@ -108,6 +108,7 @@ export const StyleguideHover: FC = () => {
                     'A photo zooms slightly inside its frame: blog articles, photos of a store, adverts. A product or a category image does not zoom, it shows the goods as they are.',
                     'An arrow that leads further (more articles, a sub-panel, back) moves a little in its direction. An arrow inside a button stays, the surface answers.',
                     'Secondary controls of a card, such as the arrows of the product gallery or the handle that reorders compared products, appear on hover and on keyboard focus, so a listing stays calm. Where nothing hovers, they stay visible or a gesture replaces them.',
+                    'A panel of the header opened by hover, the navigation menu or the cart, opens after the pointer rests on its trigger for 400 ms, closes as soon as the pointer leaves it and dims the page behind it. Its trigger keeps the hover look while the panel is open. A panel attached to an icon, the cart or the account menu, has a border and a shadow, the panel attached to the navigation has a shadow.',
                 ]}
             />
 
