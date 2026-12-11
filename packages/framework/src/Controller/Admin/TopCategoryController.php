@@ -48,7 +48,7 @@ class TopCategoryController extends AdminBaseController
 
             $this->topCategoryFacade->saveTopCategoriesForDomain($domainId, $categories);
 
-            $this->addSuccessFlash(t('Product settings on the main page successfully changed'));
+            $this->addSuccessFlash(t('Category settings on the main page successfully changed'));
         }
 
         return $this->render('@ShopsysAdministration/content/topCategory/list.html.twig', [

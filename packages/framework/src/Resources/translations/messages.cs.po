@@ -625,6 +625,9 @@ msgstr "Popis kategorie"
 msgid "Category name"
 msgstr "Název kategorie"
 
+msgid "Category settings on the main page successfully changed"
+msgstr "Nastavení kategorií na hlavní stránce bylo úspěšně změněno."
+
 msgid "Category with prefilled filters"
 msgstr "Kategorie s předvyplněnými filtry"
 
