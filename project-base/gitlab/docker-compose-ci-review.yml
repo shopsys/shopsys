@@ -48,7 +48,7 @@ services:
             PACKETERY_API_PASSWORD: ~
             PACKETERY_SENDER: ~
             VEVERKA_URL: ~
-            VEVERKA_API_TOKEN: ~
+            VEVERKA_API_WRITE_TOKEN: ~
             FORCE_ELASTIC_LIMITS: 1
             MESSENGER_TRANSPORT_VHOST: ${COMPOSE_PROJECT_NAME}
             FACEBOOK_CLIENT_ID: ~
@@ -81,7 +81,7 @@ services:
             PACKETERY_API_PASSWORD: ~
             PACKETERY_SENDER: ~
             VEVERKA_URL: ~
-            VEVERKA_API_TOKEN: ~
+            VEVERKA_API_WRITE_TOKEN: ~
             FORCE_ELASTIC_LIMITS: 1
             MESSENGER_TRANSPORT_VHOST: ${COMPOSE_PROJECT_NAME}
             FACEBOOK_CLIENT_ID: ~

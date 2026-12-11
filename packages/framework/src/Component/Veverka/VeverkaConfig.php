@@ -8,13 +8,13 @@ class VeverkaConfig
 {
     public function __construct(
         protected readonly string $url,
-        protected readonly string $apiToken,
+        protected readonly string $apiWriteToken,
     ) {
     }
 
-    public function isEnabled(): bool
+    public function isWritingEnabled(): bool
     {
-        return trim($this->url) !== '' && trim($this->apiToken) !== '';
+        return trim($this->url) !== '' && trim($this->apiWriteToken) !== '';
     }
 
     public function getUrl(): string
@@ -22,8 +22,8 @@ class VeverkaConfig
         return $this->url;
     }
 
-    public function getApiToken(): string
+    public function getApiWriteToken(): string
     {
-        return $this->apiToken;
+        return $this->apiWriteToken;
     }
 }

@@ -8,7 +8,7 @@ Shopsys Platform sends it the product searches and autocomplete queries of the s
 The integration is configured via ENV variables:
 
 - `VEVERKA_URL` (string) – the URL of Veverka without any path, e.g. `https://veverka.shopsys.cloud`
-- `VEVERKA_API_TOKEN` (string) – the API token of the project stage (environment) registered in Veverka, provided by Shopsys
+- `VEVERKA_API_WRITE_TOKEN` (string) – the write token of the project stage (environment) registered in Veverka, provided by Shopsys
 
 When either of them is empty, the integration is disabled: no events are collected and nothing is sent.
 This is the default state locally, in CI, and in projects without Veverka.
@@ -47,4 +47,4 @@ It is not stored in cookies or any other storage and it is not linked to the cus
 The rule deciding which searches create events is in `Shopsys\FrontendApiBundle\Model\Resolver\Products\Search\ProductSearchQuery::shouldCollectSearchEvent()`, the event itself is created in `collectSearchEvent()`.
 The communication with Veverka is in the `Shopsys\FrameworkBundle\Component\Veverka` namespace.
 
-To try the integration locally, set `VEVERKA_URL` and `VEVERKA_API_TOKEN` of a testing stage in your `app/.env.local`.
+To try the integration locally, set `VEVERKA_URL` and `VEVERKA_API_WRITE_TOKEN` of a testing stage in your `app/.env.local`.
