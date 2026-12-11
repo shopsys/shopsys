@@ -1,0 +1,24 @@
+mutation CartTotalPrices(
+    $cartUuid: Uuid,
+) {
+    GetCart(
+        input: {
+            cartUuid: $cartUuid
+        }) {
+        uuid
+        items {
+            uuid
+            quantity
+        }
+        totalPrice {
+            priceWithVat
+            priceWithoutVat
+            vatAmount
+        }
+        totalDiscountPrice {
+            priceWithVat
+            priceWithoutVat
+            vatAmount
+        }
+    }
+}

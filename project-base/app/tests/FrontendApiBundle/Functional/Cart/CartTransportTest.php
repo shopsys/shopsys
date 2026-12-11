@@ -123,19 +123,12 @@ class CartTransportTest extends GraphQlTestCase
         $referenceName = TransportDataFixture::TRANSPORT_PERSONAL;
         $transport = $this->getReference($referenceName, Transport::class);
         $this->addDemoTransportToDemoCart($referenceName);
-        $getCartMutation = 'mutation {
-          GetCart(input:{
-            cartUuid: "' . CartDataFixture::CART_UUID . '",
-          }) {
-            transport {uuid}
-          }
-        }';
-        $transportResponse = $this->getTransportResponse($getCartMutation);
+        $transportResponse = $this->getTransportResponse(__DIR__ . '/graphql/CartTransportAndPaymentMutation.graphql');
 
         self::assertEquals(['uuid' => $transport->getUuid()], $transportResponse);
 
         $this->removeTransportFromDemoCart();
-        $transportResponse = $this->getTransportResponse($getCartMutation);
+        $transportResponse = $this->getTransportResponse(__DIR__ . '/graphql/CartTransportAndPaymentMutation.graphql');
 
         self::assertNull($transportResponse);
     }
@@ -152,20 +145,7 @@ class CartTransportTest extends GraphQlTestCase
             'quantity' => 40,
         ]);
 
-        $getCartMutation = 'mutation {
-            GetCart(input: {
-                    cartUuid: "' . CartDataFixture::CART_UUID . '"
-                }
-            ) {
-                transport {
-                    name
-                    description
-                    instructions
-                }
-            }
-        }';
-
-        $transportResponse = $this->getTransportResponse($getCartMutation);
+        $transportResponse = $this->getTransportResponse(__DIR__ . '/graphql/GetCart.graphql');
 
         self::assertNull($transportResponse);
     }
@@ -175,15 +155,9 @@ class CartTransportTest extends GraphQlTestCase
         $this->addDemoTransportToDemoCart(TransportDataFixture::TRANSPORT_PERSONAL);
         $store = $this->getReferenceForDomain(StoreDataFixture::STORE_FIRST, $this->domain->getId(), Store::class);
         $pickupPlaceIdentifier = $store->getUuid();
-        $getCartMutation = 'mutation {
-            GetCart(input: {
-                    cartUuid: "' . CartDataFixture::CART_UUID . '"
-                }
-            ) {
-                selectedPickupPlaceIdentifier
-            }
-        }';
-        $response = $this->getResponseContentForQuery($getCartMutation);
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/CartTransportAndPaymentMutation.graphql', [
+            'cartUuid' => CartDataFixture::CART_UUID,
+        ]);
         $responseData = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         $this->assertSame($pickupPlaceIdentifier, $responseData['selectedPickupPlaceIdentifier']);
@@ -251,9 +225,11 @@ class CartTransportTest extends GraphQlTestCase
         $this->getResponseContentForQuery($removeTransportFromCartMutation);
     }
 
-    private function getTransportResponse(string $getCartWithTransportQuery): ?array
+    private function getTransportResponse(string $pathToGetCartMutationFile): ?array
     {
-        $response = $this->getResponseContentForQuery($getCartWithTransportQuery);
+        $response = $this->getResponseContentForGql($pathToGetCartMutationFile, [
+            'cartUuid' => CartDataFixture::CART_UUID,
+        ]);
 
         return $this->getResponseDataForGraphQlType($response, 'GetCart')['transport'];
     }

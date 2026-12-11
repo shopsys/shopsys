@@ -1,0 +1,11 @@
+mutation GetCartWithoutArguments {
+    GetCart {
+        uuid
+        items {
+            product {
+                uuid
+            }
+            quantity
+        }
+    }
+}
