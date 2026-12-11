@@ -493,6 +493,10 @@
     --color-table-head-bg: var(--color-background-more);
     --color-table-head-text: var(--color-text-less);
 
+    /* the blog panel on the homepage and the header of a blog category; the photo of the category under it takes its
+       hue, so the panel stays one tone whatever photo is uploaded */
+    --color-blog-background: var(--color-background-dark);
+
     --color-header-background: var(--color-background-brand);
     --color-header-foreground: var(--color-link-inverted-default);
     --color-header-hovered: var(--color-link-inverted-hovered);
