@@ -34,7 +34,7 @@ const hoverRoleRows = [
     {
         label: <StyleguideMatrixLabel hint="an icon with a label, no surface" name="Action without a surface" />,
         cells: [
-            'Only the color: a muted icon and label turn to the accent. Navigation among equal items (tabs, the footer menu) only darkens. The header and the footer use the colors of their theme.',
+            'Only the color: a muted icon and label turn to the accent. Navigation among equal items (tabs, the footer menu) darkens, a tab also shows a grey line where the current line would move. The header and the footer use the colors of their theme.',
             'compare, wishlist, ask a question, icons in the header, social links',
         ],
     },
