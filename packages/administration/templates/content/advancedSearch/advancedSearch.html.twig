@@ -1,5 +1,6 @@
 {% block advanced_search_form %}
     {{ form_start(advancedSearchForm) }}
+        {% include '@ShopsysAdministration/partial/_preserved_query_parameters.html.twig' %}
         <div>
             {% block advanced_search_rules_container %}
                 <div id="js-advanced-search-rules-container" data-rule-form-url="{{ ruleFormUrl|default(url('admin_advancedsearch_getruleform', {entityType: advancedSearchForm.vars.entity_type})) }}">
@@ -16,7 +17,7 @@
                             <button type="button" class="btn btn-sm btn-secondary" id="js-advanced-search-add-rule-button">
                                 {{ ux_icon('circle-plus') }} {{ 'Add requirement'|trans }}
                             </button>
-                            {% set routeParams = getRouteParams()|merge({ advancedSearch: true }) %}
+                            {% set routeParams = getRouteParams()|merge(preservedQueryParameters|default({}))|merge({ advancedSearch: true }) %}
                             <a href="{{ url(getRoute(), routeParams) }}" class="btn btn-sm">
                                 {{ ux_icon('circle-cross') }}
                                 {{ 'Reset filter'|trans }}
