@@ -1,4 +1,3 @@
-import { MailIcon } from 'components/Basic/Icon/MailIcon';
 import { PhoneIcon } from 'components/Basic/Icon/PhoneIcon';
 import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { twJoin } from 'tailwind-merge';
@@ -6,6 +5,7 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { removeSpaces } from 'utils/removeSpaces';
 import { twMergeCustom } from 'utils/twMerge';
 import { useContacts } from 'utils/useContacts';
+import { FooterHelpMailIcon } from './FooterHelpMailIcon';
 import {
     FOOTER_HELP_CLASS_NAMES,
     FOOTER_HELP_CONTACT_CLASS_NAME,
@@ -15,13 +15,21 @@ import {
     FOOTER_SECTION_TITLE_CLASS_NAME,
 } from './footerUtils';
 
-// the phone and the e-mail are the largest links of the footer; smaller on a phone, so they fit side by side
+// the phone and the e-mail are the largest links of the footer; smaller on a phone, so they fit side by side; each link
+// is stretched over its whole contact, so the icon and the subtitle answer the hover and the click too, while the link
+// is still read as the number or the address only
 const FOOTER_HELP_LINK_CLASS_NAME = twMergeCustom(
     getLinkClassName({ variant: 'navigation' }),
-    'font-action font-secondary text-base text-footer-foreground leading-6 hover:text-footer-foreground active:text-footer-foreground md:text-xl md:leading-7',
+    'font-action font-secondary text-base text-footer-foreground leading-6 after:absolute after:inset-0 hover:text-footer-foreground active:text-footer-foreground md:text-xl md:leading-7',
 );
 
 const FOOTER_HELP_ICON_CLASS_NAME = 'mt-0.5 size-5 shrink-0 text-footer-accent md:mt-1 md:size-5.5';
+
+// each icon answers the hover of its contact by its meaning: the phone rings, the envelope opens
+const FOOTER_HELP_PHONE_ICON_CLASS_NAME = twJoin(
+    FOOTER_HELP_ICON_CLASS_NAME,
+    'motion-safe:group-hover:animate-icon-shake',
+);
 
 /**
  * Where to get help, with the phone and the e-mail aligned to the columns below.
@@ -41,7 +49,7 @@ export const FooterHelp: FC = () => {
 
             <div className={FOOTER_HELP_CONTACTS_CLASS_NAME}>
                 <div className={twJoin(FOOTER_HELP_CONTACT_CLASS_NAME, FOOTER_HELP_CLASS_NAMES.phone)}>
-                    <PhoneIcon aria-hidden className={FOOTER_HELP_ICON_CLASS_NAME} />
+                    <PhoneIcon aria-hidden className={FOOTER_HELP_PHONE_ICON_CLASS_NAME} />
                     <div className="flex flex-col">
                         <a
                             className={twJoin(FOOTER_HELP_LINK_CLASS_NAME, 'whitespace-nowrap')}
@@ -54,7 +62,7 @@ export const FooterHelp: FC = () => {
                 </div>
 
                 <div className={twJoin(FOOTER_HELP_CONTACT_CLASS_NAME, 'min-w-0', FOOTER_HELP_CLASS_NAMES.email)}>
-                    <MailIcon aria-hidden className={FOOTER_HELP_ICON_CLASS_NAME} />
+                    <FooterHelpMailIcon className={FOOTER_HELP_ICON_CLASS_NAME} />
                     <div className="flex min-w-0 flex-col">
                         <a className={twJoin(FOOTER_HELP_LINK_CLASS_NAME, 'break-words')} href={`mailto:${email}`}>
                             {email}
