@@ -1,5 +1,6 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { CartInHeader } from 'components/Layout/Header/Cart/CartInHeader';
+import { HEADER_PANEL_OPEN_DELAY } from 'components/Layout/Header/headerUtils';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const { useCurrentCartMock } = vi.hoisted(() => ({
@@ -68,13 +69,18 @@ const filledCart = {
 
 const emptyCart = { items: [], totalItemsPrice: { priceWithVat: '0' } };
 
+// the wrapper and the mobile button share the name, the wrapper comes first
+const getCartWrapper = () => screen.getAllByRole('button', { name: /^Cart, \{\{ count \}\} items/ })[0];
+
 describe('CartInHeader', () => {
     beforeEach(() => {
+        vi.useFakeTimers();
         useCurrentCartMock.mockReturnValue({ cart: filledCart, isCartFetchingOrUnavailable: false });
     });
 
     afterEach(() => {
         cleanup();
+        vi.useRealTimers();
     });
 
     test('does not call the cart empty while it is loading', () => {
@@ -91,5 +97,48 @@ describe('CartInHeader', () => {
         render(<CartInHeader />);
 
         expect(screen.getByRole('link', { name: 'Empty cart. Go to cart page' })).toBeTruthy();
+    });
+
+    test('opens the popover at once by the keyboard', () => {
+        render(<CartInHeader />);
+
+        fireEvent.keyDown(getCartWrapper(), { key: 'Enter' });
+        act(() => {
+            vi.advanceTimersByTime(0);
+        });
+
+        expect(screen.getByTestId('cart-popover')).toBeTruthy();
+    });
+
+    test('opens the popover after the hover delay', () => {
+        render(<CartInHeader />);
+
+        fireEvent.mouseEnter(getCartWrapper());
+        act(() => {
+            vi.advanceTimersByTime(HEADER_PANEL_OPEN_DELAY - 1);
+        });
+
+        expect(screen.queryByTestId('cart-popover')).toBeNull();
+
+        act(() => {
+            vi.advanceTimersByTime(1);
+        });
+
+        expect(screen.getByTestId('cart-popover')).toBeTruthy();
+    });
+
+    test('moves the focus to the cart link when the last product is removed from the open popover', () => {
+        const { rerender } = render(<CartInHeader />);
+
+        fireEvent.keyDown(getCartWrapper(), { key: 'Enter' });
+        act(() => {
+            vi.advanceTimersByTime(0);
+        });
+
+        useCurrentCartMock.mockReturnValue({ cart: emptyCart, isCartFetchingOrUnavailable: false });
+        rerender(<CartInHeader />);
+
+        expect(document.activeElement).toBe(screen.getByRole('link', { name: 'Empty cart. Go to cart page' }));
+        expect(screen.queryByTestId('cart-popover')).toBeNull();
     });
 });

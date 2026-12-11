@@ -2,9 +2,10 @@ import { Drawer } from 'components/Basic/Drawer/Drawer';
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { CartIcon } from 'components/Basic/Icon/CartIcon';
 import { Overlay } from 'components/Basic/Overlay/Overlay';
+import { HEADER_PANEL_OPEN_DELAY } from 'components/Layout/Header/headerUtils';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
@@ -42,8 +43,11 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
     const { url } = useDomainConfig();
     const [cartUrl] = getInternationalizedStaticUrls(['/cart'], url);
 
+    const emptyCartRef = useRef<HTMLDivElement>(null);
     const [isActive, setIsActive] = useState(false);
-    const isActiveDelayed = useDebounce(isActive, isActive ? 200 : 0);
+    const [shouldOpenImmediately, setShouldOpenImmediately] = useState(false);
+    const popoverOpenDelay = isActive && !shouldOpenImmediately ? HEADER_PANEL_OPEN_DELAY : 0;
+    const isActiveDelayed = useDebounce(isActive, popoverOpenDelay);
     const isDesktop = useMediaMin('vl');
 
     const isCartEmpty = !cart?.items.length;
@@ -52,6 +56,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
         cart?.items.length && isPriceVisible(cart.totalItemsPrice.priceWithVat)
             ? formatPrice(cart.totalItemsPrice.priceWithVat, { explicitZero: true })
             : undefined;
+
     const getCartAccessibleLabel = () => {
         if (cart?.items.length) {
             return t('Cart, {{ count }} items, {{ price }}. Show cart popup', {
@@ -71,20 +76,50 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
     const cartAccessibleLabel = getCartAccessibleLabel();
 
     useEffect(() => {
-        // an empty cart has no popover, so the popover stays closed until the customer opens it again
-        if (isCartEmpty) {
-            setIsActive(false);
+        if (!isCartEmpty) {
+            return;
         }
+
+        // removing the last product closes the popover with the focused control, so the focus stays on the cart link
+        const hasLostFocusWithPopover = isActive && document.activeElement === document.body;
+        if (hasLostFocusWithPopover) {
+            emptyCartRef.current?.querySelector('a')?.focus({ preventScroll: true });
+        }
+
+        // an empty cart has no popover, so the popover stays closed until the customer opens it again
+        setIsActive(false);
     }, [isCartEmpty]);
 
     const handleOnKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+        // the keyboard asks for the popover on purpose, so it does not wait like a passing pointer
         if (e.key === 'Enter') {
+            setShouldOpenImmediately(true);
             setIsActive(true);
         }
 
         if (e.key === 'Escape') {
             setIsActive(false);
         }
+    };
+
+    const openOnHover = () => {
+        if (!isDesktop) {
+            return;
+        }
+
+        setShouldOpenImmediately(false);
+        setIsActive(true);
+    };
+
+    // a tap asks for the cart on purpose like the keyboard, so the first tap opens it at once instead of the cart page
+    const openOnTouch = (event: React.TouchEvent<HTMLDivElement>) => {
+        if (isActive) {
+            return;
+        }
+
+        event.preventDefault();
+        setShouldOpenImmediately(true);
+        setIsActive(true);
     };
 
     // only a cart with products opens, its tile keeps the hover look while open, also when the keyboard opened it
@@ -114,7 +149,11 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
     // an empty cart has nothing to preview, so it is only a link to the cart page, without the popover
     if (isCartEmpty) {
         return (
-            <div className={twMergeCustom('group relative vl:flex', className)} data-tid={TIDs.header_cart}>
+            <div
+                ref={emptyCartRef}
+                className={twMergeCustom('group relative vl:flex', className)}
+                data-tid={TIDs.header_cart}
+            >
                 {cartLink}
             </div>
         );
@@ -136,14 +175,9 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                 )}
                 onClick={() => !isDesktop && setIsActive(!isActive)}
                 onKeyDown={(e) => handleOnKeyDown(e)}
-                onMouseEnter={() => isDesktop && setIsActive(true)}
+                onMouseEnter={openOnHover}
                 onMouseLeave={() => isDesktop && setIsActive(false)}
-                onTouchEnd={(e) => {
-                    if (!isActive) {
-                        e.preventDefault();
-                        setIsActive(!isActive);
-                    }
-                }}
+                onTouchEnd={openOnTouch}
             >
                 {cartLink}
 

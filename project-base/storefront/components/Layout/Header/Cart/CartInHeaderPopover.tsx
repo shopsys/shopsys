@@ -14,7 +14,8 @@ export const CartInHeaderPopover: FC<CartInHeaderPopoverProps> = ({ children, is
                 <AnimateAppearDiv
                     className={twMergeCustom(
                         'pointer-events-auto absolute top-14 -right-3.75 z-cart vl:block hidden w-137 p-5',
-                        'right-0 h-auto min-w-78 origin-top-right rounded-card bg-background-default',
+                        // a panel attached to an icon has its own edge, so it stays apart from a white header and a white page
+                        'right-0 h-auto min-w-78 origin-top-right rounded-card border border-border-less bg-background-default shadow-xl',
                         'before:absolute before:-top-5 before:left-0 before:h-5 before:w-full',
                     )}
                     data-tid={TIDs.header_cart_popover}
