@@ -6,6 +6,9 @@
             data-textarea-id="{{ form.vars.id }}"
             data-template-url="{{ constant('Shopsys\\FrameworkBundle\\Form\\GrapesJsType::GRAPESJS_TEMPLATE_PATH') }}"
             data-elfinder-url="{{ url('elfinder', {instance: 'grapesJs'}) }}"
+            {% if form.vars.allow_products %}
+                data-product-picker-url="{{ url('admin_productpicker_pickbycatnum', { jsInstanceId: '__js_instance_id__' }) }}"
+            {% endif %}
             data-allow-products="{{ form.vars.allow_products ? 'true':'false' }}"
     >
         {{ ux_icon('pencil') }}

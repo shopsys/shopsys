@@ -8,7 +8,7 @@ import { cs } from './locales/cs.js';
 import { en } from './locales/en.js';
 
 export default class GrapesWebEditor {
-    static openGrapesEditor(_event, frontendUrl, textareaId, elfinderUrl, allowProducts) {
+    static openGrapesEditor(event, frontendUrl, textareaId, elfinderUrl, allowProducts) {
         GrapesWebEditor.setupBodyForGrapesJsEditor();
 
         const templateDocument = new DOMParser().parseFromString(
@@ -75,6 +75,9 @@ export default class GrapesWebEditor {
                 },
             },
             pluginsOpts: {
+                products: {
+                    pickerUrl: $(event.currentTarget).data('product-picker-url'),
+                },
                 [ckeditorPlugin]: {
                     ckeditor: '',
                     options: {
