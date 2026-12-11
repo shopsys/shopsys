@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Shopsys\AdministrationBundle\Controller;
 
+use Doctrine\ORM\QueryBuilder;
 use Override;
+use Psr\Clock\ClockInterface;
 use Shopsys\AdministrationBundle\Component\Action\AbstractAction;
 use Shopsys\AdministrationBundle\Component\Action\RowAction;
 use Shopsys\AdministrationBundle\Component\Attributes\CrudController;
@@ -26,6 +28,11 @@ use Shopsys\FrameworkBundle\Model\Slider\SliderItem;
 #[ForRole(AdminRoleConstant::ROLE_SLIDER_ITEM)]
 class SliderController extends AbstractCrudController
 {
+    public function __construct(
+        protected readonly ClockInterface $clock,
+    ) {
+    }
+
     #[Override]
     public function configure(CrudConfig $config): void
     {
@@ -48,6 +55,14 @@ class SliderController extends AbstractCrudController
     }
 
     #[Override]
+    protected function configureQuery(QueryBuilder $queryBuilder): void
+    {
+        $queryBuilder
+            ->addSelect('CASE WHEN (o.hidden = FALSE AND (o.datetimeVisibleFrom IS NULL OR o.datetimeVisibleFrom <= :now) AND (o.datetimeVisibleTo IS NULL OR o.datetimeVisibleTo >= :now)) THEN TRUE ELSE FALSE END AS active')
+            ->setParameter('now', $this->clock->now()->format('Y-m-d 00:00:00'));
+    }
+
+    #[Override]
     protected function configureDatagrid(Datagrid $datagrid): void
     {
         $datagrid
@@ -57,6 +72,11 @@ class SliderController extends AbstractCrudController
             ])
             ->add('link', [
                 'label' => t('Link'),
+            ])
+            ->add('active', [
+                'label' => t('Active'),
+                'virtual' => true,
+                'property' => 'active',
             ]);
 
         $datagrid->enableDragAndDrop('position');
