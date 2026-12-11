@@ -218,6 +218,8 @@ class HreflangLinksFacade
 
         if ($pageSlug !== SeoPage::SEO_PAGE_HOMEPAGE_SLUG) {
             $href .= $pageSlug;
+        } elseif ($absoluteUrl && $domainConfig->getPostfix() !== null) {
+            $href = rtrim($href, '/');
         }
 
         return new HreflangLink(
