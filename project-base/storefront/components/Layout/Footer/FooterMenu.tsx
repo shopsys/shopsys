@@ -66,7 +66,7 @@ const FooterMenuAccordion: FC<FooterMenuAccordionProps> = ({ title, articles }) 
 
                 <ArrowIcon
                     className={twMergeCustom(
-                        'size-6 rotate-0 text-footer-icon transition-all',
+                        'size-6 rotate-0 text-footer-icon transition-transform',
                         isExpanded && 'rotate-180',
                     )}
                 />

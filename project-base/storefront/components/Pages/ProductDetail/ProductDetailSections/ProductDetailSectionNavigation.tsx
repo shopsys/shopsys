@@ -119,12 +119,32 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
         buttonRefs.current.delete(sectionId);
     };
 
+    const renderSectionTab = (section: SectionButton) => {
+        const isActive = currentSection === section.id;
+
+        return (
+            <button
+                key={section.id}
+                aria-current={isActive ? 'location' : undefined}
+                type="button"
+                className={twMergeCustom(
+                    getSortingTabClassName({ isActive }),
+                    'min-h-12 vl:min-h-14 shrink-0 whitespace-nowrap text-md',
+                )}
+                ref={setSectionButtonRef(section.id)}
+                onClick={() => onSectionClick(section.id)}
+            >
+                {section.label}
+            </button>
+        );
+    };
+
     return (
         <>
             <div aria-hidden="true" className="h-0" ref={sentinelRef} />
             <div
                 className={twMergeCustom(
-                    'sticky top-(--sticky-navigation-offset,0px) z-menu bg-background-default transition-[top,box-shadow] duration-200',
+                    'sticky top-(--sticky-navigation-offset,0px) z-menu bg-background-default transition-shadow duration-200',
                     isNavigationSticky && 'shadow-md',
                     !isSectionNavigationVisible && 'h-0',
                 )}
@@ -159,25 +179,7 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                                             ref={scrollContainerRef}
                                             className="hide-scrollbar relative flex gap-6 overflow-x-auto"
                                         >
-                                            {sections.map((section) => {
-                                                const isActive = currentSection === section.id;
-
-                                                return (
-                                                    <button
-                                                        key={section.id}
-                                                        aria-current={isActive ? 'location' : undefined}
-                                                        type="button"
-                                                        className={twMergeCustom(
-                                                            getSortingTabClassName({ isActive }),
-                                                            'min-h-12 vl:min-h-14 shrink-0 whitespace-nowrap text-md',
-                                                        )}
-                                                        ref={setSectionButtonRef(section.id)}
-                                                        onClick={() => onSectionClick(section.id)}
-                                                    >
-                                                        {section.label}
-                                                    </button>
-                                                );
-                                            })}
+                                            {sections.map(renderSectionTab)}
 
                                             <TabIndicator
                                                 activeKey={currentSection}
