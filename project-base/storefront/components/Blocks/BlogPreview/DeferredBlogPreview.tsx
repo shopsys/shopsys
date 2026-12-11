@@ -27,8 +27,8 @@ export const DeferredBlogPreview: FC = () => {
     }
 
     const bgImageTwClass = twJoin(
-        'relative bg-background-brand bg-center bg-cover py-16',
-        "after:absolute after:inset-0 after:block after:bg-background-brand/80 after:content-['']",
+        'relative bg-blog-background bg-center bg-cover py-16 bg-blend-luminosity',
+        "after:absolute after:inset-0 after:block after:bg-blog-background/75 after:content-['']",
     );
 
     return (
