@@ -67,7 +67,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
             data-tid={TIDs.blocks_product_list_listeditem_ + product.catalogNumber}
             ref={forwardedRef}
             className={twMergeCustom(
-                'group relative flex select-text flex-col rounded-product-card border border-background-more bg-background-more p-2.5 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)] sm:p-5',
+                'group relative flex select-text flex-col rounded-product-card border border-background-more bg-background-more p-2.5 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out pointer-fine:hover:shadow-card-hovered sm:p-5',
                 'hover:border-border-less hover:bg-background-default',
                 highlightBadgeText && 'bg-background-accent/20 hover:border-border-active',
                 className,

@@ -73,7 +73,7 @@ export const BlogPreviewMain: FC<MainProps> = ({ articles, isPlaceholder = false
                         </div>
 
                         <h3 className="h4 text-text-inverted">
-                            <span className="-mx-1 rounded-detail box-decoration-clone px-1 group-focus-visible:bg-focus-background group-focus-visible:text-text-default!">
+                            <span className="-mx-1 rounded-detail box-decoration-clone px-1 group-hover:underline group-focus-visible:bg-focus-background group-focus-visible:text-text-default!">
                                 {article.name}
                             </span>
                         </h3>

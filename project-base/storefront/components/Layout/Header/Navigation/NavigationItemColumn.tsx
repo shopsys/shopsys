@@ -35,6 +35,7 @@ export const NavigationItemColumn: FC<NavigationItemColumnProps> = ({
                     return (
                         <li
                             key={columnCategory.uuid}
+                            // a link group: the column gets a background, so the customer sees which category the pointer is in
                             className="group/main-category min-w-0 rounded-control p-2 transition-colors hover:bg-background-more"
                             style={{
                                 gridColumn: columnCategories.columnNumber,

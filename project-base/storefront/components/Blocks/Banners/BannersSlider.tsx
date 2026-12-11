@@ -158,7 +158,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
         >
             <div
                 {...handlers}
-                className="overflow-clip rounded-surface vl:hover:shadow-lg vl:motion-safe:transition-shadow vl:motion-safe:duration-300"
+                className="overflow-clip rounded-surface transition-shadow duration-300 ease-out pointer-fine:hover:shadow-card-hovered motion-reduce:transition-none"
             >
                 <div
                     ref={trackRef}
