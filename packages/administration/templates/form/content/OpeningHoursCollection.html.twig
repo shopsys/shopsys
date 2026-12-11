@@ -13,7 +13,7 @@
 
     {% for openingHours in form %}
         <div class="row py-3{{ not loop.last ? ' border-bottom' }}">
-            <div class="col-3">
+            <div class="col-12 col-sm-3">
                 <strong>{{ dayNamesIndexedByDayNumber[openingHours.vars.value.dayOfWeek] }}</strong>
             </div>
 
@@ -21,14 +21,14 @@
                 {% embed '@ShopsysAdministration/partial/_interactive_collection.html.twig' with { form: openingHours.openingHoursRanges } %}
                     {% block collection_entry %}
                         <div class="row g-2 align-items-center">
-                            <div class="col">
+                            <div class="col-12 col-sm">
                                 {{ form_widget(entry.openingTime) }}
                                 {{ form_errors(entry.openingTime) }}
                             </div>
 
-                            <div class="col-auto">—</div>
+                            <div class="col-auto d-none d-sm-block">—</div>
 
-                            <div class="col">
+                            <div class="col-12 col-sm">
                                 {{ form_widget(entry.closingTime) }}
                                 {{ form_errors(entry.closingTime) }}
                             </div>
