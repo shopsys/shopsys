@@ -35,6 +35,7 @@ pnpm run compile-tailwind-for-admin
 ```
 
 The first command rewrites only the palette lines in the `@theme` block of `theme.css` and keeps everything else, including overrides of palette variables in other selectors such as `[data-header-theme='light']`. Check the contrast of texts and buttons on the new colors, e.g. on the `/styleguide` page.
+After you change `primary`, also set `PRIMARY_BUTTON_FILL` in `storefront/utils/colors/colors.ts` to the new `--color-primary-500`. Banners use it to pick a button that does not blend into the banner color.
 
 ## Working with classNames
 
