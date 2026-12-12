@@ -83,7 +83,7 @@ class SettingValueDataFixture extends AbstractReferenceFixture implements Depend
                 $this->setting->setForDomain(Setting::PRODUCT_REVIEW_MINIMAL_AVERAGE_RATING_FOR_LISTING, 3.0, $domainId);
             }
 
-            if ($domainId === Domain::FIRST_DOMAIN_ID) {
+            if (in_array($domainId, [Domain::FIRST_DOMAIN_ID, Domain::SECOND_DOMAIN_ID], true)) {
                 $this->storefrontMcpSettingFacade->setEnabled(true, $domainId);
             }
 
