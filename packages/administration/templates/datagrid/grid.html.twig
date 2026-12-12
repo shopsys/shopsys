@@ -262,7 +262,11 @@
 
             <span class="text-nowrap">
                 {{ entityName|default('records'|trans)|trim }}:
-                {{ grid.paginationResults.fromItem }} - {{ grid.paginationResults.toItem }} {{ 'from'|trans }} {{ grid.totalCount }}
+                {{ '%from% - %to% of %total%'|trans({
+                    '%from%': grid.paginationResults.fromItem,
+                    '%to%': grid.paginationResults.toItem,
+                    '%total%': grid.totalCount,
+                }) }}
             </span>
         </div>
     </div>

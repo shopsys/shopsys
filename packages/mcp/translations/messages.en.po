@@ -7,6 +7,9 @@ msgstr ""
 msgid "%count% changed field|%count% changed fields"
 msgstr ""
 
+msgid "%from% - %to% of %total%"
+msgstr ""
+
 msgid "1 day"
 msgstr ""
 
@@ -263,9 +266,6 @@ msgid "View Codex CLI instructions"
 msgstr ""
 
 msgid "You can generate a new token manually or connect an MCP client using the instructions below."
-msgstr ""
-
-msgid "from"
 msgstr ""
 
 msgid "tokens"

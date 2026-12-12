@@ -28,6 +28,9 @@ msgstr "%defaultCurrency% za 1 jednotku"
 msgid "%entityName% (%entityIdentifier%)"
 msgstr "%entityName% (%entityIdentifier%)"
 
+msgid "%from% - %to% of %total%"
+msgstr "%from% - %to% z %total%"
+
 msgid "%rating% out of 5 stars"
 msgstr "%rating% z 5 hvězdiček"
 
@@ -2636,7 +2639,7 @@ msgid "VAT rate (%)"
 msgstr "Výše DPH (%)"
 
 msgid "VAT rates"
-msgstr "sazby DPH"
+msgstr "sazeb DPH"
 
 msgid "Valid from"
 msgstr "Platnost od"
@@ -2777,16 +2780,16 @@ msgid "brands"
 msgstr "značek"
 
 msgid "complaint statuses"
-msgstr "stavy reklamací"
+msgstr "stavů reklamací"
 
 msgid "complaints"
-msgstr "reklamace"
+msgstr "reklamací"
 
 msgid "countries"
-msgstr "státy"
+msgstr "států"
 
 msgid "currencies"
-msgstr "měny"
+msgstr "měn"
 
 msgid "customers"
 msgstr "zákazníků"
@@ -2804,13 +2807,10 @@ msgid "empty"
 msgstr "prázdné"
 
 msgid "files"
-msgstr "soubory"
+msgstr "souborů"
 
 msgid "flags"
 msgstr "příznaků"
-
-msgid "from"
-msgstr "z"
 
 msgid "from IP"
 msgstr "z IP"
@@ -2819,10 +2819,10 @@ msgid "g"
 msgstr "g"
 
 msgid "gift plans"
-msgstr "dárkové plány"
+msgstr "dárkových plánů"
 
 msgid "inquiries"
-msgstr "poptávky"
+msgstr "poptávek"
 
 msgid "or"
 msgstr "nebo"
@@ -2834,25 +2834,28 @@ msgid "orders"
 msgstr "objednávek"
 
 msgid "parameter values"
-msgstr "hodnoty parametru"
+msgstr "hodnot parametru"
 
 msgid "parameters"
-msgstr "parametry"
+msgstr "parametrů"
 
 msgid "products"
-msgstr "zboží"
+msgstr "produktů"
 
 msgid "promo codes"
-msgstr "slevové kupóny"
+msgstr "slevových kupónů"
 
 msgid "ready category seo mixes"
-msgstr "SEO kombinace kategorií"
+msgstr "SEO kombinací kategorií"
 
 msgid "records"
 msgstr "záznamů"
 
+msgid "seo pages"
+msgstr "SEO stránek"
+
 msgid "subscribers"
-msgstr "odběratelé newsletteru"
+msgstr "odběratelů newsletteru"
 
 msgid "today"
 msgstr "dnes"
@@ -2861,7 +2864,7 @@ msgid "type&nbsp;%key%&nbsp;to search"
 msgstr "stiskněte&nbsp;%key%&nbsp;pro hledání"
 
 msgid "units"
-msgstr "jednotky"
+msgstr "jednotek"
 
 msgid "unregistered customer"
 msgstr "neregistrovaný zákazník"
@@ -2869,8 +2872,11 @@ msgstr "neregistrovaný zákazník"
 msgid "use %keyTab% or %keyShiftTab%"
 msgstr "použijte %keyTab% nebo %keyShiftTab%"
 
+msgid "warehouses"
+msgstr "skladů"
+
 msgid "watchdogs"
-msgstr "hlídací psi"
+msgstr "hlídacích psů"
 
 msgid "with VAT"
 msgstr "s DPH"

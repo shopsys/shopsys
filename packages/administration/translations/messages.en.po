@@ -28,6 +28,9 @@ msgstr ""
 msgid "%entityName% (%entityIdentifier%)"
 msgstr ""
 
+msgid "%from% - %to% of %total%"
+msgstr ""
+
 msgid "%rating% out of 5 stars"
 msgstr ""
 
@@ -2809,9 +2812,6 @@ msgstr ""
 msgid "flags"
 msgstr ""
 
-msgid "from"
-msgstr ""
-
 msgid "from IP"
 msgstr ""
 
@@ -2851,6 +2851,9 @@ msgstr ""
 msgid "records"
 msgstr ""
 
+msgid "seo pages"
+msgstr ""
+
 msgid "subscribers"
 msgstr ""
 
@@ -2867,6 +2870,9 @@ msgid "unregistered customer"
 msgstr ""
 
 msgid "use %keyTab% or %keyShiftTab%"
+msgstr ""
+
+msgid "warehouses"
 msgstr ""
 
 msgid "watchdogs"
