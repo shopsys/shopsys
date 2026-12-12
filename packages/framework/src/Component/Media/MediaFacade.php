@@ -44,13 +44,7 @@ class MediaFacade
                 continue;
             }
 
-            $items[] = new MediaItem(
-                $name,
-                $attributes->path(),
-                $attributes->isDir(),
-                $attributes instanceof FileAttributes ? $attributes->fileSize() : null,
-                $attributes->lastModified(),
-            );
+            $items[] = $this->createMediaItem($name, $attributes);
         }
 
         usort($items, static function (MediaItem $first, MediaItem $second): int {
@@ -196,6 +190,17 @@ class MediaFacade
         }
 
         return $this->filesystem->readStream($path);
+    }
+
+    protected function createMediaItem(string $name, StorageAttributes $attributes): MediaItem
+    {
+        return new MediaItem(
+            $name,
+            $attributes->path(),
+            $attributes->isDir(),
+            $attributes instanceof FileAttributes ? $attributes->fileSize() : null,
+            $attributes->lastModified(),
+        );
     }
 
     protected function normalizePath(string $path): string
