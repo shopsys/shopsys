@@ -74,6 +74,17 @@ The context starts with a lowercase letter and contains only lowercase letters, 
 When you add a language that distinguishes forms the existing messages do not, split the affected messages in the code with a context and translate them in the new language only.
 The other languages keep working thanks to the fallback.
 
+In the `*.po` files, `php phing translations-dump` writes the context as a gettext `msgctxt` and lists the files that use the message as `#:` references, so translation tools like Poedit show both to the translator:
+
+```po
+#: templates/content/advancedSearch/advancedSearch.html.twig
+msgctxt "verb"
+msgid "Search"
+msgstr "Vyhledat"
+```
+
+Files with the context inside `msgid` (`msgid "Search [verb]"`) still load the same way.
+
 Translations also break when the code composes them from pieces, so:
 
 - never compose a sentence from separately translated fragments, use one message with placeholders, e.g. `'%from% - %to% of %total%'|trans(…)` instead of `{{ from }} - {{ to }} {{ 'from'|trans }} {{ total }}`
