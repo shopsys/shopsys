@@ -58,8 +58,27 @@ $translator->trans(
 
 This results in message ID `Thanks to %name%` that can be translated even with different word order, for example, `%name%, danke!`.
 
-From time to time we use word classes in message ID, for example, `order [noun]`, `order [verb]` that are both translated as `order`.
-We do this because in Czech, the noun is translated as _"objednávka"_ and the verb is translated as _"objednat"_.
+### Context in message ID
+
+The same English word can need different translations, e.g. `Order` is _"Objednávka"_ as a noun and _"Objednat"_ as a verb in Czech, and `Approved` is _"Schválená"_ for a review but _"Schválený"_ for an article.
+In such cases, add a context in square brackets at the end of the message ID, e.g. `Order [verb]` or `Approved [review]`.
+The context starts with a lowercase letter and contains only lowercase letters, digits, spaces and dashes, separated from the text by one space.
+
+- name the usage or the owner in the context, not the language rule, e.g. `Expired [gift voucher]`, not `Expired [feminine]`
+- always add the owner to status and state labels, because their form depends on the noun they describe
+- you do not have to translate the message with context into every language;
+  when a locale has no translation for `Approved [review]`, the translator uses the translation of `Approved` in the same locale, and English shows the text without the context
+- when you split an existing message and the message without context stays in use, add translations of the new messages only for the languages where they differ;
+  when no use of it remains, translate the new messages in every language
+
+When you add a language that distinguishes forms the existing messages do not, split the affected messages in the code with a context and translate them in the new language only.
+The other languages keep working thanks to the fallback.
+
+Translations also break when the code composes them from pieces, so:
+
+- never compose a sentence from separately translated fragments, use one message with placeholders
+- never pass a translated word into a placeholder of another message, e.g. `%status%`, the word cannot be declined to fit the sentence
+- use plural forms for counts instead of putting a number next to a translated noun
 
 ## Translatable texts
 
