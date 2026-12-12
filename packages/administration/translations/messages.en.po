@@ -10,7 +10,7 @@ msgstr ""
 msgid "%categoryName% - Filters"
 msgstr ""
 
-msgid "%count% entries"
+msgid "%count% entry|%count% entries"
 msgstr ""
 
 msgid "%count% item from CSV file was imported successfully.|%count% items from CSV file were imported successfully."
@@ -610,6 +610,9 @@ msgstr ""
 msgid "Created [inquiry]"
 msgstr ""
 
+msgid "Created [log action]"
+msgstr ""
+
 msgid "Created [order]"
 msgstr ""
 
@@ -683,6 +686,9 @@ msgid "Delete and set"
 msgstr ""
 
 msgid "Delete file"
+msgstr ""
+
+msgid "Deleted [log action]"
 msgstr ""
 
 msgid "Delivered"
@@ -2591,6 +2597,9 @@ msgid "Unused friendly URL list"
 msgstr ""
 
 msgid "Unused friendly URLs"
+msgstr ""
+
+msgid "Updated [log action]"
 msgstr ""
 
 msgid "Upload files"

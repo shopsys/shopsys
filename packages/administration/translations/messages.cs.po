@@ -10,8 +10,8 @@ msgstr "%categoryName% - Kombinace"
 msgid "%categoryName% - Filters"
 msgstr "%categoryName% - Filtry"
 
-msgid "%count% entries"
-msgstr "%count% záznamů"
+msgid "%count% entry|%count% entries"
+msgstr "%count% záznam|%count% záznamy|%count% záznamů"
 
 msgid "%count% item from CSV file was imported successfully.|%count% items from CSV file were imported successfully."
 msgstr "%count% položka z CSV souboru byla úspěšně importována.|%count% položky z CSV souboru byly úspěšně importovány.|%count% položek z CSV souboru bylo úspěšně importováno."
@@ -610,6 +610,9 @@ msgstr "Vytvořit variantu"
 msgid "Created [inquiry]"
 msgstr "Vytvořena"
 
+msgid "Created [log action]"
+msgstr "Vytvořeno"
+
 msgid "Created [order]"
 msgstr "Vytvořena"
 
@@ -684,6 +687,9 @@ msgstr "Smazat a nastavit"
 
 msgid "Delete file"
 msgstr "Smazat soubor"
+
+msgid "Deleted [log action]"
+msgstr "Smazáno"
 
 msgid "Delivered"
 msgstr "Doručeno"
@@ -2592,6 +2598,9 @@ msgstr "Seznam nepoužívaných hezkých URL"
 
 msgid "Unused friendly URLs"
 msgstr "Nepoužívané hezké URL"
+
+msgid "Updated [log action]"
+msgstr "Upraveno"
 
 msgid "Upload files"
 msgstr "Nahrát soubory"
