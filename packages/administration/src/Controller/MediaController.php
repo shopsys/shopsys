@@ -199,29 +199,26 @@ class MediaController extends AdminBaseController
      */
     protected function createItemData(MediaItem $mediaItem): array
     {
-        if ($mediaItem->isDirectory) {
-            return [
-                'name' => $mediaItem->name,
-                'path' => $mediaItem->path,
-                'isDirectory' => true,
-                'size' => $mediaItem->size,
-                'lastModified' => $mediaItem->lastModified,
-                'url' => null,
-                'thumbnailUrl' => null,
-                'iconType' => null,
-            ];
-        }
-
-        return [
+        $itemData = [
             'name' => $mediaItem->name,
             'path' => $mediaItem->path,
-            'isDirectory' => false,
+            'isDirectory' => $mediaItem->isDirectory,
             'size' => $mediaItem->size,
             'lastModified' => $mediaItem->lastModified,
-            'url' => $this->mediaUrlProvider->getUrl($mediaItem->path),
-            'thumbnailUrl' => $this->mediaUrlProvider->getThumbnailUrl($mediaItem->path),
-            'iconType' => $this->fileThumbnailExtension->getIconTypeByFilename($mediaItem->name),
+            'url' => null,
+            'thumbnailUrl' => null,
+            'iconType' => null,
         ];
+
+        if ($mediaItem->isDirectory) {
+            return $itemData;
+        }
+
+        $itemData['url'] = $this->mediaUrlProvider->getUrl($mediaItem->path);
+        $itemData['thumbnailUrl'] = $this->mediaUrlProvider->getThumbnailUrl($mediaItem->path);
+        $itemData['iconType'] = $this->fileThumbnailExtension->getIconTypeByFilename($mediaItem->name);
+
+        return $itemData;
     }
 
     protected function getConflictResolution(Request $request): string
