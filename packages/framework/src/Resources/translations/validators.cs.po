@@ -68,7 +68,7 @@ msgid "Company name cannot be longer than {{ limit }} characters"
 msgstr "Název firmy nesmí být delší než {{ limit }} znaků"
 
 msgid "Country code cannot be longer than {{ limit }} characters"
-msgstr "Kód země nesmí být delší než {{ limit }} znaků"
+msgstr "Kód země nesmí být delší než {{ limit }} znak|Kód země nesmí být delší než {{ limit }} znaky|Kód země nesmí být delší než {{ limit }} znaků"
 
 msgid "Country code with this code already exists"
 msgstr "Takový kód země již existuje"

@@ -1634,7 +1634,7 @@ msgid "Online shopping"
 msgstr "Nakupovanie online"
 
 msgid "Open"
-msgstr "Otvoriť"
+msgstr "Otvorená"
 
 msgid "Optical"
 msgstr "Optická"

@@ -941,7 +941,7 @@ msgid "Customer user role group <strong><a href=\"{{ url }}\">{{ name }}</a></st
 msgstr "Skupina práv <strong><a href=\"{{ url }}\">{{ name }}</a></strong> byla upravena"
 
 msgid "Customer user role group <strong>{{ name }}</strong> deleted."
-msgstr "Skupina práv <strong>{{ name }</strong> byla smazána"
+msgstr "Skupina práv <strong>{{ name }}</strong> byla smazána."
 
 msgid "Customer user role groups"
 msgstr "Skupina práv"
@@ -1493,7 +1493,7 @@ msgid "Email template <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modi
 msgstr "Byla upravena e-mailová šablona <strong><a href=\"{{ url }}\">{{ name }}</a></strong>"
 
 msgid "Email templates"
-msgstr "Šablony e-mailů"
+msgstr "E-mailové šablony"
 
 msgid "Email whitelist is enabled on some domains. Only emails matching the whitelist will be sent."
 msgstr "Whitelist e-mailových adres je povolený na některých doménách. Budou odeslány pouze odpovídající e-maily."
@@ -2528,7 +2528,7 @@ msgid "Parameter type"
 msgstr "Typ parametru"
 
 msgid "Parameter value"
-msgstr "Hodnota parameteru"
+msgstr "Hodnota parametru"
 
 msgid "Parameter value <strong><a href=\"{{ url }}\">{{ parameterValue.text }}</a></strong> modified."
 msgstr "Hodnota parametru <strong><a href=\"{{ url }}\">{{ parameterValue.text }}</a></strong> je úspěšně upravena."
@@ -2711,7 +2711,7 @@ msgid "Please check following information:"
 msgstr "Prosím překontrolujte následující informace:"
 
 msgid "Please check the correctness of all data filled."
-msgstr "Prosím zkontrolujte si správnost vyplnění všech údajů."
+msgstr "Prosím zkontrolujte správnost všech vyplněných údajů."
 
 msgid "Please enter phone prefix"
 msgstr "Zadejte prosím telefonní předvolbu"
@@ -3002,7 +3002,7 @@ msgid "Replace file"
 msgstr "Nahradit soubor"
 
 msgid "Requested at"
-msgstr "Požadováno dne"
+msgstr "Vyžádáno dne"
 
 msgid "Required when the photo is rejected."
 msgstr "Povinné při zamítnutí fotografie."

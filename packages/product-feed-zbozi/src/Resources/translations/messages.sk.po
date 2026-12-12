@@ -11,7 +11,7 @@ msgid "Maximum price per click in offers"
 msgstr "Maximálna cena za klik v ponukách"
 
 msgid "Offer in feed"
-msgstr "Ponuka vo feede"
+msgstr "Ponúkať vo feede"
 
 msgid "Zbozi category"
 msgstr "Kategória Zbozi"

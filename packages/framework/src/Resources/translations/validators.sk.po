@@ -44,7 +44,7 @@ msgid "Bank account number can contain only letters, numbers, slashes and dashes
 msgstr "Číslo bankového účtu môže obsahovať len písmená, čísla, lomítka a pomĺčky"
 
 msgid "Bank account number cannot be longer than {{ limit }} characters"
-msgstr "Číslo bankového účtu nemôže byť dlþhšie ako {{ limit }} znakov"
+msgstr "Číslo bankového účtu nemôže byť dlhšie ako {{ limit }} znakov"
 
 msgid "Billing address company number {{ company_number }} already exists for domain {{ domain_id }}."
 msgstr "Fakturačné číslo spoločnosti {{ company_number }} už existuje pre doménu {{ domain_id }}."
@@ -53,22 +53,22 @@ msgid "Canonical URL must be an absolute https:// URL"
 msgstr "Canonical URL musí byť absolútna adresa začínajúca https://"
 
 msgid "Catalog number cannot be longer than {{ limit }} characters"
-msgstr "Katalógové číslo nemôže byť dlþhšie ako {{ limit }} znakov"
+msgstr "Katalógové číslo nemôže byť dlhšie ako {{ limit }} znakov"
 
 msgid "Choose image"
 msgstr "Vyberte obrázok"
 
 msgid "City name cannot be longer than {{ limit }} characters"
-msgstr "Názov mesta nemôže byť dlþhší ako {{ limit }} znakov"
+msgstr "Názov mesta nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Color must be a valid hexadecimal code (e.g., #3333ff)"
 msgstr "Farba musí byť platný hexadecimálny kód (napr. #3333ff)"
 
 msgid "Company name cannot be longer than {{ limit }} characters"
-msgstr "Názov spoločnosti nemôže byť dlþhší ako {{ limit }} znakov"
+msgstr "Názov spoločnosti nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Country code cannot be longer than {{ limit }} characters"
-msgstr "Kód krajiny nemôže byť dlhší ako {{ limit }} znakov"
+msgstr "Kód krajiny nemôže byť dlhší ako {{ limit }} znak|Kód krajiny nemôže byť dlhší ako {{ limit }} znaky|Kód krajiny nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Country code with this code already exists"
 msgstr "Krajina s týmto kódom už existuje"
@@ -86,7 +86,7 @@ msgid "EAN cannot be longer than {{ limit }} characters"
 msgstr "EAN nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Email cannot be longer than {{ limit }} characters"
-msgstr "E-mail nemôže byť dlþhší ako {{ limit }} znakov"
+msgstr "E-mail nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Email subject cannot be longer than {{ limit }} characters"
 msgstr "Predmet e-mailu nemôže byť dlhší ako {{ limit }} znakov"

@@ -308,7 +308,7 @@ msgid "Apply to selected products"
 msgstr "Použiť na vybrané produkty"
 
 msgid "Approved"
-msgstr "Schváleno"
+msgstr "Schválená"
 
 msgid "Approved with zero amount"
 msgstr "Schválené s nulovou sumou"
@@ -479,16 +479,16 @@ msgid "Bestselling products"
 msgstr "Najpredávanejšie produkty"
 
 msgid "Billing address"
-msgstr "Fúktúračná adresa"
+msgstr "Fakturačná adresa"
 
 msgid "Billing address <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
-msgstr "Fúktúračná adresa <strong><a href=\"{{ url }}\">{{ name }}</a></strong> upravená"
+msgstr "Fakturačná adresa <strong><a href=\"{{ url }}\">{{ name }}</a></strong> bola upravená"
 
 msgid "Billing and delivery address"
-msgstr "Fúktúračná a doručovací adresa"
+msgstr "Fakturačná a doručovacia adresa"
 
 msgid "Billing data"
-msgstr "Fúktúračné údaje"
+msgstr "Fakturačné údaje"
 
 msgid "Blog"
 msgstr "Blog"
@@ -1145,7 +1145,7 @@ msgid "Discount type"
 msgstr "Typ zľavy"
 
 msgid "Display"
-msgstr "Zobrazenie"
+msgstr "Zobraziť"
 
 msgid "Display and availability"
 msgstr "Zobrazenie a dostupnosť"
@@ -1172,10 +1172,10 @@ msgid "Do you really want to %action% %count% product?"
 msgstr "Naozaj chcete %action% %count% produkt?"
 
 msgid "Do you really want to delete this file? It will be permanently deleted and unassigned from related records."
-msgstr "Naozaj chcete odstrániť tento súbor? Bude trvalo odstránený a odpojný od príbuzných záznamov."
+msgstr "Naozaj chcete odstrániť tento súbor? Bude trvalo odstránený a odpojený od príbuzných záznamov."
 
 msgid "Do you really want to discard all changes?"
-msgstr "Naozaj chcete zahoidiť všetky zmeny?"
+msgstr "Naozaj chcete zahodiť všetky zmeny?"
 
 msgid "Do you really want to mark this issue as resolved?"
 msgstr "Naozaj chcete označiť tento problém ako vyriešený?"
@@ -1286,7 +1286,7 @@ msgid "Draft"
 msgstr "Rozpracované"
 
 msgid "Duplicate"
-msgstr "Duplikát"
+msgstr "Duplikovať"
 
 msgid "Duplicate transaction"
 msgstr "Duplikát transakcie"
@@ -1592,7 +1592,7 @@ msgid "Ext."
 msgstr "Ext."
 
 msgid "Extended SEO categories"
-msgstr "Rozšérené SEO kategórie"
+msgstr "Rozšírené SEO kategórie"
 
 msgid "Extended SEO category - category selection"
 msgstr "Rozšírená SEO kategória - výber kategórie"
@@ -1685,7 +1685,7 @@ msgid "Fill URL only for selected domain"
 msgstr "Vyplniť URL iba pre vybranú doménu"
 
 msgid "Filter parameters"
-msgstr "Filtrovať parametre"
+msgstr "Parametre filtra"
 
 msgid "Filter parameters closed by default"
 msgstr "Filtre parametrov predvolene zatvorené"
@@ -1706,7 +1706,7 @@ msgid "First name (may be empty when the customer registers via a social network
 msgstr "Krstné meno (môže byť prázdne, ak sa zákazník registruje cez sociálnu sieť)"
 
 msgid "Fix"
-msgstr "Opraviť"
+msgstr "Oprava"
 
 msgid "Flag"
 msgstr "Značka"
@@ -1991,7 +1991,7 @@ msgid "Input price without VAT"
 msgstr "Vstupná cena bez DPH"
 
 msgid "Inquiries"
-msgstr "Dopyt"
+msgstr "Dopyty"
 
 msgid "Inquiry ID"
 msgstr "ID dopytu"
@@ -2168,7 +2168,7 @@ msgid "Maximal duration from all runs in last seven days"
 msgstr "Maximálne trvanie zo všetkých behov za posledných sedem dní"
 
 msgid "Measurement units"
-msgstr "Merací jednotky"
+msgstr "Merné jednotky"
 
 msgid "Message"
 msgstr "Správa"
@@ -2270,7 +2270,7 @@ msgid "New article"
 msgstr "Nový článok"
 
 msgid "New blog article"
-msgstr "Nový blogu článok"
+msgstr "Nový blogový článok"
 
 msgid "New blog category"
 msgstr "Nová kategória blogu"
@@ -2450,7 +2450,7 @@ msgid "Order saved"
 msgstr "Poradie bolo uložené"
 
 msgid "Order saving failed"
-msgstr "Ukladanie objednávky zlyhalo"
+msgstr "Poradie sa nepodarilo uložiť"
 
 msgid "Order sent page content"
 msgstr "Obsah stránky odoslanej objednávky"
@@ -2465,7 +2465,7 @@ msgid "Order withdrawal confirmation"
 msgstr "Potvrdenie odstúpenia od zmluvy"
 
 msgid "Ordering"
-msgstr "Objednávanie"
+msgstr "Radenie"
 
 msgid "Ordering priority"
 msgstr "Priorita zoraďovania"
@@ -2684,7 +2684,7 @@ msgid "Personal information export"
 msgstr "Export osobných informácií"
 
 msgid "Personal information overview"
-msgstr "Prehľad Personal information"
+msgstr "Prehľad osobných údajov"
 
 msgid "Personal pickup"
 msgstr "Osobný odber"
@@ -2753,7 +2753,7 @@ msgid "Price comparison feeds"
 msgstr "Porovnávače tovaru"
 
 msgid "Price including VAT"
-msgstr "Cena including DPH"
+msgstr "Cena vrátane DPH"
 
 msgid "Price including VAT rounding"
 msgstr "Zaokrúhlenie ceny s DPH"
@@ -2867,7 +2867,7 @@ msgid "Products of complaints in the statuses \"In Progress\" and \"Resolved, th
 msgstr "Produkty z reklamácií v stavoch „Prebieha“ a „Vybavená, produkty už nie je možné znova reklamovať“ (napr. vrátenie peňazí) zostávajú uplatnené. Produkty z reklamácií v stave „Vybavená, produkty je možné znova reklamovať“ (napr. zamietnutie alebo oprava) je možné uplatniť v nových reklamáciách."
 
 msgid "Products overview"
-msgstr "Prehľad Products"
+msgstr "Prehľad produktov"
 
 msgid "Products parameters of selected category"
 msgstr "Parametre produktov vybratej kategórie"
@@ -2909,7 +2909,7 @@ msgid "Promo code prefix"
 msgstr "Predpona promo kódu"
 
 msgid "Promo codes"
-msgstr "Zľavové kupóny"
+msgstr "Promo kódy"
 
 msgid "Promote user to Superadmin"
 msgstr "Povýšiť používateľa na super administrátora"
@@ -2981,13 +2981,13 @@ msgid "Refund amount"
 msgstr "Suma na vrátenie"
 
 msgid "Refunded amount"
-msgstr "Vrátená suma"
+msgstr "Refundovaná čiastka"
 
 msgid "Registration confirmation"
 msgstr "Potvrdenie registrácie"
 
 msgid "Rejected"
-msgstr "Zamietnuto"
+msgstr "Zamietnutá"
 
 msgid "Related products"
 msgstr "Súvisiace produkty"
@@ -3002,7 +3002,7 @@ msgid "Replace file"
 msgstr "Nahradiť súbor"
 
 msgid "Requested at"
-msgstr "Dátum žiadosti"
+msgstr "Vyžiadané dňa"
 
 msgid "Required when the photo is rejected."
 msgstr "Povinné pri zamietnutí fotografie."
@@ -3017,7 +3017,7 @@ msgid "Reset password request was sent to <strong>{{ email }}</strong>"
 msgstr "Žiadosť o resetovanie hesla bola odoslaná na adresu <strong>{{ email }}</strong>"
 
 msgid "Resolved"
-msgstr "Vyriezená"
+msgstr "Vybavená"
 
 msgid "Resolved, the products can be complained about again"
 msgstr "Vybavená, produkty je možné znova reklamovať"
@@ -3098,7 +3098,7 @@ msgid "SEO combination of category with ID {{ ReadyCategorySeoMixId }} has been 
 msgstr "SEO kombinácia kategórie s ID {{ ReadyCategorySeoMixId }} bola odstránená"
 
 msgid "SEO combination of category with ID {{ ReadyCategorySeoMixId }} has not been removed, because it was not found"
-msgstr "SEO combination of category with ID {{ ReadyCategorySeoMixId }} has not been removed, because it was sa nenašli"
+msgstr "SEO kombinácia kategórie s ID {{ ReadyCategorySeoMixId }} nebola odstránená, pretože sa nenašla"
 
 msgid "SEO pages"
 msgstr "SEO stránky"
@@ -3107,7 +3107,7 @@ msgid "SMS was sent but not delivered yet"
 msgstr "SMS bola odoslaná, ale ešte nedoručená"
 
 msgid "Sales including/excluding VAT settings"
-msgstr "Nastavenia Sales including/excluding VAT"
+msgstr "Nastavenia predaja s DPH/bez DPH"
 
 msgid "Sales representative"
 msgstr "Obchodný zástupca"
@@ -3128,7 +3128,7 @@ msgid "Save and close"
 msgstr "Uložiť a zavrieť"
 
 msgid "Save changes"
-msgstr "Uložiť changes"
+msgstr "Uložiť zmeny"
 
 msgid "Save default VAT rate"
 msgstr "Uložiť predvolenú sadzbu DPH"
@@ -3146,10 +3146,10 @@ msgid "Save gift price setting"
 msgstr "Uložiť nastavenie ceny darčeka"
 
 msgid "Save warehouse settings"
-msgstr "Uložiť warehouse settings"
+msgstr "Uložiť nastavenia skladu"
 
 msgid "Schedule"
-msgstr "Rozvrh"
+msgstr "Naplánovať"
 
 msgid "Search and select products..."
 msgstr "Vyhľadať a vybrať produkty..."
@@ -3248,10 +3248,10 @@ msgid "Selected shipping doesn't exist."
 msgstr "Zvolená doprava neexistuje."
 
 msgid "Selected subscriber doesn't exist."
-msgstr "Zvolený odběrateľ newslettera neexistuje."
+msgstr "Zvolený odberateľ newslettera neexistuje."
 
 msgid "Selected transfer issue was not found"
-msgstr "Selected transfer issue was sa nenašli"
+msgstr "Vybraný problém v prenose sa nenašiel"
 
 msgid "Selected unit doesn't exist"
 msgstr "Vybraná jednotka neexistuje"
@@ -3362,7 +3362,7 @@ msgid "Show in price comparison feeds"
 msgstr "Zobrazovať vo feedoch pre porovnávače tovaru"
 
 msgid "Show in the category"
-msgstr "Zobraziť in the category"
+msgstr "Zobraziť v rozcestníku"
 
 msgid "Show more"
 msgstr "Zobraziť viac"
@@ -3386,7 +3386,7 @@ msgid "Standard"
 msgstr "Štandardný"
 
 msgid "Started at"
-msgstr "Začať o"
+msgstr "Začiatok"
 
 msgid "Status"
 msgstr "Stav"
@@ -3476,7 +3476,7 @@ msgid "Tax identification number"
 msgstr "DIČ"
 
 msgid "Tax number"
-msgstr "Daň=ové číslo"
+msgstr "DIČ"
 
 msgid "Technical error on issuer's side"
 msgstr "Technická chyba na strane vydavateľa"
@@ -3533,7 +3533,7 @@ msgid "There is one parameter slider that does not have its numeric values fille
 msgstr "Je jeden parameter posuvník, ktorý nemá vyplnené svoje číselné hodnoty.|Sú %count% parametre posuvníky, ktoré nemajú vyplnené svoje číselné hodnoty.|Je %count% parametrov posuvníkov, ktoré nemajú vyplnené svoje číselné hodnoty."
 
 msgid "There was an error while saving. The order isn't saved."
-msgstr "Pri uklade dšla chyba. Objednávka nie je uložená."
+msgstr "Pri ukladaní nastala chyba. Poradie nebolo uložené."
 
 msgid "These details are published as structured data on every page of the storefront and also fill the Open Graph (og) tags that social networks read when a page is shared. The company name is the site name (og:site_name) of every shared page. The logo is the shared image (og:image) only if the page has no image of its own, e.g. the homepage without an Open Graph image in its <a href=\"%seoPagesUrl%\" target=\"_blank\">SEO page</a>, flag pages, or products and categories without images.<br>Static pages (homepage, cart, search…) take the shared title, description and image from their SEO page; entities (such as products, categories, articles, brands and stores) use their own image, page title and meta description."
 msgstr "Tieto údaje sa zverejňujú ako štruktúrované dáta na každej stránke storefrontu a dopĺňajú aj Open Graph (og) tagy, ktoré čítajú sociálne siete pri zdieľaní stránky. Názov firmy je názvom webu (og:site_name) pri každej zdieľanej stránke. Logo sa použije ako obrázok na zdieľanie (og:image) len vtedy, keď stránka nemá vlastný obrázok, napr. úvodná stránka bez Open Graph obrázka v jej <a href=\"%seoPagesUrl%\" target=\"_blank\">SEO stránke</a>, stránky príznakov alebo produkty a kategórie bez obrázkov.<br>Statické stránky (úvodná stránka, košík, vyhľadávanie…) preberajú názov, popis a obrázok na zdieľanie zo svojej SEO stránky; entity (napr. produkty, kategórie, články, značky a obchody) používajú vlastný obrázok, nadpis stránky a meta popis."
@@ -3596,22 +3596,22 @@ msgid "To whole numbers (1.00)"
 msgstr "Na celé čísla (1,00)"
 
 msgid "Too many login attempts. Please try again later."
-msgstr "Príliš veľa pokúsov o prihlásenie. Skúste to znovu neskôr."
+msgstr "Príliš veľa pokusov o prihlásenie. Skúste to znovu neskôr."
 
 msgid "Total order price (excluding VAT)"
-msgstr "Celkom order price (excluding VAT)"
+msgstr "Celková cena objednávky (bez DPH)"
 
 msgid "Total order price (including VAT)"
-msgstr "Celkom order price (including VAT)"
+msgstr "Celková cena objednávky (s DPH)"
 
 msgid "Total price"
-msgstr "Celkom price"
+msgstr "Celková cena"
 
 msgid "Tracking URL"
-msgstr "Sledovacé URL"
+msgstr "Sledovacie URL"
 
 msgid "Tracking URL variables"
-msgstr "Premené sledovacieho URL"
+msgstr "Premenné sledovacieho URL"
 
 msgid "Tracking instructions"
 msgstr "Pokyny na sledovanie"
@@ -3746,7 +3746,7 @@ msgid "Uploading..."
 msgstr "Nahrávam..."
 
 msgid "Upon inquiry"
-msgstr "Na dopovedanie"
+msgstr "Na dopyt"
 
 msgid "Url address"
 msgstr "URL adresa"

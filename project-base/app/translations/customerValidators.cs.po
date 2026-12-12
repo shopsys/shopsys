@@ -14,16 +14,16 @@ msgid "Minimal and maximal value are not supported as an input for other than \"
 msgstr "Minimální a maximalní hodnota nejsou podporovány jako vstup pro parametry jiného typu než \"%type%\". Namísto toho použijte \"%values%\"."
 
 msgid "New password must be at least {{ limit }} characters long"
-msgstr "Nové heslo musí být alespoň {{ limit }} znaků dlouhé"
+msgstr "Nové heslo musí mít minimálně {{ limit }} znaků"
 
 msgid "Please enter new password"
-msgstr "Vyplňte prosím nové heslo"
+msgstr "Zadejte prosím nové heslo"
 
 msgid "Please enter valid email"
 msgstr "Vyplňte prosím platný e-mail"
 
 msgid "Please enter your email address"
-msgstr "Vyplňte prosím e-mail"
+msgstr "Prosím zadejte svůj e-mail"
 
 msgid "Provided hash is not valid."
 msgstr "Zadaný hash není validní."

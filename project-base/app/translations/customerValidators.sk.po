@@ -8,13 +8,13 @@ msgid "An array of values is not supported as an input for \"%type%\" type param
 msgstr "Pole hodnôt nie je podporované ako vstup pre parameter typu \"%type%\". Použite namiesto toho \"%minimalValue%\" a \"%maximalValue%\"."
 
 msgid "Email cannot be longer than {{ limit }} characters"
-msgstr "E-mail nemôže byť dlþhší ako {{ limit }} znakov"
+msgstr "E-mail nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Minimal and maximal value are not supported as an input for other than \"%type%\" type parameter. Use \"%values%\" instead."
 msgstr "Minimálna a maximálna hodnota nie sú podporované ako vstup pre iný ako \"%type%\" typ parametra. Použite namiesto toho \"%values%\"."
 
 msgid "New password must be at least {{ limit }} characters long"
-msgstr "Nové heslo musí mať aspoň {{ limit }} znakov"
+msgstr "Nové heslo musí mať najmenej {{ limit }} znakov"
 
 msgid "Please enter new password"
 msgstr "Prosím, zadajte nové heslo"

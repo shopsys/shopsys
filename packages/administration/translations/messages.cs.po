@@ -1733,10 +1733,10 @@ msgid "Parameter groups"
 msgstr "Skupiny parametrů"
 
 msgid "Parameter value of type color"
-msgstr "Hodnota parameteru typu barva"
+msgstr "Hodnota parametru typu barva"
 
 msgid "Parameter values of type color"
-msgstr "Hodnoty parameteru typu barva"
+msgstr "Hodnoty parametru typu barva"
 
 msgid "Parameters"
 msgstr "Parametry"

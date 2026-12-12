@@ -23,10 +23,10 @@ msgid "No products are set. Please add some in the component settings."
 msgstr "Žiadne produkty nie sú nastavené. Prosím, pridajte niektoré v nastaveniach komponentu."
 
 msgid "Optional variables"
-msgstr "Volitelné premenné"
+msgstr "Voliteľné premenné"
 
 msgid "Rejected"
-msgstr "Zamietnuto"
+msgstr "Zamietnutá"
 
 msgid "Save"
 msgstr "Uložiť"
