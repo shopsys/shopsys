@@ -1,16 +1,20 @@
 const fs = require('node:fs');
+const path = require('node:path');
 const PO = require('pofile');
 const fileWalker = require('./fileWalker');
 const parseLangFromFileName = require('./parseLangFromFileName');
+const { addContextFallbacks, getIdWithoutContext } = require('./contextFallback');
 
 function findAndSaveTranslations(translations, _dirWithJsFiles, dirWithTranslations, outputDirForExportedTranslations) {
+    const wantedIds = new Set(translations.flatMap(id => [id, getIdWithoutContext(id)]));
+
     fileWalker(dirWithTranslations, (walkErr, filePaths) => {
         if (walkErr) {
             console.log(walkErr);
         }
 
         const promises = filePaths.map(filePath => {
-            if (filePath.match(/(\w*)\.po$/) === null) {
+            if (filePath.match(/(\w*)\.po$/) === null || !path.basename(filePath).startsWith('messages.')) {
                 return undefined;
             }
 
@@ -23,7 +27,7 @@ function findAndSaveTranslations(translations, _dirWithJsFiles, dirWithTranslati
 
                     const translated = [];
                     po.items
-                        .filter(item => translations.includes(item.msgid))
+                        .filter(item => wantedIds.has(item.msgid))
                         .forEach(item => {
                             translated.push({
                                 msgid: item.msgid,
@@ -57,7 +61,7 @@ function findAndSaveTranslations(translations, _dirWithJsFiles, dirWithTranslati
 
             fs.writeFile(
                 `${outputDirForExportedTranslations}translations.json`,
-                JSON.stringify(allTranslations),
+                JSON.stringify(addContextFallbacks(allTranslations, translations)),
                 writeErr => {
                     if (writeErr) {
                         return console.log(writeErr);
