@@ -7,6 +7,7 @@ namespace Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm;
 use Closure;
 use Doctrine\Persistence\ManagerRegistry;
 use Shopsys\AdministrationBundle\Component\Crud\Helper\CrudEntityIdentifierExtractor;
+use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\Expression\DqlExpressionBuilderFactoryInterface;
 use Shopsys\FrameworkBundle\Component\EntityExtension\EntityNameResolver;
 use Shopsys\FrameworkBundle\Component\Grid\HintsHelper;
 use Shopsys\FrameworkBundle\Model\Localization\Localization;
@@ -19,12 +20,14 @@ final class OrmAdapterFactory
         private readonly Localization $localization,
         private readonly HintsHelper $hintsHelper,
         private readonly CrudEntityIdentifierExtractor $crudEntityIdentifierExtractor,
+        private readonly DqlExpressionBuilderFactoryInterface $dqlExpressionBuilderFactory,
+        private readonly PathWalkerInterface $pathWalker,
     ) {
     }
 
     /**
-     * @param class-string $entityClass FQCN of entity. Entity class will be resolved by EntityNameResolver inside the adapter.
-     * @param null|\Closure(\Doctrine\ORM\QueryBuilder): void $configureQuery
+     * @param class-string $entityClass
+     * @param null|\Closure(\Doctrine\ORM\QueryBuilder): void $configureQuery shapes the base query — fixed conditions, joins, computed columns, ordering
      */
     public function create(string $entityClass, ?Closure $configureQuery = null): OrmAdapter
     {
@@ -34,6 +37,8 @@ final class OrmAdapterFactory
             $this->localization,
             $this->hintsHelper,
             $this->crudEntityIdentifierExtractor,
+            $this->dqlExpressionBuilderFactory,
+            $this->pathWalker,
             $configureQuery,
         );
     }

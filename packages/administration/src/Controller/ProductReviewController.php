@@ -11,9 +11,14 @@ use Shopsys\AdministrationBundle\Component\Attributes\CrudController;
 use Shopsys\AdministrationBundle\Component\Config\ActionsConfig;
 use Shopsys\AdministrationBundle\Component\Config\ActionType;
 use Shopsys\AdministrationBundle\Component\Config\CrudConfig;
-use Shopsys\AdministrationBundle\Component\Config\CrudListDomainControl;
 use Shopsys\AdministrationBundle\Component\Crud\Form\CrudFormConfigurator;
 use Shopsys\AdministrationBundle\Component\Datagrid\Datagrid;
+use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlType;
+use Shopsys\AdministrationBundle\Component\Datagrid\Expression\ExpressionOperatorEnum;
+use Shopsys\AdministrationBundle\Component\Datagrid\Filter\ChoiceFilter;
+use Shopsys\AdministrationBundle\Component\Datagrid\Filter\ProductFilter;
+use Shopsys\AdministrationBundle\Component\Datagrid\Filter\TextFilter;
+use Shopsys\AdministrationBundle\Component\Datagrid\Search\Searchable;
 use Shopsys\AdministrationBundle\Component\Security\Role\AdminRoleSectionsProvider;
 use Shopsys\AdministrationBundle\Model\ProductReview\ProductReviewEditHandler;
 use Shopsys\FrameworkBundle\Component\Router\Security\Attribute\CsrfProtection;
@@ -36,6 +41,7 @@ class ProductReviewController extends AbstractCrudController
     public function __construct(
         protected readonly ProductReviewEnabledChecker $productReviewEnabledChecker,
         protected readonly ProductReviewFacade $productReviewFacade,
+        protected readonly ProductReviewStatusEnum $productReviewStatusEnum,
     ) {
     }
 
@@ -46,7 +52,7 @@ class ProductReviewController extends AbstractCrudController
 
         $config
             ->setMenuSection(SideMenuBuilder::ROOT_PRODUCT, null, ['after' => SideMenuBuilder::LIST_PRODUCT])
-            ->setListDomainControl(CrudListDomainControl::QUICK_FILTER, $enabledDomainIds)
+            ->setListDomainControl(DomainControlType::FILTER, $enabledDomainIds)
             ->setCustomRoleSection(AdminRoleSectionsProvider::PRODUCTS_CATALOG)
             ->registerHandler(ProductReviewEditHandler::class)
             ->setTemplate(ActionType::EDIT, '@ShopsysAdministration/content/productReview/edit.html.twig')
@@ -86,17 +92,20 @@ class ProductReviewController extends AbstractCrudController
     {
         $datagrid
             ->add('createdAt', [
-                'label' => t('Date and time'),
+                'label' => t('Created at'),
+                'filterable' => true,
             ])
             ->add('product', [
                 'label' => t('Product'),
                 'property' => ['productName', 'catnum', 'product.id'],
                 'template' => '@ShopsysAdministration/content/productReview/grid/product.html.twig',
+                'searchable' => new Searchable(paths: ['productName', 'catnum'], label: t('Product name or catalog number')),
             ])
             ->add('reviewer', [
                 'label' => t('Reviewer'),
                 'property' => ['lastName', 'firstName', 'customerUser.id'],
                 'template' => '@ShopsysAdministration/content/productReview/grid/reviewer.html.twig',
+                'searchable' => new Searchable(paths: ['lastName', 'firstName'], label: t('Reviewer name')),
             ])
             ->add('rating', [
                 'label' => t('Rating'),
@@ -104,6 +113,7 @@ class ProductReviewController extends AbstractCrudController
             ])
             ->add('isVerifiedPurchase', [
                 'label' => t('Verified purchase'),
+                'filterable' => true,
             ])
             ->add('statusValue', [
                 'visible' => false,
@@ -119,13 +129,24 @@ class ProductReviewController extends AbstractCrudController
                 'label' => t('Text review'),
                 'virtual' => true,
                 'property' => 'hasTextReview',
+            ])
+            ->add('uuid', [
+                'label' => t('UUID'),
+                'visible' => false,
+                'searchable' => true,
             ]);
 
-        if ($this->domain->isMultidomain()) {
-            $datagrid->add('domainId', [
-                'label' => t('Domain'),
-            ]);
-        }
+        $datagrid->filters()
+            ->add(ChoiceFilter::new('status', t('Status'))->setChoices($this->productReviewStatusEnum->getAllIndexedByTranslations()))
+            ->add(ChoiceFilter::new('rating', t('Rating'))->setChoices(array_combine(range(1, 5), range(1, 5))))
+            ->add(ProductFilter::new('product', t('Product')))
+            ->add(TextFilter::new('lastName', t('Reviewer last name')))
+            ->add(TextFilter::new('firstName', t('Reviewer first name')))
+            ->add(TextFilter::new('text', t('Text review'))->setOperators([
+                ExpressionOperatorEnum::IS_NOT_NULL,
+                ExpressionOperatorEnum::IS_NULL,
+                ExpressionOperatorEnum::CONTAINS,
+            ]));
     }
 
     #[Override]

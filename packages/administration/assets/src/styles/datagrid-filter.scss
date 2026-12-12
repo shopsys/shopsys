@@ -1,0 +1,38 @@
+// the filter, the operation and the value of a rule keep their widths in a wide card, a field that does not fit
+// beside the previous ones moves to the next row, so that a narrow card never pushes them out of it
+.datagrid-filter__fields {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+// the operation and the value are replaced together when the filter changes, but they wrap along with the filter
+.datagrid-filter__dependent-fields {
+    display: contents;
+}
+
+// a select narrows only when it is alone on a row narrower than itself
+.datagrid-filter__select {
+    flex: 0 1 14rem;
+    min-width: 0;
+}
+
+// a value too narrow for its input beside the selects moves to a row of its own
+.datagrid-filter__value {
+    flex: 1 1 0;
+    min-width: min(14rem, 100%);
+
+    // an operation comparing nothing renders no input, its empty value must not take a row
+    &:not(:has(> *)) {
+        display: none;
+    }
+
+    // the page may be shown before TomSelect replaces a select of several values, its native list box four rows high
+    // would show all the options and shrink the rule once it is replaced
+    select[multiple]:not(.tomselected) {
+        height: var(--tblr-control-min-height);
+        visibility: hidden;
+    }
+}

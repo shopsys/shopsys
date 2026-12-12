@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Shopsys\AdministrationBundle\Component\Datagrid\Field;
 
 use Closure;
+use Shopsys\AdministrationBundle\Component\Datagrid\Filter\AbstractFilter;
+use Shopsys\AdministrationBundle\Component\Datagrid\Search\Searchable;
 use Shopsys\FrameworkBundle\Component\Security\Role\Permission;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -20,7 +22,9 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  *     property?: string|string[]|null,
  *     role?: string|null,
  *     permission?: \Shopsys\FrameworkBundle\Component\Security\Role\Permission|null,
- *     class?: string|null
+ *     class?: string|null,
+ *     searchable?: bool|\Shopsys\AdministrationBundle\Component\Datagrid\Search\Searchable,
+ *     filterable?: bool
  * }
  */
 final class FieldDescriptor
@@ -59,6 +63,8 @@ final class FieldDescriptor
             'role' => null,
             'permission' => null,
             'class' => null,
+            'searchable' => false,
+            'filterable' => false,
         ]);
 
         $optionsResolver->setAllowedTypes('label', 'string');
@@ -73,6 +79,8 @@ final class FieldDescriptor
         $optionsResolver->setAllowedTypes('role', ['string', 'null']);
         $optionsResolver->setAllowedTypes('permission', [Permission::class, 'null']);
         $optionsResolver->setAllowedTypes('class', ['string', 'null']);
+        $optionsResolver->setAllowedTypes('searchable', ['bool', Searchable::class]);
+        $optionsResolver->setAllowedTypes('filterable', 'bool');
 
         return $optionsResolver->resolve($options);
     }
@@ -114,6 +122,30 @@ final class FieldDescriptor
     public function isVirtual(): bool
     {
         return $this->options['virtual'];
+    }
+
+    /**
+     * Where the quick search looks for the text in this field (see `Searchable`), null when it does not search in it.
+     */
+    public function getSearchable(): ?Searchable
+    {
+        $searchable = $this->options['searchable'];
+
+        if ($searchable instanceof Searchable) {
+            return $searchable;
+        }
+
+        return $searchable ? new Searchable() : null;
+    }
+
+    public function isFilterable(): bool
+    {
+        return $this->options['filterable'];
+    }
+
+    public function getFilterName(): string
+    {
+        return AbstractFilter::createNameFromPath($this->name);
     }
 
     public function getHelp(): ?string

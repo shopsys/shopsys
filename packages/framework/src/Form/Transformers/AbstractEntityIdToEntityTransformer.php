@@ -6,9 +6,16 @@ namespace Shopsys\FrameworkBundle\Form\Transformers;
 
 use Override;
 use Symfony\Component\Form\DataTransformerInterface;
+use Symfony\Component\Form\Exception\TransformationFailedException;
 
 abstract class AbstractEntityIdToEntityTransformer implements DataTransformerInterface
 {
+    /**
+     * The greatest identifier an entity can have — identifiers are generated into a column of the integer type,
+     * and the database refuses to look up a greater one rather than finding nothing.
+     */
+    protected const int MAXIMUM_ENTITY_ID = 2147483647;
+
     /**
      * @param object|null $entity
      */
@@ -28,10 +35,15 @@ abstract class AbstractEntityIdToEntityTransformer implements DataTransformerInt
     #[Override]
     public function reverseTransform($entityId): ?object
     {
+        $submittedEntityId = $entityId;
         $entityId = (int)$entityId;
 
         if ($entityId === 0) {
             return null;
+        }
+
+        if ($entityId < 0 || $entityId > static::MAXIMUM_ENTITY_ID) {
+            throw new TransformationFailedException(sprintf('No entity can be identified by "%s".', $submittedEntityId));
         }
 
         return $this->getEntityById($entityId);
