@@ -490,7 +490,7 @@ export default class extends Controller {
 
     renderBreadcrumb(element, path, isDropTarget) {
         const segments = path === '' ? [] : path.split('/');
-        const crumbs = [{ name: Translator.trans('Media'), path: '' }];
+        const crumbs = [{ name: Translator.trans('Content media'), path: '' }];
 
         segments.forEach((segment, index) => {
             crumbs.push({ name: segment, path: segments.slice(0, index + 1).join('/') });

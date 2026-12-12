@@ -14,7 +14,7 @@
     data-media-manager-mode-value="{{ mode }}"
     data-action="dragstart->media-manager#startDrag dragend->media-manager#endDrag dragover->media-manager#dragOver dragleave->media-manager#dragLeave drop->media-manager#drop"
 >
-    <div class="btn-toolbar gap-2 mb-3" role="toolbar" aria-label="{{ 'Media'|trans }}">
+    <div class="btn-toolbar gap-2 mb-3" role="toolbar" aria-label="{{ 'Content media'|trans }}">
         {% if mode == 'picker' %}
             <div class="btn-group" role="group">
                 <button type="button" class="btn btn-primary" data-media-manager-target="selectButton" data-action="media-manager#selectFile" disabled>
