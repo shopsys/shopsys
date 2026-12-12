@@ -2614,7 +2614,7 @@ msgstr "?"
 msgid "Use"
 msgstr ""
 
-msgid "Used: %currentLength% characters. Recommended max. %recommendedLength%"
+msgid "Used: %count% character. Recommended max. %recommendedLength%|Used: %count% characters. Recommended max. %recommendedLength%"
 msgstr ""
 
 msgid "User"

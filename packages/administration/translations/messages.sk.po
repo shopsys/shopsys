@@ -2614,8 +2614,8 @@ msgstr "?"
 msgid "Use"
 msgstr "Používať"
 
-msgid "Used: %currentLength% characters. Recommended max. %recommendedLength%"
-msgstr "Využité: %currentLength% znakov. Odporúčané max. %recommendedLength%"
+msgid "Used: %count% character. Recommended max. %recommendedLength%|Used: %count% characters. Recommended max. %recommendedLength%"
+msgstr "Využité: %count% znak. Odporúčané max. %recommendedLength%|Využité: %count% znaky. Odporúčané max. %recommendedLength%|Využité: %count% znakov. Odporúčané max. %recommendedLength%"
 
 msgid "User"
 msgstr "Používateľ"
