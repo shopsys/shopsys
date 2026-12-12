@@ -4,6 +4,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+msgid "\"%name%\" already exists in the folder. Do you want to overwrite it, or save it as \"%suggestedName%\"?"
+msgstr ""
+
+msgid "\"%name%\" already exists."
+msgstr ""
+
 msgid "%categoryName% - Combinations"
 msgstr ""
 
@@ -134,6 +140,9 @@ msgid "All prices have to be handled manually if checked, otherwise the unit pri
 msgstr ""
 
 msgid "All statuses"
+msgstr ""
+
+msgid "Allowed extensions: %extensions%"
 msgstr ""
 
 msgid "Alternate language"
@@ -349,6 +358,9 @@ msgstr ""
 msgid "Change log"
 msgstr ""
 
+msgid "Change the extension?"
+msgstr ""
+
 msgid "Choose"
 msgstr ""
 
@@ -445,6 +457,9 @@ msgstr ""
 msgid "Content Management"
 msgstr ""
 
+msgid "Content media"
+msgstr ""
+
 msgid "Content-Security-Policy header"
 msgstr ""
 
@@ -464,6 +479,9 @@ msgid "Copied!"
 msgstr ""
 
 msgid "Copy JSON"
+msgstr ""
+
+msgid "Copy URL"
 msgstr ""
 
 msgid "Copy the entire JSON document"
@@ -739,6 +757,12 @@ msgstr ""
 msgid "Do you really want to change order status to <strong>%s</strong>?"
 msgstr ""
 
+msgid "Do you really want to delete \"%name%\"?"
+msgstr ""
+
+msgid "Do you really want to delete %count% item?|Do you really want to delete %count% items?"
+msgstr ""
+
 msgid "Do you really want to delete this category?"
 msgstr ""
 
@@ -787,6 +811,9 @@ msgstr ""
 msgid "Do you really want to send the order to Packetery again? Remove the cause of the rejection first, otherwise Packetery will reject it again."
 msgstr ""
 
+msgid "Do you want to change the extension from \".%oldExtension%\" to \".%newExtension%\"?"
+msgstr ""
+
 msgid "Domain"
 msgstr ""
 
@@ -809,6 +836,9 @@ msgid "Drag your file here"
 msgstr ""
 
 msgid "Drag your files here"
+msgstr ""
+
+msgid "Drop files here or upload them."
 msgstr ""
 
 msgid "Duration (seconds)"
@@ -997,6 +1027,9 @@ msgstr ""
 msgid "Enter a 6 digit authentication from your two factor authentication mobile application."
 msgstr ""
 
+msgid "Enter a name."
+msgstr ""
+
 msgid "Enter one-time passcode."
 msgstr ""
 
@@ -1007,6 +1040,9 @@ msgid "Error"
 msgstr ""
 
 msgid "Error message of the last run"
+msgstr ""
+
+msgid "Error occurred, try again please."
 msgstr ""
 
 msgid "Error while importing CSV file."
@@ -1057,6 +1093,12 @@ msgstr ""
 msgid "File"
 msgstr ""
 
+msgid "File \"%name%\" is too big."
+msgstr ""
+
+msgid "File already exists"
+msgstr ""
+
 msgid "File will be removed from the record after saving"
 msgstr ""
 
@@ -1065,6 +1107,12 @@ msgstr ""
 
 msgid "Fill in the withdrawal data and save this form to change the order status to withdrawn. Closing the window will keep the current status."
 msgstr "Fill in the withdrawal data and save this form to change the order status to withdrawn. Closing the window will keep the current status."
+
+msgid "Filter by name"
+msgstr ""
+
+msgid "First modified first"
+msgstr ""
 
 msgid "First name"
 msgstr ""
@@ -1076,6 +1124,12 @@ msgid "Flags"
 msgstr ""
 
 msgid "Flags overview"
+msgstr ""
+
+msgid "Folder names separated by a slash must not be empty."
+msgstr ""
+
+msgid "Folders are deleted with all their content."
 msgstr ""
 
 msgid "For security reasons, password reset links are only valid for a limited time."
@@ -1240,6 +1294,9 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
+msgid "Keep .%extension%"
+msgstr ""
+
 msgid "Keep empty if you do not want to limit the price by products' weight"
 msgstr ""
 
@@ -1249,6 +1306,9 @@ msgstr ""
 msgid "Language constants"
 msgstr ""
 
+msgid "Largest first"
+msgstr ""
+
 msgid "Last %limit% customer orders"
 msgstr ""
 
@@ -1256,6 +1316,9 @@ msgid "Last 7 days"
 msgstr ""
 
 msgid "Last action"
+msgstr ""
+
+msgid "Last modified first"
 msgstr ""
 
 msgid "Last name"
@@ -1277,6 +1340,9 @@ msgid "Link [abbreviation]"
 msgstr "L"
 
 msgid "Link to the overview of brands"
+msgstr ""
+
+msgid "List"
 msgstr ""
 
 msgid "List of language constants"
@@ -1366,10 +1432,22 @@ msgstr ""
 msgid "Move"
 msgstr ""
 
+msgid "Move here"
+msgstr ""
+
+msgid "Move to folder"
+msgstr ""
+
 msgid "My account"
 msgstr ""
 
 msgid "Name"
+msgstr ""
+
+msgid "Name A–Z"
+msgstr ""
+
+msgid "Name Z–A"
 msgstr ""
 
 msgid "Navigation"
@@ -1421,6 +1499,9 @@ msgid "New delivery address"
 msgstr ""
 
 msgid "New flag"
+msgstr ""
+
+msgid "New folder"
 msgstr ""
 
 msgid "New gift plan"
@@ -1519,6 +1600,9 @@ msgstr ""
 msgid "No email will be sent from this domain."
 msgstr ""
 
+msgid "No file was uploaded."
+msgstr ""
+
 msgid "No files found."
 msgstr ""
 
@@ -1535,6 +1619,9 @@ msgid "No images have been uploaded for this review."
 msgstr ""
 
 msgid "No inquiries found."
+msgstr ""
+
+msgid "No items match the filter."
 msgstr ""
 
 msgid "No logs created so far."
@@ -1711,6 +1798,9 @@ msgstr ""
 msgid "Overview"
 msgstr ""
 
+msgid "Overwrite"
+msgstr ""
+
 msgid "Packetery rejected the order"
 msgstr ""
 
@@ -1739,6 +1829,9 @@ msgid "Parameters"
 msgstr ""
 
 msgid "Parameters overview"
+msgstr ""
+
+msgid "Parent folder"
 msgstr ""
 
 msgid "Payment"
@@ -1960,10 +2053,19 @@ msgstr ""
 msgid "Rejected"
 msgstr ""
 
+msgid "Reload"
+msgstr ""
+
 msgid "Remove"
 msgstr ""
 
 msgid "Remove rule"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Rename \"%name%\""
 msgstr ""
 
 msgid "Replace file"
@@ -2066,6 +2168,9 @@ msgid "Save correction"
 msgstr ""
 
 msgid "Save items"
+msgstr ""
+
+msgid "Save under the new name"
 msgstr ""
 
 msgid "Saving correction..."
@@ -2197,6 +2302,9 @@ msgstr ""
 msgid "Select new value"
 msgstr ""
 
+msgid "Select none"
+msgstr ""
+
 msgid "Select row"
 msgstr ""
 
@@ -2284,10 +2392,16 @@ msgstr ""
 msgid "Slider items"
 msgstr ""
 
+msgid "Smallest first"
+msgstr ""
+
 msgid "Some data may not be localized or serve the technical administrators of the e-shop."
 msgstr ""
 
 msgid "Some items cannot be imported due to errors:"
+msgstr ""
+
+msgid "Sort"
 msgstr ""
 
 msgid "Special price"
@@ -2380,6 +2494,15 @@ msgstr ""
 msgid "The days are used to display proper stores opening hours, to calculate order withdrawal deadline, and to calculate the expected delivery date of transports."
 msgstr ""
 
+msgid "The name must not contain a backslash."
+msgstr ""
+
+msgid "The name must not contain a slash or a backslash."
+msgstr ""
+
+msgid "The name must not start with a dot."
+msgstr ""
+
 msgid "The password reset link you used is invalid, expired, or has already been used."
 msgstr ""
 
@@ -2422,6 +2545,12 @@ msgstr ""
 msgid "This flag cannot be deleted."
 msgstr ""
 
+msgid "This folder has no subfolders."
+msgstr ""
+
+msgid "This folder is empty."
+msgstr ""
+
 msgid "This is the last customer user. It will remove all its related data. Do you really want to delete it ?"
 msgstr ""
 
@@ -2450,6 +2579,9 @@ msgid "This will send an email to customer user for resetting password. Do you r
 msgstr ""
 
 msgid "Thursday"
+msgstr ""
+
+msgid "Tiles"
 msgstr ""
 
 msgid "To delete this value there has to be selected another one, which will be used instead of the existing one. Unfortunately there is no other value available, you have to create new value before deleting this one."
@@ -2539,6 +2671,12 @@ msgstr ""
 msgid "URL addresses"
 msgstr ""
 
+msgid "URL could not be copied to the clipboard."
+msgstr ""
+
+msgid "URL of \"%name%\" was copied to the clipboard."
+msgstr ""
+
 msgid "URL will be deleted after saving."
 msgstr ""
 
@@ -2587,6 +2725,9 @@ msgstr ""
 msgid "Upload files"
 msgstr ""
 
+msgid "Uploading \"%name%\" (%current% of %total%)…"
+msgstr ""
+
 msgid "Upon inquiry"
 msgstr ""
 
@@ -2594,6 +2735,12 @@ msgid "Upon inquiry [abbreviation]"
 msgstr "?"
 
 msgid "Use"
+msgstr ""
+
+msgid "Use .%extension%"
+msgstr ""
+
+msgid "Use this name"
 msgstr ""
 
 msgid "Used: %currentLength% characters. Recommended max. %recommendedLength%"
@@ -2692,6 +2839,9 @@ msgstr ""
 msgid "Weak"
 msgstr ""
 
+msgid "Web-safe name:"
+msgstr ""
+
 msgid "Wednesday"
 msgstr ""
 
@@ -2717,6 +2867,9 @@ msgid "Yes"
 msgstr ""
 
 msgid "You are not allowed to access the requested page. Please ask your administrator to grant you access to the requested page."
+msgstr ""
+
+msgid "You can also drop files and folders here. Drag items onto a folder to move them."
 msgstr ""
 
 msgid "You can change the settings <a href=\"%linkUrl%\">here</a>."

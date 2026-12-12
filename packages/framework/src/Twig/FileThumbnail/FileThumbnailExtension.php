@@ -77,7 +77,7 @@ class FileThumbnailExtension extends AbstractExtension
         return new FileThumbnailInfo(null, $this->imageProcessor->getEncodedImageUri($filepath));
     }
 
-    protected function getIconTypeByFilename(string $filepath): string
+    public function getIconTypeByFilename(string $filepath): string
     {
         $extension = strtolower(pathinfo($filepath, PATHINFO_EXTENSION));
 
