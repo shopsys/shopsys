@@ -76,8 +76,9 @@ The other languages keep working thanks to the fallback.
 
 Translations also break when the code composes them from pieces, so:
 
-- never compose a sentence from separately translated fragments, use one message with placeholders
-- never pass a translated word into a placeholder of another message, e.g. `%status%`, the word cannot be declined to fit the sentence
+- never compose a sentence from separately translated fragments, use one message with placeholders, e.g. `'%from% - %to% of %total%'|trans(…)` instead of `{{ from }} - {{ to }} {{ 'from'|trans }} {{ total }}`
+- never pass a translated word into a placeholder of another message, the word cannot be declined to fit the sentence;
+  e.g. the product mass action uses `Do you really want to hide %count% product?` and `Do you really want to display %count% product?` instead of `Do you really want to %action% %count% product?`
 - use plural forms for counts instead of putting a number next to a translated noun
 
 ## Translatable texts
