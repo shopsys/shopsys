@@ -4,6 +4,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+msgid "Created [complaint]"
+msgstr "Vytvořena"
+
+msgid "Created [inquiry]"
+msgstr "Vytvořena"
+
+msgid "Name [person]"
+msgstr "Jméno"
+
 msgid "\"Valid to\" must be greater than \"Valid from\""
 msgstr "\"Platnost do\" musí být větší než \"Platnost od\""
 
@@ -831,9 +840,6 @@ msgstr "Vytvořit a stáhnout CSV"
 
 msgid "Create variant"
 msgstr "Vytvořit variantu"
-
-msgid "Created"
-msgstr "Vytvořena"
 
 msgid "Created %dataType%: %readableValue%"
 msgstr "Vytvořen %dataType%: %readableValue%"

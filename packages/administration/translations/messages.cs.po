@@ -607,7 +607,10 @@ msgstr "Vytvořit jednotku"
 msgid "Create variant"
 msgstr "Vytvořit variantu"
 
-msgid "Created"
+msgid "Created [inquiry]"
+msgstr "Vytvořena"
+
+msgid "Created [order]"
 msgstr "Vytvořena"
 
 msgid "Created on"
@@ -1374,6 +1377,9 @@ msgstr "Můj účet"
 
 msgid "Name"
 msgstr "Název"
+
+msgid "Name [person]"
+msgstr "Jméno"
 
 msgid "Navigation"
 msgstr "Navigace"

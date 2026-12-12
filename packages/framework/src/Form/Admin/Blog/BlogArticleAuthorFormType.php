@@ -49,7 +49,7 @@ final class BlogArticleAuthorFormType extends AbstractType
                         maxMessage: 'Name cannot be longer than {{ limit }} characters',
                     ),
                 ],
-                'label' => 'Name',
+                'label' => 'Name [person]',
             ])
             ->add('jobTitles', LocalizedType::class, [
                 'required' => false,

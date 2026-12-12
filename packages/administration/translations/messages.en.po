@@ -607,7 +607,10 @@ msgstr ""
 msgid "Create variant"
 msgstr ""
 
-msgid "Created"
+msgid "Created [inquiry]"
+msgstr ""
+
+msgid "Created [order]"
 msgstr ""
 
 msgid "Created on"
@@ -1373,6 +1376,9 @@ msgid "My account"
 msgstr ""
 
 msgid "Name"
+msgstr ""
+
+msgid "Name [person]"
 msgstr ""
 
 msgid "Navigation"
