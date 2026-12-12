@@ -1,4 +1,4 @@
-import { addContextFallbacks, getIdWithoutContext } from './contextFallback';
+import { addContextFallbacks, createTranslationId, getIdWithoutContext } from './contextFallback';
 
 test.each([
     ['Search [verb]', 'Search'],
@@ -10,6 +10,17 @@ test.each([
     ['[verb]', '[verb]'],
 ])('%j without context is %j', (id, expected) => {
     expect(getIdWithoutContext(id)).toStrictEqual(expected);
+});
+
+test.each([
+    [{ msgid: 'Search', msgctxt: 'verb' }, 'Search [verb]'],
+    [{ msgid: 'New', msgctxt: 'order-status 2' }, 'New [order-status 2]'],
+    [{ msgid: 'Size [M]', msgctxt: 'unit' }, 'Size [M] [unit]'],
+    [{ msgid: 'Search', msgctxt: null }, 'Search'],
+    [{ msgid: 'Size [M]', msgctxt: null }, 'Size [M]'],
+    [{ msgid: 'Search [verb]', msgctxt: null }, 'Search [verb]'],
+])('translation id of %j is %j', (item, expected) => {
+    expect(createTranslationId(item)).toStrictEqual(expected);
 });
 
 test('context id without translation uses translation of id without context in the same language', () => {

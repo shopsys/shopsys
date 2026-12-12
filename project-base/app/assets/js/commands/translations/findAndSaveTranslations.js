@@ -3,7 +3,7 @@ const path = require('node:path');
 const PO = require('pofile');
 const fileWalker = require('./fileWalker');
 const parseLangFromFileName = require('./parseLangFromFileName');
-const { addContextFallbacks, getIdWithoutContext } = require('./contextFallback');
+const { addContextFallbacks, createTranslationId, getIdWithoutContext } = require('./contextFallback');
 
 function findAndSaveTranslations(translations, _dirWithJsFiles, dirWithTranslations, outputDirForExportedTranslations) {
     const wantedIds = new Set(translations.flatMap(id => [id, getIdWithoutContext(id)]));
@@ -25,15 +25,9 @@ function findAndSaveTranslations(translations, _dirWithJsFiles, dirWithTranslati
                         console.log(loadErr);
                     }
 
-                    const translated = [];
-                    po.items
-                        .filter(item => wantedIds.has(item.msgid))
-                        .forEach(item => {
-                            translated.push({
-                                msgid: item.msgid,
-                                msgstr: item.msgstr[0],
-                            });
-                        });
+                    const translated = po.items
+                        .map(item => ({ msgid: createTranslationId(item), msgstr: item.msgstr[0] }))
+                        .filter(item => wantedIds.has(item.msgid));
                     resolve({ lang, translated });
                 });
             });

@@ -22,7 +22,7 @@ class Translator implements TranslatorInterface, TranslatorBagInterface, LocaleA
     public const string CUSTOMER_TRANSLATION_DOMAIN = 'customerMessages';
     public const string CUSTOMER_VALIDATOR_TRANSLATION_DOMAIN = 'customerValidators';
     public const string SOURCE_LOCALE = 'en';
-    protected const string CONTEXT_PATTERN = '~^(.*\S) \[[a-z][a-z0-9 -]*\]$~su';
+    public const string CONTEXT_PATTERN = '~^(.*\S) \[([a-z][a-z0-9 -]*)\]$~su';
 
     protected static ?self $self;
 

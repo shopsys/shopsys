@@ -7,6 +7,10 @@ function getIdWithoutContext(id) {
     return match === null ? id : match[1];
 }
 
+function createTranslationId(item) {
+    return item.msgctxt ? `${item.msgid} [${item.msgctxt}]` : item.msgid;
+}
+
 function addContextFallbacks(allTranslations, usedIds) {
     const result = { ...allTranslations };
 
@@ -34,4 +38,4 @@ function addContextFallbacks(allTranslations, usedIds) {
     return result;
 }
 
-module.exports = { getIdWithoutContext, addContextFallbacks };
+module.exports = { getIdWithoutContext, createTranslationId, addContextFallbacks };
