@@ -129,6 +129,7 @@
         "webmozart/assert": "^2.1"
     },
     "require-dev": {
+        "composer-plugin-api": "^2.11",
         "php-mock/php-mock-phpunit": "^2.7",
         "phpstan/phpstan": "^2.1.16",
         "phpstan/phpstan-doctrine": "^2.0.3",
@@ -157,6 +158,14 @@
         "allow-plugins": {
             "symfony/flex": true,
             "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "policy": {
+            "cooldown": {
+                "period": "7 days",
+                "ignore": {
+                    "shopsys/*": "Our own packages, new releases are installed right after they are tagged"
+                }
+            }
         }
     }
 }

@@ -43,6 +43,7 @@
         "symfony/routing": "^7.4"
     },
     "require-dev": {
+        "composer-plugin-api": "^2.11",
         "phpunit/phpunit": "^12.5"
     },
     "minimum-stability": "dev",
@@ -50,6 +51,14 @@
     "config": {
         "allow-plugins": {
             "symfony/flex": true
+        },
+        "policy": {
+            "cooldown": {
+                "period": "7 days",
+                "ignore": {
+                    "shopsys/*": "Our own packages, new releases are installed right after they are tagged"
+                }
+            }
         }
     }
 }

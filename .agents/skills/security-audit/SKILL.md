@@ -7,7 +7,7 @@ description: >
   Shopsys-specific checks, and posts findings as inline PR comments plus one summary comment. Use in CI on
   pull requests, or locally to audit branch changes.
 user_invocable: true
-version: 1.0.0
+version: 1.1.0
 ---
 
 # security-audit (monorepo)
@@ -26,6 +26,12 @@ Then apply the monorepo delta (`.agents/skills/monorepo-vs-project/SKILL.md`). F
 - **Repo layout:** the backend the canonical calls `app/` is `packages/*` (the framework source,
   editable here) plus `project-base/app/`; the storefront is `project-base/storefront/`. Framework
   classes the canonical locates in `vendor/shopsys/` live in `packages/`.
+- **Dependency release policy (canonical section L):** the policy is in the root `composer.json`
+  and `project-base/app/composer.json`, which must carry the same exceptions, in every
+  `packages/*/composer.json` (there `shopsys/*` is the only allowed exemption — flag any other
+  entry) and in `project-base/storefront/pnpm-workspace.yaml`. "CI configuration" means
+  `.github/workflows/**` here. Also flag the `cooldown` block removed or shortened in
+  `.github/dependabot.yml`. The skill to cite is `.agents/skills/dependency-cooldown/SKILL.md`.
 - **The `/security-review` baseline runs against `origin/HEAD`**, which the GitHub workflow points at
   the PR base branch before starting the agent. In CI the checkout is the PR merge ref with the
   changes committed, so a clean working tree is not a reason to skip the baseline.
