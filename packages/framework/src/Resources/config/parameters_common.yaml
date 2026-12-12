@@ -8,8 +8,11 @@ parameters:
     env(REDIS_PREFIX): ''
     # Set to 0 to stop sending Sentry cron check-ins (e.g. in review environments where many instances share one Sentry environment)
     env(SENTRY_CRON_MONITORING_ENABLED): '1'
-    # URL of Veverka (Shopsys analytics application) and the API token of the project environment (stage) registered in Veverka; when empty, nothing is sent
-    env(VEVERKA_API_TOKEN): ''
+    # URL of Veverka (Shopsys analytics application) and the API tokens of the project environment (stage) registered in Veverka
+    # the read token lets the MCP server read the analytics data, when empty, nothing is read
+    env(VEVERKA_API_READ_TOKEN): ''
+    # the write token sends the search events, when empty, nothing is sent
+    env(VEVERKA_API_WRITE_TOKEN): ''
     env(VEVERKA_URL): ''
 
     # Seed for demo data generation

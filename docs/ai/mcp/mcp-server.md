@@ -26,12 +26,12 @@ For developers, it means:
 The MCP server does not:
 
 - it does not expose the whole database automatically
-- it does not allow writing SQL queries
+- it does not allow writing SQL queries (the Veverka tools pass only read queries to Veverka, which allows nothing else)
 - it does not include any built-in AI orchestration or agent workflow
 
 ## What an AI client can do
 
-The MCP server exposes four read tools:
+The MCP server exposes the following read tools:
 
 1. `getDatabaseTableNames`
    Returns the list of database tables that are intentionally exposed to MCP clients.
@@ -41,6 +41,11 @@ The MCP server exposes four read tools:
    Executes a validated read-only SQL query against the exposed schema.
 4. `getDomains`
    Returns the domains with their IDs, names, locales, and URLs, which the write tools use as keys of their inputs.
+5. `getVeverkaSchema`
+   Returns the description of the analytics data stored in [Veverka](../../integration/veverka.md): the available tables with their columns and the limits of the queries.
+6. `executeVeverkaSql`
+   Executes a read-only SQL query on the analytics data in Veverka.
+   The platform does not check the query, Veverka allows only a single read-only query and limits its time and the size of its result.
 
 For an end user, this means the AI client can answer questions about the project’s data model and query selected business data, but only within the boundaries explicitly allowed by the application.
 
