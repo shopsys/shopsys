@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DataFixtures\Demo;
 
 use App\Model\Category\Category;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Override;
 use Ramsey\Uuid\Uuid;
@@ -18,10 +19,11 @@ use Shopsys\FrameworkBundle\Model\Article\Article;
 use Shopsys\FrameworkBundle\Model\Article\ArticleData;
 use Shopsys\FrameworkBundle\Model\Article\ArticleDataFactory;
 use Shopsys\FrameworkBundle\Model\Article\ArticleFacade;
+use Shopsys\McpBundle\Model\Storefront\StorefrontMcpSettingFacade;
 use Shopsys\McpBundle\Model\Storefront\StorefrontMcpUrlProvider;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-class ArticleDataFixture extends AbstractReferenceFixture
+class ArticleDataFixture extends AbstractReferenceFixture implements DependentFixtureInterface
 {
     public const string ARTICLE_TERMS_AND_CONDITIONS = 'article_terms_and_conditions';
     public const string ARTICLE_PRIVACY_POLICY = 'article_privacy_policy';
@@ -51,6 +53,7 @@ class ArticleDataFixture extends AbstractReferenceFixture
         private readonly DomainRouterFactory $domainRouterFactory,
         private readonly Domain $domain,
         private readonly StorefrontMcpUrlProvider $storefrontMcpUrlProvider,
+        private readonly StorefrontMcpSettingFacade $storefrontMcpSettingFacade,
     ) {
     }
 
@@ -229,21 +232,27 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 ),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_NONE,
                 self::REFERENCE_NAME_KEY => self::PRODUCT_REVIEW_POLICY_ARTICLE,
-            ], [
+            ],
+        ];
+
+        if ($this->storefrontMcpSettingFacade->isEnabled($domainConfig->getId())) {
+            $articles[] = [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Shopping with an AI assistant',
                 self::ATTRIBUTE_NAME_KEY => t('Shopping with an AI assistant', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createAiAssistantArticleText($locale, $this->storefrontMcpUrlProvider->getResourceUrl($domainConfig)),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_2,
-            ], [
-                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Article for search testing',
-                self::ATTRIBUTE_NAME_KEY => t('How Dina chooses reliable electronics', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('Dina is preparing a comfortable home office and compares a monitor, headphones, and practical accessories before ordering.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                    t('A simple checklist before purchase', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                    t('She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                ),
-                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_NONE,
-            ],
+            ];
+        }
+
+        $articles[] = [
+            self::ATTRIBUTE_PLAIN_NAME_KEY => 'Article for search testing',
+            self::ATTRIBUTE_NAME_KEY => t('How Dina chooses reliable electronics', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
+                t('Dina is preparing a comfortable home office and compares a monitor, headphones, and practical accessories before ordering.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                t('A simple checklist before purchase', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                t('She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            ),
+            self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_NONE,
         ];
 
         foreach ($articles as &$article) {
@@ -437,5 +446,16 @@ class ArticleDataFixture extends AbstractReferenceFixture
     private function isMandatoryArticle(array $articleInputData): bool
     {
         return array_key_exists(self::REFERENCE_NAME_KEY, $articleInputData) && in_array($articleInputData[self::REFERENCE_NAME_KEY], self::ARTICLES_MANDATORY_ON_ALL_DOMAINS, true);
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    #[Override]
+    public function getDependencies(): array
+    {
+        return [
+            StorefrontMcpSettingDataFixture::class,
+        ];
     }
 }
