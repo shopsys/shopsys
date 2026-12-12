@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\McpBundle\Model\Storefront;
 
+use Shopsys\FrameworkBundle\Component\Redis\CleanStorefrontCacheFacade;
 use Shopsys\FrameworkBundle\Component\Setting\Setting;
 
 class StorefrontMcpSettingFacade
@@ -12,6 +13,7 @@ class StorefrontMcpSettingFacade
 
     public function __construct(
         protected readonly Setting $setting,
+        protected readonly CleanStorefrontCacheFacade $cleanStorefrontCacheFacade,
     ) {
     }
 
@@ -23,5 +25,7 @@ class StorefrontMcpSettingFacade
     public function setEnabled(bool $enabled, int $domainId): void
     {
         $this->setting->setForDomain(self::STOREFRONT_MCP_ENABLED, $enabled, $domainId);
+
+        $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::SETTINGS_QUERY_KEY_PART);
     }
 }
