@@ -203,7 +203,7 @@ class MailTemplateConfiguration
         foreach ($allOrderStatuses as $orderStatus) {
             $this->addMailTemplateVariables(
                 ExtendedClassNameResolver::resolve(OrderMail::class)::getMailTemplateNameByStatus($orderStatus),
-                $mailTemplateVariables->withNewName(t('Order') . ' - ' . $orderStatus->getName()),
+                $mailTemplateVariables->withNewName(t('Order - %statusName%', ['%statusName%' => $orderStatus->getName()])),
             );
         }
     }
@@ -217,7 +217,7 @@ class MailTemplateConfiguration
         foreach ($allComplaintStatuses as $complaintStatus) {
             $this->addMailTemplateVariables(
                 $this->complaintMail->getMailTemplateNameByStatus($complaintStatus),
-                $mailTemplateVariables->withNewName(t('Complaint') . ' - ' . $complaintStatus->getName()),
+                $mailTemplateVariables->withNewName(t('Complaint - %statusName%', ['%statusName%' => $complaintStatus->getName()])),
             );
         }
     }

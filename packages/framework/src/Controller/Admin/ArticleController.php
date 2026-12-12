@@ -93,10 +93,10 @@ class ArticleController extends AdminBaseController
     #[CanView]
     public function listAction(): Response
     {
-        $gridFooter1 = $this->getGrid(Article::PLACEMENT_FOOTER_1, t('Articles in footer') . ' 1');
-        $gridFooter2 = $this->getGrid(Article::PLACEMENT_FOOTER_2, t('Articles in footer') . ' 2');
-        $gridFooter3 = $this->getGrid(Article::PLACEMENT_FOOTER_3, t('Articles in footer') . ' 3');
-        $gridFooter4 = $this->getGrid(Article::PLACEMENT_FOOTER_4, t('Articles in footer') . ' 4');
+        $gridFooter1 = $this->getGrid(Article::PLACEMENT_FOOTER_1, t('Articles in footer %number%', ['%number%' => 1]));
+        $gridFooter2 = $this->getGrid(Article::PLACEMENT_FOOTER_2, t('Articles in footer %number%', ['%number%' => 2]));
+        $gridFooter3 = $this->getGrid(Article::PLACEMENT_FOOTER_3, t('Articles in footer %number%', ['%number%' => 3]));
+        $gridFooter4 = $this->getGrid(Article::PLACEMENT_FOOTER_4, t('Articles in footer %number%', ['%number%' => 4]));
         $gridNone = $this->getGrid(Article::PLACEMENT_NONE, t('Articles without positioning'));
         $articlesCountOnSelectedDomain = $this->articleFacade->getAllArticlesCountByDomainId($this->adminDomainTabsFacade->getSelectedDomainId());
 

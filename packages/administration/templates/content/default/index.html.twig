@@ -59,7 +59,7 @@
     <div class="row row-deck row-cards">
         {{ _self.statisticNumberWithPercent('Orders sold'|trans, newOrders, newOrdersTrend) }}
         {{ _self.statisticNumberWithPercent('New customers'|trans, newCustomers, newCustomersTrend) }}
-        {{ _self.statisticNumberWithPercent('Turnover in'|trans ~ ' ' ~ currencySymbolDefault(), ordersValue, ordersValueTrend) }}
+        {{ _self.statisticNumberWithPercent('Turnover in %currency%'|trans({'%currency%': currencySymbolDefault()}), ordersValue, ordersValueTrend) }}
     </div>
 
     <div class="row row-deck row-cards">

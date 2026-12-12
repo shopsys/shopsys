@@ -4,6 +4,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sk\n"
 
+msgid "Articles in footer %number%"
+msgstr "Články v päte %number%"
+
+msgid "Bulk coupons with prefix %prefix%"
+msgstr "Hromadné kupóny s prefixom %prefix%"
+
+msgid "Complaint - %statusName%"
+msgstr "Reklamácia - %statusName%"
+
 msgid "Created [complaint]"
 msgstr "Vytvorená"
 
@@ -16,8 +25,17 @@ msgstr "Naozaj chcete zobraziť %count% produkt?|Naozaj chcete zobraziť %count%
 msgid "Do you really want to hide %count% product?|Do you really want to hide %count% products?"
 msgstr "Naozaj chcete skryť %count% produkt?|Naozaj chcete skryť %count% produkty?|Naozaj chcete skryť %count% produktov?"
 
+msgid "Gift voucher %code%"
+msgstr "Darčekový poukaz %code%"
+
 msgid "Name [person]"
 msgstr "Meno"
+
+msgid "Order - %statusName%"
+msgstr "Objednávka - %statusName%"
+
+msgid "Order number %number%"
+msgstr "Objednávka č. %number%"
 
 msgid "\"Valid to\" must be greater than \"Valid from\""
 msgstr "\"Platí do\" musí byť väčšie ako \"Platí od\""
@@ -370,9 +388,6 @@ msgstr "Článok je viditeľný iba v administrácii."
 msgid "Article is ready to be displayed on the storefront."
 msgstr "Článok je pripravený na zobrazenie v storefronte."
 
-msgid "Articles in footer"
-msgstr "Články v päte"
-
 msgid "Articles overview"
 msgstr "Prehľad článkov"
 
@@ -555,9 +570,6 @@ msgstr "Značky"
 
 msgid "Browse files"
 msgstr "Prechádzať súbory"
-
-msgid "Bulk coupons with prefix"
-msgstr "Hromadné kupóny s prefixom"
 
 msgid "Bulk creation of promo codes"
 msgstr "Hromadné vytváranie promo kódov"
@@ -745,9 +757,6 @@ msgstr "IČO"
 msgid "Company registration number, e.g. 12345678. Do not confuse it with the tax identification number or VAT identification number."
 msgstr "Identifikačné číslo firmy (IČO), napr. 12345678. Nezamieňajte s DIČ ani IČ DPH."
 
-msgid "Complaint"
-msgstr "Reklamácia"
-
 msgid "Complaint ID"
 msgstr "ID reklamácie"
 
@@ -848,7 +857,7 @@ msgid "Create variant"
 msgstr "Vytvoriť variant"
 
 msgid "Created %dataType%: %readableValue%"
-msgstr "Vytvorené %dataType%: %readableValue%"
+msgstr "Pridané %dataType%: %readableValue%"
 
 msgid "Created at"
 msgstr "Vytvorené"
@@ -2425,9 +2434,6 @@ msgstr "Otvoriť v novom okne"
 msgid "Opening hours"
 msgstr "Otváracie hodiny"
 
-msgid "Order"
-msgstr "Objednávka"
-
 msgid "Order ID"
 msgstr "ID objednávky"
 
@@ -3005,7 +3011,7 @@ msgid "Remaining number of uses"
 msgstr "Zbývajúci počet použití"
 
 msgid "Removed %dataType%: %readableValue%"
-msgstr "Zmazaný %dataType%: %readableValue%"
+msgstr "Odobraté %dataType%: %readableValue%"
 
 msgid "Replace file"
 msgstr "Nahradiť súbor"

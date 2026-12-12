@@ -41,17 +41,17 @@ class DateTimeAgoRuntime implements RuntimeExtensionInterface
             );
         }
 
-        $datePart = match ($dateStr) {
-            $today => t('today'),
-            $yesterday => t('yesterday'),
-            default => throw new LogicException('Date should be either today or yesterday at this point'),
-        };
-
-        return $datePart . ' ' . t('at') . ' ' . $this->dateTimeFormatter->format(
+        $time = $this->dateTimeFormatter->format(
             $dateTime,
             IntlDateFormatter::NONE,
             IntlDateFormatter::MEDIUM,
             $this->administratorLocalizationFacade->getCurrentAdminLocaleOrDefault(),
         );
+
+        return match ($dateStr) {
+            $today => t('today at %time%', ['%time%' => $time]),
+            $yesterday => t('yesterday at %time%', ['%time%' => $time]),
+            default => throw new LogicException('Date should be either today or yesterday at this point'),
+        };
     }
 }

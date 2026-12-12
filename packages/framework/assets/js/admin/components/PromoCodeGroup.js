@@ -18,10 +18,8 @@ import Register from '../../common/utils/Register';
             const $parentRow = $(
                 '<tr class="js-grid-row">' +
                     '<td colspan="3">' +
-                    Translator.trans('Bulk coupons with prefix') +
-                    ' <b>' +
-                    prefix +
-                    '</b></td>' +
+                    Translator.trans('Bulk coupons with prefix %prefix%', { prefix: `<b>${prefix}</b>` }) +
+                    '</td>' +
                     '<td></td>' +
                     '<td class="text-end">' +
                     unpackButtonHtml +

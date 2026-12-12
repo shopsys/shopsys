@@ -4,6 +4,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+msgid "Articles in footer %number%"
+msgstr ""
+
+msgid "Bulk coupons with prefix %prefix%"
+msgstr ""
+
+msgid "Complaint - %statusName%"
+msgstr ""
+
 msgid "Created [complaint]"
 msgstr ""
 
@@ -16,7 +25,16 @@ msgstr ""
 msgid "Do you really want to hide %count% product?|Do you really want to hide %count% products?"
 msgstr ""
 
+msgid "Gift voucher %code%"
+msgstr ""
+
 msgid "Name [person]"
+msgstr ""
+
+msgid "Order - %statusName%"
+msgstr ""
+
+msgid "Order number %number%"
 msgstr ""
 
 msgid "\"Valid to\" must be greater than \"Valid from\""
@@ -370,9 +388,6 @@ msgstr ""
 msgid "Article is ready to be displayed on the storefront."
 msgstr ""
 
-msgid "Articles in footer"
-msgstr ""
-
 msgid "Articles overview"
 msgstr ""
 
@@ -554,9 +569,6 @@ msgid "Brands"
 msgstr ""
 
 msgid "Browse files"
-msgstr ""
-
-msgid "Bulk coupons with prefix"
 msgstr ""
 
 msgid "Bulk creation of promo codes"
@@ -743,9 +755,6 @@ msgid "Company number"
 msgstr ""
 
 msgid "Company registration number, e.g. 12345678. Do not confuse it with the tax identification number or VAT identification number."
-msgstr ""
-
-msgid "Complaint"
 msgstr ""
 
 msgid "Complaint ID"
@@ -2423,9 +2432,6 @@ msgid "Open in new window"
 msgstr ""
 
 msgid "Opening hours"
-msgstr ""
-
-msgid "Order"
 msgstr ""
 
 msgid "Order ID"

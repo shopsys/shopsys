@@ -2548,8 +2548,8 @@ msgstr "Zkuste upravit své hledání nebo filtr, abyste našli, co hledáte, ne
 msgid "Tuesday"
 msgstr "Úterý"
 
-msgid "Turnover in"
-msgstr "Obrat v"
+msgid "Turnover in %currency%"
+msgstr "Obrat v %currency%"
 
 msgid "Type"
 msgstr "Typ"
@@ -2770,9 +2770,6 @@ msgstr "a %count% další|a %count% další|a %count% dalších"
 msgid "articles"
 msgstr "článků"
 
-msgid "at"
-msgstr "v"
-
 msgid "blog articles"
 msgstr "článků blogu"
 
@@ -2857,8 +2854,8 @@ msgstr "SEO stránek"
 msgid "subscribers"
 msgstr "odběratelů newsletteru"
 
-msgid "today"
-msgstr "dnes"
+msgid "today at %time%"
+msgstr "dnes v %time%"
 
 msgid "type&nbsp;%key%&nbsp;to search"
 msgstr "stiskněte&nbsp;%key%&nbsp;pro hledání"
@@ -2884,8 +2881,8 @@ msgstr "s DPH"
 msgid "without VAT"
 msgstr "bez DPH"
 
-msgid "yesterday"
-msgstr "včera"
+msgid "yesterday at %time%"
+msgstr "včera v %time%"
 
 msgid "{1}Sales representative \"%label%\" is assigned to %count% customer and will be removed if you proceed.<br><br> Customer:<br> %customersEnumeration%<br><br> Do you really want to remove sales representative \"%label%\" permanently? |[2,10]Sales representative \"%label%\" is assigned to %count% customers and will be removed if you proceed.<br><br> Customers:<br> %customersEnumeration%<br><br> Do you really want to remove sales representative \"%label%\" permanently? |[11,Inf]Sales representative \"%label%\" is assigned to %count% customers and will be removed if you proceed.<br><br> Customers:<br> %customersEnumeration%<br> +%extraCount% more<br><br> Do you really want to remove sales representative \"%label%\" permanently?"
 msgstr "{1}Obchodní zástupce \"%label%\" je přiřazen k %count% zákazníkovi a bude odstraněn, pokud budete pokračovat.<br><br>Zákazník:<br>%customersEnumeration%<br><br>Opravdu chcete obchodního zástupce \"%label%\" trvale odstranit?|[2,10]Obchodní zástupce \"%label%\" je přiřazen k %count% zákazníkům a bude odstraněn, pokud budete pokračovat.<br><br>Zákazníci:<br>%customersEnumeration%<br><br>Opravdu chcete obchodního zástupce \"%label%\" trvale odstranit?|[11,14]Obchodní zástupce \"%label%\" je přiřazen k %count% zákazníkům a bude odstraněn, pokud budete pokračovat.<br><br>Zákazníci:<br>%customersEnumeration%<br>+%extraCount% další<br><br>Opravdu chcete obchodního zástupce \"%label%\" trvale odstranit?|[15,Inf]Obchodní zástupce \"%label%\" je přiřazen k %count% zákazníkům a bude odstraněn, pokud budete pokračovat.<br><br>Zákazníci:<br>%customersEnumeration%<br>+%extraCount% dalších<br><br>Opravdu chcete obchodního zástupce \"%label%\" trvale odstranit?"

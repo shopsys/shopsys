@@ -2548,8 +2548,8 @@ msgstr "Skúste upraviť svoje vyhľadávanie alebo filter, aby ste našli, čo 
 msgid "Tuesday"
 msgstr "Utorok"
 
-msgid "Turnover in"
-msgstr "Obrat v"
+msgid "Turnover in %currency%"
+msgstr "Obrat v %currency%"
 
 msgid "Type"
 msgstr "Typ"
@@ -2770,9 +2770,6 @@ msgstr "a %count% ďalšia|a %count% ďalšie|a %count% ďalších"
 msgid "articles"
 msgstr "článkov"
 
-msgid "at"
-msgstr "v"
-
 msgid "blog articles"
 msgstr "článkov blogu"
 
@@ -2857,8 +2854,8 @@ msgstr "SEO stránok"
 msgid "subscribers"
 msgstr "odberateľov"
 
-msgid "today"
-msgstr "dnes"
+msgid "today at %time%"
+msgstr "dnes o %time%"
 
 msgid "type&nbsp;%key%&nbsp;to search"
 msgstr "stlačte&nbsp;%key%&nbsp;pre vyhľadávanie"
@@ -2884,8 +2881,8 @@ msgstr "s DPH"
 msgid "without VAT"
 msgstr "bez DPH"
 
-msgid "yesterday"
-msgstr "včera"
+msgid "yesterday at %time%"
+msgstr "včera o %time%"
 
 msgid "{1}Sales representative \"%label%\" is assigned to %count% customer and will be removed if you proceed.<br><br> Customer:<br> %customersEnumeration%<br><br> Do you really want to remove sales representative \"%label%\" permanently? |[2,10]Sales representative \"%label%\" is assigned to %count% customers and will be removed if you proceed.<br><br> Customers:<br> %customersEnumeration%<br><br> Do you really want to remove sales representative \"%label%\" permanently? |[11,Inf]Sales representative \"%label%\" is assigned to %count% customers and will be removed if you proceed.<br><br> Customers:<br> %customersEnumeration%<br> +%extraCount% more<br><br> Do you really want to remove sales representative \"%label%\" permanently?"
 msgstr "{1}Obchodný zástupca \"%label%\" je priradený %count% zákazníkovi a bude odstránený ak budete pokračovať.<br><br> Zákazník:<br> %customersEnumeration%<br><br> Naozaj chcete odstrániť obchodného zástupcu \"%label%\" natrvalo? |[2,10]Obchodný zástupca \"%label%\" je priradený %count% zákazníkom a bude odstránený ak budete pokračovať.<br><br> Zákazníci:<br> %customersEnumeration%<br><br> Naozaj chcete odstrániť obchodného zástupcu \"%label%\" natrvalo? |[11,Inf]Obchodný zástupca \"%label%\" je priradený %count% zákazníkom a bude odstránený ak budete pokračovať.<br><br> Zákazníci:<br> %customersEnumeration%<br> +%extraCount% viac<br><br> Naozaj chcete odstrániť obchodného zástupcu \"%label%\" natrvalo?"
