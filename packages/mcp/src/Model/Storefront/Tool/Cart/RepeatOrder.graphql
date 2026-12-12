@@ -15,5 +15,10 @@ mutation RepeatOrder($orderUuid: Uuid!, $shouldMerge: Boolean = true) {
             priceWithVat
             priceWithoutVat
         }
+        modifications {
+            multipleAddedProductModifications {
+                notAddedProductNames
+            }
+        }
     }
 }

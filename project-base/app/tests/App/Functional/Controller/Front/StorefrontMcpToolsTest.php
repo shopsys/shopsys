@@ -10,6 +10,8 @@ use App\DataFixtures\Demo\ProductDataFixture;
 use App\DataFixtures\Demo\PromoCodeDataFixture;
 use App\Model\Customer\User\CustomerUser;
 use App\Model\Product\Product;
+use App\Model\Product\ProductDataFactory;
+use App\Model\Product\ProductFacade;
 use DateTimeImmutable;
 use GraphQL\Language\Parser;
 use GraphQL\Validator\DocumentValidator;
@@ -52,6 +54,16 @@ class StorefrontMcpToolsTest extends StorefrontMcpTestCase
      * @inject
      */
     protected OrderFacade $orderFacade;
+
+    /**
+     * @inject
+     */
+    protected ProductFacade $productFacade;
+
+    /**
+     * @inject
+     */
+    protected ProductDataFactory $productDataFactory;
 
     /**
      * @inject
@@ -276,6 +288,22 @@ class StorefrontMcpToolsTest extends StorefrontMcpTestCase
         $cart = $this->getToolResultContent($this->callTool('repeat_order', ['orderUuid' => $orderUuid]))['AddOrderItemsToCart'];
 
         $this->assertNotEmpty($cart['items']);
+    }
+
+    public function testRepeatedOrderReportsProductsThatCannotBeAdded(): void
+    {
+        $orderUuid = $this->getToolResultContent($this->callTool('list_orders', []))['orders']['edges'][0]['node']['uuid'];
+        $orderItem = array_first($this->orderFacade->getByUuid($orderUuid)->getProductItems());
+        $product = $orderItem->getProduct();
+        $this->assertNotNull($product);
+        $productData = $this->productDataFactory->createFromProduct($product);
+        $productData->sellingDenied = true;
+        $this->productFacade->edit($product->getId(), $productData);
+        $this->handleDispatchedRecalculationMessages();
+
+        $cart = $this->getToolResultContent($this->callTool('repeat_order', ['orderUuid' => $orderUuid]))['AddOrderItemsToCart'];
+
+        $this->assertSame([$orderItem->getName()], $cart['modifications']['multipleAddedProductModifications']['notAddedProductNames']);
     }
 
     public function testProductAddedToWishlistIsListed(): void
