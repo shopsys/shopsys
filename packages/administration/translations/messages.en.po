@@ -457,6 +457,9 @@ msgstr ""
 msgid "Content Management"
 msgstr ""
 
+msgid "Content media"
+msgstr ""
+
 msgid "Content-Security-Policy header"
 msgstr ""
 
@@ -1406,9 +1409,6 @@ msgid "Measurement units"
 msgstr ""
 
 msgid "Measurement units overview"
-msgstr ""
-
-msgid "Media"
 msgstr ""
 
 msgid "Medium"

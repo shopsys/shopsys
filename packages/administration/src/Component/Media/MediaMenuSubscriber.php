@@ -33,7 +33,7 @@ class MediaMenuSubscriber implements EventSubscriberInterface
 
         $event->getMenu()->getChild(SideMenuBuilder::ROOT_FILE)?->addChild('media', [
             'route' => 'admin_media_list',
-            'label' => t('Media'),
+            'label' => t('Content media'),
         ]);
     }
 }

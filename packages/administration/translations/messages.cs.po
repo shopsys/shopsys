@@ -457,6 +457,9 @@ msgstr "Nastavení kontaktní stránky"
 msgid "Content Management"
 msgstr "Správa obsahu"
 
+msgid "Content media"
+msgstr "Obsahová média"
+
 msgid "Content-Security-Policy header"
 msgstr "Hlavička Content-Security-Policy"
 
@@ -1407,9 +1410,6 @@ msgstr "Měrné jednotky"
 
 msgid "Measurement units overview"
 msgstr "Přehled měrných jednotek"
-
-msgid "Media"
-msgstr "Média"
 
 msgid "Medium"
 msgstr "Střední"
