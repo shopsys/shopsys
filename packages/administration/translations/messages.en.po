@@ -1021,7 +1021,10 @@ msgstr ""
 msgid "Expected delivery date"
 msgstr ""
 
-msgid "Expired"
+msgid "Expired [gift voucher]"
+msgstr ""
+
+msgid "Expired [price list]"
 msgstr ""
 
 msgid "Export CSV"

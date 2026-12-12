@@ -10,5 +10,5 @@
 } %}
 <span class="badge {{ badgeClassesByStatus[status] ?? 'bg-secondary-lt' }}">{{ labelsByStatus[status] ?? status }}</span>
 {% if isExpired|default(false) %}
-    <span class="badge bg-red text-white">{{ 'Expired'|trans }}</span>
+    <span class="badge bg-red text-white">{{ 'Expired [gift voucher]'|trans }}</span>
 {% endif %}

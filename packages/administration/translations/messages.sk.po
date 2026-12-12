@@ -1021,8 +1021,11 @@ msgstr "Vylúčené obchody"
 msgid "Expected delivery date"
 msgstr "Predpokladaný termín doručenia"
 
-msgid "Expired"
-msgstr "Vyprsané"
+msgid "Expired [gift voucher]"
+msgstr "Vypršal"
+
+msgid "Expired [price list]"
+msgstr "Vypršal"
 
 msgid "Export CSV"
 msgstr "Exportovať CSV"

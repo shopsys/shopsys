@@ -97,7 +97,7 @@ msgstr ""
 msgid "Expiration"
 msgstr ""
 
-msgid "Expired"
+msgid "Expired [token]"
 msgstr ""
 
 msgid "Expires at"

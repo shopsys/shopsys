@@ -97,7 +97,7 @@ msgstr "Takto exportované premenné prostredia sú dostupné iba v aktuálnej s
 msgid "Expiration"
 msgstr "Platnosť"
 
-msgid "Expired"
+msgid "Expired [token]"
 msgstr "Vypršal"
 
 msgid "Expires at"

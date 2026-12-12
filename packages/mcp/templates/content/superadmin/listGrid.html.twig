@@ -4,7 +4,7 @@
     {% if row.amt.revokedAt is not null %}
         <span class="badge bg-red-lt text-red-lt-fg">{{ 'Revoked'|trans }}</span>
     {% elseif row.amt.expiresAt|date('U') <= 'now'|date('U') %}
-        <span class="badge bg-yellow-lt text-yellow-lt-fg">{{ 'Expired'|trans }}</span>
+        <span class="badge bg-yellow-lt text-yellow-lt-fg">{{ 'Expired [token]'|trans }}</span>
     {% else %}
         <span class="badge bg-green-lt text-green-lt-fg">{{ 'Active'|trans }}</span>
     {% endif %}

@@ -1,7 +1,7 @@
 {% set statusMap = {
     '0': { 'class': 'green', 'label': 'Active'|trans },
     '1': { 'class': 'purple', 'label': 'Future'|trans },
-    '-1': { 'class': 'red', 'label': 'Expired'|trans }
+    '-1': { 'class': 'red', 'label': 'Expired [price list]'|trans }
 } %}
 <span class="status status-{{ statusMap[value].class }}">
     {{ statusMap[value].label }}
