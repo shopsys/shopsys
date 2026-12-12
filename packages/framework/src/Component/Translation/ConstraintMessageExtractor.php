@@ -121,7 +121,7 @@ class ConstraintMessageExtractor implements FileVisitorInterface, NodeVisitor
             }
 
             $message = new Message($messageId, $this->getTranslationDomain());
-            $message->addSource(new FileSource($this->file->getFilename(), $arg->getStartLine()));
+            $message->addSource(new FileSource($this->file->getPathname(), $arg->getStartLine()));
 
             $this->catalogue->add($message);
         }

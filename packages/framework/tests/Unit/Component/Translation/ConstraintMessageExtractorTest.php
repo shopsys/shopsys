@@ -60,6 +60,18 @@ class ConstraintMessageExtractorTest extends TestCase
         $this->assertCount(11, $actualCatalogue->getDomain('validators')->all());
     }
 
+    public function testSourceHasFullFilePath(): void
+    {
+        $file = new SplFileInfo(__DIR__ . '/Resources/ConstraintUsageClass.php');
+
+        $actualCatalogue = $this->extract($file);
+
+        $this->assertEquals(
+            [new FileSource($file->getPathname(), 13)],
+            $actualCatalogue->get('NotBlank message', 'validators')->getSources(),
+        );
+    }
+
     private function extract(SplFileInfo $file): MessageCatalogue
     {
         $phpParserNodeHelper = new PhpParserNodeHelper();

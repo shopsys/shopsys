@@ -111,7 +111,7 @@ final class CrudEntityNameExtractor implements FileVisitorInterface, NodeVisitor
     private function addMessage(string $messageId, int $line): void
     {
         $message = new Message($messageId);
-        $message->addSource(new FileSource($this->file->getFilename(), $line));
+        $message->addSource(new FileSource($this->file->getPathname(), $line));
 
         $this->catalogue->add($message);
     }

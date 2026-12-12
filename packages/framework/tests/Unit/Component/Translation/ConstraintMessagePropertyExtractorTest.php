@@ -25,11 +25,11 @@ class ConstraintMessagePropertyExtractorTest extends TestCase
         $expectedCatalogue = new MessageCatalogue();
 
         $message = new Message('This value will be extracted.', 'validators');
-        $message->addSource(new FileSource($file->getFilename(), 11));
+        $message->addSource(new FileSource($file->getPathname(), 11));
         $expectedCatalogue->add($message);
 
         $message = new Message('This value will also be extracted.', 'validators');
-        $message->addSource(new FileSource($file->getFilename(), 13));
+        $message->addSource(new FileSource($file->getPathname(), 13));
         $expectedCatalogue->add($message);
 
         $this->assertEquals($expectedCatalogue, $actualCatalogue);
@@ -55,11 +55,11 @@ class ConstraintMessagePropertyExtractorTest extends TestCase
         $expectedCatalogue = new MessageCatalogue();
 
         $message = new Message('Promoted message will be extracted.', 'validators');
-        $message->addSource(new FileSource($file->getFilename(), 12));
+        $message->addSource(new FileSource($file->getPathname(), 12));
         $expectedCatalogue->add($message);
 
         $message = new Message('Another promoted message.', 'validators');
-        $message->addSource(new FileSource($file->getFilename(), 13));
+        $message->addSource(new FileSource($file->getPathname(), 13));
         $expectedCatalogue->add($message);
 
         $this->assertEquals($expectedCatalogue, $actualCatalogue);
