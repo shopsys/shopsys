@@ -295,7 +295,7 @@ class StorefrontMcpToolsTest extends StorefrontMcpTestCase
         $orderUuid = $this->getToolResultContent($this->callTool('list_orders', []))['orders']['edges'][0]['node']['uuid'];
         $orderItem = array_first($this->orderFacade->getByUuid($orderUuid)->getProductItems());
         $product = $orderItem->getProduct();
-        $this->assertNotNull($product);
+        $this->assertInstanceOf(Product::class, $product);
         $productData = $this->productDataFactory->createFromProduct($product);
         $productData->sellingDenied = true;
         $this->productFacade->edit($product->getId(), $productData);
