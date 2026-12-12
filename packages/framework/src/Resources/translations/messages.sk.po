@@ -10,6 +10,12 @@ msgstr "Vytvorená"
 msgid "Created [inquiry]"
 msgstr "Vytvorený"
 
+msgid "Do you really want to display %count% product?|Do you really want to display %count% products?"
+msgstr "Naozaj chcete zobraziť %count% produkt?|Naozaj chcete zobraziť %count% produkty?|Naozaj chcete zobraziť %count% produktov?"
+
+msgid "Do you really want to hide %count% product?|Do you really want to hide %count% products?"
+msgstr "Naozaj chcete skryť %count% produkt?|Naozaj chcete skryť %count% produkty?|Naozaj chcete skryť %count% produktov?"
+
 msgid "Name [person]"
 msgstr "Meno"
 
@@ -1173,9 +1179,6 @@ msgstr "Zobraziť len produkty na sklade"
 
 msgid "Display products with special prices only"
 msgstr "Zobraziť len produkty so špeciálnymi cenami"
-
-msgid "Do you really want to %action% %count% product?"
-msgstr "Naozaj chcete %action% %count% produkt?"
 
 msgid "Do you really want to delete this file? It will be permanently deleted and unassigned from related records."
 msgstr "Naozaj chcete odstrániť tento súbor? Bude trvalo odstránený a odpojený od príbuzných záznamov."

@@ -10,7 +10,7 @@ export default class MassActionConfirm {
         $container.filterAllNodes('.js-mass-action-submit').click(event => {
             const $button = $(event.currentTarget);
             if (!MassActionConfirm.isConfirmed) {
-                const action = $('.js-mass-action-value option:selected').text().toLowerCase();
+                const confirmAction = $('.js-mass-action-value option:selected').data('confirm-action');
                 const selectType = $('.js-mass-action-select-type').val();
                 let count;
                 switch (selectType) {
@@ -23,10 +23,7 @@ export default class MassActionConfirm {
                 }
 
                 ConfirmWindow.show({
-                    content: Translator.trans('Do you really want to %action% %count% product?', {
-                        action: action,
-                        count: count,
-                    }),
+                    content: MassActionConfirm.getConfirmMessage(confirmAction, count),
                     style: 'warning',
                     continueEvent: () => {
                         MassActionConfirm.isConfirmed = true;
@@ -37,6 +34,20 @@ export default class MassActionConfirm {
                 return false;
             }
         });
+    }
+
+    static getConfirmMessage(confirmAction, count) {
+        if (confirmAction === 'hide') {
+            return Translator.transChoice(
+                'Do you really want to hide %count% product?|Do you really want to hide %count% products?',
+                count,
+            );
+        }
+
+        return Translator.transChoice(
+            'Do you really want to display %count% product?|Do you really want to display %count% products?',
+            count,
+        );
     }
 }
 

@@ -10,6 +10,12 @@ msgstr ""
 msgid "Created [inquiry]"
 msgstr ""
 
+msgid "Do you really want to display %count% product?|Do you really want to display %count% products?"
+msgstr ""
+
+msgid "Do you really want to hide %count% product?|Do you really want to hide %count% products?"
+msgstr ""
+
 msgid "Name [person]"
 msgstr ""
 
@@ -1172,9 +1178,6 @@ msgid "Display on stock products only"
 msgstr ""
 
 msgid "Display products with special prices only"
-msgstr ""
-
-msgid "Do you really want to %action% %count% product?"
 msgstr ""
 
 msgid "Do you really want to delete this file? It will be permanently deleted and unassigned from related records."

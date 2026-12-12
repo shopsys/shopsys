@@ -43,6 +43,12 @@ final class ProductMassActionFormType extends AbstractType
                     t('Hide') => ProductMassActionData::VALUE_PRODUCT_HIDE,
                     t('Display') => ProductMassActionData::VALUE_PRODUCT_SHOW,
                 ],
+                'choice_attr' => static fn (int $value): array => [
+                    'data-confirm-action' => match ($value) {
+                        ProductMassActionData::VALUE_PRODUCT_HIDE => 'hide',
+                        ProductMassActionData::VALUE_PRODUCT_SHOW => 'display',
+                    },
+                ],
             ])
             ->add('submit', SubmitType::class);
     }
