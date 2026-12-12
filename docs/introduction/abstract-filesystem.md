@@ -26,7 +26,7 @@ If you want to change the adapter used for Filesystem you must implement factory
 
 #### How to change storage adapter for WYSIWYG
 
-Files uploaded via WYSIWYG are managed in the administration by Media, which works with the `wysiwyg_filesystem` service.
+Files uploaded via WYSIWYG are managed in the administration in Content media, which works with the `wysiwyg_filesystem` service.
 The service is created by `MainFilesystemFactory` with the `%shopsys.filemanager_upload_dir%` root directory.
 If you want to store WYSIWYG files elsewhere, override the `wysiwyg_filesystem` service in your `services.yaml` file with your own factory.
 
