@@ -847,6 +847,8 @@ services:
 
     Shopsys\FrameworkBundle\Model\Product\Search\ProductElasticsearchConverter: ~
 
+    Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymEnabledChecker: ~
+
     Shopsys\FrameworkBundle\Model\Security\AdministratorChecker:
         arguments:
             - '%kernel.environment%'
