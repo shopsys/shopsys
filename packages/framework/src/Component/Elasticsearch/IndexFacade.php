@@ -281,7 +281,7 @@ class IndexFacade
         $this->indexRepository->createAlias($indexDefinition);
     }
 
-    protected function isIndexUpToDate(IndexDefinition $indexDefinition): bool
+    public function isIndexUpToDate(IndexDefinition $indexDefinition): bool
     {
         $existingIndexName = $this->indexRepository->findCurrentIndexNameForAlias($indexDefinition->getIndexAlias());
 

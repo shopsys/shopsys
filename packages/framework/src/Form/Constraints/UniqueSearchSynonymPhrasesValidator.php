@@ -36,19 +36,19 @@ class UniqueSearchSynonymPhrasesValidator extends ConstraintValidator
             return;
         }
 
-        $usedPhrases = $this->searchSynonymGroupFacade->getPhrasesUsedInOtherGroups(
+        $usedPhrasesIndexedByGroupId = $this->searchSynonymGroupFacade->getPhrasesUsedInOtherGroupsIndexedByGroupId(
             $value->domainId,
             ExtendedClassNameResolver::resolve(SearchSynonymPhraseHelper::class)::normalizePhrases($value->phrases),
             $constraint->searchSynonymGroup?->getId(),
         );
 
-        if ($usedPhrases === []) {
-            return;
+        // the ID of the other group is the cause, so the administration can link to the group
+        foreach ($usedPhrasesIndexedByGroupId as $searchSynonymGroupId => $usedPhrases) {
+            $this->context->buildViolation($constraint->message)
+                ->setParameter('{{ phrases }}', '"' . implode('", "', $usedPhrases) . '"')
+                ->setCause($searchSynonymGroupId)
+                ->atPath('phrases')
+                ->addViolation();
         }
-
-        $this->context->buildViolation($constraint->message)
-            ->setParameter('{{ phrases }}', '"' . implode('", "', $usedPhrases) . '"')
-            ->atPath('phrases')
-            ->addViolation();
     }
 }

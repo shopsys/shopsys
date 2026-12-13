@@ -184,6 +184,7 @@ If you set this option to `true`, domain url will be shown instead of domain nam
 #### limit_domains_by_ids
 
 Limits list of displayed domains to provided ids.
+The submitted domain must be one of them, otherwise the field is invalid.
 
 ### [FileUploadType]({{github.link}}/packages/framework/src/Form/FileUploadType.php)
 

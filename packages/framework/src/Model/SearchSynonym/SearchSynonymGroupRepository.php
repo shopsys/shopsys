@@ -36,17 +36,24 @@ class SearchSynonymGroupRepository
      */
     public function getPhrasesIndexedByGroupIdForDomain(int $domainId): array
     {
-        $rows = $this->em->createQueryBuilder()
+        $queryBuilder = $this->em->createQueryBuilder()
             ->select('IDENTITY(ssp.searchSynonymGroup) AS groupId, ssp.phrase')
             ->from(SearchSynonymPhrase::class, 'ssp')
             ->join('ssp.searchSynonymGroup', 'ssg')
             ->where('ssg.domainId = :domainId')
             ->setParameter('domainId', $domainId)
             ->orderBy('ssg.id')
-            ->addOrderBy('ssp.id')
-            ->getQuery()
-            ->getArrayResult();
+            ->addOrderBy('ssp.id');
 
+        return $this->indexPhrasesByGroupId($queryBuilder->getQuery()->getArrayResult());
+    }
+
+    /**
+     * @param array<int, array{groupId: int|string, phrase: string}> $rows
+     * @return array<int, string[]>
+     */
+    protected function indexPhrasesByGroupId(array $rows): array
+    {
         $phrasesIndexedByGroupId = [];
 
         foreach ($rows as $row) {
@@ -58,9 +65,9 @@ class SearchSynonymGroupRepository
 
     /**
      * @param string[] $phrases normalized phrases
-     * @return string[]
+     * @return array<int, string[]> the used phrases indexed by ID of the group that uses them
      */
-    public function getPhrasesUsedInOtherGroups(
+    public function getPhrasesUsedInOtherGroupsIndexedByGroupId(
         int $domainId,
         array $phrases,
         ?int $excludedSearchSynonymGroupId,
@@ -70,14 +77,15 @@ class SearchSynonymGroupRepository
         }
 
         $queryBuilder = $this->em->createQueryBuilder()
-            ->select('ssp.phrase')
+            ->select('IDENTITY(ssp.searchSynonymGroup) AS groupId, ssp.phrase')
             ->from(SearchSynonymPhrase::class, 'ssp')
             ->join('ssp.searchSynonymGroup', 'ssg')
             ->where('ssg.domainId = :domainId')
             ->andWhere('ssp.phrase IN (:phrases)')
             ->setParameter('domainId', $domainId)
             ->setParameter('phrases', $phrases)
-            ->orderBy('ssp.phrase');
+            ->orderBy('ssg.id')
+            ->addOrderBy('ssp.phrase');
 
         if ($excludedSearchSynonymGroupId !== null) {
             $queryBuilder
@@ -85,6 +93,6 @@ class SearchSynonymGroupRepository
                 ->setParameter('excludedSearchSynonymGroupId', $excludedSearchSynonymGroupId);
         }
 
-        return $queryBuilder->getQuery()->getSingleColumnResult();
+        return $this->indexPhrasesByGroupId($queryBuilder->getQuery()->getArrayResult());
     }
 }

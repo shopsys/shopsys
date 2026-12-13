@@ -50,7 +50,7 @@ class SearchSynonymGroupFacadeTest extends TransactionFunctionalTestCase
 
     public function testPhraseUsedInAnotherGroupOnTheSameDomainIsInvalid(): void
     {
-        $this->createSearchSynonymGroup(Domain::FIRST_DOMAIN_ID, ['lednička', 'chladnička']);
+        $searchSynonymGroup = $this->createSearchSynonymGroup(Domain::FIRST_DOMAIN_ID, ['lednička', 'chladnička']);
 
         $searchSynonymGroupData = $this->searchSynonymGroupDataFactory->create();
         $searchSynonymGroupData->domainId = Domain::FIRST_DOMAIN_ID;
@@ -61,6 +61,7 @@ class SearchSynonymGroupFacadeTest extends TransactionFunctionalTestCase
         $this->assertCount(1, $violations);
         $this->assertSame('phrases', $violations[0]->getPropertyPath());
         $this->assertStringContainsString('"lednička"', (string)$violations[0]->getMessage());
+        $this->assertSame($searchSynonymGroup->getId(), $violations[0]->getCause());
     }
 
     public function testEditedGroupDoesNotConflictWithItsOwnPhrases(): void
