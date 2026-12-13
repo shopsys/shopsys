@@ -6,6 +6,7 @@ namespace Shopsys\FrameworkBundle\Model\SearchSynonym;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
+use Shopsys\FrameworkBundle\Model\SearchSynonym\Messenger\SearchSynonymsChangedMessageDispatcher;
 
 class SearchSynonymGroupFacade
 {
@@ -14,6 +15,7 @@ class SearchSynonymGroupFacade
         protected readonly SearchSynonymGroupRepository $searchSynonymGroupRepository,
         protected readonly SearchSynonymGroupFactory $searchSynonymGroupFactory,
         protected readonly SearchSynonymPhraseFactory $searchSynonymPhraseFactory,
+        protected readonly SearchSynonymsChangedMessageDispatcher $searchSynonymsChangedMessageDispatcher,
     ) {
     }
 
@@ -24,6 +26,8 @@ class SearchSynonymGroupFacade
 
         $this->em->persist($searchSynonymGroup);
         $this->em->flush();
+
+        $this->searchSynonymsChangedMessageDispatcher->dispatchSearchSynonymsChangedMessage($searchSynonymGroup->getDomainId());
 
         return $searchSynonymGroup;
     }
@@ -36,6 +40,8 @@ class SearchSynonymGroupFacade
 
         $this->em->flush();
 
+        $this->searchSynonymsChangedMessageDispatcher->dispatchSearchSynonymsChangedMessage($searchSynonymGroup->getDomainId());
+
         return $searchSynonymGroup;
     }
 
@@ -43,13 +49,25 @@ class SearchSynonymGroupFacade
     {
         $searchSynonymGroup = $this->getById($searchSynonymGroupId);
 
+        $domainId = $searchSynonymGroup->getDomainId();
+
         $this->em->remove($searchSynonymGroup);
         $this->em->flush();
+
+        $this->searchSynonymsChangedMessageDispatcher->dispatchSearchSynonymsChangedMessage($domainId);
     }
 
     public function getById(int $searchSynonymGroupId): SearchSynonymGroup
     {
         return $this->searchSynonymGroupRepository->getById($searchSynonymGroupId);
+    }
+
+    /**
+     * @return array<int, string[]>
+     */
+    public function getPhrasesIndexedByGroupIdForDomain(int $domainId): array
+    {
+        return $this->searchSynonymGroupRepository->getPhrasesIndexedByGroupIdForDomain($domainId);
     }
 
     /**

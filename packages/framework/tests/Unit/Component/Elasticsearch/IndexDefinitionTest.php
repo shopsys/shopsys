@@ -11,6 +11,7 @@ use Shopsys\FrameworkBundle\Component\Elasticsearch\Exception\ElasticsearchInval
 use Shopsys\FrameworkBundle\Component\Elasticsearch\IndexDefinition;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\IndexDefinitionModifier;
 use Shopsys\FrameworkBundle\Component\Environment\EnvironmentType;
+use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupFacade;
 
 class IndexDefinitionTest extends TestCase
 {
@@ -22,7 +23,7 @@ class IndexDefinitionTest extends TestCase
         int $domainId,
         string $expectedResult,
     ): void {
-        $indexDefinition = new IndexDefinition($indexName, $definitionsDirectory, $indexPrefix, $domainId, new IndexDefinitionModifier(EnvironmentType::TEST, false));
+        $indexDefinition = new IndexDefinition($indexName, $definitionsDirectory, $indexPrefix, $domainId, $this->createIndexDefinitionModifier(EnvironmentType::TEST, false));
         $this->assertSame($expectedResult, $indexDefinition->getIndexAlias());
     }
 
@@ -93,7 +94,7 @@ class IndexDefinitionTest extends TestCase
         bool $expectedResult,
     ): void {
         $definitionDirectory = __DIR__ . '/__fixtures/definitions/valid/';
-        $indexDefinition = new IndexDefinition('product', $definitionDirectory, $indexPrefix, $domainId, new IndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
+        $indexDefinition = new IndexDefinition('product', $definitionDirectory, $indexPrefix, $domainId, $this->createIndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
 
         $this->assertSame($expectedResult, $indexDefinition->isVersionedIndexNameOf($indexName));
     }
@@ -101,14 +102,14 @@ class IndexDefinitionTest extends TestCase
     public function testGetDefinitionReturnsDefinition(): void
     {
         $definitionDirectory = __DIR__ . '/__fixtures/definitions/valid/';
-        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, new IndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
+        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, $this->createIndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
         $this->assertSame(['foo' => 'bar'], $indexDefinition->getDefinition());
     }
 
     public function testGetDefinitionOnInvalidJsonThrowsException(): void
     {
         $definitionDirectory = __DIR__ . '/__fixtures/definitions/invalidJson/';
-        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, new IndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
+        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, $this->createIndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
 
         $this->expectException(ElasticsearchInvalidJsonInDefinitionFileException::class);
         $indexDefinition->getDefinition();
@@ -117,7 +118,7 @@ class IndexDefinitionTest extends TestCase
     public function testGetDefinitionOnNonExistingDefinitionThrowsException(): void
     {
         $definitionDirectory = __DIR__ . '/__fixtures/definitions/non-existing-folder-id-3e85ba/';
-        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, new IndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
+        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, $this->createIndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
 
         $this->expectException(ElasticsearchCannotReadDefinitionFileException::class);
         $indexDefinition->getDefinition();
@@ -126,7 +127,23 @@ class IndexDefinitionTest extends TestCase
     public function testGetVersionedIndexName(): void
     {
         $definitionDirectory = __DIR__ . '/__fixtures/definitions/valid/';
-        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, new IndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
+        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, $this->createIndexDefinitionModifier(EnvironmentType::PRODUCTION, false));
+
+        $this->assertSame('product_1_49a3696adf0fbfacc12383a2d7400d51', $indexDefinition->getVersionedIndexName());
+    }
+
+    public function testDefinitionIsModifiedOnlyOnce(): void
+    {
+        $indexDefinitionModifierMock = $this->createMock(IndexDefinitionModifier::class);
+        $indexDefinitionModifierMock
+            ->expects($this->once())
+            ->method('modifyDefinition')
+            ->willReturn(['foo' => 'bar']);
+        $definitionDirectory = __DIR__ . '/__fixtures/definitions/valid/';
+        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, $indexDefinitionModifierMock);
+
+        $indexDefinition->getDefinition();
+        $indexDefinition->getVersionedIndexName();
 
         $this->assertSame('product_1_49a3696adf0fbfacc12383a2d7400d51', $indexDefinition->getVersionedIndexName());
     }
@@ -134,7 +151,7 @@ class IndexDefinitionTest extends TestCase
     public function testDevEnvironmentIsLimited(): void
     {
         $definitionDirectory = __DIR__ . '/__fixtures/definitions/valid/';
-        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, new IndexDefinitionModifier(EnvironmentType::DEVELOPMENT, false));
+        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, $this->createIndexDefinitionModifier(EnvironmentType::DEVELOPMENT, false));
         $this->assertSame(
             [
                 'foo' => 'bar',
@@ -152,7 +169,7 @@ class IndexDefinitionTest extends TestCase
     public function testProdEnvironmentIsLimitedWhenForced(): void
     {
         $definitionDirectory = __DIR__ . '/__fixtures/definitions/valid/';
-        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, new IndexDefinitionModifier(EnvironmentType::PRODUCTION, true));
+        $indexDefinition = new IndexDefinition('product', $definitionDirectory, '', 1, $this->createIndexDefinitionModifier(EnvironmentType::PRODUCTION, true));
         $this->assertSame(
             [
                 'foo' => 'bar',
@@ -165,5 +182,12 @@ class IndexDefinitionTest extends TestCase
             ],
             $indexDefinition->getDefinition(),
         );
+    }
+
+    private function createIndexDefinitionModifier(
+        string $environment,
+        bool $forceElasticLimit,
+    ): IndexDefinitionModifier {
+        return new IndexDefinitionModifier($environment, $forceElasticLimit, $this->createStub(SearchSynonymGroupFacade::class));
     }
 }
