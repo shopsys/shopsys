@@ -19,6 +19,11 @@
                     "type": "edgeNGram",
                     "min_gram": 2,
                     "max_gram": 20
+                },
+                "search_synonyms": {
+                    "type": "synonym_graph",
+                    "synonyms": [],
+                    "lenient": true
                 }
             },
             "tokenizer": {
@@ -38,6 +43,40 @@
                     "tokenizer": "keep_special_chars",
                     "filter": [
                         "lowercase",
+                        "asciifolding"
+                    ]
+                },
+                "full_with_diacritic_synonyms": {
+                    "tokenizer": "keep_special_chars",
+                    "filter": [
+                        "lowercase",
+                        "search_synonyms"
+                    ]
+                },
+                "full_without_diacritic_synonyms": {
+                    "tokenizer": "keep_special_chars",
+                    "filter": [
+                        "lowercase",
+                        "asciifolding",
+                        "search_synonyms"
+                    ]
+                },
+                "full_without_diacritic_html_synonyms": {
+                    "char_filter": "html_strip",
+                    "tokenizer": "keep_special_chars",
+                    "filter": [
+                        "lowercase",
+                        "asciifolding",
+                        "search_synonyms"
+                    ]
+                },
+                "stemming_synonyms": {
+                    "tokenizer": "standard",
+                    "filter": [
+                        "lowercase",
+                        "search_synonyms",
+                        "english_stemmer",
+                        "english_stop",
                         "asciifolding"
                     ]
                 },
@@ -379,24 +418,27 @@
             "searching_names": {
                 "type": "text",
                 "analyzer": "stemming",
+                "search_analyzer": "stemming_synonyms",
                 "fields": {
                     "full_with_diacritic": {
                         "type": "text",
-                        "analyzer": "full_with_diacritic"
+                        "analyzer": "full_with_diacritic",
+                        "search_analyzer": "full_with_diacritic_synonyms"
                     },
                     "full_without_diacritic": {
                         "type": "text",
-                        "analyzer": "full_without_diacritic"
+                        "analyzer": "full_without_diacritic",
+                        "search_analyzer": "full_without_diacritic_synonyms"
                     },
                     "edge_ngram_with_diacritic": {
                         "type": "text",
                         "analyzer": "edge_ngram_with_diacritic",
-                        "search_analyzer": "full_with_diacritic"
+                        "search_analyzer": "full_with_diacritic_synonyms"
                     },
                     "edge_ngram_without_diacritic": {
                         "type": "text",
                         "analyzer": "edge_ngram_without_diacritic",
-                        "search_analyzer": "full_without_diacritic"
+                        "search_analyzer": "full_without_diacritic_synonyms"
                     },
                     "keyword": {
                         "type": "icu_collation_keyword",
@@ -408,7 +450,7 @@
             "searching_descriptions": {
                 "type": "text",
                 "analyzer": "edge_ngram_without_diacritic_html",
-                "search_analyzer": "full_without_diacritic_html"
+                "search_analyzer": "full_without_diacritic_html_synonyms"
             },
             "searching_catnums": {
                 "type": "text",
@@ -447,29 +489,32 @@
             "searching_short_descriptions": {
                 "type": "text",
                 "analyzer": "edge_ngram_without_diacritic",
-                "search_analyzer": "full_without_diacritic"
+                "search_analyzer": "full_without_diacritic_synonyms"
             },
             "searching_seo_titles": {
                 "type": "text",
                 "analyzer": "stemming",
+                "search_analyzer": "stemming_synonyms",
                 "fields": {
                     "full_with_diacritic": {
                         "type": "text",
-                        "analyzer": "full_with_diacritic"
+                        "analyzer": "full_with_diacritic",
+                        "search_analyzer": "full_with_diacritic_synonyms"
                     },
                     "full_without_diacritic": {
                         "type": "text",
-                        "analyzer": "full_without_diacritic"
+                        "analyzer": "full_without_diacritic",
+                        "search_analyzer": "full_without_diacritic_synonyms"
                     },
                     "edge_ngram_with_diacritic": {
                         "type": "text",
                         "analyzer": "edge_ngram_with_diacritic",
-                        "search_analyzer": "full_with_diacritic"
+                        "search_analyzer": "full_with_diacritic_synonyms"
                     },
                     "edge_ngram_without_diacritic": {
                         "type": "text",
                         "analyzer": "edge_ngram_without_diacritic",
-                        "search_analyzer": "full_without_diacritic"
+                        "search_analyzer": "full_without_diacritic_synonyms"
                     },
                     "keyword": {
                         "type": "icu_collation_keyword",
@@ -481,24 +526,27 @@
             "searching_seo_h1s": {
                 "type": "text",
                 "analyzer": "stemming",
+                "search_analyzer": "stemming_synonyms",
                 "fields": {
                     "full_with_diacritic": {
                         "type": "text",
-                        "analyzer": "full_with_diacritic"
+                        "analyzer": "full_with_diacritic",
+                        "search_analyzer": "full_with_diacritic_synonyms"
                     },
                     "full_without_diacritic": {
                         "type": "text",
-                        "analyzer": "full_without_diacritic"
+                        "analyzer": "full_without_diacritic",
+                        "search_analyzer": "full_without_diacritic_synonyms"
                     },
                     "edge_ngram_with_diacritic": {
                         "type": "text",
                         "analyzer": "edge_ngram_with_diacritic",
-                        "search_analyzer": "full_with_diacritic"
+                        "search_analyzer": "full_with_diacritic_synonyms"
                     },
                     "edge_ngram_without_diacritic": {
                         "type": "text",
                         "analyzer": "edge_ngram_without_diacritic",
-                        "search_analyzer": "full_without_diacritic"
+                        "search_analyzer": "full_without_diacritic_synonyms"
                     },
                     "keyword": {
                         "type": "icu_collation_keyword",
@@ -510,7 +558,7 @@
             "searching_seo_meta_descriptions": {
                 "type": "text",
                 "analyzer": "edge_ngram_without_diacritic",
-                "search_analyzer": "full_without_diacritic"
+                "search_analyzer": "full_without_diacritic_synonyms"
             },
             "slug": {
                 "type": "text"
