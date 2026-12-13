@@ -38,3 +38,7 @@ services:
             $enabledDomainIds: '%env(LUIGIS_BOX_ENABLED_DOMAIN_IDS)%'
         tags:
             - { name: 'shopsys.frontend_api.products_search_results_provider', priority: 100 }
+
+    Shopsys\LuigisBoxBundle\Model\SearchSynonym\LuigisBoxSearchSynonymDisabledDomainIdsProvider:
+        arguments:
+            $luigisBoxEnabledDomainIds: '%env(LUIGIS_BOX_ENABLED_DOMAIN_IDS)%'
