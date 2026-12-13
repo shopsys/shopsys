@@ -25,6 +25,9 @@ msgstr ""
 msgid "Administrator with user name \"{{ value }}\" is already registered"
 msgstr ""
 
+msgid "Already used in another synonym group on this domain: {{ phrases }}"
+msgstr ""
+
 msgid "Amount of money should be greater than or equal to zero."
 msgstr ""
 
@@ -296,6 +299,9 @@ msgid "Please enter at least one discount limit"
 msgstr ""
 
 msgid "Please enter at least one price"
+msgstr ""
+
+msgid "Please enter at least two different phrases"
 msgstr ""
 
 msgid "Please enter bank account number"
@@ -713,6 +719,9 @@ msgid "The amount of money should be {{ limit }} or more."
 msgstr ""
 
 msgid "The email is already registered on given domain."
+msgstr ""
+
+msgid "This domain is not available"
 msgstr ""
 
 msgid "This field must be empty"

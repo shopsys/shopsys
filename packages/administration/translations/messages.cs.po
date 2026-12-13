@@ -370,6 +370,9 @@ msgstr "Log změn"
 msgid "Change the extension?"
 msgstr "Změnit příponu?"
 
+msgid "Changes of search synonyms are being applied. The search uses the previous synonyms until then."
+msgstr "Změny synonym pro vyhledávání se právě aplikují. Do té doby vyhledávání používá předchozí synonyma."
+
 msgid "Changes saved."
 msgstr "Změny byly uloženy."
 
@@ -903,6 +906,9 @@ msgstr "Upravit osobní údaje"
 
 msgid "Edit the combination with SEO values"
 msgstr "Editace kombinace se SEO hodnotami"
+
+msgid "Edit the group"
+msgstr "Upravit skupinu"
 
 msgid "Edit tracking"
 msgstr "Upravit sledování zásilky"
@@ -1900,6 +1906,12 @@ msgstr "Telefonní předvolby"
 msgid "Phone prefixes settings"
 msgstr "Nastavení telefonních předvoleb"
 
+msgid "Phrases"
+msgstr "Fráze"
+
+msgid "Phrases in a group are equivalent: searching for any of them finds the products of all phrases in the group. Use it for synonyms, abbreviations and common misspellings. Changes are applied to the search in the background within a few minutes."
+msgstr "Fráze ve skupině jsou rovnocenné: hledání kterékoli z nich najde produkty všech frází ve skupině. Použijte je pro synonyma, zkratky a časté překlepy. Změny se do vyhledávání promítnou na pozadí během několika minut."
+
 msgid "Pin"
 msgstr "Připnout"
 
@@ -2289,6 +2301,15 @@ msgstr "Hledat v: %fields%"
 
 msgid "Search navigation"
 msgstr "Vyhledat v navigaci"
+
+msgid "Search synonym group"
+msgstr "Skupina synonym pro vyhledávání"
+
+msgid "Search synonym groups"
+msgstr "Skupiny synonym pro vyhledávání"
+
+msgid "Search synonyms are not available on this domain because its search does not use them."
+msgstr "Synonyma pro vyhledávání nejsou na této doméně dostupná, protože je její vyhledávání nepoužívá."
 
 msgid "Searching in all currencies"
 msgstr "Vyhledává se ve všech měnách"

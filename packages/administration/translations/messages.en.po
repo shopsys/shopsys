@@ -370,6 +370,9 @@ msgstr ""
 msgid "Change the extension?"
 msgstr ""
 
+msgid "Changes of search synonyms are being applied. The search uses the previous synonyms until then."
+msgstr ""
+
 msgid "Changes saved."
 msgstr ""
 
@@ -902,6 +905,9 @@ msgid "Edit personal data"
 msgstr ""
 
 msgid "Edit the combination with SEO values"
+msgstr ""
+
+msgid "Edit the group"
 msgstr ""
 
 msgid "Edit tracking"
@@ -1900,6 +1906,12 @@ msgstr ""
 msgid "Phone prefixes settings"
 msgstr ""
 
+msgid "Phrases"
+msgstr ""
+
+msgid "Phrases in a group are equivalent: searching for any of them finds the products of all phrases in the group. Use it for synonyms, abbreviations and common misspellings. Changes are applied to the search in the background within a few minutes."
+msgstr ""
+
 msgid "Pin"
 msgstr ""
 
@@ -2288,6 +2300,15 @@ msgid "Search in: %fields%"
 msgstr ""
 
 msgid "Search navigation"
+msgstr ""
+
+msgid "Search synonym group"
+msgstr ""
+
+msgid "Search synonym groups"
+msgstr ""
+
+msgid "Search synonyms are not available on this domain because its search does not use them."
 msgstr ""
 
 msgid "Searching in all currencies"

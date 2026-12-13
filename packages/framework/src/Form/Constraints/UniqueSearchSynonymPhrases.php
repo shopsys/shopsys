@@ -16,7 +16,7 @@ class UniqueSearchSynonymPhrases extends Constraint
      */
     #[HasNamedArguments]
     public function __construct(
-        public string $message = 'Phrases {{ phrases }} are already used in another synonym group on this domain.',
+        public string $message = 'Already used in another synonym group on this domain: {{ phrases }}',
         public ?SearchSynonymGroup $searchSynonymGroup = null,
         ?array $groups = null,
         mixed $payload = null,
