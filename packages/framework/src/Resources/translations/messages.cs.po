@@ -2389,6 +2389,9 @@ msgstr "Odvoz starého spotřebiče"
 msgid "One domain cannot be used in two groups"
 msgstr "Stejná doména nemůže být použita ve dvou skupinách"
 
+msgid "One phrase per line. A phrase can have more words. Searching for any of the phrases finds the products of all phrases in the group."
+msgstr "Jedna fráze na řádek. Fráze může mít více slov. Hledání kterékoli z frází najde produkty všech frází ve skupině."
+
 msgid "Only 100 characters will be exported to the Google feed custom label, so not all chosen services may appear in it."
 msgstr "Do custom labelu v google feedu se vyexportuje jen 100 znaků, nemusí se v něm tedy projevit všechny zvolené služby."
 
@@ -2703,6 +2706,9 @@ msgstr "Nastavení telefonních předvoleb bylo upraveno."
 
 msgid "Phone prefixes"
 msgstr "Telefonní předvolby"
+
+msgid "Phrases"
+msgstr "Fráze"
 
 msgid "Pickup point"
 msgstr "Odběrné místo"

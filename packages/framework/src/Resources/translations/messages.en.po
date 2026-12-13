@@ -2389,6 +2389,9 @@ msgstr ""
 msgid "One domain cannot be used in two groups"
 msgstr ""
 
+msgid "One phrase per line. A phrase can have more words. Searching for any of the phrases finds the products of all phrases in the group."
+msgstr ""
+
 msgid "Only 100 characters will be exported to the Google feed custom label, so not all chosen services may appear in it."
 msgstr ""
 
@@ -2702,6 +2705,9 @@ msgid "Phone prefix settings modified."
 msgstr ""
 
 msgid "Phone prefixes"
+msgstr ""
+
+msgid "Phrases"
 msgstr ""
 
 msgid "Pickup point"

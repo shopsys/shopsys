@@ -349,6 +349,9 @@ msgstr ""
 msgid "Change log"
 msgstr ""
 
+msgid "Changes of search synonyms are being applied. The search uses the previous synonyms until then."
+msgstr ""
+
 msgid "Choose"
 msgstr ""
 
@@ -860,6 +863,9 @@ msgid "Edit personal data"
 msgstr ""
 
 msgid "Edit the combination with SEO values"
+msgstr ""
+
+msgid "Edit the group"
 msgstr ""
 
 msgid "Edit tracking"
@@ -1786,6 +1792,12 @@ msgstr ""
 msgid "Phone prefixes settings"
 msgstr ""
 
+msgid "Phrases"
+msgstr ""
+
+msgid "Phrases in a group are equivalent: searching for any of them finds the products of all phrases in the group. Use it for synonyms, abbreviations and common misspellings. Changes are applied to the search in the background within a few minutes."
+msgstr ""
+
 msgid "Pin"
 msgstr ""
 
@@ -2128,6 +2140,9 @@ msgstr ""
 msgid "Search by order number, email, name, or UUID..."
 msgstr ""
 
+msgid "Search by phrase..."
+msgstr ""
+
 msgid "Search by section name…"
 msgstr ""
 
@@ -2144,6 +2159,15 @@ msgid "Search in uploaded files by filename, extension or translated name. It is
 msgstr ""
 
 msgid "Search navigation"
+msgstr ""
+
+msgid "Search synonym group"
+msgstr ""
+
+msgid "Search synonym groups"
+msgstr ""
+
+msgid "Search synonyms are not available on this domain because its search does not use them."
 msgstr ""
 
 msgid "Searching in all currencies"
@@ -2168,6 +2192,9 @@ msgid "Searching searches in Key, Original translation and User translation."
 msgstr ""
 
 msgid "Searching searches in email. It is possible to use wildcards * and ?."
+msgstr ""
+
+msgid "Searching searches in phrases. It is possible to use wildcards * and ?."
 msgstr ""
 
 msgid "Searching searches in product name and product catalog number. It is possible to use wildcards * and ?."
