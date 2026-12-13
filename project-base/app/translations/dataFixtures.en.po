@@ -2785,6 +2785,9 @@ msgstr ""
 msgid "black"
 msgstr ""
 
+msgid "camera"
+msgstr ""
+
 msgid "classic"
 msgstr ""
 
@@ -2831,6 +2834,9 @@ msgid "description of TV, audio in sale seo category"
 msgstr ""
 
 msgid "description of TV, audio plasma with HDMI seo category"
+msgstr ""
+
+msgid "digital camera"
 msgstr ""
 
 msgid "electronics-color-black"
@@ -2923,6 +2929,9 @@ msgstr ""
 msgid "ml"
 msgstr ""
 
+msgid "mobile phone"
+msgstr ""
+
 msgid "m³"
 msgstr ""
 
@@ -2980,7 +2989,13 @@ msgstr ""
 msgid "short description of TV, audio plasma with HDMI seo category"
 msgstr ""
 
+msgid "smart phone"
+msgstr ""
+
 msgid "t"
+msgstr ""
+
+msgid "television"
 msgstr ""
 
 msgid "the Czech Post will try to deliver your parcel on time, but it will not succeed and despite the constant presence of your person at home, it will not catch you and you will have to pick up the parcel personally at the counter. Here, however, you have to endure an endlessly long line and an eternally grumpy lady postman."
@@ -3020,6 +3035,9 @@ msgid "title of TV, audio in sale seo category"
 msgstr ""
 
 msgid "title of TV, audio plasma with HDMI seo category"
+msgstr ""
+
+msgid "tv set"
 msgstr ""
 
 msgid "tv-audio-from-cheapest"

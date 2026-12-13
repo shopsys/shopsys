@@ -71,15 +71,24 @@ class SearchSynonymGroupFacade
     }
 
     /**
-     * @param string[] $normalizedPhrases
-     * @return string[]
+     * @param int[] $searchSynonymGroupIds
+     * @return array<int, string[]>
      */
-    public function getPhrasesUsedInOtherGroups(
+    public function getPhrasesIndexedByGroupIds(array $searchSynonymGroupIds): array
+    {
+        return $this->searchSynonymGroupRepository->getPhrasesIndexedByGroupIds($searchSynonymGroupIds);
+    }
+
+    /**
+     * @param string[] $normalizedPhrases
+     * @return array<int, string[]> the used phrases indexed by ID of the group that uses them
+     */
+    public function getPhrasesUsedInOtherGroupsIndexedByGroupId(
         int $domainId,
         array $normalizedPhrases,
         ?int $excludedSearchSynonymGroupId,
     ): array {
-        return $this->searchSynonymGroupRepository->getPhrasesUsedInOtherGroups($domainId, $normalizedPhrases, $excludedSearchSynonymGroupId);
+        return $this->searchSynonymGroupRepository->getPhrasesUsedInOtherGroupsIndexedByGroupId($domainId, $normalizedPhrases, $excludedSearchSynonymGroupId);
     }
 
     /**

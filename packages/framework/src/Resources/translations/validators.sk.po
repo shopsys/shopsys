@@ -25,6 +25,9 @@ msgstr "Správca s e-mailom \"{{ value }}\" je už zaregistrovaný"
 msgid "Administrator with user name \"{{ value }}\" is already registered"
 msgstr "Správca s používateľským menom \"{{ value }}\" je už zaregistrovaný"
 
+msgid "Already used in another synonym group on this domain: {{ phrases }}"
+msgstr "Už použité v inej skupine synoným na tejto doméne: {{ phrases }}"
+
 msgid "Amount of money should be greater than or equal to zero."
 msgstr "Suma penáz musí byť väčšia alebo rovná nule."
 
@@ -297,6 +300,9 @@ msgstr "Prosím, zadajte aspoň jeden limit zľavy"
 
 msgid "Please enter at least one price"
 msgstr "Prosím, zadajte aspoň jednu cenu"
+
+msgid "Please enter at least two different phrases"
+msgstr "Zadajte prosím aspoň dve rôzne frázy"
 
 msgid "Please enter bank account number"
 msgstr "Prosím, zadajte číslo bankového účtu"
@@ -681,6 +687,9 @@ msgstr "Cieľ presmerovania musí byť relatívna cesta (s lomítkom na začiatk
 
 msgid "Same title complement is used on another domain"
 msgstr "Rovnaký doplnok titulku je použitý na inej doméne"
+
+msgid "Search synonyms are not available on this domain"
+msgstr "Synonymá pre vyhľadávanie nie sú na tejto doméne dostupné"
 
 msgid "Seo page with slug {{ pageSlug }} already exists"
 msgstr "SEO stránka so slugom {{ pageSlug }} už existuje"

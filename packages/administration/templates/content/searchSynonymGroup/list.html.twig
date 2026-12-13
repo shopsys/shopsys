@@ -1,0 +1,35 @@
+{% extends '@ShopsysAdministration/crud/list.html.twig' %}
+
+{% block before_grid %}
+    {% if not isEnabledOnSelectedDomain %}
+        <div class="alert alert-info" role="alert">
+            {{ 'Search synonyms are not available on this domain because its search does not use them.'|trans }}
+        </div>
+    {% else %}
+        {% if isMigrationPending %}
+            <div class="alert alert-warning" role="alert">
+                {{ 'Changes of search synonyms are being applied. The search uses the previous synonyms until then.'|trans }}
+            </div>
+        {% endif %}
+
+        <p>
+            {{ 'Phrases in a group are equivalent: searching for any of them finds the products of all phrases in the group. Use it for synonyms, abbreviations and common misspellings. Changes are applied to the search in the background within a few minutes.'|trans }}
+        </p>
+
+        {{ form_start(quickSearchForm) }}
+        {% include '@ShopsysAdministration/partial/_quick_search_form.html.twig' with {
+            title: 'Quick search'|trans,
+            form_input: quickSearchForm.text,
+            form_submit: quickSearchForm.submit,
+            info_message: 'Searching searches in phrases. It is possible to use wildcards * and ?.'|trans,
+            placeholder: 'Search by phrase...'|trans
+        } %}
+        {{ form_end(quickSearchForm) }}
+    {% endif %}
+{% endblock %}
+
+{% block grid %}
+    {% if isEnabledOnSelectedDomain %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

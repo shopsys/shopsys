@@ -234,6 +234,8 @@ services:
             $environment: '%kernel.environment%'
             $forceElasticLimit: '%env(bool:FORCE_ELASTIC_LIMITS)%'
 
+    Shopsys\FrameworkBundle\Component\Elasticsearch\IndexMigrationChecker: ~
+
     Shopsys\FrameworkBundle\Component\Elasticsearch\IndexRegistry:
         arguments:
             $indexes: !tagged_iterator elasticsearch.index
