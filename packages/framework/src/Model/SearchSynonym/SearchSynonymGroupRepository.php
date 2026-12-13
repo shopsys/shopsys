@@ -1,0 +1,90 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Shopsys\FrameworkBundle\Model\SearchSynonym;
+
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
+use Shopsys\FrameworkBundle\Model\SearchSynonym\Exception\SearchSynonymGroupNotFoundException;
+
+class SearchSynonymGroupRepository
+{
+    public function __construct(
+        protected readonly EntityManagerInterface $em,
+    ) {
+    }
+
+    protected function getSearchSynonymGroupRepository(): EntityRepository
+    {
+        return $this->em->getRepository(SearchSynonymGroup::class);
+    }
+
+    public function getById(int $searchSynonymGroupId): SearchSynonymGroup
+    {
+        $searchSynonymGroup = $this->getSearchSynonymGroupRepository()->find($searchSynonymGroupId);
+
+        if ($searchSynonymGroup === null) {
+            throw new SearchSynonymGroupNotFoundException('Search synonym group with ID ' . $searchSynonymGroupId . ' not found.');
+        }
+
+        return $searchSynonymGroup;
+    }
+
+    /**
+     * @return array<int, string[]> phrases indexed by group ID, both ordered by ID so the result is stable
+     */
+    public function getPhrasesIndexedByGroupIdForDomain(int $domainId): array
+    {
+        $rows = $this->em->createQueryBuilder()
+            ->select('IDENTITY(ssp.searchSynonymGroup) AS groupId, ssp.phrase')
+            ->from(SearchSynonymPhrase::class, 'ssp')
+            ->join('ssp.searchSynonymGroup', 'ssg')
+            ->where('ssg.domainId = :domainId')
+            ->setParameter('domainId', $domainId)
+            ->orderBy('ssg.id')
+            ->addOrderBy('ssp.id')
+            ->getQuery()
+            ->getArrayResult();
+
+        $phrasesIndexedByGroupId = [];
+
+        foreach ($rows as $row) {
+            $phrasesIndexedByGroupId[(int)$row['groupId']][] = $row['phrase'];
+        }
+
+        return $phrasesIndexedByGroupId;
+    }
+
+    /**
+     * @param string[] $phrases normalized phrases
+     * @return string[]
+     */
+    public function getPhrasesUsedInOtherGroups(
+        int $domainId,
+        array $phrases,
+        ?int $excludedSearchSynonymGroupId,
+    ): array {
+        if ($phrases === []) {
+            return [];
+        }
+
+        $queryBuilder = $this->em->createQueryBuilder()
+            ->select('ssp.phrase')
+            ->from(SearchSynonymPhrase::class, 'ssp')
+            ->join('ssp.searchSynonymGroup', 'ssg')
+            ->where('ssg.domainId = :domainId')
+            ->andWhere('ssp.phrase IN (:phrases)')
+            ->setParameter('domainId', $domainId)
+            ->setParameter('phrases', $phrases)
+            ->orderBy('ssp.phrase');
+
+        if ($excludedSearchSynonymGroupId !== null) {
+            $queryBuilder
+                ->andWhere('ssg.id != :excludedSearchSynonymGroupId')
+                ->setParameter('excludedSearchSynonymGroupId', $excludedSearchSynonymGroupId);
+        }
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
+}

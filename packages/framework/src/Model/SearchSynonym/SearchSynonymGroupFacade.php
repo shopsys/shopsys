@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Shopsys\FrameworkBundle\Model\SearchSynonym;
+
+use Doctrine\ORM\EntityManagerInterface;
+use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
+
+class SearchSynonymGroupFacade
+{
+    public function __construct(
+        protected readonly EntityManagerInterface $em,
+        protected readonly SearchSynonymGroupRepository $searchSynonymGroupRepository,
+        protected readonly SearchSynonymGroupFactory $searchSynonymGroupFactory,
+        protected readonly SearchSynonymPhraseFactory $searchSynonymPhraseFactory,
+    ) {
+    }
+
+    public function create(SearchSynonymGroupData $searchSynonymGroupData): SearchSynonymGroup
+    {
+        $searchSynonymGroup = $this->searchSynonymGroupFactory->create($searchSynonymGroupData);
+        $this->refreshPhrases($searchSynonymGroup, $searchSynonymGroupData->phrases);
+
+        $this->em->persist($searchSynonymGroup);
+        $this->em->flush();
+
+        return $searchSynonymGroup;
+    }
+
+    public function edit(
+        SearchSynonymGroup $searchSynonymGroup,
+        SearchSynonymGroupData $searchSynonymGroupData,
+    ): SearchSynonymGroup {
+        $this->refreshPhrases($searchSynonymGroup, $searchSynonymGroupData->phrases);
+
+        $this->em->flush();
+
+        return $searchSynonymGroup;
+    }
+
+    public function delete(int $searchSynonymGroupId): void
+    {
+        $searchSynonymGroup = $this->getById($searchSynonymGroupId);
+
+        $this->em->remove($searchSynonymGroup);
+        $this->em->flush();
+    }
+
+    public function getById(int $searchSynonymGroupId): SearchSynonymGroup
+    {
+        return $this->searchSynonymGroupRepository->getById($searchSynonymGroupId);
+    }
+
+    /**
+     * @param string[] $normalizedPhrases
+     * @return string[]
+     */
+    public function getPhrasesUsedInOtherGroups(
+        int $domainId,
+        array $normalizedPhrases,
+        ?int $excludedSearchSynonymGroupId,
+    ): array {
+        return $this->searchSynonymGroupRepository->getPhrasesUsedInOtherGroups($domainId, $normalizedPhrases, $excludedSearchSynonymGroupId);
+    }
+
+    /**
+     * Keeps the phrases that stay in the group, so only the changed phrases are written
+     *
+     * @param string[] $phrases
+     */
+    protected function refreshPhrases(SearchSynonymGroup $searchSynonymGroup, array $phrases): void
+    {
+        $normalizedPhrases = ExtendedClassNameResolver::resolve(SearchSynonymPhraseHelper::class)::normalizePhrases($phrases);
+
+        foreach ($searchSynonymGroup->getPhrases() as $searchSynonymPhrase) {
+            if (!in_array($searchSynonymPhrase->getPhrase(), $normalizedPhrases, true)) {
+                $searchSynonymGroup->removePhrase($searchSynonymPhrase);
+            }
+        }
+
+        $newPhrases = array_diff($normalizedPhrases, $searchSynonymGroup->getPhraseValues());
+
+        foreach ($newPhrases as $newPhrase) {
+            $searchSynonymGroup->addPhrase($this->searchSynonymPhraseFactory->create($searchSynonymGroup, $newPhrase));
+        }
+    }
+}
