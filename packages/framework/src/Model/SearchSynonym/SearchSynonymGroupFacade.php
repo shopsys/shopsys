@@ -57,6 +57,35 @@ class SearchSynonymGroupFacade
         $this->searchSynonymsChangedMessageDispatcher->dispatchSearchSynonymsChangedMessage($domainId);
     }
 
+    /**
+     * Saves the result of an import at once, so the product index is migrated only once
+     *
+     * @param \Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupData[] $newSearchSynonymGroupsData
+     * @param array<int, string[]> $phrasesToAddIndexedByGroupId
+     */
+    public function createAndExtendGroups(
+        int $domainId,
+        array $newSearchSynonymGroupsData,
+        array $phrasesToAddIndexedByGroupId,
+    ): void {
+        $this->em->wrapInTransaction(function () use ($newSearchSynonymGroupsData, $phrasesToAddIndexedByGroupId): void {
+            foreach ($newSearchSynonymGroupsData as $searchSynonymGroupData) {
+                $searchSynonymGroup = $this->searchSynonymGroupFactory->create($searchSynonymGroupData);
+                $this->refreshPhrases($searchSynonymGroup, $searchSynonymGroupData->phrases);
+                $this->em->persist($searchSynonymGroup);
+            }
+
+            $searchSynonymGroupsIndexedById = $this->searchSynonymGroupRepository->getByIdsWithPhrasesIndexedById(array_keys($phrasesToAddIndexedByGroupId));
+
+            foreach ($phrasesToAddIndexedByGroupId as $searchSynonymGroupId => $phrasesToAdd) {
+                $searchSynonymGroup = $searchSynonymGroupsIndexedById[$searchSynonymGroupId];
+                $this->refreshPhrases($searchSynonymGroup, [...$searchSynonymGroup->getPhraseValues(), ...$phrasesToAdd]);
+            }
+        });
+
+        $this->searchSynonymsChangedMessageDispatcher->dispatchSearchSynonymsChangedMessage($domainId);
+    }
+
     public function getById(int $searchSynonymGroupId): SearchSynonymGroup
     {
         return $this->searchSynonymGroupRepository->getById($searchSynonymGroupId);

@@ -854,6 +854,8 @@ services:
 
     Shopsys\FrameworkBundle\Model\Product\Search\ProductElasticsearchConverter: ~
 
+    Shopsys\FrameworkBundle\Model\SearchSynonym\Import\SearchSynonymGroupCsvImporter: ~
+
     Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymEnabledChecker: ~
 
     Shopsys\FrameworkBundle\Model\Security\AdministratorChecker:
