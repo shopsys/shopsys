@@ -21,6 +21,7 @@ use Shopsys\AdministrationBundle\Model\PriceList\PriceListCrudHandler;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\CsvResponse;
 use Shopsys\FrameworkBundle\Component\Localization\DisplayTimeZoneProviderInterface;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanCreate;
+use Shopsys\FrameworkBundle\Component\Security\Attribute\CanEdit;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanView;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\ForRole;
 use Shopsys\FrameworkBundle\Component\Security\Role\AdminRoleConstant;
@@ -179,6 +180,7 @@ class PriceListController extends AbstractCrudController
 
     #[Route(path: '/pricing/price-list/import', name: 'admin_crud_price_list_import')]
     #[CanCreate]
+    #[CanEdit]
     public function importAction(Request $request): Response
     {
         $form = $this->createForm(ImportPriceListFormType::class);
