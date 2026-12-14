@@ -9,6 +9,7 @@ import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
 import { useConfirmOrderWithdrawalRequestMutation } from 'graphql/requests/orders/mutations/ConfirmOrderWithdrawalRequestMutation.generated';
 import { OrderWithdrawalDataQueryDocument } from 'graphql/requests/orders/queries/OrderWithdrawalDataQuery.generated';
+import { GtmWithdrawalType } from 'gtm/enums/GtmWithdrawalType';
 import { onGtmWithdrawalEventHandler } from 'gtm/handlers/onGtmWithdrawalEventHandler';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
@@ -46,7 +47,7 @@ export const OrderWithdrawalConfirmationContent: FC = () => {
         const orderNumber = orderResult.data?.order?.number;
 
         if (orderNumber) {
-            onGtmWithdrawalEventHandler(orderNumber);
+            onGtmWithdrawalEventHandler(orderNumber, GtmWithdrawalType.confirm);
         }
 
         const [orderWithdrawalSuccessUrl] = getInternationalizedStaticUrls(

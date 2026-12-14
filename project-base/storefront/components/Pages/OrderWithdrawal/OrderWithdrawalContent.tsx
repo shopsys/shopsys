@@ -13,6 +13,7 @@ import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
 import { TypeOrderWithdrawalDataFragment } from 'graphql/requests/orders/fragments/OrderWithdrawalDataFragment.generated';
 import { useOrderWithdrawalRequestMutation } from 'graphql/requests/orders/mutations/OrderWithdrawalRequestMutation.generated';
+import { GtmWithdrawalType } from 'gtm/enums/GtmWithdrawalType';
 import { onGtmWithdrawalEventHandler } from 'gtm/handlers/onGtmWithdrawalEventHandler';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
@@ -93,12 +94,13 @@ export const OrderWithdrawalContent: FC<OrderWithdrawalContentProps> = ({ order 
 
         if (result.data?.OrderWithdrawalRequest) {
             if (isGuestOrder) {
+                onGtmWithdrawalEventHandler(order.number, GtmWithdrawalType.withoutLogin);
                 setConfirmationEmailState('sent');
 
                 return;
             }
 
-            onGtmWithdrawalEventHandler(order.number);
+            onGtmWithdrawalEventHandler(order.number, GtmWithdrawalType.withLogin);
 
             const [orderWithdrawalSuccessUrl] = getInternationalizedStaticUrls(
                 [{ url: '/order-withdrawal-success/:orderUrlHash', param: order.urlHash }],
