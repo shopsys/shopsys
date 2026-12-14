@@ -5,6 +5,7 @@ import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GtmMessageType } from 'gtm/enums/GtmMessageType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { GtmSectionType } from 'gtm/enums/GtmSectionType';
+import { GtmWithdrawalType } from 'gtm/enums/GtmWithdrawalType';
 import {
     GtmCartInfoType,
     GtmCartItemType,
@@ -396,6 +397,7 @@ export type GtmWithdrawalEventType = GtmEventInterface<
     {
         ecommerce: {
             id: string;
+            type: GtmWithdrawalType;
         };
     }
 >;
