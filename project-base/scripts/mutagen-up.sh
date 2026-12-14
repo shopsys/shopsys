@@ -29,7 +29,11 @@ echo -e "${YELLOW}Starting mutagen sync...${NC}"
 mutagen project start
 
 echo -e "${YELLOW}Waiting for initial sync...${NC}"
-until mutagen sync list 2>/dev/null | grep -q "Watching"; do
+# a container started before every session finishes its first cycle would install its dependencies from files
+# that are still being copied; "mutagen project flush" is not used, it forces another full scan of both sides
+PROJECT_SELECTOR="io.mutagen.project=$(cat mutagen.yml.lock)"
+UNSYNCED_SESSIONS='{{range .}}{{if eq .SuccessfulCycles 0}}{{.Name}} {{end}}{{end}}'
+while [[ -n "$(mutagen sync list --label-selector "$PROJECT_SELECTOR" --template "$UNSYNCED_SESSIONS")" ]]; do
     sleep 2
 done
 
