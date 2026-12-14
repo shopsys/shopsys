@@ -1,0 +1,16 @@
+{
+    "packages": {
+        "vendor/older-than-period": [
+            {
+                "version": "1.0.2",
+                "time": "2026-12-12T10:00:00+00:00",
+                "published-time": "2026-12-12T10:05:00+00:00"
+            },
+            {
+                "version": "1.0.1",
+                "time": "2026-11-20T10:00:00+00:00",
+                "published-time": "__unset"
+            }
+        ]
+    }
+}

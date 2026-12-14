@@ -51,7 +51,7 @@ To install the fix earlier, review the release and add a temporary exception for
 - always limit the exception to the exact fixed version with `constraint`, an entry without it exempts every version of the package
 - name the advisory and the day the cooldown of that version ends in the reason
 - when the fixed version requires a version of another package that is still in cooldown, that version needs its own exception
-- remove the exception after that day, it has no effect anymore
+- remove the exception after that day, it has no effect anymore, the release of a new version stops on the exceptions whose version is already older than the cooldown period
 - with `minimum-stability` set to `dev`, the collision does not fail, Composer silently installs the unreleased dev branch of the package instead, as it is neither affected by the advisory nor withheld by the cooldown
 
 ## Working with dependencies

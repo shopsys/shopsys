@@ -46,6 +46,9 @@ so a collision breaks builds instead of only an update.
   dev branch of the colliding package (see "With `minimum-stability` set to `dev`" in the
   canonical).
 - **Expired exceptions**: `grep -n "removable after" composer.json project-base/app/composer.json`.
+  The release candidate stage of `monorepo:release` stops on every exception whose version is
+  already older than the period; it reads the publication time from Packagist, not the day in
+  the reason.
 - **Local lock file**: after a change of `composer.json` your local `composer.lock` is out of
   date and `php phing composer-check` fails on it. Refresh it with `composer update --lock`
   in the `php-fpm` container.
