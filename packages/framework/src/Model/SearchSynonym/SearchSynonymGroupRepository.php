@@ -32,6 +32,23 @@ class SearchSynonymGroupRepository
     }
 
     /**
+     * @param int[] $searchSynonymGroupIds
+     * @return \Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroup[] groups with their phrases loaded, indexed by ID
+     */
+    public function getByIdsWithPhrasesIndexedById(array $searchSynonymGroupIds): array
+    {
+        return $this->em->createQueryBuilder()
+            ->select('ssg, ssp')
+            ->from(SearchSynonymGroup::class, 'ssg', 'ssg.id')
+            ->join('ssg.phrases', 'ssp')
+            ->where('ssg.id IN (:searchSynonymGroupIds)')
+            ->setParameter('searchSynonymGroupIds', $searchSynonymGroupIds)
+            ->orderBy('ssp.id')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * @return array<int, string[]> phrases indexed by group ID, both ordered by ID so the result is stable
      */
     public function getPhrasesIndexedByGroupIdForDomain(int $domainId): array
