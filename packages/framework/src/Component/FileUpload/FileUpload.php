@@ -111,6 +111,11 @@ class FileUpload
         );
     }
 
+    public function getTemporaryFileContent(string $temporaryFilename): string
+    {
+        return $this->mountManager->read('main://' . $this->getTemporaryFilepathForMountManager($temporaryFilename));
+    }
+
     public function getAbsoluteTemporaryFilepath(string $temporaryFilename): string
     {
         return $this->parameterBag->get('kernel.project_dir') . $this->getTemporaryDirectory() . '/' . $this->transformStringHelper->safeFilename($temporaryFilename);
