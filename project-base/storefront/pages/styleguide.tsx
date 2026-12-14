@@ -1,4 +1,3 @@
-import { CommonLayout } from 'components/Layout/CommonLayout';
 import { StyleguideContent } from 'components/Pages/Styleguide/StyleguideContent';
 import { parseThemeColorBlocks, ThemeColorBlock } from 'components/Pages/Styleguide/themeColors';
 import { isEnvironment } from 'utils/isEnvironment';
@@ -10,11 +9,7 @@ type StyleguidePageProps = ServerSidePropsType & {
 };
 
 const StyleguidePage: FC<StyleguidePageProps> = ({ themeColorBlocks }) => {
-    return (
-        <CommonLayout defaultTitle="Styleguide">
-            <StyleguideContent themeColorBlocks={themeColorBlocks} />
-        </CommonLayout>
-    );
+    return <StyleguideContent themeColorBlocks={themeColorBlocks} />;
 };
 
 export const getServerSideProps = getServerSidePropsWrapper(({ redisClient, domainConfig, t }) => async (context) => {

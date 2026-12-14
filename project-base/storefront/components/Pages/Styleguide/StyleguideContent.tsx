@@ -1,4 +1,4 @@
-import { Webline } from 'components/Layout/Webline/Webline';
+import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { ErrorDebugSettingsContent } from 'components/Pages/ErrorPage/ErrorDebugSettingsContent';
 import { createRef, ReactNode, RefObject, useMemo } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -12,6 +12,7 @@ import { StyleguideForms } from './StyleguideForms';
 import { StyleguideIconButtons } from './StyleguideIconButtons';
 import { StyleguideIcons } from './StyleguideIcons.generated';
 import { StyleguideInfobox } from './StyleguideInfobox';
+import { StyleguideLayout } from './StyleguideLayout';
 import { StyleguideLinks } from './StyleguideLinks';
 import { StyleguideNavigation, StyleguideNavigationGroup } from './StyleguideNavigation';
 import { StyleguideNotImplementedYet } from './StyleguideNotImplementedYet';
@@ -24,7 +25,6 @@ import { StyleguideTables } from './StyleguideTables';
 import { StyleguideToasts } from './StyleguideToasts';
 import { StyleguideTooltips } from './StyleguideTooltips';
 import { StyleguideTypography } from './StyleguideTypography';
-import { StyleguideViewportInfo } from './StyleguideViewportInfo';
 import { ThemeColorBlock } from './themeColors';
 
 const STYLEGUIDE_GROUPS = [
@@ -232,37 +232,39 @@ export const StyleguideContent: FC<StyleguideContentProps> = ({ themeColorBlocks
     const { activeSection } = useHashNavigation(sections);
 
     return (
-        <Webline className="mb-10 flex flex-col gap-8">
-            <header className="border-border-less flex flex-col items-start gap-6 border-b pb-6">
-                <div className="flex flex-col gap-2">
-                    <h1>Styleguide</h1>
-                    <p className="text-text-less">
-                        The shared storefront components in their variants, sizes and states. Use it to compare
-                        components side by side and to check them on every breakpoint before you use them on a page.
-                    </p>
+        <StyleguideLayout
+            navigation={<StyleguideNavigation activeSectionId={activeSection} groups={navigationGroups} />}
+        >
+            <header className="flex max-w-3xl flex-col items-start gap-5">
+                <h1 className="vl:text-5xl text-3xl leading-tight">The parts every Shopsys storefront is built from</h1>
+                <p className="text-text-less text-lg">
+                    Foundations, components and the rules for using them, rendered from the same code as the shop.
+                    Compare them side by side and check them on every breakpoint before you use them on a page.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                    <LinkButton href="#buttons" size="small">
+                        Browse components
+                    </LinkButton>
+                    <LinkButton href="#typography" size="small" variant="secondary">
+                        Foundations
+                    </LinkButton>
                 </div>
-
-                <StyleguideViewportInfo />
             </header>
 
-            <div className="vl:grid vl:grid-cols-[14rem_minmax(0,1fr)] vl:items-start flex flex-col gap-10">
-                <StyleguideNavigation activeSectionId={activeSection} groups={navigationGroups} />
-
-                <div className="flex min-w-0 flex-col gap-20">
-                    {sections.map((section) => (
-                        <StyleguideSection
-                            key={section.id}
-                            description={section.description}
-                            group={section.group}
-                            id={section.id}
-                            ref={section.ref}
-                            title={section.title}
-                        >
-                            {section.content}
-                        </StyleguideSection>
-                    ))}
-                </div>
+            <div className="flex flex-col gap-28">
+                {sections.map((section) => (
+                    <StyleguideSection
+                        key={section.id}
+                        description={section.description}
+                        group={section.group}
+                        id={section.id}
+                        ref={section.ref}
+                        title={section.title}
+                    >
+                        {section.content}
+                    </StyleguideSection>
+                ))}
             </div>
-        </Webline>
+        </StyleguideLayout>
     );
 };

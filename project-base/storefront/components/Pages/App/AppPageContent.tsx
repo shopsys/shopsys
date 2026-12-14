@@ -4,6 +4,7 @@ import { DeferredUserConsent } from 'components/Blocks/UserConsent/DeferredUserC
 import { DeferredGtmHeadScript } from 'gtm/DeferredGtmHeadScript';
 import { NextComponentType, NextPageContext } from 'next';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
 import { twJoin } from 'tailwind-merge';
 import { useCookiesStoreSync } from 'utils/cookies/cookiesStore';
 import { ServerSidePropsType } from 'utils/serverSide/initServerSideProps';
@@ -27,6 +28,9 @@ const Error403Content = dynamic(
     },
 );
 
+// the styleguide is a tool for developers and designers, the consent bar would only cover its examples
+const PAGES_WITHOUT_USER_CONSENT = ['/styleguide'];
+
 type AppPageContentProps = {
     Component: NextComponentType<NextPageContext, any, any>;
     pageProps: ServerSidePropsType;
@@ -34,6 +38,8 @@ type AppPageContentProps = {
 
 export const AppPageContent: FC<AppPageContentProps> = ({ Component, pageProps }) => {
     useCookiesStoreSync();
+    const router = useRouter();
+    const isUserConsentShown = !PAGES_WITHOUT_USER_CONSENT.includes(router.pathname);
 
     if (pageProps.isForbidden) {
         return (
@@ -59,7 +65,7 @@ export const AppPageContent: FC<AppPageContentProps> = ({ Component, pageProps }
             <DeferredTertiaryLoaders />
             <Component {...pageProps} />
             <DeferredSymfonyDebugToolbar />
-            <DeferredUserConsent url={pageProps.domainConfig.url} />
+            {isUserConsentShown && <DeferredUserConsent url={pageProps.domainConfig.url} />}
             <Portal />
             <DeferredGtmHeadScript gtmId={pageProps.domainConfig.gtmId} />
         </div>
