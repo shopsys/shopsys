@@ -177,7 +177,10 @@ const assertFocusKeepsLinkButtonHeight = ($button: JQuery<HTMLElement>) => {
         .and(($focusedButton) => expect($focusedButton[0].getBoundingClientRect().height).to.equal(height));
 };
 
-describe('Styleguide Tests (SSP-4301)', () => {
+// real clicks and hovers scroll the element to the middle, so the fixed header never covers it
+const CENTERED_SCROLL = { scrollBehavior: 'center' } as const;
+
+describe('Styleguide Tests (SSP-4301)', CENTERED_SCROLL, () => {
     beforeEach(() => {
         initializePersistStoreInLocalStorageToDefaultValues();
         cy.visit('/styleguide');
