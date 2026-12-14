@@ -143,6 +143,25 @@ export type GtmUserInfoType = {
 };
 ```
 
+## GtmUserEntryInfoType
+
+The object represents information about the user in registration and login events.
+
+```ts
+export type GtmUserEntryInfoType = {
+  id?: string; // ID of the user, optional
+  email?: string; // email of the user, optional
+  firstName?: string; // first name of the user, optional
+  lastName?: string; // last name of the user, optional
+  loginType?: TypeLoginTypeEnum; // the way the user logged in (e.g. web or a social network), optional
+  externalId?: string | null; // ID of the user in the social network used for the login, optional
+  companyName: string | undefined; // company name of the user, undefined for a user without a company
+  companyNumber: string | undefined; // company number of the user, undefined for a user without a company
+  companyVatNumber: string | undefined; // company VAT number of the user, undefined for a user without a company
+  newsletterSubscription: boolean; // whether the user is subscribed to the newsletter
+};
+```
+
 ## GtmConsentInfoType
 
 The object represents a user's consent for tracking in different categories.
@@ -170,7 +189,7 @@ export type GtmProductInterface = {
   vatAmount: number; // VAT amount
   sku: string; // product catalog number
   url: string; // product URL
-  brand: string; // product brand name
+  brand: string | undefined; // product brand name, undefined for a product without a brand
   categories: string[]; // array of product categories
   productType: GtmProductType; // type of the product, gift vouchers are reported as "voucher"
   imageUrl?: string; // optional product image URL
@@ -211,7 +230,7 @@ Type that represents extra transport details.
 
 ```ts
 export type GtmShippingInfoType = {
-  transportDetail: string; // transport method details
+  transportDetail: string | undefined; // the name and address of the selected pickup place, undefined for a transport without a pickup place
   transportExtra: string[]; // array of extra transport details
 };
 ```
