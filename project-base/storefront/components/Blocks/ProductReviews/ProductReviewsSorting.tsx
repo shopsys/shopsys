@@ -1,12 +1,20 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
 import { SortIcon } from 'components/Basic/Icon/SortIcon';
+import { TabIndicator } from 'components/Basic/TabIndicator/TabIndicator';
+import { getSortingOptionClassName, getSortingTabClassName } from 'components/Blocks/SortingBar/sortingBarUtils';
 import { Button } from 'components/Forms/Button/Button';
 import { TypeProductReviewOrderingModeEnum } from 'graphql/types';
 import { useEffect, useId, useRef, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import useClickClosePopup from 'utils/ui/useClickClosePopup';
+
+type OrderingOption = {
+    value: TypeProductReviewOrderingModeEnum;
+    label: string;
+    desktopLabel: string;
+};
 
 type ProductReviewsSortingProps = {
     activeOrderingMode: TypeProductReviewOrderingModeEnum;
@@ -18,8 +26,9 @@ export const ProductReviewsSorting: FC<ProductReviewsSortingProps> = ({ activeOr
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const mobileMenuId = useId();
     const mobileWrapperRef = useRef<HTMLDivElement>(null);
+    const tabsRef = useRef<HTMLDivElement>(null);
 
-    const orderingOptions = [
+    const orderingOptions: OrderingOption[] = [
         { value: TypeProductReviewOrderingModeEnum.Newest, label: t('From newest'), desktopLabel: t('Newest') },
         {
             value: TypeProductReviewOrderingModeEnum.HighestRating,
@@ -63,32 +72,49 @@ export const ProductReviewsSorting: FC<ProductReviewsSortingProps> = ({ activeOr
         mobileWrapperRef.current?.querySelector('button')?.focus();
     };
 
+    const renderOrderingTab = (option: OrderingOption) => {
+        const isActive = option.value === activeOrderingMode;
+
+        return (
+            <button
+                key={option.value}
+                aria-pressed={isActive}
+                className={getSortingTabClassName({ isActive })}
+                type="button"
+                onClick={() => handleOrderingModeChange(option.value)}
+            >
+                {option.desktopLabel}
+            </button>
+        );
+    };
+
+    const renderMobileOrderingOption = (option: OrderingOption) => {
+        const isActive = option.value === activeOrderingMode;
+
+        return (
+            <button
+                key={option.value}
+                aria-pressed={isActive}
+                className={getSortingOptionClassName({ isActive })}
+                type="button"
+                onClick={() => handleMobileOrderingModeChange(option.value)}
+            >
+                {option.label}
+
+                {isActive && <CheckmarkIcon aria-hidden className="size-4 shrink-0" />}
+            </button>
+        );
+    };
+
     return (
         <>
             <fieldset className="hidden lg:block">
                 <legend className="sr-only">{t('Sort reviews')}</legend>
 
-                <div className="flex flex-wrap gap-5">
-                    {orderingOptions.map((option) => {
-                        const isActive = option.value === activeOrderingMode;
+                <div className="relative -ml-1 flex flex-wrap gap-5" ref={tabsRef}>
+                    {orderingOptions.map(renderOrderingTab)}
 
-                        return (
-                            <button
-                                key={option.value}
-                                aria-pressed={isActive}
-                                className={twJoin(
-                                    'relative min-h-11 cursor-pointer rounded-sm px-1 font-secondary text-sm transition-colors after:absolute after:right-1 after:bottom-0 after:left-1 after:h-0.5 after:rounded-full after:transition-colors',
-                                    isActive
-                                        ? 'font-bold text-text-default after:bg-link-default'
-                                        : 'font-semibold text-text-less after:bg-transparent hover:text-text-default',
-                                )}
-                                type="button"
-                                onClick={() => handleOrderingModeChange(option.value)}
-                            >
-                                {option.desktopLabel}
-                            </button>
-                        );
-                    })}
+                    <TabIndicator activeKey={activeOrderingMode} containerRef={tabsRef} />
                 </div>
             </fieldset>
 
@@ -123,26 +149,7 @@ export const ProductReviewsSorting: FC<ProductReviewsSortingProps> = ({ activeOr
                 >
                     <legend className="sr-only">{t('Sort reviews')}</legend>
 
-                    {orderingOptions.map((option) => {
-                        const isActive = option.value === activeOrderingMode;
-
-                        return (
-                            <button
-                                key={option.value}
-                                aria-pressed={isActive}
-                                className={twJoin(
-                                    'flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left font-secondary font-semibold text-sm hover:bg-background-more',
-                                    isActive && 'bg-background-more text-text-default',
-                                )}
-                                type="button"
-                                onClick={() => handleMobileOrderingModeChange(option.value)}
-                            >
-                                {option.label}
-
-                                {isActive && <CheckmarkIcon aria-hidden className="size-4 shrink-0" />}
-                            </button>
-                        );
-                    })}
+                    {orderingOptions.map(renderMobileOrderingOption)}
                 </fieldset>
             </div>
         </>
