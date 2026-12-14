@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+import { twJoin } from 'tailwind-merge';
 import {
     StyleguideCode,
     StyleguideMatrix,
@@ -6,22 +8,105 @@ import {
     StyleguideSubSection,
 } from './StyleguideElements';
 
-const HEADING_LEVELS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
+type TypeScaleStep = {
+    name: string;
+    role: string;
+    // listed in full, so Tailwind generates them
+    className: string;
+    sample: string;
+};
 
-const getHeadingRow = (HeadingTag: (typeof HEADING_LEVELS)[number]) => ({
-    label: <StyleguideMatrixLabel name={HeadingTag} />,
+// headings are shown by their class, the tag of the same level looks the same
+const TYPE_SCALE: TypeScaleStep[] = [
+    { name: 'h1', role: 'Page title', className: 'h1', sample: 'Page title' },
+    { name: 'h2', role: 'Section heading', className: 'h2', sample: 'Section heading' },
+    { name: 'h3', role: 'Block heading', className: 'h3', sample: 'Block heading' },
+    { name: 'h4', role: 'Card and panel heading', className: 'h4', sample: 'Card and panel heading' },
+    { name: 'h5', role: 'Small heading', className: 'h5', sample: 'Small heading' },
+    { name: 'h6', role: 'Smallest heading', className: 'h6', sample: 'Smallest heading' },
+    { name: 'text-md', role: 'Body text', className: 'text-md', sample: 'Body text for reading' },
+    { name: 'text-sm', role: 'Supporting text', className: 'text-sm', sample: 'Hints and dense layouts' },
+    { name: 'text-xs', role: 'Captions', className: 'text-xs', sample: 'Captions, badges and small print' },
+];
+
+// next/font names a family like '__Raleway_3c8a12' or 'Raleway Fallback'
+const getFontFamilyName = (fontFamily: string) =>
+    (fontFamily.split(',')[0] ?? '')
+        .replace(/['"]/g, '')
+        .replace(/^_+/, '')
+        .replace(/_[0-9a-f]+$/i, '')
+        .trim();
+
+const formatPixels = (value: string) => (value.endsWith('px') ? `${Math.round(parseFloat(value))} px` : value);
+
+type MeasuredTypeStyle = { fontSize: string; lineHeight: string; fontWeight: string; fontFamily: string };
+
+const measureTypeStyle = (specimen: Element): MeasuredTypeStyle => {
+    const style = window.getComputedStyle(specimen);
+
+    return {
+        fontSize: formatPixels(style.fontSize),
+        lineHeight: formatPixels(style.lineHeight),
+        fontWeight: style.fontWeight,
+        fontFamily: getFontFamilyName(style.fontFamily),
+    };
+};
+
+const TYPE_SCALE_COLUMNS = ['Token', 'Specimen', 'Size', 'Line height', 'Weight', 'Font'];
+
+const getTypeScaleRow = (step: TypeScaleStep, measuredStyle: MeasuredTypeStyle | undefined) => ({
+    label: <StyleguideMatrixLabel hint={step.role} name={step.name} />,
     cells: [
-        // a specimen, not part of the outline of the page, so screen readers skip it
-        <HeadingTag key="tag" aria-hidden>
-            Heading {HeadingTag}
-        </HeadingTag>,
-        <div key="class" className={HeadingTag}>
-            Heading .{HeadingTag}
-        </div>,
+        <p key="specimen" data-type-specimen className={twJoin('whitespace-nowrap', step.className)}>
+            {step.sample}
+        </p>,
+        <span key="size" className="text-text-less tabular-nums">
+            {measuredStyle?.fontSize ?? '–'}
+        </span>,
+        <span key="line-height" className="text-text-less tabular-nums">
+            {measuredStyle?.lineHeight ?? '–'}
+        </span>,
+        <span key="weight" className="text-text-less tabular-nums">
+            {measuredStyle?.fontWeight ?? '–'}
+        </span>,
+        <span key="font" className="text-text-less">
+            {measuredStyle?.fontFamily ?? '–'}
+        </span>,
     ],
 });
 
-const headingRows = HEADING_LEVELS.map(getHeadingRow);
+/**
+ * The type scale with the size, line height, weight and font of every step measured in the browser, so the values
+ * follow the theme and the current breakpoint.
+ */
+const StyleguideTypeScale: FC = () => {
+    const scaleRef = useRef<HTMLDivElement>(null);
+    const [measuredStyles, setMeasuredStyles] = useState<MeasuredTypeStyle[]>([]);
+
+    const measureScale = () => {
+        if (scaleRef.current) {
+            setMeasuredStyles(Array.from(scaleRef.current.querySelectorAll('[data-type-specimen]'), measureTypeStyle));
+        }
+    };
+
+    const followWindowSize = () => {
+        measureScale();
+        window.addEventListener('resize', measureScale);
+
+        return () => window.removeEventListener('resize', measureScale);
+    };
+
+    useEffect(followWindowSize, []);
+
+    return (
+        <div ref={scaleRef}>
+            <StyleguideMatrix
+                columns={TYPE_SCALE_COLUMNS}
+                rows={TYPE_SCALE.map((step, index) => getTypeScaleRow(step, measuredStyles[index]))}
+            />
+        </div>
+    );
+};
 
 // a weight is picked by the role of the text, so a project tunes a role in styles/theme.css in one place
 const WEIGHT_ROLES = [
@@ -47,10 +132,10 @@ const weightRows = WEIGHT_ROLES.map(getWeightRow);
 export const StyleguideTypography: FC = () => (
     <>
         <StyleguideSubSection
-            description="Headings of every level use the secondary font. Use the tag for the document outline and the class when the text only looks like a heading."
-            title="Headings"
+            description="Headings use the secondary font, text the default font. Use the tag for the document outline and the class when the text only looks like a heading. Resize the window to see the sizes change at the lg breakpoint."
+            title="Type scale"
         >
-            <StyleguideMatrix columns={['Level', 'Tag', 'Class']} rows={headingRows} />
+            <StyleguideTypeScale />
         </StyleguideSubSection>
 
         <StyleguideSubSection
