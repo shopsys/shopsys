@@ -14,9 +14,9 @@ description: Complete development environment guide - commands, workflows, and t
 ./scripts/mutagen-up.sh
 
 # Or manually:
-docker compose --profile mutagen up -d  # Start sidecar containers first
-mutagen project start                    # Start file sync
-docker compose up -d                     # Start remaining containers
+docker compose up -d mutagen-php-fpm mutagen-storefront  # Start only the sidecar containers first
+mutagen project start                                    # Start file sync
+docker compose up -d                                     # Start remaining containers
 
 # Full code check and fix
 make check-fix
@@ -82,7 +82,7 @@ docker compose exec php-fpm php phing translations-dump
 
 ## Essential Principles
 
-1. **On macOS, use `./scripts/mutagen-up.sh`** or manually run `docker compose --profile mutagen up -d` then `mutagen project start`
+1. **On macOS, use `./scripts/mutagen-up.sh`** or manually run `docker compose up -d mutagen-php-fpm mutagen-storefront` then `mutagen project start`
 2. **Prefer Tailwind utility classes** over custom CSS
 3. **Use TypeScript strict mode** with explicit types
 4. **Run `make generate-schema`** after GraphQL changes
@@ -92,7 +92,7 @@ docker compose exec php-fpm php phing translations-dump
 
 ## Docker Setup
 
-**On macOS, use helper scripts or `docker compose --profile mutagen` for sidecar containers + `mutagen project` commands for file synchronization.**
+**On macOS, use helper scripts, or start the sidecar containers by name (`docker compose up -d mutagen-php-fpm mutagen-storefront`) and use `mutagen project` commands for file synchronization.**
 
 ### Container Services
 
@@ -115,10 +115,9 @@ docker compose exec php-fpm php phing translations-dump
 ./scripts/mutagen-down.sh
 
 # Manual start (macOS)
-docker compose --profile mutagen up -d  # Start sidecar containers
-mutagen project start                    # Start file sync
-mutagen sync list                        # Wait for "Watching for changes"
-docker compose up -d                     # Start remaining containers
+docker compose up -d mutagen-php-fpm mutagen-storefront  # Start only the sidecar containers first
+mutagen project start                                    # Start file sync
+docker compose up -d                                     # Start remaining containers
 
 # Manual stop (macOS)
 mutagen project terminate
@@ -151,7 +150,7 @@ make generate-schema
 ./scripts/mutagen-up.sh
 
 # Or manually:
-# docker compose --profile mutagen up -d
+# docker compose up -d mutagen-php-fpm mutagen-storefront
 # mutagen project start
 # docker compose up -d
 
@@ -270,7 +269,7 @@ docker compose logs php-fpm
 ./scripts/mutagen-up.sh
 
 # Or manually:
-# docker compose --profile mutagen up -d
+# docker compose up -d mutagen-php-fpm mutagen-storefront
 # mutagen project start
 # docker compose up -d
 
