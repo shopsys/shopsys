@@ -86,6 +86,26 @@ class SearchSynonymGroupFacade
         $this->searchSynonymsChangedMessageDispatcher->dispatchSearchSynonymsChangedMessage($domainId);
     }
 
+    /**
+     * Deletes all groups of the domain and creates the new ones at once, so the product index is migrated only once
+     *
+     * @param \Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupData[] $newSearchSynonymGroupsData
+     */
+    public function replaceGroups(int $domainId, array $newSearchSynonymGroupsData): void
+    {
+        $this->em->wrapInTransaction(function () use ($domainId, $newSearchSynonymGroupsData): void {
+            $this->searchSynonymGroupRepository->deleteAllByDomainId($domainId);
+
+            foreach ($newSearchSynonymGroupsData as $searchSynonymGroupData) {
+                $searchSynonymGroup = $this->searchSynonymGroupFactory->create($searchSynonymGroupData);
+                $this->refreshPhrases($searchSynonymGroup, $searchSynonymGroupData->phrases);
+                $this->em->persist($searchSynonymGroup);
+            }
+        });
+
+        $this->searchSynonymsChangedMessageDispatcher->dispatchSearchSynonymsChangedMessage($domainId);
+    }
+
     public function getById(int $searchSynonymGroupId): SearchSynonymGroup
     {
         return $this->searchSynonymGroupRepository->getById($searchSynonymGroupId);
