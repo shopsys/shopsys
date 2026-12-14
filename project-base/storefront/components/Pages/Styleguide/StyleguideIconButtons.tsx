@@ -46,7 +46,7 @@ export const StyleguideIconButtons: FC = () => (
                     </div>
                 </StyleguideSpecimen>
                 <StyleguideSpecimen hint='shape="rounded", inside a field' label="ghost">
-                    <div className="rounded-input border-input-border-default flex h-14 w-64 items-center justify-between border-2 pr-1 pl-3">
+                    <div className="rounded-input border-input-border-default bg-input-bg-default flex h-14 w-64 items-center justify-between border-2 pr-1 pl-3">
                         <span className="font-secondary text-input-placeholder-default font-semibold">
                             Choose a country
                         </span>

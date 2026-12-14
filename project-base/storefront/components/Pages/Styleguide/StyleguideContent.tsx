@@ -6,6 +6,7 @@ import { isEnvironment } from 'utils/isEnvironment';
 import { useHashNavigation } from 'utils/ui/useHashNavigation';
 import { StyleguideButtons } from './StyleguideButtons';
 import { StyleguideCheckboxes } from './StyleguideCheckboxes';
+import { StyleguideColorRoles } from './StyleguideColorRoles';
 import { StyleguideColors } from './StyleguideColors';
 import { StyleguideCode, StyleguideSection } from './StyleguideElements';
 import { StyleguideForms } from './StyleguideForms';
@@ -57,6 +58,14 @@ const getStyleguideSections = (
         description:
             'Heading levels and body text. Every heading tag has a matching class for text that must look like a heading without being one.',
         content: <StyleguideTypography />,
+    },
+    {
+        id: 'color-roles',
+        group: 'Foundations',
+        title: 'Color roles',
+        description:
+            'Components take their colors from roles, not from the palette. Each text role is shown on the surface it is meant for.',
+        content: <StyleguideColorRoles />,
     },
     ...(themeColorBlocks
         ? [

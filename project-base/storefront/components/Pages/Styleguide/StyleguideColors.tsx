@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
+import { Fragment, useEffect, useMemo, useState } from 'react';
+import { twJoin } from 'tailwind-merge';
 import { StyleguideCode, StyleguideSubSection } from './StyleguideElements';
 import { ThemeColorBlock, ThemeColorFamily } from './themeColors';
 
@@ -49,6 +51,16 @@ const isTranslucentColor = (colorValue: string) => /^#[0-9a-f]{6}(?!ff)[0-9a-f]{
 // half light, half dark, so a translucent white or black stays visible
 const TRANSLUCENT_SWATCH_BACKDROP = 'linear-gradient(90deg, #ffffff 50%, #25283d 50%)';
 
+// the usual sign of a transparent color
+const TRANSPARENCY_CHECKERBOARD_STYLE = {
+    backgroundImage: 'repeating-conic-gradient(#e3e5e7 0 25%, #ffffff 0 50%)',
+    backgroundSize: '12px 12px',
+};
+
+// drawn over the fill, so even a white swatch keeps its edge
+const SWATCH_OUTLINE_CLASS_NAME =
+    'relative after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-black/10 after:ring-inset';
+
 type StyleguideColorsProps = { themeColorBlocks: ThemeColorBlock[] };
 
 export const StyleguideColors: FC<StyleguideColorsProps> = ({ themeColorBlocks }) => {
@@ -72,20 +84,67 @@ export const StyleguideColors: FC<StyleguideColorsProps> = ({ themeColorBlocks }
             </p>
 
             {themeColorBlocks.map((block, blockIndex) => (
-                <StyleguideSubSection key={block.title} title={block.title}>
-                    <div className="flex flex-col gap-6">
-                        {block.families.map((family) => (
-                            <StyleguideColorFamily
-                                key={family.name}
-                                colorValues={scopedColorValues[blockIndex]}
-                                family={family}
-                                unusedColorNames={unusedColorNames}
-                            />
-                        ))}
-                    </div>
-                </StyleguideSubSection>
+                <StyleguideColorBlock
+                    key={block.title}
+                    block={block}
+                    colorValues={scopedColorValues[blockIndex]}
+                    unusedColorNames={unusedColorNames}
+                />
             ))}
         </>
+    );
+};
+
+type StyleguideColorBlockProps = {
+    block: ThemeColorBlock;
+    colorValues: Record<string, string>;
+    unusedColorNames: string[];
+};
+
+// a palette block is a few short strips and stays open, the long lists of semantic tokens open on demand
+const StyleguideColorBlock: FC<StyleguideColorBlockProps> = ({ block, colorValues, unusedColorNames }) => {
+    const isInPaletteBlock = isPaletteBlock(block);
+
+    const blockFamilies = (
+        <div className="flex flex-col gap-6">
+            {block.families.map((family) => (
+                <StyleguideColorFamily
+                    key={family.name}
+                    colorValues={colorValues}
+                    family={family}
+                    isInPaletteBlock={isInPaletteBlock}
+                    unusedColorNames={unusedColorNames}
+                />
+            ))}
+        </div>
+    );
+
+    if (isInPaletteBlock) {
+        return <StyleguideSubSection title={block.title}>{blockFamilies}</StyleguideSubSection>;
+    }
+
+    return <StyleguideTokenBlock block={block}>{blockFamilies}</StyleguideTokenBlock>;
+};
+
+type StyleguideTokenBlockProps = { block: ThemeColorBlock };
+
+const StyleguideTokenBlock: FC<StyleguideTokenBlockProps> = ({ block, children }) => {
+    const tokenCount = block.families.reduce((count, family) => count + family.colors.length, 0);
+
+    return (
+        <details className="group">
+            <summary className="bg-background-more hover:bg-background-most flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 transition-colors [&::-webkit-details-marker]:hidden">
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                    <h3 className="text-xl">{block.title}</h3>
+                    <span className="text-text-less text-sm">
+                        {tokenCount} {tokenCount === 1 ? 'token' : 'tokens'}
+                    </span>
+                </div>
+                <ArrowIcon className="size-6 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+
+            <div className="pt-6">{children}</div>
+        </details>
     );
 };
 
@@ -105,11 +164,25 @@ const getPaletteSteps = (family: ThemeColorFamily) => {
     return isPalette ? (steps as string[]) : null;
 };
 
-const StyleguideColorFamily: FC<StyleguideColorFamilyProps> = ({ colorValues, family, unusedColorNames }) => {
+// a block with a palette scale, like the neutrals together with base-black and base-white
+const isPaletteBlock = (block: ThemeColorBlock) => block.families.some((family) => getPaletteSteps(family) !== null);
+
+type StyleguideColorFamilyInBlockProps = StyleguideColorFamilyProps & { isInPaletteBlock: boolean };
+
+const StyleguideColorFamily: FC<StyleguideColorFamilyInBlockProps> = ({
+    colorValues,
+    family,
+    isInPaletteBlock,
+    unusedColorNames,
+}) => {
     const paletteSteps = getPaletteSteps(family);
 
     if (paletteSteps) {
         return <StyleguidePaletteScale colorValues={colorValues} family={family} steps={paletteSteps} />;
+    }
+
+    if (isInPaletteBlock) {
+        return <StyleguidePaletteSwatches colorValues={colorValues} family={family} />;
     }
 
     return <StyleguideTokenFamily colorValues={colorValues} family={family} unusedColorNames={unusedColorNames} />;
@@ -121,36 +194,109 @@ type StyleguidePaletteScaleProps = {
     steps: string[];
 };
 
-const StyleguidePaletteScale: FC<StyleguidePaletteScaleProps> = ({ colorValues, family, steps }) => (
-    <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[8rem_minmax(0,1fr)] lg:items-start lg:gap-4">
-        <p className="text-sm font-semibold lg:pt-3">{family.name}</p>
+// one continuous strip reads as a scale; the exact values are on demand, so a long palette stays short
+const StyleguidePaletteScale: FC<StyleguidePaletteScaleProps> = ({ colorValues, family, steps }) => {
+    const resolvedValues = family.colors.map((color) => resolveColorValue(color.value, colorValues));
+    // a scale of translucent white is made for dark surfaces, so the whole strip lies on one
+    const isTranslucentScale = resolvedValues.every(isTranslucentColor);
 
-        <div className="grid grid-cols-6 gap-x-2 gap-y-3 sm:grid-cols-11">
-            {family.colors.map((color, index) => {
-                const resolvedValue = resolveColorValue(color.value, colorValues);
+    return (
+        <div className="flex flex-col gap-2">
+            <p className="text-sm font-semibold">
+                {family.name}
+                {isTranslucentScale && <span className="text-text-less ml-2 font-normal">on the dark surface</span>}
+            </p>
 
-                return (
-                    <div key={color.name} className="flex min-w-0 flex-col gap-1.5">
-                        <span
-                            className="aspect-square w-full overflow-hidden rounded-md ring-1 ring-black/10 ring-inset sm:aspect-[4/3]"
-                            style={{
-                                backgroundImage: isTranslucentColor(resolvedValue)
+            <div
+                className={twJoin(
+                    'flex h-14 overflow-hidden rounded-lg',
+                    SWATCH_OUTLINE_CLASS_NAME,
+                    isTranslucentScale && 'bg-background-dark',
+                )}
+            >
+                {family.colors.map((color, index) => (
+                    <span
+                        key={color.name}
+                        className="flex-1"
+                        title={`${color.name} · ${resolvedValues[index]}`}
+                        style={{
+                            backgroundImage:
+                                !isTranslucentScale && isTranslucentColor(resolvedValues[index])
                                     ? TRANSLUCENT_SWATCH_BACKDROP
                                     : undefined,
-                            }}
-                            title={`${color.name} · ${resolvedValue}`}
-                        >
-                            <span className="block size-full" style={{ backgroundColor: resolvedValue }} />
-                        </span>
-                        <span className="flex flex-col text-[11px] leading-4">
-                            <span className="font-semibold">{steps[index]}</span>
-                            <code className="text-text-less truncate">{resolvedValue}</code>
-                        </span>
-                    </div>
-                );
-            })}
+                        }}
+                    >
+                        <span className="block size-full" style={{ backgroundColor: resolvedValues[index] }} />
+                    </span>
+                ))}
+            </div>
+
+            <div className="text-text-less flex text-xs tabular-nums">
+                {steps.map((step) => (
+                    <span key={step} className="flex-1 text-center">
+                        {step}
+                    </span>
+                ))}
+            </div>
+
+            <details className="text-xs">
+                <summary className="text-text-less w-fit cursor-pointer">Values</summary>
+
+                <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
+                    {family.colors.map((color, index) => (
+                        <Fragment key={color.name}>
+                            <dt className="font-mono">{color.name}</dt>
+                            <dd className="text-text-less truncate font-mono">{resolvedValues[index]}</dd>
+                        </Fragment>
+                    ))}
+                </dl>
+            </details>
+        </div>
+    );
+};
+
+type StyleguidePaletteSwatchesProps = {
+    family: ThemeColorFamily;
+    colorValues: Record<string, string>;
+};
+
+// the single colors beside the scales, such as base-black and base-white, in the look of the scales
+const StyleguidePaletteSwatches: FC<StyleguidePaletteSwatchesProps> = ({ colorValues, family }) => (
+    <div className="flex flex-col gap-2">
+        <p className="text-sm font-semibold">{family.name}</p>
+
+        <div className="grid grid-cols-3 gap-4 sm:flex sm:flex-wrap">
+            {family.colors.map((color) => (
+                <StyleguidePaletteSwatch
+                    key={color.name}
+                    name={getNameInFamily(family, color.name)}
+                    value={resolveColorValue(color.value, colorValues)}
+                />
+            ))}
         </div>
     </div>
+);
+
+// base-black reads as black under its family name
+const getNameInFamily = (family: ThemeColorFamily, colorName: string) =>
+    colorName.startsWith(`${family.name}-`) ? colorName.slice(family.name.length + 1) : colorName;
+
+type StyleguidePaletteSwatchProps = { name: string; value: string };
+
+const StyleguidePaletteSwatch: FC<StyleguidePaletteSwatchProps> = ({ name, value }) => (
+    <figure className="flex min-w-0 flex-col gap-1.5 sm:w-40">
+        <span
+            className={twJoin('block h-14 overflow-hidden rounded-lg', SWATCH_OUTLINE_CLASS_NAME)}
+            style={isTranslucentColor(value) ? TRANSPARENCY_CHECKERBOARD_STYLE : undefined}
+        >
+            <span className="block size-full" style={{ backgroundColor: value }} />
+        </span>
+
+        <figcaption className="flex flex-col">
+            <span className="text-sm font-semibold">{name}</span>
+            <span className="text-text-less text-xs tabular-nums">{value}</span>
+        </figcaption>
+    </figure>
 );
 
 const StyleguideTokenFamily: FC<StyleguideColorFamilyProps> = ({ colorValues, family, unusedColorNames }) => (
