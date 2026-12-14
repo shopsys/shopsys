@@ -47,7 +47,7 @@ class SearchSynonymGroupCsvImporter
 
     /**
      * Smart update: a row creates a new group, or adds its missing phrases to the only existing group that has any of its phrases.
-     * Invalid rows are reported and skipped, the valid ones are saved.
+     * Invalid rows are reported as warnings and skipped, the valid ones are saved.
      *
      * Replace all: the rows replace all groups of the domain, nothing is replaced when any row is invalid,
      * as a skipped row would delete its group from the domain.
@@ -64,6 +64,7 @@ class SearchSynonymGroupCsvImporter
             return $importResult;
         }
 
+        $addLineProblem = $isReplaceAll ? $importResult->addError(...) : $importResult->addWarning(...);
         $groupIdsIndexedByPhrase = $isReplaceAll ? [] : $this->getGroupIdsIndexedByPhrase($domainId);
         $lineNumbersIndexedByPhrase = [];
         $newSearchSynonymGroupsData = [];
@@ -71,7 +72,7 @@ class SearchSynonymGroupCsvImporter
 
         foreach ($phrasesIndexedByLineNumber as $lineNumber => $phrases) {
             if (count($phrases) < 2) {
-                $importResult->addError($lineNumber, t('Please enter at least two different phrases'));
+                $addLineProblem($lineNumber, t('Please enter at least two different phrases'));
 
                 continue;
             }
@@ -79,7 +80,7 @@ class SearchSynonymGroupCsvImporter
             $phrasesInPreviousLines = array_values(array_intersect($phrases, array_keys($lineNumbersIndexedByPhrase)));
 
             if ($phrasesInPreviousLines !== []) {
-                $importResult->addError($lineNumber, t('Already on line {{ line }}: {{ phrases }}', [
+                $addLineProblem($lineNumber, t('Already on line {{ line }}: {{ phrases }}', [
                     '{{ phrases }}' => $this->formatPhrases($phrasesInPreviousLines),
                     '{{ line }}' => $lineNumbersIndexedByPhrase[$phrasesInPreviousLines[0]],
                 ]));
@@ -90,7 +91,7 @@ class SearchSynonymGroupCsvImporter
             $hitGroupIds = array_values(array_unique(array_intersect_key($groupIdsIndexedByPhrase, array_flip($phrases))));
 
             if (count($hitGroupIds) > 1) {
-                $importResult->addError($lineNumber, t('The phrases are in more existing synonym groups, merge the groups in the administration first.'));
+                $addLineProblem($lineNumber, t('The phrases are in more existing synonym groups, merge the groups in the administration first.'));
 
                 continue;
             }
@@ -115,24 +116,29 @@ class SearchSynonymGroupCsvImporter
         }
 
         if ($isReplaceAll) {
-            if ($importResult->hasErrors()) {
-                return $importResult;
-            }
-
-            $this->searchSynonymGroupFacade->replaceGroups($domainId, $newSearchSynonymGroupsData);
-            $importResult->setCounts(count($newSearchSynonymGroupsData), 0);
-
-            return $importResult;
+            $this->replaceGroups($importResult, $domainId, $newSearchSynonymGroupsData);
+        } elseif ($newSearchSynonymGroupsData !== [] || $phrasesToAddIndexedByGroupId !== []) {
+            $this->searchSynonymGroupFacade->createAndExtendGroups($domainId, $newSearchSynonymGroupsData, $phrasesToAddIndexedByGroupId);
+            $importResult->setCounts(count($newSearchSynonymGroupsData), count($phrasesToAddIndexedByGroupId));
         }
-
-        if ($newSearchSynonymGroupsData === [] && $phrasesToAddIndexedByGroupId === []) {
-            return $importResult;
-        }
-
-        $this->searchSynonymGroupFacade->createAndExtendGroups($domainId, $newSearchSynonymGroupsData, $phrasesToAddIndexedByGroupId);
-        $importResult->setCounts(count($newSearchSynonymGroupsData), count($phrasesToAddIndexedByGroupId));
 
         return $importResult;
+    }
+
+    /**
+     * @param \Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupData[] $newSearchSynonymGroupsData
+     */
+    protected function replaceGroups(
+        SearchSynonymGroupImportResult $importResult,
+        int $domainId,
+        array $newSearchSynonymGroupsData,
+    ): void {
+        if ($importResult->hasErrors()) {
+            return;
+        }
+
+        $this->searchSynonymGroupFacade->replaceGroups($domainId, $newSearchSynonymGroupsData);
+        $importResult->setCounts(count($newSearchSynonymGroupsData), 0);
     }
 
     /**

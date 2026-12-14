@@ -1,0 +1,25 @@
+{# Result of a CSV import kept on the import page, so the administrator can fix the file by the reported lines #}
+{% if importResult.hasErrors %}
+    <div class="alert alert-danger" role="alert">
+        <p class="fw-bold">{{ errorsMessage }}</p>
+        <ul class="mb-0">
+            {% for error in importResult.errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% else %}
+    <div class="alert alert-success" role="alert">
+        {% block summary %}{{ successMessage }}{% endblock %}
+    </div>
+    {% if importResult.hasWarnings %}
+        <div class="alert alert-warning" role="alert">
+            <p class="fw-bold">{{ warningsMessage }}</p>
+            <ul class="mb-0">
+                {% for warning in importResult.warnings %}
+                    <li>{{ warning }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endif %}

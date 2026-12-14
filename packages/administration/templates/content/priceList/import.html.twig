@@ -4,5 +4,30 @@
 {% block h1 %}{{ 'Import price list'|trans }}{% endblock %}
 
 {% block main_content %}
+    {% if importResult is not null %}
+        {% embed '@ShopsysAdministration/partial/_csv_import_result.html.twig' with {
+            importResult: importResult,
+            successMessage: successMessage,
+            errorsMessage: 'Error while importing CSV file.'|trans,
+            warningsMessage: 'Some items cannot be imported due to errors:'|trans,
+            isNewPriceList: isNewPriceList,
+        } only %}
+            {% block summary %}
+                {% set placeholders = {
+                    '{{ url }}': path('admin_crud_price_list_edit', { id: importResult.priceListId }),
+                    '{{ name }}': importResult.priceListName|e,
+                } %}
+                <p class="mb-0">{{ successMessage }}</p>
+                <p class="mb-0">
+                    {% if isNewPriceList %}
+                        {{ 'New price list <strong><a href="{{ url }}">{{ name }}</a></strong> was created.'|trans(placeholders)|raw }}
+                    {% else %}
+                        {{ 'Price list <strong><a href="{{ url }}">{{ name }}</a></strong> was replaced.'|trans(placeholders)|raw }}
+                    {% endif %}
+                </p>
+            {% endblock %}
+        {% endembed %}
+    {% endif %}
+
     {{ form(form) }}
 {% endblock %}
