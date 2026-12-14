@@ -1,6 +1,6 @@
 import { Inter, Raleway } from 'next/font/google';
 
-// Inter carries the interface and the text: 400 text and values, 600 small headings, navigation, actions, product names and badges, 700 prices
+// Inter carries the text and the interface: 400 text and values, 600 navigation, actions, labels, product names and badges, 700 prices
 const interFont = Inter({
     weight: ['400', '600', '700'],
     subsets: ['latin-ext', 'latin'],
@@ -17,7 +17,7 @@ const interFont = Inter({
     ],
 });
 
-// Raleway is the brand font for headings from 18px and buttons only
+// Raleway is the brand font for every heading and for buttons
 const ralewayFont = Raleway({
     weight: ['600'],
     subsets: ['latin-ext', 'latin'],

@@ -67,19 +67,15 @@
     h2,
     h3,
     h4,
+    h5,
+    h6,
     .h1,
     .h2,
     .h3,
-    .h4 {
-        @apply font-secondary font-heading;
-    }
-
-    /* small headings stay in the UI font, Raleway is for headings from 18px */
-    h5,
-    h6,
+    .h4,
     .h5,
     .h6 {
-        @apply font-default font-heading;
+        @apply font-secondary font-heading;
     }
 
     h1,
@@ -109,7 +105,7 @@
 
     h6,
     .h6 {
-        @apply text-xs tracking-wider uppercase;
+        @apply text-sm;
     }
 
     td,
