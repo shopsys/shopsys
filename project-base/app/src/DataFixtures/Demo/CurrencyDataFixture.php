@@ -33,7 +33,7 @@ class CurrencyDataFixture extends AbstractReferenceFixture
          */
         $currencyCzk = $this->currencyFacade->getById(1);
         $currencyData = $this->currencyDataFactory->createFromCurrency($currencyCzk);
-        $currencyData->minFractionDigits = Currency::DEFAULT_MIN_FRACTION_DIGITS;
+        $currencyData->minFractionDigits = 0;
         $currencyData->roundingType = Currency::ROUNDING_TYPE_INTEGER;
         $currencyData->exchangeRate = self::CZK_EXCHANGE_RATE_TO_EUR;
         $currencyCzk = $this->currencyFacade->edit($currencyCzk->getId(), $currencyData);
