@@ -28,7 +28,7 @@ export type TypeArticlesQueryVariables = Exact<{
 }>;
 
 
-export type TypeArticlesQuery = { articles: { edges: Array<{ __typename: 'ArticleEdge', node:
+export type TypeArticlesQuery = { hasVisibleFaqItems: boolean, articles: { edges: Array<{ __typename: 'ArticleEdge', node:
         | { __typename: 'ArticleLink', uuid: string, name: string, url: string, placement: string, external: boolean }
         | { __typename: 'ArticleSite', uuid: string, name: string, slug: string, placement: string, external: boolean }
        | null } | null> | null } };
@@ -36,6 +36,7 @@ export type TypeArticlesQuery = { articles: { edges: Array<{ __typename: 'Articl
 
 export const ArticlesQueryDocument = gql`
     query ArticlesQuery($placement: [ArticlePlacementTypeEnum!], $first: Int) @redisCache(ttl: 3600) {
+  hasVisibleFaqItems
   articles(placement: $placement, first: $first) {
     edges {
       __typename

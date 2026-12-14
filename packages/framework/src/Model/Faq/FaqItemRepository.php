@@ -20,6 +20,17 @@ class FaqItemRepository
         return $this->em->getRepository(FaqItem::class);
     }
 
+    public function hasVisibleItemsByDomainId(int $domainId): bool
+    {
+        return $this->getFaqItemRepository()->createQueryBuilder('f')
+            ->select('f.id')
+            ->where('f.domainId = :domainId AND f.hidden = false')
+            ->setParameter('domainId', $domainId)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult() !== null;
+    }
+
     public function getById(int $faqItemId): FaqItem
     {
         /** @var \Shopsys\FrameworkBundle\Model\Faq\FaqItem|null $faqItem */

@@ -21,6 +21,37 @@ class FaqItemsTest extends GraphQlTestCase
      */
     private FaqItemDataFactory $faqItemDataFactory;
 
+    public function testAvailabilityFollowsPublicationOnTheCurrentDomain(): void
+    {
+        foreach ($this->faqItemFacade->getAllVisibleOnCurrentDomain() as $existingItem) {
+            $this->faqItemFacade->delete($existingItem->getId());
+        }
+
+        $data = $this->faqItemDataFactory->create();
+        $data->question = 'When is support available?';
+        $data->answer = 'On weekdays.';
+        $data->domainId = Domain::SECOND_DOMAIN_ID;
+        $this->faqItemFacade->create($data);
+
+        $data->domainId = Domain::FIRST_DOMAIN_ID;
+        $data->hidden = true;
+        $item = $this->faqItemFacade->create($data);
+        $this->assertFaqAvailability(false);
+
+        $data->hidden = false;
+        $this->faqItemFacade->edit($item->getId(), $data);
+        $this->assertFaqAvailability(true);
+
+        $this->faqItemFacade->delete($item->getId());
+        $this->assertFaqAvailability(false);
+    }
+
+    private function assertFaqAvailability(bool $expected): void
+    {
+        $response = $this->getResponseContentForQuery('{ hasVisibleFaqItems }');
+        self::assertSame($expected, $this->getResponseDataForGraphQlType($response, 'hasVisibleFaqItems'));
+    }
+
     public function testListsOnlyVisibleQuestionsInDomainOrder(): void
     {
         $ids = [];

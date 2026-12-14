@@ -19,7 +19,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
 
     return (
         <>
-            {!simpleFooter && !!footerArticles?.length && (
+            {!simpleFooter && footerArticles && (
                 <FooterContainer>
                     <nav className="flex vl:flex-row flex-col gap-7 lg:gap-6">
                         <div className="flex flex-1 flex-col gap-1.5 lg:flex-row lg:gap-6">

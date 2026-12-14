@@ -13,6 +13,11 @@ class FaqItemsQuery extends AbstractQuery
     {
     }
 
+    public function hasVisibleFaqItemsQuery(): bool
+    {
+        return $this->faqItemFacade->hasVisibleItemsOnCurrentDomain();
+    }
+
     /**
      * @return \Shopsys\FrameworkBundle\Model\Faq\FaqItem[]
      */

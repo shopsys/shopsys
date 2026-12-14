@@ -2937,6 +2937,8 @@ type Query {
   flags: [Flag!]
   "List of available banks for GoPay bank transfer payment"
   GoPaySwifts(currencyCode: String!): [GoPayBankSwift!]!
+  "Whether the current domain has published FAQ entries"
+  hasVisibleFaqItems: Boolean!
   "Check if email is registered"
   isCustomerUserRegistered(email: String!): Boolean!
   "Returns last order of the user or null if no order was placed yet"

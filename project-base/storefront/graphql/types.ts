@@ -3513,6 +3513,8 @@ export type TypeQuery = {
   flag: Maybe<TypeFlag>;
   /** Returns a complete list of the flags */
   flags: Maybe<Array<TypeFlag>>;
+  /** Whether the current domain has published FAQ entries */
+  hasVisibleFaqItems: Scalars['Boolean']['output'];
   /** Check if email is registered */
   isCustomerUserRegistered: Scalars['Boolean']['output'];
   /** Returns last order of the user or null if no order was placed yet */

@@ -3,6 +3,10 @@ QueryDecorator:
     decorator: true
     config:
         fields:
+            hasVisibleFaqItems:
+                type: "Boolean!"
+                resolve: "@=query('hasVisibleFaqItemsQuery')"
+                description: "Whether the current domain has published FAQ entries"
             faqItems:
                 type: "[FaqItem!]!"
                 resolve: "@=query('faqItemsQuery')"

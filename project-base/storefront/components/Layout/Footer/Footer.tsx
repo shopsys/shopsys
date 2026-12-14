@@ -18,7 +18,7 @@ export const Footer: FC<FooterProps> = ({ simpleFooter, footerArticles }) => {
         <>
             {!simpleFooter && (
                 <>
-                    {!!footerArticles?.length && <FooterMenu footerArticles={footerArticles} />}
+                    {footerArticles && <FooterMenu footerArticles={footerArticles} />}
 
                     <FooterExtras />
                 </>

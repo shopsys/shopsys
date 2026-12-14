@@ -836,6 +836,15 @@ List of available banks for GoPay bank transfer payment
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="query.hasvisiblefaqitems">hasVisibleFaqItems</strong></td>
+<td valign="top"><a href="#boolean">Boolean</a>!</td>
+<td>
+
+Whether the current domain has published FAQ entries
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="query.iscustomeruserregistered">isCustomerUserRegistered</strong></td>
 <td valign="top"><a href="#boolean">Boolean</a>!</td>
 <td>

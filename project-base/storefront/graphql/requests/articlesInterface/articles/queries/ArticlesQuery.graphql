@@ -2,6 +2,7 @@ query ArticlesQuery(
     $placement: [ArticlePlacementTypeEnum!],
     $first: Int
 ) @redisCache(ttl: 3600) {
+    hasVisibleFaqItems
     articles(placement: $placement, first: $first) {
         edges {
             __typename

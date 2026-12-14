@@ -6,6 +6,7 @@ namespace Shopsys\FrameworkBundle\Model\Faq;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
+use Shopsys\FrameworkBundle\Component\Redis\CleanStorefrontCacheFacade;
 
 class FaqItemFacade
 {
@@ -14,7 +15,13 @@ class FaqItemFacade
         protected readonly FaqItemRepository $faqItemRepository,
         protected readonly Domain $domain,
         protected readonly FaqItemFactory $faqItemFactory,
+        protected readonly CleanStorefrontCacheFacade $cleanStorefrontCacheFacade,
     ) {
+    }
+
+    public function hasVisibleItemsOnCurrentDomain(): bool
+    {
+        return $this->faqItemRepository->hasVisibleItemsByDomainId($this->domain->getId());
     }
 
     public function getById(int $faqItemId): FaqItem
@@ -29,6 +36,10 @@ class FaqItemFacade
         $this->em->persist($faqItem);
         $this->em->flush();
 
+        if (!$faqItem->isHidden()) {
+            $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::ARTICLES_QUERY_KEY_PART);
+        }
+
         return $faqItem;
     }
 
@@ -38,9 +49,15 @@ class FaqItemFacade
     ): FaqItem {
         $faqItem = $this->faqItemRepository->getById($faqItemId);
 
+        $wasHidden = $faqItem->isHidden();
+        $previousDomainId = $faqItem->getDomainId();
         $faqItem->edit($faqItemData);
 
         $this->em->flush();
+
+        if ($wasHidden !== $faqItem->isHidden() || (!$wasHidden && $previousDomainId !== $faqItem->getDomainId())) {
+            $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::ARTICLES_QUERY_KEY_PART);
+        }
 
         return $faqItem;
     }
@@ -51,6 +68,10 @@ class FaqItemFacade
 
         $this->em->remove($faqItem);
         $this->em->flush();
+
+        if (!$faqItem->isHidden()) {
+            $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::ARTICLES_QUERY_KEY_PART);
+        }
     }
 
     /**
