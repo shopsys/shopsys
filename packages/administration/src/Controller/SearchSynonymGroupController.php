@@ -42,6 +42,8 @@ use Symfony\Component\Routing\Attribute\Route;
 #[CrudController(SearchSynonymGroup::class)]
 class SearchSynonymGroupController extends AbstractCrudController
 {
+    protected const string IMPORT_RESULT_SESSION_KEY = 'searchSynonymGroupImportResult';
+
     public function __construct(
         protected readonly SearchSynonymEnabledChecker $searchSynonymEnabledChecker,
         protected readonly IndexMigrationChecker $indexMigrationChecker,
@@ -153,50 +155,50 @@ class SearchSynonymGroupController extends AbstractCrudController
     #[CanDelete]
     public function importAction(Request $request): Response
     {
-        $form = $this->createForm(ImportSearchSynonymGroupsFormType::class, [
+        $importResultParameters = $request->getSession()->remove(static::IMPORT_RESULT_SESSION_KEY) ?? [
+            'importResult' => null,
+            'successMessage' => null,
             'domainId' => $this->adminDomainTabsFacade->getSelectedDomainId(),
+        ];
+        $form = $this->createForm(ImportSearchSynonymGroupsFormType::class, [
+            'domainId' => $importResultParameters['domainId'],
             'mode' => SearchSynonymGroupImportModeEnum::SMART_UPDATE,
         ]);
         $form->handleRequest($request);
+        $data = $form->getData();
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $data = $form->getData();
             $importResult = $this->searchSynonymGroupCsvImporter->import($data['domainId'], $data['csvFile'], $data['mode']);
 
             if ($data['mode'] === SearchSynonymGroupImportModeEnum::REPLACE_ALL) {
-                if (!$importResult->hasErrors()) {
-                    $this->addSuccessFlash(t('All synonym groups of the domain were replaced. Created synonym groups: {{ createdCount }}.', [
-                        '{{ createdCount }}' => $importResult->getCreatedCount(),
-                    ]));
-
-                    return $this->redirectToRoute('admin_crud_search_synonym_group_list');
-                }
-
-                $this->addErrorFlash(t('Nothing was replaced, fix the CSV file and import it again.'));
-
-                foreach ($importResult->getErrors() as $error) {
-                    $this->addErrorFlash($error);
-                }
-
-                return $this->render('@ShopsysAdministration/content/searchSynonymGroup/import.html.twig', [
-                    'form' => $form->createView(),
+                $successMessage = t('All synonym groups of the domain were replaced. Created synonym groups: {{ createdCount }}.', [
+                    '{{ createdCount }}' => $importResult->getCreatedCount(),
+                ]);
+            } else {
+                $successMessage = t('Import finished. Created synonym groups: {{ createdCount }}, extended synonym groups: {{ extendedCount }}.', [
+                    '{{ createdCount }}' => $importResult->getCreatedCount(),
+                    '{{ extendedCount }}' => $importResult->getExtendedCount(),
                 ]);
             }
 
-            $this->addSuccessFlash(t('Import finished. Created synonym groups: {{ createdCount }}, extended synonym groups: {{ extendedCount }}.', [
-                '{{ createdCount }}' => $importResult->getCreatedCount(),
-                '{{ extendedCount }}' => $importResult->getExtendedCount(),
-            ]));
+            if (!$importResult->hasErrors() && !$importResult->hasWarnings()) {
+                $this->addSuccessFlash($successMessage);
 
-            if (!$importResult->hasErrors()) {
                 return $this->redirectToRoute('admin_crud_search_synonym_group_list');
             }
 
-            $this->addErrorFlash(t('Some lines were not imported, fix them in the CSV file and import it again.'));
+            if (!$importResult->hasErrors()) {
+                // the valid lines are saved, the result is displayed after a redirect, so reloading the page cannot import the file again
+                $request->getSession()->set(static::IMPORT_RESULT_SESSION_KEY, [
+                    'importResult' => $importResult,
+                    'successMessage' => $successMessage,
+                    'domainId' => $data['domainId'],
+                ]);
 
-            foreach ($importResult->getErrors() as $error) {
-                $this->addErrorFlash($error);
+                return $this->redirectToRoute('admin_crud_search_synonym_group_import');
             }
+
+            $importResultParameters['importResult'] = $importResult;
         }
 
         if ($form->isSubmitted() && !$form->isValid()) {
@@ -205,6 +207,9 @@ class SearchSynonymGroupController extends AbstractCrudController
 
         return $this->render('@ShopsysAdministration/content/searchSynonymGroup/import.html.twig', [
             'form' => $form->createView(),
+            'importResult' => $importResultParameters['importResult'],
+            'successMessage' => $importResultParameters['successMessage'],
+            'isReplaceAll' => $data['mode'] === SearchSynonymGroupImportModeEnum::REPLACE_ALL,
         ]);
     }
 }
