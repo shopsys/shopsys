@@ -200,8 +200,12 @@
             @apply text-toast-icon-warning!;
         }
 
-        & .Toastify__progress-bar-theme--colored {
-            @apply bg-toast-border-warning!;
+        & .toast-timer {
+            @apply text-toast-border-warning;
+        }
+
+        & .toast-close-button:hover {
+            @apply bg-toast-icon-warning/15!;
         }
     }
 
@@ -216,8 +220,12 @@
             @apply focus-visible:outline-hidden;
         }
 
-        & .Toastify__progress-bar-theme--colored {
-            @apply bg-toast-border-success!;
+        & .toast-timer {
+            @apply text-toast-border-success;
+        }
+
+        & .toast-close-button:hover {
+            @apply bg-toast-icon-success/15!;
         }
     }
 
@@ -228,9 +236,18 @@
             @apply text-toast-icon-error!;
         }
 
-        & .Toastify__progress-bar-theme--colored {
-            @apply bg-toast-border-error!;
+        & .toast-timer {
+            @apply text-toast-border-error;
         }
+
+        & .toast-close-button:hover {
+            @apply bg-toast-icon-error/15!;
+        }
+    }
+
+    /* the cross stays neutral, so the status icon is the only colored mark and the ring alone shows the time left */
+    .Toastify__toast .toast-close-button svg {
+        @apply text-icon-less!;
     }
 
     .Toastify__toast-icon {
@@ -241,20 +258,21 @@
         }
     }
 
-    /* The timer runs along the bottom edge of the toast, a little thicker than the library one, so it is noticed;
-       its corners follow the rounded toast from the md breakpoint. */
-    .Toastify__progress-bar--wrp {
-        @apply h-1.5! rounded-b-none! md:rounded-b-toast!;
+    /* The hidden progress bar of react-toastify (hideProgressBar) stays the timer that closes a message, the ring
+       around the close button (ToastCloseButton) shows the time left. */
+    .toast-timer-ring {
+        animation: toast-timer linear 1 forwards;
     }
 
-    /* Keep the visual timer visible while it remains hidden from assistive technologies. */
-    .Toastify__progress-bar--wrp[data-hidden='true'] {
-        opacity: 1 !important;
+    @keyframes toast-timer {
+        to {
+            stroke-dashoffset: 100;
+        }
     }
 
-    /* The timer animation closes the message, so it must not run while the focus is inside the message,
-       whatever resumes the library timer (Escape, pointer leave, window focus, end of the enter animation). */
-    .Toastify__toast:focus-within .Toastify__progress-bar {
+    /* The timer animation closes the message, so it must not run while the pointer or the focus is inside the message,
+       whatever resumes the library timer (Escape, focus leaving, pointer leave, window focus, end of the enter animation). */
+    .Toastify__toast:is(:hover, :focus-within) :is(.Toastify__progress-bar, .toast-timer-ring) {
         animation-play-state: paused !important;
     }
 
