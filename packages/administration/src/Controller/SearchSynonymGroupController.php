@@ -6,6 +6,7 @@ namespace Shopsys\AdministrationBundle\Controller;
 
 use Doctrine\ORM\QueryBuilder;
 use Override;
+use Shopsys\AdministrationBundle\Component\Action\Action;
 use Shopsys\AdministrationBundle\Component\Attributes\CrudController;
 use Shopsys\AdministrationBundle\Component\Config\ActionsConfig;
 use Shopsys\AdministrationBundle\Component\Config\ActionType;
@@ -18,6 +19,8 @@ use Shopsys\AdministrationBundle\Model\SearchSynonym\SearchSynonymGroupCrudHandl
 use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\IndexMigrationChecker;
+use Shopsys\FrameworkBundle\Component\HttpFoundation\CsvResponse;
+use Shopsys\FrameworkBundle\Component\Security\Attribute\CanView;
 use Shopsys\FrameworkBundle\Component\Utils\Presentable;
 use Shopsys\FrameworkBundle\Form\Admin\SearchSynonym\SearchSynonymGroupFormType;
 use Shopsys\FrameworkBundle\Model\AdminNavigation\SideMenuBuilder;
@@ -26,6 +29,8 @@ use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymEnabledChecker;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroup;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupFacade;
 use SortDirection;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[CrudController(SearchSynonymGroup::class)]
 class SearchSynonymGroupController extends AbstractCrudController
@@ -54,7 +59,17 @@ class SearchSynonymGroupController extends AbstractCrudController
     {
         if (!$this->searchSynonymEnabledChecker->isEnabledForDomain($this->adminDomainTabsFacade->getSelectedDomainId())) {
             $actions->remove(ActionType::LIST, ActionType::CREATE->value);
+
+            return;
         }
+
+        $actions->add(
+            ActionType::LIST,
+            Action::create('export', t('Export CSV'), 'download')
+                ->linkToRoute('admin_crud_search_synonym_group_export', fn (): array => [
+                    'domainId' => $this->adminDomainTabsFacade->getSelectedDomainId(),
+                ]),
+        );
     }
 
     #[Override]
@@ -98,5 +113,23 @@ class SearchSynonymGroupController extends AbstractCrudController
         // synonyms are applied by a background migration of the product index, until then the search uses the previous ones
         $productIndexName = ExtendedClassNameResolver::resolve(ProductIndex::class)::getName();
         $templateParameters->set('isMigrationPending', $this->indexMigrationChecker->isMigrationPending($productIndexName, $selectedDomainId));
+    }
+
+    /**
+     * One row per group with its phrases in columns, the format of the CSV import
+     */
+    #[Route(path: '/search-synonym-group/export/{domainId}', name: 'admin_crud_search_synonym_group_export', requirements: ['domainId' => '\d+'])]
+    #[CanView]
+    public function exportAction(int $domainId): Response
+    {
+        if (!$this->searchSynonymEnabledChecker->isEnabledForDomain($domainId)) {
+            throw $this->createNotFoundException('Search synonyms are disabled on domain with ID ' . $domainId . '.');
+        }
+
+        return new CsvResponse(
+            array_values($this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain($domainId)),
+            'search_synonyms_' . $domainId . '.csv',
+            withHeaderRow: false,
+        );
     }
 }
