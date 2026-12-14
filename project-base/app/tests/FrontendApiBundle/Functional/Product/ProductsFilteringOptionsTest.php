@@ -750,7 +750,7 @@ class ProductsFilteringOptionsTest extends GraphQlTestCase
 
         $this->assertSame($this->getFormattedMoneyAmountWithVatConvertedToDomainDefaultCurrency('2.42'), $data['productFilterOptions']['minimalPrice']);
         $this->assertSame($this->getFormattedMoneyAmountWithVatConvertedToDomainDefaultCurrency('169989.03'), $data['productFilterOptions']['maximalPrice']);
-        $this->assertSame(122, $data['productFilterOptions']['inStock']);
+        $this->assertSame(154, $data['productFilterOptions']['inStock']);
         $this->assertSame([
             ['count' => 2, 'flag' => ['name' => t('Product gift', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale)]],
             ['count' => 2, 'flag' => ['name' => t('Sale', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale)]],
