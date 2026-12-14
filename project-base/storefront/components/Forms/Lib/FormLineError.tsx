@@ -8,10 +8,10 @@ type FormLineErrorProps = {
     inputType: 'textarea' | 'text-input' | 'checkbox' | 'text-input-password' | 'select' | 'dropzone';
     error?: FieldError;
     id?: string;
-    textInputSize?: FieldSize;
+    inputSize?: FieldSize;
 };
 
-export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id, textInputSize = 'default' }) => {
+export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id, inputSize = 'default' }) => {
     if (error === undefined) {
         return null;
     }
@@ -21,7 +21,7 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id, te
     const isCheckbox = inputType === 'checkbox';
     const isSelect = inputType === 'select';
     const isDropzone = inputType === 'dropzone';
-    const isSmallField = textInputSize === 'small';
+    const isSmallField = inputSize === 'small';
 
     // a checkbox has no field to hold the icon, so the icon leads the message, which lines up with the label text
     // (20px indicator + 8px gap) and keeps a small gap from the checkbox

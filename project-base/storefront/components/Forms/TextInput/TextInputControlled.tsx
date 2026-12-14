@@ -81,12 +81,7 @@ export const TextInputControlled = <TFieldValues extends FieldValues, TTransform
                 onChange={onChangeHandler}
             />
             {!isWithoutFormLineError && (
-                <FormLineError
-                    error={error}
-                    textInputSize={textInputProps.inputSize}
-                    id={errorId}
-                    inputType="text-input"
-                />
+                <FormLineError error={error} inputSize={textInputProps.inputSize} id={errorId} inputType="text-input" />
             )}
         </>
     );
