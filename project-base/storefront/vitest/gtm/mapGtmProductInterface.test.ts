@@ -47,6 +47,21 @@ const listedProduct = {
 } satisfies TypeListedProductFragment;
 
 describe('mapGtmProductInterface', () => {
+    test('maps the brand name of a product with a brand', () => {
+        const result = mapGtmProductInterface(
+            { ...listedProduct, brand: { __typename: 'Brand', name: 'Test brand' } },
+            'https://example.com',
+        );
+
+        expect(result.brand).toBe('Test brand');
+    });
+
+    test('sends an undefined brand for a product without a brand', () => {
+        const result = mapGtmProductInterface(listedProduct, 'https://example.com');
+
+        expect(result).toHaveProperty('brand', undefined);
+    });
+
     test('maps the product family reviews summary for a listed variant', () => {
         const result = mapGtmProductInterface(
             {

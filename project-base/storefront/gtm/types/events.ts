@@ -163,7 +163,7 @@ export type GtmProductListViewEventType = GtmEventInterface<
             listName: GtmProductListNameType;
             products: GtmListedProductType[] | undefined;
             arePricesHidden: boolean;
-            LuigiListName: string;
+            LuigiListName: string | undefined;
         };
     }
 >;
@@ -257,7 +257,7 @@ export type GtmTransportChangeEventType = GtmEventInterface<
             transportPriceWithoutVat: number | null;
             transportPriceWithVat: number | null;
             transportType: string;
-            transportDetail: string;
+            transportDetail: string | undefined;
             transportExtra: string[];
             products: GtmCartProductOrServiceType[];
             arePricesHidden: boolean;
@@ -311,23 +311,25 @@ export type GtmPaymentChangeEventType = GtmEventInterface<
 >;
 
 export type GtmCreateOrderEventOrderPartType = {
-    currency: string;
+    currencyCode: string;
     id: string;
-    value: number | null;
-    valueWithTax: number | null;
-    valueTax: number;
+    valueWithoutVat: number | null;
+    valueWithVat: number | null;
+    vatAmount: number;
     paymentPriceWithoutVat: number | null;
     paymentPriceWithVat: number | null;
     transportPriceWithoutVat: number | null;
     transportPriceWithVat: number | null;
-    transportType: string;
+    transportType: string | undefined;
+    transportDetail: string | undefined;
+    transportExtra: string[];
     promoCodes?: string[];
     coupons?: string[];
     voucherAmount: number | null;
-    voucherAmountWithTax: number | null;
+    voucherAmountWithVat: number | null;
     voucherName: string[];
-    discountAmount: number | null;
-    discountAmountWithTax: number | null;
+    discountAmountWithoutVat: number | null;
+    discountAmountWithVat: number | null;
     paymentType: string;
     reviewConsents?: GtmReviewConsentsType;
     products: GtmCartProductOrServiceType[] | undefined;

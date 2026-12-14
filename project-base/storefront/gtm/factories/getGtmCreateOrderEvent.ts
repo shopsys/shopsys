@@ -4,6 +4,7 @@ import { TypeSimplePaymentFragment } from 'graphql/requests/payments/fragments/S
 import { GtmEventType } from 'gtm/enums/GtmEventType';
 import { mapGtmCartItemType, mergeGtmCartItemsWithSameId } from 'gtm/mappers/mapGtmCartItemType';
 import { mapGtmServiceCartItems } from 'gtm/mappers/mapGtmServiceCartItems';
+import { mapGtmShippingInfo } from 'gtm/mappers/mapGtmShippingInfo';
 import { GtmCreateOrderEventOrderPartType, GtmCreateOrderEventType } from 'gtm/types/events';
 import { GtmReviewConsentsType, GtmUserInfoType } from 'gtm/types/objects';
 import { getGtmPriceBasedOnVisibility } from 'gtm/utils/getGtmPriceBasedOnVisibility';
@@ -37,29 +38,33 @@ export const getGtmCreateOrderEventOrderPart = (
     orderNumber: string,
     reviewConsents: GtmReviewConsentsType | undefined,
     domainConfig: DomainConfigType,
+    pickupPlace: StoreOrPacketeryPoint | null,
 ): GtmCreateOrderEventOrderPartType => {
     const voucherAmount = sumVisiblePrices(cart.giftVouchers.map((giftVoucher) => giftVoucher.valueWithoutVat));
-    const voucherAmountWithTax = sumVisiblePrices(cart.giftVouchers.map((giftVoucher) => giftVoucher.valueWithVat));
+    const voucherAmountWithVat = sumVisiblePrices(cart.giftVouchers.map((giftVoucher) => giftVoucher.valueWithVat));
+    const { transportDetail, transportExtra } = mapGtmShippingInfo(pickupPlace);
 
     return {
-        currency: domainConfig.currencyCode,
+        currencyCode: domainConfig.currencyCode,
         id: orderNumber,
-        value: getGtmPriceBasedOnVisibility(cart.totalPrice.priceWithoutVat),
-        valueWithTax: getGtmPriceBasedOnVisibility(cart.totalPrice.priceWithVat),
-        valueTax: parseFloat(cart.totalPrice.vatAmount),
+        valueWithoutVat: getGtmPriceBasedOnVisibility(cart.totalPrice.priceWithoutVat),
+        valueWithVat: getGtmPriceBasedOnVisibility(cart.totalPrice.priceWithVat),
+        vatAmount: parseFloat(cart.totalPrice.vatAmount),
         paymentPriceWithoutVat: getGtmPriceBasedOnVisibility(payment.price.priceWithoutVat),
         paymentPriceWithVat: getGtmPriceBasedOnVisibility(payment.price.priceWithVat),
         transportPriceWithoutVat: cart.transport
             ? getGtmPriceBasedOnVisibility(cart.transport.price.priceWithoutVat)
             : null,
         transportPriceWithVat: cart.transport ? getGtmPriceBasedOnVisibility(cart.transport.price.priceWithVat) : null,
-        transportType: cart.transport?.name ?? '',
-        discountAmount: getGtmPriceBasedOnVisibility(cart.totalDiscountPrice.priceWithoutVat),
-        discountAmountWithTax: getGtmPriceBasedOnVisibility(cart.totalDiscountPrice.priceWithVat),
+        transportType: cart.transport?.name,
+        transportDetail,
+        transportExtra,
+        discountAmountWithoutVat: getGtmPriceBasedOnVisibility(cart.totalDiscountPrice.priceWithoutVat),
+        discountAmountWithVat: getGtmPriceBasedOnVisibility(cart.totalDiscountPrice.priceWithVat),
         promoCodes: promoCodes.map(({ code }) => code),
         coupons: promoCodes.map(({ code }) => code),
         voucherAmount,
-        voucherAmountWithTax,
+        voucherAmountWithVat,
         voucherName: cart.giftVouchers.map((giftVoucher) => giftVoucher.productName ?? giftVoucher.code),
         paymentType: payment.name,
         ...(reviewConsents !== undefined && { reviewConsents }),

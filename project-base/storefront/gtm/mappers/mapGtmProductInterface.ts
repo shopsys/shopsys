@@ -41,7 +41,7 @@ export const mapGtmProductInterface = (
         vatAmount: parseFloat(productInterface.price.vatAmount),
         sku: productInterface.catalogNumber,
         url: productUrl,
-        brand: 'brand' in productInterface ? (productInterface.brand?.name ?? '') : '',
+        brand: 'brand' in productInterface ? productInterface.brand?.name : undefined,
         categories:
             'categories' in productInterface ? productInterface.categories.map((category) => category.name) : [],
         productType: mapGtmProductType(productInterface.productType),

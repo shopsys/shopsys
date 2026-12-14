@@ -206,6 +206,7 @@ const useHandleEventsAfterOrderCreation = () => {
                 orderNumber,
                 reviewConsents,
                 domainConfig,
+                pickupPlace,
             );
             const gtmCreateOrderEventUserPart = getGtmCreateOrderEventUserPart(
                 user,
