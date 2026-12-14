@@ -9,6 +9,7 @@ More information about Luigi's Box can be found on their [website](https://luigi
 
 - autocomplete returns result lists, not paginated connections with total counts
 - search filter (e.g., price range) is limited by already selected filters
+- search synonyms are managed in Luigi's Box, the [search synonyms](../model/front-end-product-searching.md#search-synonyms) of the standard search are not available on its domains
 
 ## Installation
 
