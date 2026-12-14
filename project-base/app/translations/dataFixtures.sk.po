@@ -1240,6 +1240,9 @@ msgstr "Hadica VP-9310"
 msgid "How Dina chooses reliable electronics"
 msgstr ""
 
+msgid "How can I contact customer care?"
+msgstr "Ako môžem kontaktovať zákaznícku podporu?"
+
 msgid "How the technology works"
 msgstr ""
 
@@ -1271,7 +1274,7 @@ msgid "If a product develops a fault, prepare the order number, a clear descript
 msgstr ""
 
 msgid "If the answer is not listed, contact customer care with your order number so the team can help without unnecessary delay."
-msgstr ""
+msgstr "Ak odpoveď nenájdete, kontaktujte zákaznícku podporu s číslom objednávky, aby vám tím mohol rýchlo pomôcť."
 
 msgid "If you take buses 9, 13 and 24 from the main station, get off at the Outlet Arena Moravia stop. There is no train stop, but there is a parking lot for horses."
 msgstr "Ak budete cestovať autobusmi číslo 9, 13 a 24 z hlavnej stanice, vystúpte na zastávke Outlet Arena Moravia. Neexistuje tu železničná zastávka, ale je tu parkovisko pre kone."

@@ -1,5 +1,5 @@
 import { staticData } from 'fixtures/demodata';
-import { checktHeadlineText } from 'support';
+import { checktHeadlineText, t } from 'support';
 import { formatConsoleArguments } from 'support/formatConsoleArguments';
 import { visitEntityByUuid } from 'support/navigation';
 import { TIDs } from 'tids';
@@ -76,6 +76,23 @@ context('Smoke tests', () => {
         ['/order/contact-information']: { skip: true },
         ['/order/transport-and-payment']: { skip: true },
         ['/order-detail/:urlHash']: { skip: true },
+        ['/faq']: {
+            skip: false,
+            test: () => {
+                checktHeadlineText('Questions and answers');
+                t('How can I contact customer care?').then((question) => {
+                    t(
+                        'If the answer is not listed, contact customer care with your order number so the team can help without unnecessary delay.',
+                    ).then((answer) => {
+                        cy.contains('h2', question)
+                            .should('be.visible')
+                            .closest('section')
+                            .contains(answer)
+                            .should('be.visible');
+                    });
+                });
+            },
+        },
         ['/brands-overview']: {
             skip: false,
             test: () => {

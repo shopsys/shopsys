@@ -1240,6 +1240,9 @@ msgstr "Hadice VP-9310"
 msgid "How Dina chooses reliable electronics"
 msgstr "Jak Dina vybírá spolehlivou elektroniku"
 
+msgid "How can I contact customer care?"
+msgstr "Jak mohu kontaktovat zákaznickou podporu?"
+
 msgid "How the technology works"
 msgstr "Jak technologie funguje"
 

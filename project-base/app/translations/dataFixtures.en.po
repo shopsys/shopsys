@@ -1240,6 +1240,9 @@ msgstr ""
 msgid "How Dina chooses reliable electronics"
 msgstr "How Dina chooses reliable electronics"
 
+msgid "How can I contact customer care?"
+msgstr "How can I contact customer care?"
+
 msgid "How the technology works"
 msgstr "How the technology works"
 
