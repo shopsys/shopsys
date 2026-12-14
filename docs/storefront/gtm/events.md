@@ -401,7 +401,7 @@ export type GtmPaymentFailEventType = GtmEventInterface<
 
 ## GtmWithdrawalEventType
 
-This type is used for tracking when a user submits an order withdrawal request.
+This type is used for tracking order withdrawal requests.
 
 ```ts
 export type GtmWithdrawalEventType = GtmEventInterface<
@@ -409,10 +409,17 @@ export type GtmWithdrawalEventType = GtmEventInterface<
   {
     ecommerce: {
       id: string; // the number of the order for which the withdrawal was requested
+      type: GtmWithdrawalType; // 'withLogin', 'withoutLogin' or 'confirm', see below
     };
   }
 >;
 ```
+
+- `withLogin` is sent when a signed-in customer submits the withdrawal form of their order.
+- `withoutLogin` is sent when the withdrawal form of an order created without registration is submitted. The withdrawal request still waits for the confirmation link sent by email.
+- `confirm` is sent when the customer opens the confirmation link from the email and the withdrawal request is confirmed.
+
+An order created without registration therefore sends two events with the same `id`, first with the `withoutLogin` type and then with the `confirm` type. Count completed withdrawals by the `withLogin` and `confirm` types to avoid counting one withdrawal twice. The confirmation link contains the `utm_nooverride=true` parameter, so the return from the email does not replace the original traffic source of the visit.
 
 ## GtmCreateOrderEventOrderPartType
 
