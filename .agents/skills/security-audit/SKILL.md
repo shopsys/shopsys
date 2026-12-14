@@ -27,8 +27,10 @@ Then apply the monorepo delta (`.agents/skills/monorepo-vs-project/SKILL.md`). F
   editable here) plus `project-base/app/`; the storefront is `project-base/storefront/`. Framework
   classes the canonical locates in `vendor/shopsys/` live in `packages/`.
 - **Dependency release policy (canonical section L):** the policy is in the root `composer.json`
-  and `project-base/app/composer.json`, which must carry the same exceptions, and in
-  `project-base/storefront/pnpm-workspace.yaml`; `packages/*/composer.json` do not carry it.
+  and `project-base/app/composer.json`, which must carry the same exceptions, in
+  `project-base/storefront/pnpm-workspace.yaml` and in the root `.npmrc` with its copy
+  `project-base/app/.npmrc` (the `engines` requirement of npm is in the `package.json` next to
+  each of them); `packages/*/composer.json` do not carry it.
   "CI configuration" means `.github/workflows/**` here. Also flag the `cooldown` block removed
   or shortened in `.github/dependabot.yml`. The skill to cite is
   `.agents/skills/dependency-cooldown/SKILL.md`.

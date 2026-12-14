@@ -54,6 +54,19 @@ To install the fix earlier, review the release and add a temporary exception for
 - remove the exception after that day, it has no effect anymore, the release of a new version stops on the exceptions whose version is already older than the cooldown period
 - with `minimum-stability` set to `dev`, the collision does not fail, Composer silently installs the unreleased dev branch of the package instead, as it is neither affected by the advisory nor withheld by the cooldown
 
+### npm dependencies of the administration
+
+The same 7 days apply to the npm dependencies of the administration.
+The period is set by `min-release-age` in `.npmrc` and `project-base/app/.npmrc` and needs npm 11.10 or newer.
+An older npm would ignore the setting with only a warning, so `package.json` requires npm 11.10 or newer in `engines` and `engine-strict` in `.npmrc` makes the install fail with an older one.
+
+- the monorepo has no `package-lock.json`, so every `npm install` resolves the dependencies and installs only the versions that are at least 7 days old
+- with `package-lock.json`, `npm install` and `npm ci` keep installing the locked versions, the cooldown applies when the lock file is resolved (`npm install package`, `npm update`)
+- a requirement that only a version in cooldown satisfies fails with `ETARGET` (`No matching version found ... with a date before ...`), so raise a constraint only to a version that is at least 7 days old
+- npm does not refuse the versions affected by a security advisory during an install, so there is no collision like with Composer
+- to install a reviewed version that is still in cooldown into a lock file, run `npm install package@version --min-release-age=0`
+- without a lock file, the package has to be listed in `min-release-age-exclude[]` in `.npmrc` (npm 12 or newer), which exempts every version of the package, so remove the line as soon as the cooldown of the version passes
+
 ## Working with dependencies
 
 After you change a dependency in a package or project-base, you must obviously reflect the change in the `composer.json` of a given package.

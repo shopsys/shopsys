@@ -2,13 +2,14 @@
 name: dependency-cooldown
 description: >
   How the dependency cooldown policy behaves (Composer `config.policy.cooldown`, pnpm
-  `minimumReleaseAge`) and how to get a security fix installed before its cooldown ends
-  without weakening the policy. Use when `composer update`, `composer require`,
-  `composer install` or a pnpm command fails or skips a version with "still in the cooldown
-  period", "withheld by the cooldown policy", "affected by security advisories" or
-  "requires composer-plugin-api", when the user wants a fresh security release installed
-  now, or before changing `policy` in `composer.json` or `minimumReleaseAge` in
-  `pnpm-workspace.yaml`.
+  `minimumReleaseAge`, npm `min-release-age`) and how to get a security fix installed before
+  its cooldown ends without weakening the policy. Use when `composer update`,
+  `composer require`, `composer install`, a pnpm or an npm command fails or skips a version
+  with "still in the cooldown period", "withheld by the cooldown policy", "affected by
+  security advisories", "requires composer-plugin-api" or "No matching version found ... with
+  a date before", when the user wants a fresh security release installed now, or before
+  changing `policy` in `composer.json`, `minimumReleaseAge` in `pnpm-workspace.yaml` or
+  `min-release-age` in `.npmrc`.
 user_invocable: true
 version: 1.0.0
 ---
@@ -45,6 +46,16 @@ The policy is `minimumReleaseAge` (in minutes, `10080` = 7 days) in `storefront/
 - pnpm does not refuse versions with known vulnerabilities during an install, so the storefront has no collision like Composer has. A fresh fix is only skipped or refused until it is old enough.
 - An exact version that is still in cooldown is refused. `--config.minimumReleaseAge=0` disables the policy for one command.
 - `minimumReleaseAgeExclude` lists permanent exceptions. A bare package name exempts every future version of it, `name@1.2.3` only that version.
+
+## How npm behaves
+
+The npm dependencies of the administration have the policy in `app/.npmrc`: `min-release-age=7` (in days), available from npm 11.10. An older npm would only print `Unknown project config "min-release-age"` and install without the cooldown, so `app/package.json` requires npm 11.10 or newer in `engines` and `engine-strict=true` in `app/.npmrc` turns the mismatch into the error `EBADENGINE`: update npm in the image, never remove the requirement. `engine-strict` applies to every installed package, so the same error appears when the `engines` of a dependency do not match the Node.js or npm in use.
+
+- `npm install` from `package-lock.json` and `npm ci` install the locked versions whatever their age. The cooldown applies when npm resolves versions: `npm install package`, `npm update`, and every `npm install` without a lock file.
+- A requirement that only a version in cooldown satisfies fails with `ETARGET`: `No matching version found for package@1.2.3 with a date before ...`. Nothing older is silently substituted for an exact version.
+- npm does not refuse versions with known vulnerabilities during an install, so there is no collision like Composer has.
+- `--min-release-age=0` disables the policy for one command.
+- `min-release-age-exclude[]=package` in `.npmrc` (npm 12 or newer, glob patterns allowed) is a permanent exception by package name. It cannot be limited to one version, and the dependencies of the package still follow the policy unless they match as well.
 
 ## Collision of the cooldown with a security advisory
 
@@ -142,9 +153,17 @@ pnpm update vulnerable-package --config.minimumReleaseAge=0
 
 The lockfile then holds the fixed version and, with pnpm 10, frozen installs use it without further changes. With pnpm 11 or newer the lockfile entry is checked on every install, so add the exact version to `minimumReleaseAgeExclude` in `storefront/pnpm-workspace.yaml` (`- vulnerable-package@1.2.3`) and remove the entry once the version is 7 days old. When the vulnerable package is a transitive dependency that the update does not move, pin the fixed version in `pnpm.overrides` of `storefront/package.json` and run `pnpm install --config.minimumReleaseAge=0`.
 
+### 6. Administration npm dependencies
+
+```bash
+npm install vulnerable-package@1.2.3 --min-release-age=0
+```
+
+Run it in `app/`. The lock file then holds the fixed version and later installs use it.
+
 ## What not to do
 
-- Do not set `policy.cooldown.block` to `false`, shorten `period`, remove `minimumReleaseAge` or add an exception without an exact version to get one build green.
+- Do not set `policy.cooldown.block` to `false`, shorten `period`, remove `minimumReleaseAge` or `min-release-age`, or add an exception without an exact version to get one build green.
 - Do not run installs with `--no-blocking`, `COMPOSER_NO_BLOCKING=1`, `COMPOSER_POLICY=0`, `COMPOSER_POLICY_COOLDOWN_PERIOD=0` or `COMPOSER_POLICY_COOLDOWN_BLOCK=0` in CI, Dockerfiles or deployment scripts. `--no-cooldown` belongs to a single manual command for a reviewed package, never to a script.
 - Do not resolve a collision from the other side by adding the advisory to `policy.advisories.ignore`. That installs the vulnerable version.
 - Do not remove the `composer-plugin-api` requirement to make an old Composer work.

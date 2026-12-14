@@ -2,13 +2,15 @@
 name: dependency-cooldown
 description: >
   How the dependency cooldown policy behaves (Composer `config.policy.cooldown`, pnpm
-  `minimumReleaseAge`) and how to get a security fix installed before its cooldown ends
-  without weakening the policy. Use when `composer update`, `composer require`,
-  `composer install` or a pnpm command fails or skips a version with "still in the cooldown
-  period", "withheld by the cooldown policy", "affected by security advisories" or
-  "requires composer-plugin-api", when a build of the monorepo fails on dependency
-  resolution, when the user wants a fresh security release installed now, or before changing
-  `policy` in a `composer.json` or `minimumReleaseAge` in `pnpm-workspace.yaml`.
+  `minimumReleaseAge`, npm `min-release-age`) and how to get a security fix installed before
+  its cooldown ends without weakening the policy. Use when `composer update`,
+  `composer require`, `composer install`, a pnpm or an npm command fails or skips a version
+  with "still in the cooldown period", "withheld by the cooldown policy", "affected by
+  security advisories", "requires composer-plugin-api" or "No matching version found ... with
+  a date before", when a build of the monorepo fails on dependency resolution, when the user
+  wants a fresh security release installed now, or before changing `policy` in a
+  `composer.json`, `minimumReleaseAge` in `pnpm-workspace.yaml` or `min-release-age` in
+  `.npmrc`.
 user_invocable: true
 version: 1.0.0
 ---
@@ -60,8 +62,17 @@ so a collision breaks builds instead of only an update.
   (`cooldown` in `.github/dependabot.yml`). Its security update pull requests are not
   delayed, so a pull request with a fresh fix may arrive within the cooldown and its lockfile
   is reviewed like any other fresh release.
-- **Not covered**: npm dependencies of the root npm workspaces (`packages/*/assets`,
-  `packages/biome-config`, `project-base/app`) have no cooldown.
+- **npm**: the root npm workspaces (`packages/*/assets`, `packages/biome-config`,
+  `project-base/app`) are installed from the monorepo root, so the policy that applies here is
+  the root `.npmrc`; `project-base/app/.npmrc` is the copy for the projects and must hold the
+  same value (npm prints `ignoring workspace config` for it here, which is expected). The
+  same holds for the `engines` requirement of npm 11.10 in the root `package.json` and
+  `project-base/app/package.json`. There
+  is no committed `package-lock.json` (it is ignored in `.gitignore`), so
+  every build resolves the npm dependencies and the canonical's step 6 fixes nothing for CI.
+  A fresh version needed in CI has to be listed in `min-release-age-exclude[]` in the root
+  `.npmrc`, which exempts every version of the package: it needs the user's confirmation like
+  a Composer exception and is removed as soon as the version is 7 days old.
 - **Documentation**: `docs/contributing/guidelines-for-dependencies.md` (sections "Cooldown
   for newly released versions" and "Collision with a security advisory") and
   `docs/storefront/dependecies.md`. When the procedure changes, change it there as well.

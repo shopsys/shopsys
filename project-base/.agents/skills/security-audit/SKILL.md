@@ -176,13 +176,14 @@ The repo convention is QueryBuilder/DQL with `setParameter()`, and native querie
 
 - **Permissive CORS** (`Access-Control-Allow-Origin: *` with credentials), removed security headers / CSP, `Options +Indexes`, XML parser without XXE hardening, default creds in seed/config. **CWE-16, CWE-611, CWE-1021.**
 - **Dependency risk** — bump to a version with a known CVE, a new dep from an unpinned/unvetted source, or a loosened/removed lockfile. **CWE-1104, CWE-937.**
-- **Weakened dependency release policy.** New versions of dependencies are withheld for 7 days (`config.policy.cooldown` in `app/composer.json`, `minimumReleaseAge` in `storefront/pnpm-workspace.yaml`) and Composer refuses versions with a known security advisory; how the policy works and what a legitimate exception looks like is in `.agents/skills/dependency-cooldown/SKILL.md`. Flag:
+- **Weakened dependency release policy.** New versions of dependencies are withheld for 7 days (`config.policy.cooldown` in `app/composer.json`, `minimumReleaseAge` in `storefront/pnpm-workspace.yaml`, `min-release-age` in `app/.npmrc`) and Composer refuses versions with a known security advisory; how the policy works and what a legitimate exception looks like is in `.agents/skills/dependency-cooldown/SKILL.md`. Flag:
     - an entry added to `policy.cooldown.ignore` without an exact version in `constraint` (it exempts every future release of the package), or without the advisory id and the end day in its `reason`. **CWE-829, CWE-1357.**
-    - the policy switched off or shortened: `period` lowered or removed, `"block": false`, `"cooldown": false`, `"policy": false`; `minimumReleaseAge` lowered or removed, `minimumReleaseAgeStrict: false`, `trustLockfile: true`, a `minimumReleaseAgeExclude` entry without an exact version. **CWE-829, CWE-1357.**
+    - the policy switched off or shortened: `period` lowered or removed, `"block": false`, `"cooldown": false`, `"policy": false`; `minimumReleaseAge` lowered or removed, `minimumReleaseAgeStrict: false`, `trustLockfile: true`, a `minimumReleaseAgeExclude` entry without an exact version; `min-release-age` lowered or removed in `.npmrc`, a `min-release-age-exclude` entry added there (it exempts every version of the package). **CWE-829, CWE-1357.**
     - a vulnerable version let in: an id or a package added to `policy.advisories.ignore-id` / `policy.advisories.ignore`, or `policy.advisories.block` set to `false`, without a stated reason why the advisory does not apply. **CWE-1395.**
-    - a bypass in automation: `--no-cooldown`, `--no-blocking`, `--no-security-blocking`, `COMPOSER_NO_BLOCKING`, `COMPOSER_NO_SECURITY_BLOCKING`, `COMPOSER_POLICY=0`, `COMPOSER_POLICY_*_BLOCK=0`, `COMPOSER_POLICY_COOLDOWN_PERIOD=0` or `--config.minimumReleaseAge=0` in CI configuration, a Dockerfile or a build/deployment script. **CWE-829.**
+    - a bypass in automation: `--no-cooldown`, `--no-blocking`, `--no-security-blocking`, `COMPOSER_NO_BLOCKING`, `COMPOSER_NO_SECURITY_BLOCKING`, `COMPOSER_POLICY=0`, `COMPOSER_POLICY_*_BLOCK=0`, `COMPOSER_POLICY_COOLDOWN_PERIOD=0`, `--config.minimumReleaseAge=0` or `--min-release-age=0` in CI configuration, a Dockerfile or a build/deployment script. **CWE-829.**
     - `"require-published-time": false` added to a repository in `composer.json` — the cooldown of its packages then falls back to the `time` field, which the package author controls. **CWE-829.**
     - the `composer-plugin-api` `^2.11` requirement removed from `composer.json`, or the Composer in an image pinned below 2.11 — an older Composer ignores the whole policy without a warning. **CWE-1357.**
+    - the `engines` requirement of npm 11.10 removed from `app/package.json` or lowered, or `engine-strict` removed from `app/.npmrc` — an older npm ignores `min-release-age` with only a warning. **CWE-1357.**
 - **Fail-open error handling** — a `catch` that swallows a security-relevant error and continues (e.g. commits a transaction despite a validation exception). **CWE-703, CWE-755.**
 - **CI/CD pipeline changes** — a `.gitlab-ci.yml`/`gitlab/` change that prints or exports a masked variable, widens a job's `rules`, drops `--strict-mcp-config`/hook disabling from an AI job, or pulls an unpinned image while holding credentials. **CWE-532, CWE-829.**
 
@@ -210,7 +211,7 @@ The repo convention is QueryBuilder/DQL with `setParameter()`, and native querie
 6. Hardcoded secret literal, or a credential-shaped key added to `buildPublicEnvConfig.ts` / read in a client component.
 7. `unserialize(` on untrusted data; `|raw`/`createTemplate(` on user input; user URL into HttpClient/`fetch` without an allowlist.
 8. New payment/webhook handler marking an order paid from the request body without a server-side re-fetch or signature check.
-9. A change of `policy` in `composer.json` or of `minimumReleaseAge*` in `pnpm-workspace.yaml`, or a Composer/pnpm policy bypass flag or variable in CI or a Dockerfile → supply-chain protection weakened.
+9. A change of `policy` in `composer.json`, of `minimumReleaseAge*` in `pnpm-workspace.yaml` or of `min-release-age*` in `.npmrc`, or a Composer/pnpm/npm policy bypass flag or variable in CI or a Dockerfile → supply-chain protection weakened.
 
 ---
 
