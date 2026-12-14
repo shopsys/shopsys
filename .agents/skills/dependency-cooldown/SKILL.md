@@ -53,10 +53,10 @@ so a collision breaks builds instead of only an update.
   image has to be rebuilt with `--pull`. Ask the user to do it, do not start or stop
   containers yourself.
 - **Storefront**: the policy is in `project-base/storefront/pnpm-workspace.yaml`. Dependabot
-  applies the same 7 days to its npm version update pull requests (`cooldown` in
-  `.github/dependabot.yml`). Its security update pull requests are not delayed, so a pull
-  request with a fresh fix may arrive within the cooldown and its lockfile is reviewed like
-  any other fresh release.
+  applies the same 7 days to its version update pull requests for npm and for GitHub Actions
+  (`cooldown` in `.github/dependabot.yml`). Its security update pull requests are not
+  delayed, so a pull request with a fresh fix may arrive within the cooldown and its lockfile
+  is reviewed like any other fresh release.
 - **Not covered**: npm dependencies of the root npm workspaces (`packages/*/assets`,
   `packages/biome-config`, `project-base/app`) have no cooldown.
 - **Documentation**: `docs/contributing/guidelines-for-dependencies.md` (sections "Cooldown
