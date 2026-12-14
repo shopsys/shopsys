@@ -24,11 +24,15 @@ class SearchSynonymGroupCsvImporter
         protected readonly FileUpload $fileUpload,
         protected readonly SearchSynonymGroupFacade $searchSynonymGroupFacade,
         protected readonly SearchSynonymGroupDataFactory $searchSynonymGroupDataFactory,
+        protected readonly SearchSynonymGroupImportModeEnum $searchSynonymGroupImportModeEnum,
     ) {
     }
 
-    public function import(int $domainId, UploadedFileData $uploadedFileData): SearchSynonymGroupImportResult
-    {
+    public function import(
+        int $domainId,
+        UploadedFileData $uploadedFileData,
+        string $mode,
+    ): SearchSynonymGroupImportResult {
         try {
             $fileContent = $this->fileUpload->getTemporaryFileContent(array_first($uploadedFileData->uploadedFiles));
         } catch (Throwable) {
@@ -38,22 +42,34 @@ class SearchSynonymGroupCsvImporter
             return $importResult;
         }
 
-        return $this->importCsvContent($domainId, $fileContent);
+        return $this->importCsvContent($domainId, $fileContent, $mode);
     }
 
     /**
-     * A row creates a new group, or adds its missing phrases to the only existing group that has any of its phrases.
+     * Smart update: a row creates a new group, or adds its missing phrases to the only existing group that has any of its phrases.
      * Invalid rows are reported and skipped, the valid ones are saved.
+     *
+     * Replace all: the rows replace all groups of the domain, nothing is replaced when any row is invalid,
+     * as a skipped row would delete its group from the domain.
      */
-    public function importCsvContent(int $domainId, string $fileContent): SearchSynonymGroupImportResult
+    public function importCsvContent(int $domainId, string $fileContent, string $mode): SearchSynonymGroupImportResult
     {
+        $this->searchSynonymGroupImportModeEnum->validateCase($mode);
+        $isReplaceAll = $mode === SearchSynonymGroupImportModeEnum::REPLACE_ALL;
+
         $importResult = $this->createImportResult();
-        $groupIdsIndexedByPhrase = $this->getGroupIdsIndexedByPhrase($domainId);
+        $phrasesIndexedByLineNumber = $this->getPhrasesIndexedByLineNumber($fileContent, $importResult);
+
+        if ($importResult->hasErrors()) {
+            return $importResult;
+        }
+
+        $groupIdsIndexedByPhrase = $isReplaceAll ? [] : $this->getGroupIdsIndexedByPhrase($domainId);
         $lineNumbersIndexedByPhrase = [];
         $newSearchSynonymGroupsData = [];
         $phrasesToAddIndexedByGroupId = [];
 
-        foreach ($this->getPhrasesIndexedByLineNumber($fileContent) as $lineNumber => $phrases) {
+        foreach ($phrasesIndexedByLineNumber as $lineNumber => $phrases) {
             if (count($phrases) < 2) {
                 $importResult->addError($lineNumber, t('Please enter at least two different phrases'));
 
@@ -98,6 +114,17 @@ class SearchSynonymGroupCsvImporter
             }
         }
 
+        if ($isReplaceAll) {
+            if ($importResult->hasErrors()) {
+                return $importResult;
+            }
+
+            $this->searchSynonymGroupFacade->replaceGroups($domainId, $newSearchSynonymGroupsData);
+            $importResult->setCounts(count($newSearchSynonymGroupsData), 0);
+
+            return $importResult;
+        }
+
         if ($newSearchSynonymGroupsData === [] && $phrasesToAddIndexedByGroupId === []) {
             return $importResult;
         }
@@ -109,10 +136,19 @@ class SearchSynonymGroupCsvImporter
     }
 
     /**
-     * @return array<int, string[]> normalized phrases of the non-empty lines indexed by the line number
+     * @return array<int, string[]> normalized phrases of the non-empty lines indexed by the line number,
+     * a file that cannot be imported is reported as an error of the import result
      */
-    protected function getPhrasesIndexedByLineNumber(string $fileContent): array
-    {
+    protected function getPhrasesIndexedByLineNumber(
+        string $fileContent,
+        SearchSynonymGroupImportResult $importResult,
+    ): array {
+        if (!mb_check_encoding($fileContent, 'UTF-8')) {
+            $importResult->addError(1, t('The file is not in the UTF-8 encoding, save it as CSV UTF-8.'));
+
+            return [];
+        }
+
         if (str_starts_with($fileContent, static::UTF8_BOM)) {
             $fileContent = substr($fileContent, strlen(static::UTF8_BOM));
         }
@@ -130,6 +166,10 @@ class SearchSynonymGroupCsvImporter
             if ($phrases !== []) {
                 $phrasesIndexedByLineNumber[$index + 1] = $phrases;
             }
+        }
+
+        if ($phrasesIndexedByLineNumber === []) {
+            $importResult->addError(1, t('The file contains no synonym groups.'));
         }
 
         return $phrasesIndexedByLineNumber;

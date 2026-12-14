@@ -148,6 +148,9 @@ msgstr ""
 msgid "All statuses"
 msgstr ""
 
+msgid "All synonym groups of the domain were replaced. Created synonym groups: {{ createdCount }}."
+msgstr ""
+
 msgid "Allowed extensions: %extensions%"
 msgstr ""
 
@@ -1721,6 +1724,9 @@ msgid "Note"
 msgstr ""
 
 msgid "Note saved."
+msgstr ""
+
+msgid "Nothing was replaced, fix the CSV file and import it again."
 msgstr ""
 
 msgid "Notification bar"
