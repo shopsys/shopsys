@@ -22,35 +22,35 @@ export const UspList: FC = () => {
             <UspListItem>
                 <UspFirstIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-ui text-sm leading-5">{t('Trusted Czech retailer')}</span>
+                    <span className="text-sm leading-5">{t('Trusted Czech retailer')}</span>
                     <span className="text-text-less text-xs leading-4">{t('Reliable shopping you can count on')}</span>
                 </div>
             </UspListItem>
             <UspListItem>
                 <UspSecondIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-ui text-sm leading-5">{t('Fast delivery')}</span>
+                    <span className="text-sm leading-5">{t('Fast delivery')}</span>
                     <span className="text-text-less text-xs leading-4">{t('In-stock orders dispatched today')}</span>
                 </div>
             </UspListItem>
             <UspListItem>
                 <UspThirdIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-ui text-sm leading-5">{t('Customer support')}</span>
+                    <span className="text-sm leading-5">{t('Customer support')}</span>
                     <span className="text-text-less text-xs leading-4">{t('Here when you need us')}</span>
                 </div>
             </UspListItem>
             <UspListItem>
                 <UspFourthIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-ui text-sm leading-5">{t('98% in stock')}</span>
+                    <span className="text-sm leading-5">{t('98% in stock')}</span>
                     <span className="text-text-less text-xs leading-4">{t('Thousands of products ready to ship')}</span>
                 </div>
             </UspListItem>
             <UspListItem>
                 <UspFifthIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-ui text-sm leading-5">{t('Pickup across Czechia')}</span>
+                    <span className="text-sm leading-5">{t('Pickup across Czechia')}</span>
                     <span className="text-text-less text-xs leading-4">
                         {t('Stores and collection points nationwide')}
                     </span>

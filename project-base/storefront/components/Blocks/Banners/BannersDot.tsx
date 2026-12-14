@@ -19,7 +19,7 @@ export const BannersDot: FC<BannersDotProps> = ({ index, isActive, sliderItem, m
             aria-label={t('Go to slide {{ slideName }}', { slideName: sliderItem.name })}
             className={twJoin(
                 // a dot below lg, from lg a tab with the name of the slide like the other tabs, underlined by the TabIndicator of its row
-                'rounded-detail font-ui text-md relative flex size-11 cursor-pointer items-center justify-center transition-colors lg:h-auto lg:min-h-11 lg:w-auto lg:max-w-64 lg:px-1 lg:py-2',
+                'rounded-detail text-md relative flex size-11 cursor-pointer items-center justify-center transition-colors lg:h-auto lg:min-h-11 lg:w-auto lg:max-w-64 lg:px-1 lg:py-2',
                 // the hover line of the tabs (getSortingTabClassName), where the TabIndicator would move
                 'lg:hover:after:bg-border-less lg:after:absolute lg:after:inset-x-1 lg:after:bottom-0 lg:after:h-0.75 lg:after:rounded-full lg:after:transition-colors',
                 isActive ? 'text-text-default' : 'text-text-less hover:text-text-default',

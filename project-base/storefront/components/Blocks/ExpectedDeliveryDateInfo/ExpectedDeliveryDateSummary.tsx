@@ -33,7 +33,7 @@ export const ExpectedDeliveryDateSummary: FC<ExpectedDeliveryDateSummaryProps> =
                 {t('Expected delivery date')}
             </span>
 
-            <span className="font-ui text-right">
+            <span className="text-right">
                 {expectedDeliveryDate ? formatDate(expectedDeliveryDate) : t('The delivery date cannot be determined')}
             </span>
         </div>

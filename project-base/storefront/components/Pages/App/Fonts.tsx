@@ -1,10 +1,9 @@
 import { Inter, Raleway } from 'next/font/google';
 
-// Inter carries the interface and the text: 400 text, 500 interface (menu, tabs, chips, product names), 600 small headings, actions and badges, 700 prices
+// Inter carries the interface and the text: 400 text and values, 600 small headings, navigation, actions, product names and badges, 700 prices
 const interFont = Inter({
-    weight: ['400', '500', '600', '700'],
+    weight: ['400', '600', '700'],
     subsets: ['latin-ext', 'latin'],
-    variable: '--font-inter',
     display: 'swap',
     fallback: [
         '-apple-system',
@@ -22,7 +21,6 @@ const interFont = Inter({
 const ralewayFont = Raleway({
     weight: ['600'],
     subsets: ['latin-ext', 'latin'],
-    variable: '--font-raleway',
     display: 'swap',
     fallback: [
         '-apple-system',
@@ -39,7 +37,7 @@ const ralewayFont = Raleway({
 export const Fonts = () => {
     return (
         <style global jsx>{`
-            /* on the root, so font-default and font-secondary also work in portals */
+            /* the font variables are set on the root, so font-default and font-secondary also work in portals */
             :root {
                 --font-inter: ${interFont.style.fontFamily};
                 --font-raleway: ${ralewayFont.style.fontFamily};

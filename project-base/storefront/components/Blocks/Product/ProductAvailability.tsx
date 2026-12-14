@@ -62,7 +62,7 @@ export const ProductAvailability: FC<ProductAvailabilityProps> = ({
                     <>
                         <ProductAvailabilityIcon className="size-3 shrink-0" status={availability.status} />
 
-                        <span className="font-ui">{availabilityText}</span>
+                        <span>{availabilityText}</span>
                     </>
                 ) : (
                     <>

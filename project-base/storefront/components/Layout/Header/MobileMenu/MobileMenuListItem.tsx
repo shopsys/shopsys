@@ -21,7 +21,7 @@ export const DropdownMenuListItem: FC<DropdownMenuListProps> = ({ isHidden, navi
         return (
             <button
                 aria-expanded="false"
-                className="rounded-control bg-background-more font-ui text-text-default hover:bg-background-most active:bg-background-most flex min-h-12 w-full cursor-pointer items-center justify-between px-3 py-3 text-left text-base transition-colors"
+                className="rounded-control bg-background-more text-text-default hover:bg-background-most active:bg-background-most flex min-h-12 w-full cursor-pointer items-center justify-between px-3 py-3 text-left text-base font-semibold transition-colors"
                 tabIndex={isHidden ? -1 : 0}
                 title={t('Open submenu')}
                 type="button"
@@ -57,7 +57,7 @@ export const DropdownMenuListItem: FC<DropdownMenuListProps> = ({ isHidden, navi
 
     return (
         <ExtendedNextLink
-            className="rounded-control bg-background-more font-ui text-text-default hover:bg-background-most hover:text-text-default active:bg-background-most flex min-h-12 w-full items-center px-3 py-3 text-base no-underline transition-colors hover:no-underline"
+            className="rounded-control bg-background-more text-text-default hover:bg-background-most hover:text-text-default active:bg-background-most flex min-h-12 w-full items-center px-3 py-3 text-base font-semibold no-underline transition-colors hover:no-underline"
             href={navigationItem.link}
             skeletonType={DEFAULT_SKELETON_TYPE}
             tabIndex={isHidden ? -1 : undefined}

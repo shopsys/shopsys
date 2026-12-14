@@ -6,9 +6,7 @@ import { UserIcon } from 'components/Basic/Icon/UserIcon';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
-
-const placeholderItemTwClass =
-    'w-10 sm:w-12 lg:w-auto flex flex-col items-center justify-center gap-1 text-xs rounded-detail text-header-foreground no-underline transition-colors hover:text-header-hovered hover:no-underline font-ui';
+import { menuIconicItemTwClass } from './menuIconicConstants';
 
 export const MenuIconicPlaceholder: FC = () => {
     const { t } = useTranslation();
@@ -18,23 +16,23 @@ export const MenuIconicPlaceholder: FC = () => {
     return (
         <ul className="flex lg:gap-7">
             <li className="max-lg:hidden">
-                <ExtendedNextLink className={placeholderItemTwClass} href={storesUrl} type="stores">
+                <ExtendedNextLink className={menuIconicItemTwClass} href={storesUrl} type="stores">
                     <StoreIcon className="size-6" />
                     {t('Stores')}
                 </ExtendedNextLink>
             </li>
 
-            <li className={placeholderItemTwClass}>
+            <li className={menuIconicItemTwClass}>
                 <CompareIcon className="size-6" />
                 <span className="max-lg:hidden">{t('Comparison')}</span>
             </li>
 
-            <li className={placeholderItemTwClass}>
+            <li className={menuIconicItemTwClass}>
                 <HeartIcon className="size-6" />
                 <span className="max-lg:hidden">{t('Wishlist')}</span>
             </li>
 
-            <li className={placeholderItemTwClass}>
+            <li className={menuIconicItemTwClass}>
                 <UserIcon className="size-6" />
                 <span className="max-lg:hidden">{t('Account')}</span>
             </li>
