@@ -1,9 +1,9 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ToastContainerWrapper } from 'components/Pages/App/ToastContainerWrapper';
 import { toast } from 'react-toastify';
 import { showMessage } from 'utils/toasts/showMessage';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 
 const renderWithPageButton = () =>
     render(
@@ -21,6 +21,9 @@ const finishEnterAnimations = () => {
 const getTimerPlayState = (message: string) =>
     screen.getByText(message).closest('.Toastify__toast')?.querySelector<HTMLElement>('.Toastify__progress-bar')?.style
         .animationPlayState;
+
+const getTimerRing = (message: string) =>
+    screen.getByText(message).closest('.Toastify__toast')?.querySelector<SVGCircleElement>('.toast-timer-ring');
 
 describe('showMessage', () => {
     afterEach(() => {
@@ -134,5 +137,64 @@ describe('showMessage', () => {
         await user.click(await screen.findByText('Saved'));
 
         expect(toast.isActive('Saved')).toBe(true);
+    });
+
+    test('shows the time left as a ring around the close button that follows the timer of the message', async () => {
+        const user = userEvent.setup();
+        renderWithPageButton();
+
+        act(() => {
+            showMessage('Saved', 'success');
+        });
+
+        await screen.findByText('Saved');
+        finishEnterAnimations();
+        const timerRing = getTimerRing('Saved');
+
+        await waitFor(() => expect(timerRing?.style.animationPlayState).toBe('running'));
+        expect(timerRing?.style.animationDuration).toBe('6000ms');
+        expect(timerRing?.closest('svg')).not.toHaveClass('hidden');
+
+        screen.getByRole('button', { name: 'Continue shopping' }).focus();
+        await user.keyboard('{Alt>}[KeyT]{/Alt}');
+
+        await waitFor(() => expect(timerRing?.style.animationPlayState).toBe('paused'));
+    });
+
+    test('starts the ring again when a message is updated', async () => {
+        render(<ToastContainerWrapper />);
+
+        act(() => {
+            showMessage('Added to cart', 'success', { toastId: 'cart' });
+        });
+
+        await screen.findByText('Added to cart');
+        finishEnterAnimations();
+        const timerRing = getTimerRing('Added to cart');
+        const restartRing = vi.spyOn(timerRing as SVGCircleElement, 'getBoundingClientRect');
+        const firstTimer = document.querySelector('.Toastify__progress-bar');
+
+        act(() => {
+            showMessage('Added to cart again', 'success', { toastId: 'cart', updateExisting: true });
+        });
+
+        await screen.findByText('Added to cart again');
+
+        // react-toastify gives an updated message a new timer, the ring follows it from full
+        await waitFor(() => expect(restartRing).toHaveBeenCalled());
+        expect(firstTimer?.isConnected).toBe(false);
+        expect(getTimerRing('Added to cart again')).toBe(timerRing);
+    });
+
+    test('shows no ring on a message that does not time out', async () => {
+        render(<ToastContainerWrapper />);
+
+        act(() => {
+            showMessage('Removed', 'error', { action: <button type="button">Undo</button> });
+        });
+
+        await screen.findByText('Removed');
+
+        expect(getTimerRing('Removed')?.closest('svg')).toHaveClass('hidden');
     });
 });
