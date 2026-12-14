@@ -167,10 +167,7 @@ const MenuItems: FC<{
             <div className="mb-2 flex items-center justify-between gap-3">
                 <p
                     aria-hidden={!title}
-                    className={twJoin(
-                        'text-text-less min-w-0 truncate text-xs font-semibold uppercase',
-                        !title && 'invisible',
-                    )}
+                    className={twJoin('text-text-less min-w-0 truncate text-sm font-semibold', !title && 'invisible')}
                 >
                     {title}
                 </p>

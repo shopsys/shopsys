@@ -6,7 +6,7 @@ import {
     StyleguideSubSection,
 } from './StyleguideElements';
 
-const HEADING_LEVELS = ['h1', 'h2', 'h3', 'h4', 'h5'] as const;
+const HEADING_LEVELS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
 
 const getHeadingRow = (HeadingTag: (typeof HEADING_LEVELS)[number]) => ({
     label: <StyleguideMatrixLabel name={HeadingTag} />,
@@ -47,7 +47,7 @@ const weightRows = WEIGHT_ROLES.map(getWeightRow);
 export const StyleguideTypography: FC = () => (
     <>
         <StyleguideSubSection
-            description="Use the tag for the document outline and the class when the text only looks like a heading."
+            description="Headings of every level use the secondary font. Use the tag for the document outline and the class when the text only looks like a heading."
             title="Headings"
         >
             <StyleguideMatrix columns={['Level', 'Tag', 'Class']} rows={headingRows} />
@@ -58,6 +58,20 @@ export const StyleguideTypography: FC = () => (
             title="Weights"
         >
             <StyleguideMatrix columns={['Role', 'Font', 'Weight', 'Example']} rows={weightRows} />
+        </StyleguideSubSection>
+
+        <StyleguideSubSection
+            description="A label names a group or adds a detail; it is not a heading, so it keeps the text font and is never written in capitals."
+            title="Labels"
+        >
+            <StyleguidePreview className="flex flex-col gap-3">
+                <p className="text-sm font-semibold">
+                    Group label (font-semibold text-sm), e.g. a filter group or Quick links
+                </p>
+                <p className="text-text-less text-sm">
+                    Supporting label (text-sm text-text-less), e.g. a company name or a role
+                </p>
+            </StyleguidePreview>
         </StyleguideSubSection>
 
         <StyleguideSubSection title="Body text">

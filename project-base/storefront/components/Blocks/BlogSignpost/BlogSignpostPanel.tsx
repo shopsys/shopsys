@@ -85,7 +85,7 @@ export const BlogSignpostPanel: FC<BlogSignpostPanelProps> = ({
                             {t('Back')}
                         </TextButton>
 
-                        <span className="text-text-less min-w-0 truncate px-3 pt-1 text-xs font-semibold uppercase">
+                        <span className="text-text-less min-w-0 truncate px-3 pt-1 text-sm font-semibold">
                             {blogCategory.name}
                         </span>
                     </>
