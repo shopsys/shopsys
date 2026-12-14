@@ -1966,9 +1966,6 @@ msgstr "Import pre doménu"
 msgid "Import mode"
 msgstr "Režim importu"
 
-msgid "Import price list"
-msgstr "Importovať cenník"
-
 msgid "In Progress"
 msgstr "Prebieha"
 
