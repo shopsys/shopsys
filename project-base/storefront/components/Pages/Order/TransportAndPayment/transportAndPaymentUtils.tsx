@@ -321,7 +321,6 @@ export const useLoadTransportAndPaymentFromLastOrder = (
             }
 
             return getLastOrderPickupPlace(
-                lastOrder.lastOrder,
                 lastOrder.lastOrder.pickupPlaceIdentifier,
                 lastOrderPickupPlaceDataFromApi,
                 packeteryPickupPoint,
