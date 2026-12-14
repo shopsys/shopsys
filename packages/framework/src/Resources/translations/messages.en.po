@@ -580,7 +580,7 @@ msgstr ""
 msgid "CSV file"
 msgstr ""
 
-msgid "CSV file in UTF-8 encoding without a header, the format of the export: one synonym group per line with its phrases in columns. A row with phrases of an existing group adds the missing phrases to it, other rows create new groups. Nothing is deleted and invalid rows are skipped."
+msgid "CSV file in UTF-8 encoding without a header, the format of the export: one synonym group per line with its phrases in columns."
 msgstr ""
 
 msgid "CSV file must be in UTF-8 encoding with columns \"{{ columns }}\". A comma is recommended as a column delimiter and a dot (.) as a decimal separator."
@@ -1984,6 +1984,9 @@ msgstr ""
 msgid "Import for domain"
 msgstr ""
 
+msgid "Import mode"
+msgstr ""
+
 msgid "Import price list"
 msgstr ""
 
@@ -3043,6 +3046,9 @@ msgstr ""
 msgid "Removed %dataType%: %readableValue%"
 msgstr ""
 
+msgid "Replace all"
+msgstr ""
+
 msgid "Replace file"
 msgstr ""
 
@@ -3421,6 +3427,12 @@ msgstr ""
 msgid "Slug"
 msgstr ""
 
+msgid "Smart update"
+msgstr ""
+
+msgid "Smart update adds the missing phrases to the existing groups and creates the other groups, nothing is deleted and invalid rows are skipped. Replace all deletes all synonym groups of the domain and creates the groups of the file, nothing is replaced when any row is invalid. Export the groups first to have a backup."
+msgstr ""
+
 msgid "Sorting priority"
 msgstr ""
 
@@ -3536,6 +3548,12 @@ msgid "Test email sent to %email%."
 msgstr ""
 
 msgid "Text review"
+msgstr ""
+
+msgid "The file contains no synonym groups."
+msgstr ""
+
+msgid "The file is not in the UTF-8 encoding, save it as CSV UTF-8."
 msgstr ""
 
 msgid "The first parameters in the category order are shown. Enter 0 to show parameters only in the All filters popup."

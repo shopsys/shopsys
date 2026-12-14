@@ -580,8 +580,8 @@ msgstr "CMS"
 msgid "CSV file"
 msgstr "CSV súbor"
 
-msgid "CSV file in UTF-8 encoding without a header, the format of the export: one synonym group per line with its phrases in columns. A row with phrases of an existing group adds the missing phrases to it, other rows create new groups. Nothing is deleted and invalid rows are skipped."
-msgstr "CSV súbor v kódovaní UTF-8 bez hlavičky vo formáte exportu: jedna skupina synoným na riadok, frázy v stĺpcoch. Riadok s frázami existujúcej skupiny do nej doplní chýbajúce frázy, ostatné riadky založia nové skupiny. Nič sa nemaže a chybné riadky sa preskočia."
+msgid "CSV file in UTF-8 encoding without a header, the format of the export: one synonym group per line with its phrases in columns."
+msgstr "CSV súbor v kódovaní UTF-8 bez hlavičky vo formáte exportu: jedna skupina synoným na riadok, frázy v stĺpcoch."
 
 msgid "CSV file must be in UTF-8 encoding with columns \"{{ columns }}\". A comma is recommended as a column delimiter and a dot (.) as a decimal separator."
 msgstr "CSV súbor musí byť v UTF-8 kódovaní so stĺpcami \"{{ columns }}\". Čiarka sa odporúča ako oddeľovač stĺpcov a bodka (.) ako desatinný oddeľovač."
@@ -1984,6 +1984,9 @@ msgstr "Importovať"
 msgid "Import for domain"
 msgstr "Import pre doménu"
 
+msgid "Import mode"
+msgstr "Režim importu"
+
 msgid "Import price list"
 msgstr "Importovať cenník"
 
@@ -3043,6 +3046,9 @@ msgstr "Zbývajúci počet použití"
 msgid "Removed %dataType%: %readableValue%"
 msgstr "Zmazaný %dataType%: %readableValue%"
 
+msgid "Replace all"
+msgstr "Nahradiť všetko"
+
 msgid "Replace file"
 msgstr "Nahradiť súbor"
 
@@ -3421,6 +3427,12 @@ msgstr "Veľkosť"
 msgid "Slug"
 msgstr "Slug"
 
+msgid "Smart update"
+msgstr "Inteligentná aktualizácia"
+
+msgid "Smart update adds the missing phrases to the existing groups and creates the other groups, nothing is deleted and invalid rows are skipped. Replace all deletes all synonym groups of the domain and creates the groups of the file, nothing is replaced when any row is invalid. Export the groups first to have a backup."
+msgstr "Inteligentná aktualizácia doplní chýbajúce frázy do existujúcich skupín a založí ostatné skupiny, nič sa nemaže a chybné riadky sa preskočia. Nahradiť všetko zmaže všetky skupiny synoným domény a založí skupiny zo súboru, pri akomkoľvek chybnom riadku sa nič nenahradí. Skupiny si vopred vyexportujte ako zálohu."
+
 msgid "Sorting priority"
 msgstr "Priorita triedenia"
 
@@ -3537,6 +3549,12 @@ msgstr "Testovací e-mail bol odoslaný na %email%."
 
 msgid "Text review"
 msgstr "Textová recenzia"
+
+msgid "The file contains no synonym groups."
+msgstr "Súbor neobsahuje žiadne skupiny synoným."
+
+msgid "The file is not in the UTF-8 encoding, save it as CSV UTF-8."
+msgstr "Súbor nie je v kódovaní UTF-8, uložte ho ako CSV UTF-8."
 
 msgid "The first parameters in the category order are shown. Enter 0 to show parameters only in the All filters popup."
 msgstr "Zobrazia sa prvé parametre podľa poradia v kategórii. Zadaním 0 zobrazíte parametre iba v okne Všetky filtre."

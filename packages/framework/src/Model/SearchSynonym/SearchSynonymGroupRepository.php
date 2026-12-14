@@ -50,6 +50,19 @@ class SearchSynonymGroupRepository
     }
 
     /**
+     * The phrases are deleted by the database cascade
+     */
+    public function deleteAllByDomainId(int $domainId): void
+    {
+        $this->em->createQueryBuilder()
+            ->delete(SearchSynonymGroup::class, 'ssg')
+            ->where('ssg.domainId = :domainId')
+            ->setParameter('domainId', $domainId)
+            ->getQuery()
+            ->execute();
+    }
+
+    /**
      * @return array<int, string[]> phrases indexed by group ID, both ordered by ID so the result is stable
      */
     public function getPhrasesIndexedByGroupIdForDomain(int $domainId): array

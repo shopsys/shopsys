@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Tests\App\Functional\Model\SearchSynonym;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
+use Shopsys\FrameworkBundle\Component\HttpFoundation\CsvResponse;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\Import\SearchSynonymGroupCsvImporter;
+use Shopsys\FrameworkBundle\Model\SearchSynonym\Import\SearchSynonymGroupImportModeEnum;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroup;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupDataFactory;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupFacade;
@@ -34,7 +37,7 @@ class SearchSynonymGroupCsvImporterTest extends TransactionFunctionalTestCase
     {
         $fridgeGroup = $this->createSearchSynonymGroup(['lednička', 'chladnička']);
 
-        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(Domain::FIRST_DOMAIN_ID, $csvContent);
+        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(Domain::FIRST_DOMAIN_ID, $csvContent, SearchSynonymGroupImportModeEnum::SMART_UPDATE);
 
         $this->assertSame([], $importResult->getErrors());
         $this->assertSame(1, $importResult->getCreatedCount());
@@ -61,7 +64,7 @@ class SearchSynonymGroupCsvImporterTest extends TransactionFunctionalTestCase
 
     public function testSemicolonIsTheDelimiterWhenPhrasesContainDecimalCommas(): void
     {
-        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(Domain::FIRST_DOMAIN_ID, "2,5 l;2.5 l;2,5 litru\n");
+        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(Domain::FIRST_DOMAIN_ID, "2,5 l;2.5 l;2,5 litru\n", SearchSynonymGroupImportModeEnum::SMART_UPDATE);
 
         $this->assertSame([], $importResult->getErrors());
         $this->assertContains(['2,5 l', '2.5 l', '2,5 litru'], $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID));
@@ -76,6 +79,7 @@ class SearchSynonymGroupCsvImporterTest extends TransactionFunctionalTestCase
         $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(
             Domain::FIRST_DOMAIN_ID,
             "mikrovlnka;mikrovlnná trouba\nmyčka\nlednička;pračka\nmikrovlnka;mikrovlnná\n",
+            SearchSynonymGroupImportModeEnum::SMART_UPDATE,
         );
 
         $this->assertCount(3, $importResult->getErrors());
@@ -98,6 +102,7 @@ class SearchSynonymGroupCsvImporterTest extends TransactionFunctionalTestCase
         $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(
             Domain::FIRST_DOMAIN_ID,
             "lednička;pračka\npračka;pračička\n",
+            SearchSynonymGroupImportModeEnum::SMART_UPDATE,
         );
 
         $this->assertCount(1, $importResult->getErrors());
@@ -109,13 +114,116 @@ class SearchSynonymGroupCsvImporterTest extends TransactionFunctionalTestCase
         );
     }
 
+    #[Group('multidomain')]
+    public function testReplaceAllReplacesGroupsOfTheDomainOnly(): void
+    {
+        $this->createSearchSynonymGroup(['lednička', 'chladnička']);
+        $this->createSearchSynonymGroup(['pračka', 'automatická pračka']);
+        $this->createSearchSynonymGroup(['lednička', 'chladnička'], Domain::SECOND_DOMAIN_ID);
+        $phrasesOfSecondDomainBeforeImport = $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::SECOND_DOMAIN_ID);
+
+        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(
+            Domain::FIRST_DOMAIN_ID,
+            "lednička;lednice\ntelevize;televizor\n",
+            SearchSynonymGroupImportModeEnum::REPLACE_ALL,
+        );
+
+        $this->assertSame([], $importResult->getErrors());
+        $this->assertSame(2, $importResult->getCreatedCount());
+        $this->assertSame(
+            [['lednička', 'lednice'], ['televize', 'televizor']],
+            array_values($this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID)),
+        );
+        $this->assertSame($phrasesOfSecondDomainBeforeImport, $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::SECOND_DOMAIN_ID));
+    }
+
+    /**
+     * @return iterable<string, array{csvContent: string}>
+     */
+    public static function invalidReplaceAllCsvContentDataProvider(): iterable
+    {
+        yield 'invalid row' => [
+            'csvContent' => "televize;televizor\nmyčka\n",
+        ];
+    }
+
+    #[DataProvider('invalidReplaceAllCsvContentDataProvider')]
+    public function testReplaceAllReplacesNothingWhenTheFileIsInvalid(string $csvContent): void
+    {
+        $this->createSearchSynonymGroup(['lednička', 'chladnička']);
+        $phrasesBeforeImport = $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID);
+
+        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(
+            Domain::FIRST_DOMAIN_ID,
+            $csvContent,
+            SearchSynonymGroupImportModeEnum::REPLACE_ALL,
+        );
+
+        $this->assertCount(1, $importResult->getErrors());
+        $this->assertSame($phrasesBeforeImport, $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID));
+    }
+
+    /**
+     * @return iterable<string, array{mode: string}>
+     */
+    public static function importModeDataProvider(): iterable
+    {
+        yield 'smart update' => [
+            'mode' => SearchSynonymGroupImportModeEnum::SMART_UPDATE,
+        ];
+
+        yield 'replace all' => [
+            'mode' => SearchSynonymGroupImportModeEnum::REPLACE_ALL,
+        ];
+    }
+
+    #[DataProvider('importModeDataProvider')]
+    public function testFileWithoutSynonymGroupsIsRejected(string $mode): void
+    {
+        $this->createSearchSynonymGroup(['lednička', 'chladnička']);
+        $phrasesBeforeImport = $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID);
+
+        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(Domain::FIRST_DOMAIN_ID, "\n\n", $mode);
+
+        $this->assertCount(1, $importResult->getErrors());
+        $this->assertSame($phrasesBeforeImport, $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID));
+    }
+
+    public function testFileInWindows1250IsRejected(): void
+    {
+        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(
+            Domain::FIRST_DOMAIN_ID,
+            "ledni\xE8ka;chladni\xE8ka\n",
+            SearchSynonymGroupImportModeEnum::SMART_UPDATE,
+        );
+
+        $this->assertCount(1, $importResult->getErrors());
+        $this->assertNotContains(['lednička', 'chladnička'], $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID));
+    }
+
+    public function testExportedGroupsCanBeImportedBack(): void
+    {
+        $this->createSearchSynonymGroup(['zkušební fráze', 'testovací fráze']);
+        $this->createSearchSynonymGroup(['2,5 l', '2.5 l']);
+        $this->createSearchSynonymGroup(['=x', 'a;b', '"tv"']);
+        $phrasesBeforeExport = array_values($this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID));
+        $exportedCsvContent = new CsvResponse($phrasesBeforeExport, 'search_synonyms.csv', withHeaderRow: false)->getContent();
+
+        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(Domain::FIRST_DOMAIN_ID, $exportedCsvContent, SearchSynonymGroupImportModeEnum::REPLACE_ALL);
+
+        $this->assertSame([], $importResult->getErrors());
+        $this->assertSame($phrasesBeforeExport, array_values($this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID)));
+    }
+
     /**
      * @param string[] $phrases
      */
-    private function createSearchSynonymGroup(array $phrases): SearchSynonymGroup
-    {
+    private function createSearchSynonymGroup(
+        array $phrases,
+        int $domainId = Domain::FIRST_DOMAIN_ID,
+    ): SearchSynonymGroup {
         $searchSynonymGroupData = $this->searchSynonymGroupDataFactory->create();
-        $searchSynonymGroupData->domainId = Domain::FIRST_DOMAIN_ID;
+        $searchSynonymGroupData->domainId = $domainId;
         $searchSynonymGroupData->phrases = $phrases;
 
         return $this->searchSynonymGroupFacade->create($searchSynonymGroupData);
