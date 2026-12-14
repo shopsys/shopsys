@@ -265,6 +265,9 @@ msgstr "Povolit nákup do mínusu"
 msgid "Allow product reviews"
 msgstr "Povolit recenzování produktů"
 
+msgid "Already on line {{ line }}: {{ phrases }}"
+msgstr "Už na řádku {{ line }}: {{ phrases }}"
+
 msgid "Alternate language domains"
 msgstr "Domény alternativních jazyků"
 
@@ -570,6 +573,9 @@ msgstr "CMS"
 
 msgid "CSV file"
 msgstr "CSV soubor"
+
+msgid "CSV file in UTF-8 encoding without a header, the format of the export: one synonym group per line with its phrases in columns. A row with phrases of an existing group adds the missing phrases to it, other rows create new groups. Nothing is deleted and invalid rows are skipped."
+msgstr "CSV soubor v kódování UTF-8 bez hlavičky ve formátu exportu: jedna skupina synonym na řádek, fráze ve sloupcích. Řádek s frázemi existující skupiny do ní doplní chybějící fráze, ostatní řádky založí nové skupiny. Nic se nemaže a chybné řádky se přeskočí."
 
 msgid "CSV file must be in UTF-8 encoding with columns \"{{ columns }}\". A comma is recommended as a column delimiter and a dot (.) as a decimal separator."
 msgstr "CSV soubor musí být v kódování UTF-8 se sloupci \"{{ columns }}\". Doporučuje se čárka jako oddělovač sloupců a tečka (.) jako desetinný oddělovač."
@@ -2719,6 +2725,9 @@ msgstr "Prosím překontrolujte následující informace:"
 msgid "Please check the correctness of all data filled."
 msgstr "Prosím zkontrolujte si správnost vyplnění všech údajů."
 
+msgid "Please enter at least two different phrases"
+msgstr "Zadejte prosím alespoň dvě různé fráze"
+
 msgid "Please enter phone prefix"
 msgstr "Zadejte prosím telefonní předvolbu"
 
@@ -3522,6 +3531,9 @@ msgstr "Počet dní mezi expedicí objednávky a doručením. 0 znamená doruče
 
 msgid "The optimal size of the icon is 46x26 px. Only PNG format is allowed."
 msgstr "Optimální velikost ikony je 46x26 px. Je povolen pouze PNG formát."
+
+msgid "The phrases are in more existing synonym groups, merge the groups in the administration first."
+msgstr "Fráze jsou ve více existujících skupinách synonym, nejdříve skupiny sloučte v administraci."
 
 msgid "The pickup dates are driven by the weekly opening hours of the <a href=\"%storesUrl%\" target=\"_blank\">stores</a> and by the <a href=\"%closedDaysUrl%\" target=\"_blank\">Holidays and internal days</a> — a store excluded from a closed day hands the orders over even on that day."
 msgstr "Termíny vyzvednutí se řídí týdenní otevírací dobou <a href=\"%storesUrl%\" target=\"_blank\">prodejen</a> a správou <a href=\"%closedDaysUrl%\" target=\"_blank\">Svátky a interní dny</a> — prodejna vyjmutá ze zavřeného dne vydává objednávky i v tento den."

@@ -19,20 +19,25 @@ use Shopsys\AdministrationBundle\Model\SearchSynonym\SearchSynonymGroupCrudHandl
 use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\IndexMigrationChecker;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\CsvResponse;
+use Shopsys\FrameworkBundle\Component\Security\Attribute\CanCreate;
+use Shopsys\FrameworkBundle\Component\Security\Attribute\CanEdit;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanView;
 use Shopsys\FrameworkBundle\Component\String\DatabaseSearchingHelper;
 use Shopsys\FrameworkBundle\Component\Utils\Presentable;
 use Shopsys\FrameworkBundle\Form\Admin\QuickSearch\QuickSearchFormData;
 use Shopsys\FrameworkBundle\Form\Admin\QuickSearch\QuickSearchFormType;
+use Shopsys\FrameworkBundle\Form\Admin\SearchSynonym\ImportSearchSynonymGroupsFormType;
 use Shopsys\FrameworkBundle\Form\Admin\SearchSynonym\SearchSynonymGroupFormType;
 use Shopsys\FrameworkBundle\Model\AdminNavigation\SideMenuBuilder;
 use Shopsys\FrameworkBundle\Model\Product\Elasticsearch\ProductIndex;
+use Shopsys\FrameworkBundle\Model\SearchSynonym\Import\SearchSynonymGroupCsvImporter;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymEnabledChecker;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroup;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupFacade;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymPhrase;
 use SortDirection;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -48,6 +53,7 @@ class SearchSynonymGroupController extends AbstractCrudController
         protected readonly SearchSynonymGroupFacade $searchSynonymGroupFacade,
         protected readonly DatabaseSearchingHelper $databaseSearchingHelper,
         protected readonly RequestStack $requestStack,
+        protected readonly SearchSynonymGroupCsvImporter $searchSynonymGroupCsvImporter,
     ) {
     }
 
@@ -70,6 +76,12 @@ class SearchSynonymGroupController extends AbstractCrudController
 
             return;
         }
+
+        $actions->add(
+            ActionType::LIST,
+            Action::create('import', t('Import CSV'), 'upload')
+                ->linkToRoute('admin_crud_search_synonym_group_import'),
+        );
 
         $actions->add(
             ActionType::LIST,
@@ -159,6 +171,44 @@ class SearchSynonymGroupController extends AbstractCrudController
             'search_synonyms_' . $domainId . '.csv',
             withHeaderRow: false,
         );
+    }
+
+    #[Route(path: '/search-synonym-group/import', name: 'admin_crud_search_synonym_group_import')]
+    #[CanCreate]
+    #[CanEdit]
+    public function importAction(Request $request): Response
+    {
+        $form = $this->createForm(ImportSearchSynonymGroupsFormType::class, [
+            'domainId' => $this->adminDomainTabsFacade->getSelectedDomainId(),
+        ]);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $importResult = $this->searchSynonymGroupCsvImporter->import($form->getData()['domainId'], $form->getData()['csvFile']);
+
+            $this->addSuccessFlash(t('Import finished. Created synonym groups: {{ createdCount }}, extended synonym groups: {{ extendedCount }}.', [
+                '{{ createdCount }}' => $importResult->getCreatedCount(),
+                '{{ extendedCount }}' => $importResult->getExtendedCount(),
+            ]));
+
+            if (!$importResult->hasErrors()) {
+                return $this->redirectToRoute('admin_crud_search_synonym_group_list');
+            }
+
+            $this->addErrorFlash(t('Some lines were not imported, fix them in the CSV file and import it again.'));
+
+            foreach ($importResult->getErrors() as $error) {
+                $this->addErrorFlash($error);
+            }
+        }
+
+        if ($form->isSubmitted() && !$form->isValid()) {
+            $this->addErrorFlash(t('Please check the correctness of all data filled.'));
+        }
+
+        return $this->render('@ShopsysAdministration/content/searchSynonymGroup/import.html.twig', [
+            'form' => $form->createView(),
+        ]);
     }
 
     protected function getQuickSearchForm(): FormInterface
