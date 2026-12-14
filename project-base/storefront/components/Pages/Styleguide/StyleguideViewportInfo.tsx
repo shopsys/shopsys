@@ -1,4 +1,3 @@
-import { InfoIcon } from 'components/Basic/Icon/InfoIcon';
 import { useEffect, useState } from 'react';
 import { mobileFirstSizes } from 'utils/mediaQueries';
 
@@ -33,20 +32,20 @@ type ViewportValueProps = {
     label: string;
     value: string;
     hint: string;
+    isLabelHidden?: boolean;
 };
 
-const ViewportValue: FC<ViewportValueProps> = ({ hint, label, value }) => (
-    <div className="flex flex-col gap-0.5 rounded-lg bg-background-more px-3 py-2.5">
-        <dt className="font-semibold text-text-less text-xs uppercase tracking-wider">{label}</dt>
-        <dd className="flex flex-col">
-            <span className="font-bold text-lg tabular-nums">{value}</span>
-            <span className="text-text-less text-xs">{hint}</span>
-        </dd>
+// one chip per value; the hint explains the value on hover, so the bar stays one line
+const ViewportValue: FC<ViewportValueProps> = ({ hint, isLabelHidden, label, value }) => (
+    <div className="flex items-baseline gap-1 rounded-full bg-background-more px-2.5 py-1" title={hint}>
+        <dt className={isLabelHidden ? 'sr-only' : 'text-text-less'}>{label}</dt>
+        <dd className="whitespace-nowrap font-semibold tabular-nums">{value}</dd>
     </div>
 );
 
 /**
  * Shows the window the styleguide is tested in, so responsive sizes can be compared with the breakpoint they belong to.
+ * Resize the window and compare the values with the size tables of the sections.
  */
 export const StyleguideViewportInfo: FC = () => {
     const [viewportInfo, setViewportInfo] = useState<ViewportInfo>();
@@ -66,36 +65,22 @@ export const StyleguideViewportInfo: FC = () => {
     }, []);
 
     return (
-        <section
-            aria-label="Current viewport"
-            className="flex w-full max-w-2xl flex-col gap-4 rounded-xl border border-border-less bg-background-default p-4 vl:p-5 text-sm"
-        >
-            <div className="flex items-start gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background-accent-less text-icon-accent">
-                    <InfoIcon aria-hidden className="size-5" />
-                </span>
-                <div className="flex flex-col gap-0.5">
-                    <p className="font-bold text-base">Current viewport</p>
-                    <p className="text-text-less">
-                        Components change their size at breakpoints. Resize the window and compare these values with the
-                        size tables of the sections.
-                    </p>
-                </div>
-            </div>
-
-            <dl className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <section aria-label="Current viewport">
+            <dl className="flex items-center gap-1.5 text-xs">
                 <ViewportValue
+                    isLabelHidden
                     hint="window width"
                     label="Width"
                     value={viewportInfo ? `${viewportInfo.width} px` : '–'}
                 />
                 <ViewportValue
                     hint={viewportInfo ? getBreakpointHint(viewportInfo) : '–'}
-                    label="Breakpoint"
+                    label="breakpoint"
                     value={viewportInfo?.breakpointName ?? '–'}
                 />
                 <ViewportValue
                     hint={viewportInfo ? getInputHint(viewportInfo) : '–'}
+                    isLabelHidden
                     label="Input"
                     value={viewportInfo ? (viewportInfo.isCoarsePointer ? 'Touch' : 'Mouse') : '–'}
                 />
