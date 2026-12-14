@@ -1948,9 +1948,6 @@ msgstr ""
 msgid "Import mode"
 msgstr ""
 
-msgid "Import price list"
-msgstr ""
-
 msgid "In Progress"
 msgstr ""
 
