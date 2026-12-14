@@ -1267,11 +1267,17 @@ msgstr "Obrázky"
 msgid "Import CSV"
 msgstr "Importovať CSV"
 
+msgid "Import finished. Created synonym groups: {{ createdCount }}, extended synonym groups: {{ extendedCount }}."
+msgstr "Import dokončený. Založené skupiny synoným: {{ createdCount }}, doplnené skupiny synoným: {{ extendedCount }}."
+
 msgid "Import holidays"
 msgstr "Import sviatkov"
 
 msgid "Import price list"
 msgstr "Importovať cenník"
+
+msgid "Import search synonyms"
+msgstr "Import synoným pre vyhľadávanie"
 
 msgid "Imported <strong>%count%</strong> holiday.|Imported <strong>%count%</strong> holidays."
 msgstr "Importovaný <strong>%count%</strong> sviatok.|Importované <strong>%count%</strong> sviatky.|Importovaných <strong>%count%</strong> sviatkov."
@@ -2466,6 +2472,9 @@ msgstr "Niektoré údaje nemusia byť lokalizované alebo slúžia technickým a
 
 msgid "Some items cannot be imported due to errors:"
 msgstr "Niečé položky nemôžu byť importované kvôli chybám:"
+
+msgid "Some lines were not imported, fix them in the CSV file and import it again."
+msgstr "Niektoré riadky neboli naimportované, opravte ich v CSV súbore a naimportujte ho znova."
 
 msgid "Sort"
 msgstr "Zoradenie"

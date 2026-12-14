@@ -271,6 +271,9 @@ msgstr ""
 msgid "Allow product reviews"
 msgstr ""
 
+msgid "Already on line {{ line }}: {{ phrases }}"
+msgstr ""
+
 msgid "Alternate language domains"
 msgstr ""
 
@@ -575,6 +578,9 @@ msgid "CMS"
 msgstr ""
 
 msgid "CSV file"
+msgstr ""
+
+msgid "CSV file in UTF-8 encoding without a header, the format of the export: one synonym group per line with its phrases in columns. A row with phrases of an existing group adds the missing phrases to it, other rows create new groups. Nothing is deleted and invalid rows are skipped."
 msgstr ""
 
 msgid "CSV file must be in UTF-8 encoding with columns \"{{ columns }}\". A comma is recommended as a column delimiter and a dot (.) as a decimal separator."
@@ -2749,6 +2755,9 @@ msgstr ""
 msgid "Please check the correctness of all data filled."
 msgstr ""
 
+msgid "Please enter at least two different phrases"
+msgstr ""
+
 msgid "Please enter phone prefix"
 msgstr ""
 
@@ -3551,6 +3560,9 @@ msgid "The number of days between the order dispatch and the delivery. 0 means t
 msgstr ""
 
 msgid "The optimal size of the icon is 46x26 px. Only PNG format is allowed."
+msgstr ""
+
+msgid "The phrases are in more existing synonym groups, merge the groups in the administration first."
 msgstr ""
 
 msgid "The pickup dates are driven by the weekly opening hours of the <a href=\"%storesUrl%\" target=\"_blank\">stores</a> and by the <a href=\"%closedDaysUrl%\" target=\"_blank\">Holidays and internal days</a> — a store excluded from a closed day hands the orders over even on that day."
