@@ -50,7 +50,7 @@ export const AdditionalServiceLabel: FC<AdditionalServiceLabelProps> = ({
             <span className="flex w-fit min-w-0 max-w-full items-center gap-2">
                 <label
                     className={twMergeCustom(
-                        'wrap-break-words w-fit max-w-full cursor-pointer font-ui',
+                        'wrap-break-words w-fit max-w-full cursor-pointer font-semibold',
                         // the only label of the checkbox, stretched over the whole item, so the checkbox and the image toggle it too
                         'after:absolute after:inset-0',
                         isDisabled && 'cursor-no-drop opacity-50',

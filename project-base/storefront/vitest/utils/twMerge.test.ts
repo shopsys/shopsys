@@ -16,7 +16,7 @@ describe('twMergeCustom', () => {
         expect(twMergeCustom('font-semibold', 'font-heading')).toBe('font-heading');
         expect(twMergeCustom('font-action', 'font-bold')).toBe('font-bold');
         expect(twMergeCustom('font-default', 'font-heading')).toBe('font-default font-heading');
-        expect(twMergeCustom('font-semibold', 'font-ui')).toBe('font-ui');
+        expect(twMergeCustom('font-semibold', 'font-action')).toBe('font-action');
         expect(twMergeCustom('font-secondary', 'font-price')).toBe('font-secondary font-price');
     });
 

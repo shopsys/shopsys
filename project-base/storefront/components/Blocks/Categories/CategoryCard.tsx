@@ -83,7 +83,7 @@ export const CategoryCard: FC<CategoryCardProps> = ({
             {imageContent}
 
             <div className={twJoin(isLarge && 'vl:min-w-0')}>
-                <Heading className="h5 line-clamp-2 font-ui">{category.name}</Heading>
+                <Heading className="h5 line-clamp-2">{category.name}</Heading>
                 {variant === 'homepage' && isLarge && (
                     <p className="mt-2 vl:block hidden text-sm text-text-less">{t('Our most popular category')}</p>
                 )}

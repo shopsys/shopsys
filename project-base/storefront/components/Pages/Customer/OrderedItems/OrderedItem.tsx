@@ -141,7 +141,7 @@ const OrderedItemColumnInfo: FC<OrderedItemColumnInfoProps> = ({
     return (
         <div className={twMergeCustom('flex flex-col gap-1', wrapperClassName)}>
             <span className="text-sm text-text-less">{title}</span>
-            <span className={twMergeCustom('font-ui', valueClassName)} data-tid={tid}>
+            <span className={valueClassName} data-tid={tid}>
                 {value}
             </span>
         </div>

@@ -73,7 +73,7 @@ export const NavigationItemColumn: FC<NavigationItemColumnProps> = ({
                                             <ExtendedNextLink
                                                 className={twJoin(
                                                     getLinkClassName({ variant: 'navigation' }),
-                                                    'inline-block max-w-full self-start font-ui text-sm',
+                                                    'inline-block max-w-full self-start font-semibold text-sm',
                                                 )}
                                                 href={columnCategoryChild.slug}
                                                 skeletonType={skeletonType}
