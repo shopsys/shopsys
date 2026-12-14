@@ -1,10 +1,8 @@
-import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
-import { IconButton } from 'components/Forms/Button/IconButton';
-import { TIDs } from 'cypress/tids';
 import { type RefObject, useEffect, useRef } from 'react';
-import { type CloseButtonProps, Slide, ToastContainer, type ToastItem, toast } from 'react-toastify';
+import { Slide, ToastContainer, type ToastItem, toast } from 'react-toastify';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import 'react-toastify/dist/ReactToastify.css';
+import { ToastCloseButton } from './ToastCloseButton';
 
 /**
  * A message does not time out while it has the focus (see the :focus-within rule in base.css),
@@ -72,26 +70,13 @@ export const ToastContainerWrapper = () => {
 
     useEffect(() => bindNotificationFocusEvents(notificationsRef.current, focusBeforeNotificationsRef), []);
 
-    const closeButton = ({ closeToast }: CloseButtonProps) => (
-        <IconButton
-            className="ml-auto"
-            Icon={CloseIcon}
-            shape="rounded"
-            size="small"
-            tid={TIDs.toast_close_button}
-            title={t('Close')}
-            variant="ghost"
-            onClick={() => closeToast(true)}
-        />
-    );
-
     return (
         <div ref={notificationsRef}>
             {/* biome-ignore lint/a11y/useValidAriaRole: react-toastify passes this role to every message. The container is already a polite live region, so a role of its own could make screen readers announce each message twice. */}
             <ToastContainer
                 aria-label={notificationsLabel}
                 autoClose={6000}
-                closeButton={closeButton}
+                closeButton={ToastCloseButton}
                 hideProgressBar
                 position="top-center"
                 role={undefined}
