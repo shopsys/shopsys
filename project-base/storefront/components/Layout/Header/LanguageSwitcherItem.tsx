@@ -16,7 +16,7 @@ export const LanguageSwitcherItem: FC<LanguageSwitcherItemProps> = ({ domain, is
         return (
             <div
                 aria-current="true"
-                className="bg-secondary-50 font-ui rounded-detail flex items-center gap-2 px-3 py-2.5 text-sm"
+                className="bg-secondary-50 rounded-detail flex items-center gap-2 px-3 py-2.5 text-sm font-semibold"
             >
                 <span lang={domain.defaultLocale} className="capitalize">
                     {language}
@@ -33,7 +33,7 @@ export const LanguageSwitcherItem: FC<LanguageSwitcherItemProps> = ({ domain, is
 
     return (
         <a
-            className="text-text-default hover:bg-secondary-50 hover:text-text-accent focus-visible:bg-secondary-50 active:bg-secondary-100 font-ui rounded-detail block px-3 py-2.5 text-sm capitalize no-underline transition-colors focus-visible:outline-2 focus-visible:outline-current"
+            className="text-text-default hover:bg-secondary-50 hover:text-text-accent focus-visible:bg-secondary-50 active:bg-secondary-100 rounded-detail block px-3 py-2.5 text-sm font-semibold capitalize no-underline transition-colors focus-visible:outline-2 focus-visible:outline-current"
             href={translation?.href ?? homeUrl}
             hrefLang={domain.defaultLocale}
             lang={domain.defaultLocale}

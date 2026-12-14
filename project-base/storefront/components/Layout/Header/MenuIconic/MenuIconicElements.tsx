@@ -7,6 +7,7 @@ import { PageType } from 'store/slices/createPageLoadingStateSlice';
 import { twJoin } from 'tailwind-merge';
 import { twMergeCustom } from 'utils/twMerge';
 import { useMediaMin } from 'utils/ui/useMediaMin';
+import { menuIconicItemTwClass } from './menuIconicConstants';
 
 export const MenuIconicItem: FC<{ title?: string }> = ({ children, className, title }) => (
     <li className={className} title={title}>
@@ -79,7 +80,7 @@ export const MenuIconicSubItemLink: FC<MenuIconicItemLinkProps> = ({
 };
 
 export const menuIconicItemLinkTwClass =
-    'w-10 sm:w-12 lg:w-auto flex flex-col items-center justify-center gap-1 text-xs rounded-detail text-header-foreground no-underline transition-colors hover:text-header-hovered hover:no-underline font-ui';
+    'w-10 sm:w-12 lg:w-auto flex flex-col items-center justify-center gap-1 text-xs rounded-detail text-header-foreground no-underline transition-colors hover:text-header-hovered hover:no-underline font-semibold';
 
 export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
     (
@@ -108,7 +109,7 @@ export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
                     aria-expanded={ariaExpanded}
                     aria-haspopup={ariaHaspopup}
                     aria-label={ariaLabel}
-                    className={twMergeCustom(menuIconicItemLinkTwClass, className)}
+                    className={twMergeCustom(menuIconicItemTwClass, className)}
                     href={href}
                     tid={tid}
                     title={title}
@@ -126,7 +127,7 @@ export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
                 aria-expanded={ariaExpanded}
                 aria-haspopup={ariaHaspopup}
                 aria-label={ariaLabel}
-                className={twMergeCustom(menuIconicItemLinkTwClass, className)}
+                className={twMergeCustom(menuIconicItemTwClass, className)}
                 data-tid={tid}
                 name={name}
                 tabIndex={tabIndex}

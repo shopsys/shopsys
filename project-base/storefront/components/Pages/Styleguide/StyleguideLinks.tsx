@@ -194,7 +194,7 @@ export const StyleguideLinks: FC = () => (
                                 Canon PIXMA MG2450
                             </span>
                         </ExtendedNextLink>
-                        <span className="shrink-0 font-semibold">€39.59</span>
+                        <span className="font-price shrink-0 tabular-nums">€39.59</span>
                     </div>
                 </StyleguideSpecimen>
             </StyleguidePreview>

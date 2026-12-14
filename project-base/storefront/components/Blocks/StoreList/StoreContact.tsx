@@ -15,7 +15,7 @@ export const StoreContact: FC<StoreContactItemProps> = ({ email, phone }) => {
     const { t } = useTranslation();
     const linkClassName = twJoin(
         getLinkClassName({ variant: 'navigation' }),
-        'rounded-detail font-ui inline-flex items-center gap-1 text-sm',
+        'rounded-detail inline-flex items-center gap-1 text-sm font-semibold',
     );
 
     return (

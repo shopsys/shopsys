@@ -52,7 +52,7 @@ export const NavigationMoreMenu: FC<NavigationMoreMenuProps> = ({
                             <ExtendedNextLink
                                 className={twJoin(
                                     getLinkClassName({ variant: 'navigation' }),
-                                    'mb-2 flex items-center font-bold',
+                                    'mb-2 flex items-center font-semibold',
                                 )}
                                 href={link}
                                 rel={isExternalLink ? 'nofollow noreferrer noopener' : undefined}
@@ -73,7 +73,7 @@ export const NavigationMoreMenu: FC<NavigationMoreMenuProps> = ({
                                 aria-haspopup={isDropdownTrigger ? 'true' : undefined}
                                 className={twJoin(
                                     getLinkClassName({ variant: 'navigation' }),
-                                    'mb-2 flex items-center border-0 bg-transparent p-0 font-bold disabled:cursor-default',
+                                    'mb-2 flex items-center border-0 bg-transparent p-0 font-semibold disabled:cursor-default',
                                 )}
                                 disabled={!isDropdownTrigger}
                                 type="button"

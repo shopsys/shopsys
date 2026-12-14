@@ -21,7 +21,7 @@ describe('getLinkClassName', () => {
     test('gives a text action the Inter interface typography, an icon gap and a permanent underline', () => {
         const classes = getClasses({ variant: 'action' });
 
-        expect(classes).toEqual(expect.arrayContaining(['inline-flex', 'gap-1', 'font-ui', 'text-sm']));
+        expect(classes).toEqual(expect.arrayContaining(['inline-flex', 'gap-1', 'font-action', 'text-sm']));
         expect(classes).not.toContain('font-secondary');
         expect(classes).toEqual(expect.arrayContaining(['underline', 'text-link-default']));
     });

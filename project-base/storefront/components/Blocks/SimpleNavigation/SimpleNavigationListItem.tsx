@@ -53,7 +53,7 @@ export const SimpleNavigationListItem: FC<SimpleNavigationListItemProps> = ({ li
 
             {icon}
 
-            <div className="z-above font-ui text-sm">{listedItem.name}</div>
+            <div className="z-above text-sm font-semibold">{listedItem.name}</div>
             {'totalCount' in listedItem && listedItem.totalCount !== undefined && (
                 <span className="ml-2 text-sm whitespace-nowrap">({listedItem.totalCount})</span>
             )}

@@ -87,8 +87,9 @@ export const MobileSortingActions: FC<MobileSortingActionsProps> = ({
                         <SortIcon aria-hidden="true" className="size-5 shrink-0" />
 
                         <span className="truncate text-left">
-                            {/* On the narrowest screens the prefix would truncate the chosen option, the icon stands for it. */}
-                            <span className="font-default max-xs:sr-only font-normal">{t('Sort')}:</span>{' '}
+                            {/* On the narrowest screens the prefix would truncate the chosen option, the icon stands for it.
+                                The prefix keeps the font of the button and is muted, so the chosen option reads first. */}
+                            <span className="text-text-less max-xs:sr-only">{t('Sort')}:</span>{' '}
                             <span>{selectedSortOptionShortLabel}</span>
                         </span>
                     </span>

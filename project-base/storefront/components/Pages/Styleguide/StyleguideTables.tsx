@@ -38,7 +38,7 @@ export const StyleguideTables: FC = () => {
                     >
                         {STYLEGUIDE_TABLE_ROWS.map((row) => (
                             <Row key={row.number}>
-                                <Cell className="font-ui">{row.number}</Cell>
+                                <Cell className="font-semibold">{row.number}</Cell>
                                 <CellMinor isWithoutWrap>{row.created}</CellMinor>
                                 <Cell>{row.status}</Cell>
                                 <Cell align="center">{row.items}</Cell>
