@@ -8,29 +8,11 @@ use Shopsys\FrameworkBundle\Component\Csv\CsvImportResult;
 
 class ImportPriceListResult extends CsvImportResult
 {
-    /**
-     * @var string[]
-     */
-    protected array $warnings = [];
-
     protected int $importedCount = 0;
 
     protected int $priceListId;
 
     protected string $priceListName;
-
-    public function addWarning(int $line, string $warning): void
-    {
-        $this->warnings[] = $this->formatMessage($line, $warning);
-    }
-
-    /**
-     * @return string[]
-     */
-    public function getWarnings(): array
-    {
-        return $this->warnings;
-    }
 
     public function getImportedCount(): int
     {
@@ -40,11 +22,6 @@ class ImportPriceListResult extends CsvImportResult
     public function increaseSuccessfulCount(): void
     {
         $this->importedCount++;
-    }
-
-    public function hasWarnings(): bool
-    {
-        return count($this->warnings) > 0;
     }
 
     public function setPriceListInfo(PriceList $priceList): void

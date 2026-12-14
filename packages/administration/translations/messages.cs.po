@@ -1726,6 +1726,9 @@ msgstr "Poznámka"
 msgid "Note saved."
 msgstr "Poznámka uložena."
 
+msgid "Nothing was imported, fix the CSV file and import it again."
+msgstr "Nic nebylo naimportováno, opravte CSV soubor a naimportujte ho znovu."
+
 msgid "Nothing was replaced, fix the CSV file and import it again."
 msgstr "Nic nebylo nahrazeno, opravte CSV soubor a naimportujte ho znovu."
 
