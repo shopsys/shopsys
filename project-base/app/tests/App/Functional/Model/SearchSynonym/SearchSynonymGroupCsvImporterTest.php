@@ -40,6 +40,7 @@ class SearchSynonymGroupCsvImporterTest extends TransactionFunctionalTestCase
         $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(Domain::FIRST_DOMAIN_ID, $csvContent, SearchSynonymGroupImportModeEnum::SMART_UPDATE);
 
         $this->assertSame([], $importResult->getErrors());
+        $this->assertSame([], $importResult->getWarnings());
         $this->assertSame(1, $importResult->getCreatedCount());
         $this->assertSame(1, $importResult->getExtendedCount());
 
@@ -82,10 +83,11 @@ class SearchSynonymGroupCsvImporterTest extends TransactionFunctionalTestCase
             SearchSynonymGroupImportModeEnum::SMART_UPDATE,
         );
 
-        $this->assertCount(3, $importResult->getErrors());
-        $this->assertStringContainsString('#2:', $importResult->getErrors()[0]);
-        $this->assertStringContainsString('#3:', $importResult->getErrors()[1]);
-        $this->assertStringContainsString('#4:', $importResult->getErrors()[2]);
+        $this->assertSame([], $importResult->getErrors());
+        $this->assertCount(3, $importResult->getWarnings());
+        $this->assertStringContainsString('#2:', $importResult->getWarnings()[0]);
+        $this->assertStringContainsString('#3:', $importResult->getWarnings()[1]);
+        $this->assertStringContainsString('#4:', $importResult->getWarnings()[2]);
         $this->assertSame(1, $importResult->getCreatedCount());
         $this->assertSame(0, $importResult->getExtendedCount());
 
@@ -105,8 +107,8 @@ class SearchSynonymGroupCsvImporterTest extends TransactionFunctionalTestCase
             SearchSynonymGroupImportModeEnum::SMART_UPDATE,
         );
 
-        $this->assertCount(1, $importResult->getErrors());
-        $this->assertStringContainsString('#1:', $importResult->getErrors()[0]);
+        $this->assertCount(1, $importResult->getWarnings());
+        $this->assertStringContainsString('#1:', $importResult->getWarnings()[0]);
         $this->assertSame(1, $importResult->getExtendedCount());
         $this->assertSame(
             ['pračka', 'automatická pračka', 'pračička'],
