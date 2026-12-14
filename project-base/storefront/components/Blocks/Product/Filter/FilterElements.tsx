@@ -26,7 +26,7 @@ export const FilterGroupTitle: FC<{
                 aria-controls={contentId}
                 aria-expanded={isOpen}
                 aria-label={ariaLabel}
-                className="h6 flex cursor-pointer items-center gap-2.5 rounded-detail text-left uppercase transition after:absolute after:inset-0 hover:text-text-accent"
+                className="flex cursor-pointer items-center gap-2.5 rounded-detail text-left font-semibold text-sm transition after:absolute after:inset-0 hover:text-text-accent"
                 tabIndex={0}
                 type="button"
                 onClick={onClick}

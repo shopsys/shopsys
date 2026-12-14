@@ -33,7 +33,7 @@ export const ColorLabelWrapper: FC<ColorLabelWrapperProps> = ({
         <label
             htmlFor={htmlFor}
             className={twMergeCustom(
-                'group relative flex w-full cursor-pointer items-center gap-2 font-semibold text-input-text-default text-sm',
+                'group relative flex w-full cursor-pointer items-center gap-2 text-input-text-default text-sm',
                 disabled && 'cursor-no-drop text-input-text-disabled opacity-60',
                 'rounded-detail outline-hidden',
             )}
@@ -71,7 +71,7 @@ export const ColorLabelWrapper: FC<ColorLabelWrapperProps> = ({
             <div className="flex w-full justify-between">
                 <div className="w-full">{label}</div>
                 {!!count && !checked && (
-                    <div className="ml-auto font-normal text-text-less">
+                    <div className="ml-auto text-text-less">
                         ({!isCountAbsolute && '+'}
                         {count})
                     </div>

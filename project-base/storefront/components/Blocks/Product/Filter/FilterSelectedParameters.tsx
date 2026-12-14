@@ -47,7 +47,7 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
             {!currentFilter && !getHasDefaultFilters(defaultProductFiltersMap) ? null : (
                 <AnimateCollapseDiv className="block!" keyName="selected-parameters">
                     <div className="mt-5 vl:mt-0 vl:mb-5" data-tid={TIDs.selected_filters}>
-                        <p className="h6 mb-2">{t('Selected filters')}</p>
+                        <p className="mb-2 font-semibold text-sm">{t('Selected filters')}</p>
 
                         <div className="flex flex-wrap items-center gap-y-2">
                             <AnimatePresence initial={false}>

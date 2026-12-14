@@ -17,17 +17,11 @@
         h4,
         h5,
         h6 {
-            @apply font-secondary font-semibold;
+            @apply font-secondary font-heading;
 
             &:first-child {
                 @apply mt-0;
             }
-        }
-
-        /* small headings stay in the text font, Raleway is for headings from 18px */
-        h5,
-        h6 {
-            @apply font-default;
         }
 
         h2 {
@@ -55,7 +49,7 @@
         }
 
         h6 {
-            @apply text-md tracking-normal normal-case;
+            @apply text-md;
             @apply mt-4 mb-2 lg:mt-5 lg:mb-3;
         }
 

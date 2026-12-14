@@ -43,7 +43,7 @@ export const NewsletterForm: FC = () => {
                     <span className="font-semibold text-text-inverted text-xs uppercase tracking-widest">
                         {t('Newsletter')}
                     </span>
-                    <h2 className="text-balance font-secondary font-semibold text-text-inverted text-xl leading-tight tracking-tight lg:text-2xl">
+                    <h2 className="text-balance font-heading font-secondary text-text-inverted text-xl leading-tight tracking-tight lg:text-2xl">
                         {t('Sign up for our newsletter and get 15% off your next purchase')}
                     </h2>
                 </div>

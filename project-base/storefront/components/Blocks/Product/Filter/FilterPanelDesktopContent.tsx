@@ -131,7 +131,7 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
                     }}
                 >
                     <div className="mb-6 flex items-center gap-1">
-                        <h3 className="font-secondary font-semibold text-xl">{selectedGroup.title}</h3>
+                        <h3 className="font-heading font-secondary text-xl">{selectedGroup.title}</h3>
                         <ParameterExplanation explanation={selectedGroup.explanation} name={selectedGroup.title} />
                     </div>
                     {isSelectedGroupAvailable ? (

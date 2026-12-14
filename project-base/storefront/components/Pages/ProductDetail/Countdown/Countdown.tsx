@@ -16,7 +16,7 @@ export const Countdown: FC<CountdownProps> = ({ endTime }) => {
 
     return (
         <div className="flex flex-col gap-2">
-            <span className="h6">{t('Promo price expires in')}</span>
+            <span className="font-semibold text-sm">{t('Promo price expires in')}</span>
             <div className="flex items-center gap-2">
                 <CountdownItem unit={t('days count', { count: Number(countdown.days) })} value={countdown.days} />
                 <CountdownDivider />
@@ -34,7 +34,7 @@ const CountdownItem: FC<{ value: string; unit: string }> = ({ value, unit }) => 
     return (
         <div className="min-w-14 rounded-control bg-background-default p-2 text-center shadow-md md:min-w-16">
             <div className="font-bold text-xl md:text-2xl">{value}</div>
-            <div className="text-xs uppercase">{unit}</div>
+            <div className="text-xs">{unit}</div>
         </div>
     );
 };

@@ -13,7 +13,7 @@ export const AdvancedSeoCategories: FC<AdvancedSeoCategoriesProps> = ({ readyCat
 
     return (
         <Webline className="flex flex-wrap items-center gap-5" tid={TIDs.seo_categories}>
-            <span className="h6">{t('You might be interested')}</span>
+            <span className="font-semibold text-sm">{t('You might be interested')}</span>
 
             {readyCategorySeoMixLinks.map((item) => (
                 <Tag
