@@ -136,6 +136,9 @@ msgstr "Pokud je zaškrtnuto, všechny ceny je třeba nastavovat ručně, jinak 
 msgid "All statuses"
 msgstr "Všechny stavy"
 
+msgid "All synonym groups of the domain were replaced. Created synonym groups: {{ createdCount }}."
+msgstr "Všechny skupiny synonym domény byly nahrazeny. Založené skupiny synonym: {{ createdCount }}."
+
 msgid "Alternate language"
 msgstr "Alternativní jazyky"
 
@@ -1614,6 +1617,9 @@ msgstr "Poznámka"
 
 msgid "Note saved."
 msgstr "Poznámka uložena."
+
+msgid "Nothing was replaced, fix the CSV file and import it again."
+msgstr "Nic nebylo nahrazeno, opravte CSV soubor a naimportujte ho znovu."
 
 msgid "Notification bar"
 msgstr "Notifikační lišta"

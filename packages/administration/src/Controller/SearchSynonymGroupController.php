@@ -20,6 +20,7 @@ use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\IndexMigrationChecker;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\CsvResponse;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanCreate;
+use Shopsys\FrameworkBundle\Component\Security\Attribute\CanDelete;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanEdit;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanView;
 use Shopsys\FrameworkBundle\Component\String\DatabaseSearchingHelper;
@@ -31,6 +32,7 @@ use Shopsys\FrameworkBundle\Form\Admin\SearchSynonym\SearchSynonymGroupFormType;
 use Shopsys\FrameworkBundle\Model\AdminNavigation\SideMenuBuilder;
 use Shopsys\FrameworkBundle\Model\Product\Elasticsearch\ProductIndex;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\Import\SearchSynonymGroupCsvImporter;
+use Shopsys\FrameworkBundle\Model\SearchSynonym\Import\SearchSynonymGroupImportModeEnum;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymEnabledChecker;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroup;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupFacade;
@@ -176,15 +178,38 @@ class SearchSynonymGroupController extends AbstractCrudController
     #[Route(path: '/search-synonym-group/import', name: 'admin_crud_search_synonym_group_import')]
     #[CanCreate]
     #[CanEdit]
+    #[CanDelete]
     public function importAction(Request $request): Response
     {
         $form = $this->createForm(ImportSearchSynonymGroupsFormType::class, [
             'domainId' => $this->adminDomainTabsFacade->getSelectedDomainId(),
+            'mode' => SearchSynonymGroupImportModeEnum::SMART_UPDATE,
         ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $importResult = $this->searchSynonymGroupCsvImporter->import($form->getData()['domainId'], $form->getData()['csvFile']);
+            $data = $form->getData();
+            $importResult = $this->searchSynonymGroupCsvImporter->import($data['domainId'], $data['csvFile'], $data['mode']);
+
+            if ($data['mode'] === SearchSynonymGroupImportModeEnum::REPLACE_ALL) {
+                if (!$importResult->hasErrors()) {
+                    $this->addSuccessFlash(t('All synonym groups of the domain were replaced. Created synonym groups: {{ createdCount }}.', [
+                        '{{ createdCount }}' => $importResult->getCreatedCount(),
+                    ]));
+
+                    return $this->redirectToRoute('admin_crud_search_synonym_group_list');
+                }
+
+                $this->addErrorFlash(t('Nothing was replaced, fix the CSV file and import it again.'));
+
+                foreach ($importResult->getErrors() as $error) {
+                    $this->addErrorFlash($error);
+                }
+
+                return $this->render('@ShopsysAdministration/content/searchSynonymGroup/import.html.twig', [
+                    'form' => $form->createView(),
+                ]);
+            }
 
             $this->addSuccessFlash(t('Import finished. Created synonym groups: {{ createdCount }}, extended synonym groups: {{ extendedCount }}.', [
                 '{{ createdCount }}' => $importResult->getCreatedCount(),
