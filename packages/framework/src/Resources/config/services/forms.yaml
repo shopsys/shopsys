@@ -4,6 +4,10 @@ services:
         autowire: true
         public: false
 
+    Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType:
+        arguments:
+            $imageAllowedSizes: '%env(csv:IMAGE_RESIZER_ALLOWED_SIZES)%'
+
     Shopsys\FrameworkBundle\Component\Form\TimedFormTypeExtension:
         tags:
             - { name: form.type_extension, extended_type: Symfony\Component\Form\Extension\Core\Type\FormType }

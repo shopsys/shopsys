@@ -1,0 +1,41 @@
+{% block wysiwyg_widget %}
+    <div
+        data-controller="wysiwyg"
+        data-wysiwyg-mode-value="{{ mode|json_encode }}"
+        data-wysiwyg-inline-value="{{ inline ? 'true' : 'false' }}"
+        data-wysiwyg-media-picker-url-value="{{ url('admin_media_picker') }}"
+        data-wysiwyg-media-upload-url-value="{{ media_upload_url }}"
+        data-wysiwyg-image-widths-value="{{ image_widths|json_encode }}"
+        data-wysiwyg-image-default-width-value="{{ image_default_width }}"
+        data-wysiwyg-image-allowed-sizes-value="{{ image_allowed_sizes|json_encode }}"
+    >
+        <div class="alert alert-warning" data-wysiwyg-target="warning" hidden></div>
+        <div
+            class="card wysiwyg-card{% if disabled %} wysiwyg-disabled{% endif %}"
+            data-wysiwyg-target="card"
+            {% if not disabled %}data-action="click->wysiwyg#start"{% endif %}
+        >
+            <div class="card-header wysiwyg-toolbar" data-wysiwyg-target="toolbar" hidden></div>
+            <div class="card-body wysiwyg-body">
+                <div data-wysiwyg-target="surface">
+                    <template shadowrootmode="open">
+                        <link rel="stylesheet" href="/tailwind-for-admin/style.css">
+                        <div class="user-text">{{ value|sanitize_html('shopsys.ckeditor_preview') }}</div>
+                    </template>
+                </div>
+                <div class="wysiwyg-source" data-wysiwyg-target="sourceContainer" hidden>
+                    <pre class="wysiwyg-source-highlight" aria-hidden="true"><code data-wysiwyg-target="highlight"></code></pre>
+                    <textarea class="wysiwyg-source-input" data-wysiwyg-target="source" spellcheck="false" aria-label="{{ 'HTML source'|trans }}"></textarea>
+                </div>
+            </div>
+            {% if not disabled %}
+                <div class="card-footer" data-wysiwyg-target="footer">
+                    <button type="button" class="btn btn-primary btn-sm">{{ 'Edit'|trans }}</button>
+                </div>
+            {% endif %}
+        </div>
+        <div class="wysiwyg-floating wysiwyg-popover" data-wysiwyg-target="popover" hidden></div>
+        <div class="wysiwyg-image-ui" data-wysiwyg-target="imageToolbar" hidden></div>
+        <textarea {{ block('widget_attributes') }} data-wysiwyg-target="input" hidden>{{ value }}</textarea>
+    </div>
+{% endblock %}

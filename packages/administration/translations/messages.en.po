@@ -67,6 +67,9 @@ msgstr ""
 msgid "Add URL"
 msgstr ""
 
+msgid "Add column"
+msgstr ""
+
 msgid "Add country"
 msgstr ""
 
@@ -83,6 +86,9 @@ msgid "Add product"
 msgstr ""
 
 msgid "Add requirement"
+msgstr ""
+
+msgid "Add row"
 msgstr ""
 
 msgid "Additional service"
@@ -130,6 +136,15 @@ msgstr ""
 msgid "Adverts"
 msgstr ""
 
+msgid "Align left"
+msgstr ""
+
+msgid "Align right"
+msgstr ""
+
+msgid "Alignment"
+msgstr ""
+
 msgid "All"
 msgstr "All"
 
@@ -149,6 +164,9 @@ msgid "Alternate language"
 msgstr ""
 
 msgid "Alternate language settings"
+msgstr ""
+
+msgid "Alternative text"
 msgstr ""
 
 msgid "Amount"
@@ -176,6 +194,9 @@ msgid "Applicable variables for Content"
 msgstr ""
 
 msgid "Applicable variables for Subject"
+msgstr ""
+
+msgid "Apply"
 msgstr ""
 
 msgid "Approve review"
@@ -298,6 +319,9 @@ msgstr ""
 msgid "Blog category is visible on some domains"
 msgstr ""
 
+msgid "Bold"
+msgstr ""
+
 msgid "Brand"
 msgstr ""
 
@@ -313,6 +337,9 @@ msgstr ""
 msgid "Bulk edit"
 msgstr ""
 
+msgid "Bulleted list"
+msgstr ""
+
 msgid "But at other addresses we have a lot for you..."
 msgstr ""
 
@@ -326,6 +353,9 @@ msgid "Cancel"
 msgstr ""
 
 msgid "Cancelled"
+msgstr ""
+
+msgid "Caption"
 msgstr ""
 
 msgid "Catalog number"
@@ -352,6 +382,9 @@ msgstr ""
 msgid "Catnum"
 msgstr ""
 
+msgid "Center"
+msgstr ""
+
 msgid "Change for"
 msgstr ""
 
@@ -362,6 +395,9 @@ msgid "Change the extension?"
 msgstr ""
 
 msgid "Choose"
+msgstr ""
+
+msgid "Choose from Media"
 msgstr ""
 
 msgid "Choose replacement"
@@ -377,6 +413,9 @@ msgid "Clean Storefront Query Cache"
 msgstr ""
 
 msgid "Clear"
+msgstr ""
+
+msgid "Clear formatting"
 msgstr ""
 
 msgid "Clear history"
@@ -637,6 +676,9 @@ msgstr ""
 msgid "Currencies and rounding"
 msgstr ""
 
+msgid "Custom width"
+msgstr ""
+
 msgid "Customer"
 msgstr ""
 
@@ -697,7 +739,16 @@ msgstr ""
 msgid "Delete and set"
 msgstr ""
 
+msgid "Delete column"
+msgstr ""
+
 msgid "Delete file"
+msgstr ""
+
+msgid "Delete row"
+msgstr ""
+
+msgid "Delete table"
 msgstr ""
 
 msgid "Delivered"
@@ -1003,6 +1054,9 @@ msgstr ""
 msgid "Emails will be sent only to addresses matching at least one of these patterns:"
 msgstr ""
 
+msgid "Embedded HTML, kept unchanged"
+msgstr ""
+
 msgid "Enable"
 msgstr ""
 
@@ -1028,6 +1082,9 @@ msgid "Enter a 6 digit authentication from your two factor authentication mobile
 msgstr ""
 
 msgid "Enter a name."
+msgstr ""
+
+msgid "Enter a valid URL."
 msgstr ""
 
 msgid "Enter one-time passcode."
@@ -1097,6 +1154,9 @@ msgid "File \"%name%\" is too big."
 msgstr ""
 
 msgid "File already exists"
+msgstr ""
+
+msgid "File type of \"%name%\" is not allowed."
 msgstr ""
 
 msgid "File will be removed from the record after saving"
@@ -1195,6 +1255,15 @@ msgstr ""
 msgid "Granted"
 msgstr ""
 
+msgid "HTML source"
+msgstr ""
+
+msgid "Heading"
+msgstr ""
+
+msgid "Heading %level%"
+msgstr ""
+
 msgid "Heureka - Verified by Customer"
 msgstr ""
 
@@ -1226,6 +1295,9 @@ msgid "If you cannot scan the QR code, you can manually enter the following secr
 msgstr ""
 
 msgid "If you change currency settings, prices of all products will be recalculated"
+msgstr ""
+
+msgid "If you edit this text, the following markup will be lost:"
 msgstr ""
 
 msgid "Image"
@@ -1273,6 +1345,9 @@ msgstr ""
 msgid "Inquiry by"
 msgstr ""
 
+msgid "Insert table"
+msgstr ""
+
 msgid "Internal ID"
 msgstr ""
 
@@ -1288,10 +1363,16 @@ msgstr ""
 msgid "It is possible to use this when creating a link: mark the text you want to create the link from with mouse and push the Link button (top right, interconnected staples icon). In the popup menu select the protocol &lt;different&gt; and insert the text \"%orderDetailUrlConstant%\" in the URL field (Including the braces)"
 msgstr ""
 
+msgid "Italic"
+msgstr ""
+
 msgid "Item name"
 msgstr ""
 
 msgid "Items"
+msgstr ""
+
+msgid "Justify"
 msgstr ""
 
 msgid "Keep .%extension%"
@@ -1325,6 +1406,9 @@ msgid "Last name"
 msgstr ""
 
 msgid "Last update"
+msgstr ""
+
+msgid "Left"
 msgstr ""
 
 msgid "Legal & Compliance"
@@ -1672,6 +1756,9 @@ msgstr ""
 msgid "No withdrawal request data."
 msgstr ""
 
+msgid "None"
+msgstr ""
+
 msgid "Not assigned to any store"
 msgstr ""
 
@@ -1699,6 +1786,9 @@ msgstr ""
 msgid "Number of selected products is not limited, however only %limit% will be displayed on frontend."
 msgstr ""
 
+msgid "Numbered list"
+msgstr ""
+
 msgid "Ok"
 msgstr ""
 
@@ -1709,6 +1799,9 @@ msgid "Oops! Error occurred."
 msgstr ""
 
 msgid "Open in a new tab"
+msgstr ""
+
+msgid "Open in new window"
 msgstr ""
 
 msgid "Open product detail"
@@ -1795,6 +1888,9 @@ msgstr ""
 msgid "Origin"
 msgstr ""
 
+msgid "Original"
+msgstr ""
+
 msgid "Overview"
 msgstr ""
 
@@ -1808,6 +1904,12 @@ msgid "Paid"
 msgstr ""
 
 msgid "Paid amount"
+msgstr ""
+
+msgid "Paragraph"
+msgstr ""
+
+msgid "Paragraph format"
 msgstr ""
 
 msgid "Parameter"
@@ -2059,6 +2161,9 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+msgid "Remove link"
+msgstr ""
+
 msgid "Remove rule"
 msgstr ""
 
@@ -2069,6 +2174,9 @@ msgid "Rename \"%name%\""
 msgstr ""
 
 msgid "Replace file"
+msgstr ""
+
+msgid "Replace image"
 msgstr ""
 
 msgid "Request a one-time passcode by email"
@@ -2105,6 +2213,9 @@ msgid "Reviewer"
 msgstr ""
 
 msgid "Reviews are not enabled on this domain"
+msgstr ""
+
+msgid "Right"
 msgstr ""
 
 msgid "Robots.txt"
@@ -2431,10 +2542,19 @@ msgstr ""
 msgid "Street"
 msgstr ""
 
+msgid "Strikethrough"
+msgstr ""
+
 msgid "String contains leading/trailing spaces represented by &middot; sign"
 msgstr ""
 
 msgid "Strong"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Subscript"
 msgstr ""
 
 msgid "Successfully uploaded"
@@ -2452,6 +2572,9 @@ msgstr ""
 msgid "Superadmins have all permissions including changing system configuration and access to hidden administration sections."
 msgstr ""
 
+msgid "Superscript"
+msgstr ""
+
 msgid "Switch domain"
 msgstr ""
 
@@ -2465,6 +2588,9 @@ msgid "System Tools"
 msgstr ""
 
 msgid "Tab content could not be loaded."
+msgstr ""
+
+msgid "Table"
 msgstr ""
 
 msgid "Table of Contents"
@@ -2492,6 +2618,9 @@ msgid "The current list of URL addresses can be found in the project's repositor
 msgstr ""
 
 msgid "The days are used to display proper stores opening hours, to calculate order withdrawal deadline, and to calculate the expected delivery date of transports."
+msgstr ""
+
+msgid "The image was uploaded to Media but could not be loaded. Choose it from Media in a moment."
 msgstr ""
 
 msgid "The name must not contain a backslash."
@@ -2668,6 +2797,9 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
+msgid "URL"
+msgstr ""
+
 msgid "URL addresses"
 msgstr ""
 
@@ -2681,6 +2813,9 @@ msgid "URL will be deleted after saving."
 msgstr ""
 
 msgid "Uh-oh, uh-oh. And specially <strong>\"%status_code% %status_text%\"</strong>, as if it was on purpose!"
+msgstr ""
+
+msgid "Underline"
 msgstr ""
 
 msgid "Undo delete"
@@ -2720,6 +2855,9 @@ msgid "Unused friendly URL list"
 msgstr ""
 
 msgid "Unused friendly URLs"
+msgstr ""
+
+msgid "Upload"
 msgstr ""
 
 msgid "Upload files"
@@ -2851,6 +2989,9 @@ msgstr ""
 msgid "While creating a new pricing group, please be patient. The application needs to recalculate price for every product on e-shop. Products without recalculated price will not be displayed on e-shop. For instance, it takes about an hour to recalculate 2000 products."
 msgstr ""
 
+msgid "Width"
+msgstr ""
+
 msgid "Withdrawal"
 msgstr ""
 
@@ -2905,10 +3046,19 @@ msgstr ""
 msgid "at"
 msgstr ""
 
+msgid "attribute \"%name%\" on %element%"
+msgstr ""
+
 msgid "blog articles"
 msgstr ""
 
 msgid "brands"
+msgstr ""
+
+msgid "class \"%name%\" on %element%"
+msgstr ""
+
+msgid "comment"
 msgstr ""
 
 msgid "complaint statuses"
@@ -2962,6 +3112,9 @@ msgstr ""
 msgid "or"
 msgstr ""
 
+msgid "or enter a URL"
+msgstr ""
+
 msgid "order statuses"
 msgstr ""
 
@@ -2986,7 +3139,13 @@ msgstr ""
 msgid "records"
 msgstr ""
 
+msgid "style \"%name%\" on %element%"
+msgstr ""
+
 msgid "subscribers"
+msgstr ""
+
+msgid "text"
 msgstr ""
 
 msgid "today"

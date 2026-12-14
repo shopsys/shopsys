@@ -529,6 +529,9 @@ msgstr ""
 msgid "Blog category <strong>{{ name }}</strong> has been removed"
 msgstr ""
 
+msgid "Border"
+msgstr ""
+
 msgid "Brand"
 msgstr ""
 
@@ -3338,6 +3341,9 @@ msgid "Settings"
 msgstr ""
 
 msgid "Settings modified."
+msgstr ""
+
+msgid "Shadow"
 msgstr ""
 
 msgid "Shipping <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"

@@ -1,0 +1,220 @@
+.wysiwyg-card:not(.wysiwyg-started, .wysiwyg-disabled) {
+    cursor: pointer;
+
+    .wysiwyg-body {
+        min-height: 92px;
+        max-height: 200px;
+        overflow: clip;
+        -webkit-mask-image: linear-gradient(to bottom, #000 calc(200px - 3rem), transparent 200px);
+        mask-image: linear-gradient(to bottom, #000 calc(200px - 3rem), transparent 200px);
+    }
+}
+
+.wysiwyg-toolbar {
+    position: sticky;
+    top: var(--wysiwyg-sticky-top, 0);
+    z-index: 5;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    background-color: var(--tblr-bg-surface);
+
+    .form-select {
+        width: auto;
+
+        &:disabled {
+            opacity: var(--tblr-btn-disabled-opacity, 0.4);
+            background-color: transparent;
+        }
+    }
+}
+
+:is(.wysiwyg-toolbar, .wysiwyg-image-toolbar) .btn-ghost-secondary:hover:not(.active, [aria-expanded='true']) {
+    color: var(--tblr-body-color);
+    background-color: var(--tblr-hover-bg);
+}
+
+.wysiwyg-floating,
+.wysiwyg-image-toolbar {
+    border: var(--tblr-border-width) solid var(--tblr-border-color-translucent);
+    background-color: var(--tblr-bg-surface);
+    border-radius: var(--tblr-border-radius);
+    box-shadow: var(--tblr-shadow-dropdown);
+}
+
+.wysiwyg-image-toolbar {
+    display: flex;
+
+    > .btn[aria-expanded='true'] {
+        color: var(--tblr-primary-fg);
+        background-color: var(--tblr-primary);
+    }
+}
+
+.wysiwyg-floating {
+    z-index: 1010;
+    width: min(22rem, calc(100vw - 1rem));
+    padding: 0.5rem;
+    font-size: var(--tblr-btn-input-sm-font-size);
+
+    :is(.form-label, .form-check, .form-check-label) {
+        font-size: inherit;
+    }
+
+    .form-check {
+        margin-inline: 0;
+    }
+
+    &[data-wysiwyg-out-of-view] {
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+.wysiwyg-image-ui {
+    z-index: 1010;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+
+    &[data-wysiwyg-out-of-view] {
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+.wysiwyg-image-toolbar:not([hidden]) + .wysiwyg-image-panel {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+}
+
+.wysiwyg-image-panel {
+    overflow-y: auto;
+
+    &:focus {
+        outline: 0;
+    }
+
+    [data-popover-field] > .btn:focus-visible:not(.active) {
+        color: var(--tblr-btn-color);
+        background-color: var(--tblr-btn-bg);
+        border-color: var(--tblr-btn-border-color);
+    }
+}
+
+.wysiwyg-image-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+
+    > .btn {
+        flex: 1 0 0;
+        padding-inline: 0.25rem;
+        white-space: nowrap;
+    }
+}
+
+.wysiwyg-image-preview-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 10rem;
+    padding: 0.5rem;
+    border: 2px dashed var(--tblr-border-active-color);
+    border-radius: var(--tblr-border-radius);
+    background-color: var(--tblr-bg-surface-secondary);
+    overflow: hidden;
+}
+
+.wysiwyg-image-preview {
+    max-width: 100%;
+    max-height: 10rem;
+    object-fit: contain;
+}
+
+.wysiwyg-image-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.wysiwyg-source {
+    position: relative;
+}
+
+.wysiwyg-source-highlight,
+.wysiwyg-source-input {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid transparent;
+    font-family: var(--tblr-font-monospace);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    tab-size: 4;
+    scrollbar-gutter: stable;
+}
+
+.wysiwyg-source-highlight {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: transparent;
+    color: var(--tblr-body-color);
+
+    code {
+        padding: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        white-space: inherit;
+    }
+
+    .token {
+        all: unset;
+    }
+
+    .token.comment,
+    .token.prolog,
+    .token.doctype,
+    .token.cdata {
+        color: var(--tblr-secondary);
+    }
+
+    .token.tag,
+    .token.punctuation {
+        color: var(--tblr-primary);
+    }
+
+    .token.attr-name {
+        color: var(--tblr-orange);
+    }
+
+    .token.attr-value {
+        color: var(--tblr-green);
+    }
+
+    .token.entity {
+        color: var(--tblr-purple);
+    }
+}
+
+.wysiwyg-source-input {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 20rem;
+    overflow-y: auto;
+    resize: vertical;
+    border-color: var(--tblr-border-color);
+    border-radius: var(--tblr-border-radius);
+    background: transparent;
+    color: transparent;
+    caret-color: var(--tblr-body-color);
+}

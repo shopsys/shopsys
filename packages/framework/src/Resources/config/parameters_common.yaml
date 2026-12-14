@@ -4,6 +4,7 @@ parameters:
     env(ELASTIC_SEARCH_INDEX_PREFIX): ''
 
     env(IGNORE_DEFAULT_ADMIN_PASSWORD_CHECK): '0'
+    env(IMAGE_RESIZER_ALLOWED_SIZES): '16,24,32,48,64,96,128,256,384,480,768,1024,1440,1920'
     env(MAILER_FORCE_WHITELIST): 0
     env(REDIS_PREFIX): ''
     # Set to 0 to stop sending Sentry cron check-ins (e.g. in review environments where many instances share one Sentry environment)

@@ -34,6 +34,7 @@
         "intl-messageformat": "^11.2.5",
         "jquery": "^4.0.0",
         "nouislider": "^15.8.1",
+        "prismjs": "1.30.0",
         "tom-select": "^2.4.3"
     },
     "devDependencies": {
@@ -42,5 +43,10 @@
         "babel-jest": "^30.4.1",
         "jest": "^30.4.2",
         "jest-environment-jsdom": "^30.4.1"
+    },
+    "jest": {
+        "moduleNameMapper": {
+            "^icons/.*\\.svg\\?raw$": "<rootDir>/jest/svgStub.js"
+        }
     }
 }

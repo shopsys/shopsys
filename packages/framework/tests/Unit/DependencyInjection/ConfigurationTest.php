@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\FrameworkBundle\Unit\DependencyInjection;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Shopsys\FrameworkBundle\Component\PostDeploy\Task\PostDeployTaskRunEnum;
 use Shopsys\FrameworkBundle\Component\PostDeploy\Task\RecalculateFileSizesTask;
@@ -149,12 +150,89 @@ class ConfigurationTest extends TestCase
         $this->assertSame(['image/png'], $config['media']['allowed_mime_types']);
     }
 
+    public function testWysiwygModeDefinedAgainReplacesTheWholeModeAndKeepsTheOthers(): void
+    {
+        $config = $this->processConfiguration([
+            [
+                'wysiwyg' => [
+                    'modes' => [
+                        'simple' => ['toolbar' => ['bold', 'superscript']],
+                        'perex' => ['toolbar' => ['image']],
+                    ],
+                ],
+            ],
+        ]);
+
+        $this->assertSame(['toolbar' => ['bold', 'superscript'], 'styles' => []], $config['wysiwyg']['modes']['simple']);
+        $this->assertSame(['default', 'simple', 'perex'], array_keys($config['wysiwyg']['modes']));
+    }
+
+    public function testWysiwygWithoutBuiltInModeIsRefused(): void
+    {
+        $this->expectException(InvalidConfigurationException::class);
+        $this->expectExceptionMessage('"default", "simple" are required');
+
+        (new Processor())->processConfiguration(new Configuration(), [
+            ['wysiwyg' => ['modes' => ['default' => ['toolbar' => ['bold']]], 'image_widths' => [480], 'image_default_width' => 480]],
+        ]);
+    }
+
+    /**
+     * @param array<string, string> $style
+     */
+    #[DataProvider('getInvalidWysiwygStyleData')]
+    public function testInvalidWysiwygStyleIsRefused(array $style, string $expectedMessage): void
+    {
+        $this->expectException(InvalidConfigurationException::class);
+        $this->expectExceptionMessage($expectedMessage);
+
+        $this->processConfiguration([
+            ['wysiwyg' => ['modes' => ['default' => ['toolbar' => ['image'], 'styles' => [$style]]]]],
+        ]);
+    }
+
+    /**
+     * @return iterable<string, array{style: array<string, string>, expectedMessage: string}>
+     */
+    public static function getInvalidWysiwygStyleData(): iterable
+    {
+        yield 'missing title' => [
+            'style' => ['name' => 'rounded', 'element' => 'image', 'class_name' => 'image-rounded'],
+            'expectedMessage' => '"title"',
+        ];
+
+        yield 'unknown element' => [
+            'style' => ['name' => 'rounded', 'title' => 'Rounded', 'element' => 'video', 'class_name' => 'image-rounded'],
+            'expectedMessage' => '"video" is not allowed',
+        ];
+    }
+
     /**
      * @param array<int, array<string, mixed>> $configs
      * @return array<string, mixed>
      */
     private function processConfiguration(array $configs): array
     {
-        return (new Processor())->processConfiguration(new Configuration(), $configs);
+        return (new Processor())->processConfiguration(
+            new Configuration(),
+            [self::getMinimalWysiwygConfig(), ...$configs],
+        );
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function getMinimalWysiwygConfig(): array
+    {
+        return [
+            'wysiwyg' => [
+                'modes' => [
+                    'default' => ['toolbar' => ['bold']],
+                    'simple' => ['toolbar' => ['bold']],
+                ],
+                'image_widths' => [480],
+                'image_default_width' => 480,
+            ],
+        ];
     }
 }

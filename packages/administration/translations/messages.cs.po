@@ -67,6 +67,9 @@ msgstr "Přidat"
 msgid "Add URL"
 msgstr "Přidat URL"
 
+msgid "Add column"
+msgstr "Přidat sloupec"
+
 msgid "Add country"
 msgstr "Přidat stát"
 
@@ -84,6 +87,9 @@ msgstr "Přidat zboží"
 
 msgid "Add requirement"
 msgstr "Přidat podmínku"
+
+msgid "Add row"
+msgstr "Přidat řádek"
 
 msgid "Additional service"
 msgstr "Doplňková služba"
@@ -130,6 +136,15 @@ msgstr "Reklamní systém"
 msgid "Adverts"
 msgstr "Reklamní systém"
 
+msgid "Align left"
+msgstr "Zarovnat vlevo"
+
+msgid "Align right"
+msgstr "Zarovnat vpravo"
+
+msgid "Alignment"
+msgstr "Zarovnání"
+
 msgid "All"
 msgstr "Vše"
 
@@ -150,6 +165,9 @@ msgstr "Alternativní jazyky"
 
 msgid "Alternate language settings"
 msgstr "Nastavení alternativních jazyků"
+
+msgid "Alternative text"
+msgstr "Alternativní text"
 
 msgid "Amount"
 msgstr "Množství"
@@ -177,6 +195,9 @@ msgstr "Použitelné proměnné pro obsah"
 
 msgid "Applicable variables for Subject"
 msgstr "Použitelné proměnné pro předmět"
+
+msgid "Apply"
+msgstr "Použít"
 
 msgid "Approve review"
 msgstr "Schválit recenzi"
@@ -298,6 +319,9 @@ msgstr "Rubrika blogu je viditelná na všech doménách"
 msgid "Blog category is visible on some domains"
 msgstr "Rubrika blogu je viditelná na některých doménách"
 
+msgid "Bold"
+msgstr "Tučné"
+
 msgid "Brand"
 msgstr "Značka"
 
@@ -313,6 +337,9 @@ msgstr "Hromadné vytvoření slevových kupónů"
 msgid "Bulk edit"
 msgstr "Hromadné úpravy"
 
+msgid "Bulleted list"
+msgstr "Odrážkový seznam"
+
 msgid "But at other addresses we have a lot for you..."
 msgstr "Ale na jiných adresách toho pro Vás máme spousty..."
 
@@ -327,6 +354,9 @@ msgstr "Zrušit"
 
 msgid "Cancelled"
 msgstr "Stornovaný"
+
+msgid "Caption"
+msgstr "Popisek"
 
 msgid "Catalog number"
 msgstr "Katalogové číslo"
@@ -352,6 +382,9 @@ msgstr "Kategorie je viditelná na některých doménách"
 msgid "Catnum"
 msgstr "Katalogové číslo"
 
+msgid "Center"
+msgstr "Zarovnat na střed"
+
 msgid "Change for"
 msgstr "Změna pro"
 
@@ -363,6 +396,9 @@ msgstr "Změnit příponu?"
 
 msgid "Choose"
 msgstr "Vybrat"
+
+msgid "Choose from Media"
+msgstr "Vybrat z Médií"
 
 msgid "Choose replacement"
 msgstr "Vyberte náhradu"
@@ -378,6 +414,9 @@ msgstr "Vymazat cache s graphql dotazy na FE"
 
 msgid "Clear"
 msgstr "Vymazat"
+
+msgid "Clear formatting"
+msgstr "Odstranit formátování"
 
 msgid "Clear history"
 msgstr "Vymazat historii"
@@ -637,6 +676,9 @@ msgstr "Detail cronu"
 msgid "Currencies and rounding"
 msgstr "Měny a zaokrouhlování"
 
+msgid "Custom width"
+msgstr "Vlastní šířka"
+
 msgid "Customer"
 msgstr "Zákazník"
 
@@ -697,8 +739,17 @@ msgstr "Smazat"
 msgid "Delete and set"
 msgstr "Smazat a nastavit"
 
+msgid "Delete column"
+msgstr "Smazat sloupec"
+
 msgid "Delete file"
 msgstr "Smazat soubor"
+
+msgid "Delete row"
+msgstr "Smazat řádek"
+
+msgid "Delete table"
+msgstr "Smazat tabulku"
 
 msgid "Delivered"
 msgstr "Doručeno"
@@ -1003,6 +1054,9 @@ msgstr "Na této doméně jsou e-maily odesílány běžným způsobem."
 msgid "Emails will be sent only to addresses matching at least one of these patterns:"
 msgstr "E-maily budou odeslány pouze na adresy, které odpovídají alespoň jednomu z těchto vzorů:"
 
+msgid "Embedded HTML, kept unchanged"
+msgstr "Vložené HTML, zůstane beze změny"
+
 msgid "Enable"
 msgstr "Zapnout"
 
@@ -1029,6 +1083,9 @@ msgstr "Vložte 6 místný ověřovací kód z mobilní aplikace pro dvoufaktoro
 
 msgid "Enter a name."
 msgstr "Zadejte název."
+
+msgid "Enter a valid URL."
+msgstr "Zadejte platnou URL adresu."
 
 msgid "Enter one-time passcode."
 msgstr "Vložte jednorázový přístupový kód."
@@ -1098,6 +1155,9 @@ msgstr "Soubor \"%name%\" je příliš velký."
 
 msgid "File already exists"
 msgstr "Soubor už existuje"
+
+msgid "File type of \"%name%\" is not allowed."
+msgstr "Typ souboru \"%name%\" není povolen."
 
 msgid "File will be removed from the record after saving"
 msgstr "Soubor bude po uložení odebrán ze záznamu"
@@ -1195,6 +1255,15 @@ msgstr "GoPay API vrátilo chybu - přejděte do administrace GoPay, vyhledejte 
 msgid "Granted"
 msgstr "Uděleno"
 
+msgid "HTML source"
+msgstr "Zdrojový kód HTML"
+
+msgid "Heading"
+msgstr "Nadpis"
+
+msgid "Heading %level%"
+msgstr "Nadpis %level%"
+
 msgid "Heureka - Verified by Customer"
 msgstr "Heureka - Ověřeno zákazníky"
 
@@ -1227,6 +1296,9 @@ msgstr "Pokud nemůžete naskenovat QR kód, můžete ručně zadat následujíc
 
 msgid "If you change currency settings, prices of all products will be recalculated"
 msgstr "Pokud změníte nastavení měn, dojde k přepočítání cen všech produktů"
+
+msgid "If you edit this text, the following markup will be lost:"
+msgstr "Pokud tento text upravíte, ztratí se následující značky:"
 
 msgid "Image"
 msgstr "Obrázek"
@@ -1273,6 +1345,9 @@ msgstr "Přehled poptávek"
 msgid "Inquiry by"
 msgstr "Poptávka od"
 
+msgid "Insert table"
+msgstr "Vložit tabulku"
+
 msgid "Internal ID"
 msgstr "Interní ID"
 
@@ -1288,11 +1363,17 @@ msgstr "Na konkrétní záložce domény není možné upravovat pořadí a zano
 msgid "It is possible to use this when creating a link: mark the text you want to create the link from with mouse and push the Link button (top right, interconnected staples icon). In the popup menu select the protocol &lt;different&gt; and insert the text \"%orderDetailUrlConstant%\" in the URL field (Including the braces)"
 msgstr "Lze použít při vytváření odkazu takto: myší označíte text, ze kterého chcete vytvořit odkaz, a klepnete na tlačítko Odkaz (vpravo nahoře, ikonka propojených sponek). Ve vyskakovacím menu vyberete protokol &lt;jiný&gt; a do políčka URL vložíte text \"%orderDetailUrlConstant%\" (včetně složených závorek)."
 
+msgid "Italic"
+msgstr "Kurzíva"
+
 msgid "Item name"
 msgstr "Název položky"
 
 msgid "Items"
 msgstr "Položky"
+
+msgid "Justify"
+msgstr "Zarovnat do bloku"
 
 msgid "Keep .%extension%"
 msgstr "Ponechat .%extension%"
@@ -1326,6 +1407,9 @@ msgstr "Příjmení"
 
 msgid "Last update"
 msgstr "Poslední aktualizace"
+
+msgid "Left"
+msgstr "Vlevo"
 
 msgid "Legal & Compliance"
 msgstr "Právní záležitosti a dodržování předpisů"
@@ -1672,6 +1756,9 @@ msgstr "Žádný hlídací pes nebyl nalezen"
 msgid "No withdrawal request data."
 msgstr "Nejsou dostupná žádná data žádosti o odstoupení."
 
+msgid "None"
+msgstr "Žádné"
+
 msgid "Not assigned to any store"
 msgstr "Žádná prodejna není přiřazena"
 
@@ -1699,6 +1786,9 @@ msgstr "Notifikační lišty"
 msgid "Number of selected products is not limited, however only %limit% will be displayed on frontend."
 msgstr "Počet vybraných produktů není omezen, ale na frontendu jich bude zobrazeno maximálně %limit%."
 
+msgid "Numbered list"
+msgstr "Číslovaný seznam"
+
 msgid "Ok"
 msgstr "Ok"
 
@@ -1710,6 +1800,9 @@ msgstr "Jejda! Nastala chyba."
 
 msgid "Open in a new tab"
 msgstr "Otevřít v novém panelu"
+
+msgid "Open in new window"
+msgstr "Otevírat v novém okně"
 
 msgid "Open product detail"
 msgstr "Otevřít detail produktu"
@@ -1795,6 +1888,9 @@ msgstr "Prodaných objednávek"
 msgid "Origin"
 msgstr "Původ"
 
+msgid "Original"
+msgstr "Původní"
+
 msgid "Overview"
 msgstr "Přehled"
 
@@ -1809,6 +1905,12 @@ msgstr "Zaplaceno"
 
 msgid "Paid amount"
 msgstr "Zaplacená částka"
+
+msgid "Paragraph"
+msgstr "Odstavec"
+
+msgid "Paragraph format"
+msgstr "Formát odstavce"
 
 msgid "Parameter"
 msgstr "Parametr"
@@ -2059,6 +2161,9 @@ msgstr "Načíst znovu"
 msgid "Remove"
 msgstr "Odebrat"
 
+msgid "Remove link"
+msgstr "Odstranit odkaz"
+
 msgid "Remove rule"
 msgstr "Odebrat pravidlo"
 
@@ -2070,6 +2175,9 @@ msgstr "Přejmenovat \"%name%\""
 
 msgid "Replace file"
 msgstr "Nahradit soubor"
+
+msgid "Replace image"
+msgstr "Nahradit obrázek"
 
 msgid "Request a one-time passcode by email"
 msgstr "Požádejte o jednorázový přístupový kód e-mailem"
@@ -2106,6 +2214,9 @@ msgstr "Recenzent"
 
 msgid "Reviews are not enabled on this domain"
 msgstr "Recenze nejsou na této doméně povolené"
+
+msgid "Right"
+msgstr "Vpravo"
 
 msgid "Robots.txt"
 msgstr "Robots.txt"
@@ -2431,11 +2542,20 @@ msgstr "Prodejny"
 msgid "Street"
 msgstr "Ulice"
 
+msgid "Strikethrough"
+msgstr "Přeškrtnuté"
+
 msgid "String contains leading/trailing spaces represented by &middot; sign"
 msgstr "Řetězec obsahuje úvodní/koncové mezery (reprezentované znakem &middot;)"
 
 msgid "Strong"
 msgstr "Silné"
+
+msgid "Style"
+msgstr "Styl"
+
+msgid "Subscript"
+msgstr "Dolní index"
 
 msgid "Successfully uploaded"
 msgstr "Úspěšně nahráno"
@@ -2452,6 +2572,9 @@ msgstr "Superadmin - URL adresy"
 msgid "Superadmins have all permissions including changing system configuration and access to hidden administration sections."
 msgstr "Superadministrátoři mají všechna oprávnění včetně změny systémové konfigurace a přístupu k skrytým sekcím administrace."
 
+msgid "Superscript"
+msgstr "Horní index"
+
 msgid "Switch domain"
 msgstr "Přepnout doménu"
 
@@ -2466,6 +2589,9 @@ msgstr "Systémové nástroje"
 
 msgid "Tab content could not be loaded."
 msgstr "Obsah záložky se nepodařilo načíst."
+
+msgid "Table"
+msgstr "Tabulka"
 
 msgid "Table of Contents"
 msgstr "Obsah"
@@ -2493,6 +2619,9 @@ msgstr "Aktuální seznam URL adres lze nalézt v repozitáři projektu v soubor
 
 msgid "The days are used to display proper stores opening hours, to calculate order withdrawal deadline, and to calculate the expected delivery date of transports."
 msgstr "Dny se používají k zobrazení správné otevírací doby prodejen, k výpočtu lhůty pro odstoupení od smlouvy u objednávky a k výpočtu předpokládaného data doručení doprav."
+
+msgid "The image was uploaded to Media but could not be loaded. Choose it from Media in a moment."
+msgstr "Obrázek se nahrál do Médií, ale nepodařilo se ho načíst. Za chvíli ho vyberte z Médií."
 
 msgid "The name must not contain a backslash."
 msgstr "Název nesmí obsahovat zpětné lomítko."
@@ -2668,6 +2797,9 @@ msgstr "Obrat v"
 msgid "Type"
 msgstr "Typ"
 
+msgid "URL"
+msgstr "URL"
+
 msgid "URL addresses"
 msgstr "URL adresy"
 
@@ -2682,6 +2814,9 @@ msgstr "Po uložení bude url smazána"
 
 msgid "Uh-oh, uh-oh. And specially <strong>\"%status_code% %status_text%\"</strong>, as if it was on purpose!"
 msgstr "To je nemilé, to je nemilé. A zrovna <strong>\"%status_code% %status_text%\"</strong>, to je jak naschvál!"
+
+msgid "Underline"
+msgstr "Podtržené"
 
 msgid "Undo delete"
 msgstr "Zrušit smazání"
@@ -2721,6 +2856,9 @@ msgstr "Seznam nepoužívaných hezkých URL"
 
 msgid "Unused friendly URLs"
 msgstr "Nepoužívané hezké URL"
+
+msgid "Upload"
+msgstr "Nahrát"
 
 msgid "Upload files"
 msgstr "Nahrát soubory"
@@ -2851,6 +2989,9 @@ msgstr "Při změně výchozí měny nedochází k žádnému přepočtu cen"
 msgid "While creating a new pricing group, please be patient. The application needs to recalculate price for every product on e-shop. Products without recalculated price will not be displayed on e-shop. For instance, it takes about an hour to recalculate 2000 products."
 msgstr "Mějte na paměti, že při vytváření cenové skupiny je nutné, aby aplikace přepočítala nové ceny pro všechny produkty. Produkty bez přepočtené ceny nebudou na e-shopu zobrazeny. Pro 2000 položek přepočet trvá asi hodinu."
 
+msgid "Width"
+msgstr "Šířka"
+
 msgid "Withdrawal"
 msgstr "Odstoupení"
 
@@ -2905,11 +3046,20 @@ msgstr "článků"
 msgid "at"
 msgstr "v"
 
+msgid "attribute \"%name%\" on %element%"
+msgstr "atribut \"%name%\" u %element%"
+
 msgid "blog articles"
 msgstr "článků blogu"
 
 msgid "brands"
 msgstr "značek"
+
+msgid "class \"%name%\" on %element%"
+msgstr "třída \"%name%\" u %element%"
+
+msgid "comment"
+msgstr "komentář"
 
 msgid "complaint statuses"
 msgstr "stavy reklamací"
@@ -2962,6 +3112,9 @@ msgstr "poptávky"
 msgid "or"
 msgstr "nebo"
 
+msgid "or enter a URL"
+msgstr "nebo zadejte URL"
+
 msgid "order statuses"
 msgstr "stavů objednávek"
 
@@ -2986,8 +3139,14 @@ msgstr "SEO kombinace kategorií"
 msgid "records"
 msgstr "záznamů"
 
+msgid "style \"%name%\" on %element%"
+msgstr "styl \"%name%\" u %element%"
+
 msgid "subscribers"
 msgstr "odběratelé newsletteru"
+
+msgid "text"
+msgstr "text"
 
 msgid "today"
 msgstr "dnes"
