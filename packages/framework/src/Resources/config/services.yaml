@@ -586,6 +586,8 @@ services:
         arguments:
             $useSimplePermissions: '%shopsys.administration.roles.simple_permissions%'
 
+    Shopsys\FrameworkBundle\Migrations\FaqMigrationListener: ~
+
     Shopsys\FrameworkBundle\Migrations\MigrationFactory:
         arguments:
             $migrationFactory: '@.inner'
