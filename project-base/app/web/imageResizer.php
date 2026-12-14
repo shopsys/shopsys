@@ -33,7 +33,10 @@ if ($CDN_RESIZE_DISABLE === true) {
     exit();
 }
 
-$allowedImageSizes = [16, 24, 32, 48, 64, 96, 128, 256, 384, 480, 768, 1024, 1440, 1920];
+$allowedImageSizes = array_map(
+    'intval',
+    explode(',', $_ENV['IMAGE_RESIZER_ALLOWED_SIZES'] ?? '16,24,32,48,64,96,128,256,384,480,768,1024,1440,1920'),
+);
 sort($allowedImageSizes);
 
 $gravity = 'no';
