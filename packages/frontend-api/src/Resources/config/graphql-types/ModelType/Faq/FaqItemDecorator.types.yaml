@@ -1,0 +1,14 @@
+FaqItemDecorator:
+    type: object
+    decorator: true
+    config:
+        fields:
+            id:
+                type: "Int!"
+                description: "FAQ item identifier"
+            question:
+                type: "String!"
+                description: "Question"
+            answer:
+                type: "String!"
+                description: "Formatted answer"

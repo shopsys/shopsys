@@ -56,6 +56,7 @@
     * [CustomerUserProductReviewEdge](#customeruserproductreviewedge)
     * [CustomerUserRoleGroup](#customeruserrolegroup)
     * [DeliveryAddress](#deliveryaddress)
+    * [FaqItem](#faqitem)
     * [File](#file)
     * [Flag](#flag)
     * [FlagFilterOption](#flagfilteroption)
@@ -780,6 +781,15 @@ Returns customer user role groups the current customer user can assign
 <td>
 
 Returns all customer users assigned to the current customer
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="query.faqitems">faqItems</strong></td>
+<td valign="top">[<a href="#faqitem">FaqItem</a>!]!</td>
+<td>
+
+Visible questions and answers in display order for the current domain
 
 </td>
 </tr>
@@ -5997,6 +6007,48 @@ Delivery address phone number data
 <td>
 
 UUID
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### FaqItem
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitem.answer">answer</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Formatted answer
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitem.id">id</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+FAQ item identifier
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitem.question">question</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Question
 
 </td>
 </tr>

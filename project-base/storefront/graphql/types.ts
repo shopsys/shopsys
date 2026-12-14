@@ -1395,6 +1395,16 @@ export type TypeEditCustomerUserPersonalDataInput = {
   telephone: TypePhoneDataInput;
 };
 
+export type TypeFaqItem = {
+  __typename?: 'FaqItem';
+  /** Formatted answer */
+  answer: Scalars['String']['output'];
+  /** FAQ item identifier */
+  id: Scalars['Int']['output'];
+  /** Question */
+  question: Scalars['String']['output'];
+};
+
 /** Represents a downloadable file */
 export type TypeFile = {
   __typename?: 'File';
@@ -3497,6 +3507,8 @@ export type TypeQuery = {
   customerUserRoleGroups: Array<TypeCustomerUserRoleGroup>;
   /** Returns all customer users assigned to the current customer */
   customerUsers: Array<TypeBaseCustomerUser>;
+  /** Visible questions and answers in display order for the current domain */
+  faqItems: Array<TypeFaqItem>;
   /** Returns a flag by uuid or url slug */
   flag: Maybe<TypeFlag>;
   /** Returns a complete list of the flags */

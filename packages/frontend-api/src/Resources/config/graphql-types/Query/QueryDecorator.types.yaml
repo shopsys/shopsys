@@ -3,6 +3,10 @@ QueryDecorator:
     decorator: true
     config:
         fields:
+            faqItems:
+                type: "[FaqItem!]!"
+                resolve: "@=query('faqItemsQuery')"
+                description: "Visible questions and answers in display order for the current domain"
             brandSearch:
                 type: "[Brand!]!"
                 resolve: "@=query('brandSearchQuery', args)"
