@@ -84,9 +84,10 @@ context('Smoke tests', () => {
                     t(
                         'If the answer is not listed, contact customer care with your order number so the team can help without unnecessary delay.',
                     ).then((answer) => {
-                        cy.contains('h2', question)
+                        cy.contains('summary', question)
                             .should('be.visible')
-                            .closest('section')
+                            .click()
+                            .closest('details')
                             .contains(answer)
                             .should('be.visible');
                     });
