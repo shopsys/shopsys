@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\PriceList;
 
 use Doctrine\ORM\EntityManagerInterface;
-use League\Flysystem\MountManager;
 use Shopsys\FrameworkBundle\Component\Csv\CsvHelper;
 use Shopsys\FrameworkBundle\Component\FileUpload\FileUpload;
 use Shopsys\FrameworkBundle\Component\Money\Money;
@@ -34,7 +33,6 @@ class PriceListFacade
         protected readonly PriceListProductPriceDataFactory $priceListProductPriceDataFactory,
         protected readonly ProductFacade $productFacade,
         protected readonly ImportPriceListResultFactory $importPriceListResultFactory,
-        protected readonly MountManager $mountManager,
     ) {
     }
 
@@ -149,7 +147,7 @@ class PriceListFacade
         $csvEncoder = new CsvEncoder();
 
         try {
-            $fileContent = $this->getFileContent($uploadedFileData);
+            $fileContent = $this->fileUpload->getTemporaryFileContent(array_first($uploadedFileData->uploadedFiles));
         } catch (Throwable) {
             $importResult->addError(1, t('Cannot read file.'));
 
@@ -320,12 +318,5 @@ class PriceListFacade
         );
 
         $importResult->increaseSuccessfulCount();
-    }
-
-    protected function getFileContent(UploadedFileData $uploadedFileData): string
-    {
-        $path = $this->fileUpload->getTemporaryFilepathForMountManager(array_first($uploadedFileData->uploadedFiles));
-
-        return $this->mountManager->read('main://' . $path);
     }
 }
