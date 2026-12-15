@@ -29,7 +29,7 @@ Phing targets and execution commands remain in `.agents/skills/shopsys-commands/
 
 ## Administration and suite composition
 
-- Framework/admin JS tests live alongside code in `packages/framework/assets/js/` and run through that package's Jest script. Application JS tests live in `project-base/app/assets/` and use its script. `packages/administration/assets/package.json` currently has a placeholder test script, not a working test suite; inspect the owner before choosing a command.
+- Framework JS tests live alongside code in `packages/framework/assets/js/`, administration JS tests in `packages/administration/assets/src/`, and each runs through its package's Jest script. Application JS tests live in `project-base/app/assets/` and use its script.
 - `phing tests` includes PHPUnit unit/functional/smoke and the Jest unit targets. It does not include the dedicated performance target.
 
 Use `.agents/skills/shopsys-commands/SKILL.md` for commands and Docker context.

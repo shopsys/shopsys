@@ -6,6 +6,7 @@ namespace Shopsys\FrameworkBundle\DependencyInjection;
 
 use Override;
 use Shopsys\FrameworkBundle\Component\Breadcrumb\BreadcrumbGeneratorInterface;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Component\Context\AdminContext;
 use Shopsys\FrameworkBundle\Component\EntityLog\ChangeSet\DataTypeResolver\DataTypeResolverInterface;
 use Shopsys\FrameworkBundle\Component\EntityLog\ChangeSet\Formatter\DataTypeFormatterInterface;
@@ -107,6 +108,7 @@ class ShopsysFrameworkExtension extends Extension implements PrependExtensionInt
         $this->setPostDeployTasksConfig($config['post_deploy']['tasks'], $container);
         $this->setProductReviewEnabledChecker($config['product']['reviews']['enabled_domain_ids'], $container);
         $this->setMediaConfig($config['media']['allowed_mime_types'], $config['media']['max_upload_size'], $container);
+        $this->setWysiwygConfig($config['wysiwyg'], $container);
     }
 
     protected function configureVarDumperTwigExtension(ContainerBuilder $container): void
@@ -233,5 +235,16 @@ class ShopsysFrameworkExtension extends Extension implements PrependExtensionInt
 
         $container->getDefinition(PostDeployTaskConfig::class)
             ->setArgument('$descriptors', $descriptorDefinitions);
+    }
+
+    /**
+     * @param array{modes: array<string, array{toolbar: string[], styles: array<int, array{name: string, title: string, element: string, class_name: string}>}>, image_widths: int[], image_default_width: int} $wysiwygConfig
+     */
+    protected function setWysiwygConfig(array $wysiwygConfig, ContainerBuilder $container): void
+    {
+        $container->getDefinition(WysiwygType::class)
+            ->setArgument('$modes', $wysiwygConfig['modes'])
+            ->setArgument('$imageWidths', $wysiwygConfig['image_widths'])
+            ->setArgument('$imageDefaultWidth', $wysiwygConfig['image_default_width']);
     }
 }

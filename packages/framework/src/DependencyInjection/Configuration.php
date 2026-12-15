@@ -15,6 +15,10 @@ class Configuration implements ConfigurationInterface
 {
     protected const string POST_DEPLOY_TASK_NAME_PATTERN = '/^[a-z][a-z0-9_]*$/';
 
+    protected const array WYSIWYG_REQUIRED_MODES = ['default', 'simple'];
+
+    protected const array WYSIWYG_STYLE_ELEMENTS = ['image', 'paragraph', 'heading', 'bulletList', 'orderedList', 'table', 'text'];
+
     #[Override]
     public function getConfigTreeBuilder(): TreeBuilder
     {
@@ -26,6 +30,7 @@ class Configuration implements ConfigurationInterface
         $this->addAdminContextSection($rootNode);
         $this->addPostDeploySection($rootNode);
         $this->addMediaSection($rootNode);
+        $this->addWysiwygSection($rootNode);
 
         return $treeBuilder;
     }
@@ -155,6 +160,56 @@ class Configuration implements ConfigurationInterface
                         ->scalarNode('max_upload_size')
                             ->cannotBeEmpty()
                             ->defaultValue('30M')
+                        ->end()
+                    ->end()
+                ->end()
+            ->end();
+    }
+
+    protected function addWysiwygSection(ArrayNodeDefinition $rootNode): void
+    {
+        $rootNode
+            ->children()
+                ->arrayNode('wysiwyg')
+                    ->isRequired()
+                    ->children()
+                        ->arrayNode('modes')
+                            ->isRequired()
+                            ->normalizeKeys(false)
+                            ->useAttributeAsKey('name')
+                            ->arrayPrototype()
+                                ->performNoDeepMerging()
+                                ->children()
+                                    ->arrayNode('toolbar')
+                                        ->isRequired()
+                                        ->scalarPrototype()->end()
+                                    ->end()
+                                    ->arrayNode('styles')
+                                        ->arrayPrototype()
+                                            ->children()
+                                                ->scalarNode('name')->isRequired()->cannotBeEmpty()->end()
+                                                ->scalarNode('title')->isRequired()->cannotBeEmpty()->end()
+                                                ->enumNode('element')
+                                                    ->isRequired()
+                                                    ->values(self::WYSIWYG_STYLE_ELEMENTS)
+                                                ->end()
+                                                ->scalarNode('class_name')->isRequired()->cannotBeEmpty()->end()
+                                            ->end()
+                                        ->end()
+                                    ->end()
+                                ->end()
+                            ->end()
+                            ->validate()
+                                ->ifTrue(static fn (array $modes): bool => count(array_diff(self::WYSIWYG_REQUIRED_MODES, array_keys($modes))) > 0)
+                                ->thenInvalid(sprintf('The modes "%s" are required, framework forms use them.', implode('", "', self::WYSIWYG_REQUIRED_MODES)))
+                            ->end()
+                        ->end()
+                        ->arrayNode('image_widths')
+                            ->isRequired()
+                            ->integerPrototype()->end()
+                        ->end()
+                        ->integerNode('image_default_width')
+                            ->isRequired()
                         ->end()
                     ->end()
                 ->end()

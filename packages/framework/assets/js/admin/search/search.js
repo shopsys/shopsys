@@ -48,7 +48,7 @@ export default class Search {
             }
 
             if (event.key === '/') {
-                const activeElement = document.activeElement;
+                const activeElement = event.originalEvent.composedPath()[0];
                 const tagName = activeElement.tagName;
                 const isInput =
                     tagName === 'INPUT' &&
@@ -60,7 +60,7 @@ export default class Search {
                 if (
                     isGrapesJsOverlayOpen ||
                     activeElement.isContentEditable ||
-                    ((isInput || tagName === 'TEXTAREA' || tagName === 'SELECT') && !document.activeElement.readOnly)
+                    ((isInput || tagName === 'TEXTAREA' || tagName === 'SELECT') && !activeElement.readOnly)
                 ) {
                     return;
                 }

@@ -45,7 +45,8 @@ final class MediaControllerTest extends ApplicationTestCase
         $urls = $this->getManagerUrls();
 
         self::getCurrentClient()->xmlHttpRequest('POST', $urls['upload'], ['path' => $this->directory], ['file' => $this->createUploadedFile('Letní akce.txt')]);
-        $this->assertResponseStatusCodeSame(204);
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertStringEndsWith('/wysiwyg/' . $this->directory . '/Letn%C3%AD%20akce.txt', self::getCurrentClient()->getResponseData()['url']);
 
         self::getCurrentClient()->xmlHttpRequest('GET', $urls['items'], ['path' => $this->directory]);
 

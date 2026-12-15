@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\NotificationBar;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FormTypesBundle\YesNoType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Form\ColorPickerType;
 use Shopsys\FrameworkBundle\Form\DateTimeType;
 use Shopsys\FrameworkBundle\Form\DomainType;
@@ -50,7 +50,8 @@ final class NotificationBarFormType extends AbstractType
                 'label' => 'Domain',
                 'attr' => $domainIdAttributes,
             ])
-            ->add('text', CKEditorType::class, [
+            ->add('text', WysiwygType::class, [
+                'mode' => 'simple',
                 'required' => false,
                 'label' => 'Content',
                 'constraints' => [

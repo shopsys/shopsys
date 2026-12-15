@@ -27,7 +27,3 @@ services:
     App\Form\Admin\SliderItemFormTypeExtension:
         tags:
             - { name: form.type_extension, extended_type: Shopsys\FrameworkBundle\Form\Admin\Slider\SliderItemFormType }
-
-    App\Form\Type\CKEditorTypeExtension:
-        tags:
-            - { name: form.type_extension, extended_type: FOS\CKEditorBundle\Form\Type\CKEditorType }

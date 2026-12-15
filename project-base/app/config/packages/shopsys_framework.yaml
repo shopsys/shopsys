@@ -22,3 +22,14 @@ shopsys_framework:
     product:
         reviews:
             enabled_domain_ids: [1, 2]
+    wysiwyg:
+        image_default_width: 768
+        image_widths: [256, 480, 768, 1024]
+        modes:
+            default:
+                toolbar: [bold, italic, underline, strike, '|', subscript, superscript, '|', heading, style, '|', bulletList, orderedList, '|', alignLeft, alignCenter, alignRight, alignJustify, '|', link, image, '|', insertTable, addRow, deleteRow, addColumn, deleteColumn, deleteTable, '|', clearFormatting, '|', source]
+                styles:
+                    - { name: imageBorder, title: 'Border', element: image, class_name: image-border }
+                    - { name: imageShadow, title: 'Shadow', element: image, class_name: image-shadow }
+            simple:
+                toolbar: [bold, italic, '|', link, '|', source]

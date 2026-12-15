@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\CategorySeo;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FormTypesBundle\YesNoType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlRouteNameEnum;
 use Shopsys\FrameworkBundle\Form\Admin\Seo\SeoGroupType;
 use Shopsys\FrameworkBundle\Form\GroupType;
@@ -49,7 +49,7 @@ final class ReadyCategorySeoCombinationFormType extends AbstractType
                 'label' => 'Short description of category',
                 'required' => false,
             ])
-            ->add('description', CKEditorType::class, [
+            ->add('description', WysiwygType::class, [
                 'label' => 'Category description',
                 'required' => false,
             ])

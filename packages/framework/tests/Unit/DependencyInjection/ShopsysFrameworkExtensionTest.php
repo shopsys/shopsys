@@ -78,7 +78,7 @@ class ShopsysFrameworkExtensionTest extends TestCase
 
         $processedConfig = (new Processor())->processConfiguration(
             new Configuration(),
-            $container->getExtensionConfig('shopsys_framework'),
+            [ConfigurationTest::getMinimalWysiwygConfig(), ...$container->getExtensionConfig('shopsys_framework')],
         );
 
         $extension->setPostDeployTasksConfig($processedConfig['post_deploy']['tasks'], $container);

@@ -74,6 +74,10 @@ class ShopsysAdministrationExtension extends Extension implements PrependExtensi
                         'allow_safe_elements' => true,
                         'allow_relative_links' => true,
                         'allow_relative_medias' => true,
+                        'allow_attributes' => [
+                            'class' => '*',
+                            'style' => '*',
+                        ],
                     ],
                 ],
             ],

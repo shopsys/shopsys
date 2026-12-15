@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\CustomerCommunication;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Form\GroupType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -26,19 +26,23 @@ final class CustomerUserCommunicationFormType extends AbstractType
         ]);
 
         $builderSettingsGroup
-            ->add(self::ORDER_SENT_CONTENT_FIELD_NAME, CKEditorType::class, [
+            ->add(self::ORDER_SENT_CONTENT_FIELD_NAME, WysiwygType::class, [
+                'mode' => 'simple',
                 'label' => 'Order sent page content',
                 'required' => false,
             ])
-            ->add(self::PAYMENT_SUCCESSFUL_CONTENT_FIELD_NAME, CKEditorType::class, [
+            ->add(self::PAYMENT_SUCCESSFUL_CONTENT_FIELD_NAME, WysiwygType::class, [
+                'mode' => 'simple',
                 'label' => 'Payment successful page content',
                 'required' => false,
             ])
-            ->add(self::PAYMENT_IN_PROCESS_CONTENT_FIELD_NAME, CKEditorType::class, [
+            ->add(self::PAYMENT_IN_PROCESS_CONTENT_FIELD_NAME, WysiwygType::class, [
+                'mode' => 'simple',
                 'label' => 'Payment in process page content',
                 'required' => false,
             ])
-            ->add(self::PAYMENT_FAILED_CONTENT_FIELD_NAME, CKEditorType::class, [
+            ->add(self::PAYMENT_FAILED_CONTENT_FIELD_NAME, WysiwygType::class, [
+                'mode' => 'simple',
                 'label' => 'Payment failed page content',
                 'required' => false,
             ]);

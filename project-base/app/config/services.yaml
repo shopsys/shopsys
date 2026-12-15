@@ -129,9 +129,6 @@ services:
 
     Endroid\QrCode\Writer\PngWriter: ~
 
-    FOS\CKEditorBundle\Config\CKEditorConfigurationInterface:
-        alias: fos_ck_editor.configuration
-
     League\Flysystem\FilesystemOperator:
         alias: main_filesystem
 

@@ -82,11 +82,11 @@ class MediaController extends AdminBaseController
             return new JsonResponse(['message' => t('No file was uploaded.')], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        return $this->executeMediaOperation(fn () => $this->mediaFacade->upload(
+        return $this->executeMediaOperation(fn () => ['url' => $this->mediaUrlProvider->getUrl($this->mediaFacade->upload(
             $request->request->getString('path'),
             $uploadedFile,
             $this->getConflictResolution($request),
-        ));
+        ))]);
     }
 
     #[Route(path: '/media/create-directory', name: 'admin_media_create_directory', methods: ['post'], condition: 'request.isXmlHttpRequest()')]

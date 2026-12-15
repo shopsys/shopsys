@@ -529,6 +529,9 @@ msgstr "Blogová kategória <strong><a href=\"{{ url }}\">{{ name }}</a></strong
 msgid "Blog category <strong>{{ name }}</strong> has been removed"
 msgstr "Blogová kategória <strong>{{ name }}</strong> bola odstránená"
 
+msgid "Border"
+msgstr "Rámik"
+
 msgid "Brand"
 msgstr "Značka"
 
@@ -3339,6 +3342,9 @@ msgstr "Nastavenia"
 
 msgid "Settings modified."
 msgstr "Nastavenia upravené."
+
+msgid "Shadow"
+msgstr "Tieň"
 
 msgid "Shipping <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr "Doprava <strong><a href=\"{{ url }}\">{{ name }}</a></strong> vytvorená"

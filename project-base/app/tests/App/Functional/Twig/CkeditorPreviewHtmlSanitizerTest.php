@@ -32,4 +32,11 @@ final class CkeditorPreviewHtmlSanitizerTest extends FunctionalTestCase
 
         $this->assertSame('<div><p>broken</p></div>', $sanitizedContent);
     }
+
+    public function testSanitizerKeepsClassesAndInlineStyles(): void
+    {
+        $html = '<p class="lead" style="text-align: center;">Hello<img class="image-border" src="/content/wysiwyg/test-image.jpg" style="float: left;" /></p>';
+
+        $this->assertSame($html, $this->ckeditorPreviewHtmlSanitizer->sanitize($html));
+    }
 }
