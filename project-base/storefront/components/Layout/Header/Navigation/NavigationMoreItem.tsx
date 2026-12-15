@@ -1,4 +1,5 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import type { KeyboardEventHandler, Ref } from 'react';
 import { useRef } from 'react';
 import { twJoin } from 'tailwind-merge';
@@ -63,9 +64,10 @@ export const NavigationMoreItem: FC<NavigationMoreItemProps> = ({
                 aria-expanded={isOpened}
                 className={twMergeCustom(
                     'relative m-0 flex cursor-pointer items-center whitespace-nowrap rounded-sm border-0 bg-transparent p-5 font-secondary font-semibold text-sm vl:text-base group-first-of-type:pl-0 group-last-of-type:pr-0',
-                    'text-header-foreground',
-                    'hover:text-header-hovered group-hover:text-header-hovered',
-                    'active:text-header-hovered',
+                    getLinkClassName({ variant: 'navigation' }),
+                    'text-header-foreground hover:text-header-hovered active:text-header-hovered group-hover:text-header-hovered',
+                    // The main menu signals hover by color only, without an underline.
+                    'hover:no-underline group-hover:no-underline',
                     itemClassName,
                 )}
                 type="button"
