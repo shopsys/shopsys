@@ -1,15 +1,14 @@
-import { IS_FOOTER_NEWSLETTER_ENABLED } from 'config/constants';
+import { Webline } from 'components/Layout/Webline/Webline';
 import { Theme } from 'config/theme';
 import { FooterArticle } from 'types/footerArticle';
-import { FooterContainer } from './FooterContainer';
+import { FooterCarriers } from './FooterCarriers';
 import { FooterCopyright } from './FooterCopyright';
-import { FooterExtras } from './FooterExtras';
-import { FooterHelp } from './FooterHelp';
+import { FooterLayout } from './FooterLayout';
 import { FooterMenu } from './FooterMenu';
-import { FooterNewsletter } from './FooterNewsletter';
-import { FOOTER_GRID_CLASS_NAME } from './footerUtils';
+import { FooterSocialLinks } from './FooterSocialLinks';
+import { FooterNewsletterForm } from './NewsletterForm/FooterNewsletterForm';
 
-export type FooterProps = (
+type FooterProps = (
     | {
           simpleFooter: true;
           footerArticles?: never;
@@ -19,34 +18,28 @@ export type FooterProps = (
           footerArticles?: FooterArticle[];
       }
 ) & {
-    // the styleguide previews the footer in both themes; the site uses the configured one
+    // the styleguide shows both themes, like with the logo of the header; the site uses the configured one
     theme?: Theme;
 };
 
 export const Footer: FC<FooterProps> = ({ simpleFooter, footerArticles, theme }) => {
     if (simpleFooter) {
         return (
-            <FooterContainer paddingClassName="">
-                <FooterCopyright theme={theme} />
-            </FooterContainer>
+            <div className="border-footer-border-top border-t">
+                <Webline>
+                    <FooterCopyright theme={theme} />
+                </Webline>
+            </div>
         );
     }
 
     return (
-        <>
-            {IS_FOOTER_NEWSLETTER_ENABLED && <FooterNewsletter />}
-
-            <FooterContainer paddingClassName="pt-10 lg:pt-12">
-                <div className={FOOTER_GRID_CLASS_NAME}>
-                    <FooterHelp />
-
-                    {!!footerArticles?.length && <FooterMenu footerArticles={footerArticles} />}
-                </div>
-
-                <FooterExtras />
-
-                <FooterCopyright className="border-footer-border border-t" theme={theme} />
-            </FooterContainer>
-        </>
+        <FooterLayout
+            carriers={<FooterCarriers />}
+            menu={!!footerArticles?.length && <FooterMenu footerArticles={footerArticles} />}
+            newsletterForm={<FooterNewsletterForm />}
+            socialLinks={<FooterSocialLinks />}
+            theme={theme}
+        />
     );
 };

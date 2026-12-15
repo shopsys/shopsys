@@ -1,10 +1,5 @@
-import { Link } from 'components/Basic/Link/Link';
 import { validateEmail } from 'components/Forms/validationRules';
-import { FOOTER_LINK_COLOR_CLASS_NAME } from 'components/Layout/Footer/footerUtils';
-import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
-import Trans from 'next-translate/Trans';
 import { UseFormReturn } from 'react-hook-form';
-import { twJoin } from 'tailwind-merge';
 import { NewsletterFormType } from 'types/form';
 import { FormMeta } from 'types/formMeta';
 import { createFields } from 'utils/forms/createFields';
@@ -38,29 +33,4 @@ export const useNewsletterFormMeta = (): FormMeta<NewsletterFormType, { error: s
             email: t('Your email'),
         }),
     };
-};
-
-export const useNewsletterSubscriptionAgreement = () => {
-    const [{ data: settingsData }] = useSettingsQuery();
-    const privacyPolicyArticleUrl = settingsData?.settings?.privacyPolicyArticleUrl;
-
-    return (
-        <Trans
-            defaultTrans="You agree to receive our newsletter and can unsubscribe at any time. See our <lnk1>privacy policy</lnk1>."
-            i18nKey="NewsletterSubscriptionAgreement"
-            components={{
-                lnk1: privacyPolicyArticleUrl ? (
-                    // the link does not break, so a longer translation wraps before it instead of splitting it in two lines
-                    <Link
-                        className={twJoin('whitespace-nowrap', FOOTER_LINK_COLOR_CLASS_NAME)}
-                        href={privacyPolicyArticleUrl}
-                        target="_blank"
-                        tone="subtle"
-                    />
-                ) : (
-                    <span />
-                ),
-            }}
-        />
-    );
 };
