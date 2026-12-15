@@ -83,6 +83,12 @@ class FilterListTest extends TransactionFunctionalTestCase
             ['from' => '28.05.2026', 'to' => '30.05.2026'],
             static fn (string $day): bool => $day >= '2026-05-28' && $day <= '2026-05-30',
         ];
+
+        yield 'is between the day and the same day' => [
+            'between',
+            ['from' => '05.06.2026', 'to' => '05.06.2026'],
+            static fn (string $day): bool => $day === '2026-06-05',
+        ];
     }
 
     /**
@@ -251,6 +257,8 @@ class FilterListTest extends TransactionFunctionalTestCase
         yield 'a text that is no day' => ['createdAt', 'equals', 'yesterday'];
 
         yield 'a range of days missing one of its bounds' => ['createdAt', 'between', ['from' => '28.05.2026', 'to' => '']];
+
+        yield 'a range of days from a later day to an earlier one' => ['createdAt', 'between', ['from' => '31.12.2026', 'to' => '01.01.2020']];
 
         yield 'an operation the filter does not offer' => ['createdAt', 'contains', '05.06.2026'];
 

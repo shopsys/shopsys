@@ -6,6 +6,7 @@ namespace Tests\AdministrationBundle\Unit\Component\Datagrid\Filter\Form;
 
 use DateTimeZone;
 use Override;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Shopsys\AdministrationBundle\Component\Datagrid\Expression\ExpressionOperatorEnum;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\BooleanFilter;
@@ -18,6 +19,7 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Filter\Form\FilterRangeType;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\NumericFilter;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\TextFilter;
 use Shopsys\FrameworkBundle\Component\Grid\DataSourceInterface;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -207,6 +209,69 @@ final class DatagridFilterFormTypeTest extends TestCase
         $this->assertFalse($halfFilledForm->isValid());
         $this->assertSame(['Fill in both bounds of the range.'], $this->getMessages($this->getRule($halfFilledForm)->get('value')));
         $this->assertTrue($emptyForm->isValid(), (string)$emptyForm->getErrors(true));
+    }
+
+    /**
+     * @return iterable<string, array{array{from: string, to: string}, bool}>
+     */
+    public static function boundsOrderProvider(): iterable
+    {
+        yield 'the bounds in order' => [['from' => '10', 'to' => '20'], true];
+
+        yield 'equal bounds, a range of one value' => [['from' => '10', 'to' => '10'], true];
+
+        yield 'the bounds swapped' => [['from' => '20', 'to' => '10'], false];
+
+        yield 'the bounds in order as numbers, though not as texts' => [['from' => '9', 'to' => '10'], true];
+    }
+
+    /**
+     * A range from a greater bound to a smaller one would match nothing, so it is an error of the range, shown at its rule.
+     *
+     * @param array{from: string, to: string} $bounds
+     */
+    #[DataProvider('boundsOrderProvider')]
+    public function testBoundsOfRangeHaveToBeInOrder(array $bounds, bool $isValid): void
+    {
+        $form = $this->createForm();
+        $form->submit([
+            'groups' => [
+                ['rules' => [['filter' => 'price', 'operator' => 'between', 'value' => $bounds]]],
+            ],
+        ]);
+
+        $this->assertSame($isValid, $form->isValid(), (string)$form->getErrors(true));
+        $this->assertSame(
+            $isValid ? [] : ['The From bound of the range must not be greater than the To bound.'],
+            $this->getMessages($this->getRule($form)->get('value')),
+        );
+    }
+
+    public function testRangeOfDaysFromLaterDayToEarlierOneIsAnError(): void
+    {
+        $range = $this->formFactory->create(FilterRangeType::class, null, [
+            'entry_type' => DateType::class,
+            'entry_options' => ['widget' => 'single_text', 'input' => 'datetime_immutable'],
+        ]);
+
+        $range->submit(['from' => '2026-12-31', 'to' => '2020-01-01']);
+
+        $this->assertFalse($range->isValid());
+        $this->assertSame(['The From bound of the range must not be greater than the To bound.'], $this->getMessages($range));
+    }
+
+    /**
+     * The order of texts is known to the database alone (by its collation), so their range is never refused.
+     */
+    public function testRangeOfTextsIsNotCheckedForOrder(): void
+    {
+        $range = $this->formFactory->create(FilterRangeType::class, null, [
+            'entry_type' => TextType::class,
+        ]);
+
+        $range->submit(['from' => 'b', 'to' => 'a']);
+
+        $this->assertTrue($range->isValid(), (string)$range->getErrors(true));
     }
 
     public function testBoundsOfRangeKeepTheOptionsOfTheValue(): void

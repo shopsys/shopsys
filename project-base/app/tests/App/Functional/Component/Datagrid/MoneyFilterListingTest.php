@@ -9,6 +9,7 @@ use App\Model\Order\Order;
 use Closure;
 use Override;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\DatasourceRequest;
+use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\OrmAdapter;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\OrmAdapterFactory;
 use Shopsys\AdministrationBundle\Component\Datagrid\Expression\ExpressionOperatorEnum;
 use Shopsys\AdministrationBundle\Component\Datagrid\Field\FieldDescriptor;
@@ -19,6 +20,8 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Filter\Form\FilterFormFactor
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\GuessedFilter;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\MoneyFilter;
 use Shopsys\FrameworkBundle\Component\Money\Money;
+use Symfony\Component\Form\FormError;
+use Symfony\Component\Form\FormInterface;
 use Tests\App\Test\TransactionFunctionalTestCase;
 
 /**
@@ -70,6 +73,27 @@ class MoneyFilterListingTest extends TransactionFunctionalTestCase
         );
     }
 
+    public function testRangeOfAmountsFromGreaterBoundToSmallerOneIsInvalid(): void
+    {
+        $form = $this->createFilterForm(
+            $this->resolveFilters($this->ormAdapterFactory->create(Order::class)),
+            ExpressionOperatorEnum::BETWEEN,
+            [
+                'from' => '10000',
+                'to' => '100,5',
+            ],
+        );
+
+        $this->assertFalse($form->isValid());
+        $this->assertSame(
+            ['The From bound of the range must not be greater than the To bound.'],
+            array_map(
+                static fn (FormError $error): string => $error->getMessage(),
+                iterator_to_array($form->get('groups')->get('0')->get('rules')->get('0')->get('value')->getErrors()),
+            ),
+        );
+    }
+
     public function testAmountListsTheOrdersOfTheSameTotalPrice(): void
     {
         $totalPrice = $this->getReference(OrderDataFixture::ORDER_PREFIX . '1', Order::class)->getTotalPriceWithVat();
@@ -90,22 +114,40 @@ class MoneyFilterListingTest extends TransactionFunctionalTestCase
     private function listIdsOfOrdersFilteredBy(string $operator, string|array $value): array
     {
         $adapter = $this->ormAdapterFactory->create(Order::class);
-        $field = new FieldDescriptor(self::FIELD_NAME, ['filterable' => true]);
-        $filters = $this->filterSetResolver->resolve($adapter, new FilterCollection()->add(new GuessedFilter($field)));
-        $this->assertInstanceOf(MoneyFilter::class, $filters->get(self::FIELD_NAME));
-
-        $form = $this->filterFormFactory->createForm($filters, 'Order_filter', [
-            'groups' => [['rules' => [['filter' => self::FIELD_NAME, 'operator' => $operator, 'value' => $value]]]],
-        ]);
+        $filters = $this->resolveFilters($adapter);
+        $form = $this->createFilterForm($filters, $operator, $value);
         $this->assertTrue($form->isValid(), (string)$form->getErrors(true));
 
-        $rows = $adapter->getDatasource(new DatasourceRequest('id', [$field], new FilterPanel($form, $filters)->createCondition()))
+        $rows = $adapter->getDatasource(new DatasourceRequest('id', [$this->createField()], new FilterPanel($form, $filters)->createCondition()))
             ->getPaginatedRows()
             ->getResults();
         $orderIds = array_map(static fn (array $row): int => (int)$row['id'], $rows);
         sort($orderIds);
 
         return $orderIds;
+    }
+
+    private function createField(): FieldDescriptor
+    {
+        return new FieldDescriptor(self::FIELD_NAME, ['filterable' => true]);
+    }
+
+    private function resolveFilters(OrmAdapter $adapter): FilterCollection
+    {
+        $filters = $this->filterSetResolver->resolve($adapter, new FilterCollection()->add(new GuessedFilter($this->createField())));
+        $this->assertInstanceOf(MoneyFilter::class, $filters->get(self::FIELD_NAME));
+
+        return $filters;
+    }
+
+    /**
+     * @param string|array<string, string> $value The text typed by the administrator, a pair of bounds for a range
+     */
+    private function createFilterForm(FilterCollection $filters, string $operator, string|array $value): FormInterface
+    {
+        return $this->filterFormFactory->createForm($filters, 'Order_filter', [
+            'groups' => [['rules' => [['filter' => self::FIELD_NAME, 'operator' => $operator, 'value' => $value]]]],
+        ]);
     }
 
     /**
