@@ -190,7 +190,8 @@ class IndexFacade
 
         $this->createIndexWhenNeeded($indexDefinition, $output);
         $this->indexRepository->reindex($existingIndexName, $indexDefinition->getVersionedIndexName());
-        $this->createAlias($indexDefinition, $output);
+        $output->writeln(sprintf('Moving alias to index "%s" on domain "%s"', $indexName, $domainId));
+        $this->indexRepository->moveAlias($existingIndexName, $indexDefinition);
         $this->indexRepository->deleteIndex($existingIndexName);
     }
 
