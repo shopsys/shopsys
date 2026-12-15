@@ -6,7 +6,9 @@ namespace Tests\FrontendApiBundle\Functional\Advert;
 
 use App\DataFixtures\Demo\AdvertDataFixture;
 use App\DataFixtures\Demo\CategoryDataFixture;
+use App\DataFixtures\Demo\FlagDataFixture;
 use App\Model\Category\Category;
+use App\Model\Product\Flag\Flag;
 use League\Flysystem\MountManager;
 use Override;
 use Ramsey\Uuid\Uuid;
@@ -211,7 +213,11 @@ final class GetAdvertsTest extends GraphQlTestCase
                         t('Demo advert', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
                     ),
                 ],
-                'link' => 'https://www.shopsys.cz/',
+                'link' => $this->getLocalizedPathOnFirstDomainByRouteName(
+                    FriendlyUrlRouteNameEnum::FRONT_FLAG_DETAIL,
+                    ['id' => $this->getReference(FlagDataFixture::FLAG_PRODUCT_ACTION, Flag::class)->getId()],
+                    DomainRouter::SLUG,
+                ),
             ],
             [
                 'name' => t('Demo category advert', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
