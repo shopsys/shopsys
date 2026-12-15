@@ -81,11 +81,7 @@ export const MyReviewsContent: FC<MyReviewsContentProps> = ({ paginationScrollTa
         return () => window.cancelAnimationFrame(animationFrameId);
     }, [areMyReviewsFetching, isDesktop, myReviews]);
 
-    if (areMyReviewsFetching || myReviews === undefined) {
-        return <SkeletonModuleCustomerComplaints />;
-    }
-
-    if (myReviews.length === 0) {
+    if (!areMyReviewsFetching && myReviews?.length === 0) {
         return (
             <CustomerEmptyContent
                 description={t('You can write a review from a product detail or from your order detail.')}
@@ -96,17 +92,23 @@ export const MyReviewsContent: FC<MyReviewsContentProps> = ({ paginationScrollTa
 
     return (
         <div className="flex scroll-mt-5 flex-col gap-5" ref={paginationScrollTargetRef}>
-            <ul className="m-0 flex list-none flex-col p-0">
-                {myReviews.map((productReview) => (
-                    <MyReviewItem key={productReview.uuid} productReview={productReview} />
-                ))}
-            </ul>
+            {areMyReviewsFetching || myReviews === undefined ? (
+                <SkeletonModuleCustomerComplaints />
+            ) : (
+                <ul className="m-0 flex list-none flex-col p-0">
+                    {myReviews.map((productReview) => (
+                        <MyReviewItem key={productReview.uuid} productReview={productReview} />
+                    ))}
+                </ul>
+            )}
 
-            <Pagination
-                hasNextPage={myReviewsData?.currentCustomerUserProductReviews.pageInfo.hasNextPage}
-                pageSize={DEFAULT_ORDERS_SIZE}
-                totalCount={myReviewsData?.currentCustomerUserProductReviews.totalCount ?? 0}
-            />
+            {myReviewsData !== undefined && (
+                <Pagination
+                    hasNextPage={myReviewsData.currentCustomerUserProductReviews.pageInfo.hasNextPage}
+                    pageSize={DEFAULT_ORDERS_SIZE}
+                    totalCount={myReviewsData.currentCustomerUserProductReviews.totalCount}
+                />
+            )}
         </div>
     );
 };

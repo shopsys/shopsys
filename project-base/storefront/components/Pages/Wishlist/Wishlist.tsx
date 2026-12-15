@@ -74,9 +74,9 @@ export const Wishlist: FC = () => {
     return (
         <VerticalStack gap="md">
             <Webline>
-                {isProductListFetching && <SkeletonModuleWishlist />}
+                {isProductListFetching && totalCount === 0 && <SkeletonModuleWishlist />}
 
-                {totalCount > 0 && !isProductListFetching && (
+                {totalCount > 0 && (
                     <div className="scroll-mt-fixed-header" ref={paginationScrollTargetRef}>
                         <div className="mb-4 flex flex-col gap-2">
                             <div className="flex items-center justify-between gap-2">
@@ -103,24 +103,24 @@ export const Wishlist: FC = () => {
                             </div>
                         </div>
 
-                        <ProductsList
-                            areProductsFetching={isProductListFetching}
-                            gtmMessageOrigin={GtmMessageOriginType.other}
-                            gtmProductListName={GtmProductListNameType.wishlist}
-                            isLoadingMoreProducts={isLoadingMoreProducts}
-                            totalCount={totalCount}
-                            products={wishlist?.products}
-                        />
+                        <PaginationProvider paginationScrollTargetRef={paginationScrollTargetRef}>
+                            <ProductsList
+                                areProductsFetching={isProductListFetching}
+                                gtmMessageOrigin={GtmMessageOriginType.other}
+                                gtmProductListName={GtmProductListNameType.wishlist}
+                                isLoadingMoreProducts={isLoadingMoreProducts}
+                                totalCount={totalCount}
+                                products={wishlist?.products}
+                            />
 
-                        {!hasProductListError && (
-                            <PaginationProvider paginationScrollTargetRef={paginationScrollTargetRef}>
+                            {!hasProductListError && (
                                 <Pagination
                                     isWithLoadMore
                                     hasNextPage={offset + (wishlist?.products.length ?? 0) < totalCount}
                                     totalCount={totalCount}
                                 />
-                            </PaginationProvider>
-                        )}
+                            )}
+                        </PaginationProvider>
                     </div>
                 )}
 

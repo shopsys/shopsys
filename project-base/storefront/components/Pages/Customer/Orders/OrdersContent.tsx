@@ -11,7 +11,7 @@ import { OrderItem } from './OrderItem';
 type OrdersContentProps = {
     areOrdersFetching: boolean;
     orders: TypeListedOrderFragment[] | undefined;
-    filteredTotalCount: number | undefined;
+    filteredTotalCount: number;
     hasNextPage: boolean | undefined;
     hasActiveFilters: boolean;
     hasActiveStatus: boolean;
@@ -28,11 +28,7 @@ export const OrdersContent: FC<OrdersContentProps> = ({
     const addOrderItemsToEmptyCart = useAddOrderItemsToCart();
     const { t } = useTranslation();
 
-    if (areOrdersFetching || orders === undefined) {
-        return <SkeletonModuleCustomerOrders />;
-    }
-
-    if (orders.length === 0) {
+    if (!areOrdersFetching && orders?.length === 0) {
         return (
             <CustomerEmptyContent
                 title={
@@ -49,18 +45,24 @@ export const OrdersContent: FC<OrdersContentProps> = ({
 
     return (
         <>
-            <VerticalStack gap="sm">
-                {orders.map((order, index) => (
-                    <OrderItem
-                        key={order.uuid}
-                        addOrderItemsToEmptyCart={addOrderItemsToEmptyCart}
-                        listIndex={index}
-                        order={order}
-                    />
-                ))}
-            </VerticalStack>
+            {areOrdersFetching || orders === undefined ? (
+                <SkeletonModuleCustomerOrders />
+            ) : (
+                <VerticalStack gap="sm">
+                    {orders.map((order, index) => (
+                        <OrderItem
+                            key={order.uuid}
+                            addOrderItemsToEmptyCart={addOrderItemsToEmptyCart}
+                            listIndex={index}
+                            order={order}
+                        />
+                    ))}
+                </VerticalStack>
+            )}
 
-            <Pagination hasNextPage={hasNextPage} pageSize={DEFAULT_ORDERS_SIZE} totalCount={filteredTotalCount || 0} />
+            {filteredTotalCount > 0 && (
+                <Pagination hasNextPage={hasNextPage} pageSize={DEFAULT_ORDERS_SIZE} totalCount={filteredTotalCount} />
+            )}
         </>
     );
 };

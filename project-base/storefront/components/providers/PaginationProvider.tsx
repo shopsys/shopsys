@@ -1,6 +1,7 @@
-import { createContext, RefObject, useContext } from 'react';
+import { createContext, RefObject, useContext, useRef } from 'react';
 
 type PaginationContextType = {
+    listRef: RefObject<HTMLUListElement | null>;
     paginationScrollTargetRef: RefObject<HTMLElement | null> | null;
 };
 
@@ -11,8 +12,16 @@ type PaginationProviderProps = {
 };
 
 export const PaginationProvider: FC<PaginationProviderProps> = ({ paginationScrollTargetRef, children }) => {
-    return <PaginationContext.Provider value={{ paginationScrollTargetRef }}>{children}</PaginationContext.Provider>;
+    const listRef = useRef<HTMLUListElement>(null);
+
+    return (
+        <PaginationContext.Provider value={{ listRef, paginationScrollTargetRef }}>
+            {children}
+        </PaginationContext.Provider>
+    );
 };
+
+export const usePaginatedListRef = () => useContext(PaginationContext)?.listRef;
 
 export const usePaginationContext = () => {
     const paginationContext = useContext(PaginationContext);
