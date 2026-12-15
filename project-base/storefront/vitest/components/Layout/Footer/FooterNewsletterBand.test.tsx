@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { useNewsletterSubscriptionAgreement } from 'components/Layout/Footer/NewsletterForm/newsletterFormMeta';
+import { FooterNewsletterBand } from 'components/Layout/Footer/FooterNewsletterBand';
 import type { AnchorHTMLAttributes, ReactElement } from 'react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
@@ -29,8 +29,8 @@ vi.mock('next-translate/Trans', async () => {
     const { cloneElement } = await import('react');
 
     return {
-        default: ({ components }: { components: { lnk1: ReactElement } }) =>
-            cloneElement(components.lnk1, {}, 'Personal data processing'),
+        default: ({ components }: { components?: { lnk1: ReactElement } }) =>
+            components ? cloneElement(components.lnk1, {}, 'Personal data processing') : null,
     };
 });
 
@@ -38,24 +38,22 @@ vi.mock('utils/i18n/useTranslationWrapper', () => ({
     default: () => ({ t: (key: string) => key }),
 }));
 
-const NewsletterAgreement = () => <p>{useNewsletterSubscriptionAgreement()}</p>;
-
-describe('useNewsletterSubscriptionAgreement', () => {
+describe('FooterNewsletterBand', () => {
     beforeEach(() => {
         settingsState.privacyPolicyArticleUrl = undefined;
     });
 
-    test('renders unavailable privacy policy as ordinary text', () => {
-        render(<NewsletterAgreement />);
+    test('renders unavailable privacy policy in the consent as ordinary text', () => {
+        render(<FooterNewsletterBand />);
 
         const agreementText = screen.getByText('Personal data processing');
         expect(agreementText).not.toHaveAttribute('href');
     });
 
-    test('renders an available privacy policy as a link named by its text', () => {
+    test('renders an available privacy policy in the consent as a link named by its text', () => {
         settingsState.privacyPolicyArticleUrl = '/privacy-policy';
 
-        render(<NewsletterAgreement />);
+        render(<FooterNewsletterBand />);
 
         const agreementLink = screen.getByRole('link', { name: 'Personal data processing' });
         expect(agreementLink).toHaveAttribute('href', '/privacy-policy');

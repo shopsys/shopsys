@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/react';
-import { FooterExtras } from 'components/Layout/Footer/FooterExtras';
+import { FooterCarriers } from 'components/Layout/Footer/FooterCarriers';
 import { describe, expect, test, vi } from 'vitest';
 import { renderWithTooltipProvider } from 'vitest/helpers/renderWithTooltipProvider';
 
@@ -16,7 +16,7 @@ vi.mock('graphql/requests/transports/queries/TransportsImage.generated', () => (
     ],
 }));
 
-describe('FooterExtras', () => {
+describe('FooterCarriers', () => {
     test.each<[string | null, string]>([
         ['dpd-logo', 'dpd-logo'],
         [null, 'DPD'],
@@ -25,7 +25,7 @@ describe('FooterExtras', () => {
     ])('uses the image ALT %j or falls back to the transport name', (name, expected) => {
         transportImage.name = name;
 
-        renderWithTooltipProvider(<FooterExtras />);
+        renderWithTooltipProvider(<FooterCarriers />);
 
         expect(screen.getByRole('img', { name: expected })).toBeInTheDocument();
     });

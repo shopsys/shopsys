@@ -33,7 +33,7 @@ const LINK_VARIANT_CLASS_NAMES: Record<LinkVariant, string> = {
  * - `action`: a text action (show more, open description, edit, clear filters, review count). Inter 14px in
  *   the `font-action` weight, always underlined. Default tone `accent`, `subtle` for secondary actions.
  * - `navigation`: a link among similar links (menu, footer column, footer legal row, breadcrumbs). Underlined on hover.
- *   Default tone `default`. The muted footer links respond to hover by the color only (`FOOTER_LINK_CLASS_NAME`).
+ *   Default tone `default`. The muted footer links respond to hover by the color only (`FooterLink`).
  * An underlined link responds to hover by its color, so `default` (no hover color) belongs to navigation only.
  * A `subtle` link is always underlined, because muted text without an underline reads as plain text. `inverted` is
  * for dark backgrounds. Cards are not text links: they react to hover by their surface, never by an underline.
