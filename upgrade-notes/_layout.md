@@ -20,6 +20,7 @@ The releases of Shopsys Platform adhere to the [Backward Compatibility Promise](
     - _(MacOS, Windows only)_ run `docker-sync start` to create volumes
     - run `docker compose build --no-cache --pull` to build your images without cache and with the latest version
     - run `docker compose up -d --force-recreate --remove-orphans` to start the application again
+    - _(macOS only)_ run `./scripts/mutagen-up.sh` instead, it synchronizes the files into the volumes before the containers start
     - update the `shopsys/*` dependencies in `composer.json` to the version you are upgrading to
         - e.g., `"shopsys/framework": "v7.0.0"`
     - follow upgrade notes in the _Composer dependencies_ section (related with `composer.json`)
