@@ -5,11 +5,11 @@ import Register from '../../common/utils/Register';
 import FormChangeInfo from './FormChangeInfo';
 
 window.SinglePickerInstances = {};
+let nextInstanceId = 0;
 
 export default class SinglePicker {
     constructor($picker, onSelectCallback) {
-        this.instanceId = Object.keys(window.SinglePickerInstances).length;
-        window.SinglePickerInstances[this.instanceId] = this;
+        this.instanceId = nextInstanceId++;
         this.$picker = $picker;
         this.onSelectCallback = onSelectCallback;
         this.modal = null;
@@ -64,11 +64,13 @@ export default class SinglePicker {
             throw error;
         }
 
+        window.SinglePickerInstances[this.instanceId] = this;
         this.modal = modal;
         addButton.singlePickerModal = modal;
 
         modal.element.one('hidden.bs.modal', () => {
             if (this.modal === modal) {
+                delete window.SinglePickerInstances[this.instanceId];
                 this.modal = null;
             }
 
@@ -117,7 +119,7 @@ export default class SinglePicker {
                 const $btnElement = $(event.currentTarget);
                 SinglePicker.onClickSelect(
                     $btnElement.data('picker-instance-id'),
-                    $btnElement.data('picker-id'),
+                    $btnElement.attr('data-picker-value') ?? $btnElement.data('picker-id'),
                     $btnElement.data('picker-name'),
                 );
             });

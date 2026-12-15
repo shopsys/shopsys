@@ -50,3 +50,26 @@ test('reinitializing picker replaces the previous click handler', () => {
 
     expect(ModalWindow).toHaveBeenCalledTimes(1);
 });
+
+test.each([
+    ['123', '123'],
+    ['000123', '000123'],
+    [undefined, 42],
+])('selection returns the configured catalog number %s or the product id', (catnum, expected) => {
+    const onSelect = jest.fn();
+    const picker = new SinglePicker($('button'), onSelect);
+    $('button').trigger('click');
+
+    const $select = $('<button data-js-single-picker-window-select data-picker-id="42" data-picker-name="Product">')
+        .attr('data-picker-instance-id', picker.instanceId)
+        .appendTo(document.body);
+    if (catnum !== undefined) {
+        $select.attr('data-picker-value', catnum);
+    }
+    SinglePicker.init({ filterAllNodes: () => $() });
+    $select.trigger('click');
+
+    expect(onSelect).toHaveBeenCalledWith(expected, 'Product');
+    picker.modal.element.trigger('hidden.bs.modal');
+    expect(window.SinglePickerInstances[picker.instanceId]).toBeUndefined();
+});

@@ -1,10 +1,11 @@
 import Tagify from '@yaireo/tagify';
 import Translator from 'bazinga-translator';
+import SinglePicker from 'framework/admin/components/SinglePicker';
 import grapesjs from 'grapesjs';
 import $ from 'jquery';
 import { productsBlockIcon } from '../shared/blockIcons';
 
-export default grapesjs.plugins.add('products', editor => {
+export default grapesjs.plugins.add('products', (editor, { pickerUrl }) => {
     const dataProduct = 'data-product';
     const dataProducts = 'data-products';
     const dataProductName = 'data-product-name';
@@ -85,18 +86,18 @@ export default grapesjs.plugins.add('products', editor => {
             const templateName =
                 productName === unkonwnProductName ? 'grapejs-unknown-product-card' : 'grapejs-product-card';
 
-            element.appendChild(
-                createDiv(`
+            const card = createDiv(`
                 <div style="position: relative; max-width: 100%;">
-                    <div class="gjs-products-product-card-name">
-                        ${productName.substring(0, 55)}
-                        <br>
-                        ${productCatnum}
-                    </div>
+                    <div class="gjs-products-product-card-name"></div>
                     <img src="${window.location.origin}/public/admin/images/${templateName}.png" alt="${dataProductName}" style="max-width: 100%;"/>
                 </div>
-            `),
+            `);
+            card.querySelector('.gjs-products-product-card-name').append(
+                productName.substring(0, 55),
+                document.createElement('br'),
+                productCatnum,
             );
+            element.appendChild(card);
         }
     };
 
@@ -141,7 +142,6 @@ export default grapesjs.plugins.add('products', editor => {
 
     editor.TraitManager.addType('tag-input', {
         templateInput: '',
-        tagifyInstance: undefined,
 
         createInput({ trait }) {
             const el = document.createElement('div');
@@ -149,30 +149,36 @@ export default grapesjs.plugins.add('products', editor => {
 
             const tagInput = el.querySelector('.tag-input__input');
 
-            this.tagifyInstance = new Tagify(tagInput);
+            el.tagify = new Tagify(tagInput, { dropdown: { caseSensitive: true } });
 
-            this.tagifyInstance.addTags(trait.get('value').split(','));
+            el.tagify.addTags((trait.get('value') || '').split(','));
+
+            const $pickerButton = $('<button type="button" class="btn btn-sm"></button>')
+                .text(Translator.trans('Choose product'))
+                .data('picker-title', Translator.trans('Choose product'))
+                .data('picker-url', pickerUrl)
+                .appendTo(el);
+
+            new SinglePicker($pickerButton, catnum => el.tagify.addTags([catnum]));
 
             return el;
         },
 
-        onEvent({ component }) {
-            const values = this.tagifyInstance.value;
+        onEvent({ component, elInput }) {
+            const values = elInput.tagify.value;
 
             component.addAttributes({
                 [dataProducts]: values.map(item => item.value).join(','),
             });
         },
 
-        onUpdate({ component }) {
+        onUpdate({ component, elInput }) {
             const values = component.getAttributes()[dataProducts];
 
-            if (!values) {
-                return;
+            elInput.tagify.removeAllTags();
+            if (values) {
+                elInput.tagify.addTags(values.split(','));
             }
-
-            this.tagifyInstance.removeAllTags();
-            this.tagifyInstance.addTags(values.split(','));
         },
     });
 

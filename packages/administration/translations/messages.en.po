@@ -2413,6 +2413,9 @@ msgstr ""
 msgid "This SEO page cannot be deleted."
 msgstr ""
 
+msgid "This catalog number cannot be used in a product list."
+msgstr ""
+
 msgid "This currency can't be deleted, it is set as default or is saved with order."
 msgstr ""
 
