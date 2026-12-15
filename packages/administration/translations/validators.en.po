@@ -19,6 +19,9 @@ msgstr ""
 msgid "Refunded amount cannot be negative."
 msgstr ""
 
+msgid "The From bound of the range must not be greater than the To bound."
+msgstr ""
+
 msgid "The filter can have at most {{ limit }} groups of rules."
 msgstr ""
 

@@ -19,6 +19,9 @@ msgstr "Částka refundace musí být větší než nula."
 msgid "Refunded amount cannot be negative."
 msgstr "Refundovaná částka nemůže být záporná."
 
+msgid "The From bound of the range must not be greater than the To bound."
+msgstr "Hranice Od nesmí být větší než hranice Do."
+
 msgid "The filter can have at most {{ limit }} groups of rules."
 msgstr "Filtr může mít nejvýše {{ limit }} skupin pravidel."
 
