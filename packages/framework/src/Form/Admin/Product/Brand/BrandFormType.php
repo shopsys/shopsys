@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\Product\Brand;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlRouteNameEnum;
 use Shopsys\FrameworkBundle\Form\Admin\Seo\SeoGroupType;
 use Shopsys\FrameworkBundle\Form\DisplayOnlyType;
@@ -53,7 +53,7 @@ final class BrandFormType extends AbstractType
                 'label' => 'Name',
             ])
             ->add('descriptions', LocalizedType::class, [
-                'entry_type' => CKEditorType::class,
+                'entry_type' => WysiwygType::class,
                 'required' => false,
                 'label' => 'Description',
             ]);

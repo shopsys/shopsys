@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\Product;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Psr\Clock\ClockInterface;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FormTypesBundle\MultidomainType;
 use Shopsys\FormTypesBundle\YesNoType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Plugin\PluginCrudExtensionFacade;
 use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlRouteNameEnum;
@@ -350,7 +350,7 @@ final class ProductFormType extends AbstractType
         } else {
             $builderDescriptionGroup
                 ->add('descriptions', MultidomainType::class, [
-                    'entry_type' => CKEditorType::class,
+                    'entry_type' => WysiwygType::class,
                     'required' => false,
                     'disabled' => $this->isProductVariant($product),
                     'label' => false,

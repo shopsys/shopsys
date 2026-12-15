@@ -34,7 +34,3 @@ services:
     Shopsys\FrameworkBundle\Form\MoneyTypeExtension:
         tags:
             - { name: form.type_extension, extended_type: Symfony\Component\Form\Extension\Core\Type\MoneyType }
-
-    Shopsys\FrameworkBundle\Form\WysiwygTypeExtension:
-        tags:
-            - { name: form.type_extension, extended_type: FOS\CKEditorBundle\Form\Type\CKEditorType }

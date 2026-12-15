@@ -5,6 +5,7 @@ import Translator from 'bazinga-translator';
 import IconEdit from 'icons/tabler/edit.svg?raw';
 import IconLinkOff from 'icons/tabler/link-off.svg?raw';
 import IconPhoto from 'icons/tabler/photo.svg?raw';
+import { LINK_HTML_ATTRIBUTES } from './extensions';
 import { openMediaPicker } from './mediaPicker';
 import { isImageSelected } from './toolbarItems';
 
@@ -374,7 +375,12 @@ export default class Popover {
 
         const { from, to, empty } = this.editor.state.selection;
         const attributes = isEditing ? this.editor.getAttributes('link') : {};
-        this.anchor = { from, to, isInsertion: !isEditing && empty };
+        this.anchor = {
+            from,
+            to,
+            isInsertion: !isEditing && empty,
+            htmlAttributes: { ...(attributes.htmlAttributes ?? {}), ...LINK_HTML_ATTRIBUTES },
+        };
 
         this.show('form', [
             createUrlField(Translator.trans('URL'), attributes.href ?? ''),
@@ -438,7 +444,7 @@ export default class Popover {
 
     apply() {
         const url = getField(this.element, 'url').value.trim();
-        const { from, to, isInsertion } = this.anchor;
+        const { from, to, isInsertion, htmlAttributes } = this.anchor;
 
         if (url !== '' && !isAllowedUri(url)) {
             setInvalid(this.element, 'url', true);
@@ -460,7 +466,11 @@ export default class Popover {
             return;
         }
 
-        const attributes = { href: url, target: getField(this.element, 'newWindow').checked ? '_blank' : null };
+        const attributes = {
+            href: url,
+            target: getField(this.element, 'newWindow').checked ? '_blank' : null,
+            htmlAttributes,
+        };
 
         if (isInsertion) {
             chain.insertContentAt(from, { type: 'text', text: url, marks: [{ type: 'link', attrs: attributes }] });

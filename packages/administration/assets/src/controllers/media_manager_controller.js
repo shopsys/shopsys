@@ -609,14 +609,7 @@ export default class extends Controller {
     }
 
     pickFile(item) {
-        const ckEditorFuncNum = new URL(window.location.href).searchParams.get('CKEditorFuncNum');
-
-        if (ckEditorFuncNum !== null) {
-            window.opener.CKEDITOR.tools.callFunction(ckEditorFuncNum, item.url);
-            window.close();
-        } else {
-            window.parent.document.fileManagerInsertImageCallback('media', item.url);
-        }
+        window.parent.document.fileManagerInsertImageCallback('media', item.url);
     }
 
     selectAll() {

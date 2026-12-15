@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\LegalConditions;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Form\GroupType;
 use Shopsys\FrameworkBundle\Model\Article\ArticleFacade;
 use Shopsys\FrameworkBundle\Model\Order\Withdrawal\WithdrawalSettingFacade;
@@ -60,7 +60,8 @@ final class TermsAndConditionsSettingFormType extends AbstractType
                     ),
                 ],
             ])
-            ->add('withdrawalInstructions', CKEditorType::class, [
+            ->add('withdrawalInstructions', WysiwygType::class, [
+                'mode' => 'simple',
                 'required' => true,
                 'label' => 'Withdrawal instructions',
                 'help' => t('The instructions are presented to the customer after they submit the order withdrawal request.'),

@@ -83,10 +83,6 @@ services:
     Shopsys\FrameworkBundle\Component\Breadcrumb\BreadcrumbResolver:
         arguments: [!tagged_iterator shopsys.breadcrumb_generator]
 
-    Shopsys\FrameworkBundle\Component\CKEditor\CKEditorRendererDecorator:
-        arguments: [ '@Shopsys\FrameworkBundle\Component\CKEditor\CKEditorRendererDecorator.inner' ]
-        decorates: fos_ck_editor.renderer
-
     Shopsys\FrameworkBundle\Component\Cache\InMemoryCache: ~
 
     Shopsys\FrameworkBundle\Component\Cache\InMemoryCacheResetListener:

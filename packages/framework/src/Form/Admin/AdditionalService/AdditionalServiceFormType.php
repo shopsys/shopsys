@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\AdditionalService;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Form\AdditionalServicePriceAndVatTableByDomainsType;
@@ -159,7 +159,7 @@ final class AdditionalServiceFormType extends AbstractType
         $builderAdditionalInformationGroup
             ->add('description', LocalizedType::class, [
                 'required' => false,
-                'entry_type' => CKEditorType::class,
+                'entry_type' => WysiwygType::class,
                 'label' => 'Description',
             ])
             ->add('deliveryDaysExtension', IntegerType::class, [

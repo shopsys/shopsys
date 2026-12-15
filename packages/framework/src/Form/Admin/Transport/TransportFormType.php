@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\Transport;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FormTypesBundle\MultidomainType;
 use Shopsys\FormTypesBundle\YesNoType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Router\AdministrationRouter;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
@@ -220,7 +220,11 @@ final class TransportFormType extends AbstractType
             ])
             ->add('instructions', LocalizedType::class, [
                 'required' => false,
-                'entry_type' => CKEditorType::class,
+                'entry_type' => WysiwygType::class,
+                'entry_options' => [
+                    'mode' => 'simple',
+                    'inline' => true,
+                ],
                 'label' => 'Instructions',
             ]);
 
@@ -267,7 +271,11 @@ final class TransportFormType extends AbstractType
                 ],
             ])
             ->add('trackingInstructions', LocalizedType::class, [
-                'entry_type' => CKEditorType::class,
+                'entry_type' => WysiwygType::class,
+                'entry_options' => [
+                    'mode' => 'simple',
+                    'inline' => true,
+                ],
                 'label' => 'Tracking instructions',
                 'required' => false,
             ])

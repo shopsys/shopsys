@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\ContactForm;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Form\GroupType;
 use Shopsys\FrameworkBundle\Model\ContactForm\ContactFormSettingsData;
 use Symfony\Component\Form\AbstractType;
@@ -23,7 +23,8 @@ final class ContactFormSettingsFormType extends AbstractType
         ]);
 
         $builderSettingsGroup
-            ->add('mainText', CKEditorType::class, [
+            ->add('mainText', WysiwygType::class, [
+                'mode' => 'simple',
                 'required' => false,
                 'label' => false,
             ]);

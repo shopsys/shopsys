@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\Category;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FormTypesBundle\MultidomainType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Plugin\PluginCrudExtensionFacade;
 use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlRouteNameEnum;
@@ -134,7 +134,7 @@ final class CategoryFormType extends AbstractType
 
         $builderDescriptionGroup
             ->add('descriptions', MultidomainType::class, [
-                'entry_type' => CKEditorType::class,
+                'entry_type' => WysiwygType::class,
                 'required' => false,
                 'label' => false,
             ]);

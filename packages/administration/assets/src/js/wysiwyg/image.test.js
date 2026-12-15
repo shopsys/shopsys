@@ -243,6 +243,45 @@ describe('responsive image attributes', () => {
     });
 });
 
+describe('image link', () => {
+    test.each([
+        ['an image', '<p><img src="/a.jpg"></p>', 1, '<p><a href="/x" tabindex="0"><img src="/a.jpg"></a></p>'],
+        [
+            'a figure',
+            '<figure><img src="/a.jpg"><figcaption>C</figcaption></figure>',
+            0,
+            '<figure><a href="/x" tabindex="0"><img src="/a.jpg"></a><figcaption>C</figcaption></figure>',
+        ],
+    ])('a new link on %s gets tabindex 0', async (_name, html, position, expected) => {
+        const editor = await create(html);
+        editor.commands.setNodeSelection(position);
+        editor.commands.setImageLink({ href: '/x', target: null });
+
+        expectSameMarkup(getOutput(editor), expected);
+    });
+
+    test.each([
+        [
+            'an image',
+            '<p><a href="/a" title="T"><img src="/a.jpg"></a></p>',
+            1,
+            '<p><a href="/b" title="T" tabindex="0"><img src="/a.jpg"></a></p>',
+        ],
+        [
+            'a figure',
+            '<figure><a href="/a" title="T"><img src="/a.jpg"></a><figcaption>C</figcaption></figure>',
+            0,
+            '<figure><a href="/b" title="T" tabindex="0"><img src="/a.jpg"></a><figcaption>C</figcaption></figure>',
+        ],
+    ])('an edited link on %s keeps its attributes and gets tabindex 0', async (_name, html, position, expected) => {
+        const editor = await create(html);
+        editor.commands.setNodeSelection(position);
+        editor.commands.setImageLink({ href: '/b', target: null });
+
+        expectSameMarkup(getOutput(editor), expected);
+    });
+});
+
 describe('default width', () => {
     const insertImage = async (src, naturalWidth) => {
         const editor = await create('<p>text</p>');
@@ -371,7 +410,7 @@ describe('figure', () => {
         expectImageSelectedAt(editor, 0);
         expectSameMarkup(
             getOutput(editor),
-            '<figure style="float: left"><a href="/x"><img src="/a.jpg" alt="A" width="300" style="border: 0"></a><figcaption>C</figcaption></figure>',
+            '<figure style="float: left"><a href="/x" tabindex="0"><img src="/a.jpg" alt="A" width="300" style="border: 0"></a><figcaption>C</figcaption></figure>',
         );
 
         editor.commands.setImageLink(null);

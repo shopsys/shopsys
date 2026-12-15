@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\Store;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FrameworkBundle\Component\AddressCoordinates\GoogleAddressCoordinatesFacade;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Form\Admin\Seo\SeoGroupType;
 use Shopsys\FrameworkBundle\Form\Admin\Store\OpeningHours\OpeningHoursRangeCollectionFormType;
 use Shopsys\FrameworkBundle\Form\DisplayOnlyType;
@@ -183,10 +183,12 @@ final class StoreFormType extends AbstractType
                 'required' => false,
                 'error_bubbling' => false,
             ])
-            ->add('description', CKEditorType::class, [
+            ->add('description', WysiwygType::class, [
+                'mode' => 'simple',
                 'required' => false,
             ])
-            ->add('directions', CKEditorType::class, [
+            ->add('directions', WysiwygType::class, [
+                'mode' => 'simple',
                 'label' => 'Directions',
                 'required' => false,
             ]);

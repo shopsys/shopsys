@@ -176,6 +176,8 @@ const linkMarkToFigureAttributes = mark => {
     };
 };
 
+export const LINK_HTML_ATTRIBUTES = { tabindex: '0' };
+
 const figureToLinkMarkAttributes = attributes => {
     const otherAttributes = { ...(attributes.linkAttributes ?? {}) };
     const markAttributes = {};
@@ -580,9 +582,13 @@ const ImageCommands = Extension.create({
                         tr.setNodeAttribute(image.pos, 'href', attributes?.href ?? null);
                         tr.setNodeAttribute(image.pos, 'target', attributes?.target ?? null);
 
-                        if (attributes === null) {
-                            tr.setNodeAttribute(image.pos, 'linkAttributes', null);
-                        }
+                        tr.setNodeAttribute(
+                            image.pos,
+                            'linkAttributes',
+                            attributes === null
+                                ? null
+                                : { ...(image.node.attrs.linkAttributes ?? {}), ...LINK_HTML_ATTRIBUTES },
+                        );
 
                         return true;
                     }
@@ -595,7 +601,14 @@ const ImageCommands = Extension.create({
                         tr.addMark(
                             image.pos,
                             image.pos + image.node.nodeSize,
-                            linkType.create({ ...(currentLink?.attrs ?? {}), ...attributes }),
+                            linkType.create({
+                                ...(currentLink?.attrs ?? {}),
+                                ...attributes,
+                                htmlAttributes: {
+                                    ...(currentLink?.attrs.htmlAttributes ?? {}),
+                                    ...LINK_HTML_ATTRIBUTES,
+                                },
+                            }),
                         );
                     }
 

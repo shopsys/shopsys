@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form\Admin\Mail;
 
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
+use Shopsys\FrameworkBundle\Component\ContentEditor\Wysiwyg\WysiwygType;
 use Shopsys\FrameworkBundle\Form\Constraints\Email;
 use Shopsys\FrameworkBundle\Form\GroupType;
 use Symfony\Component\Form\AbstractType;
@@ -64,7 +64,9 @@ final class MailSettingFormType extends AbstractType
             'label' => 'TikTok URL',
             'required' => false,
         ]);
-        $footerGroup->add('footerText', CKEditorType::class, [
+        $footerGroup->add('footerText', WysiwygType::class, [
+            'mode' => 'simple',
+            'inline' => true,
             'label' => 'Footer Text',
         ]);
 
