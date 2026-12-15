@@ -49,7 +49,7 @@ The policy is `minimumReleaseAge` (in minutes, `10080` = 7 days) in `storefront/
 
 ## How npm behaves
 
-The npm dependencies of the administration have the policy in `app/.npmrc`: `min-release-age=7` (in days), available from npm 11.10. An older npm would only print `Unknown project config "min-release-age"` and install without the cooldown, so `app/package.json` requires npm 11.10 or newer in `engines` and `engine-strict=true` in `app/.npmrc` turns the mismatch into the error `EBADENGINE`: update npm in the image, never remove the requirement. `engine-strict` applies to every installed package, so the same error appears when the `engines` of a dependency do not match the Node.js or npm in use.
+The npm dependencies of the administration have the policy in `app/.npmrc`: `min-release-age=7` (in days), available from npm 11.10. An older npm would only print `Unknown project config "min-release-age"` and install without the cooldown, so `app/package.json` requires npm 11.10 or newer in `engines` and `engine-strict=true` in `app/.npmrc` turns the mismatch into the error `EBADENGINE`: update npm in the image, never remove the requirement. `engine-strict` applies to every installed package, so the same error appears when the `engines` of a dependency do not match the Node.js or npm in use. The Cypress tests in `storefront/cypress/` are a separate npm project with its own `package-lock.json` and carry the same settings in `storefront/cypress/.npmrc` and `storefront/cypress/package.json`.
 
 - `npm install` from `package-lock.json` and `npm ci` install the locked versions whatever their age. The cooldown applies when npm resolves versions: `npm install package`, `npm update`, and every `npm install` without a lock file.
 - A requirement that only a version in cooldown satisfies fails with `ETARGET`: `No matching version found for package@1.2.3 with a date before ...`. Nothing older is silently substituted for an exact version.
@@ -159,7 +159,7 @@ The lockfile then holds the fixed version and, with pnpm 10, frozen installs use
 npm install vulnerable-package@1.2.3 --min-release-age=0
 ```
 
-Run it in `app/`. The lock file then holds the fixed version and later installs use it.
+Run it in `app/`, or in `storefront/cypress/` for a dependency of the Cypress tests. The lock file then holds the fixed version and later installs use it.
 
 ## What not to do
 

@@ -19,3 +19,4 @@ It limits the exposure to a compromised release, as most malicious versions are 
 - with pnpm 10, `pnpm install --frozen-lockfile` is not affected, the policy applies only when the lockfile is resolved (`pnpm add`, `pnpm update`)
 - an exact version that is still in cooldown is refused, run the command with `--config.minimumReleaseAge=0` to install it anyway (e.g., a security fix you have reviewed)
 - Dependabot applies the same 7-day cooldown to its version update pull requests (`cooldown` in `.github/dependabot.yml`)
+- the Cypress tests are a separate npm project, the same period is set there by `min-release-age` in `cypress/.npmrc` and npm 11.10 or newer is required by `engines` in `cypress/package.json` and applies when its `package-lock.json` is resolved (`npm install package`, `npm update`)

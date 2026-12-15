@@ -3,6 +3,9 @@
     "version": "0.1.0",
     "description": "Acceptance tests of Shopsys Platform Storefront",
     "private": true,
+    "engines": {
+        "npm": ">=11.10.0"
+    },
     "scripts": {
         "typecheck": "tsc --pretty --noEmit --project tsconfig.json",
         "open-base": "cypress open --expose visualRegressionType=base",
