@@ -38,7 +38,7 @@ export const ContactInformationDeliveryPickUpAddress: FC = () => {
     return (
         <div className={twJoin('flex flex-col gap-4', FIELD_BOX_CLASS_NAME)}>
             <div className={FIELD_BOX_ROW_CLASS_NAME}>
-                <p className="font-secondary font-semibold">{pickupPlace.name}</p>
+                <p className="font-semibold">{pickupPlace.name}</p>
 
                 <p>
                     {pickupPlace.street}, {pickupPlace.postcode} {pickupPlace.city}, {pickupPlace.country.name}

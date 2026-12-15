@@ -71,7 +71,7 @@ export const CategoryBestsellers: FC<CategoryBestsellersProps> = ({ products }) 
         <div className="relative rounded-surface bg-background-more p-5">
             <h2 className="sr-only">{t('Bestsellers')}</h2>
 
-            <div className="wrap-break-word mb-3 text-center font-secondary font-semibold text-lg">
+            <div className="wrap-break-word mb-3 text-center font-heading font-secondary text-lg">
                 {t('Do not want to choose? Choose certainty')}
             </div>
 

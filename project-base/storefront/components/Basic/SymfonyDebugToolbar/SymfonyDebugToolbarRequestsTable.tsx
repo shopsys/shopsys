@@ -45,9 +45,7 @@ export const RequestsTable: FC<RequestsTableProps> = ({ responses }) => {
 };
 
 const TableHeaderCell: FC = ({ children }) => (
-    <th className="bg-table-bg-header px-5 py-3 text-left font-semibold text-table-bg-default text-xs uppercase tracking-wider">
-        {children}
-    </th>
+    <th className="bg-table-bg-header px-5 py-3 text-left font-semibold text-table-bg-default text-xs">{children}</th>
 );
 
 const TableCell: FC = ({ children }) => <td className="truncate px-5 py-2">{children}</td>;

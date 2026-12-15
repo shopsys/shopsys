@@ -4,6 +4,7 @@ import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { DeferredLastVisitedProducts } from 'components/Blocks/Product/LastVisitedProducts/DeferredLastVisitedProducts';
 import { ProductListViewModeToggle } from 'components/Blocks/Product/ProductsList/ProductListViewModeToggle';
+import { ProductsCount } from 'components/Blocks/Product/ProductsList/ProductsCount';
 import { ProductsList } from 'components/Blocks/Product/ProductsList/ProductsList';
 import { SkeletonModuleWishlist } from 'components/Blocks/Skeleton/SkeletonModuleWishlist';
 import { Button } from 'components/Forms/Button/Button';
@@ -95,9 +96,7 @@ export const Wishlist: FC = () => {
                             </div>
 
                             <div className="flex items-center justify-between gap-2 sm:justify-end">
-                                <div className="font-secondary text-input-placeholder-default text-xs">
-                                    {totalCount} {t('products count', { count: totalCount })}
-                                </div>
+                                <ProductsCount totalCount={totalCount} />
 
                                 <ProductListViewModeToggle />
                             </div>

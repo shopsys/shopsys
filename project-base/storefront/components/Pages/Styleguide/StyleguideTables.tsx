@@ -84,7 +84,7 @@ export const StyleguideTables: FC = () => {
                     <Table className="max-w-96">
                         <Row className="flex flex-col md:flex-row">
                             <Cell className="flex-1 p-0">
-                                <div className="border-border-less border-b px-4 py-3 font-bold text-base">
+                                <div className="border-border-less border-b px-4 py-3 font-heading text-base">
                                     Title of the section
                                 </div>
 

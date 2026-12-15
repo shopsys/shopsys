@@ -77,7 +77,7 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
 };
 
 const FooterMenuItemTitle: FC<{ title: string }> = ({ title }) => {
-    return <span className="font-secondary font-semibold text-xs uppercase tracking-wider">{title}</span>;
+    return <span className="font-semibold text-xs uppercase tracking-wider">{title}</span>;
 };
 
 const FooterMenuItemLink: FC<{ item: TypeSimpleNotBlogArticleFragment }> = ({ item }) => {
@@ -89,7 +89,7 @@ const FooterMenuItemLink: FC<{ item: TypeSimpleNotBlogArticleFragment }> = ({ it
         <ExtendedNextLink
             className={twMergeCustom(
                 getLinkClassName({ variant: 'navigation' }),
-                'block font-secondary font-semibold text-footer-foreground text-sm tracking-wider hover:text-footer-foreground active:text-footer-foreground',
+                'block text-footer-foreground text-sm hover:text-footer-foreground active:text-footer-foreground',
             )}
             href={isArticleSite ? item.slug : item.url}
             rel={item.external ? 'nofollow noreferrer noopener' : undefined}

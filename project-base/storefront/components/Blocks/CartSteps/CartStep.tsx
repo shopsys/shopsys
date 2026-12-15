@@ -51,9 +51,10 @@ export const CartStep: FC<CartStepProps> = ({
 
                 <span
                     className={twJoin(
-                        'font-secondary font-semibold text-xs lg:text-lg',
+                        // the current step stands out by the accent color and the semibold weight, the other steps are regular text
+                        'text-xs lg:text-lg',
                         !isDisabled && 'group-hover:text-link-hovered',
-                        step === activeStep ? 'text-text-accent' : '',
+                        step === activeStep && 'font-semibold text-text-accent',
                     )}
                 >
                     {label}

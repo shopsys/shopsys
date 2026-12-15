@@ -301,7 +301,7 @@ const StyleguidePaletteSwatch: FC<StyleguidePaletteSwatchProps> = ({ name, value
 
 const StyleguideTokenFamily: FC<StyleguideColorFamilyProps> = ({ colorValues, family, unusedColorNames }) => (
     <div className="flex flex-col gap-2">
-        <p className="font-semibold text-text-less text-xs uppercase tracking-wider">{family.name}</p>
+        <p className="font-semibold text-sm text-text-less">{family.name}</p>
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {family.colors.map((color) => (
@@ -345,7 +345,7 @@ const StyleguideColorSwatch: FC<StyleguideColorSwatchProps> = ({ isUnused, name,
                         {name}
                     </code>
                     {isUnused && (
-                        <span className="shrink-0 rounded-detail bg-background-warning px-1 font-semibold text-[10px] uppercase">
+                        <span className="shrink-0 rounded-detail bg-background-warning px-1 font-semibold text-[10px]">
                             unused
                         </span>
                     )}

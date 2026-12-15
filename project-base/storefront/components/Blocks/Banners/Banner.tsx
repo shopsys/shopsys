@@ -52,7 +52,7 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
                                 needsBackdrop && (lightText ? 'bg-background-dark/65' : 'bg-background-default/85'),
                             )}
                         >
-                            <span className="wrap-anywhere line-clamp-5 select-text font-bold font-secondary text-3xl vl:text-5xl leading-[1.1] lg:text-4xl">
+                            <span className="wrap-anywhere line-clamp-5 select-text font-heading font-secondary text-3xl vl:text-5xl leading-[1.1] lg:text-4xl">
                                 {banner.name}
                             </span>
                             {banner.description && (
