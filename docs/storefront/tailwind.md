@@ -19,6 +19,23 @@ The light header overrides are under `[data-header-theme='light']` and the dark 
 
 If you use a custom header logo, the dark header loads `storefront/public/images/logo.svg` and the light header loads `storefront/public/images/logo-light.svg`. Choose artwork with enough contrast against the selected background.
 
+## Theme colors
+
+The colors live in `storefront/styles/theme.css` in two layers:
+
+- palette scales `--color-<family>-<step>` with steps from 50 to 950, where step 500 is the default color of the family, lower steps are lighter and higher steps darker
+- semantic tokens such as `--color-text-default`, `--color-background-dark` or `--color-button-primary-bg-default`, which reference the palette; components use only these tokens
+
+The palette scales are generated from a few key colors in `FAMILIES` in `storefront/scripts/generateColorPalette.mjs`: `primary` (actions, links, the brand), `secondary` (by default the key colors of `primary`, so it follows a new primary color; set its own `keyColors` for a different hue), `neutral` (surfaces, borders, muted text and the dark surface, by default tinted by the hue of `primary`) and the state colors `red`, `orange` and `green`.
+After you change a key color, regenerate the palette and the styles of the administration WYSIWYG in the storefront container:
+
+```sh
+pnpm run generate-color-palette
+pnpm run compile-tailwind-for-admin
+```
+
+The first command rewrites only the palette lines of `theme.css` and keeps everything else. Check the contrast of texts and buttons on the new colors, e.g. on the `/styleguide` page.
+
 ## Working with classNames
 
 Sometimes, you need to implement a more complex logic than just putting a simple className string. Then we have two utilities: `twJoin` and `twMergeCustom` to help you solve this.

@@ -142,14 +142,14 @@ export const CopyTextBlock: FC<CopyTextBlockProps> = ({ textToCopy, onIgnore }) 
 
             <div className="flex items-center justify-between gap-2 px-3 pb-2">
                 <button
-                    className="cursor-pointer text-text-secondary text-xs underline hover:text-text-default"
+                    className="cursor-pointer text-text-less text-xs underline hover:text-text-default"
                     title={t('Ignore errors with identifier: {{ errorIdentifier }}', { errorIdentifier })}
                     type="button"
                     onClick={handleIgnore}
                 >
                     {ignoreButtonTextMap[ignoreButtonState]}
                 </button>
-                <Button size="small" variant="secondary" onClick={handleCopy}>
+                <Button size="small" variant="outline" onClick={handleCopy}>
                     {copyButtonTextMap[copyButtonState]}
                 </Button>
             </div>
