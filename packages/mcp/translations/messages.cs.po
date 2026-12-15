@@ -4,42 +4,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+#: templates/content/changeRequest/list.html.twig
 msgid "%count% changed field|%count% changed fields"
 msgstr "%count% změněné pole|%count% změněná pole|%count% změněných polí"
 
+#: templates/content/changeRequest/list.html.twig
+msgid "%from% - %to% of %total%"
+msgstr "%from% - %to% z %total%"
+
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "1 day"
 msgstr "1 den"
 
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "14 days"
 msgstr "14 dní"
 
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "31 days"
 msgstr "31 dní"
 
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "7 days"
 msgstr "7 dní"
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Active"
 msgstr "Aktivní"
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Add the server once, then authenticate it in Claude Code when prompted."
 msgstr "Přidejte server jednou a poté jej v Claude Code na vyzvání ověřte."
 
+#: src/Form/Admin/Mcp/McpOauthAuthorizationFormType.php
 msgid "Allow access"
 msgstr "Povolit přístup"
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Approve"
 msgstr "Schválit"
 
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
 msgid "Approve MCP access"
 msgstr "Schválit přístup MCP"
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Authentication steps"
 msgstr "Kroky ověření"
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Authorization header"
 msgstr "Autorizační hlavička"
 
+#: src/EventSubscriber/AdminMenuSubscriber.php
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
 msgid "Authorize MCP client"
 msgstr "Autorizovat MCP klienta"
 
@@ -49,135 +67,184 @@ msgstr "Článek blogu #%id% \"%name%\""
 msgid "Categories (%domainName%)"
 msgstr "Kategorie (%domainName%)"
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Claude Code client setup"
 msgstr "Nastavení klienta Claude Code"
 
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
 msgid "Client"
 msgstr "Klient"
 
+#: templates/content/superadmin/_generatedTokenContent.html.twig
 msgid "Close"
 msgstr "Zavřít"
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Complete the browser login and approve MCP access in Shopsys administration."
 msgstr "Dokončete přihlášení v prohlížeči a v administraci Shopsysu schvalte přístup MCP."
 
 msgid "Content (%locale%)"
 msgstr "Obsah (%locale%)"
 
+#: templates/content/superadmin/_claudeSetup.html.twig
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "Copy command"
 msgstr "Zkopírovat příkaz"
 
+#: templates/content/superadmin/_generatedTokenContent.html.twig
 msgid "Copy the new MCP Bearer token now. It will not be shown again once this window is closed:"
 msgstr "Zkopírujte si nyní nový Bearer token pro MCP. Po zavření tohoto okna se již znovu nezobrazí:"
 
+#: templates/content/superadmin/_generatedTokenContent.html.twig
 msgid "Copy token"
 msgstr "Zkopírovat token"
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Created at"
 msgstr "Vytvořeno dne"
 
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "Custom"
 msgstr "Vlastní"
 
+#: src/Form/Admin/Mcp/McpOauthAuthorizationFormType.php
 msgid "Deny access"
 msgstr "Odepřít přístup"
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Discard"
 msgstr "Zahodit"
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Do you really want to revoke this MCP token?"
 msgstr "Opravdu chcete zneplatnit tento MCP token?"
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Endpoint URL"
 msgstr "URL endpointu"
 
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "Environment variables exported this way are available only in the current shell session unless you add them to your shell profile."
 msgstr "Takto exportované proměnné prostředí jsou dostupné pouze v aktuální shellové relaci, pokud je nepřidáte do profilu shellu."
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Expiration"
 msgstr "Platnost"
 
+#: templates/content/superadmin/listGrid.html.twig
+msgctxt "token"
 msgid "Expired"
 msgstr "Vypršel"
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Expires at"
 msgstr "Vyprší dne"
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Expires on"
 msgstr "Vyprší dne"
 
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "Export the manual token in your current shell, then add the MCP server once."
 msgstr "Exportujte manuální token v aktuálním shellu a poté jednou přidejte MCP server."
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Failed"
 msgstr "Selhalo"
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Generate manual token"
 msgstr "Vygenerovat manuální token"
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Generate token"
 msgstr "Vygenerovat token"
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Generated manually"
 msgstr "Vygenerován ručně"
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Generated tokens are shown only once. Copy a new manual token immediately after generation."
 msgstr "Vygenerované tokeny se zobrazují pouze jednou. Nový manuální token si zkopírujte ihned po vygenerování."
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Label"
 msgstr "Popisek"
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Last used at"
 msgstr "Naposledy použito"
 
+#: src/Component/Menu/McpAdminDropdownMenuItemProvider.php
+#: src/EventSubscriber/AdminMenuSubscriber.php
+#: templates/content/changeRequest/list.html.twig
 msgid "MCP change requests"
 msgstr "Požadavky MCP ke schválení"
 
+#: templates/content/changeRequest/list.html.twig
 msgid "MCP server"
 msgstr "MCP server"
 
+#: src/Controller/Admin/McpServerController.php
 msgid "MCP token \"%tokenLabel%\" revoked"
 msgstr "MCP token \"%tokenLabel%\" byl zneplatněn"
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Manual"
 msgstr "Manuální"
 
+#: src/Component/Menu/McpAdminDropdownMenuItemProvider.php
+#: src/EventSubscriber/AdminMenuSubscriber.php
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "My MCP server"
 msgstr "Můj MCP server"
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "My MCP tokens"
 msgstr "Moje MCP tokeny"
 
 msgid "Name (%locale%)"
 msgstr "Název (%locale%)"
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Never used"
 msgstr "Nikdy nepoužito"
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "No MCP token is currently configured for your administrator account."
 msgstr "Pro váš administrátorský účet není aktuálně nakonfigurován žádný MCP token."
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "OAuth client"
 msgstr "OAuth klient"
 
+#: templates/content/superadmin/_claudeSetup.html.twig
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "One-time setup command"
 msgstr "Jednorázový instalační příkaz"
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Other MCP clients"
 msgstr "Ostatní MCP klienti"
 
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "Per-shell token command"
 msgstr "Příkaz pro token v shellu"
 
 msgid "Perex (%locale%)"
 msgstr "Perex (%locale%)"
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Revoke access"
 msgstr "Zneplatnit přístup"
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Revoked"
 msgstr "Zneplatněn"
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Run the command above once in the shell where you use Claude Code."
 msgstr "Výše uvedený příkaz spusťte jednou v shellu, kde používáte Claude Code."
 
@@ -190,83 +257,106 @@ msgstr "SEO meta popis (%domainName%)"
 msgid "SEO title (%domainName%)"
 msgstr "SEO titulek (%domainName%)"
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Select Authenticate for the Shopsys MCP server."
 msgstr "U Shopsys MCP serveru zvolte Authenticate."
 
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Settings"
 msgstr "Nastavení"
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Show change"
 msgstr "Zobrazit změnu"
 
 msgid "Slug (%domainName%)"
 msgstr "Slug (%domainName%)"
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Start Claude Code and run /mcp."
 msgstr "Spusťte Claude Code a zadejte /mcp."
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Status"
 msgstr "Stav"
 
+#: src/Model/ChangeRequest/McpChangeRequestFacade.php
 msgid "The action no longer exists."
 msgstr "Akce již neexistuje."
 
+#: src/Model/ChangeRequest/McpChangeRequestFacade.php
 msgid "The change can no longer be applied, discard it."
 msgstr "Změnu už nelze provést, zahoďte ji."
 
+#: src/Model/ChangeRequest/McpChangeRequestFacade.php
 msgid "The change could not be applied."
 msgstr "Změnu se nepodařilo provést."
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change could not be approved: {{ errorMessage }}"
 msgstr "Změnu se nepodařilo schválit: {{ errorMessage }}"
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change request could not be updated: {{ errorMessage }}"
 msgstr "Požadavek se nepodařilo aktualizovat: {{ errorMessage }}"
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change request failed, update it according to the current data or discard it."
 msgstr "Požadavek selhal, aktualizujte ho podle současných dat, nebo ho zahoďte."
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change request has already been resolved."
 msgstr "Požadavek už byl vyřízen."
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change request was updated according to the current data, check it and approve it again."
 msgstr "Požadavek byl aktualizován podle současných dat, zkontrolujte ho a schvalte znovu."
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change was approved and applied."
 msgstr "Změna byla schválena a provedena."
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change was discarded."
 msgstr "Změna byla zahozena."
 
+#: src/Model/ChangeRequest/McpChangeRequestFacade.php
 msgid "The data has changed since the request was created."
 msgstr "Data se od vytvoření požadavku změnila."
 
+#: src/Controller/Admin/McpServerController.php
 msgid "The requested active MCP token was not found."
 msgstr "Požadovaný aktivní MCP token nebyl nalezen."
 
+#: templates/content/changeRequest/list.html.twig
 msgid "There are no MCP change requests waiting for your approval."
 msgstr "Žádné požadavky MCP nečekají na vaše schválení."
 
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
 msgid "This client is requesting access to the Shopsys MCP server with your administrator account."
 msgstr "Tento klient požaduje přístup k Shopsys MCP serveru pod vaším administrátorským účtem."
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Type"
 msgstr "Typ"
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Update according to current data"
 msgstr "Aktualizovat podle současných dat"
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Use a manual token for clients such as Codex CLI."
 msgstr "Pro klienty jako je Codex CLI použijte manuální token."
 
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "View Codex CLI instructions"
 msgstr "Zobrazit pokyny pro Codex CLI"
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "You can generate a new token manually or connect an MCP client using the instructions below."
 msgstr "Nový token můžete vygenerovat ručně nebo připojit MCP klienta podle pokynů níže."
 
-msgid "from"
-msgstr "z"
-
+#: templates/content/superadmin/listGrid.html.twig
 msgid "tokens"
-msgstr "tokeny"
+msgstr "tokenů"

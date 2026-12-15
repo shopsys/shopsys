@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\AdministrationBundle\Unit\Component\EntityLog\Timeline\TwigComponent;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Shopsys\AdministrationBundle\Component\EntityLog\Timeline\TwigComponent\EntityLogTimelineComponent;
 use Shopsys\FrameworkBundle\Component\EntityLog\ChangeSet\Formatter\ResolvedChangesFormatter;
@@ -13,9 +14,12 @@ use Shopsys\FrameworkBundle\Component\EntityLog\Enum\EntityLogSourceEnum;
 use Shopsys\FrameworkBundle\Component\EntityLog\Model\EntityLog;
 use Shopsys\FrameworkBundle\Component\EntityLog\Model\EntityLogFacade;
 use Shopsys\FrameworkBundle\Component\EntityLog\Model\EntityLogRepository;
+use Tests\FrameworkBundle\Test\SetTranslatorTrait;
 
 class EntityLogTimelineComponentTest extends TestCase
 {
+    use SetTranslatorTrait;
+
     private const string FORMATTED_TEXT = 'formatted:';
 
     public function testGroupsEntityLogsByLogCollectionNumberAndKeepsOriginalInstances(): void
@@ -134,6 +138,26 @@ class EntityLogTimelineComponentTest extends TestCase
         $this->assertCount(2, $groups);
         $this->assertSame($firstLog, $groups[0][0]);
         $this->assertSame($secondLog, $groups[1][0]);
+    }
+
+    #[DataProvider('actionLabelDataProvider')]
+    public function testActionLabelIsTranslatedWithLogActionContext(string $action, string $expectedLabel): void
+    {
+        $this->setTranslator();
+        $component = $this->createComponent([]);
+
+        $this->assertSame($expectedLabel, $component->getActionLabel($action));
+    }
+
+    /**
+     * @return iterable<string, array{action: string, expectedLabel: string}>
+     */
+    public static function actionLabelDataProvider(): iterable
+    {
+        yield 'create' => ['action' => EntityLogActionEnum::CREATE, 'expectedLabel' => 'Created [log action]'];
+        yield 'update' => ['action' => EntityLogActionEnum::UPDATE, 'expectedLabel' => 'Updated [log action]'];
+        yield 'delete' => ['action' => EntityLogActionEnum::DELETE, 'expectedLabel' => 'Deleted [log action]'];
+        yield 'unknown action is shown as it is' => ['action' => 'archive', 'expectedLabel' => 'archive'];
     }
 
     /**

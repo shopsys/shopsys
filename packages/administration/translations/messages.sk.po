@@ -4,2864 +4,4192 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sk\n"
 
+#: templates/content/categorySeo/newCombinations.html.twig
 msgid "%categoryName% - Combinations"
 msgstr "%categoryName% - Kombinácie"
 
+#: templates/content/categorySeo/newFilters.html.twig
 msgid "%categoryName% - Filters"
 msgstr "%categoryName% - Filtry"
 
-msgid "%count% entries"
-msgstr "%count% záznamov"
+#: templates/content/entityLog/timeline.html.twig
+msgid "%count% entry|%count% entries"
+msgstr "%count% záznam|%count% záznamy|%count% záznamov"
 
+#: src/Controller/PriceListController.php
 msgid "%count% item from CSV file was imported successfully.|%count% items from CSV file were imported successfully."
 msgstr "%count% položka z CSV súboru bola úspešne importovaná.|%count% položky z CSV súboru boli úspešne importované.|%count% položiek z CSV súboru bolo úspešne importovaných."
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "%count% item|%count% items"
 msgstr "%count% položka|%count% položky|%count% položiek"
 
+#: templates/content/currency/listGrid.html.twig
 msgid "%defaultCurrency% per 1 %currentCurrency%"
 msgstr "%defaultCurrency% za 1 %currentCurrency%"
 
+#: templates/content/currency/listGrid.html.twig
 msgid "%defaultCurrency% per unit"
 msgstr "%defaultCurrency% za jednotku"
 
+#: templates/content/entityLog/timeline.html.twig
 msgid "%entityName% (%entityIdentifier%)"
 msgstr "%entityName% (%entityIdentifier%)"
 
+#: templates/datagrid/grid.html.twig
+msgid "%from% - %to% of %total%"
+msgstr "%from% - %to% z %total%"
+
+#: templates/content/productReview/_rating.html.twig
 msgid "%rating% out of 5 stars"
 msgstr "%rating% z 5 hviezdičiek"
 
+#: templates/content/administrator/detail.html.twig
 msgid "2FA"
 msgstr "2FA"
 
+#: templates/content/administrator/resetPassword.html.twig
 msgid "<a href=\"%url%\">Go back</a> to login page."
 msgstr "<a href=\"%url%\">Späť</a> na prihlasovaciu stránku."
 
+#: src/Controller/AbstractCrudController.php
 msgid "<strong><a href=\"{{ url }}\">{{ objectName }}</a></strong> was created successfully."
 msgstr "Položka „<strong><a href=\"{{ url }}\">{{ objectName }}</a></strong>\" bola úspešne vytvorená."
 
+#: src/Controller/AbstractCrudController.php
 msgid "<strong><a href=\"{{ url }}\">{{ objectName }}</a></strong> was saved successfully."
 msgstr "Položka „<strong><a href=\"{{ url }}\">{{ objectName }}</a></strong>\" bola úspešne uložená."
 
+#: src/Controller/AbstractCrudController.php
 msgid "<strong>{{ objectName }}</strong> was deleted successfully."
 msgstr "Položka \"<strong>{{ objectName }}</strong>\" bola úspešne vymazaná."
 
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Action"
 msgstr "Akcia"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Actions"
 msgstr "Akcie"
 
+#: templates/content/priceList/grid/validityStatus.html.twig
 msgid "Active"
 msgstr "Aktívny"
 
+#: templates/content/filePicker/listGrid.html.twig
+#: templates/content/productPicker/listGrid.html.twig
+#: templates/form/type/fileUpload/AbstractMultiplePickerType.html.twig
 msgid "Add"
 msgstr "Pridať"
 
+#: templates/form/type/UrlListType.html.twig
 msgid "Add URL"
 msgstr "Pridať URL"
 
+#: templates/content/country/listGrid.html.twig
 msgid "Add country"
 msgstr "Pridať krajinu"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Add item"
 msgstr "Pridať položku"
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Add new customer user"
 msgstr "Pridať nového zákazníka"
 
+#: templates/content/customer/user/new.html.twig
 msgid "Add new customer user to %companyName%"
 msgstr "Pridať nového zákazníka do %companyName%"
 
+#: templates/form/content/OrderItemsType.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Add product"
 msgstr "Pridať produkt"
 
+#: templates/content/advancedSearch/advancedSearch.html.twig
 msgid "Add requirement"
 msgstr "Pridať požiadavku"
 
+#: src/Controller/AdditionalServiceController.php
 msgid "Additional service"
 msgstr "Doplnková služba"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/AdditionalServiceController.php
 msgid "Additional services"
 msgstr "Doplnkové služby"
 
+#: templates/layout/base.html.twig
+#: templates/layout/layout_box_center.html.twig
+#: templates/layout/layout_with_panel.html.twig
 msgid "Administration"
 msgstr "Administrácia"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/administrator/detail.html.twig
 msgid "Administrator"
 msgstr "Administrátor"
 
+#: templates/content/administrator/edit.html.twig
 msgid "Administrator activities history"
 msgstr "História aktivit administrátora"
 
+#: templates/content/administrator/edit.html.twig
 msgid "Administrator logged in"
 msgstr "Administrátor prihlásený"
 
+#: templates/content/administrator/roleGroup/detail.html.twig
 msgid "Administrator role group"
 msgstr "Skupina rolí administrátora"
 
+#: templates/content/administrator/roleGroup/list.html.twig
 msgid "Administrator role groups"
 msgstr "Skupiny rolí administrátora"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/administrator/list.html.twig
 msgid "Administrators"
 msgstr "Administrátori"
 
+#: templates/content/administrator/list.html.twig
 msgid "Administrators overview"
 msgstr "Prehľad administrátorov"
 
+#: templates/content/complaint/list.html.twig
+#: templates/content/customer/list.html.twig
+#: templates/content/order/list.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/productPicker/list.html.twig
 msgid "Advanced search"
 msgstr "Pokročilé vyhľadávanie"
 
+#: src/Controller/AdvertController.php
 msgid "Advert"
 msgstr "Reklama"
 
+#: src/Controller/AdvertController.php
 msgid "Advertising"
 msgstr "Reklama"
 
+#: src/Controller/AdvertController.php
 msgid "Advertising system"
 msgstr "Reklamný systém"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/AdvertController.php
 msgid "Adverts"
 msgstr "Reklamy"
 
+#: templates/partial/select_admin_domains.html.twig
 msgid "All"
 msgstr "Všetko"
 
+#: templates/partial/quick_domain_filter.html.twig
+#: templates/partial/quick_domain_filter_select.html.twig
 msgid "All domains"
 msgstr "Všetky domény"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "All prices have to be handled manually if checked, otherwise the unit price without VAT and the total prices for that item will be recalculated automatically."
 msgstr "Všetky ceny musia byť spracované manuálne ak je zaškrtnuté, inak bude jednotková cena bez DPH a celkové ceny pre túto položku prepočítané automaticky."
 
+#: templates/partial/quick_order_status_filter_select.html.twig
 msgid "All statuses"
 msgstr "Všetky stavy"
 
+#: templates/content/seo/hreflangSetting.html.twig
 msgid "Alternate language"
 msgstr "Alternatívny jazyk"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/seo/hreflangSetting.html.twig
 msgid "Alternate language settings"
 msgstr "Nastavenia alternatívnych jazykov"
 
+#: templates/content/order/preview.html.twig
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Amount"
-msgstr "Suma"
+msgstr "Množstvo"
 
+#: templates/content/login/LoginFormTwoFA.html.twig
 msgid "An authentication exception occurred."
 msgstr "Vyskytla sa výnimka overenia."
 
+#: src/Controller/AbstractCrudController.php
 msgid "An error occurred while creating."
 msgstr "Pri vytváraní došlo k chybe."
 
+#: src/Controller/AbstractCrudController.php
 msgid "An error occurred while deleting <strong>{{ objectName }}</strong>."
 msgstr "Pri odstraňovaní položky „<strong>{{ objectName }}</strong>\" došlo k chybe."
 
+#: src/Controller/AbstractCrudController.php
 msgid "An error occurred while saving <strong>{{ objectName }}</strong>."
 msgstr "Pri ukladaní položky „<strong>{{ objectName }}</strong>\" došlo k chybe."
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Anonymous"
 msgstr "Anonymne"
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Applicable variables"
 msgstr "Použiteľné premenné"
 
+#: templates/content/mail/detail.html.twig
 msgid "Applicable variables for Content"
 msgstr "Použiteľné premenné pre obsah"
 
+#: templates/content/mail/detail.html.twig
 msgid "Applicable variables for Subject"
 msgstr "Použiteľné premenné pre predmet"
 
+#: src/Controller/ProductReviewController.php
 msgid "Approve review"
 msgstr "Schváliť recenziu"
 
+#: templates/content/productReview/_statusBadge.html.twig
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "Approved"
-msgstr "Schváleno"
+msgstr "Schválená"
 
+#: assets/src/js/utils/confirmWindow.js
 msgid "Are you sure?"
 msgstr "Naozaj?"
 
+#: src/Controller/AdvertController.php
 msgid "Area"
 msgstr "Oblasť"
 
+#: templates/content/article/detail.html.twig
 msgid "Article"
 msgstr "Článok"
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article is accessible via direct URL only, with noindex/nofollow."
 msgstr "Článok je prístupný iba cez priamy odkaz, s noindex/nofollow."
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article is fully visible on storefront."
 msgstr "Článok je plne viditeľný na e-shope."
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article is only visible in administration."
 msgstr "Článok je viditeľný iba v administrácii."
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article is published but not visible on storefront (missing name or category)."
 msgstr "Článok je publikovaný, ale nie je viditeľný na e-shope (chýba názov alebo kategória)."
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article will be visible from %date%."
 msgstr "Článok bude viditeľný od %date%."
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/article/list.html.twig
 msgid "Articles"
 msgstr "Články"
 
+#: templates/content/blogArticleAuthor/edit.html.twig
 msgid "Articles by this author"
 msgstr "Články tohto autora"
 
+#: templates/content/article/list.html.twig
 msgid "Articles overview"
 msgstr "Prehľad článkov"
 
+#: templates/form/content/ProductStocksType.html.twig
 msgid "Assigned stores"
 msgstr "Priradené predajne"
 
+#: templates/content/login/LoginFormTwoFA.html.twig
 msgid "Authentication code"
 msgstr "Overovací kód"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/autocomplete/setting.html.twig
 msgid "Autocomplete favorites"
 msgstr "Obľúbené položky v našepkávači"
 
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Awaiting email confirmation"
 msgstr "Čaká na potvrdenie emailom"
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Awesome"
 msgstr "Úžasné"
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Back to dashboard"
 msgstr "Späť na nástennú dosku"
 
+#: templates/content/categorySeo/newCategory.html.twig
+#: templates/content/inquiry/detail.html.twig
+#: templates/content/order/detail/edit.html.twig
+#: templates/content/watchdog/detail.html.twig
 msgid "Back to overview"
 msgstr "Späť na prehľad"
 
+#: templates/content/product/detail.html.twig
 msgid "Back to top"
 msgstr "Späť nahor"
 
+#: src/Controller/SliderController.php
 msgid "Banner"
 msgstr "Banner"
 
+#: src/Controller/SliderController.php
 msgid "Banners"
 msgstr "Bannery"
 
+#: templates/content/currency/currencySettings.html.twig
 msgid "Basic frontend currency %domainName%"
 msgstr "Základná frontend mena %domainName%"
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Basic information"
 msgstr "Základné informácie"
 
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Basic price"
 msgstr "Základná cena"
 
+#: templates/content/bestsellingProduct/list.html.twig
 msgid "Bestsellers"
 msgstr "Najpredávanejšie"
 
+#: templates/content/bestsellingProduct/detail.html.twig
 msgid "Bestsellers of the category"
 msgstr "Najpredávanejšie z kategórie"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Bestselling products"
 msgstr "Najpredávanejšie produkty"
 
+#: templates/content/order/detail/sections/billing_address_view.html.twig
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Billing address"
-msgstr "Faktúračná adresa"
+msgstr "Fakturačná adresa"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Billing details saved."
 msgstr "Fakturačné údaje uložené."
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/blog/article/detail.html.twig
 msgid "Blog article"
 msgstr "Blogový článok"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/BlogArticleAuthorController.php
 msgid "Blog article author"
 msgstr "Autor blogového článku"
 
+#: src/Controller/BlogArticleAuthorController.php
 msgid "Blog article authors"
 msgstr "Autori blogových článkov"
 
+#: templates/content/blog/article/list.html.twig
 msgid "Blog articles"
 msgstr "Blogové články"
 
+#: templates/content/blog/category/list.html.twig
 msgid "Blog categories"
 msgstr "Blogové kategórie"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/blog/category/detail.html.twig
 msgid "Blog category"
 msgstr "Blogová kategória"
 
+#: templates/content/blog/category/list.html.twig
 msgid "Blog category is hidden on all domains"
 msgstr "Kategória blogu je skrytá na všetkých doménach"
 
+#: templates/content/blog/category/list.html.twig
 msgid "Blog category is visible on all domains"
 msgstr "Kategória blogu je viditeľná na všetkých doménach"
 
+#: templates/content/blog/category/list.html.twig
 msgid "Blog category is visible on some domains"
 msgstr "Kategória blogu je viditeľná na niektorých doménach"
 
+#: templates/content/brand/detail.html.twig
 msgid "Brand"
 msgstr "Značka"
 
+#: templates/content/brand/list.html.twig
 msgid "Brand overview"
 msgstr "Prehľad značiek"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/brand/list.html.twig
 msgid "Brands"
 msgstr "Značky"
 
+#: templates/content/promoCode/newMassGenerate.html.twig
 msgid "Bulk creation of promo codes"
 msgstr "Hromadné vytváranie promo kódov"
 
+#: templates/content/product/list.html.twig
 msgid "Bulk edit"
 msgstr "Hromadné upravovanie"
 
+#: templates/bundles/TwigBundle/Exception/error404.html.twig
 msgid "But at other addresses we have a lot for you..."
 msgstr "Ale na iných adresách toho pre Vás máme veľa..."
 
+#: templates/content/entityLog/timeline.html.twig
 msgid "By: %userIdentifier%"
 msgstr "Autor: %userIdentifier%"
 
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Calculated prices"
 msgstr "Vypočítané ceny"
 
+#: templates/content/flag/deleteForbidden.html.twig
+#: templates/content/login/LoginFormTwoFA.html.twig
+#: templates/content/order/detail/components/items_tab.html.twig
+#: templates/content/order/detail/components/section_editor.html.twig
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Cancel"
 msgstr "Zrušiť"
 
+#: templates/content/giftVoucher/statusBadge.html.twig
 msgid "Cancelled"
 msgstr "Stornovaný"
 
+#: src/Controller/AdditionalServiceController.php
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/OrderItemsType.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Catalog number"
 msgstr "Katalógové číslo"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/category/list.html.twig
 msgid "Categories"
 msgstr "Kategórie"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Categories extended SEO"
 msgstr "Rozšírené SEO kategórií"
 
+#: templates/content/category/detail.html.twig
 msgid "Category"
 msgstr "Kategória"
 
+#: templates/content/category/list.html.twig
 msgid "Category is hidden on all domains"
 msgstr "Kategória je skrytá na všetkých doménach"
 
+#: templates/content/category/list.html.twig
 msgid "Category is visible on all domains"
 msgstr "Kategória je viditeľná na všetkých doménach"
 
+#: templates/content/category/list.html.twig
 msgid "Category is visible on some domains"
 msgstr "Kategória je viditeľná na niektorých doménach"
 
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Catnum"
 msgstr "Kat.č."
 
+#: templates/content/product/list.html.twig
 msgid "Change for"
 msgstr "Zmeniť za"
 
+#: templates/content/giftVoucher/edit.html.twig
 msgid "Change log"
 msgstr "Log zmien"
 
+#: templates/content/blogArticleAuthorPicker/listGrid.html.twig
+#: templates/content/filePicker/listGrid.html.twig
+#: templates/content/productPicker/listGrid.html.twig
 msgid "Choose"
 msgstr "Vybrať"
 
+#: templates/partial/confirm_delete/set_new_and_delete.html.twig
 msgid "Choose replacement"
 msgstr "Vybrať náhradu"
 
+#: templates/content/categorySeo/newCategory.html.twig
 msgid "Choose this category and continue"
 msgstr "Vybrať túto kategóriu a pokračovať"
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "City"
 msgstr "Mesto"
 
+#: templates/content/storefrontCache/clean.html.twig
 msgid "Clean Storefront Query Cache"
 msgstr "Vymazať cache dotazov obchodu"
 
+#: assets/src/js/colorPicker.js
 msgid "Clear"
 msgstr "Vymazať"
 
+#: templates/partial/flash_message/history.html.twig
 msgid "Clear history"
 msgstr "Vymazať históriu"
 
+#: assets/src/js/utils/modalWindow.js
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
+#: templates/content/order/detail/components/section_editor.html.twig
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
+#: templates/content/product/detail.html.twig
+#: templates/layout/layout.html.twig
+#: templates/partial/flash_message/_toasts.html.twig
 msgid "Close"
 msgstr "Zavrieť"
 
+#: src/Controller/ClosedDayController.php
 msgid "Closed day"
 msgstr "Sviatok / interný deň"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/ClosedDayController.php
 msgid "Closed days"
 msgstr "Sviatky a interné dni"
 
+#: templates/content/superadmin/modules.html.twig
 msgid "Closing modules"
 msgstr "Zatvárací moduly"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Code"
 msgstr "Kód"
 
+#: templates/content/currency/listGrid.html.twig
 msgid "Code can't be modified because it is used for pairing with existing orders."
 msgstr "Kód nemôže byť upravený, pretože je spárovaný s existujúcim objednávkami."
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Color parameter values"
 msgstr "Hodnoty farebných parametrov"
 
+#: templates/content/customer/listGrid.html.twig
 msgid "Company"
 msgstr "Spoločnosť"
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Company Tax number"
 msgstr "DIČ spoločnosti"
 
+#: templates/content/customer/billingAddress/detail.html.twig
 msgid "Company detail"
 msgstr "Detail spoločnosti"
 
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Company name"
 msgstr "Názov spoločnosti"
 
+#: templates/content/inquiry/detail.html.twig
+#: templates/content/order/detail/sections/billing_address_view.html.twig
 msgid "Company number"
 msgstr "IČO"
 
+#: templates/content/complaint/edit.html.twig
 msgid "Complaint Nr."
 msgstr "Č. reklamácie"
 
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Complaint items"
 msgstr "Položky reklamácie"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/complaintStatus/list.html.twig
 msgid "Complaint statuses"
 msgstr "Stavy reklamácií"
 
+#: templates/content/complaintStatus/list.html.twig
 msgid "Complaint statuses overview"
 msgstr "Prehľad stavov reklamácií"
 
+#: templates/content/complaint/listGrid.html.twig
+#: templates/form/type/DisplayOnlyOrderType.html.twig
 msgid "Complaint was created manually without link to a particular order"
 msgstr "Reklamácia bola vytvorená manuálne bez prepojenia na konkrétnu objednávku"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/complaint/list.html.twig
 msgid "Complaints"
 msgstr "Reklamácie"
 
+#: templates/content/complaint/list.html.twig
 msgid "Complaints overview"
 msgstr "Prehľad reklamácií"
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByEmail.html.twig
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "Confirm one-time passcode"
 msgstr "Potvrdiť jednorazový kód"
 
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Contact"
 msgstr "Kontakt"
 
+#: templates/content/contactFormSettings/contactFormSettings.html.twig
 msgid "Contact Form"
 msgstr "Kontaktný formulár"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Contact form"
 msgstr "Kontaktný formulár"
 
+#: templates/content/contactFormSettings/contactFormSettings.html.twig
 msgid "Contact form settings"
 msgstr "Nastavenia kontaktného formulára"
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Content Management"
 msgstr "Správa obsahu"
 
+#: templates/content/cspHeader/setting.html.twig
 msgid "Content-Security-Policy header"
 msgstr "Content-Security-Policy hlavička"
 
+#: templates/content/cspHeader/setting.html.twig
 msgid "Content-Security-Policy header setting"
 msgstr "Nastavenie Content-Security-Policy hlavičky"
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Continues on failure"
 msgstr "Pokračuje pri chybe"
 
+#: templates/content/parameterValue/values.html.twig
 msgid "Convert values associated with parameter"
 msgstr "Preveďte hodnoty spojené s parametrem"
 
+#: templates/content/parameterValue/values.html.twig
 msgid "Convert values associated with parameter - %name%"
 msgstr "Konvertovať hodnoty priradené k parametru - %name%"
 
+#: assets/src/js/utils/copyToClipboard.js
 msgid "Copied!"
 msgstr "Skopírované"
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Copy JSON"
 msgstr "Skopírovať JSON"
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Copy the entire JSON document"
 msgstr "Skopírovať celý JSON dokument"
 
+#: assets/src/js/utils/copyToClipboard.js
+#: templates/partial/copyable_code_block.html.twig
 msgid "Copy to clipboard"
 msgstr "Kopírovať do schránky"
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Could not load Elasticsearch data."
 msgstr "Nepodarilo sa načítať dáta z Elasticsearch."
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/country/list.html.twig
 msgid "Countries"
 msgstr "Krajiny"
 
+#: templates/content/country/list.html.twig
 msgid "Countries overview"
 msgstr "Prehľad krajin"
 
+#: templates/content/country/detail.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Country"
 msgstr "Krajina"
 
+#: templates/content/categorySeo/list.html.twig
 msgid "Create"
 msgstr "Vytvoriť"
 
+#: templates/content/seo/page/list.html.twig
 msgid "Create SEO page"
 msgstr "Vytvoriť SEO stránku"
 
+#: templates/content/vat/listGrid.html.twig
 msgid "Create VAT rate"
 msgstr "Vytvoriť sadzbu DPH"
 
+#: templates/content/administrator/resetPassword.html.twig
 msgid "Create a strong new password to secure your account."
 msgstr "Vytvorte si nové, silné heslo pre váš účet."
 
+#: templates/content/promoCode/list.html.twig
 msgid "Create bulk promo codes"
 msgstr "Vytvoriť hromadné promo kódy"
 
+#: templates/content/currency/listGrid.html.twig
 msgid "Create currency"
 msgstr "Vytvoriť menu"
 
+#: templates/content/flag/list.html.twig
 msgid "Create flag"
 msgstr "Vytvoriť značku"
 
+#: templates/content/giftVoucher/list.html.twig
 msgid "Create gift voucher"
 msgstr "Vytvoriť darčekový poukaz"
 
+#: templates/content/administrator/list.html.twig
 msgid "Create new administrator"
 msgstr "Vytvoriť nového administrátora"
 
+#: templates/content/administrator/roleGroup/list.html.twig
 msgid "Create new administrator role group"
 msgstr "Vytvoriť novú skupinu rolí administrátora"
 
+#: src/Controller/AdvertController.php
 msgid "Create new advertising"
 msgstr "Vytvoriť novú reklamu"
 
+#: templates/content/article/list.html.twig
 msgid "Create new article"
 msgstr "Vytvoriť nový článok"
 
+#: src/Controller/SliderController.php
 msgid "Create new banner"
 msgstr "Vytvoriť nový banner"
 
+#: templates/content/blog/article/list.html.twig
 msgid "Create new blog article"
 msgstr "Vytvoriť nový blogový článok"
 
+#: templates/content/blog/category/list.html.twig
 msgid "Create new blog category"
 msgstr "Vytvoriť novú blogovú kategóriu"
 
+#: templates/content/brand/list.html.twig
 msgid "Create new brand"
 msgstr "Vytvoriť novú značku"
 
+#: templates/content/category/list.html.twig
 msgid "Create new category"
 msgstr "Vytvoriť novú kategóriu"
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "Create new complaint status"
 msgstr "Vytvoriť nový stav reklamácie"
 
+#: templates/content/country/list.html.twig
 msgid "Create new country"
 msgstr "Vytvoriť novú krajinu"
 
+#: templates/content/customer/list.html.twig
 msgid "Create new customer"
 msgstr "Vytvoriť nového zákazníka"
 
+#: templates/content/customer/roleGroup/list.html.twig
 msgid "Create new customer user role group"
 msgstr "Vytvoriť novú skupinu rolí zákazníka"
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Create new delivery address"
 msgstr "Vytvoriť novú dodaciu adresu"
 
+#: templates/content/giftPlan/list.html.twig
 msgid "Create new gift plan"
 msgstr "Vytvoriť nový darčekový plán"
 
+#: src/Controller/ClosedDayController.php
 msgid "Create new holiday or internal day"
 msgstr "Vytvoriť nový sviatok alebo interný deň"
 
+#: src/Component/Config/ActionsConfig.php
 msgid "Create new item"
 msgstr "Vytvoriť novú položku"
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "Create new order status"
 msgstr "Vytvoriť nový stav objednávky"
 
+#: templates/content/parameter/list.html.twig
 msgid "Create new parameter"
 msgstr "Vytvoriť nový parameter"
 
+#: src/Controller/ParameterGroupController.php
 msgid "Create new parameter group"
 msgstr "Vytvoriť novú skupinu parametrov"
 
+#: src/Controller/PriceListController.php
 msgid "Create new price list"
 msgstr "Vytvoriť nový cenník"
 
+#: templates/content/product/list.html.twig
 msgid "Create new product"
 msgstr "Vytvoriť nový produkt"
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "Create new sales representative"
 msgstr "Vytvoriť nového obchodného zástupcu"
 
+#: src/Controller/StoreController.php
 msgid "Create new store"
 msgstr "Vytvoriť novú predajňu"
 
+#: templates/content/stock/list.html.twig
 msgid "Create new warehouse"
 msgstr "Vytvoriť nový sklad"
 
+#: src/Controller/NotificationBarController.php
 msgid "Create notification bar"
 msgstr "Vytvoriť notifikačný panel"
 
+#: templates/content/payment/list.html.twig
 msgid "Create payment"
 msgstr "Vytvoriť platobné údaje"
 
+#: templates/content/pricing/groups/listGrid.html.twig
 msgid "Create pricing group"
 msgstr "Vytvoriť cenovú skupinu"
 
+#: templates/content/promoCode/list.html.twig
 msgid "Create promo code"
 msgstr "Vytvoriť promo kód"
 
+#: templates/datagrid/grid.html.twig
 msgid "Create record"
 msgstr "Vytvoriť záznam"
 
+#: templates/content/transport/list.html.twig
 msgid "Create shipping"
 msgstr "Vytvoriť dopravu"
 
+#: templates/content/unit/listGrid.html.twig
 msgid "Create unit"
 msgstr "Vytvoriť jednotku"
 
+#: templates/content/product/createVariant.html.twig
+#: templates/content/product/list.html.twig
 msgid "Create variant"
 msgstr "Vytvoriť variant"
 
+#: templates/content/inquiry/detail.html.twig
+msgctxt "inquiry"
+msgid "Created"
+msgstr "Vytvorený"
+
+#: src/Component/EntityLog/Timeline/TwigComponent/EntityLogTimelineComponent.php
+msgctxt "log action"
 msgid "Created"
 msgstr "Vytvorené"
 
+#: src/Controller/OrderListController.php
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+msgctxt "order"
+msgid "Created"
+msgstr "Vytvorená"
+
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Created on"
 msgstr "Vytvorené v"
 
+#: templates/content/default/cronDetail.html.twig
 msgid "Cron detail"
 msgstr "Detail cronu"
 
+#: templates/content/currency/list.html.twig
 msgid "Currencies and rounding"
 msgstr "Meny a zaokrúhľovanie"
 
+#: src/Controller/OrderListController.php
+#: templates/content/order/detail/sections/personal_view.html.twig
 msgid "Customer"
 msgstr "Zákazník"
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Customer delivery addresses"
 msgstr "Dodacie adresy zákazníka"
 
+#: templates/content/customer/detail.html.twig
+#: templates/content/customer/user/detail.html.twig
+#: templates/content/inquiry/detail.html.twig
 msgid "Customer detail"
 msgstr "Detail zákazníka"
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Customer has no customer users."
 msgstr "Zákazník nemá žiadnych používateľov."
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Customer has no delivery addresses."
 msgstr "Zákazník nemá žiadne dodacie adresy."
 
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Customer has no orders so far."
 msgstr "Zákazník zatiaľ nemá žiadne objednávky."
 
+#: templates/content/customer/roleGroup/detail.html.twig
 msgid "Customer user role group"
 msgstr "Skupina rolí používateľa zákazníka"
 
+#: templates/content/customer/roleGroup/list.html.twig
 msgid "Customer user role groups"
 msgstr "Skupiny rolí zákaznických používateľov"
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Customer users"
 msgstr "Zákaznícki používatelia"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/customer/list.html.twig
 msgid "Customers"
 msgstr "Zákazníci"
 
+#: templates/content/customer/list.html.twig
 msgid "Customers overview"
 msgstr "Prehľad zákazníkov"
 
+#: templates/content/default/index.html.twig
 msgid "Dashboard"
 msgstr "Dashboard"
 
+#: src/Controller/ClosedDayController.php
 msgid "Date"
 msgstr "Dátum"
 
+#: src/Controller/ProductReviewController.php
 msgid "Date and time"
 msgstr "Dátum a čas"
 
+#: src/Controller/BlogArticleAuthorController.php
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Date of creation"
 msgstr "Dátum vytvorenia"
 
+#: templates/content/currency/currencySettings.html.twig
 msgid "Default administration currency"
 msgstr "Predvolená mena administrácie"
 
+#: src/Controller/StoreController.php
 msgid "Default store cannot be removed"
 msgstr "Predvolená predajňa sa nedá odstrániť"
 
+#: templates/content/stock/listGrid.html.twig
 msgid "Default warehouse cannot be removed"
 msgstr "Predvolený sklad sa nedá odstrániť"
 
+#: src/Component/Datagrid/Datagrid.php
+#: templates/content/customer/listGrid.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
+#: templates/form/type/fileUpload/filePicker.html.twig
+#: templates/form/type/fileUpload/filesPicker.html.twig
+#: templates/partial/_interactive_collection.html.twig
 msgid "Delete"
 msgstr "Odstrániť"
 
+#: templates/partial/confirm_delete/set_new_and_delete.html.twig
 msgid "Delete and set"
 msgstr "Odstrániť a nastaviť"
 
+#: templates/content/uploadedFile/edit.html.twig
 msgid "Delete file"
 msgstr "Odstrániť súbor"
 
+#: src/Component/EntityLog/Timeline/TwigComponent/EntityLogTimelineComponent.php
+msgctxt "log action"
+msgid "Deleted"
+msgstr "Odstránené"
+
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Delivered"
 msgstr "Doručené"
 
+#: templates/content/order/detail/sections/delivery_address_view.html.twig
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Delivery address"
 msgstr "Dodacia adresa"
 
+#: templates/content/customer/deliveryAddress/detail.html.twig
 msgid "Delivery address detail"
 msgstr "Detail dodacej adresy"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Delivery address saved."
 msgstr "Dodacia adresa uložená."
 
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Description"
 msgstr "Popis"
 
+#: templates/form/content/RolesType.html.twig
 msgid "Deselect all permissions"
 msgstr "Zrušiť výber všetkých povolení"
 
+#: templates/form/content/RoleRowType.html.twig
 msgid "Deselect all permissions for this role"
 msgstr "Zrušiť výber všetkých oprávnení pre túto rolu"
 
+#: templates/form/content/RoleSectionType.html.twig
 msgid "Deselect all permissions in section"
 msgstr "Zrušiť výber všetkých povolení v sekcii"
 
+#: templates/crud/detail.html.twig
 msgid "Detail"
 msgstr "Detail"
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Disable"
 msgstr "Zakázať"
 
+#: templates/content/administrator/detail.html.twig
+#: templates/content/administrator/disableTwoFactorAuthentication.html.twig
 msgid "Disable two factor authentication"
 msgstr "Zakázať dvojfaktorové overenie"
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Disabled"
 msgstr "Zakázané"
 
+#: templates/datagrid/grid.html.twig
 msgid "Discard changes"
 msgstr "Zahodiť zmeny"
 
+#: templates/form/content/PromoCodeLimitCollectionType.html.twig
 msgid "Discount"
 msgstr "Zľava"
 
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Discount against basic price"
 msgstr "Zľava voči základnej cene"
 
+#: templates/content/personalData/index.html.twig
 msgid "Display personal information"
 msgstr "Zobrazenie osobných údajov"
 
+#: templates/content/personalData/index.html.twig
 msgid "Display personal information settings"
-msgstr "Zobraziť nastavenia osobných údajov"
+msgstr "Nastavenia zobrazenia osobných údajov"
 
+#: templates/datagrid/grid.html.twig
 msgid "Displaying"
 msgstr "Zobrazuje sa"
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Do you really want to change order status to <strong>%s</strong>?"
 msgstr "Naozaj chcete zmeniť stav objednávky na <strong>%s</strong>?"
 
+#: templates/content/blog/category/list.html.twig
+#: templates/content/category/list.html.twig
 msgid "Do you really want to delete this category?"
 msgstr "Naozaj chcete odstrániť túto kategóriu?"
 
+#: templates/content/uploadedFile/edit.html.twig
 msgid "Do you really want to delete this file? It will be permanently deleted and unassigned from related records."
 msgstr "Naozaj chcete odstrániť tento súbor? Bude trvalo odstránený a odpojený od príbuzných záznamov."
 
+#: src/Component/Datagrid/Datagrid.php
 msgid "Do you really want to delete this item?"
 msgstr "Naozaj chcete odstrániť túto položku?"
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Do you really want to mark the order as paid? This cannot be undone."
 msgstr "Naozaj chcete označiť objednávku ako zaplatenú? Túto akciu nie je možné vrátiť späť."
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "Do you really want to remove sales representative \"%label%\" permanently? It is not used anywhere."
 msgstr "Naozaj chcete trvalo odstrániť obchodného zástupcu \"%label%\"? Nie je používaný nikde."
 
+#: src/Controller/OrderListController.php
 msgid "Do you really want to remove the order?"
 msgstr "Naozaj chcete odstrániť objednávku?"
 
+#: src/Controller/AdvertController.php
 msgid "Do you really want to remove this advert?"
 msgstr "Naozaj chcete odstrániť túto reklamu?"
 
+#: templates/content/category/list.html.twig
 msgid "Do you really want to remove this category even with their SEO mixes?"
 msgstr "Naozaj chcete odstrániť túto kategóriu aj s ich SEO mixami?"
 
+#: src/Controller/ClosedDayController.php
 msgid "Do you really want to remove this holiday / internal day?"
 msgstr "Naozaj chcete odstrániť tento sviatok / interný deň?"
 
+#: src/Controller/NavigationController.php
 msgid "Do you really want to remove this navigation item?"
 msgstr "Naozaj chcete odstrániť túto položku navigácie?"
 
+#: src/Controller/NotificationBarController.php
 msgid "Do you really want to remove this notification bar?"
 msgstr "Naozaj chcete odstrániť tento panel upozornení?"
 
+#: src/Controller/SliderController.php
 msgid "Do you really want to remove this page?"
 msgstr "Naozaj chcete odstrániť túto stránku?"
 
+#: src/Controller/ParameterGroupController.php
 msgid "Do you really want to remove this parameter group? By deleting this parameter group you will unset all groups by associated parameters. This step is irreversible!"
 msgstr "Naozaj chcete odstrániť túto skupinu parametrov? Odstránením tejto skupiny parametrov zrušíte všetky skupiny pre priradené parametre. Tento krok je nezvratný!"
 
+#: src/Controller/PriceListController.php
 msgid "Do you really want to remove this product list? Special prices for products in this list will be removed."
 msgstr "Naozaj chcete odstrániť tento zoznam produktov? Špeciálne ceny pre produkty v tomto zozname budú odstránené."
 
+#: src/Controller/StoreController.php
 msgid "Do you really want to remove this store? This step is irreversible!"
 msgstr "Naozaj chcete odstrániť tento obchod? Tento krok je nezvratný!"
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Do you really want to send the order to Packetery again? Remove the cause of the rejection first, otherwise Packetery will reject it again."
 msgstr "Naozaj chcete objednávku znova odoslať do Packetery? Najskôr odstráňte príčinu odmietnutia, inak ju Packetery znova odmietne."
 
+#: src/Controller/OrderListController.php
+#: src/Controller/PriceListController.php
+#: src/Controller/ProductReviewController.php
+#: templates/content/categorySeo/readyCombination.html.twig
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/productReview/basicInformation.html.twig
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
+#: templates/form/content/AdditionalServicePriceAndVatTableByDomainsType.html.twig
+#: templates/form/content/PriceAndVatTableByDomainsType.html.twig
+#: templates/form/type/MultidomainType.html.twig
+#: templates/partial/quick_domain_filter_select.html.twig
+#: templates/partial/select_domain.html.twig
 msgid "Domain"
 msgstr "Doména"
 
+#: templates/layout/layout.html.twig
 msgid "Domain filter"
 msgstr "Filter domén"
 
+#: templates/content/uploadedFile/edit.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
+#: templates/form/type/fileUpload/filePicker.html.twig
+#: templates/form/type/fileUpload/filesPicker.html.twig
 msgid "Download"
 msgstr "Stiahnuť"
 
+#: templates/content/giftVoucher/edit.html.twig
 msgid "Download PDF"
 msgstr "Stiahnuť PDF"
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Draft"
 msgstr "Rozpracované"
 
+#: templates/partial/_pinned_section.html.twig
 msgid "Drag to reorder"
 msgstr "Pretiahnutím zoradíte"
 
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
 msgid "Drag your file here"
 msgstr "Pretiahnite sem váš súbor"
 
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
 msgid "Drag your files here"
 msgstr "Pretiahnite sem vaše súbory"
 
+#: templates/content/default/cronDetail.html.twig
 msgid "Duration (seconds)"
 msgstr "Trvánie (sekundy)"
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "E-mail"
 msgstr "E-mail"
 
+#: templates/content/superadmin/mailWhitelist.html.twig
 msgid "E-mail whitelist"
 msgstr "Whitelist e-mailových adres"
 
+#: templates/content/superadmin/mailWhitelist.html.twig
 msgid "E-mail whitelist settings"
 msgstr "Nastavenia bieleho zoznamu e-mailov"
 
+#: templates/content/domain/list.html.twig
 msgid "E-shop domains"
 msgstr "Domény e-shopu"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/domain/list.html.twig
 msgid "E-shop identification"
 msgstr "Identifikácia e-shopu"
 
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "EAN"
 msgstr "EAN"
 
+#: src/Component/Datagrid/Datagrid.php
+#: templates/content/customer/listGrid.html.twig
+#: templates/datagrid/grid.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
+#: templates/form/type/CKEditorType.html.twig
+#: templates/form/type/GrapesJsMailType.html.twig
+#: templates/form/type/GrapesJsType.html.twig
 msgid "Edit"
 msgstr "Upraviť"
 
+#: templates/content/administrator/edit.html.twig
 msgid "Edit administrator"
 msgstr "Úprava administrátora"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit billing details"
 msgstr "Upraviť fakturačné údaje"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit delivery address"
 msgstr "Upraviť dodaciu adresu"
 
+#: templates/content/domain/edit.html.twig
 msgid "Edit domain icon"
 msgstr "Upraviť ikonu domény"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Edit items"
 msgstr "Upraviť položky"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit note"
 msgstr "Upraviť poznámku"
 
+#: templates/content/parameter/edit.html.twig
 msgid "Edit parameter"
 msgstr "Upraviť parameter"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit personal data"
 msgstr "Upraviť osobné údaje"
 
+#: templates/content/categorySeo/readyCombination.html.twig
 msgid "Edit the combination with SEO values"
 msgstr "Úprava kombinácie s SEO hodnotami"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit tracking"
 msgstr "Upraviť sledovanie zásielky"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit withdrawal request"
 msgstr "Upraviť žiadosť o odstúpenie"
 
+#: templates/crud/edit.html.twig
 msgid "Editing"
 msgstr "Úprava"
 
+#: templates/content/seo/page/edit.html.twig
 msgid "Editing SEO page"
 msgstr "Upravovanie SEO stránky"
 
+#: src/Component/Config/CrudConfigData.php
 msgid "Editing a record"
 msgstr "Upravovanie položky"
 
+#: templates/content/administrator/edit.html.twig
 msgid "Editing administrator"
 msgstr "Upravovanie administrátora"
 
+#: templates/content/administrator/roleGroup/edit.html.twig
 msgid "Editing administrator role group"
 msgstr "Upravovanie skupiny rolí administrátora"
 
+#: templates/content/article/edit.html.twig
 msgid "Editing article"
 msgstr "Upravovanie článku"
 
+#: templates/content/blog/article/edit.html.twig
 msgid "Editing blog article"
 msgstr "Upravovanie blogového článku"
 
+#: templates/content/blog/category/edit.html.twig
 msgid "Editing blog category"
 msgstr "Úprava kategórie blogu"
 
+#: templates/content/brand/edit.html.twig
 msgid "Editing brand"
 msgstr "Úprava značky"
 
+#: templates/content/category/edit.html.twig
 msgid "Editing category"
 msgstr "Úprava kategórie"
 
+#: templates/content/country/edit.html.twig
 msgid "Editing country"
 msgstr "Úprava krajiny"
 
+#: templates/content/customer/billingAddress/edit.html.twig
+#: templates/content/customer/edit.html.twig
+#: templates/content/customer/user/edit.html.twig
 msgid "Editing customer"
 msgstr "Úprava zákazníka"
 
+#: templates/content/customer/roleGroup/edit.html.twig
 msgid "Editing customer user role group"
 msgstr "Úprava skupiny rolí zákazníckeho používateľa"
 
+#: templates/content/customer/deliveryAddress/edit.html.twig
 msgid "Editing delivery address"
 msgstr "Úprava dodacej adresy"
 
+#: templates/content/mail/edit.html.twig
 msgid "Editing email template"
 msgstr "Úprava emailovej šablóny"
 
+#: templates/content/uploadedFile/edit.html.twig
 msgid "Editing file"
 msgstr "Úprava súboru"
 
+#: templates/content/flag/edit.html.twig
 msgid "Editing flag"
 msgstr "Úprava značky"
 
+#: templates/content/giftPlan/edit.html.twig
 msgid "Editing gift plan"
 msgstr "Úprava darčekového plánu"
 
+#: templates/content/giftVoucher/edit.html.twig
 msgid "Editing gift voucher"
 msgstr "Editácia darčekového poukazu"
 
+#: src/Controller/OrderDetailController.php
 msgid "Editing order - Nr. %number%"
 msgstr "Úprava objednávky - č. %number%"
 
+#: templates/content/parameterValue/edit.html.twig
 msgid "Editing parameter of type color"
 msgstr "Úprava parametra typu farba"
 
+#: templates/content/payment/edit.html.twig
 msgid "Editing payment"
 msgstr "Úprava platby"
 
+#: templates/content/product/edit.html.twig
 msgid "Editing product"
 msgstr "Úprava produktu"
 
+#: templates/content/promoCode/edit.html.twig
 msgid "Editing promo code"
 msgstr "Upraviť promo kód"
 
+#: templates/content/transport/edit.html.twig
 msgid "Editing shipping"
 msgstr "Úprava doručovania"
 
+#: templates/content/stock/edit.html.twig
 msgid "Editing warehouse"
 msgstr "Úprava skladu"
 
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Email"
 msgstr "E-mail"
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "Email allowed recipients (whitelist)"
 msgstr "Povolení príjemcovia e-mailov (whitelist)"
 
+#: templates/content/newsletter/list.html.twig
 msgid "Email newsletter"
 msgstr "E-mailový newsletter"
 
+#: templates/content/mail/setting.html.twig
 msgid "Email settings"
 msgstr "Nastavenia e-mailu"
 
+#: templates/content/mail/detail.html.twig
 msgid "Email template"
 msgstr "E-mailová šablóna"
 
+#: templates/content/mail/list.html.twig
 msgid "Email templates"
 msgstr "E-mailové šablóny"
 
+#: templates/content/mail/list.html.twig
 msgid "Email templates settings"
 msgstr "Nastavenia e-mailových šablón"
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "Emails are sent normally on this domain"
 msgstr "E-maily sa na tejto doméne odosielajú normálne"
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "Emails will be sent only to addresses matching at least one of these patterns:"
 msgstr "E-maily budú odoslané iba na adresy, ktoré zodpovedajú aspoň jednému z týchto vzorov:"
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Enable"
 msgstr "Povoliť"
 
+#: templates/content/administrator/detail.html.twig
 msgid "Enable two factor authentication"
 msgstr "Zapnúť dvojfaktorové overovanie"
 
+#: templates/content/administrator/detail.html.twig
+#: templates/content/administrator/enableTwoFactorAuthenticationByEmail.html.twig
 msgid "Enable two factor authentication via email"
 msgstr "Zapnúť dvojfaktorové overovanie pomocou e-mailu"
 
+#: templates/content/administrator/detail.html.twig
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "Enable two factor authentication with Google Authenticator"
 msgstr "Zapnúť dvojfaktorové overovanie pomocou Google Autentikátora"
 
+#: templates/content/administrator/detail.html.twig
 msgid "Enable via email"
 msgstr "Zapnúť pomocou e-mailu"
 
+#: templates/content/administrator/detail.html.twig
 msgid "Enable with Google Authenticator"
 msgstr "Zapnúť pomocou Google Autentikátora"
 
+#: templates/content/administrator/disableTwoFactorAuthentication.html.twig
 msgid "Enter a 6 digit authentication from your email."
 msgstr "Vložte 6-miestny overovací kód z e-mailu"
 
+#: templates/content/administrator/disableTwoFactorAuthentication.html.twig
 msgid "Enter a 6 digit authentication from your two factor authentication mobile application."
 msgstr "Zadajte 6-miestny autentifikačný kód z vašej mobilnej aplikácie pre dvojfaktorovú autentifikáciu."
 
+#: templates/content/login/LoginFormTwoFA.html.twig
 msgid "Enter one-time passcode."
 msgstr "Vložte jednorazový prístupový kód."
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Entity ID"
 msgstr "ID entity"
 
+#: templates/content/default/cronListGrid.html.twig
+#: templates/content/default/cronModuleRunsListGrid.html.twig
 msgid "Error"
 msgstr "Chyba"
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Error message of the last run"
 msgstr "Chybové hlásenie posledného behu"
 
+#: src/Controller/PriceListController.php
 msgid "Error while importing CSV file."
 msgstr "Chyba pri importe CSV súboru."
 
+#: templates/form/content/PriceAndVatTableByDomainsType.html.twig
+#: templates/form/content/PricesByPricingGroupsType.html.twig
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Excl. VAT"
 msgstr "Bez DPH"
 
+#: src/Controller/ClosedDayController.php
 msgid "Excluded stores"
 msgstr "Vylúčené obchody"
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Expected delivery date"
 msgstr "Predpokladaný termín doručenia"
 
+#: templates/content/giftVoucher/statusBadge.html.twig
+msgctxt "gift voucher"
 msgid "Expired"
-msgstr "Vyprsané"
+msgstr "Vypršal"
 
+#: templates/content/priceList/grid/validityStatus.html.twig
+msgctxt "price list"
+msgid "Expired"
+msgstr "Vypršal"
+
+#: src/Controller/PriceListController.php
 msgid "Export CSV"
 msgstr "Exportovať CSV"
 
+#: templates/content/newsletter/list.html.twig
 msgid "Export email list in CSV format"
 msgstr "Exportovať zoznam e-mailov vo formáte CSV"
 
+#: templates/content/categorySeo/list.html.twig
+#: templates/content/flag/deleteForbidden.html.twig
 msgid "Extended SEO categories"
 msgstr "Rozšírené SEO kategórie"
 
+#: templates/content/categorySeo/newCategory.html.twig
+#: templates/content/categorySeo/newCombinations.html.twig
+#: templates/content/categorySeo/newFilters.html.twig
+#: templates/content/categorySeo/readyCombination.html.twig
 msgid "Extended SEO category"
 msgstr "Rozšírená SEO kategória"
 
+#: templates/content/categorySeo/newCombinations.html.twig
 msgid "Extended SEO category %categoryName% - combinations"
 msgstr "Rozšírená SEO kategória %categoryName% - kombinácie"
 
+#: templates/content/categorySeo/newFilters.html.twig
 msgid "Extended SEO category %categoryName% - filters"
 msgstr "Rozšírená SEO kategória %categoryName% - filtre"
 
+#: templates/content/categorySeo/newCategory.html.twig
 msgid "Extended SEO category - category selection"
 msgstr "Rozšírená SEO kategória - výber kategórie"
 
+#: templates/content/categorySeo/readyCombination.html.twig
 msgid "Extended SEO category - editing the combination with SEO values"
 msgstr "Rozšírená SEO kategória - úprava kombinácie s SEO hodnotami"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "External transaction ID"
 msgstr "Externé ID transakcie"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Feeds"
 msgstr "Feedy"
 
+#: templates/content/uploadedFile/detail.html.twig
+#: templates/content/uploadedFile/edit.html.twig
 msgid "File"
 msgstr "Súbor"
 
+#: templates/form/type/fileUpload/FileUploadType.html.twig
 msgid "File will be removed from the record after saving"
 msgstr "Súbor bude po uložení odobraný zo záznamu"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/uploadedFile/list.html.twig
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Files"
 msgstr "Súbory"
 
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Fill in the withdrawal data and save this form to change the order status to withdrawn. Closing the window will keep the current status."
 msgstr "Vyplňte údaje o odstúpení a uložte tento formulár, čím zmeníte stav objednávky na Odstúpené od zmluvy. Zatvorením okna zostane zachovaný aktuálny stav."
 
+#: src/Controller/SalesRepresentativeController.php
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "First name"
 msgstr "Krstné meno"
 
+#: templates/content/categorySeo/readyCombination.html.twig
+#: templates/content/flag/detail.html.twig
+#: templates/form/content/PromoCodeFlagCollectionType.html.twig
 msgid "Flag"
 msgstr "Značka"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/flag/list.html.twig
 msgid "Flags"
 msgstr "Príznaky"
 
+#: templates/content/flag/list.html.twig
 msgid "Flags overview"
 msgstr "Prehľad značiek"
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
 msgid "For security reasons, password reset links are only valid for a limited time."
 msgstr "Z bezpečnostných dôvodov je odkaz na reset hesla platný iba určitú dobu."
 
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
 msgid "Free from order value"
 msgstr "Zadarmo od hodnoty objednávky"
 
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
 msgid "Free shipping and payment"
 msgstr "Bezplatná doprava a platba"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/promoCode/listGrid.html.twig
 msgid "Free transport and payment"
 msgstr "Doprava a platba zadarmo"
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Friday"
 msgstr "Piatok"
 
+#: templates/form/content/PromoCodeLimitCollectionType.html.twig
 msgid "From (with VAT)"
 msgstr "Od (s DPH)"
 
+#: templates/content/priceList/grid/validityStatus.html.twig
 msgid "Future"
-msgstr "Budúcnosť"
+msgstr "Budúci"
 
+#: templates/content/feed/listGrid.html.twig
 msgid "Generate"
 msgstr "Generovať"
 
+#: templates/content/giftPlan/detail.html.twig
 msgid "Gift plan"
 msgstr "Darčekový plán"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/giftPlan/list.html.twig
 msgid "Gift plans"
 msgstr "Darčekové plány"
 
+#: templates/content/giftPlan/setGiftPrice.html.twig
 msgid "Gift price"
 msgstr "Cena darčeka"
 
+#: templates/content/giftVoucher/detail.html.twig
 msgid "Gift voucher"
 msgstr "Darčekový poukaz"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/giftVoucher/list.html.twig
 msgid "Gift vouchers"
 msgstr "Darčekové poukazy"
 
+#: templates/content/blog/article/statusItems.html.twig
+#: templates/content/product/visibilityItems.html.twig
+#: templates/layout/layout.html.twig
 msgid "Go to Frontend"
 msgstr "Prejsť na Frontend"
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Go to associated customer user"
 msgstr "Prejsť na priradeného zákazníka"
 
+#: templates/bundles/TwigBundle/Exception/error404.html.twig
 msgid "Go to dashboard"
 msgstr "Prejsť na nástenku"
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
 msgid "Go to login page"
 msgstr "Prejsť na prihlasovaciu stránku"
 
+#: templates/datagrid/grid.html.twig
 msgid "Go to page:"
 msgstr "Prejsť na stránku:"
 
+#: templates/content/default/index.html.twig
 msgid "Go to product advanced search"
 msgstr "Prejsť na pokročilé vyhľadávanie produktov"
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "GoPay API return error - go to GoPay admin and find transaction %paymentId% and check if is all right."
 msgstr "GoPay API vrátilo chybu - prejdite do administrácie GoPay, vyhľadajte transakciu %paymentId% a skontrolujte, či je všetko v poriadku."
 
+#: templates/form/content/RoleRowType.html.twig
+#: templates/form/content/RoleSectionType.html.twig
 msgid "Granted"
 msgstr "Udelené"
 
+#: templates/content/heureka/setting.html.twig
 msgid "Heureka - Verified by Customer"
 msgstr "Heureka - Overenené zákazníkmi"
 
+#: templates/content/heureka/setting.html.twig
 msgid "Heureka - Verified by Customer service does not support the language of this domain."
 msgstr "Služba Heureka - Overené zákazníkmi nepodporuje jazyk tejto domény."
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Heureka agreement"
 msgstr "Súhlas s Heurekou"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Heureka setting"
 msgstr "Nastavenie Heureky"
 
+#: src/Component/OrderDetail/OrderDetailTabProvider.php
+#: templates/content/administrator/edit.html.twig
+#: templates/content/complaint/edit.html.twig
+#: templates/content/customer/billingAddress/edit.html.twig
+#: templates/content/customer/edit.html.twig
+#: templates/content/customer/user/edit.html.twig
+#: templates/content/payment/edit.html.twig
+#: templates/content/transport/edit.html.twig
+#: templates/crud/edit.html.twig
 msgid "History"
 msgstr "História"
 
+#: src/Controller/ClosedDayController.php
 msgid "Holiday / internal day"
 msgstr "Sviatok / interný deň"
 
+#: src/Controller/ClosedDayController.php
 msgid "Holidays and internal days"
 msgstr "Sviatky a interné dni"
 
+#: templates/content/closedDay/holidaysImport.html.twig
 msgid "Holidays import"
 msgstr "Import sviatkov"
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "IP address"
 msgstr "IP adresa"
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "If you cannot scan the QR code, you can manually enter the following secret key:"
 msgstr "Ak nemôžete nascánovať QR kód, môžete ručne zadať nasledujúci tajný kľúč:"
 
+#: templates/content/currency/listGrid.html.twig
 msgid "If you change currency settings, prices of all products will be recalculated"
 msgstr "Ak zmeníte nastavenia meny, ceny všetkých produktov budú prepočítané"
 
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Image"
 msgstr "Obrázok"
 
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Image will be deleted after saving"
 msgstr "Obrázok bude po uložení zmazaný."
 
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "Images"
 msgstr "Obrázky"
 
+#: src/Controller/PriceListController.php
 msgid "Import CSV"
 msgstr "Importovať CSV"
 
+#: src/Controller/ClosedDayController.php
 msgid "Import holidays"
 msgstr "Import sviatkov"
 
+#: templates/content/priceList/import.html.twig
 msgid "Import price list"
 msgstr "Importovať cenník"
 
+#: src/Controller/ClosedDayController.php
 msgid "Imported <strong>%count%</strong> holiday.|Imported <strong>%count%</strong> holidays."
 msgstr "Importovaný <strong>%count%</strong> sviatok.|Importované <strong>%count%</strong> sviatky.|Importovaných <strong>%count%</strong> sviatkov."
 
+#: templates/content/category/list.html.twig
 msgid "In a particular domain tab it is not possible to adjust the order and plunge of categories. Please go to the category detail or to overview of categories of all domains"
 msgstr "V konkrétnej záložke domény nie je možné upraviť poradie a zaradenie kategórií. Prosím, choďte do detailu kategórie alebo do prehľadu kategórií všetkých domén"
 
+#: templates/form/content/PriceAndVatTableByDomainsType.html.twig
+#: templates/form/content/PricesByPricingGroupsType.html.twig
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Incl. VAT"
 msgstr "Vrát. DPH"
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Index alias"
 msgstr "Alias indexu"
 
+#: templates/content/elasticsearch/_entityDataButton.html.twig
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Indexed data"
 msgstr "Indexované dáta"
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Inquired product"
 msgstr "Dopytovaný produkt"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/inquiry/list.html.twig
 msgid "Inquiries"
 msgstr "Dopyty"
 
+#: templates/content/inquiry/list.html.twig
 msgid "Inquiries overview"
 msgstr "Prehľad dopytov"
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Inquiry by"
 msgstr "Dopyt od"
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Internal ID"
 msgstr "Interné ID"
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
 msgid "Invalid reset password hash for administrator"
 msgstr "Neplatný hash pre reset hesla administrátora"
 
+#: templates/content/login/LoginFormTwoFA.html.twig
 msgid "Invalid two-factor authentication code."
 msgstr "Neplatný kód dvojfaktorového overenia."
 
+#: templates/content/blog/category/list.html.twig
 msgid "It is not possible to update order and indentation of blog categories on specific domain tab. Please go to the category detail or blog category overview for all domains"
 msgstr "Nie je možné aktualizovať poradie a odsadenie blog kategórií na konkrétnej záložke domény. Prosím, choďte do detailu kategórie alebo prehľadu blog kategórií pre všetky domény"
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "It is possible to use this when creating a link: mark the text you want to create the link from with mouse and push the Link button (top right, interconnected staples icon). In the popup menu select the protocol &lt;different&gt; and insert the text \"%orderDetailUrlConstant%\" in the URL field (Including the braces)"
 msgstr "Lze použít pri vytvárení odkazu takto: myší označíte text, ze kterého chcete vytvorit odkaz, a klepnete na tlačítko Odkaz (vpravo nahore, ikonka propojených sponek). Ve vyskakovacím menu vyberete protokol &lt;jiný&gt; a do políčka URL vložíte text \"%orderDetailUrlConstant%\" (včetne složených závorek)."
 
+#: templates/content/order/preview.html.twig
 msgid "Item name"
 msgstr "Názov položky"
 
+#: src/Component/OrderDetail/OrderDetailTabProvider.php
 msgid "Items"
 msgstr "Položky"
 
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Keep empty if you do not want to limit the price by products' weight"
 msgstr "Nechajte prázdne, ak nechcete obmedziť cenu podľa hmotnosti produktov"
 
+#: templates/content/languageConstant/edit.html.twig
 msgid "Language constant translation"
 msgstr "Preklad jazykovej konštanty"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/languageConstant/list.html.twig
 msgid "Language constants"
 msgstr "Jazykové konštanty"
 
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Last %limit% customer orders"
 msgstr "Posledných %limit% objednávok zákazníka"
 
+#: templates/content/default/index.html.twig
 msgid "Last 7 days"
 msgstr "Posledných 7 dní"
 
+#: templates/content/administrator/edit.html.twig
 msgid "Last action"
 msgstr "Posledná akcia"
 
+#: src/Controller/SalesRepresentativeController.php
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Last name"
 msgstr "Priezvisko"
 
+#: src/Controller/PriceListController.php
 msgid "Last update"
 msgstr "Posledná aktualizácia"
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Legal & Compliance"
 msgstr "Právne predpisy"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Legal conditions article setting"
 msgstr "Nastavenie článku o právnych podmienkach"
 
+#: src/Controller/SliderController.php
+#: templates/content/article/listGrid.html.twig
 msgid "Link"
 msgstr "Odkaz"
 
-msgid "Link [abbreviation]"
+#: templates/content/article/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Link"
 msgstr "O"
 
+#: templates/content/brand/list.html.twig
 msgid "Link to the overview of brands"
 msgstr "Odkaz na prehľad značiek"
 
+#: templates/content/languageConstant/list.html.twig
 msgid "List of language constants"
 msgstr "Zoznam jazykových konštant"
 
+#: templates/content/product/edit.html.twig
+#: templates/content/product/listGrid.html.twig
 msgid "Loading"
 msgstr "Načítava sa"
 
+#: assets/src/controllers/order_detail_tabs_controller.js
 msgid "Loading..."
 msgstr "Načítava sa..."
 
+#: templates/content/article/new.html.twig
 msgid "Location"
 msgstr "Umiestnenie"
 
+#: templates/content/login/LoginFormTwoFA.html.twig
+#: templates/content/login/loginForm.html.twig
 msgid "Log in"
 msgstr "Prihlásiť sa"
 
+#: templates/content/customer/loginAsUserLinkMacro.html.twig
 msgid "Log in as user"
 msgstr "Prihlásiť sa ako používateľ"
 
+#: src/Component/Menu/Dropdown/DefaultAdminDropdownMenuItemProvider.php
 msgid "Log out"
 msgstr "Odhlásiť sa"
 
+#: templates/content/login/LoginFormTwoFA.html.twig
+#: templates/content/login/loginForm.html.twig
 msgid "Login"
 msgstr "Prihlásenie"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Mail setting"
 msgstr "Nastavenie mailov"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Mail templates"
 msgstr "Šablóny e-mailov"
 
+#: templates/form/type/UrlListType.html.twig
 msgid "Main URL can't be deleted"
 msgstr "Hlavná URL nemôže byť odstránená"
 
+#: templates/form/type/TreeSelectionType.html.twig
 msgid "Main category"
 msgstr "Hlavná kategória"
 
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Main image"
 msgstr "Hlavný obrázok"
 
+#: templates/content/product/listGrid.html.twig
 msgid "Main variant"
 msgstr "Hlavný variant"
 
-msgid "Main variant [abbreviation]"
+#: templates/content/product/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Main variant"
 msgstr "H"
 
+#: templates/content/product/list.html.twig
 msgid "Make modification"
 msgstr "Vykonať úpravu"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Manage refund"
 msgstr "Spravovať refundáciu"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Manual correction"
 msgstr "Ručná korekcia"
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Marketing & Promotions"
 msgstr "Marketing a propagácia"
 
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Maximum weight of products"
 msgstr "Maximálna hmotnosť produktov"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/unit/list.html.twig
 msgid "Measurement units"
 msgstr "Merné jednotky"
 
+#: templates/content/unit/list.html.twig
 msgid "Measurement units overview"
 msgstr "Prehľad Measurement units"
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Medium"
 msgstr "Stredné"
 
+#: templates/partial/flash_message/history.html.twig
 msgid "Message history"
 msgstr "História správ"
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Message text"
 msgstr "Text správy"
 
+#: templates/content/blog/article/listGrid.html.twig
 msgid "Mixed"
 msgstr "Rôzne"
 
+#: templates/datagrid/grid.html.twig
 msgid "Modifications"
 msgstr "Modifikácie"
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Monday"
 msgstr "Pondelok"
 
+#: templates/content/blog/category/list.html.twig
+#: templates/content/category/list.html.twig
+#: templates/form/type/SortableValuesType.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Move"
 msgstr "Presunúť"
 
+#: src/Component/Menu/Dropdown/DefaultAdminDropdownMenuItemProvider.php
 msgid "My account"
 msgstr "Môj účet"
 
+#: src/Controller/AdditionalServiceController.php
+#: src/Controller/AdvertController.php
+#: src/Controller/BlogArticleAuthorController.php
+#: src/Controller/ClosedDayController.php
+#: src/Controller/NavigationController.php
+#: src/Controller/ParameterGroupController.php
+#: src/Controller/SliderController.php
+#: src/Controller/StoreController.php
+#: src/Controller/TransportGroupController.php
+#: templates/form/content/ComplaintItemsType.html.twig
+#: templates/form/content/OrderItemsType.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
+#: templates/form/type/fileUpload/AbstractMultiplePickerType.html.twig
 msgid "Name"
 msgstr "Názov"
 
+#: src/Controller/BlogArticleAuthorController.php
+msgctxt "person"
+msgid "Name"
+msgstr "Meno"
+
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/NavigationController.php
 msgid "Navigation"
 msgstr "Navigácia"
 
+#: src/Controller/NavigationController.php
 msgid "Navigation item"
 msgstr "Položka navigácie"
 
+#: src/Controller/NavigationController.php
 msgid "Navigation items"
 msgstr "Položky navigácie"
 
+#: templates/content/seo/page/new.html.twig
 msgid "New SEO page"
 msgstr "Nová SEO stránka"
 
+#: templates/content/administrator/new.html.twig
 msgid "New administrator"
 msgstr "Nový administrátor"
 
+#: templates/content/administrator/roleGroup/new.html.twig
 msgid "New administrator role group"
 msgstr "Nová skupina rolí administrátora"
 
+#: templates/content/article/new.html.twig
 msgid "New article"
 msgstr "Nový článok"
 
+#: templates/content/blog/article/new.html.twig
 msgid "New blog article"
 msgstr "Nový blogový článok"
 
+#: templates/content/blog/category/new.html.twig
 msgid "New blog category"
 msgstr "Nová kategória blogu"
 
+#: templates/content/brand/new.html.twig
 msgid "New brand"
 msgstr "Nová značka"
 
+#: templates/content/category/new.html.twig
 msgid "New category"
 msgstr "Nová kategória"
 
+#: templates/content/country/new.html.twig
 msgid "New country"
 msgstr "Nová krajina"
 
+#: templates/content/customer/new.html.twig
 msgid "New customer"
 msgstr "Nový zákazník"
 
+#: templates/content/customer/roleGroup/new.html.twig
 msgid "New customer user role group"
 msgstr "Nová skupina rolí zákazníckeho používateľa"
 
+#: templates/content/default/index.html.twig
 msgid "New customers"
 msgstr "Noví zákazníci"
 
+#: templates/content/customer/deliveryAddress/new.html.twig
 msgid "New delivery address"
 msgstr "Nová dodacia adresa"
 
+#: templates/content/flag/new.html.twig
 msgid "New flag"
 msgstr "Nová značka"
 
+#: templates/content/giftPlan/new.html.twig
 msgid "New gift plan"
 msgstr "Nový darčekový plán"
 
+#: templates/content/giftVoucher/new.html.twig
 msgid "New gift voucher"
 msgstr "Nový darčekový poukaz"
 
+#: templates/content/default/index.html.twig
 msgid "New orders"
 msgstr "Nové objednávky"
 
+#: templates/content/parameter/new.html.twig
 msgid "New parameter"
 msgstr "Nový parameter"
 
+#: templates/content/payment/new.html.twig
 msgid "New payment"
 msgstr "Nová platba"
 
+#: src/Controller/PriceListController.php
 msgid "New price list <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was created."
 msgstr "Nový cenník <strong><a href=\"{{ url }}\">{{ name }}</a></strong> bol vytvorený."
 
+#: templates/content/product/new.html.twig
 msgid "New product"
 msgstr "Nový produkt"
 
+#: templates/content/promoCode/new.html.twig
 msgid "New promo code"
 msgstr "Nový promo kód"
 
+#: src/Component/Config/CrudConfigData.php
+#: templates/crud/new.html.twig
 msgid "New record"
 msgstr "Nový záznam"
 
+#: templates/content/default/index.html.twig
 msgid "New registered customers"
 msgstr "Novoregistrovaní zákazníci"
 
+#: templates/content/transport/new.html.twig
 msgid "New shipping"
 msgstr "Nová doručovacia metóda"
 
+#: templates/form/content/ParameterValueConversionListType.html.twig
 msgid "New value"
 msgstr "Nová hodnota"
 
+#: templates/content/stock/new.html.twig
 msgid "New warehouse"
 msgstr "Nový sklad"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Newsletter"
 msgstr "Newsletter"
 
+#: assets/src/js/utils/confirmWindow.js
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "No"
 msgstr "Nie"
 
+#: templates/content/seo/page/listGrid.html.twig
 msgid "No SEO pages found."
 msgstr "Neboli nájdené žiadne SEO stránky."
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "No URLs so far."
 msgstr "Zatiaľ žiadne URL."
 
+#: templates/content/vat/listGrid.html.twig
 msgid "No VAT rate found. You have to create some first."
 msgstr "Neboli nájdené žiadne DPH sadzby. Najskôr musíte nejaké vytvoriť."
 
+#: templates/content/article/list.html.twig
 msgid "No articles found on this domain. You have to create some first."
 msgstr "Na tejto doméne neboli nájdené žiadne články. Najskôr musíte nejaké vytvoriť."
 
+#: templates/content/blog/article/listGrid.html.twig
 msgid "No blog articles found."
 msgstr "Neboli nájdené žiadne články blogu."
 
+#: templates/content/brand/listGrid.html.twig
 msgid "No brands found. You have to create some first."
 msgstr "Neboli nájdené žiadne značky. Najskôr musíte nejaké vytvoriť."
 
+#: templates/content/categorySeo/listGrid.html.twig
 msgid "No combinations of SEO categories found."
 msgstr "Neboli nájdené žiadne kombinácie SEO kategórií."
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "No complaint statuses found."
 msgstr "Nenájdené žiadne stavy reklamácií."
 
+#: templates/content/complaint/listGrid.html.twig
 msgid "No complaints found."
 msgstr "Neboli nájdené žiadne reklámacie."
 
+#: templates/content/country/listGrid.html.twig
 msgid "No countries found. You have to create some first."
 msgstr "Neboli nájdené žiadne krajiny. Najskôr musíte nejaké vytvoriť."
 
+#: templates/content/default/cronModuleRunsListGrid.html.twig
 msgid "No cron runs found."
 msgstr "Neboli nájdené žiadne spustenia cronu."
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "No crons found."
 msgstr "Žiadne crony nenájdené"
 
+#: templates/content/currency/listGrid.html.twig
 msgid "No currencies found. You have to create some first."
 msgstr "Neboli nájdené žiadne meny. Najskôr musíte nejakú vytvoriť."
 
+#: templates/content/customer/listGrid.html.twig
 msgid "No customers found."
 msgstr "Neboli nájdení žiadni zákazníci."
 
+#: templates/content/domain/listGrid.html.twig
 msgid "No domains so far."
 msgstr "Zatiaľ nie sú žiadne domény."
 
+#: templates/content/mail/listGrid.html.twig
 msgid "No email templates found. You have to create some first."
 msgstr "Neboli nájdené žiadne e-mailové šablóny. Najskôr musíte nejaké vytvoriť."
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "No email will be sent from this domain."
 msgstr "Z tejto domény nebudú odoslané žiadne e-maily."
 
+#: templates/content/uploadedFile/listGrid.html.twig
 msgid "No files found."
 msgstr "Žiadne súbory neboli nájdené."
 
+#: templates/content/flag/listGrid.html.twig
 msgid "No flags found. You have to create some first."
 msgstr "Neboli nájdené žiadne príznaky. Musíte najskôr nejaký vytvoriť."
 
+#: templates/content/giftPlan/listGrid.html.twig
 msgid "No gift plan found. You have to create some first."
 msgstr "Neboli nájdené žiadne darčekové plány. Musíte najskôr nejaký vytvoriť."
 
+#: templates/content/giftVoucher/listGrid.html.twig
 msgid "No gift vouchers found."
 msgstr "Neboli nájdené žiadne darčekové poukazy."
 
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "No images have been uploaded for this review."
 msgstr "Neboli nahrané žiadne obrázky pre túto recenziu."
 
+#: templates/content/inquiry/listGrid.html.twig
 msgid "No inquiries found."
 msgstr "Neboli nájdené žiadne poptávky."
 
+#: templates/content/entityLog/listGrid.html.twig
+#: templates/content/entityLog/timeline.html.twig
 msgid "No logs created so far."
 msgstr "Žiadne protokoly nie sú zatiaľ vytvorené."
 
+#: templates/content/order/listGrid.html.twig
 msgid "No order found."
 msgstr "Nebola nájdená žiadna objednávka."
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "No orders status found."
 msgstr "Nenájdený žiaden stav objednávky."
 
+#: templates/content/parameter/listGrid.html.twig
 msgid "No parameters found. You have to create some first."
 msgstr "Neboli nájdené žiadne parametre. Najskôr musíte nejaké vytvoriť."
 
+#: templates/content/payment/listGrid.html.twig
 msgid "No payments created so far."
 msgstr "Zatiaľ neboli vytvorené žiadne platby."
 
+#: templates/content/pricing/groups/listGrid.html.twig
 msgid "No pricing groups found. You have to create some first."
 msgstr "Neboli nájdené žiadne cenové skupiny. Najskôr musíte nejakú vytvoriť."
 
+#: templates/content/product/listGrid.html.twig
 msgid "No product found."
 msgstr "Nebol nájdený žiadny produkt."
 
+#: templates/content/promoCode/listGrid.html.twig
 msgid "No promo codes found. You have to create some first."
 msgstr "Neboli nájdené žiadne zľavové kupóny. Najskôr musíte nejaký vytvoriť."
 
+#: templates/datagrid/grid.html.twig
 msgid "No records found."
 msgstr "Neboli nájdené žiadne záznamy."
 
+#: templates/partial/search_result.html.twig
 msgid "No results found"
 msgstr "Neboli nájdené žiadne výsledky."
 
+#: templates/content/transport/listGrid.html.twig
 msgid "No shipping created so far."
 msgstr "Zatiaľ nebola vytvorená žiadna doprava."
 
+#: templates/content/newsletter/listGrid.html.twig
 msgid "No subscribers found."
 msgstr "Neboli nájdení žiadni odoberatelia."
 
+#: templates/content/unit/listGrid.html.twig
 msgid "No units found. You have to create some first."
 msgstr "Neboli nájdené žiadne jednotky. Najskôr musíte nejaké vytvoriť."
 
+#: templates/content/store/grid/stock.html.twig
 msgid "No warehouse associated"
 msgstr "Žiadny sklad nie je priradený"
 
+#: templates/content/watchdog/detail/listGrid.html.twig
+#: templates/content/watchdog/listGrid.html.twig
 msgid "No watchdog found."
 msgstr "Nebol nájdený žiadny watchdog."
 
+#: templates/content/order/detail/components/withdrawal_tab.html.twig
 msgid "No withdrawal request data."
 msgstr "Nie sú dostupné žiadne údaje žiadosti o odstúpenie."
 
+#: templates/partial/store_links.html.twig
 msgid "Not assigned to any store"
 msgstr "Žiadna predajňa nie je priradená"
 
+#: templates/form/content/RoleRowType.html.twig
 msgid "Not granted"
 msgstr "Neudelené"
 
+#: templates/content/product/listGrid.html.twig
+#: templates/content/product/visibilityItems.html.twig
 msgid "Not sellable"
 msgstr "Nepredajné"
 
+#: templates/content/product/listGrid.html.twig
+#: templates/content/product/visibilityItems.html.twig
 msgid "Not visible"
 msgstr "Nie je viditeľné"
 
+#: templates/content/entityLog/timeline.html.twig
+#: templates/content/inquiry/detail.html.twig
+#: templates/content/order/detail/sections/note_view.html.twig
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Note"
 msgstr "Poznámka"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Note saved."
 msgstr "Poznámka uložená."
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/NotificationBarController.php
 msgid "Notification bar"
 msgstr "Panel s upozorneniami"
 
+#: src/Controller/NotificationBarController.php
 msgid "Notification bars"
 msgstr "Panely s upozorneniami"
 
+#: templates/content/topProduct/list.html.twig
 msgid "Number of selected products is not limited, however only %limit% will be displayed on frontend."
 msgstr "Počet vybraných produktov nie je obmedzený, avšak na frontende sa zobrazí iba %limit%."
 
+#: templates/content/default/cronListGrid.html.twig
+#: templates/content/default/cronModuleRunsListGrid.html.twig
 msgid "Ok"
 msgstr "Ok"
 
+#: templates/form/content/ParameterValueConversionListType.html.twig
 msgid "Old value"
 msgstr "Stará hodnota"
 
+#: templates/bundles/TwigBundle/Exception/error500.html.twig
 msgid "Oops! Error occurred."
 msgstr "Jejda! Nastala chyba."
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
+#: templates/form/type/UrlListType.html.twig
 msgid "Open in a new tab"
 msgstr "Otvoriť v novej karte"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Open product detail"
 msgstr "Otvoriť detail produktu"
 
+#: templates/layout/layout.html.twig
 msgid "Open user menu"
 msgstr "Otvoriť menu používateľa"
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Order"
 msgstr "Objednávka"
 
+#: src/Controller/OrderListController.php
+#: templates/content/order/detail/edit.html.twig
 msgid "Order Nr."
 msgstr "Č. objednávky"
 
+#: templates/content/order/preview.html.twig
 msgid "Order Nr. %orderNumber%"
 msgstr "Č. objednávky %orderNumber%"
 
+#: src/Controller/OrderListController.php
 msgid "Order Nr. <strong>{{ number }}</strong> deleted"
 msgstr "Objednávka č. <strong>{{ number }}</strong> odstránená"
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Order URL address"
 msgstr "URL adresa objednávky"
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Order confirmation page"
 msgstr "Stránka potvrdenia objednávky"
 
+#: src/Controller/OrderDetailController.php
 msgid "Order could not be sent to Packetery."
 msgstr "Objednávku sa nepodarilo odoslať do Packetery."
 
+#: templates/content/order/detail/edit.html.twig
 msgid "Order detail"
 msgstr "Detail objednávky"
 
+#: src/Controller/OrderDetailController.php
 msgid "Order has been marked as paid."
 msgstr "Objednávka bola označená ako zaplatená."
 
+#: src/Controller/OrderDetailController.php
 msgid "Order has been sent to Packetery."
 msgstr "Objednávka bola odoslaná do Packetery."
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Order has not been sent to GoPay"
 msgstr "Objednávka nebola odoslaná do GoPay"
 
+#: src/Controller/OrderDetailController.php
 msgid "Order is not waiting to be sent to Packetery again."
 msgstr "Objednávka nečaká na opätovné odoslanie do Packetery."
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Order items"
 msgstr "Položky objednávky"
 
+#: src/Component/OrderDetail/LiveComponent/ItemsTabComponent.php
 msgid "Order items have been saved."
 msgstr "Položky objednávky boli uložené."
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Order number"
 msgstr "Číslo objednávky"
 
+#: src/Component/OrderDetail/LiveComponent/WithdrawalStatusModalComponent.php
+#: src/Controller/OrderDetailController.php
 msgid "Order status has been changed."
 msgstr "Stav objednávky bol zmenený."
 
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Order status is not changed yet!"
 msgstr "Stav objednávky ešte nebol zmenený!"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Order statuses"
 msgstr "Stavy objednávok"
 
+#: templates/content/orderStatus/list.html.twig
 msgid "Order statuses overview"
 msgstr "Prehľad stavov objednávok"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Order submitted page setting"
 msgstr "Nastavenie stránky odoslanej objednávky"
 
+#: templates/content/categorySeo/readyCombination.html.twig
 msgid "Ordering"
-msgstr "Objednávanie"
+msgstr "Radenie"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/order/list.html.twig
 msgid "Orders"
 msgstr "Objednávky"
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Orders & Customers"
 msgstr "Objednávky a zákazníci"
 
+#: templates/content/order/list.html.twig
 msgid "Orders overview"
 msgstr "Prehľad objednávok"
 
+#: templates/content/default/index.html.twig
 msgid "Orders sold"
 msgstr "Predaných objednávok"
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Origin"
 msgstr "Pôvod"
 
+#: templates/content/administrator/list.html.twig
+#: templates/content/administrator/roleGroup/list.html.twig
+#: templates/content/article/list.html.twig
+#: templates/content/bestsellingProduct/list.html.twig
+#: templates/content/blog/article/list.html.twig
+#: templates/content/blog/category/list.html.twig
+#: templates/content/brand/list.html.twig
+#: templates/content/category/list.html.twig
+#: templates/content/categorySeo/list.html.twig
+#: templates/content/complaint/list.html.twig
+#: templates/content/complaintStatus/list.html.twig
+#: templates/content/country/list.html.twig
+#: templates/content/customer/list.html.twig
+#: templates/content/customer/roleGroup/list.html.twig
+#: templates/content/feed/list.html.twig
+#: templates/content/flag/list.html.twig
+#: templates/content/giftPlan/list.html.twig
+#: templates/content/giftVoucher/list.html.twig
+#: templates/content/inquiry/list.html.twig
+#: templates/content/languageConstant/list.html.twig
+#: templates/content/mail/list.html.twig
+#: templates/content/mailAllowedRecipient/list.html.twig
+#: templates/content/newsletter/list.html.twig
+#: templates/content/order/list.html.twig
+#: templates/content/parameter/list.html.twig
+#: templates/content/parameterValue/list.html.twig
+#: templates/content/pricing/groups/list.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/promoCode/list.html.twig
+#: templates/content/seo/page/list.html.twig
+#: templates/content/stock/list.html.twig
+#: templates/content/transfer/issue/list.html.twig
+#: templates/content/transportAndPayment/list.html.twig
+#: templates/content/unit/list.html.twig
+#: templates/content/unusedFriendlyUrl/list.html.twig
+#: templates/content/uploadedFile/list.html.twig
+#: templates/content/vat/list.html.twig
+#: templates/content/watchdog/list.html.twig
+#: templates/crud/list.html.twig
 msgid "Overview"
 msgstr "Prehľad"
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Packetery rejected the order"
 msgstr "Packetery objednávku odmietla"
 
+#: src/Controller/OrderListController.php
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/order/listGrid.html.twig
 msgid "Paid"
 msgstr "Zaplatené"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Paid amount"
 msgstr "Zaplatená suma"
 
+#: templates/content/parameter/detail.html.twig
+#: templates/form/content/ProductParameterValue.html.twig
 msgid "Parameter"
 msgstr "Parameter"
 
+#: src/Controller/ParameterGroupController.php
 msgid "Parameter group"
 msgstr "Skupina parametrov"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/ParameterGroupController.php
 msgid "Parameter groups"
 msgstr "Skupiny parametrov"
 
+#: templates/content/parameterValue/detail.html.twig
 msgid "Parameter value of type color"
 msgstr "Hodnota parametra typu farba"
 
+#: templates/content/parameterValue/list.html.twig
 msgid "Parameter values of type color"
 msgstr "Hodnoty parametra typu farba"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/parameter/list.html.twig
 msgid "Parameters"
 msgstr "Parametre"
 
+#: templates/content/parameter/list.html.twig
 msgid "Parameters overview"
 msgstr "Prehľad parametrov"
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
+#: templates/content/order/preview.html.twig
+#: templates/content/payment/detail.html.twig
 msgid "Payment"
 msgstr "Platba"
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Payment & Transport"
 msgstr "Platba a doprava"
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Payment instructions"
 msgstr "Pokyny k platbe"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Payment method"
 msgstr "Platobná metóda"
 
+#: templates/content/payment/listGrid.html.twig
 msgid "Payment of type Gift voucher cannot be deleted, exactly one must always exist."
 msgstr "Platbu typu Darčekový poukaz nie je možné zmazať, vždy musí existovať práve jedna."
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Payment transactions"
 msgstr "Platobné transakcie"
 
+#: src/Component/OrderDetail/OrderDetailTabProvider.php
+#: templates/content/payment/list.html.twig
 msgid "Payments"
 msgstr "Platby"
 
+#: templates/content/productReview/_statusBadge.html.twig
 msgid "Pending"
 msgstr "Čaká na schválenie"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Personal data access pages setting"
 msgstr "Nastavenie stránok pre prístup k osobným údajom"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Personal data saved."
 msgstr "Osobné údaje uložené."
 
+#: templates/content/personalData/index.html.twig
 msgid "Personal information export"
 msgstr "Export osobných informácií"
 
+#: templates/content/personalData/index.html.twig
 msgid "Personal information overview"
-msgstr "Prehľad osobných informácií"
+msgstr "Prehľad osobných údajov"
 
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Phone"
 msgstr "Telefón"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/phonePrefix/settings.html.twig
 msgid "Phone prefixes"
 msgstr "Telefónne predvoľby"
 
+#: templates/content/phonePrefix/settings.html.twig
 msgid "Phone prefixes settings"
 msgstr "Nastavenia telefónnych predvolieb"
 
+#: templates/partial/_pin_button.html.twig
 msgid "Pin"
 msgstr "Pripnúť"
 
+#: src/Controller/AbstractCrudController.php
+#: src/Controller/ProductReviewPolicyController.php
 msgid "Please check the correctness of all data filled."
-msgstr "Prosím skontrolujte správnosť všetkých vyplnených údajov."
+msgstr "Prosím, skontrolujte správnosť všetkých vyplnených údajov."
 
+#: templates/bundles/TwigBundle/Exception/error500.html.twig
 msgid "Please excuse this error, we are working on fixing it. If needed, contact us on e-mail or by phone."
 msgstr "Ospravedlňujeme sa za túto chybu, pracujeme na jej oprave. V prípade potreby nás kontaktujte e-mailom alebo telefonicky."
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "Please scan the QR code below using a one-time passcode generator application (such as Google Authenticator)."
 msgstr "Prosím, naskenujte nižšie uvedený QR kód pomocou aplikácie pre generovanie jednorazových prístupových kódov (ako je Google Authenticator)."
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByEmail.html.twig
 msgid "Please use the button below to send the one-time passcode to your email address."
 msgstr "Použite prosím tlačidlo nižšie na odoslanie jednorazového prístupového kódu na vašu e-mailovú adresu."
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Postcode"
 msgstr "PSČ"
 
+#: src/Controller/AdvertController.php
+#: templates/content/blog/article/edit.html.twig
+#: templates/content/blog/article/statusBadge.html.twig
+#: templates/content/product/edit.html.twig
 msgid "Preview"
 msgstr "Náhľad"
 
+#: templates/content/order/preview.html.twig
 msgid "Price including VAT"
 msgstr "Cena vrátane DPH"
 
+#: templates/content/vat/roundingSetting.html.twig
 msgid "Price including VAT rounding"
 msgstr "Zaokrúhlenie ceny s DPH"
 
+#: src/Controller/PriceListController.php
+#: templates/form/content/PriceListOverviewType.html.twig
 msgid "Price list"
 msgstr "Cenník"
 
+#: src/Controller/PriceListController.php
 msgid "Price list <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was replaced."
 msgstr "Cenník <strong><a href=\"{{ url }}\">{{ name }}</a></strong> bol nahradený."
 
+#: src/Controller/PriceListController.php
 msgid "Price list name"
 msgstr "Názov cenníka"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/PriceListController.php
 msgid "Price lists"
 msgstr "Cenníky"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/pricing/groups/list.html.twig
 msgid "Pricing groups"
 msgstr "Cenové skupiny"
 
+#: templates/content/legalConditions/privacyPolicy.html.twig
 msgid "Privacy policy"
 msgstr "Zásady ochrany osobných údajov"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Privacy policy article setting"
 msgstr "Nastavenie článku o zásadách ochrany osobných údajov"
 
+#: templates/content/legalConditions/privacyPolicy.html.twig
 msgid "Privacy policy settings"
 msgstr "Nastavenia zásad ochrany osobných údajov"
 
+#: src/Controller/ProductReviewController.php
+#: templates/content/product/detail.html.twig
 msgid "Product"
 msgstr "Produkt"
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Product associated with this inquiry is no longer available in the catalog."
 msgstr "Produkt spojený s týmto dopytom už nie je dostupný v katalógu."
 
+#: templates/content/order/orderItem.html.twig
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Product not in e-shop."
 msgstr "Produkt nie je v e-shope."
 
+#: src/Controller/ProductReviewController.php
 msgid "Product review"
 msgstr "Recenzia produktu"
 
+#: templates/content/productReviewPolicy/_base.html.twig
 msgid "Product review policy"
 msgstr "Zásady recenzií"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Product review policy article setting"
 msgstr "Nastavenie článku so zásadami recenzií"
 
+#: templates/content/productReviewPolicy/_base.html.twig
 msgid "Product review policy settings"
 msgstr "Nastavenie zásad recenzií"
 
+#: src/Controller/ProductReviewPolicyController.php
 msgid "Product review policy settings modified."
 msgstr "Nastavenie zásad recenzií bolo uložené"
 
+#: src/Controller/ProductReviewController.php
 msgid "Product reviews"
 msgstr "Recenzie produktov"
 
+#: templates/content/flag/deleteForbidden.html.twig
 msgid "Product with X + Y free promotion"
 msgstr "Produkt s akciou X + Y zadarmo"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/product/list.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Products"
 msgstr "Produkty"
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Products & Catalog"
 msgstr "Produkty a katalóg"
 
+#: templates/content/product/list.html.twig
 msgid "Products overview"
 msgstr "Prehľad produktov"
 
+#: templates/content/flag/deleteForbidden.html.twig
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/promoCode/detail.html.twig
 msgid "Promo code"
 msgstr "Promo kód"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/promoCode/list.html.twig
 msgid "Promo codes"
 msgstr "Promo kódy"
 
+#: templates/content/promoCode/listMassGeneratedBatch.html.twig
 msgid "Promo codes - generated batches"
 msgstr "Zľavové kupóny - vygenerované dávky"
 
+#: templates/content/topCategory/list.html.twig
 msgid "Promoted categories"
 msgstr "Propagované kategórie"
 
+#: templates/content/topProduct/list.html.twig
 msgid "Promoted products"
 msgstr "Propagované produkty"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Public access"
 msgstr "Verejný prístup"
 
+#: src/Controller/ClosedDayController.php
 msgid "Public holiday"
 msgstr "Sviatok"
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Published"
 msgstr "Zverejnené"
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Published (invisible)"
 msgstr "Zverejnené (neviditeľné)"
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Purchased gift vouchers will be generated and sent."
 msgstr "Zakúpené darčekové poukazy budú vygenerované a odoslané."
 
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Quantity"
 msgstr "Množstvo"
 
+#: templates/partial/quick_domain_filter.html.twig
 msgid "Quick Domain Filter"
 msgstr "Rýchly filter podľa domény"
 
+#: templates/content/default/index.html.twig
 msgid "Quick product search"
 msgstr "Rýchle vyhľadávanie v produktoch"
 
+#: templates/content/complaint/list.html.twig
+#: templates/content/customer/list.html.twig
+#: templates/content/order/list.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/productPicker/list.html.twig
+#: templates/partial/_quick_search_form.html.twig
 msgid "Quick search"
 msgstr "Rýchle hľadanie"
 
+#: templates/content/vat/listGrid.html.twig
 msgid "Rate can't be modified. It is necessary to create new rate, remove existing one and replace it with new one."
 msgstr "Výšku sadzby nemôže byť upravená. Je potrebné vytvoriť novú sadzbu a starú odstrániť s nahradením za novú."
 
+#: src/Controller/ProductReviewController.php
 msgid "Rating"
 msgstr "Hodnotenie"
 
+#: src/Component/Config/CrudConfigData.php
 msgid "Record detail"
 msgstr "Detail položky"
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Record is not present in the Elasticsearch for the selected entity and domain."
 msgstr "Záznam nie je uložený v Elasticsearch pre zvolenú entitu a doménu."
 
+#: templates/content/giftVoucher/statusBadge.html.twig
 msgid "Redeemed"
 msgstr "Uplatnený"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Redeemed at"
 msgstr "Uplatnené"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Redeemed gift vouchers"
 msgstr "Uplatnené darčekové poukazy"
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "Refund has been sent."
 msgstr "Refundácia bola odoslaná."
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Refund via GoPay"
 msgstr "Refundácia cez GoPay"
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "Refund was not sent. Please check the payment transaction state."
 msgstr "Refundácia nebola odoslaná. Skontrolujte prosím stav platobnej transakcie."
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Refundable amount"
 msgstr "Refundovateľná čiastka"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Refunded amount"
 msgstr "Refundovaná čiastka"
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "Refunded amount has been changed."
 msgstr "Refundovaná čiastka bola zmenená."
 
+#: templates/content/productReview/_statusBadge.html.twig
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "Rejected"
-msgstr "Zamietnuto"
+msgstr "Zamietnutá"
 
+#: assets/src/js/initComponents.js
+#: templates/form/type/InlineSinglePickerType.html.twig
+#: templates/form/type/SinglePickerType.html.twig
 msgid "Remove"
 msgstr "Odstrániť"
 
+#: templates/content/advancedSearch/ruleForm.html.twig
 msgid "Remove rule"
 msgstr "Odstrániť pravidlo"
 
+#: templates/content/uploadedFile/edit.html.twig
 msgid "Replace file"
 msgstr "Nahradiť súbor"
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByEmail.html.twig
 msgid "Request a one-time passcode by email"
 msgstr "Požiadať o jednorazový prístupový kód e-mailom"
 
+#: templates/content/administrator/disableTwoFactorAuthentication.html.twig
 msgid "Request authentication code"
 msgstr "Vyžiadajte si overovací kód"
 
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Requested at"
 msgstr "Vyžiadané dňa"
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
+#: templates/content/administrator/resetPassword.html.twig
 msgid "Reset administrator password"
 msgstr "Resetovať heslo administrátora"
 
+#: templates/content/advancedSearch/advancedSearch.html.twig
+#: templates/content/transfer/issue/list.html.twig
 msgid "Reset filter"
 msgstr "Zrušiť filter"
 
+#: templates/content/administrator/resetPassword.html.twig
 msgid "Reset password"
 msgstr "Resetovať heslo"
 
+#: templates/form/type/UrlListType.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Return back"
 msgstr "Vrátiť späť"
 
+#: src/Controller/ProductReviewController.php
 msgid "Review <strong><a href=\"{{ url }}\">{{ reviewName }}</a></strong> is no longer pending, so it cannot be approved."
 msgstr "Recenzia <strong><a href=\"{{ url }}\">{{ reviewName }}</a></strong> už nie je v stave čaká na schválenie, preto ju nie je možné schváliť."
 
+#: src/Controller/ProductReviewController.php
 msgid "Review <strong><a href=\"{{ url }}\">{{ reviewName }}</a></strong> was approved."
 msgstr "Recenzia <strong><a href=\"{{ url }}\">{{ reviewName }}</a></strong> bola schválená."
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Reviewed product"
 msgstr "Recenzovaný produkt"
 
+#: src/Controller/ProductReviewController.php
 msgid "Reviewer"
 msgstr "Recenzent"
 
+#: templates/content/productReviewPolicy/disabled.html.twig
 msgid "Reviews are not enabled on this domain"
 msgstr "Recenzie nie sú na tejto doméne povolené"
 
+#: templates/content/seo/robotsSetting.html.twig
 msgid "Robots.txt"
 msgstr "Robots.txt"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/seo/robotsSetting.html.twig
 msgid "Robots.txt settings"
 msgstr "Nastavenia súboru Robots.txt"
 
+#: templates/form/content/RoleSectionType.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Role"
 msgstr "Rola"
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Running"
 msgstr "Prebieha"
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "SEO & Marketing Tools"
 msgstr "SEO a marketingové nástroje"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/seo/seoSetting.html.twig
 msgid "SEO and Open Graph"
 msgstr "SEO a Open Graph"
 
+#: templates/content/seo/seoSetting.html.twig
 msgid "SEO and Open Graph settings"
 msgstr "Nastavenia SEO a Open Graph"
 
+#: templates/content/seo/page/detail.html.twig
 msgid "SEO page"
 msgstr "SEO stránka"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/seo/page/list.html.twig
 msgid "SEO pages"
 msgstr "SEO stránky"
 
+#: templates/content/seo/page/list.html.twig
 msgid "SEO pages apply only to static storefront pages (e.g. cart, search or customer section). To set up SEO of a particular entity, e.g. an article, use the SEO settings in the administration of that entity. SEO pages also set the title, description and image shown when the page is shared on social networks. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\">SEO and Open Graph</a> is used."
 msgstr "SEO stránky sa používajú len pre statické stránky storefrontu (napr. košík, vyhľadávanie alebo zákaznícka sekcia). Ak chcete nastaviť SEO konkrétnej entity, napr. článku, použite SEO nastavenia v administrácii danej entity. SEO stránky tiež určujú názov, popis a obrázok zobrazené pri zdieľaní stránky na sociálnych sieťach. Bez Open Graph obrázka sa použije logo firmy z <a href=\"%seoSettingsUrl%\">nastavenia SEO a Open Graph</a>."
 
+#: templates/content/superadmin/pricing.html.twig
 msgid "Sale including/excluding VAT"
 msgstr "Predaj s/bez DPH"
 
+#: templates/content/superadmin/pricing.html.twig
 msgid "Sale including/excluding VAT settings"
 msgstr "Nastavenia predaja s/bez DPH"
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "Sales representative"
 msgstr "Obchodný zástupca"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/SalesRepresentativeController.php
 msgid "Sales representatives"
 msgstr "Obchodní zástupcovia"
 
+#: templates/content/order/detail/sections/delivery_address_view.html.twig
 msgid "Same as billing address"
 msgstr "Rovnaká ako fakturačná adresa"
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Saturday"
 msgstr "Sobota"
 
+#: templates/content/order/detail/components/section_editor.html.twig
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Save"
 msgstr "Uložiť"
 
+#: templates/content/vat/roundingSetting.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "Save changes"
 msgstr "Uložiť zmeny"
 
+#: templates/content/article/list.html.twig
+#: templates/content/blog/category/list.html.twig
+#: templates/content/category/list.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "Save changes in order"
 msgstr "Uložiť zmeny v poradí"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Save correction"
 msgstr "Uložiť korekciu"
 
+#: templates/content/order/detail/components/items_tab.html.twig
 msgid "Save items"
 msgstr "Uložiť položky"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Saving correction..."
 msgstr "Ukladanie korekcie..."
 
+#: templates/content/order/detail/components/items_tab.html.twig
 msgid "Saving items..."
 msgstr "Ukladanie položiek..."
 
+#: templates/content/order/detail/components/section_editor.html.twig
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Saving..."
 msgstr "Ukladanie..."
 
+#: templates/content/promoCode/listGrid.html.twig
 msgid "Scaled promo code"
 msgstr "Stupnicový promo kód"
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "Scan QR code"
 msgstr "Skenovať QR kód"
 
+#: templates/content/default/cronListGrid.html.twig
+#: templates/content/feed/listGrid.html.twig
 msgid "Schedule"
-msgstr "Rozvrh"
+msgstr "Naplánovať"
 
+#: templates/content/feed/list.html.twig
 msgid "Schedule all feeds"
 msgstr "Naplánovať všetky feedy"
 
+#: templates/content/blog/article/statusBadge.html.twig
+#: templates/content/feed/listGrid.html.twig
 msgid "Scheduled"
 msgstr "Naplánované"
 
+#: templates/content/blogArticleAuthorPicker/list.html.twig
 msgid "Search"
 msgstr "Hľadať"
 
-msgid "Search [verb]"
+#: templates/content/advancedSearch/advancedSearch.html.twig
+msgctxt "verb"
+msgid "Search"
 msgstr "Hľadať"
 
+#: templates/content/blogArticleAuthorPicker/list.html.twig
 msgid "Search by author name..."
 msgstr "Hľadať podľa mena autora..."
 
+#: templates/content/giftVoucher/list.html.twig
 msgid "Search by code or customer email..."
 msgstr "Hľadať podľa kódu alebo e-mailu zákazníka..."
 
+#: templates/content/promoCode/list.html.twig
 msgid "Search by code..."
 msgstr "Hľadať podľa kódu..."
 
+#: templates/content/complaint/list.html.twig
 msgid "Search by complaint number, email, name, or UUID..."
 msgstr "Hľadať podľa čísla reklamácie, e-mailu, mena alebo UUID..."
 
+#: templates/content/newsletter/list.html.twig
 msgid "Search by email"
 msgstr "Vyhľadať podľa e-mailu"
 
+#: templates/content/uploadedFile/list.html.twig
 msgid "Search by filename, extension or translated name..."
 msgstr "Hľadať podľa názvu súboru, prípony alebo preloženého názvu..."
 
+#: templates/content/blog/article/list.html.twig
 msgid "Search by name or UUID..."
 msgstr "Hľadať podľa názvu alebo UUID..."
 
+#: templates/content/default/index.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/productPicker/list.html.twig
 msgid "Search by name, catalog number, product part number, or UUID..."
 msgstr "Hľadať podľa názvu, katalógového čísla, partno produktu alebo UUID..."
 
+#: templates/content/customer/list.html.twig
 msgid "Search by name, email, phone, or UUID..."
 msgstr "Hľadať podľa mena, e-mailu, telefónu alebo UUID..."
 
+#: templates/content/order/list.html.twig
 msgid "Search by order number, email, name, or UUID..."
 msgstr "Hľadať podľa čísla objednávky, e-mailu, mena alebo UUID..."
 
+#: templates/layout/layout.html.twig
 msgid "Search by section name…"
 msgstr "Hľadať podľa názvu sekcie…"
 
+#: templates/content/filePicker/list.html.twig
+#: templates/content/unusedFriendlyUrl/list.html.twig
 msgid "Search by slug..."
 msgstr "Hľadať podľa slug..."
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Search in transfer issue messages..."
 msgstr "Hľadať v textoch problémov v prenosoch..."
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Search in transfers"
 msgstr "Hľadať v prenosoch"
 
+#: templates/content/uploadedFile/list.html.twig
 msgid "Search in uploaded files by filename, extension or translated name. It is possible to use wildcards * and ?."
 msgstr "Hľadať v nahraných súboroch podľa názvu súboru, prípony alebo preloženého názvu. Je možné použiť zástupné znaky * a ?."
 
+#: templates/layout/layout.html.twig
 msgid "Search navigation"
 msgstr "Vyhľadať v navigácii"
 
+#: templates/content/order/advancedSearch/ruleForm.html.twig
 msgid "Searching in all currencies"
 msgstr "Hľadanie vo všetkých menách"
 
+#: templates/content/complaint/list.html.twig
 msgid "Searching searches in <ul> <li>UUID</li><li>complaint number</li><li>complaint email</li><li>order number</li><li>delivery last name</li><li>delivery company name</li><li>last name from order</li><li>email from order</li><li>complaint author last name</li><li>complaint author company name</ul> It is possible to use wildcards * and ?"
 msgstr "Vyhľadávanie vyhľadáva v <ul> <li>UUID</li><li>číslo reklamácie</li><li>e-mail reklamácie</li><li>číslo objednávky</li><li>priezvisko doručenia</li><li>názov firmy doručenia</li><li>priezvisko z objednávky</li><li>e-mail z objednávky</li><li>priezvisko autora reklamácie</li><li>názov firmy autora reklamácie</ul> Je možné použiť zástupné znaky * a ?"
 
+#: templates/content/order/list.html.twig
 msgid "Searching searches in <ul> <li>UUID</li><li>order number</li><li>registered customer email</li><li>customer's email in order</li><li>customer's last name</li><li>company name."
 msgstr "Vyhľadávanie vyhľadáva v <ul> <li>UUID</li><li>číslo objednávky</li><li>e-mail registrovaného zákazníka</li><li>e-mail zákazníka v objednávke</li><li>priezvisko zákazníka</li><li>názov firmy."
 
+#: templates/content/customer/list.html.twig
 msgid "Searching searches in <ul><li>last name</li><li>company name</li><li>email</li><li>telephone</li><li>UUID</li></ul> It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v <ul><li>priezvisko</li><li>názov firmy</li><li>e-mail</li><li>telefón</li><li>UUID</li></ul> Je možné použiť zástupné znaky * a ?."
 
+#: templates/content/blog/article/list.html.twig
 msgid "Searching searches in <ul><li>name</li><li>UUID</li></ul> It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v <ul><li>názov</li><li>UUID</li></ul> Je možné použiť zástupné znaky * a ?."
 
+#: templates/content/default/index.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/productPicker/list.html.twig
 msgid "Searching searches in <ul><li>name</li><li>catalog number</li><li>product part number</li><li>UUID</li></ul> It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v <ul><li>názov</li><li>katalógové číslo</li><li>partno produktu</li><li>UUID</li></ul> Je možné použiť zástupné znaky * a ?."
 
+#: templates/content/languageConstant/list.html.twig
 msgid "Searching searches in Key, Original translation and User translation."
 msgstr "Vyhledávání hledá v klíči, pôvodním prekladu a uživatelském prekladu."
 
+#: templates/content/watchdog/detail.html.twig
 msgid "Searching searches in email. It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v e-maile. Je možné použiť zástupné znaky * a ?."
 
+#: templates/content/watchdog/list.html.twig
 msgid "Searching searches in product name and product catalog number. It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v názve produktu a katalógovom čísle produktu. Je možné použiť zástupné znaky * a ?."
 
+#: templates/content/inquiry/list.html.twig
 msgid "Searching searches in product name, product catalog number, company number, company name, customer last name, and customer email. It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v názve produktu, katalógovom čísle produktu, čísle spoločnosti, názve spoločnosti, priezvisku zákazníka a e-maile zákazníka. Je možné použiť zástupné znaky * a ?."
 
+#: templates/content/filePicker/list.html.twig
+#: templates/content/unusedFriendlyUrl/list.html.twig
 msgid "Searching searches in slugs. It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v slugoch. Je možné použiť zástupné znaky * a ?."
 
+#: templates/datagrid/grid.html.twig
 msgid "Select all"
 msgstr "Vybrať všetko"
 
+#: templates/form/content/RolesType.html.twig
 msgid "Select all permissions"
 msgstr "Vybrať všetky povolenia"
 
+#: templates/form/content/RoleRowType.html.twig
 msgid "Select all permissions for this role"
 msgstr "Vybrať všetky povolenia pre túto rolu"
 
+#: templates/form/content/RoleSectionType.html.twig
 msgid "Select all permissions in section"
 msgstr "Vybrať všetky povolenia v sekcii"
 
+#: templates/content/categorySeo/newCategory.html.twig
 msgid "Select category"
 msgstr "Vybrať kategóriu"
 
+#: templates/partial/confirm_delete/set_new_and_delete.html.twig
 msgid "Select new value"
 msgstr "Vybrať novú hodnotu"
 
+#: templates/datagrid/grid.html.twig
 msgid "Select row"
 msgstr "Vybrať riadok"
 
+#: templates/form/type/SortableValuesType.html.twig
 msgid "Select value"
 msgstr "Vybrať hodnotu"
 
+#: src/Controller/OrderListController.php
 msgid "Selected order doesn't exist."
 msgstr "Vybraná objednávka neexistuje."
 
+#: src/Controller/PriceListController.php
 msgid "Selected price list does not exist."
 msgstr "Zvolený cenník neexistuje."
 
+#: templates/content/product/listGrid.html.twig
+#: templates/content/product/visibilityItems.html.twig
 msgid "Sellable"
 msgstr "Predajné"
 
+#: templates/form/content/PriceAndVatTableByDomainsType.html.twig
+#: templates/form/content/PricesByPricingGroupsType.html.twig
 msgid "Selling prices"
 msgstr "Predajné ceny"
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Send again"
 msgstr "Odoslať znova"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Send refund"
 msgstr "Odoslať refundáciu"
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Send reset password"
 msgstr "Odoslať email pre reset hesla"
 
+#: templates/content/mail/edit.html.twig
 msgid "Send test mail"
 msgstr "Odoslať testovací email"
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "Sending emails is turned off, no email will be sent from the app."
 msgstr "Odesílanie e-mailov je vypnuté, z aplikácie nebude odoslaný žiadny e-mail."
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Sending refund..."
 msgstr "Odosielanie refundácie..."
 
+#: src/Controller/StoreController.php
 msgid "Set as default"
 msgstr "Nastaviť ako východzie"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Set prices manually"
 msgstr "Manuálne nastavené ceny"
 
+#: templates/content/contactFormSettings/contactFormSettings.html.twig
+#: templates/content/cspHeader/setting.html.twig
+#: templates/content/currency/currencySettings.html.twig
+#: templates/content/personalData/index.html.twig
+#: templates/content/phonePrefix/settings.html.twig
+#: templates/content/pricing/groups/pricingGroupSettings.html.twig
+#: templates/content/productReviewPolicy/_base.html.twig
+#: templates/content/seo/hreflangSetting.html.twig
+#: templates/content/seo/robotsSetting.html.twig
+#: templates/content/seo/seoSetting.html.twig
+#: templates/content/stock/settings.html.twig
+#: templates/content/superadmin/mailWhitelist.html.twig
+#: templates/content/superadmin/modules.html.twig
+#: templates/content/superadmin/pricing.html.twig
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
+#: templates/content/unit/setting.html.twig
+#: templates/content/vat/vatSettings.html.twig
 msgid "Settings"
 msgstr "Nastavenia"
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Settings & Configuration"
 msgstr "Nastavenia a konfigurácia"
 
+#: templates/content/entityLog/timeline.html.twig
 msgid "Several changes"
 msgstr "Niekoľko zmien"
 
+#: templates/content/order/preview.html.twig
+#: templates/content/transport/detail.html.twig
 msgid "Shipping"
 msgstr "Doprava"
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Shipping instructions"
 msgstr "Pokyny na dopravu"
 
+#: templates/content/transport/listGrid.html.twig
 msgid "Shipping of type Email cannot be deleted, exactly one must always exist."
 msgstr "Dopravu typu E-mail nie je možné zmazať, vždy musí existovať práve jedna."
 
+#: templates/content/transport/list.html.twig
 msgid "Shippings"
 msgstr "Doprava"
 
+#: templates/content/transportAndPayment/list.html.twig
 msgid "Shippings and payments"
 msgstr "Doprava a platby"
 
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Show all customer orders"
 msgstr "Zobraziť všetky objednávky zákazníka"
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Show less"
 msgstr "Zobraziť menej"
 
+#: templates/content/entityLog/timeline.html.twig
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Show more"
 msgstr "Zobraziť viac"
 
+#: templates/content/article/listGrid.html.twig
 msgid "Site"
 msgstr "Stránka"
 
-msgid "Site [abbreviation]"
+#: templates/content/article/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Site"
 msgstr "S"
 
+#: src/Controller/SliderController.php
 msgid "Slider item"
 msgstr "Banner"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/SliderController.php
 msgid "Slider items"
 msgstr "Bannery"
 
+#: templates/content/default/index.html.twig
 msgid "Some data may not be localized or serve the technical administrators of the e-shop."
 msgstr "Niektoré údaje nemusia byť lokalizované alebo slúžia technickým administrátorom e-shopu."
 
+#: src/Controller/PriceListController.php
 msgid "Some items cannot be imported due to errors:"
 msgstr "Niečé položky nemôžu byť importované kvôli chybám:"
 
+#: templates/form/content/PriceListOverviewType.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Special price"
 msgstr "Špeciálna cena"
 
+#: src/Controller/OrderListController.php
+#: src/Controller/PriceListController.php
+#: src/Controller/ProductReviewController.php
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
+#: templates/form/content/customer/orderListType.html.twig
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
+#: templates/partial/quick_order_status_filter_select.html.twig
 msgid "Status"
 msgstr "Stav"
 
+#: templates/content/blog/article/listGrid.html.twig
 msgid "Status differs across domains. Select a domain to see details."
 msgstr "Stav sa v jednotlivých doménach líši. Podrobnosti zobrazíte výberom domény."
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Stops on first failure"
 msgstr "Zastaví sa pri prvej chybe"
 
+#: src/Controller/StoreController.php
 msgid "Store"
 msgstr "Obchod"
 
+#: src/Controller/StoreController.php
 msgid "Store <strong>{{ name }}</strong> was set as default."
 msgstr "Obchod <strong>{{ name }}</strong> bol nastavený ako predvolený."
 
+#: templates/content/personalData/index.html.twig
 msgid "Storefront URL:"
 msgstr "URL na storefrontu:"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/StoreController.php
 msgid "Stores"
 msgstr "Obchody"
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Street"
 msgstr "Ulica"
 
+#: templates/content/languageConstant/renderValueWithWhitespace.html.twig
 msgid "String contains leading/trailing spaces represented by &middot; sign"
 msgstr "Reťazec obsahuje úvodné/koncové medzery (reprezentované znakom &middot;)"
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Strong"
 msgstr "Silné"
 
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
 msgid "Successfully uploaded"
 msgstr "Úspešne nahrané"
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Sunday"
 msgstr "Nedeľa"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/administrator/edit.html.twig
 msgid "Super Administrator"
-msgstr "Super Administrator"
+msgstr "Super administrátor"
 
+#: templates/content/superadmin/urlsListGrid.html.twig
 msgid "Superadmin - URL addresses"
 msgstr "Superadmin - URL adresy"
 
+#: templates/content/administrator/edit.html.twig
 msgid "Superadmins have all permissions including changing system configuration and access to hidden administration sections."
 msgstr "Superadmini majú všetky povolenia vrátane zmeny systémovej konfigurácie a prístupu k skrytým sekciám administrácie."
 
+#: templates/partial/switch_domain.html.twig
 msgid "Switch domain"
 msgstr "Prepnúť doménu"
 
+#: templates/layout/layout.html.twig
+#: templates/partial/switch_locale.html.twig
 msgid "Switch locale"
 msgstr "Prepnúť jazyk"
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "System"
 msgstr "Systém"
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "System Tools"
 msgstr "Systémové nástroje"
 
+#: assets/src/controllers/order_detail_tabs_controller.js
 msgid "Tab content could not be loaded."
 msgstr "Obsah záložky sa nepodarilo načítať."
 
+#: templates/content/product/detail.html.twig
 msgid "Table of Contents"
 msgstr "Obsah"
 
+#: templates/content/order/detail/sections/billing_address_view.html.twig
 msgid "Tax number"
 msgstr "DIČ"
 
+#: src/Controller/SalesRepresentativeController.php
+#: templates/content/inquiry/detail.html.twig
 msgid "Telephone"
 msgstr "Telefón"
 
+#: templates/content/legalConditions/termsAndConditions.html.twig
 msgid "Terms and conditions"
 msgstr "Obchodné podmienky"
 
+#: templates/content/legalConditions/termsAndConditions.html.twig
 msgid "Terms and conditions settings"
 msgstr "Nastavenia Terms and conditions"
 
+#: src/Controller/NotificationBarController.php
 msgid "Text"
 msgstr "Text"
 
+#: src/Controller/ProductReviewController.php
 msgid "Text review"
 msgstr "Textová recenzia"
 
+#: templates/content/superadmin/urlsListGrid.html.twig
 msgid "The current list of URL addresses can be found in the project's repository in the \"storefront/config/routes.ts\" file."
 msgstr "Aktuálny zoznam URL adries sa nachádza v repozitári projektu v súbore \"storefront/config/routes.ts\"."
 
+#: templates/content/closedDay/list.html.twig
 msgid "The days are used to display proper stores opening hours, to calculate order withdrawal deadline, and to calculate the expected delivery date of transports."
 msgstr "Tieto dni sa používajú na zobrazenie správnych otváracích hodín obchodov, na výpočet lehoty na odstúpenie od objednávky a na výpočet predpokladaného dátumu doručenia dopráv."
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
 msgid "The password reset link you used is invalid, expired, or has already been used."
 msgstr "Odkaz na resetovanie hesla je neplatný, expirovaný alebo už bol použitý."
 
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "The photo file is missing"
 msgstr "Súbor fotografie chýba"
 
+#: templates/content/watchdog/listGrid.html.twig
 msgid "The product has no specified name for the locale."
 msgstr "Produkt nemá stanovený názov pre daný jazyk."
 
+#: templates/content/inquiry/listGrid.html.twig
 msgid "The product is no longer in the catalog. This was the catalog number at the time of the inquiry."
 msgstr "Produkt už nie je v katalógu. Toto bolo katalógové číslo v čase dopytovánia."
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "The product is no longer in the catalogue."
 msgstr "Produkt už nie je v katalógu."
 
+#: src/Controller/ClosedDayController.php
 msgid "The selected country is not valid."
 msgstr "Vybraná krajina nie je platná."
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "The type of this status can't be changed. This is automatically assigned status to all new complaints."
 msgstr "Typ tohto stavu nie je možné zmeniť. Ide o stav, ktorý je automaticky priradený všetkým novým reklamáciám."
 
+#: templates/content/feed/feedDeliveryDaysForOutOfStockProductsInfo.html.twig
 msgid "The value is used for: <ul> <li> <a href=\"https://napoveda.zbozi.cz/en/xml-feed-2/specification/#DELIVERY_DATE\">DELIVERY_DATE</a> setting in Zbozi.cz XML feed </li> <li> <a href=\"https://www.mergado.com/sites/default/files/users/documents/shopsystems/mergado-product-xml-1-10-en.pdf\">DELIVERY_DAYS</a> setting in Mergado XML feed </li> </ul> The value applies only to products without the \"Expected restocking date\" filled. Otherwise, the number of days is derived from that date."
 msgstr "Hodnota sa používa pre: <ul> <li> <a href=\"https://napoveda.zbozi.cz/en/xml-feed-2/specification/#DELIVERY_DATE\">DELIVERY_DATE</a> nastavenie v Zbozi.cz XML feed </li> <li> <a href=\"https://www.mergado.com/sites/default/files/users/documents/shopsystems/mergado-product-xml-1-10-en.pdf\">DELIVERY_DAYS</a> nastavenie v Mergado XML feed </li> </ul> Hodnota sa použije iba pri produktoch, ktoré nemajú vyplnený \"Predpokladaný dátum naskladnenia\". Inak sa počet dní odvodzuje z tohto dátumu."
 
+#: templates/content/parameterValue/listGrid.html.twig
 msgid "There are no parameter values of type color yet."
 msgstr "Zatiaľ nie sú žiadne hodnoty parametrov typu farba."
 
+#: templates/content/stock/listGrid.html.twig
 msgid "There is no warehouse on this domain yet."
 msgstr "Na tejto doméne zatiaľ neexistuje žiadny sklad."
 
+#: templates/content/seo/page/listGrid.html.twig
 msgid "This SEO page cannot be deleted."
 msgstr "Táto SEO stránka nemôže byť odstránená."
 
+#: templates/content/currency/listGrid.html.twig
 msgid "This currency can't be deleted, it is set as default or is saved with order."
 msgstr "Táto mena nemôže byť odstránená, je nastavená ako predvolená alebo je uložená s objednávkou."
 
+#: templates/content/flag/deleteForbidden.html.twig
 msgid "This flag can not be deleted as it is used in definition of"
 msgstr "Táto značka nemôže byť odstránená, pretože sa používa v definícii"
 
+#: templates/content/flag/listGrid.html.twig
 msgid "This flag cannot be deleted."
 msgstr "Tento príznak nie je možné odstrániť."
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "This is the last customer user. It will remove all its related data. Do you really want to delete it ?"
 msgstr "Toto je posledný používateľ zákazníka. Odstráni to všetky súvisísie údaje. Naozaj to chcete odstrániť?"
 
+#: templates/form/type/PhoneType.html.twig
 msgid "This phone number may not be valid. Please verify it."
 msgstr "Toto telefónne číslo nemusí byť platné. Prosím overte ho."
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "This status can't be deleted, because there is a functionality bounded to it - it identifies orders that were not successfully processed."
 msgstr "Tento stav nemôže byť odstránený, pretože je naň naviazaná funkcionalita - identifikuje objednávky, ktoré neboli úspešne spracované."
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "This status can't be deleted, because there is a functionality bounded to it - it identifies orders that were successfully processed."
 msgstr "Tento stav nemôže byť odstránený, pretože je naň naviazaná funkcionalita - identifikuje objednávky, ktoré boli úspešne spracované."
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "This status can't be deleted, because there is a functionality bounded to it - it identifies orders with withdrawal requests."
 msgstr "Tento stav nemôže byť odstránený, pretože je naň naviazaná funkcionalita - určuje objednávky s požiadavkou na odstúpenie od zmluvy."
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "This status can't be deleted. This is automatically assigned status to all new complaints."
 msgstr "Tento stav nemôže byť odstránený. Je automaticky priradený všetkým novým reklámáciám."
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "This status can't be deleted. This is automatically assigned status to all new orders."
 msgstr "Tento stav nemôže byť odstránený. Je automaticky priradený všetkým novým objednávkam."
 
+#: templates/content/customer/listGrid.html.twig
 msgid "This will remove all customer related data (users, addresses etc.). Do you really want to remove this company?"
 msgstr "Toto odstráni všetky údaje súvisioäe so zákazníkom (používatelia, adresy atď.). Naozaj chcete odstrániť túto spoločnosť?"
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "This will send an email to customer user for resetting password. Do you really want to send it ?"
 msgstr "Toto pošle e-mail používateľovi zákazníka na obnovu hesla. Naozaj to chcete poslať?"
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Thursday"
 msgstr "Štvrtok"
 
+#: templates/partial/confirm_delete/set_new_and_delete.html.twig
 msgid "To delete this value there has to be selected another one, which will be used instead of the existing one. Unfortunately there is no other value available, you have to create new value before deleting this one."
 msgstr "Na odstránenie tejto hodnoty musí byť vybraná iná, ktorá sa použije namiesto existujúcej. Bohužiaľ nie je dostupná žiadna iná hodnota, musíte vytvoriť novú hodnotu pred odstránením tejto."
 
+#: templates/content/currency/listGrid.html.twig
 msgid "To fifty hundredths (halfs)"
 msgstr "Na päťdesätiny (polovice)"
 
+#: templates/content/currency/listGrid.html.twig
 msgid "To hundredths (cents)"
 msgstr "Na stotstiny (centy)"
 
+#: templates/content/currency/listGrid.html.twig
 msgid "To whole numbers"
 msgstr "Na celé čísla"
 
+#: templates/content/default/cronModuleRunsListGrid.html.twig
 msgid "Toggle error"
 msgstr "Zobraziť/skryť chybu"
 
+#: templates/layout/layout_with_panel.html.twig
 msgid "Toggle navigation"
 msgstr "Zobraziť/skryť navigáciu"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Top categories"
 msgstr "Top kategórie"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Top products"
 msgstr "Top produkty"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Total"
 msgstr "Celkom"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Total excluding VAT"
 msgstr "Celkom bez DPH"
 
+#: templates/content/order/preview.html.twig
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Total including VAT"
 msgstr "Celkom vrátane DPH"
 
+#: src/Controller/OrderListController.php
 msgid "Total price"
 msgstr "Celková cena"
 
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Total price including VAT"
 msgstr "Celková cena vrátane DPH"
 
+#: templates/form/content/ProductStocksType.html.twig
 msgid "Total stock quantity"
 msgstr "Celková skladová zásoba"
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Tracking"
 msgstr "Sledovanie zásielky"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Tracking saved."
 msgstr "Sledovanie zásielky uložené."
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Transfer"
 msgstr "Prenos"
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Transfer issues"
 msgstr "Problémy v prenosech"
 
+#: templates/content/default/index.html.twig
+#: templates/content/transfer/issue/list.html.twig
 msgid "Transfer issues overview"
 msgstr "Prehľad Transfer issues"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Transfers"
 msgstr "Transfery"
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Transport"
 msgstr "Doprava"
 
+#: src/Controller/TransportGroupController.php
 msgid "Transport group"
 msgstr "Skupina dopravy"
 
+#: src/Controller/TransportGroupController.php
 msgid "Transport groups"
 msgstr "Skupiny dopravy"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Transports and payments"
 msgstr "Prepravy a platby"
 
+#: templates/content/article/list.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "Try adjusting your search or filter to find what you’re looking for, or create a new one if needed."
 msgstr "Skúste upraviť svoje vyhľadávanie alebo filter, aby ste našli, čo hľadáte, alebo vytvorte nový záznam, ak je to potrebné."
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Tuesday"
 msgstr "Utorok"
 
-msgid "Turnover in"
-msgstr "Obrat v"
+#: templates/content/default/index.html.twig
+msgid "Turnover in %currency%"
+msgstr "Obrat v %currency%"
 
+#: templates/form/content/PromoCodeFlagCollectionType.html.twig
 msgid "Type"
 msgstr "Typ"
 
+#: templates/content/superadmin/urlsListGrid.html.twig
 msgid "URL addresses"
 msgstr "URL adresy"
 
+#: templates/form/type/UrlListType.html.twig
 msgid "URL will be deleted after saving."
 msgstr "URL bude vymazané po uložení."
 
+#: templates/bundles/TwigBundle/Exception/error500.html.twig
 msgid "Uh-oh, uh-oh. And specially <strong>\"%status_code% %status_text%\"</strong>, as if it was on purpose!"
 msgstr "To je nemilé, to je nemilé. A zrovna <strong>\"%status_code% %status_text%\"</strong>, to je ako naschvál!"
 
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Undo delete"
 msgstr "Zrušiť vymazanie"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Unit"
 msgstr "Jednotka"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Unit price"
 msgstr "Jednotková cena"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Unit price excluding VAT"
 msgstr "Jednotková cena bez DPH"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Unit price including VAT"
 msgstr "Jednotková cena s DPH"
 
+#: templates/form/type/PhoneType.html.twig
 msgid "Unknown phone prefix \"%prefix%\" is stored. Please verify it."
 msgstr "Je uložená neznáma telefónna predvoľba \"%prefix%\". Prosím, overte ju."
 
+#: templates/content/notificationBar/grid/validity.html.twig
 msgid "Unlimited"
 msgstr "Neobmedzené"
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/order/listGrid.html.twig
 msgid "Unpaid"
 msgstr "Nezaplatené"
 
+#: templates/partial/_pin_button.html.twig
 msgid "Unpin"
 msgstr "Odopnúť"
 
+#: templates/content/giftVoucher/statusBadge.html.twig
 msgid "Unredeemed"
 msgstr "Neuplatnený"
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Unregistered"
 msgstr "Neregistrovaný"
 
+#: templates/content/unusedFriendlyUrl/list.html.twig
 msgid "Unused friendly URL list"
 msgstr "Zoznam Unused friendly URL"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/unusedFriendlyUrl/list.html.twig
 msgid "Unused friendly URLs"
 msgstr "Zoznam nepoužívaných pekných URL"
 
+#: src/Component/EntityLog/Timeline/TwigComponent/EntityLogTimelineComponent.php
+msgctxt "log action"
+msgid "Updated"
+msgstr "Upravené"
+
+#: templates/content/uploadedFile/list.html.twig
+#: templates/content/uploadedFile/new.html.twig
 msgid "Upload files"
 msgstr "Nahrať súbory"
 
+#: templates/content/product/listGrid.html.twig
 msgid "Upon inquiry"
-msgstr "Na dopytovanie"
+msgstr "Na dopyt"
 
-msgid "Upon inquiry [abbreviation]"
+#: templates/content/product/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Upon inquiry"
 msgstr "?"
 
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
 msgid "Use"
 msgstr "Používať"
 
-msgid "Used: %currentLength% characters. Recommended max. %recommendedLength%"
-msgstr "Využité: %currentLength% znakov. Odporúčané max. %recommendedLength%"
+#: assets/src/js/utils/recommendedLength.js
+msgid "Used: %count% character. Recommended max. %recommendedLength%|Used: %count% characters. Recommended max. %recommendedLength%"
+msgstr "Využité: %count% znak. Odporúčané max. %recommendedLength%|Využité: %count% znaky. Odporúčané max. %recommendedLength%|Využité: %count% znakov. Odporúčané max. %recommendedLength%"
 
+#: templates/content/customer/listGrid.html.twig
 msgid "User"
 msgstr "Používateľ"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "User consent policy article setting"
 msgstr "Nastavenie článku o zásadách súhlasu používateľa"
 
+#: templates/content/userConsentPolicy/setting.html.twig
 msgid "User consent policy settings"
 msgstr "Nastavenia User consent policy"
 
+#: templates/content/order/orderItem.html.twig
 msgid "Using price calculation has been disabled, don't forget to edit all prices."
 msgstr "Prepočítavanie cien bolo zakázané, nezabudnite upravovať všetky ceny."
 
+#: templates/content/vat/list.html.twig
+#: templates/form/content/OrderItemsType.html.twig
 msgid "VAT"
 msgstr "DPH"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "VAT rate (%)"
 msgstr "Výška DPH (%)"
 
+#: templates/content/vat/listGrid.html.twig
 msgid "VAT rates"
-msgstr "sadzby DPH"
+msgstr "sadzieb DPH"
 
+#: src/Controller/NotificationBarController.php
+#: src/Controller/PriceListController.php
+#: templates/form/content/PriceListOverviewType.html.twig
 msgid "Valid from"
 msgstr "Platnosť od"
 
+#: src/Controller/NotificationBarController.php
+#: src/Controller/PriceListController.php
+#: templates/form/content/PriceListOverviewType.html.twig
 msgid "Valid to"
 msgstr "Platnosť do"
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
+#: templates/form/content/ProductParameterValue.html.twig
 msgid "Value"
 msgstr "Hodnota"
 
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
 msgid "Value of bought products after application of all discounts and promo codes without price of shipping and payment"
 msgstr "Hodnota kúpených produktov po aplikácii všetkých zľav a promo kódov bez ceny dopravy a platby"
 
+#: templates/content/product/listGrid.html.twig
 msgid "Variant"
 msgstr "Variant"
 
-msgid "Variant [abbreviation]"
+#: templates/content/product/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Variant"
 msgstr "V"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Vats"
 msgstr "DPH"
 
+#: src/Controller/ProductReviewController.php
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Verified purchase"
 msgstr "Overený nákup"
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Very Weak"
 msgstr "Veľmi slabé"
 
+#: templates/content/uploadedFile/edit.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
+#: templates/form/type/fileUpload/filePicker.html.twig
+#: templates/form/type/fileUpload/filesPicker.html.twig
 msgid "View"
 msgstr "Zobraziť"
 
+#: templates/layout/layout.html.twig
 msgid "View allowed recipients."
 msgstr "Zobraziť povolených príjemcov."
 
+#: templates/content/order/detail/edit.html.twig
 msgid "View order on Frontend"
 msgstr "Zobraziť objednávku na frontende"
 
+#: src/Controller/AdvertController.php
+#: src/Controller/NotificationBarController.php
 msgid "Visibility"
 msgstr "Viditeľnosť"
 
+#: templates/content/product/visibilityItems.html.twig
 msgid "Visibility and sellability for unlogged customers"
 msgstr "Viditeľnosť a predateľnosť pre neprihlásených zákazníkov"
 
+#: templates/content/product/listGrid.html.twig
+#: templates/content/product/visibilityItems.html.twig
 msgid "Visible"
 msgstr "Viditeľné"
 
+#: src/Controller/StoreController.php
+#: templates/content/stock/detail.html.twig
+#: templates/content/stock/settings.html.twig
 msgid "Warehouse"
 msgstr "Sklad"
 
+#: templates/content/stock/settings.html.twig
 msgid "Warehouse settings"
 msgstr "Nastavenia skladov"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/stock/list.html.twig
 msgid "Warehouses"
 msgstr "Sklady"
 
+#: templates/content/stock/list.html.twig
 msgid "Warehouses overview"
 msgstr "Prehľad skladov"
 
+#: templates/content/watchdog/detail.html.twig
 msgid "Watchdog"
 msgstr "Watchdog"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/watchdog/list.html.twig
 msgid "Watchdogs"
-msgstr "Strážne psy"
+msgstr "Watchdogy"
 
+#: templates/content/watchdog/list.html.twig
 msgid "Watchdogs overview"
-msgstr "Prehľad Watchdogs"
+msgstr "Prehľad watchdogov"
 
+#: templates/bundles/TwigBundle/Exception/error404.html.twig
 msgid "We have nothing to show you at this url."
 msgstr "Na tejto URL adrese nemáme nič, čo by sme Vám ukázali."
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Weak"
 msgstr "Slabé"
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Wednesday"
 msgstr "Streda"
 
+#: templates/content/currency/currencySettings.html.twig
 msgid "When changing the default currency there is no recalculation of prices"
 msgstr "Pri zmene predvolenej meny nedôjde k prepočtu cien"
 
+#: templates/content/pricing/groups/listGrid.html.twig
 msgid "While creating a new pricing group, please be patient. The application needs to recalculate price for every product on e-shop. Products without recalculated price will not be displayed on e-shop. For instance, it takes about an hour to recalculate 2000 products."
 msgstr "Pri vytváraní novej cenovej skupiny budťte trpezliví. Aplikácia musí prepôčítať cenu pre každý produkt na e-shope. Produkty bez prepôčítanej ceny nebudú zobrazené na e-shope. Naprie. trvanie prepôčítania 2000 produktov trvanie a jedna hodina."
 
+#: src/Component/OrderDetail/OrderDetailTabProvider.php
 msgid "Withdrawal"
 msgstr "Odstúpenie"
 
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Withdrawal request"
 msgstr "Žiadosť o odstúpenie"
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Withdrawal request saved."
 msgstr "Žiadosť o odstúpenie uložená."
 
+#: templates/content/feed/list.html.twig
 msgid "XML Feeds"
 msgstr "XML Feedy"
 
+#: assets/src/js/utils/confirmWindow.js
+#: templates/content/administrator/listGrid.html.twig
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "Yes"
 msgstr "Áno"
 
+#: src/Component/Security/AccessDeniedHandler.php
 msgid "You are not allowed to access the requested page. Please ask your administrator to grant you access to the requested page."
 msgstr "Nemáte povolený prístup k požadovanej stránke. Požiadajte, prosím, svojho administrátora o udelenie prístupu k požadovanej stránke."
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "You can change the settings <a href=\"%linkUrl%\">here</a>."
 msgstr "Nastavenia môžete zmeniť <a href=\"%linkUrl%\">tu</a>."
 
+#: templates/datagrid/grid.html.twig
 msgid "You can drag additional content here."
 msgstr "Môžete sem potiahnuť dodatočný obsah."
 
+#: templates/content/article/listGrid.html.twig
 msgid "You can drag articles here."
 msgstr "Môžete sem potiahnuť články."
 
+#: templates/content/administrator/listGrid.html.twig
 msgid "You can't delete yourself."
 msgstr "Nemôžete odstrániť seba."
 
+#: templates/content/productPicker/listGrid.html.twig
 msgid "You cannot choose product that is main variant"
 msgstr "Nemôžete vybrať produkt, ktorý je hlavnou variantou"
 
+#: templates/content/productPicker/listGrid.html.twig
 msgid "You cannot choose product that is variant"
 msgstr "Nemôžete vybrať produkt, ktorý je variantou"
 
+#: assets/src/controllers/form_modal_controller.js
 msgid "You have unsaved changes. Do you really want to close the editor without saving?"
 msgstr "Máte neuložené zmeny. Naozaj chcete zavrieť editor bez uloženia?"
 
+#: templates/content/administrator/listGrid.html.twig
 msgid "administrators"
 msgstr "administrátorov"
 
+#: templates/partial/store_links.html.twig
 msgid "and %count% more"
 msgstr "a %count% ďalšia|a %count% ďalšie|a %count% ďalších"
 
+#: templates/content/article/listGrid.html.twig
 msgid "articles"
 msgstr "článkov"
 
-msgid "at"
-msgstr "v"
-
+#: templates/content/blog/article/listGrid.html.twig
 msgid "blog articles"
 msgstr "článkov blogu"
 
+#: templates/content/brand/listGrid.html.twig
 msgid "brands"
 msgstr "značiek"
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "complaint statuses"
-msgstr "stavy reklamácií"
+msgstr "stavov reklamácií"
 
+#: templates/content/complaint/listGrid.html.twig
 msgid "complaints"
-msgstr "reklamácie"
+msgstr "reklamácií"
 
+#: templates/content/country/listGrid.html.twig
 msgid "countries"
-msgstr "štáty"
+msgstr "štátov"
 
+#: templates/content/currency/listGrid.html.twig
 msgid "currencies"
-msgstr "meny"
+msgstr "mien"
 
+#: templates/content/customer/listGrid.html.twig
 msgid "customers"
 msgstr "zákazníkov"
 
+#: templates/content/store/grid/name.html.twig
 msgid "default"
 msgstr "predvolené"
 
+#: templates/content/stock/listGrid.html.twig
 msgid "default (%domainName%)"
 msgstr "predvolené (%domainName%)"
 
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "discount"
 msgstr "zľava"
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "empty"
 msgstr "prázdne"
 
+#: templates/content/uploadedFile/listGrid.html.twig
 msgid "files"
-msgstr "súbory"
+msgstr "súborov"
 
+#: templates/content/flag/listGrid.html.twig
 msgid "flags"
 msgstr "príznakov"
 
-msgid "from"
-msgstr "z"
-
+#: templates/content/administrator/edit.html.twig
 msgid "from IP"
 msgstr "z IP"
 
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "g"
 msgstr "g"
 
+#: templates/content/giftPlan/listGrid.html.twig
 msgid "gift plans"
-msgstr "darčekové plány"
+msgstr "darčekových plánov"
 
+#: templates/content/inquiry/listGrid.html.twig
 msgid "inquiries"
-msgstr "dopyty"
+msgstr "dopytov"
 
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
 msgid "or"
 msgstr "alebo"
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "order statuses"
-msgstr "stavy objednávok"
+msgstr "stavov objednávok"
 
+#: templates/content/order/listGrid.html.twig
 msgid "orders"
-msgstr "objednávky"
+msgstr "objednávok"
 
+#: templates/content/parameterValue/listGrid.html.twig
 msgid "parameter values"
-msgstr "hodnoty parametrov"
+msgstr "hodnôt parametrov"
 
+#: templates/content/parameter/listGrid.html.twig
 msgid "parameters"
-msgstr "parametre"
+msgstr "parametrov"
 
+#: templates/content/product/listGrid.html.twig
 msgid "products"
-msgstr "produkty"
+msgstr "produktov"
 
+#: templates/content/promoCode/listGrid.html.twig
 msgid "promo codes"
-msgstr "promo kódy"
+msgstr "promo kódov"
 
+#: templates/content/categorySeo/listGrid.html.twig
 msgid "ready category seo mixes"
-msgstr "pripravené seo kombinácie kategórií"
+msgstr "pripravených SEO kombinácií kategórií"
 
+#: templates/datagrid/grid.html.twig
 msgid "records"
-msgstr "záznamy"
+msgstr "záznamov"
 
+#: templates/content/seo/page/listGrid.html.twig
+msgid "seo pages"
+msgstr "SEO stránok"
+
+#: templates/content/newsletter/listGrid.html.twig
 msgid "subscribers"
-msgstr "odberateľia"
+msgstr "odberateľov"
 
-msgid "today"
-msgstr "dnes"
+#: src/Twig/Runtime/DateTimeAgoRuntime.php
+msgid "today at %time%"
+msgstr "dnes o %time%"
 
+#: templates/layout/layout.html.twig
 msgid "type&nbsp;%key%&nbsp;to search"
 msgstr "stlačte&nbsp;%key%&nbsp;pre vyhľadávanie"
 
+#: templates/content/unit/listGrid.html.twig
 msgid "units"
-msgstr "jednotky"
+msgstr "jednotiek"
 
+#: templates/form/type/DisplayOnlyCustomerType.html.twig
 msgid "unregistered customer"
 msgstr "neregistrovaný zákazník"
 
+#: templates/layout/layout.html.twig
 msgid "use %keyTab% or %keyShiftTab%"
 msgstr "použite %keyTab% alebo %keyShiftTab%"
 
-msgid "watchdogs"
-msgstr "watchdogy"
+#: templates/content/stock/listGrid.html.twig
+msgid "warehouses"
+msgstr "skladov"
 
+#: templates/content/watchdog/detail/listGrid.html.twig
+#: templates/content/watchdog/listGrid.html.twig
+msgid "watchdogs"
+msgstr "watchdogov"
+
+#: templates/form/content/OrderItemsType.html.twig
 msgid "with VAT"
 msgstr "s DPH"
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "without VAT"
 msgstr "bez DPH"
 
-msgid "yesterday"
-msgstr "včera"
+#: src/Twig/Runtime/DateTimeAgoRuntime.php
+msgid "yesterday at %time%"
+msgstr "včera o %time%"
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "{1}Sales representative \"%label%\" is assigned to %count% customer and will be removed if you proceed.<br><br> Customer:<br> %customersEnumeration%<br><br> Do you really want to remove sales representative \"%label%\" permanently? |[2,10]Sales representative \"%label%\" is assigned to %count% customers and will be removed if you proceed.<br><br> Customers:<br> %customersEnumeration%<br><br> Do you really want to remove sales representative \"%label%\" permanently? |[11,Inf]Sales representative \"%label%\" is assigned to %count% customers and will be removed if you proceed.<br><br> Customers:<br> %customersEnumeration%<br> +%extraCount% more<br><br> Do you really want to remove sales representative \"%label%\" permanently?"
 msgstr "{1}Obchodný zástupca \"%label%\" je priradený %count% zákazníkovi a bude odstránený ak budete pokračovať.<br><br> Zákazník:<br> %customersEnumeration%<br><br> Naozaj chcete odstrániť obchodného zástupcu \"%label%\" natrvalo? |[2,10]Obchodný zástupca \"%label%\" je priradený %count% zákazníkom a bude odstránený ak budete pokračovať.<br><br> Zákazníci:<br> %customersEnumeration%<br><br> Naozaj chcete odstrániť obchodného zástupcu \"%label%\" natrvalo? |[11,Inf]Obchodný zástupca \"%label%\" je priradený %count% zákazníkom a bude odstránený ak budete pokračovať.<br><br> Zákazníci:<br> %customersEnumeration%<br> +%extraCount% viac<br><br> Naozaj chcete odstrániť obchodného zástupcu \"%label%\" natrvalo?"

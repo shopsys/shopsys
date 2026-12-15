@@ -4,50 +4,71 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sk\n"
 
+#: assets/js/admin/grapesjs/plugins/shared/buttons.js
 msgid "Close"
 msgstr "Zavrieť"
 
+#: src/Component/Validator/FlysystemFileValidatorDecorator.php
 msgid "File not found in main filesystem. Please try again later."
 msgstr "Súbor nebol nájdený v hlavnom súborovom systéme. Prosím, skúste to neskôr."
 
+#: assets/js/admin/grapesjs/GrapesMailEditor.js
 msgid "Insert variable"
 msgstr "Vložiť premennú"
 
+#: assets/js/admin/grapesjs/plugins/mail/mail-button-link.js
+#: assets/js/admin/grapesjs/plugins/mail/template.js
+#: assets/js/admin/grapesjs/plugins/mail/text.js
+#: assets/js/admin/grapesjs/plugins/web/table.js
+#: assets/js/admin/grapesjs/plugins/web/text-with-image.js
+#: assets/js/admin/grapesjs/plugins/web/web-button-link.js
 msgid "Insert your text here"
 msgstr "Sem vložte váš text"
 
+#: assets/js/admin/grapesjs/GrapesMailEditor.js
 msgid "Mandatory variables"
 msgstr "Povinné premenné"
 
+#: assets/js/admin/grapesjs/plugins/web/products.js
 msgid "No products are set. Please add some in the component settings."
 msgstr "Žiadne produkty nie sú nastavené. Prosím, pridajte niektoré v nastaveniach komponentu."
 
+#: assets/js/admin/grapesjs/GrapesMailEditor.js
 msgid "Optional variables"
-msgstr "Volitelné premenné"
+msgstr "Voliteľné premenné"
 
+#: src/DataFixtures/Demo/ComplaintStatusDataFixture.php
 msgid "Rejected"
-msgstr "Zamietnuto"
+msgstr "Zamietnutá"
 
+#: assets/js/admin/grapesjs/plugins/shared/buttons.js
 msgid "Save"
 msgstr "Uložiť"
 
+#: src/Model/Product/Listing/ProductListOrderingModeForListFacade.php
 msgid "TOP"
 msgstr "TOP"
 
+#: src/Model/LegalConditions/LegalConditionsFacade.php
 msgid "Terms-and-conditions.html"
 msgstr "Obchodne-podmienky.html"
 
+#: src/Component/Validator/FlysystemFileValidatorDecorator.php
 msgid "Unsupported file type"
 msgstr "Nepodporovaný typ súboru"
 
+#: src/Twig/ProductOrderingExtension.php
 msgid "Unsupported order"
 msgstr "Nepodporované poradie"
 
+#: src/Model/Product/Listing/ProductListOrderingModeForListFacade.php
 msgid "from most expensive"
 msgstr "od najdrahších"
 
+#: src/Model/Product/Listing/ProductListOrderingModeForListFacade.php
 msgid "from the cheapest"
 msgstr "od najlacnejších"
 
+#: assets/js/admin/grapesjs/plugins/web/products.js
 msgid "unknown catalog number (product will not be displayed)"
 msgstr "neznáme katalógové číslo (produkt nebude zobrazený)"

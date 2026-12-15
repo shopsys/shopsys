@@ -105,7 +105,11 @@
             {% if paginationResult.pageCount > 1 %}
                 <div class="card-footer d-flex align-items-center">
                     <p class="m-0 text-secondary">
-                        {{ paginationResult.fromItem }} - {{ paginationResult.toItem }} {{ 'from'|trans }} {{ paginationResult.totalCount }}
+                        {{ '%from% - %to% of %total%'|trans({
+                            '%from%': paginationResult.fromItem,
+                            '%to%': paginationResult.toItem,
+                            '%total%': paginationResult.totalCount,
+                        }) }}
                     </p>
                     <ul class="pagination m-0 ms-auto">
                         <li class="page-item{% if paginationResult.firstPage %} disabled{% endif %}">

@@ -4,5 +4,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: filepath
 msgid "message id"
 msgstr "locale string"

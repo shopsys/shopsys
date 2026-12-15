@@ -4,11 +4,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+#: src/Form/LuigisBoxSettingFormType.php
 msgid "Luigi's Box rank"
 msgstr "Luigi's Box rank"
 
+#: src/Form/LuigisBoxCrudExtension.php
 msgid "Luigi's Box settings"
 msgstr "Nastavení Luigi's Box"
 
+#: src/Form/LuigisBoxSettingFormType.php
 msgid "The value is used for availability_rank setting in Luigi's Box feed. See <a href=\"https://docs.luigisbox.com/indexing/feeds.html\">the docs</a> for more information."
 msgstr "Hodnota se používá pro nastavení availability_rank v XML feedu pro Luigi's Box. Pro více informací vizte <a href=\"https://docs.luigisbox.com/indexing/feeds.html\">dokumentaci</a>."

@@ -33,10 +33,11 @@ export default class RecommendedLength {
     updateMessage($input) {
         const currentLength = $input.val()?.length || $input.attr('placeholder')?.length || 0;
 
-        const message = Translator.trans('Used: %currentLength% characters. Recommended max. %recommendedLength%', {
+        const message = Translator.transChoice(
+            'Used: %count% character. Recommended max. %recommendedLength%|Used: %count% characters. Recommended max. %recommendedLength%',
             currentLength,
-            recommendedLength: this.recommendedLength,
-        });
+            { recommendedLength: this.recommendedLength },
+        );
 
         this.$message.text(message);
     }

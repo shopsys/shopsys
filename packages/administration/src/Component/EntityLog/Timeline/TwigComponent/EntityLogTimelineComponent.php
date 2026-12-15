@@ -195,6 +195,16 @@ class EntityLogTimelineComponent
         };
     }
 
+    public function getActionLabel(string $action): string
+    {
+        return match ($action) {
+            EntityLogActionEnum::CREATE => t('Created [log action]'),
+            EntityLogActionEnum::UPDATE => t('Updated [log action]'),
+            EntityLogActionEnum::DELETE => t('Deleted [log action]'),
+            default => $action,
+        };
+    }
+
     /**
      * @param \Shopsys\FrameworkBundle\Component\EntityLog\Model\EntityLog[] $entityLogs
      * @param callable(\Shopsys\FrameworkBundle\Component\EntityLog\Model\EntityLog): string $valueGetter

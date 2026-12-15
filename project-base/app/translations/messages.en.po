@@ -4,50 +4,71 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: assets/js/admin/grapesjs/plugins/shared/buttons.js
 msgid "Close"
 msgstr ""
 
+#: src/Component/Validator/FlysystemFileValidatorDecorator.php
 msgid "File not found in main filesystem. Please try again later."
 msgstr ""
 
+#: assets/js/admin/grapesjs/GrapesMailEditor.js
 msgid "Insert variable"
 msgstr ""
 
+#: assets/js/admin/grapesjs/plugins/mail/mail-button-link.js
+#: assets/js/admin/grapesjs/plugins/mail/template.js
+#: assets/js/admin/grapesjs/plugins/mail/text.js
+#: assets/js/admin/grapesjs/plugins/web/table.js
+#: assets/js/admin/grapesjs/plugins/web/text-with-image.js
+#: assets/js/admin/grapesjs/plugins/web/web-button-link.js
 msgid "Insert your text here"
 msgstr ""
 
+#: assets/js/admin/grapesjs/GrapesMailEditor.js
 msgid "Mandatory variables"
 msgstr ""
 
+#: assets/js/admin/grapesjs/plugins/web/products.js
 msgid "No products are set. Please add some in the component settings."
 msgstr ""
 
+#: assets/js/admin/grapesjs/GrapesMailEditor.js
 msgid "Optional variables"
 msgstr ""
 
+#: src/DataFixtures/Demo/ComplaintStatusDataFixture.php
 msgid "Rejected"
 msgstr ""
 
+#: assets/js/admin/grapesjs/plugins/shared/buttons.js
 msgid "Save"
 msgstr ""
 
+#: src/Model/Product/Listing/ProductListOrderingModeForListFacade.php
 msgid "TOP"
 msgstr ""
 
+#: src/Model/LegalConditions/LegalConditionsFacade.php
 msgid "Terms-and-conditions.html"
 msgstr ""
 
+#: src/Component/Validator/FlysystemFileValidatorDecorator.php
 msgid "Unsupported file type"
 msgstr ""
 
+#: src/Twig/ProductOrderingExtension.php
 msgid "Unsupported order"
 msgstr ""
 
+#: src/Model/Product/Listing/ProductListOrderingModeForListFacade.php
 msgid "from most expensive"
 msgstr ""
 
+#: src/Model/Product/Listing/ProductListOrderingModeForListFacade.php
 msgid "from the cheapest"
 msgstr ""
 
+#: assets/js/admin/grapesjs/plugins/web/products.js
 msgid "unknown catalog number (product will not be displayed)"
 msgstr ""

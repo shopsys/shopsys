@@ -4,2864 +4,4192 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: templates/content/categorySeo/newCombinations.html.twig
 msgid "%categoryName% - Combinations"
 msgstr ""
 
+#: templates/content/categorySeo/newFilters.html.twig
 msgid "%categoryName% - Filters"
 msgstr ""
 
-msgid "%count% entries"
+#: templates/content/entityLog/timeline.html.twig
+msgid "%count% entry|%count% entries"
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "%count% item from CSV file was imported successfully.|%count% items from CSV file were imported successfully."
 msgstr ""
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "%count% item|%count% items"
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "%defaultCurrency% per 1 %currentCurrency%"
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "%defaultCurrency% per unit"
 msgstr ""
 
+#: templates/content/entityLog/timeline.html.twig
 msgid "%entityName% (%entityIdentifier%)"
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
+msgid "%from% - %to% of %total%"
+msgstr ""
+
+#: templates/content/productReview/_rating.html.twig
 msgid "%rating% out of 5 stars"
 msgstr ""
 
+#: templates/content/administrator/detail.html.twig
 msgid "2FA"
 msgstr ""
 
+#: templates/content/administrator/resetPassword.html.twig
 msgid "<a href=\"%url%\">Go back</a> to login page."
 msgstr ""
 
+#: src/Controller/AbstractCrudController.php
 msgid "<strong><a href=\"{{ url }}\">{{ objectName }}</a></strong> was created successfully."
 msgstr ""
 
+#: src/Controller/AbstractCrudController.php
 msgid "<strong><a href=\"{{ url }}\">{{ objectName }}</a></strong> was saved successfully."
 msgstr ""
 
+#: src/Controller/AbstractCrudController.php
 msgid "<strong>{{ objectName }}</strong> was deleted successfully."
 msgstr ""
 
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Action"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Actions"
 msgstr ""
 
+#: templates/content/priceList/grid/validityStatus.html.twig
 msgid "Active"
 msgstr ""
 
+#: templates/content/filePicker/listGrid.html.twig
+#: templates/content/productPicker/listGrid.html.twig
+#: templates/form/type/fileUpload/AbstractMultiplePickerType.html.twig
 msgid "Add"
 msgstr ""
 
+#: templates/form/type/UrlListType.html.twig
 msgid "Add URL"
 msgstr ""
 
+#: templates/content/country/listGrid.html.twig
 msgid "Add country"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Add item"
 msgstr ""
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Add new customer user"
 msgstr ""
 
+#: templates/content/customer/user/new.html.twig
 msgid "Add new customer user to %companyName%"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Add product"
 msgstr ""
 
+#: templates/content/advancedSearch/advancedSearch.html.twig
 msgid "Add requirement"
 msgstr ""
 
+#: src/Controller/AdditionalServiceController.php
 msgid "Additional service"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/AdditionalServiceController.php
 msgid "Additional services"
 msgstr ""
 
+#: templates/layout/base.html.twig
+#: templates/layout/layout_box_center.html.twig
+#: templates/layout/layout_with_panel.html.twig
 msgid "Administration"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/administrator/detail.html.twig
 msgid "Administrator"
 msgstr ""
 
+#: templates/content/administrator/edit.html.twig
 msgid "Administrator activities history"
 msgstr ""
 
+#: templates/content/administrator/edit.html.twig
 msgid "Administrator logged in"
 msgstr ""
 
+#: templates/content/administrator/roleGroup/detail.html.twig
 msgid "Administrator role group"
 msgstr ""
 
+#: templates/content/administrator/roleGroup/list.html.twig
 msgid "Administrator role groups"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/administrator/list.html.twig
 msgid "Administrators"
 msgstr ""
 
+#: templates/content/administrator/list.html.twig
 msgid "Administrators overview"
 msgstr ""
 
+#: templates/content/complaint/list.html.twig
+#: templates/content/customer/list.html.twig
+#: templates/content/order/list.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/productPicker/list.html.twig
 msgid "Advanced search"
 msgstr ""
 
+#: src/Controller/AdvertController.php
 msgid "Advert"
 msgstr ""
 
+#: src/Controller/AdvertController.php
 msgid "Advertising"
 msgstr ""
 
+#: src/Controller/AdvertController.php
 msgid "Advertising system"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/AdvertController.php
 msgid "Adverts"
 msgstr ""
 
+#: templates/partial/select_admin_domains.html.twig
 msgid "All"
 msgstr "All"
 
+#: templates/partial/quick_domain_filter.html.twig
+#: templates/partial/quick_domain_filter_select.html.twig
 msgid "All domains"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "All prices have to be handled manually if checked, otherwise the unit price without VAT and the total prices for that item will be recalculated automatically."
 msgstr ""
 
+#: templates/partial/quick_order_status_filter_select.html.twig
 msgid "All statuses"
 msgstr ""
 
+#: templates/content/seo/hreflangSetting.html.twig
 msgid "Alternate language"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/seo/hreflangSetting.html.twig
 msgid "Alternate language settings"
 msgstr ""
 
+#: templates/content/order/preview.html.twig
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Amount"
 msgstr ""
 
+#: templates/content/login/LoginFormTwoFA.html.twig
 msgid "An authentication exception occurred."
 msgstr ""
 
+#: src/Controller/AbstractCrudController.php
 msgid "An error occurred while creating."
 msgstr ""
 
+#: src/Controller/AbstractCrudController.php
 msgid "An error occurred while deleting <strong>{{ objectName }}</strong>."
 msgstr ""
 
+#: src/Controller/AbstractCrudController.php
 msgid "An error occurred while saving <strong>{{ objectName }}</strong>."
 msgstr ""
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Anonymous"
 msgstr ""
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Applicable variables"
 msgstr ""
 
+#: templates/content/mail/detail.html.twig
 msgid "Applicable variables for Content"
 msgstr ""
 
+#: templates/content/mail/detail.html.twig
 msgid "Applicable variables for Subject"
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
 msgid "Approve review"
 msgstr ""
 
+#: templates/content/productReview/_statusBadge.html.twig
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "Approved"
 msgstr ""
 
+#: assets/src/js/utils/confirmWindow.js
 msgid "Are you sure?"
 msgstr ""
 
+#: src/Controller/AdvertController.php
 msgid "Area"
 msgstr ""
 
+#: templates/content/article/detail.html.twig
 msgid "Article"
 msgstr ""
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article is accessible via direct URL only, with noindex/nofollow."
 msgstr ""
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article is fully visible on storefront."
 msgstr ""
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article is only visible in administration."
 msgstr ""
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article is published but not visible on storefront (missing name or category)."
 msgstr ""
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Article will be visible from %date%."
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/article/list.html.twig
 msgid "Articles"
 msgstr ""
 
+#: templates/content/blogArticleAuthor/edit.html.twig
 msgid "Articles by this author"
 msgstr ""
 
+#: templates/content/article/list.html.twig
 msgid "Articles overview"
 msgstr ""
 
+#: templates/form/content/ProductStocksType.html.twig
 msgid "Assigned stores"
 msgstr ""
 
+#: templates/content/login/LoginFormTwoFA.html.twig
 msgid "Authentication code"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/autocomplete/setting.html.twig
 msgid "Autocomplete favorites"
 msgstr ""
 
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Awaiting email confirmation"
 msgstr ""
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Awesome"
 msgstr ""
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Back to dashboard"
 msgstr ""
 
+#: templates/content/categorySeo/newCategory.html.twig
+#: templates/content/inquiry/detail.html.twig
+#: templates/content/order/detail/edit.html.twig
+#: templates/content/watchdog/detail.html.twig
 msgid "Back to overview"
 msgstr ""
 
+#: templates/content/product/detail.html.twig
 msgid "Back to top"
 msgstr ""
 
+#: src/Controller/SliderController.php
 msgid "Banner"
 msgstr ""
 
+#: src/Controller/SliderController.php
 msgid "Banners"
 msgstr ""
 
+#: templates/content/currency/currencySettings.html.twig
 msgid "Basic frontend currency %domainName%"
 msgstr ""
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Basic information"
 msgstr ""
 
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Basic price"
 msgstr ""
 
+#: templates/content/bestsellingProduct/list.html.twig
 msgid "Bestsellers"
 msgstr ""
 
+#: templates/content/bestsellingProduct/detail.html.twig
 msgid "Bestsellers of the category"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Bestselling products"
 msgstr ""
 
+#: templates/content/order/detail/sections/billing_address_view.html.twig
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Billing address"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Billing details saved."
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/blog/article/detail.html.twig
 msgid "Blog article"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/BlogArticleAuthorController.php
 msgid "Blog article author"
 msgstr ""
 
+#: src/Controller/BlogArticleAuthorController.php
 msgid "Blog article authors"
 msgstr ""
 
+#: templates/content/blog/article/list.html.twig
 msgid "Blog articles"
 msgstr ""
 
+#: templates/content/blog/category/list.html.twig
 msgid "Blog categories"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/blog/category/detail.html.twig
 msgid "Blog category"
 msgstr ""
 
+#: templates/content/blog/category/list.html.twig
 msgid "Blog category is hidden on all domains"
 msgstr ""
 
+#: templates/content/blog/category/list.html.twig
 msgid "Blog category is visible on all domains"
 msgstr ""
 
+#: templates/content/blog/category/list.html.twig
 msgid "Blog category is visible on some domains"
 msgstr ""
 
+#: templates/content/brand/detail.html.twig
 msgid "Brand"
 msgstr ""
 
+#: templates/content/brand/list.html.twig
 msgid "Brand overview"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/brand/list.html.twig
 msgid "Brands"
 msgstr ""
 
+#: templates/content/promoCode/newMassGenerate.html.twig
 msgid "Bulk creation of promo codes"
 msgstr ""
 
+#: templates/content/product/list.html.twig
 msgid "Bulk edit"
 msgstr ""
 
+#: templates/bundles/TwigBundle/Exception/error404.html.twig
 msgid "But at other addresses we have a lot for you..."
 msgstr ""
 
+#: templates/content/entityLog/timeline.html.twig
 msgid "By: %userIdentifier%"
 msgstr ""
 
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Calculated prices"
 msgstr ""
 
+#: templates/content/flag/deleteForbidden.html.twig
+#: templates/content/login/LoginFormTwoFA.html.twig
+#: templates/content/order/detail/components/items_tab.html.twig
+#: templates/content/order/detail/components/section_editor.html.twig
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Cancel"
 msgstr ""
 
+#: templates/content/giftVoucher/statusBadge.html.twig
 msgid "Cancelled"
 msgstr ""
 
+#: src/Controller/AdditionalServiceController.php
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/OrderItemsType.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Catalog number"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/category/list.html.twig
 msgid "Categories"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Categories extended SEO"
 msgstr ""
 
+#: templates/content/category/detail.html.twig
 msgid "Category"
 msgstr ""
 
+#: templates/content/category/list.html.twig
 msgid "Category is hidden on all domains"
 msgstr ""
 
+#: templates/content/category/list.html.twig
 msgid "Category is visible on all domains"
 msgstr ""
 
+#: templates/content/category/list.html.twig
 msgid "Category is visible on some domains"
 msgstr ""
 
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Catnum"
 msgstr ""
 
+#: templates/content/product/list.html.twig
 msgid "Change for"
 msgstr ""
 
+#: templates/content/giftVoucher/edit.html.twig
 msgid "Change log"
 msgstr ""
 
+#: templates/content/blogArticleAuthorPicker/listGrid.html.twig
+#: templates/content/filePicker/listGrid.html.twig
+#: templates/content/productPicker/listGrid.html.twig
 msgid "Choose"
 msgstr ""
 
+#: templates/partial/confirm_delete/set_new_and_delete.html.twig
 msgid "Choose replacement"
 msgstr ""
 
+#: templates/content/categorySeo/newCategory.html.twig
 msgid "Choose this category and continue"
 msgstr ""
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "City"
 msgstr ""
 
+#: templates/content/storefrontCache/clean.html.twig
 msgid "Clean Storefront Query Cache"
 msgstr ""
 
+#: assets/src/js/colorPicker.js
 msgid "Clear"
 msgstr ""
 
+#: templates/partial/flash_message/history.html.twig
 msgid "Clear history"
 msgstr ""
 
+#: assets/src/js/utils/modalWindow.js
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
+#: templates/content/order/detail/components/section_editor.html.twig
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
+#: templates/content/product/detail.html.twig
+#: templates/layout/layout.html.twig
+#: templates/partial/flash_message/_toasts.html.twig
 msgid "Close"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Closed day"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/ClosedDayController.php
 msgid "Closed days"
 msgstr ""
 
+#: templates/content/superadmin/modules.html.twig
 msgid "Closing modules"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Code"
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "Code can't be modified because it is used for pairing with existing orders."
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Color parameter values"
 msgstr ""
 
+#: templates/content/customer/listGrid.html.twig
 msgid "Company"
 msgstr ""
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Company Tax number"
 msgstr ""
 
+#: templates/content/customer/billingAddress/detail.html.twig
 msgid "Company detail"
 msgstr ""
 
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Company name"
 msgstr ""
 
+#: templates/content/inquiry/detail.html.twig
+#: templates/content/order/detail/sections/billing_address_view.html.twig
 msgid "Company number"
 msgstr ""
 
+#: templates/content/complaint/edit.html.twig
 msgid "Complaint Nr."
 msgstr ""
 
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Complaint items"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/complaintStatus/list.html.twig
 msgid "Complaint statuses"
 msgstr ""
 
+#: templates/content/complaintStatus/list.html.twig
 msgid "Complaint statuses overview"
 msgstr ""
 
+#: templates/content/complaint/listGrid.html.twig
+#: templates/form/type/DisplayOnlyOrderType.html.twig
 msgid "Complaint was created manually without link to a particular order"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/complaint/list.html.twig
 msgid "Complaints"
 msgstr ""
 
+#: templates/content/complaint/list.html.twig
 msgid "Complaints overview"
 msgstr ""
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByEmail.html.twig
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "Confirm one-time passcode"
 msgstr ""
 
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Contact"
 msgstr ""
 
+#: templates/content/contactFormSettings/contactFormSettings.html.twig
 msgid "Contact Form"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Contact form"
 msgstr ""
 
+#: templates/content/contactFormSettings/contactFormSettings.html.twig
 msgid "Contact form settings"
 msgstr ""
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Content Management"
 msgstr ""
 
+#: templates/content/cspHeader/setting.html.twig
 msgid "Content-Security-Policy header"
 msgstr ""
 
+#: templates/content/cspHeader/setting.html.twig
 msgid "Content-Security-Policy header setting"
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Continues on failure"
 msgstr ""
 
+#: templates/content/parameterValue/values.html.twig
 msgid "Convert values associated with parameter"
 msgstr ""
 
+#: templates/content/parameterValue/values.html.twig
 msgid "Convert values associated with parameter - %name%"
 msgstr ""
 
+#: assets/src/js/utils/copyToClipboard.js
 msgid "Copied!"
 msgstr ""
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Copy JSON"
 msgstr ""
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Copy the entire JSON document"
 msgstr ""
 
+#: assets/src/js/utils/copyToClipboard.js
+#: templates/partial/copyable_code_block.html.twig
 msgid "Copy to clipboard"
 msgstr ""
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Could not load Elasticsearch data."
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/country/list.html.twig
 msgid "Countries"
 msgstr ""
 
+#: templates/content/country/list.html.twig
 msgid "Countries overview"
 msgstr ""
 
+#: templates/content/country/detail.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Country"
 msgstr ""
 
+#: templates/content/categorySeo/list.html.twig
 msgid "Create"
 msgstr ""
 
+#: templates/content/seo/page/list.html.twig
 msgid "Create SEO page"
 msgstr ""
 
+#: templates/content/vat/listGrid.html.twig
 msgid "Create VAT rate"
 msgstr ""
 
+#: templates/content/administrator/resetPassword.html.twig
 msgid "Create a strong new password to secure your account."
 msgstr ""
 
+#: templates/content/promoCode/list.html.twig
 msgid "Create bulk promo codes"
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "Create currency"
 msgstr ""
 
+#: templates/content/flag/list.html.twig
 msgid "Create flag"
 msgstr ""
 
+#: templates/content/giftVoucher/list.html.twig
 msgid "Create gift voucher"
 msgstr ""
 
+#: templates/content/administrator/list.html.twig
 msgid "Create new administrator"
 msgstr ""
 
+#: templates/content/administrator/roleGroup/list.html.twig
 msgid "Create new administrator role group"
 msgstr ""
 
+#: src/Controller/AdvertController.php
 msgid "Create new advertising"
 msgstr ""
 
+#: templates/content/article/list.html.twig
 msgid "Create new article"
 msgstr ""
 
+#: src/Controller/SliderController.php
 msgid "Create new banner"
 msgstr ""
 
+#: templates/content/blog/article/list.html.twig
 msgid "Create new blog article"
 msgstr ""
 
+#: templates/content/blog/category/list.html.twig
 msgid "Create new blog category"
 msgstr ""
 
+#: templates/content/brand/list.html.twig
 msgid "Create new brand"
 msgstr ""
 
+#: templates/content/category/list.html.twig
 msgid "Create new category"
 msgstr ""
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "Create new complaint status"
 msgstr ""
 
+#: templates/content/country/list.html.twig
 msgid "Create new country"
 msgstr ""
 
+#: templates/content/customer/list.html.twig
 msgid "Create new customer"
 msgstr ""
 
+#: templates/content/customer/roleGroup/list.html.twig
 msgid "Create new customer user role group"
 msgstr ""
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Create new delivery address"
 msgstr ""
 
+#: templates/content/giftPlan/list.html.twig
 msgid "Create new gift plan"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Create new holiday or internal day"
 msgstr ""
 
+#: src/Component/Config/ActionsConfig.php
 msgid "Create new item"
 msgstr ""
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "Create new order status"
 msgstr ""
 
+#: templates/content/parameter/list.html.twig
 msgid "Create new parameter"
 msgstr ""
 
+#: src/Controller/ParameterGroupController.php
 msgid "Create new parameter group"
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "Create new price list"
 msgstr ""
 
+#: templates/content/product/list.html.twig
 msgid "Create new product"
 msgstr ""
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "Create new sales representative"
 msgstr ""
 
+#: src/Controller/StoreController.php
 msgid "Create new store"
 msgstr ""
 
+#: templates/content/stock/list.html.twig
 msgid "Create new warehouse"
 msgstr ""
 
+#: src/Controller/NotificationBarController.php
 msgid "Create notification bar"
 msgstr ""
 
+#: templates/content/payment/list.html.twig
 msgid "Create payment"
 msgstr ""
 
+#: templates/content/pricing/groups/listGrid.html.twig
 msgid "Create pricing group"
 msgstr ""
 
+#: templates/content/promoCode/list.html.twig
 msgid "Create promo code"
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "Create record"
 msgstr ""
 
+#: templates/content/transport/list.html.twig
 msgid "Create shipping"
 msgstr ""
 
+#: templates/content/unit/listGrid.html.twig
 msgid "Create unit"
 msgstr ""
 
+#: templates/content/product/createVariant.html.twig
+#: templates/content/product/list.html.twig
 msgid "Create variant"
 msgstr ""
 
+#: templates/content/inquiry/detail.html.twig
+msgctxt "inquiry"
 msgid "Created"
 msgstr ""
 
+#: src/Component/EntityLog/Timeline/TwigComponent/EntityLogTimelineComponent.php
+msgctxt "log action"
+msgid "Created"
+msgstr ""
+
+#: src/Controller/OrderListController.php
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+msgctxt "order"
+msgid "Created"
+msgstr ""
+
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Created on"
 msgstr ""
 
+#: templates/content/default/cronDetail.html.twig
 msgid "Cron detail"
 msgstr ""
 
+#: templates/content/currency/list.html.twig
 msgid "Currencies and rounding"
 msgstr ""
 
+#: src/Controller/OrderListController.php
+#: templates/content/order/detail/sections/personal_view.html.twig
 msgid "Customer"
 msgstr ""
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Customer delivery addresses"
 msgstr ""
 
+#: templates/content/customer/detail.html.twig
+#: templates/content/customer/user/detail.html.twig
+#: templates/content/inquiry/detail.html.twig
 msgid "Customer detail"
 msgstr ""
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Customer has no customer users."
 msgstr ""
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Customer has no delivery addresses."
 msgstr ""
 
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Customer has no orders so far."
 msgstr ""
 
+#: templates/content/customer/roleGroup/detail.html.twig
 msgid "Customer user role group"
 msgstr ""
 
+#: templates/content/customer/roleGroup/list.html.twig
 msgid "Customer user role groups"
 msgstr ""
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Customer users"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/customer/list.html.twig
 msgid "Customers"
 msgstr ""
 
+#: templates/content/customer/list.html.twig
 msgid "Customers overview"
 msgstr ""
 
+#: templates/content/default/index.html.twig
 msgid "Dashboard"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Date"
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
 msgid "Date and time"
 msgstr ""
 
+#: src/Controller/BlogArticleAuthorController.php
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Date of creation"
 msgstr ""
 
+#: templates/content/currency/currencySettings.html.twig
 msgid "Default administration currency"
 msgstr ""
 
+#: src/Controller/StoreController.php
 msgid "Default store cannot be removed"
 msgstr ""
 
+#: templates/content/stock/listGrid.html.twig
 msgid "Default warehouse cannot be removed"
 msgstr ""
 
+#: src/Component/Datagrid/Datagrid.php
+#: templates/content/customer/listGrid.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
+#: templates/form/type/fileUpload/filePicker.html.twig
+#: templates/form/type/fileUpload/filesPicker.html.twig
+#: templates/partial/_interactive_collection.html.twig
 msgid "Delete"
 msgstr ""
 
+#: templates/partial/confirm_delete/set_new_and_delete.html.twig
 msgid "Delete and set"
 msgstr ""
 
+#: templates/content/uploadedFile/edit.html.twig
 msgid "Delete file"
 msgstr ""
 
+#: src/Component/EntityLog/Timeline/TwigComponent/EntityLogTimelineComponent.php
+msgctxt "log action"
+msgid "Deleted"
+msgstr ""
+
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Delivered"
 msgstr ""
 
+#: templates/content/order/detail/sections/delivery_address_view.html.twig
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Delivery address"
 msgstr ""
 
+#: templates/content/customer/deliveryAddress/detail.html.twig
 msgid "Delivery address detail"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Delivery address saved."
 msgstr ""
 
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Description"
 msgstr ""
 
+#: templates/form/content/RolesType.html.twig
 msgid "Deselect all permissions"
 msgstr ""
 
+#: templates/form/content/RoleRowType.html.twig
 msgid "Deselect all permissions for this role"
 msgstr ""
 
+#: templates/form/content/RoleSectionType.html.twig
 msgid "Deselect all permissions in section"
 msgstr ""
 
+#: templates/crud/detail.html.twig
 msgid "Detail"
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Disable"
 msgstr ""
 
+#: templates/content/administrator/detail.html.twig
+#: templates/content/administrator/disableTwoFactorAuthentication.html.twig
 msgid "Disable two factor authentication"
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Disabled"
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "Discard changes"
 msgstr ""
 
+#: templates/form/content/PromoCodeLimitCollectionType.html.twig
 msgid "Discount"
 msgstr ""
 
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Discount against basic price"
 msgstr ""
 
+#: templates/content/personalData/index.html.twig
 msgid "Display personal information"
 msgstr ""
 
+#: templates/content/personalData/index.html.twig
 msgid "Display personal information settings"
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "Displaying"
 msgstr ""
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Do you really want to change order status to <strong>%s</strong>?"
 msgstr ""
 
+#: templates/content/blog/category/list.html.twig
+#: templates/content/category/list.html.twig
 msgid "Do you really want to delete this category?"
 msgstr ""
 
+#: templates/content/uploadedFile/edit.html.twig
 msgid "Do you really want to delete this file? It will be permanently deleted and unassigned from related records."
 msgstr ""
 
+#: src/Component/Datagrid/Datagrid.php
 msgid "Do you really want to delete this item?"
 msgstr ""
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Do you really want to mark the order as paid? This cannot be undone."
 msgstr ""
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "Do you really want to remove sales representative \"%label%\" permanently? It is not used anywhere."
 msgstr ""
 
+#: src/Controller/OrderListController.php
 msgid "Do you really want to remove the order?"
 msgstr ""
 
+#: src/Controller/AdvertController.php
 msgid "Do you really want to remove this advert?"
 msgstr ""
 
+#: templates/content/category/list.html.twig
 msgid "Do you really want to remove this category even with their SEO mixes?"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Do you really want to remove this holiday / internal day?"
 msgstr ""
 
+#: src/Controller/NavigationController.php
 msgid "Do you really want to remove this navigation item?"
 msgstr ""
 
+#: src/Controller/NotificationBarController.php
 msgid "Do you really want to remove this notification bar?"
 msgstr ""
 
+#: src/Controller/SliderController.php
 msgid "Do you really want to remove this page?"
 msgstr ""
 
+#: src/Controller/ParameterGroupController.php
 msgid "Do you really want to remove this parameter group? By deleting this parameter group you will unset all groups by associated parameters. This step is irreversible!"
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "Do you really want to remove this product list? Special prices for products in this list will be removed."
 msgstr ""
 
+#: src/Controller/StoreController.php
 msgid "Do you really want to remove this store? This step is irreversible!"
 msgstr ""
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Do you really want to send the order to Packetery again? Remove the cause of the rejection first, otherwise Packetery will reject it again."
 msgstr ""
 
+#: src/Controller/OrderListController.php
+#: src/Controller/PriceListController.php
+#: src/Controller/ProductReviewController.php
+#: templates/content/categorySeo/readyCombination.html.twig
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/productReview/basicInformation.html.twig
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
+#: templates/form/content/AdditionalServicePriceAndVatTableByDomainsType.html.twig
+#: templates/form/content/PriceAndVatTableByDomainsType.html.twig
+#: templates/form/type/MultidomainType.html.twig
+#: templates/partial/quick_domain_filter_select.html.twig
+#: templates/partial/select_domain.html.twig
 msgid "Domain"
 msgstr ""
 
+#: templates/layout/layout.html.twig
 msgid "Domain filter"
 msgstr ""
 
+#: templates/content/uploadedFile/edit.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
+#: templates/form/type/fileUpload/filePicker.html.twig
+#: templates/form/type/fileUpload/filesPicker.html.twig
 msgid "Download"
 msgstr ""
 
+#: templates/content/giftVoucher/edit.html.twig
 msgid "Download PDF"
 msgstr ""
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Draft"
 msgstr ""
 
+#: templates/partial/_pinned_section.html.twig
 msgid "Drag to reorder"
 msgstr ""
 
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
 msgid "Drag your file here"
 msgstr ""
 
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
 msgid "Drag your files here"
 msgstr ""
 
+#: templates/content/default/cronDetail.html.twig
 msgid "Duration (seconds)"
 msgstr ""
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "E-mail"
 msgstr ""
 
+#: templates/content/superadmin/mailWhitelist.html.twig
 msgid "E-mail whitelist"
 msgstr ""
 
+#: templates/content/superadmin/mailWhitelist.html.twig
 msgid "E-mail whitelist settings"
 msgstr ""
 
+#: templates/content/domain/list.html.twig
 msgid "E-shop domains"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/domain/list.html.twig
 msgid "E-shop identification"
 msgstr ""
 
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "EAN"
 msgstr ""
 
+#: src/Component/Datagrid/Datagrid.php
+#: templates/content/customer/listGrid.html.twig
+#: templates/datagrid/grid.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
+#: templates/form/type/CKEditorType.html.twig
+#: templates/form/type/GrapesJsMailType.html.twig
+#: templates/form/type/GrapesJsType.html.twig
 msgid "Edit"
 msgstr ""
 
+#: templates/content/administrator/edit.html.twig
 msgid "Edit administrator"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit billing details"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit delivery address"
 msgstr ""
 
+#: templates/content/domain/edit.html.twig
 msgid "Edit domain icon"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Edit items"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit note"
 msgstr ""
 
+#: templates/content/parameter/edit.html.twig
 msgid "Edit parameter"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit personal data"
 msgstr ""
 
+#: templates/content/categorySeo/readyCombination.html.twig
 msgid "Edit the combination with SEO values"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit tracking"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Edit withdrawal request"
 msgstr ""
 
+#: templates/crud/edit.html.twig
 msgid "Editing"
 msgstr ""
 
+#: templates/content/seo/page/edit.html.twig
 msgid "Editing SEO page"
 msgstr ""
 
+#: src/Component/Config/CrudConfigData.php
 msgid "Editing a record"
 msgstr ""
 
+#: templates/content/administrator/edit.html.twig
 msgid "Editing administrator"
 msgstr ""
 
+#: templates/content/administrator/roleGroup/edit.html.twig
 msgid "Editing administrator role group"
 msgstr ""
 
+#: templates/content/article/edit.html.twig
 msgid "Editing article"
 msgstr ""
 
+#: templates/content/blog/article/edit.html.twig
 msgid "Editing blog article"
 msgstr ""
 
+#: templates/content/blog/category/edit.html.twig
 msgid "Editing blog category"
 msgstr ""
 
+#: templates/content/brand/edit.html.twig
 msgid "Editing brand"
 msgstr ""
 
+#: templates/content/category/edit.html.twig
 msgid "Editing category"
 msgstr ""
 
+#: templates/content/country/edit.html.twig
 msgid "Editing country"
 msgstr ""
 
+#: templates/content/customer/billingAddress/edit.html.twig
+#: templates/content/customer/edit.html.twig
+#: templates/content/customer/user/edit.html.twig
 msgid "Editing customer"
 msgstr ""
 
+#: templates/content/customer/roleGroup/edit.html.twig
 msgid "Editing customer user role group"
 msgstr ""
 
+#: templates/content/customer/deliveryAddress/edit.html.twig
 msgid "Editing delivery address"
 msgstr ""
 
+#: templates/content/mail/edit.html.twig
 msgid "Editing email template"
 msgstr ""
 
+#: templates/content/uploadedFile/edit.html.twig
 msgid "Editing file"
 msgstr ""
 
+#: templates/content/flag/edit.html.twig
 msgid "Editing flag"
 msgstr ""
 
+#: templates/content/giftPlan/edit.html.twig
 msgid "Editing gift plan"
 msgstr ""
 
+#: templates/content/giftVoucher/edit.html.twig
 msgid "Editing gift voucher"
 msgstr ""
 
+#: src/Controller/OrderDetailController.php
 msgid "Editing order - Nr. %number%"
 msgstr ""
 
+#: templates/content/parameterValue/edit.html.twig
 msgid "Editing parameter of type color"
 msgstr ""
 
+#: templates/content/payment/edit.html.twig
 msgid "Editing payment"
 msgstr ""
 
+#: templates/content/product/edit.html.twig
 msgid "Editing product"
 msgstr ""
 
+#: templates/content/promoCode/edit.html.twig
 msgid "Editing promo code"
 msgstr ""
 
+#: templates/content/transport/edit.html.twig
 msgid "Editing shipping"
 msgstr ""
 
+#: templates/content/stock/edit.html.twig
 msgid "Editing warehouse"
 msgstr ""
 
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Email"
 msgstr ""
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "Email allowed recipients (whitelist)"
 msgstr ""
 
+#: templates/content/newsletter/list.html.twig
 msgid "Email newsletter"
 msgstr ""
 
+#: templates/content/mail/setting.html.twig
 msgid "Email settings"
 msgstr ""
 
+#: templates/content/mail/detail.html.twig
 msgid "Email template"
 msgstr ""
 
+#: templates/content/mail/list.html.twig
 msgid "Email templates"
 msgstr ""
 
+#: templates/content/mail/list.html.twig
 msgid "Email templates settings"
 msgstr ""
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "Emails are sent normally on this domain"
 msgstr ""
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "Emails will be sent only to addresses matching at least one of these patterns:"
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Enable"
 msgstr ""
 
+#: templates/content/administrator/detail.html.twig
 msgid "Enable two factor authentication"
 msgstr ""
 
+#: templates/content/administrator/detail.html.twig
+#: templates/content/administrator/enableTwoFactorAuthenticationByEmail.html.twig
 msgid "Enable two factor authentication via email"
 msgstr ""
 
+#: templates/content/administrator/detail.html.twig
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "Enable two factor authentication with Google Authenticator"
 msgstr ""
 
+#: templates/content/administrator/detail.html.twig
 msgid "Enable via email"
 msgstr ""
 
+#: templates/content/administrator/detail.html.twig
 msgid "Enable with Google Authenticator"
 msgstr ""
 
+#: templates/content/administrator/disableTwoFactorAuthentication.html.twig
 msgid "Enter a 6 digit authentication from your email."
 msgstr ""
 
+#: templates/content/administrator/disableTwoFactorAuthentication.html.twig
 msgid "Enter a 6 digit authentication from your two factor authentication mobile application."
 msgstr ""
 
+#: templates/content/login/LoginFormTwoFA.html.twig
 msgid "Enter one-time passcode."
 msgstr ""
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Entity ID"
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
+#: templates/content/default/cronModuleRunsListGrid.html.twig
 msgid "Error"
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Error message of the last run"
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "Error while importing CSV file."
 msgstr ""
 
+#: templates/form/content/PriceAndVatTableByDomainsType.html.twig
+#: templates/form/content/PricesByPricingGroupsType.html.twig
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Excl. VAT"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Excluded stores"
 msgstr ""
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Expected delivery date"
 msgstr ""
 
+#: templates/content/giftVoucher/statusBadge.html.twig
+msgctxt "gift voucher"
 msgid "Expired"
 msgstr ""
 
+#: templates/content/priceList/grid/validityStatus.html.twig
+msgctxt "price list"
+msgid "Expired"
+msgstr ""
+
+#: src/Controller/PriceListController.php
 msgid "Export CSV"
 msgstr ""
 
+#: templates/content/newsletter/list.html.twig
 msgid "Export email list in CSV format"
 msgstr ""
 
+#: templates/content/categorySeo/list.html.twig
+#: templates/content/flag/deleteForbidden.html.twig
 msgid "Extended SEO categories"
 msgstr ""
 
+#: templates/content/categorySeo/newCategory.html.twig
+#: templates/content/categorySeo/newCombinations.html.twig
+#: templates/content/categorySeo/newFilters.html.twig
+#: templates/content/categorySeo/readyCombination.html.twig
 msgid "Extended SEO category"
 msgstr ""
 
+#: templates/content/categorySeo/newCombinations.html.twig
 msgid "Extended SEO category %categoryName% - combinations"
 msgstr ""
 
+#: templates/content/categorySeo/newFilters.html.twig
 msgid "Extended SEO category %categoryName% - filters"
 msgstr ""
 
+#: templates/content/categorySeo/newCategory.html.twig
 msgid "Extended SEO category - category selection"
 msgstr ""
 
+#: templates/content/categorySeo/readyCombination.html.twig
 msgid "Extended SEO category - editing the combination with SEO values"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "External transaction ID"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Feeds"
 msgstr ""
 
+#: templates/content/uploadedFile/detail.html.twig
+#: templates/content/uploadedFile/edit.html.twig
 msgid "File"
 msgstr ""
 
+#: templates/form/type/fileUpload/FileUploadType.html.twig
 msgid "File will be removed from the record after saving"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/uploadedFile/list.html.twig
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Files"
 msgstr ""
 
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Fill in the withdrawal data and save this form to change the order status to withdrawn. Closing the window will keep the current status."
 msgstr "Fill in the withdrawal data and save this form to change the order status to withdrawn. Closing the window will keep the current status."
 
+#: src/Controller/SalesRepresentativeController.php
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "First name"
 msgstr ""
 
+#: templates/content/categorySeo/readyCombination.html.twig
+#: templates/content/flag/detail.html.twig
+#: templates/form/content/PromoCodeFlagCollectionType.html.twig
 msgid "Flag"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/flag/list.html.twig
 msgid "Flags"
 msgstr ""
 
+#: templates/content/flag/list.html.twig
 msgid "Flags overview"
 msgstr ""
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
 msgid "For security reasons, password reset links are only valid for a limited time."
 msgstr ""
 
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
 msgid "Free from order value"
 msgstr ""
 
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
 msgid "Free shipping and payment"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/promoCode/listGrid.html.twig
 msgid "Free transport and payment"
 msgstr ""
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Friday"
 msgstr ""
 
+#: templates/form/content/PromoCodeLimitCollectionType.html.twig
 msgid "From (with VAT)"
 msgstr ""
 
+#: templates/content/priceList/grid/validityStatus.html.twig
 msgid "Future"
 msgstr ""
 
+#: templates/content/feed/listGrid.html.twig
 msgid "Generate"
 msgstr ""
 
+#: templates/content/giftPlan/detail.html.twig
 msgid "Gift plan"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/giftPlan/list.html.twig
 msgid "Gift plans"
 msgstr ""
 
+#: templates/content/giftPlan/setGiftPrice.html.twig
 msgid "Gift price"
 msgstr ""
 
+#: templates/content/giftVoucher/detail.html.twig
 msgid "Gift voucher"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/giftVoucher/list.html.twig
 msgid "Gift vouchers"
 msgstr ""
 
+#: templates/content/blog/article/statusItems.html.twig
+#: templates/content/product/visibilityItems.html.twig
+#: templates/layout/layout.html.twig
 msgid "Go to Frontend"
 msgstr ""
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Go to associated customer user"
 msgstr ""
 
+#: templates/bundles/TwigBundle/Exception/error404.html.twig
 msgid "Go to dashboard"
 msgstr ""
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
 msgid "Go to login page"
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "Go to page:"
 msgstr ""
 
+#: templates/content/default/index.html.twig
 msgid "Go to product advanced search"
 msgstr ""
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "GoPay API return error - go to GoPay admin and find transaction %paymentId% and check if is all right."
 msgstr ""
 
+#: templates/form/content/RoleRowType.html.twig
+#: templates/form/content/RoleSectionType.html.twig
 msgid "Granted"
 msgstr ""
 
+#: templates/content/heureka/setting.html.twig
 msgid "Heureka - Verified by Customer"
 msgstr ""
 
+#: templates/content/heureka/setting.html.twig
 msgid "Heureka - Verified by Customer service does not support the language of this domain."
 msgstr ""
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Heureka agreement"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Heureka setting"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailTabProvider.php
+#: templates/content/administrator/edit.html.twig
+#: templates/content/complaint/edit.html.twig
+#: templates/content/customer/billingAddress/edit.html.twig
+#: templates/content/customer/edit.html.twig
+#: templates/content/customer/user/edit.html.twig
+#: templates/content/payment/edit.html.twig
+#: templates/content/transport/edit.html.twig
+#: templates/crud/edit.html.twig
 msgid "History"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Holiday / internal day"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Holidays and internal days"
 msgstr ""
 
+#: templates/content/closedDay/holidaysImport.html.twig
 msgid "Holidays import"
 msgstr ""
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "IP address"
 msgstr ""
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "If you cannot scan the QR code, you can manually enter the following secret key:"
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "If you change currency settings, prices of all products will be recalculated"
 msgstr ""
 
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Image"
 msgstr ""
 
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Image will be deleted after saving"
 msgstr ""
 
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "Images"
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "Import CSV"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Import holidays"
 msgstr ""
 
+#: templates/content/priceList/import.html.twig
 msgid "Import price list"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Imported <strong>%count%</strong> holiday.|Imported <strong>%count%</strong> holidays."
 msgstr ""
 
+#: templates/content/category/list.html.twig
 msgid "In a particular domain tab it is not possible to adjust the order and plunge of categories. Please go to the category detail or to overview of categories of all domains"
 msgstr ""
 
+#: templates/form/content/PriceAndVatTableByDomainsType.html.twig
+#: templates/form/content/PricesByPricingGroupsType.html.twig
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Incl. VAT"
 msgstr ""
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Index alias"
 msgstr ""
 
+#: templates/content/elasticsearch/_entityDataButton.html.twig
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Indexed data"
 msgstr ""
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Inquired product"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/inquiry/list.html.twig
 msgid "Inquiries"
 msgstr ""
 
+#: templates/content/inquiry/list.html.twig
 msgid "Inquiries overview"
 msgstr ""
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Inquiry by"
 msgstr ""
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Internal ID"
 msgstr ""
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
 msgid "Invalid reset password hash for administrator"
 msgstr ""
 
+#: templates/content/login/LoginFormTwoFA.html.twig
 msgid "Invalid two-factor authentication code."
 msgstr ""
 
+#: templates/content/blog/category/list.html.twig
 msgid "It is not possible to update order and indentation of blog categories on specific domain tab. Please go to the category detail or blog category overview for all domains"
 msgstr ""
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "It is possible to use this when creating a link: mark the text you want to create the link from with mouse and push the Link button (top right, interconnected staples icon). In the popup menu select the protocol &lt;different&gt; and insert the text \"%orderDetailUrlConstant%\" in the URL field (Including the braces)"
 msgstr ""
 
+#: templates/content/order/preview.html.twig
 msgid "Item name"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailTabProvider.php
 msgid "Items"
 msgstr ""
 
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Keep empty if you do not want to limit the price by products' weight"
 msgstr ""
 
+#: templates/content/languageConstant/edit.html.twig
 msgid "Language constant translation"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/languageConstant/list.html.twig
 msgid "Language constants"
 msgstr ""
 
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Last %limit% customer orders"
 msgstr ""
 
+#: templates/content/default/index.html.twig
 msgid "Last 7 days"
 msgstr ""
 
+#: templates/content/administrator/edit.html.twig
 msgid "Last action"
 msgstr ""
 
+#: src/Controller/SalesRepresentativeController.php
+#: templates/content/inquiry/detail.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Last name"
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "Last update"
 msgstr ""
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Legal & Compliance"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Legal conditions article setting"
 msgstr ""
 
+#: src/Controller/SliderController.php
+#: templates/content/article/listGrid.html.twig
 msgid "Link"
 msgstr ""
 
-msgid "Link [abbreviation]"
+#: templates/content/article/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Link"
 msgstr "L"
 
+#: templates/content/brand/list.html.twig
 msgid "Link to the overview of brands"
 msgstr ""
 
+#: templates/content/languageConstant/list.html.twig
 msgid "List of language constants"
 msgstr ""
 
+#: templates/content/product/edit.html.twig
+#: templates/content/product/listGrid.html.twig
 msgid "Loading"
 msgstr ""
 
+#: assets/src/controllers/order_detail_tabs_controller.js
 msgid "Loading..."
 msgstr ""
 
+#: templates/content/article/new.html.twig
 msgid "Location"
 msgstr ""
 
+#: templates/content/login/LoginFormTwoFA.html.twig
+#: templates/content/login/loginForm.html.twig
 msgid "Log in"
 msgstr ""
 
+#: templates/content/customer/loginAsUserLinkMacro.html.twig
 msgid "Log in as user"
 msgstr ""
 
+#: src/Component/Menu/Dropdown/DefaultAdminDropdownMenuItemProvider.php
 msgid "Log out"
 msgstr ""
 
+#: templates/content/login/LoginFormTwoFA.html.twig
+#: templates/content/login/loginForm.html.twig
 msgid "Login"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Mail setting"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Mail templates"
 msgstr ""
 
+#: templates/form/type/UrlListType.html.twig
 msgid "Main URL can't be deleted"
 msgstr ""
 
+#: templates/form/type/TreeSelectionType.html.twig
 msgid "Main category"
 msgstr ""
 
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Main image"
 msgstr ""
 
+#: templates/content/product/listGrid.html.twig
 msgid "Main variant"
 msgstr ""
 
-msgid "Main variant [abbreviation]"
+#: templates/content/product/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Main variant"
 msgstr "M"
 
+#: templates/content/product/list.html.twig
 msgid "Make modification"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Manage refund"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Manual correction"
 msgstr ""
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Marketing & Promotions"
 msgstr ""
 
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "Maximum weight of products"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/unit/list.html.twig
 msgid "Measurement units"
 msgstr ""
 
+#: templates/content/unit/list.html.twig
 msgid "Measurement units overview"
 msgstr ""
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Medium"
 msgstr ""
 
+#: templates/partial/flash_message/history.html.twig
 msgid "Message history"
 msgstr ""
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Message text"
 msgstr ""
 
+#: templates/content/blog/article/listGrid.html.twig
 msgid "Mixed"
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "Modifications"
 msgstr ""
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Monday"
 msgstr ""
 
+#: templates/content/blog/category/list.html.twig
+#: templates/content/category/list.html.twig
+#: templates/form/type/SortableValuesType.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Move"
 msgstr ""
 
+#: src/Component/Menu/Dropdown/DefaultAdminDropdownMenuItemProvider.php
 msgid "My account"
 msgstr ""
 
+#: src/Controller/AdditionalServiceController.php
+#: src/Controller/AdvertController.php
+#: src/Controller/BlogArticleAuthorController.php
+#: src/Controller/ClosedDayController.php
+#: src/Controller/NavigationController.php
+#: src/Controller/ParameterGroupController.php
+#: src/Controller/SliderController.php
+#: src/Controller/StoreController.php
+#: src/Controller/TransportGroupController.php
+#: templates/form/content/ComplaintItemsType.html.twig
+#: templates/form/content/OrderItemsType.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
+#: templates/form/type/fileUpload/AbstractMultiplePickerType.html.twig
 msgid "Name"
 msgstr ""
 
+#: src/Controller/BlogArticleAuthorController.php
+msgctxt "person"
+msgid "Name"
+msgstr ""
+
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/NavigationController.php
 msgid "Navigation"
 msgstr ""
 
+#: src/Controller/NavigationController.php
 msgid "Navigation item"
 msgstr ""
 
+#: src/Controller/NavigationController.php
 msgid "Navigation items"
 msgstr ""
 
+#: templates/content/seo/page/new.html.twig
 msgid "New SEO page"
 msgstr ""
 
+#: templates/content/administrator/new.html.twig
 msgid "New administrator"
 msgstr ""
 
+#: templates/content/administrator/roleGroup/new.html.twig
 msgid "New administrator role group"
 msgstr ""
 
+#: templates/content/article/new.html.twig
 msgid "New article"
 msgstr ""
 
+#: templates/content/blog/article/new.html.twig
 msgid "New blog article"
 msgstr ""
 
+#: templates/content/blog/category/new.html.twig
 msgid "New blog category"
 msgstr ""
 
+#: templates/content/brand/new.html.twig
 msgid "New brand"
 msgstr ""
 
+#: templates/content/category/new.html.twig
 msgid "New category"
 msgstr ""
 
+#: templates/content/country/new.html.twig
 msgid "New country"
 msgstr ""
 
+#: templates/content/customer/new.html.twig
 msgid "New customer"
 msgstr ""
 
+#: templates/content/customer/roleGroup/new.html.twig
 msgid "New customer user role group"
 msgstr ""
 
+#: templates/content/default/index.html.twig
 msgid "New customers"
 msgstr ""
 
+#: templates/content/customer/deliveryAddress/new.html.twig
 msgid "New delivery address"
 msgstr ""
 
+#: templates/content/flag/new.html.twig
 msgid "New flag"
 msgstr ""
 
+#: templates/content/giftPlan/new.html.twig
 msgid "New gift plan"
 msgstr ""
 
+#: templates/content/giftVoucher/new.html.twig
 msgid "New gift voucher"
 msgstr ""
 
+#: templates/content/default/index.html.twig
 msgid "New orders"
 msgstr ""
 
+#: templates/content/parameter/new.html.twig
 msgid "New parameter"
 msgstr ""
 
+#: templates/content/payment/new.html.twig
 msgid "New payment"
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "New price list <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was created."
 msgstr ""
 
+#: templates/content/product/new.html.twig
 msgid "New product"
 msgstr ""
 
+#: templates/content/promoCode/new.html.twig
 msgid "New promo code"
 msgstr ""
 
+#: src/Component/Config/CrudConfigData.php
+#: templates/crud/new.html.twig
 msgid "New record"
 msgstr ""
 
+#: templates/content/default/index.html.twig
 msgid "New registered customers"
 msgstr ""
 
+#: templates/content/transport/new.html.twig
 msgid "New shipping"
 msgstr ""
 
+#: templates/form/content/ParameterValueConversionListType.html.twig
 msgid "New value"
 msgstr ""
 
+#: templates/content/stock/new.html.twig
 msgid "New warehouse"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Newsletter"
 msgstr ""
 
+#: assets/src/js/utils/confirmWindow.js
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "No"
 msgstr ""
 
+#: templates/content/seo/page/listGrid.html.twig
 msgid "No SEO pages found."
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "No URLs so far."
 msgstr ""
 
+#: templates/content/vat/listGrid.html.twig
 msgid "No VAT rate found. You have to create some first."
 msgstr ""
 
+#: templates/content/article/list.html.twig
 msgid "No articles found on this domain. You have to create some first."
 msgstr ""
 
+#: templates/content/blog/article/listGrid.html.twig
 msgid "No blog articles found."
 msgstr ""
 
+#: templates/content/brand/listGrid.html.twig
 msgid "No brands found. You have to create some first."
 msgstr ""
 
+#: templates/content/categorySeo/listGrid.html.twig
 msgid "No combinations of SEO categories found."
 msgstr ""
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "No complaint statuses found."
 msgstr ""
 
+#: templates/content/complaint/listGrid.html.twig
 msgid "No complaints found."
 msgstr ""
 
+#: templates/content/country/listGrid.html.twig
 msgid "No countries found. You have to create some first."
 msgstr ""
 
+#: templates/content/default/cronModuleRunsListGrid.html.twig
 msgid "No cron runs found."
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "No crons found."
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "No currencies found. You have to create some first."
 msgstr ""
 
+#: templates/content/customer/listGrid.html.twig
 msgid "No customers found."
 msgstr ""
 
+#: templates/content/domain/listGrid.html.twig
 msgid "No domains so far."
 msgstr ""
 
+#: templates/content/mail/listGrid.html.twig
 msgid "No email templates found. You have to create some first."
 msgstr ""
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "No email will be sent from this domain."
 msgstr ""
 
+#: templates/content/uploadedFile/listGrid.html.twig
 msgid "No files found."
 msgstr ""
 
+#: templates/content/flag/listGrid.html.twig
 msgid "No flags found. You have to create some first."
 msgstr ""
 
+#: templates/content/giftPlan/listGrid.html.twig
 msgid "No gift plan found. You have to create some first."
 msgstr ""
 
+#: templates/content/giftVoucher/listGrid.html.twig
 msgid "No gift vouchers found."
 msgstr ""
 
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "No images have been uploaded for this review."
 msgstr ""
 
+#: templates/content/inquiry/listGrid.html.twig
 msgid "No inquiries found."
 msgstr ""
 
+#: templates/content/entityLog/listGrid.html.twig
+#: templates/content/entityLog/timeline.html.twig
 msgid "No logs created so far."
 msgstr ""
 
+#: templates/content/order/listGrid.html.twig
 msgid "No order found."
 msgstr ""
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "No orders status found."
 msgstr ""
 
+#: templates/content/parameter/listGrid.html.twig
 msgid "No parameters found. You have to create some first."
 msgstr ""
 
+#: templates/content/payment/listGrid.html.twig
 msgid "No payments created so far."
 msgstr ""
 
+#: templates/content/pricing/groups/listGrid.html.twig
 msgid "No pricing groups found. You have to create some first."
 msgstr ""
 
+#: templates/content/product/listGrid.html.twig
 msgid "No product found."
 msgstr ""
 
+#: templates/content/promoCode/listGrid.html.twig
 msgid "No promo codes found. You have to create some first."
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "No records found."
 msgstr ""
 
+#: templates/partial/search_result.html.twig
 msgid "No results found"
 msgstr ""
 
+#: templates/content/transport/listGrid.html.twig
 msgid "No shipping created so far."
 msgstr ""
 
+#: templates/content/newsletter/listGrid.html.twig
 msgid "No subscribers found."
 msgstr ""
 
+#: templates/content/unit/listGrid.html.twig
 msgid "No units found. You have to create some first."
 msgstr ""
 
+#: templates/content/store/grid/stock.html.twig
 msgid "No warehouse associated"
 msgstr ""
 
+#: templates/content/watchdog/detail/listGrid.html.twig
+#: templates/content/watchdog/listGrid.html.twig
 msgid "No watchdog found."
 msgstr ""
 
+#: templates/content/order/detail/components/withdrawal_tab.html.twig
 msgid "No withdrawal request data."
 msgstr ""
 
+#: templates/partial/store_links.html.twig
 msgid "Not assigned to any store"
 msgstr ""
 
+#: templates/form/content/RoleRowType.html.twig
 msgid "Not granted"
 msgstr ""
 
+#: templates/content/product/listGrid.html.twig
+#: templates/content/product/visibilityItems.html.twig
 msgid "Not sellable"
 msgstr ""
 
+#: templates/content/product/listGrid.html.twig
+#: templates/content/product/visibilityItems.html.twig
 msgid "Not visible"
 msgstr ""
 
+#: templates/content/entityLog/timeline.html.twig
+#: templates/content/inquiry/detail.html.twig
+#: templates/content/order/detail/sections/note_view.html.twig
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Note"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Note saved."
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/NotificationBarController.php
 msgid "Notification bar"
 msgstr ""
 
+#: src/Controller/NotificationBarController.php
 msgid "Notification bars"
 msgstr ""
 
+#: templates/content/topProduct/list.html.twig
 msgid "Number of selected products is not limited, however only %limit% will be displayed on frontend."
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
+#: templates/content/default/cronModuleRunsListGrid.html.twig
 msgid "Ok"
 msgstr ""
 
+#: templates/form/content/ParameterValueConversionListType.html.twig
 msgid "Old value"
 msgstr ""
 
+#: templates/bundles/TwigBundle/Exception/error500.html.twig
 msgid "Oops! Error occurred."
 msgstr ""
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
+#: templates/form/type/UrlListType.html.twig
 msgid "Open in a new tab"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Open product detail"
 msgstr ""
 
+#: templates/layout/layout.html.twig
 msgid "Open user menu"
 msgstr ""
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Order"
 msgstr ""
 
+#: src/Controller/OrderListController.php
+#: templates/content/order/detail/edit.html.twig
 msgid "Order Nr."
 msgstr ""
 
+#: templates/content/order/preview.html.twig
 msgid "Order Nr. %orderNumber%"
 msgstr ""
 
+#: src/Controller/OrderListController.php
 msgid "Order Nr. <strong>{{ number }}</strong> deleted"
 msgstr ""
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Order URL address"
 msgstr ""
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Order confirmation page"
 msgstr ""
 
+#: src/Controller/OrderDetailController.php
 msgid "Order could not be sent to Packetery."
 msgstr ""
 
+#: templates/content/order/detail/edit.html.twig
 msgid "Order detail"
 msgstr ""
 
+#: src/Controller/OrderDetailController.php
 msgid "Order has been marked as paid."
 msgstr ""
 
+#: src/Controller/OrderDetailController.php
 msgid "Order has been sent to Packetery."
 msgstr ""
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Order has not been sent to GoPay"
 msgstr ""
 
+#: src/Controller/OrderDetailController.php
 msgid "Order is not waiting to be sent to Packetery again."
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Order items"
 msgstr ""
 
+#: src/Component/OrderDetail/LiveComponent/ItemsTabComponent.php
 msgid "Order items have been saved."
 msgstr ""
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Order number"
 msgstr ""
 
+#: src/Component/OrderDetail/LiveComponent/WithdrawalStatusModalComponent.php
+#: src/Controller/OrderDetailController.php
 msgid "Order status has been changed."
 msgstr ""
 
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Order status is not changed yet!"
 msgstr "Order status is not changed yet!"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Order statuses"
 msgstr ""
 
+#: templates/content/orderStatus/list.html.twig
 msgid "Order statuses overview"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Order submitted page setting"
 msgstr ""
 
+#: templates/content/categorySeo/readyCombination.html.twig
 msgid "Ordering"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/order/list.html.twig
 msgid "Orders"
 msgstr ""
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Orders & Customers"
 msgstr ""
 
+#: templates/content/order/list.html.twig
 msgid "Orders overview"
 msgstr ""
 
+#: templates/content/default/index.html.twig
 msgid "Orders sold"
 msgstr ""
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Origin"
 msgstr ""
 
+#: templates/content/administrator/list.html.twig
+#: templates/content/administrator/roleGroup/list.html.twig
+#: templates/content/article/list.html.twig
+#: templates/content/bestsellingProduct/list.html.twig
+#: templates/content/blog/article/list.html.twig
+#: templates/content/blog/category/list.html.twig
+#: templates/content/brand/list.html.twig
+#: templates/content/category/list.html.twig
+#: templates/content/categorySeo/list.html.twig
+#: templates/content/complaint/list.html.twig
+#: templates/content/complaintStatus/list.html.twig
+#: templates/content/country/list.html.twig
+#: templates/content/customer/list.html.twig
+#: templates/content/customer/roleGroup/list.html.twig
+#: templates/content/feed/list.html.twig
+#: templates/content/flag/list.html.twig
+#: templates/content/giftPlan/list.html.twig
+#: templates/content/giftVoucher/list.html.twig
+#: templates/content/inquiry/list.html.twig
+#: templates/content/languageConstant/list.html.twig
+#: templates/content/mail/list.html.twig
+#: templates/content/mailAllowedRecipient/list.html.twig
+#: templates/content/newsletter/list.html.twig
+#: templates/content/order/list.html.twig
+#: templates/content/parameter/list.html.twig
+#: templates/content/parameterValue/list.html.twig
+#: templates/content/pricing/groups/list.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/promoCode/list.html.twig
+#: templates/content/seo/page/list.html.twig
+#: templates/content/stock/list.html.twig
+#: templates/content/transfer/issue/list.html.twig
+#: templates/content/transportAndPayment/list.html.twig
+#: templates/content/unit/list.html.twig
+#: templates/content/unusedFriendlyUrl/list.html.twig
+#: templates/content/uploadedFile/list.html.twig
+#: templates/content/vat/list.html.twig
+#: templates/content/watchdog/list.html.twig
+#: templates/crud/list.html.twig
 msgid "Overview"
 msgstr ""
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Packetery rejected the order"
 msgstr ""
 
+#: src/Controller/OrderListController.php
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/order/listGrid.html.twig
 msgid "Paid"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Paid amount"
 msgstr ""
 
+#: templates/content/parameter/detail.html.twig
+#: templates/form/content/ProductParameterValue.html.twig
 msgid "Parameter"
 msgstr ""
 
+#: src/Controller/ParameterGroupController.php
 msgid "Parameter group"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/ParameterGroupController.php
 msgid "Parameter groups"
 msgstr ""
 
+#: templates/content/parameterValue/detail.html.twig
 msgid "Parameter value of type color"
 msgstr ""
 
+#: templates/content/parameterValue/list.html.twig
 msgid "Parameter values of type color"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/parameter/list.html.twig
 msgid "Parameters"
 msgstr ""
 
+#: templates/content/parameter/list.html.twig
 msgid "Parameters overview"
 msgstr ""
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
+#: templates/content/order/preview.html.twig
+#: templates/content/payment/detail.html.twig
 msgid "Payment"
 msgstr ""
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Payment & Transport"
 msgstr ""
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Payment instructions"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Payment method"
 msgstr ""
 
+#: templates/content/payment/listGrid.html.twig
 msgid "Payment of type Gift voucher cannot be deleted, exactly one must always exist."
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Payment transactions"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailTabProvider.php
+#: templates/content/payment/list.html.twig
 msgid "Payments"
 msgstr ""
 
+#: templates/content/productReview/_statusBadge.html.twig
 msgid "Pending"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Personal data access pages setting"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Personal data saved."
 msgstr ""
 
+#: templates/content/personalData/index.html.twig
 msgid "Personal information export"
 msgstr ""
 
+#: templates/content/personalData/index.html.twig
 msgid "Personal information overview"
 msgstr ""
 
+#: templates/form/content/customer/customerUserListType.html.twig
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Phone"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/phonePrefix/settings.html.twig
 msgid "Phone prefixes"
 msgstr ""
 
+#: templates/content/phonePrefix/settings.html.twig
 msgid "Phone prefixes settings"
 msgstr ""
 
+#: templates/partial/_pin_button.html.twig
 msgid "Pin"
 msgstr ""
 
+#: src/Controller/AbstractCrudController.php
+#: src/Controller/ProductReviewPolicyController.php
 msgid "Please check the correctness of all data filled."
 msgstr ""
 
+#: templates/bundles/TwigBundle/Exception/error500.html.twig
 msgid "Please excuse this error, we are working on fixing it. If needed, contact us on e-mail or by phone."
 msgstr ""
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "Please scan the QR code below using a one-time passcode generator application (such as Google Authenticator)."
 msgstr ""
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByEmail.html.twig
 msgid "Please use the button below to send the one-time passcode to your email address."
 msgstr ""
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Postcode"
 msgstr ""
 
+#: src/Controller/AdvertController.php
+#: templates/content/blog/article/edit.html.twig
+#: templates/content/blog/article/statusBadge.html.twig
+#: templates/content/product/edit.html.twig
 msgid "Preview"
 msgstr ""
 
+#: templates/content/order/preview.html.twig
 msgid "Price including VAT"
 msgstr ""
 
+#: templates/content/vat/roundingSetting.html.twig
 msgid "Price including VAT rounding"
 msgstr ""
 
+#: src/Controller/PriceListController.php
+#: templates/form/content/PriceListOverviewType.html.twig
 msgid "Price list"
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "Price list <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was replaced."
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "Price list name"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/PriceListController.php
 msgid "Price lists"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/pricing/groups/list.html.twig
 msgid "Pricing groups"
 msgstr ""
 
+#: templates/content/legalConditions/privacyPolicy.html.twig
 msgid "Privacy policy"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Privacy policy article setting"
 msgstr ""
 
+#: templates/content/legalConditions/privacyPolicy.html.twig
 msgid "Privacy policy settings"
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
+#: templates/content/product/detail.html.twig
 msgid "Product"
 msgstr ""
 
+#: templates/content/inquiry/detail.html.twig
 msgid "Product associated with this inquiry is no longer available in the catalog."
 msgstr ""
 
+#: templates/content/order/orderItem.html.twig
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Product not in e-shop."
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
 msgid "Product review"
 msgstr ""
 
+#: templates/content/productReviewPolicy/_base.html.twig
 msgid "Product review policy"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Product review policy article setting"
 msgstr ""
 
+#: templates/content/productReviewPolicy/_base.html.twig
 msgid "Product review policy settings"
 msgstr ""
 
+#: src/Controller/ProductReviewPolicyController.php
 msgid "Product review policy settings modified."
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
 msgid "Product reviews"
 msgstr ""
 
+#: templates/content/flag/deleteForbidden.html.twig
 msgid "Product with X + Y free promotion"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/product/list.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Products"
 msgstr ""
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Products & Catalog"
 msgstr ""
 
+#: templates/content/product/list.html.twig
 msgid "Products overview"
 msgstr ""
 
+#: templates/content/flag/deleteForbidden.html.twig
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/promoCode/detail.html.twig
 msgid "Promo code"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/promoCode/list.html.twig
 msgid "Promo codes"
 msgstr ""
 
+#: templates/content/promoCode/listMassGeneratedBatch.html.twig
 msgid "Promo codes - generated batches"
 msgstr ""
 
+#: templates/content/topCategory/list.html.twig
 msgid "Promoted categories"
 msgstr ""
 
+#: templates/content/topProduct/list.html.twig
 msgid "Promoted products"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Public access"
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "Public holiday"
 msgstr ""
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Published"
 msgstr ""
 
+#: templates/content/blog/article/statusBadge.html.twig
 msgid "Published (invisible)"
 msgstr ""
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Purchased gift vouchers will be generated and sent."
 msgstr ""
 
+#: templates/form/content/ComplaintItemsType.html.twig
 msgid "Quantity"
 msgstr ""
 
+#: templates/partial/quick_domain_filter.html.twig
 msgid "Quick Domain Filter"
 msgstr ""
 
+#: templates/content/default/index.html.twig
 msgid "Quick product search"
 msgstr ""
 
+#: templates/content/complaint/list.html.twig
+#: templates/content/customer/list.html.twig
+#: templates/content/order/list.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/productPicker/list.html.twig
+#: templates/partial/_quick_search_form.html.twig
 msgid "Quick search"
 msgstr ""
 
+#: templates/content/vat/listGrid.html.twig
 msgid "Rate can't be modified. It is necessary to create new rate, remove existing one and replace it with new one."
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
 msgid "Rating"
 msgstr ""
 
+#: src/Component/Config/CrudConfigData.php
 msgid "Record detail"
 msgstr ""
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "Record is not present in the Elasticsearch for the selected entity and domain."
 msgstr ""
 
+#: templates/content/giftVoucher/statusBadge.html.twig
 msgid "Redeemed"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Redeemed at"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Redeemed gift vouchers"
 msgstr ""
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "Refund has been sent."
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Refund via GoPay"
 msgstr ""
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "Refund was not sent. Please check the payment transaction state."
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Refundable amount"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Refunded amount"
 msgstr ""
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "Refunded amount has been changed."
 msgstr ""
 
+#: templates/content/productReview/_statusBadge.html.twig
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "Rejected"
 msgstr ""
 
+#: assets/src/js/initComponents.js
+#: templates/form/type/InlineSinglePickerType.html.twig
+#: templates/form/type/SinglePickerType.html.twig
 msgid "Remove"
 msgstr ""
 
+#: templates/content/advancedSearch/ruleForm.html.twig
 msgid "Remove rule"
 msgstr ""
 
+#: templates/content/uploadedFile/edit.html.twig
 msgid "Replace file"
 msgstr ""
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByEmail.html.twig
 msgid "Request a one-time passcode by email"
 msgstr ""
 
+#: templates/content/administrator/disableTwoFactorAuthentication.html.twig
 msgid "Request authentication code"
 msgstr ""
 
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Requested at"
 msgstr ""
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
+#: templates/content/administrator/resetPassword.html.twig
 msgid "Reset administrator password"
 msgstr ""
 
+#: templates/content/advancedSearch/advancedSearch.html.twig
+#: templates/content/transfer/issue/list.html.twig
 msgid "Reset filter"
 msgstr ""
 
+#: templates/content/administrator/resetPassword.html.twig
 msgid "Reset password"
 msgstr ""
 
+#: templates/form/type/UrlListType.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Return back"
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
 msgid "Review <strong><a href=\"{{ url }}\">{{ reviewName }}</a></strong> is no longer pending, so it cannot be approved."
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
 msgid "Review <strong><a href=\"{{ url }}\">{{ reviewName }}</a></strong> was approved."
 msgstr ""
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Reviewed product"
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
 msgid "Reviewer"
 msgstr ""
 
+#: templates/content/productReviewPolicy/disabled.html.twig
 msgid "Reviews are not enabled on this domain"
 msgstr ""
 
+#: templates/content/seo/robotsSetting.html.twig
 msgid "Robots.txt"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/seo/robotsSetting.html.twig
 msgid "Robots.txt settings"
 msgstr ""
 
+#: templates/form/content/RoleSectionType.html.twig
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Role"
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Running"
 msgstr ""
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "SEO & Marketing Tools"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/seo/seoSetting.html.twig
 msgid "SEO and Open Graph"
 msgstr ""
 
+#: templates/content/seo/seoSetting.html.twig
 msgid "SEO and Open Graph settings"
 msgstr ""
 
+#: templates/content/seo/page/detail.html.twig
 msgid "SEO page"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/seo/page/list.html.twig
 msgid "SEO pages"
 msgstr ""
 
+#: templates/content/seo/page/list.html.twig
 msgid "SEO pages apply only to static storefront pages (e.g. cart, search or customer section). To set up SEO of a particular entity, e.g. an article, use the SEO settings in the administration of that entity. SEO pages also set the title, description and image shown when the page is shared on social networks. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\">SEO and Open Graph</a> is used."
 msgstr ""
 
+#: templates/content/superadmin/pricing.html.twig
 msgid "Sale including/excluding VAT"
 msgstr ""
 
+#: templates/content/superadmin/pricing.html.twig
 msgid "Sale including/excluding VAT settings"
 msgstr ""
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "Sales representative"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/SalesRepresentativeController.php
 msgid "Sales representatives"
 msgstr ""
 
+#: templates/content/order/detail/sections/delivery_address_view.html.twig
 msgid "Same as billing address"
 msgstr ""
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Saturday"
 msgstr ""
 
+#: templates/content/order/detail/components/section_editor.html.twig
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Save"
 msgstr ""
 
+#: templates/content/vat/roundingSetting.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "Save changes"
 msgstr ""
 
+#: templates/content/article/list.html.twig
+#: templates/content/blog/category/list.html.twig
+#: templates/content/category/list.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "Save changes in order"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Save correction"
 msgstr ""
 
+#: templates/content/order/detail/components/items_tab.html.twig
 msgid "Save items"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Saving correction..."
 msgstr ""
 
+#: templates/content/order/detail/components/items_tab.html.twig
 msgid "Saving items..."
 msgstr ""
 
+#: templates/content/order/detail/components/section_editor.html.twig
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
 msgid "Saving..."
 msgstr ""
 
+#: templates/content/promoCode/listGrid.html.twig
 msgid "Scaled promo code"
 msgstr ""
 
+#: templates/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig
 msgid "Scan QR code"
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
+#: templates/content/feed/listGrid.html.twig
 msgid "Schedule"
 msgstr ""
 
+#: templates/content/feed/list.html.twig
 msgid "Schedule all feeds"
 msgstr ""
 
+#: templates/content/blog/article/statusBadge.html.twig
+#: templates/content/feed/listGrid.html.twig
 msgid "Scheduled"
 msgstr ""
 
+#: templates/content/blogArticleAuthorPicker/list.html.twig
 msgid "Search"
 msgstr ""
 
-msgid "Search [verb]"
+#: templates/content/advancedSearch/advancedSearch.html.twig
+msgctxt "verb"
+msgid "Search"
 msgstr "Search"
 
+#: templates/content/blogArticleAuthorPicker/list.html.twig
 msgid "Search by author name..."
 msgstr ""
 
+#: templates/content/giftVoucher/list.html.twig
 msgid "Search by code or customer email..."
 msgstr ""
 
+#: templates/content/promoCode/list.html.twig
 msgid "Search by code..."
 msgstr ""
 
+#: templates/content/complaint/list.html.twig
 msgid "Search by complaint number, email, name, or UUID..."
 msgstr ""
 
+#: templates/content/newsletter/list.html.twig
 msgid "Search by email"
 msgstr ""
 
+#: templates/content/uploadedFile/list.html.twig
 msgid "Search by filename, extension or translated name..."
 msgstr ""
 
+#: templates/content/blog/article/list.html.twig
 msgid "Search by name or UUID..."
 msgstr ""
 
+#: templates/content/default/index.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/productPicker/list.html.twig
 msgid "Search by name, catalog number, product part number, or UUID..."
 msgstr ""
 
+#: templates/content/customer/list.html.twig
 msgid "Search by name, email, phone, or UUID..."
 msgstr ""
 
+#: templates/content/order/list.html.twig
 msgid "Search by order number, email, name, or UUID..."
 msgstr ""
 
+#: templates/layout/layout.html.twig
 msgid "Search by section name…"
 msgstr ""
 
+#: templates/content/filePicker/list.html.twig
+#: templates/content/unusedFriendlyUrl/list.html.twig
 msgid "Search by slug..."
 msgstr ""
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Search in transfer issue messages..."
 msgstr ""
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Search in transfers"
 msgstr ""
 
+#: templates/content/uploadedFile/list.html.twig
 msgid "Search in uploaded files by filename, extension or translated name. It is possible to use wildcards * and ?."
 msgstr ""
 
+#: templates/layout/layout.html.twig
 msgid "Search navigation"
 msgstr ""
 
+#: templates/content/order/advancedSearch/ruleForm.html.twig
 msgid "Searching in all currencies"
 msgstr ""
 
+#: templates/content/complaint/list.html.twig
 msgid "Searching searches in <ul> <li>UUID</li><li>complaint number</li><li>complaint email</li><li>order number</li><li>delivery last name</li><li>delivery company name</li><li>last name from order</li><li>email from order</li><li>complaint author last name</li><li>complaint author company name</ul> It is possible to use wildcards * and ?"
 msgstr ""
 
+#: templates/content/order/list.html.twig
 msgid "Searching searches in <ul> <li>UUID</li><li>order number</li><li>registered customer email</li><li>customer's email in order</li><li>customer's last name</li><li>company name."
 msgstr ""
 
+#: templates/content/customer/list.html.twig
 msgid "Searching searches in <ul><li>last name</li><li>company name</li><li>email</li><li>telephone</li><li>UUID</li></ul> It is possible to use wildcards * and ?."
 msgstr ""
 
+#: templates/content/blog/article/list.html.twig
 msgid "Searching searches in <ul><li>name</li><li>UUID</li></ul> It is possible to use wildcards * and ?."
 msgstr ""
 
+#: templates/content/default/index.html.twig
+#: templates/content/product/list.html.twig
+#: templates/content/productPicker/list.html.twig
 msgid "Searching searches in <ul><li>name</li><li>catalog number</li><li>product part number</li><li>UUID</li></ul> It is possible to use wildcards * and ?."
 msgstr ""
 
+#: templates/content/languageConstant/list.html.twig
 msgid "Searching searches in Key, Original translation and User translation."
 msgstr ""
 
+#: templates/content/watchdog/detail.html.twig
 msgid "Searching searches in email. It is possible to use wildcards * and ?."
 msgstr ""
 
+#: templates/content/watchdog/list.html.twig
 msgid "Searching searches in product name and product catalog number. It is possible to use wildcards * and ?."
 msgstr ""
 
+#: templates/content/inquiry/list.html.twig
 msgid "Searching searches in product name, product catalog number, company number, company name, customer last name, and customer email. It is possible to use wildcards * and ?."
 msgstr ""
 
+#: templates/content/filePicker/list.html.twig
+#: templates/content/unusedFriendlyUrl/list.html.twig
 msgid "Searching searches in slugs. It is possible to use wildcards * and ?."
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "Select all"
 msgstr ""
 
+#: templates/form/content/RolesType.html.twig
 msgid "Select all permissions"
 msgstr ""
 
+#: templates/form/content/RoleRowType.html.twig
 msgid "Select all permissions for this role"
 msgstr ""
 
+#: templates/form/content/RoleSectionType.html.twig
 msgid "Select all permissions in section"
 msgstr ""
 
+#: templates/content/categorySeo/newCategory.html.twig
 msgid "Select category"
 msgstr ""
 
+#: templates/partial/confirm_delete/set_new_and_delete.html.twig
 msgid "Select new value"
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "Select row"
 msgstr ""
 
+#: templates/form/type/SortableValuesType.html.twig
 msgid "Select value"
 msgstr ""
 
+#: src/Controller/OrderListController.php
 msgid "Selected order doesn't exist."
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "Selected price list does not exist."
 msgstr ""
 
+#: templates/content/product/listGrid.html.twig
+#: templates/content/product/visibilityItems.html.twig
 msgid "Sellable"
 msgstr ""
 
+#: templates/form/content/PriceAndVatTableByDomainsType.html.twig
+#: templates/form/content/PricesByPricingGroupsType.html.twig
 msgid "Selling prices"
 msgstr ""
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Send again"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Send refund"
 msgstr ""
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "Send reset password"
 msgstr ""
 
+#: templates/content/mail/edit.html.twig
 msgid "Send test mail"
 msgstr ""
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "Sending emails is turned off, no email will be sent from the app."
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
 msgid "Sending refund..."
 msgstr ""
 
+#: src/Controller/StoreController.php
 msgid "Set as default"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Set prices manually"
 msgstr ""
 
+#: templates/content/contactFormSettings/contactFormSettings.html.twig
+#: templates/content/cspHeader/setting.html.twig
+#: templates/content/currency/currencySettings.html.twig
+#: templates/content/personalData/index.html.twig
+#: templates/content/phonePrefix/settings.html.twig
+#: templates/content/pricing/groups/pricingGroupSettings.html.twig
+#: templates/content/productReviewPolicy/_base.html.twig
+#: templates/content/seo/hreflangSetting.html.twig
+#: templates/content/seo/robotsSetting.html.twig
+#: templates/content/seo/seoSetting.html.twig
+#: templates/content/stock/settings.html.twig
+#: templates/content/superadmin/mailWhitelist.html.twig
+#: templates/content/superadmin/modules.html.twig
+#: templates/content/superadmin/pricing.html.twig
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
+#: templates/content/unit/setting.html.twig
+#: templates/content/vat/vatSettings.html.twig
 msgid "Settings"
 msgstr ""
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "Settings & Configuration"
 msgstr ""
 
+#: templates/content/entityLog/timeline.html.twig
 msgid "Several changes"
 msgstr ""
 
+#: templates/content/order/preview.html.twig
+#: templates/content/transport/detail.html.twig
 msgid "Shipping"
 msgstr ""
 
+#: templates/content/customerCommunication/orderSubmitted.html.twig
 msgid "Shipping instructions"
 msgstr ""
 
+#: templates/content/transport/listGrid.html.twig
 msgid "Shipping of type Email cannot be deleted, exactly one must always exist."
 msgstr ""
 
+#: templates/content/transport/list.html.twig
 msgid "Shippings"
 msgstr ""
 
+#: templates/content/transportAndPayment/list.html.twig
 msgid "Shippings and payments"
 msgstr ""
 
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Show all customer orders"
 msgstr ""
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Show less"
 msgstr ""
 
+#: templates/content/entityLog/timeline.html.twig
+#: templates/content/order/detail/sections/basic_information_view.html.twig
 msgid "Show more"
 msgstr ""
 
+#: templates/content/article/listGrid.html.twig
 msgid "Site"
 msgstr ""
 
-msgid "Site [abbreviation]"
+#: templates/content/article/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Site"
 msgstr "S"
 
+#: src/Controller/SliderController.php
 msgid "Slider item"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/SliderController.php
 msgid "Slider items"
 msgstr ""
 
+#: templates/content/default/index.html.twig
 msgid "Some data may not be localized or serve the technical administrators of the e-shop."
 msgstr ""
 
+#: src/Controller/PriceListController.php
 msgid "Some items cannot be imported due to errors:"
 msgstr ""
 
+#: templates/form/content/PriceListOverviewType.html.twig
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "Special price"
 msgstr ""
 
+#: src/Controller/OrderListController.php
+#: src/Controller/PriceListController.php
+#: src/Controller/ProductReviewController.php
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
+#: templates/form/content/customer/orderListType.html.twig
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
+#: templates/partial/quick_order_status_filter_select.html.twig
 msgid "Status"
 msgstr ""
 
+#: templates/content/blog/article/listGrid.html.twig
 msgid "Status differs across domains. Select a domain to see details."
 msgstr ""
 
+#: templates/content/default/cronListGrid.html.twig
 msgid "Stops on first failure"
 msgstr ""
 
+#: src/Controller/StoreController.php
 msgid "Store"
 msgstr ""
 
+#: src/Controller/StoreController.php
 msgid "Store <strong>{{ name }}</strong> was set as default."
 msgstr ""
 
+#: templates/content/personalData/index.html.twig
 msgid "Storefront URL:"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: src/Controller/StoreController.php
 msgid "Stores"
 msgstr ""
 
+#: templates/form/content/customer/deliveryAddressListType.html.twig
 msgid "Street"
 msgstr ""
 
+#: templates/content/languageConstant/renderValueWithWhitespace.html.twig
 msgid "String contains leading/trailing spaces represented by &middot; sign"
 msgstr ""
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Strong"
 msgstr ""
 
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
 msgid "Successfully uploaded"
 msgstr ""
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Sunday"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/administrator/edit.html.twig
 msgid "Super Administrator"
 msgstr ""
 
+#: templates/content/superadmin/urlsListGrid.html.twig
 msgid "Superadmin - URL addresses"
 msgstr ""
 
+#: templates/content/administrator/edit.html.twig
 msgid "Superadmins have all permissions including changing system configuration and access to hidden administration sections."
 msgstr ""
 
+#: templates/partial/switch_domain.html.twig
 msgid "Switch domain"
 msgstr ""
 
+#: templates/layout/layout.html.twig
+#: templates/partial/switch_locale.html.twig
 msgid "Switch locale"
 msgstr ""
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "System"
 msgstr ""
 
+#: src/Component/Security/Role/AdminRoleSectionsProvider.php
 msgid "System Tools"
 msgstr ""
 
+#: assets/src/controllers/order_detail_tabs_controller.js
 msgid "Tab content could not be loaded."
 msgstr ""
 
+#: templates/content/product/detail.html.twig
 msgid "Table of Contents"
 msgstr ""
 
+#: templates/content/order/detail/sections/billing_address_view.html.twig
 msgid "Tax number"
 msgstr ""
 
+#: src/Controller/SalesRepresentativeController.php
+#: templates/content/inquiry/detail.html.twig
 msgid "Telephone"
 msgstr ""
 
+#: templates/content/legalConditions/termsAndConditions.html.twig
 msgid "Terms and conditions"
 msgstr ""
 
+#: templates/content/legalConditions/termsAndConditions.html.twig
 msgid "Terms and conditions settings"
 msgstr ""
 
+#: src/Controller/NotificationBarController.php
 msgid "Text"
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
 msgid "Text review"
 msgstr ""
 
+#: templates/content/superadmin/urlsListGrid.html.twig
 msgid "The current list of URL addresses can be found in the project's repository in the \"storefront/config/routes.ts\" file."
 msgstr ""
 
+#: templates/content/closedDay/list.html.twig
 msgid "The days are used to display proper stores opening hours, to calculate order withdrawal deadline, and to calculate the expected delivery date of transports."
 msgstr ""
 
+#: templates/content/administrator/invalidResetPasswordHash.html.twig
 msgid "The password reset link you used is invalid, expired, or has already been used."
 msgstr ""
 
+#: templates/form/content/ProductReviewImagesType.html.twig
 msgid "The photo file is missing"
 msgstr ""
 
+#: templates/content/watchdog/listGrid.html.twig
 msgid "The product has no specified name for the locale."
 msgstr ""
 
+#: templates/content/inquiry/listGrid.html.twig
 msgid "The product is no longer in the catalog. This was the catalog number at the time of the inquiry."
 msgstr ""
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "The product is no longer in the catalogue."
 msgstr ""
 
+#: src/Controller/ClosedDayController.php
 msgid "The selected country is not valid."
 msgstr ""
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "The type of this status can't be changed. This is automatically assigned status to all new complaints."
 msgstr ""
 
+#: templates/content/feed/feedDeliveryDaysForOutOfStockProductsInfo.html.twig
 msgid "The value is used for: <ul> <li> <a href=\"https://napoveda.zbozi.cz/en/xml-feed-2/specification/#DELIVERY_DATE\">DELIVERY_DATE</a> setting in Zbozi.cz XML feed </li> <li> <a href=\"https://www.mergado.com/sites/default/files/users/documents/shopsystems/mergado-product-xml-1-10-en.pdf\">DELIVERY_DAYS</a> setting in Mergado XML feed </li> </ul> The value applies only to products without the \"Expected restocking date\" filled. Otherwise, the number of days is derived from that date."
 msgstr ""
 
+#: templates/content/parameterValue/listGrid.html.twig
 msgid "There are no parameter values of type color yet."
 msgstr ""
 
+#: templates/content/stock/listGrid.html.twig
 msgid "There is no warehouse on this domain yet."
 msgstr ""
 
+#: templates/content/seo/page/listGrid.html.twig
 msgid "This SEO page cannot be deleted."
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "This currency can't be deleted, it is set as default or is saved with order."
 msgstr ""
 
+#: templates/content/flag/deleteForbidden.html.twig
 msgid "This flag can not be deleted as it is used in definition of"
 msgstr ""
 
+#: templates/content/flag/listGrid.html.twig
 msgid "This flag cannot be deleted."
 msgstr ""
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "This is the last customer user. It will remove all its related data. Do you really want to delete it ?"
 msgstr ""
 
+#: templates/form/type/PhoneType.html.twig
 msgid "This phone number may not be valid. Please verify it."
 msgstr ""
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "This status can't be deleted, because there is a functionality bounded to it - it identifies orders that were not successfully processed."
 msgstr ""
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "This status can't be deleted, because there is a functionality bounded to it - it identifies orders that were successfully processed."
 msgstr ""
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "This status can't be deleted, because there is a functionality bounded to it - it identifies orders with withdrawal requests."
 msgstr ""
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "This status can't be deleted. This is automatically assigned status to all new complaints."
 msgstr ""
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "This status can't be deleted. This is automatically assigned status to all new orders."
 msgstr ""
 
+#: templates/content/customer/listGrid.html.twig
 msgid "This will remove all customer related data (users, addresses etc.). Do you really want to remove this company?"
 msgstr ""
 
+#: templates/form/content/customer/customerUserListType.html.twig
 msgid "This will send an email to customer user for resetting password. Do you really want to send it ?"
 msgstr ""
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Thursday"
 msgstr ""
 
+#: templates/partial/confirm_delete/set_new_and_delete.html.twig
 msgid "To delete this value there has to be selected another one, which will be used instead of the existing one. Unfortunately there is no other value available, you have to create new value before deleting this one."
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "To fifty hundredths (halfs)"
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "To hundredths (cents)"
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "To whole numbers"
 msgstr ""
 
+#: templates/content/default/cronModuleRunsListGrid.html.twig
 msgid "Toggle error"
 msgstr ""
 
+#: templates/layout/layout_with_panel.html.twig
 msgid "Toggle navigation"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Top categories"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Top products"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Total"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Total excluding VAT"
 msgstr ""
 
+#: templates/content/order/preview.html.twig
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Total including VAT"
 msgstr ""
 
+#: src/Controller/OrderListController.php
 msgid "Total price"
 msgstr ""
 
+#: templates/form/content/customer/orderListType.html.twig
 msgid "Total price including VAT"
 msgstr ""
 
+#: templates/form/content/ProductStocksType.html.twig
 msgid "Total stock quantity"
 msgstr ""
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Tracking"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Tracking saved."
 msgstr ""
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Transfer"
 msgstr ""
 
+#: templates/content/transfer/issue/list.html.twig
 msgid "Transfer issues"
 msgstr ""
 
+#: templates/content/default/index.html.twig
+#: templates/content/transfer/issue/list.html.twig
 msgid "Transfer issues overview"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Transfers"
 msgstr ""
 
+#: templates/content/order/detail/sections/payment_transport_view.html.twig
 msgid "Transport"
 msgstr ""
 
+#: src/Controller/TransportGroupController.php
 msgid "Transport group"
 msgstr ""
 
+#: src/Controller/TransportGroupController.php
 msgid "Transport groups"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Transports and payments"
 msgstr ""
 
+#: templates/content/article/list.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "Try adjusting your search or filter to find what you’re looking for, or create a new one if needed."
 msgstr ""
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Tuesday"
 msgstr ""
 
-msgid "Turnover in"
+#: templates/content/default/index.html.twig
+msgid "Turnover in %currency%"
 msgstr ""
 
+#: templates/form/content/PromoCodeFlagCollectionType.html.twig
 msgid "Type"
 msgstr ""
 
+#: templates/content/superadmin/urlsListGrid.html.twig
 msgid "URL addresses"
 msgstr ""
 
+#: templates/form/type/UrlListType.html.twig
 msgid "URL will be deleted after saving."
 msgstr ""
 
+#: templates/bundles/TwigBundle/Exception/error500.html.twig
 msgid "Uh-oh, uh-oh. And specially <strong>\"%status_code% %status_text%\"</strong>, as if it was on purpose!"
 msgstr ""
 
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
 msgid "Undo delete"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Unit"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Unit price"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Unit price excluding VAT"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "Unit price including VAT"
 msgstr ""
 
+#: templates/form/type/PhoneType.html.twig
 msgid "Unknown phone prefix \"%prefix%\" is stored. Please verify it."
 msgstr ""
 
+#: templates/content/notificationBar/grid/validity.html.twig
 msgid "Unlimited"
 msgstr ""
 
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/content/order/listGrid.html.twig
 msgid "Unpaid"
 msgstr ""
 
+#: templates/partial/_pin_button.html.twig
 msgid "Unpin"
 msgstr ""
 
+#: templates/content/giftVoucher/statusBadge.html.twig
 msgid "Unredeemed"
 msgstr ""
 
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Unregistered"
 msgstr ""
 
+#: templates/content/unusedFriendlyUrl/list.html.twig
 msgid "Unused friendly URL list"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/unusedFriendlyUrl/list.html.twig
 msgid "Unused friendly URLs"
 msgstr ""
 
+#: src/Component/EntityLog/Timeline/TwigComponent/EntityLogTimelineComponent.php
+msgctxt "log action"
+msgid "Updated"
+msgstr ""
+
+#: templates/content/uploadedFile/list.html.twig
+#: templates/content/uploadedFile/new.html.twig
 msgid "Upload files"
 msgstr ""
 
+#: templates/content/product/listGrid.html.twig
 msgid "Upon inquiry"
 msgstr ""
 
-msgid "Upon inquiry [abbreviation]"
+#: templates/content/product/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Upon inquiry"
 msgstr "?"
 
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
 msgid "Use"
 msgstr ""
 
-msgid "Used: %currentLength% characters. Recommended max. %recommendedLength%"
+#: assets/src/js/utils/recommendedLength.js
+msgid "Used: %count% character. Recommended max. %recommendedLength%|Used: %count% characters. Recommended max. %recommendedLength%"
 msgstr ""
 
+#: templates/content/customer/listGrid.html.twig
 msgid "User"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "User consent policy article setting"
 msgstr ""
 
+#: templates/content/userConsentPolicy/setting.html.twig
 msgid "User consent policy settings"
 msgstr ""
 
+#: templates/content/order/orderItem.html.twig
 msgid "Using price calculation has been disabled, don't forget to edit all prices."
 msgstr ""
 
+#: templates/content/vat/list.html.twig
+#: templates/form/content/OrderItemsType.html.twig
 msgid "VAT"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "VAT rate (%)"
 msgstr ""
 
+#: templates/content/vat/listGrid.html.twig
 msgid "VAT rates"
 msgstr ""
 
+#: src/Controller/NotificationBarController.php
+#: src/Controller/PriceListController.php
+#: templates/form/content/PriceListOverviewType.html.twig
 msgid "Valid from"
 msgstr ""
 
+#: src/Controller/NotificationBarController.php
+#: src/Controller/PriceListController.php
+#: templates/form/content/PriceListOverviewType.html.twig
 msgid "Valid to"
 msgstr ""
 
+#: templates/content/order/detail/components/payment_transactions_tab.html.twig
+#: templates/form/content/ProductParameterValue.html.twig
 msgid "Value"
 msgstr ""
 
+#: templates/content/transportAndPayment/freeTransportAndPaymentLimitSetting.html.twig
 msgid "Value of bought products after application of all discounts and promo codes without price of shipping and payment"
 msgstr ""
 
+#: templates/content/product/listGrid.html.twig
 msgid "Variant"
 msgstr ""
 
-msgid "Variant [abbreviation]"
+#: templates/content/product/listGrid.html.twig
+msgctxt "abbreviation"
+msgid "Variant"
 msgstr "V"
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
 msgid "Vats"
 msgstr ""
 
+#: src/Controller/ProductReviewController.php
+#: templates/content/productReview/basicInformation.html.twig
 msgid "Verified purchase"
 msgstr ""
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Very Weak"
 msgstr ""
 
+#: templates/content/uploadedFile/edit.html.twig
+#: templates/form/type/fileUpload/FileUploadType.html.twig
+#: templates/form/type/fileUpload/ImageUploadType.html.twig
+#: templates/form/type/fileUpload/filePicker.html.twig
+#: templates/form/type/fileUpload/filesPicker.html.twig
 msgid "View"
 msgstr ""
 
+#: templates/layout/layout.html.twig
 msgid "View allowed recipients."
 msgstr ""
 
+#: templates/content/order/detail/edit.html.twig
 msgid "View order on Frontend"
 msgstr ""
 
+#: src/Controller/AdvertController.php
+#: src/Controller/NotificationBarController.php
 msgid "Visibility"
 msgstr ""
 
+#: templates/content/product/visibilityItems.html.twig
 msgid "Visibility and sellability for unlogged customers"
 msgstr ""
 
+#: templates/content/product/listGrid.html.twig
+#: templates/content/product/visibilityItems.html.twig
 msgid "Visible"
 msgstr ""
 
+#: src/Controller/StoreController.php
+#: templates/content/stock/detail.html.twig
+#: templates/content/stock/settings.html.twig
 msgid "Warehouse"
 msgstr ""
 
+#: templates/content/stock/settings.html.twig
 msgid "Warehouse settings"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/stock/list.html.twig
 msgid "Warehouses"
 msgstr ""
 
+#: templates/content/stock/list.html.twig
 msgid "Warehouses overview"
 msgstr ""
 
+#: templates/content/watchdog/detail.html.twig
 msgid "Watchdog"
 msgstr ""
 
+#: src/Component/Security/Role/CoreAdminRoleProvider.php
+#: templates/content/watchdog/list.html.twig
 msgid "Watchdogs"
 msgstr ""
 
+#: templates/content/watchdog/list.html.twig
 msgid "Watchdogs overview"
 msgstr ""
 
+#: templates/bundles/TwigBundle/Exception/error404.html.twig
 msgid "We have nothing to show you at this url."
 msgstr ""
 
+#: assets/src/js/passwordWithStrengthInput.js
 msgid "Weak"
 msgstr ""
 
+#: templates/form/content/OpeningHoursCollection.html.twig
 msgid "Wednesday"
 msgstr ""
 
+#: templates/content/currency/currencySettings.html.twig
 msgid "When changing the default currency there is no recalculation of prices"
 msgstr ""
 
+#: templates/content/pricing/groups/listGrid.html.twig
 msgid "While creating a new pricing group, please be patient. The application needs to recalculate price for every product on e-shop. Products without recalculated price will not be displayed on e-shop. For instance, it takes about an hour to recalculate 2000 products."
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailTabProvider.php
 msgid "Withdrawal"
 msgstr ""
 
+#: templates/content/order/detail/components/withdrawal_status_modal.html.twig
+#: templates/content/order/detail/sections/withdrawal_view.html.twig
 msgid "Withdrawal request"
 msgstr ""
 
+#: src/Component/OrderDetail/OrderDetailSectionProvider.php
 msgid "Withdrawal request saved."
 msgstr ""
 
+#: templates/content/feed/list.html.twig
 msgid "XML Feeds"
 msgstr ""
 
+#: assets/src/js/utils/confirmWindow.js
+#: templates/content/administrator/listGrid.html.twig
+#: templates/content/order/detail/sections/basic_information_view.html.twig
+#: templates/datagrid/grid.html.twig
 msgid "Yes"
 msgstr ""
 
+#: src/Component/Security/AccessDeniedHandler.php
 msgid "You are not allowed to access the requested page. Please ask your administrator to grant you access to the requested page."
 msgstr ""
 
+#: templates/content/mailAllowedRecipient/list.html.twig
 msgid "You can change the settings <a href=\"%linkUrl%\">here</a>."
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "You can drag additional content here."
 msgstr ""
 
+#: templates/content/article/listGrid.html.twig
 msgid "You can drag articles here."
 msgstr ""
 
+#: templates/content/administrator/listGrid.html.twig
 msgid "You can't delete yourself."
 msgstr ""
 
+#: templates/content/productPicker/listGrid.html.twig
 msgid "You cannot choose product that is main variant"
 msgstr ""
 
+#: templates/content/productPicker/listGrid.html.twig
 msgid "You cannot choose product that is variant"
 msgstr ""
 
+#: assets/src/controllers/form_modal_controller.js
 msgid "You have unsaved changes. Do you really want to close the editor without saving?"
 msgstr ""
 
+#: templates/content/administrator/listGrid.html.twig
 msgid "administrators"
 msgstr ""
 
+#: templates/partial/store_links.html.twig
 msgid "and %count% more"
 msgstr ""
 
+#: templates/content/article/listGrid.html.twig
 msgid "articles"
 msgstr ""
 
-msgid "at"
-msgstr ""
-
+#: templates/content/blog/article/listGrid.html.twig
 msgid "blog articles"
 msgstr ""
 
+#: templates/content/brand/listGrid.html.twig
 msgid "brands"
 msgstr ""
 
+#: templates/content/complaintStatus/listGrid.html.twig
 msgid "complaint statuses"
 msgstr ""
 
+#: templates/content/complaint/listGrid.html.twig
 msgid "complaints"
 msgstr ""
 
+#: templates/content/country/listGrid.html.twig
 msgid "countries"
 msgstr ""
 
+#: templates/content/currency/listGrid.html.twig
 msgid "currencies"
 msgstr ""
 
+#: templates/content/customer/listGrid.html.twig
 msgid "customers"
 msgstr ""
 
+#: templates/content/store/grid/name.html.twig
 msgid "default"
 msgstr ""
 
+#: templates/content/stock/listGrid.html.twig
 msgid "default (%domainName%)"
 msgstr ""
 
+#: templates/form/content/PriceListProductsPickerType.html.twig
 msgid "discount"
 msgstr ""
 
+#: templates/content/elasticsearch/entityDataModal.html.twig
 msgid "empty"
 msgstr ""
 
+#: templates/content/uploadedFile/listGrid.html.twig
 msgid "files"
 msgstr ""
 
+#: templates/content/flag/listGrid.html.twig
 msgid "flags"
 msgstr ""
 
-msgid "from"
-msgstr ""
-
+#: templates/content/administrator/edit.html.twig
 msgid "from IP"
 msgstr ""
 
+#: templates/form/content/TransportPricesWithLimitsCollection.html.twig
 msgid "g"
 msgstr ""
 
+#: templates/content/giftPlan/listGrid.html.twig
 msgid "gift plans"
 msgstr ""
 
+#: templates/content/inquiry/listGrid.html.twig
 msgid "inquiries"
 msgstr ""
 
+#: templates/form/type/fileUpload/AbstractFileUploadType.html.twig
 msgid "or"
 msgstr ""
 
+#: templates/content/orderStatus/listGrid.html.twig
 msgid "order statuses"
 msgstr ""
 
+#: templates/content/order/listGrid.html.twig
 msgid "orders"
 msgstr ""
 
+#: templates/content/parameterValue/listGrid.html.twig
 msgid "parameter values"
 msgstr ""
 
+#: templates/content/parameter/listGrid.html.twig
 msgid "parameters"
 msgstr ""
 
+#: templates/content/product/listGrid.html.twig
 msgid "products"
 msgstr ""
 
+#: templates/content/promoCode/listGrid.html.twig
 msgid "promo codes"
 msgstr ""
 
+#: templates/content/categorySeo/listGrid.html.twig
 msgid "ready category seo mixes"
 msgstr ""
 
+#: templates/datagrid/grid.html.twig
 msgid "records"
 msgstr ""
 
+#: templates/content/seo/page/listGrid.html.twig
+msgid "seo pages"
+msgstr ""
+
+#: templates/content/newsletter/listGrid.html.twig
 msgid "subscribers"
 msgstr ""
 
-msgid "today"
+#: src/Twig/Runtime/DateTimeAgoRuntime.php
+msgid "today at %time%"
 msgstr ""
 
+#: templates/layout/layout.html.twig
 msgid "type&nbsp;%key%&nbsp;to search"
 msgstr ""
 
+#: templates/content/unit/listGrid.html.twig
 msgid "units"
 msgstr ""
 
+#: templates/form/type/DisplayOnlyCustomerType.html.twig
 msgid "unregistered customer"
 msgstr ""
 
+#: templates/layout/layout.html.twig
 msgid "use %keyTab% or %keyShiftTab%"
 msgstr ""
 
+#: templates/content/stock/listGrid.html.twig
+msgid "warehouses"
+msgstr ""
+
+#: templates/content/watchdog/detail/listGrid.html.twig
+#: templates/content/watchdog/listGrid.html.twig
 msgid "watchdogs"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "with VAT"
 msgstr ""
 
+#: templates/form/content/OrderItemsType.html.twig
 msgid "without VAT"
 msgstr ""
 
-msgid "yesterday"
+#: src/Twig/Runtime/DateTimeAgoRuntime.php
+msgid "yesterday at %time%"
 msgstr ""
 
+#: src/Controller/SalesRepresentativeController.php
 msgid "{1}Sales representative \"%label%\" is assigned to %count% customer and will be removed if you proceed.<br><br> Customer:<br> %customersEnumeration%<br><br> Do you really want to remove sales representative \"%label%\" permanently? |[2,10]Sales representative \"%label%\" is assigned to %count% customers and will be removed if you proceed.<br><br> Customers:<br> %customersEnumeration%<br><br> Do you really want to remove sales representative \"%label%\" permanently? |[11,Inf]Sales representative \"%label%\" is assigned to %count% customers and will be removed if you proceed.<br><br> Customers:<br> %customersEnumeration%<br> +%extraCount% more<br><br> Do you really want to remove sales representative \"%label%\" permanently?"
 msgstr ""

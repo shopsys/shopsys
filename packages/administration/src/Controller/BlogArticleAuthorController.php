@@ -53,7 +53,7 @@ class BlogArticleAuthorController extends AbstractCrudController
     protected function configureDatagrid(Datagrid $datagrid): void
     {
         $datagrid->add('name', [
-            'label' => t('Name'),
+            'label' => t('Name [person]'),
         ]);
 
         $datagrid->setDefaultOrder('name', SortDirection::Ascending);

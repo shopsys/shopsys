@@ -153,7 +153,7 @@ class OrderListController extends AdminBaseController
         $grid->setDefaultOrder('created_at', DataSourceInterface::ORDER_DESC);
 
         $grid->addColumn('number', 'o.number', t('Order Nr.'), true);
-        $grid->addColumn('created_at', 'o.createdAt', t('Created'), true);
+        $grid->addColumn('created_at', 'o.createdAt', t('Created [order]'), true);
         $grid->addColumn('customer_name', 'customerName', t('Customer'), true);
         $grid->addColumn('status_name', 'statusName', t('Status'), true);
         $grid->addColumn('paid', 'o.paid', t('Paid'), true);

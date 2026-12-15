@@ -4,89 +4,123 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sk\n"
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Additional services"
 msgstr "Doplnkové služby"
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Amount"
 msgstr "Množstvo"
 
+#: src/Resources/views/Mail/Order/billingAddress.html.twig
 msgid "Billing address"
 msgstr "Fakturačná adresa"
 
+#: src/Model/Product/Brand/BrandBreadcrumbGenerator.php
 msgid "Brand overview"
 msgstr "Prehľad značiek"
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Catalog number"
 msgstr "Katalógové číslo"
 
+#: src/Resources/views/Mail/Order/deliveryAddress.html.twig
 msgid "Delivered by email"
 msgstr "Doručené e-mailom"
 
+#: src/Resources/views/Mail/Order/deliveryAddress.html.twig
 msgid "Delivery address"
 msgstr "Doručovacia adresa"
 
+#: src/Model/Store/StoresBreadcrumbGenerator.php
 msgid "Department stores"
 msgstr "Obchodné domy"
 
+#: src/Model/Complaint/ComplaintResolutionEnum.php
 msgid "Exchange"
 msgstr "Výmena"
 
+#: src/Model/Product/Availability/ProductAvailabilityFacade.php
 msgid "Expecting %date%"
 msgstr "Očakávame %date%"
 
+#: src/Model/Complaint/ComplaintResolutionEnum.php
 msgid "Fix"
 msgstr "Oprava"
 
+#: src/Twig/PriceExtension.php
 msgid "Free"
 msgstr "Zdarma"
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Gift"
 msgstr "Darček"
 
+#: src/Resources/views/Mail/Order/giftVouchersInfo.html.twig
 msgid "Gift voucher"
 msgstr "Darčekový poukaz"
 
+#: src/Model/Product/Availability/ProductAvailabilityFacade.php
 msgid "In stock"
 msgstr "Na sklade"
 
+#: src/Resources/views/Mail/Order/paymentInstructions.html.twig
+#: src/Resources/views/Mail/Order/transportInstructions.html.twig
 msgid "Instructions"
 msgstr "Pokyny"
 
+#: src/Model/Complaint/ComplaintResolutionEnum.php
 msgid "Money return"
 msgstr "Vrátenie penáz"
 
+#: src/Resources/views/Mail/Order/note.html.twig
 msgid "Note"
 msgstr "Poznámka"
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Order items"
 msgstr "Položky objednávky"
 
+#: src/Model/Product/Availability/ProductAvailabilityFacade.php
 msgid "Out of stock"
 msgstr "Nie je na sklade"
 
+#: src/Resources/views/Mail/Order/paymentInfo.html.twig
 msgid "Payment"
 msgstr "Platba"
 
+#: src/Model/PersonalData/PersonalDataBreadcrumbGenerator.php
 msgid "Personal information export"
 msgstr "Export osobných údajov"
 
+#: src/Model/PersonalData/PersonalDataBreadcrumbGenerator.php
 msgid "Personal information overview"
 msgstr "Prehľad osobných údajov"
 
+#: src/Resources/views/Mail/Order/giftVouchersInfo.html.twig
 msgid "Remaining to pay"
 msgstr "Zostáva zaplatiť"
 
+#: src/Model/Product/Availability/ProductAvailabilityFacade.php
 msgid "Sent by email after payment"
 msgstr "Zasielame e-mailom po zaplatení"
 
+#: src/Resources/views/Mail/Order/transportInfo.html.twig
 msgid "Transport"
 msgstr "Doprava"
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Unit price"
 msgstr "Jednotková cena"
 
+#: src/Resources/views/Mail/Order/paymentInfo.html.twig
+#: src/Resources/views/Mail/Order/products.html.twig
+#: src/Resources/views/Mail/Order/transportInfo.html.twig
 msgid "ex VAT"
 msgstr "bez DPH"
 
+#: src/Resources/views/Mail/Order/paymentInfo.html.twig
+#: src/Resources/views/Mail/Order/products.html.twig
+#: src/Resources/views/Mail/Order/transportInfo.html.twig
 msgid "inc VAT"
 msgstr "s DPH"

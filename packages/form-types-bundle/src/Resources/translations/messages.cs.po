@@ -4,26 +4,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+#: src/ActionBarType.php
 msgid "Back to overview"
 msgstr "Zpět na přehled"
 
+#: src/ActionBarType.php
 msgid "Create"
 msgstr "Vytvořit"
 
+#: src/ActionBarType.php
 msgid "Create and close"
 msgstr "Vytvořit a zavřít"
 
+#: src/YesNoType.php
 msgid "No"
 msgstr "Ne"
 
+#: src/ActionBarType.php
 msgid "Save"
 msgstr "Uložit"
 
+#: src/ActionBarType.php
 msgid "Save and close"
 msgstr "Uložit a zavřít"
 
+#: src/ActionBarType.php
 msgid "Save changes"
 msgstr "Uložit změny"
 
+#: src/YesNoType.php
 msgid "Yes"
 msgstr "Ano"

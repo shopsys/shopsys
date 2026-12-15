@@ -526,6 +526,8 @@ services:
             - { name: jms_translation.file_visitor }
 
     Shopsys\FrameworkBundle\Component\Translation\PoDumper:
+        arguments:
+            $projectDir: '%kernel.project_dir%'
         tags:
             - { name: jms_translation.dumper, format: po }
 

@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: cs\n"
+
+msgid "Search"
+msgstr "Vyhledávání"
+
+msgctxt "verb"
+msgid "Search"
+msgstr "Hledat"
+
+msgctxt ""
+"article "
+"status"
+msgid "Approved"
+msgstr "Schválený"
+
+msgid "New [adjective]"
+msgstr "Nový"
+
+msgctxt "token"
+msgid "Expired"
+msgstr ""
+
+#, fuzzy
+msgctxt "price list"
+msgid "Expired"
+msgstr "Prošlý"

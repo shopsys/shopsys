@@ -4,12 +4,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/FrontendApi/Model/Component/Constraints/ParameterFilter.php
 msgid "An array of values is not supported as an input for \"%type%\" type parameter. Use \"%minimalValue%\" and \"%maximalValue%\" instead."
 msgstr ""
 
 msgid "Email cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/FrontendApi/Model/Component/Constraints/ParameterFilter.php
 msgid "Minimal and maximal value are not supported as an input for other than \"%type%\" type parameter. Use \"%values%\" instead."
 msgstr ""
 
@@ -25,8 +27,10 @@ msgstr ""
 msgid "Please enter your email address"
 msgstr ""
 
+#: src/FrontendApi/Model/Component/Constraints/ResetPasswordHash.php
 msgid "Provided hash is not valid."
 msgstr ""
 
+#: src/FrontendApi/Model/Component/Constraints/ExistingEmail.php
 msgid "User with provided email address does not exist."
 msgstr ""

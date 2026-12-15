@@ -4,134 +4,178 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/Migrations/Version20241205094315.php
 msgid "<div style=\"box-sizing: border-box; padding: 10px;\"> <div class=\"gjs-text-ckeditor\"> <p>Dear Customer,</p></div> <div class=\"gjs-text-ckeditor\"> <p>We are excited to let you know that the product you added to your watchlist is now back in stock:</p></div> <div class=\"gjs-text-ckeditor\"><h2>{product_name}</h2></div> <div class=\"gjs-text-ckeditor\"> <img data-gjs-type=\"mail-custom-image-with-variable\" draggable=\"true\" alt=\"{product_name}\" src=\"\" path=\"{product_image}\" style=\"display:block;margin:auto\" class=\"mail-custom-image-with-variable gjs-plh-image gjs-selected\"> </div> <div class=\"gjs-text-ckeditor\"><p style=\"text-align: center; font-size: 18px; font-weight: bold;\"> Currently available: {product_quantity} </p></div> <div class=\"gjs-text-ckeditor\"><p>Don’t wait too long—supplies might be limited! Click the button below to secure your item:</p></div> <div class=\"gjs-text-ckeditor\"> <div style=\"text-align: center; margin: 20px 0;\"> <a data-cke-saved-href=\"{product_url}\" href=\"{product_url}\" style=\"display: inline-block; padding: 15px 30px; font-size: 16px; color: #fff; background-color: #00c8b7; text-decoration: none; border-radius: 5px;\" tabindex=\"0\"> Buy Now </a> </div> </div> <div class=\"gjs-text-ckeditor\"><p>Thank you for using our services, and we wish you a pleasant shopping experience!</p></div> <div class=\"gjs-text-ckeditor\"><p>If you need immediate assistance or have additional questions, feel free to reply to this email or contact us.</p></div> <div class=\"gjs-text-ckeditor\"><p>Best regards</p></div> <hr> <div class=\"gjs-text-ckeditor\"><p>If you have any questions or need assistance, don’t hesitate to contact us.</p></div> </div> </div>"
 msgstr ""
 
+#: src/Migrations/Version20260710100000.php
 msgid "<div style=\"box-sizing: border-box; padding: 10px;\"> <div class=\"gjs-text-ckeditor\"><p>Dear customer,</p></div> <div class=\"gjs-text-ckeditor\"><p>thank you for your purchase. Your gift voucher is attached to this email as a PDF file.</p></div> <div class=\"gjs-text-ckeditor\"><p>To redeem the voucher, enter its code in the cart into the field for discount coupons and gift vouchers. The voucher applies to the entire assortment including transport and payment costs and can be used only once, in its full value.</p></div> <div class=\"gjs-text-ckeditor\"><p>Best regards</p></div> </div>"
 msgstr ""
 
+#: src/Migrations/Version20241001113136.php
 msgid "<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\"><h1>Your inquiry has been placed</h1><p>Dear {fullName},</p><p>thank you for your interest! We will be reaching out to you shortly with further information.</p><p><strong>Inquired product:</strong></p><p><a data-cke-saved-href=\"{productUrl}\" href=\"{productUrl}\" style=\"color: #1a73e8; text-decoration: none\" tabindex=\"0\">{productName}</a> (Catalog number: {productCatnum})</p><p><img src=\"{productImageUrl}\" alt=\"{productName}\" style=\"max-width: 200px; max-height: 100px; height: auto;\" /></p><p><strong>Your contact details:</strong></p><ul style=\"list-style-type: none; padding: 0\"><li><strong>Name:</strong> {fullName}</li><li><strong>Email:</strong> <a href=\"mailto:{email}\" tabindex=\"0\">{email}</a></li><li><strong>Telephone:</strong> <a href=\"tel:{telephone}\" tabindex=\"0\">{telephone}</a></li><li><strong>Company name:</strong> {companyName}</li><li><strong>Company number:</strong> {companyNumber}</li><li><strong>Company tax number:</strong> {companyTaxNumber}</li></ul><p><strong>Note:</strong></p><blockquote style=\"border-left: 4px solid #ccc;margin: 0 0 1em;padding: 0.5em;font-style: italic;background-color: #f9f9f9;\">{note}</blockquote><p>If you need immediate assistance or have additional questions, feel free to reply to this email or contact us.</p><p>Best regards</p></div>"
 msgstr ""
 
+#: src/Migrations/Version20241001113136.php
 msgid "<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\"><p>A new product inquiry has just been received from <strong>{fullName}</strong>.</p><p>Please find the details below:</p><ul style=\"list-style-type: none; padding: 0;\"><li><strong>Customer name:</strong> {fullName}</li><li><strong>Customer email:</strong> <a href=\"mailto:{email}\" tabindex=\"0\">{email}</a></li><li><strong>Customer telephone:</strong> <a href=\"tel:{telephone}\" tabindex=\"0\">{telephone}</a></li><li><strong>Company name:</strong> {companyName}</li><li><strong>Company number:</strong> {companyNumber}</li><li><strong>Company tax number:</strong> {companyTaxNumber}</li></ul><p><strong>Note from customer:</strong></p><blockquote style=\"border-left: 4px solid #ccc; margin: 0 0 1em; padding: 0.5em; font-style: italic; background-color: #f9f9f9;\">{note}</blockquote><p><strong>Inquired product:</strong></p><p><a href=\"{productUrl}\" style=\"color: #1a73e8; text-decoration: none;\" tabindex=\"0\">{productName}</a> (Catalog number: {productCatnum})</p><p><img src=\"{productImageUrl}\" alt=\"{productName}\" style=\"max-width: 200px; max-height: 100px; height: auto; border: 1px solid #ddd; padding: 4px;\"></p><p>Please review the inquiry and take the necessary steps to follow up.</p><p>&nbsp;</p><p><a href=\"{adminInquiryDetailUrl}\" style=\"background-color: #1a73e8; color: #fff; padding: 10px 15px; text-decoration: none; border-radius: 5px;\" tabindex=\"0\">Review Inquiry</a></p></div>"
 msgstr ""
 
+#: src/Migrations/Version20251124135249.php
 msgid "<h1>Withdrawal from contract</h1> <p>Dear customer,</p> <p>We confirm receipt of your withdrawal from the contract for order <strong>{number}</strong>.</p> <p>We will process your withdrawal request and contact you within the following days regarding the next steps, including the return of goods and refund.</p> <h2>Order Details</h2> <p>Order number: <a href=\"{order_detail_url}\">{number}</a></p> {products} <p>You can view your order details at any time: <a href=\"{order_detail_url}\">View order detail</a></p> <p>Best regards,<br /> Your e-shop team</p>"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "<h1>Your order has been cancelled</h1> Dear customer,<br/> <br/> your order has been cancelled.<br/> <br/> Order number: <a href=\"{order_detail_url}\" tabindex=\"0\">{number}</a><br/> Date and time of creation: {date}<br/> {note}<br/> {transport_info}<br/> {transport_instructions}<br/> {payment_info}<br/> {payment_instructions}<br/> {products} <h3 style=\"text-align: right; margin: 0;\">Total price including VAT: <span style=\"white-space: nowrap;\">{total_price_with_vat}</span></h3> {gift_vouchers_info} {rounding_info}<br/> {addresses}"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "<h1>Your order has been completed</h1> Dear customer,<br/> <br/> your order has been successfully completed.<br/> <br/> Order number: <a href=\"{order_detail_url}\" tabindex=\"0\">{number}</a><br/> Date and time of creation: {date}<br/> {note}<br/> {transport_info}<br/> {transport_instructions}<br/> {payment_info}<br/> {payment_instructions}<br/> {products} <h3 style=\"text-align: right; margin: 0;\">Total price including VAT: <span style=\"white-space: nowrap;\">{total_price_with_vat}</span></h3> {gift_vouchers_info} {rounding_info}<br/> {addresses}"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "<h1>Your order has been placed successfully</h1> Dear customer,<br/> <br/> you will be contacted when the order state changes.<br/> <br/> Order number: <a href=\"{order_detail_url}\" tabindex=\"0\">{number}</a><br/> Date and time of creation: {date}<br/> {note}<br/> {transport_info}<br/> {transport_instructions}<br/> {payment_info}<br/> {payment_instructions}<br/> {products} <h3 style=\"text-align: right; margin: 0;\">Total price including VAT: <span style=\"white-space: nowrap;\">{total_price_with_vat}</span></h3> {gift_vouchers_info} {rounding_info}<br/> {addresses} <a style=\"margin:0.75rem auto;display:flex;height:fit-content;width:fit-content;cursor:pointer;align-items:center;justify-content:center;gap:0.5rem;border-radius:0.5rem;border:2px solid #00C8B7;background-color:#00C8B7;padding:7px 12px;text-align:center;font-weight:500;line-height:18px;text-decoration:none;outline:none;transition:all 0.2s ease;color:#fff;\" data-gjs-type=\"button-link\" data-link-position=\"center\" title=\"Order detail\" href=\"{order_detail_url}\" >Order detail</a>"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "<h1>Your order is being processed</h1> Dear customer,<br/> <br/> we have started processing your order.<br/> <br/> Order number: <a href=\"{order_detail_url}\" tabindex=\"0\">{number}</a><br/> Date and time of creation: {date}<br/> {note}<br/> {transport_info}<br/> {transport_instructions}<br/> {payment_info}<br/> {payment_instructions}<br/> {products} <h3 style=\"text-align: right; margin: 0;\">Total price including VAT: <span style=\"white-space: nowrap;\">{total_price_with_vat}</span></h3> {gift_vouchers_info} {rounding_info}<br/> {addresses}"
 msgstr ""
 
+#: src/Migrations/Version20260618090000.php
 msgid "<p>A customer has asked a question about a product.</p> <p><strong>Name:</strong> {customerName}<br> <strong>Email:</strong> {email}<br> <strong>Product:</strong> <a href=\"{productUrl}\" tabindex=\"0\">{productName}</a></p> <p><strong>Question:</strong><br>{question}</p>"
 msgstr ""
 
+#: src/Migrations/Version20260618090000.php
 msgid "<p>Dear {customerName},</p> <p>Thank you for your question about <a href=\"{productUrl}\" tabindex=\"0\">{productName}</a>. We have received it and will get back to you by email as soon as possible.</p> <p><strong>Your question:</strong><br>{question}</p>"
 msgstr ""
 
+#: src/Migrations/Version20180702111020.php
 msgid "<p>Order number {number} has been sent, thank you for your purchase. We will contact you about next order status. <br /><br /> <a href=\"{order_detail_url}\" tabindex=\"0\">Track</a> the status of your order. <br /> {transport_instructions} <br /> {payment_instructions} <br /></p>"
 msgstr ""
 
+#: src/Migrations/Version20231101182132.php
 msgid "<p>Payment for order number <a href=\"{order_detail_url}\" tabindex=\"0\">{number}</a> has failed. <br /> Please contact us to resolve the issue.</p>"
 msgstr ""
 
+#: src/Migrations/Version20231101182132.php
 msgid "<p>Payment for order number {number} has been successful. <br /> <a href=\"{order_detail_url}\" tabindex=\"0\">Track</a> the status of your order. <br /> {transport_instructions}</p>"
 msgstr ""
 
+#: src/Migrations/Version20251020153416.php
 msgid "<p>We acknowledge your withdrawal from the contract for order number <b>{order_number}</b>.</p> <p>We will contact you in the following days regarding the next steps, including the return of the goods.</p> <p><a href=\"{order_detail_url}\" tabindex=\"0\">Show order detail</a></p>"
 msgstr ""
 
+#: src/Migrations/Version20260814100100.php
 msgid "<p>We have received a request to withdraw from the contract for your order no. {order_number} on {domain}.</p> <p>To confirm the withdrawal request, click the following link: <a href=\"{url}\" tabindex=\"0\">Confirm withdrawal request</a>. The link is valid for 24 hours.</p> <p>If you did not make this request, you can ignore this email.</p>"
 msgstr ""
 
+#: src/Migrations/Version20250404110544.php
 msgid "<p>You’ve successfully selected a payment method. We’re now waiting for confirmation from the payment provider.</p> <p>If you haven’t completed the payment yet, please check your email for payment instructions.</p> <p><a href=\"{order_detail_url}\" tabindex=\"0\">Show order detail</a></p>"
 msgstr ""
 
+#: src/Migrations/Version20241212064226.php
 msgid "Administrator reset password request"
 msgstr ""
 
+#: src/Migrations/Version20250526101812.php
 msgid "Authentication code"
 msgstr ""
 
+#: src/Migrations/Version20260814100100.php
 msgid "Confirm withdrawal from contract - order no. {order_number}"
 msgstr ""
 
+#: src/Migrations/Version20261005120000.php
 msgid "Dear Customer,<br /><br /> We are excited to let you know that the product you added to your watchlist is now back in stock:<br /><br /> <h2>{product_name}</h2> <img data-gjs-type=\"mail-custom-image-with-variable\" draggable=\"true\" alt=\"{product_name}\" src=\"\" path=\"{product_image}\" style=\"display:block;margin:auto\" class=\"mail-custom-image-with-variable gjs-plh-image gjs-selected\"> <p style=\"text-align: center; font-size: 18px; font-weight: bold;\"> Currently available: {product_quantity} </p> Don’t wait too long—supplies might be limited! Click the button below to secure your item:<br /><br /> <div style=\"text-align: center; margin: 20px 0;\"> <a data-cke-saved-href=\"{product_url}\" href=\"{product_url}\" style=\"display: inline-block; padding: 15px 30px; font-size: 16px; color: #fff; background-color: #00c8b7; text-decoration: none; border-radius: 5px;\" tabindex=\"0\"> Buy Now </a> </div> Thank you for using our services, and we wish you a pleasant shopping experience!<br /><br /> If you need immediate assistance or have additional questions, feel free to reply to this email or contact us.<br /><br /> Best regards<br /><br /> <hr> If you have any questions or need assistance, don’t hesitate to contact us."
 msgstr ""
 
+#: src/Migrations/Version20241212064226.php
 msgid "Dear administrator,<br/><br/> you can set a new password following this <a href=\"{new_password_url}\" tabindex=\"0\">link</a>.<br/><br/> Best regards"
 msgstr ""
 
+#: src/Migrations/Version20261005120000.php
 msgid "Dear customer,<br /><br /> thank you for your purchase. Your gift voucher is attached to this email as a PDF file.<br /><br /> To redeem the voucher, enter its code in the cart into the field for discount coupons and gift vouchers. The voucher applies to the entire assortment including transport and payment costs and can be used only once, in its full value.<br /><br /> Best regards"
 msgstr ""
 
+#: src/Migrations/Version20180301081843.php
 msgid "Dear customer,<br/> <br/> based on your email {email}, we are sending you a link to your personal details. By clicking on the link below, you will be taken to a page listing all thepersonal details which we have in evidence in our online store {domain}.<br/> <br/> To overview your personal information please click <a href=\"{url}\" tabindex=\"0\">here</a>.<br/> The link is valid for next 24 hours.<br/> <br/> Best regards<br /> Team of {domain}"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "Dear customer,<br/> <br/> your registration is completed.<br/> <br/> Name: {first_name} {last_name}<br /> Email: {email}<br/> <br/> E-shop: <a href=\"{url}\" tabindex=\"0\">link</a><br /> Login page: <a href=\"{login_page}\" tabindex=\"0\">Log in</a><br/> <br/> Best regards"
 msgstr ""
 
+#: src/Migrations/Version20250526101812.php
 msgid "Dear customer,<br/> <br/> your two factor authentication code is: {authentication_code}<br/> <br/> Best regards"
 msgstr ""
 
+#: src/Migrations/Version20180409055551.php
 msgid "Dear customer,<br/> based on your email {email}, we are sending you a link where you can download your personal details registered on our online store in readable format. Clicking on the link will take you to a page where you’ll be able to download these information, which we have in evidence in our online store {domain}.<br/> <br/> To download your personal information please click <a href=\"{url}\" tabindex=\"0\">here</a>.<br/> The link is valid for next 24 hours.<br/> <br/> Best regards<br /> Team of {domain}"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "Dear customer,<br/><br/> you can set a new password following this <a href=\"{new_password_url}\" tabindex=\"0\">link</a>.<br/><br/> Best regards"
 msgstr ""
 
+#: src/Migrations/Version20241001113136.php
 msgid "New product inquiry received"
 msgstr ""
 
+#: src/Migrations/Version20260618090000.php
 msgid "New product question from {customerName}"
 msgstr ""
 
+#: src/Migrations/Version20180409055551.php
 msgid "Personal information export - {domain}"
 msgstr ""
 
+#: src/Migrations/Version20180301081843.php
 msgid "Personal information overview - {domain}"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "Registration completed"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "Reset password request"
 msgstr ""
 
+#: src/Migrations/Version20241001113136.php
 msgid "Thank you for your product inquiry"
 msgstr ""
 
+#: src/Migrations/Version20251124135249.php
 msgid "Withdrawal from contract - order no. {number}"
 msgstr ""
 
+#: src/Migrations/Version20260710100000.php
 msgid "Your gift voucher"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "Your order no. {number} has been cancelled"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "Your order no. {number} has been completed"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "Your order no. {number} has been placed"
 msgstr ""
 
+#: src/Migrations/Version20180603135347.php
 msgid "Your order no. {number} is being processed"
 msgstr ""
 
+#: src/Migrations/Version20260618090000.php
 msgid "Your question about {productName}"
 msgstr ""
 
+#: src/Migrations/Version20241205094315.php
 msgid "Your watched product is back in stock!"
 msgstr ""
 
+#: src/Migrations/Version20260320122217.php
 msgid "pcs"
 msgstr ""

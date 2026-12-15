@@ -130,7 +130,7 @@ class ConstraintViolationExtractor implements FileVisitorInterface, NodeVisitor
         $messageId = $firstArgumentWithMessage->value->value; // value with translatable message
 
         $message = new Message($messageId, Translator::VALIDATOR_TRANSLATION_DOMAIN);
-        $message->addSource(new FileSource($this->file->getFilename(), $firstArgumentWithMessage->getStartLine()));
+        $message->addSource(new FileSource($this->file->getPathname(), $firstArgumentWithMessage->getStartLine()));
 
         $this->catalogue->add($message);
     }

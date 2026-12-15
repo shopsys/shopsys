@@ -4,5 +4,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/Form/LuigisBoxSettingFormType.php
 msgid "Please enter the Luigi's Box rank."
 msgstr ""

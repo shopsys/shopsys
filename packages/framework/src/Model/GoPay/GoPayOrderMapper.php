@@ -39,7 +39,7 @@ class GoPayOrderMapper
             'amount' => $this->formatPriceForGoPay($order->getRemainingAmountToPay()),
             'currency' => $order->getCurrencyCode(),
             'order_number' => $order->getNumber(),
-            'order_description' => t('Order number') . ' ' . $order->getNumber(),
+            'order_description' => t('Order number %number%', ['%number%' => $order->getNumber()]),
             'items' => $goPayPaymentItemsData,
             'callback' => [
                 'return_url' => $router->generate(
@@ -86,7 +86,7 @@ class GoPayOrderMapper
 
         foreach ($order->getRedeemedGiftVouchers() as $giftVoucher) {
             $orderItems[] = [
-                'name' => t('Gift voucher') . ' ' . $giftVoucher->getCode(),
+                'name' => t('Gift voucher %code%', ['%code%' => $giftVoucher->getCode()]),
                 'amount' => -$this->formatPriceForGoPay($giftVoucher->getValueWithVat()),
                 'count' => 1,
             ];

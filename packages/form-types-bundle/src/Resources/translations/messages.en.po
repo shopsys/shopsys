@@ -4,26 +4,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/ActionBarType.php
 msgid "Back to overview"
 msgstr ""
 
+#: src/ActionBarType.php
 msgid "Create"
 msgstr ""
 
+#: src/ActionBarType.php
 msgid "Create and close"
 msgstr ""
 
+#: src/YesNoType.php
 msgid "No"
 msgstr "No"
 
+#: src/ActionBarType.php
 msgid "Save"
 msgstr ""
 
+#: src/ActionBarType.php
 msgid "Save and close"
 msgstr ""
 
+#: src/ActionBarType.php
 msgid "Save changes"
 msgstr ""
 
+#: src/YesNoType.php
 msgid "Yes"
 msgstr "Yes"

@@ -43,7 +43,7 @@ class BlogArticleAuthorPickerController extends AdminBaseController
         $grid->setDefaultOrder('name');
         $this->administratorGridFacade->restoreAndRememberGridLimit($this->getCurrentAdministrator(), $grid);
 
-        $grid->addColumn('name', 'ba.name', t('Name'), true);
+        $grid->addColumn('name', 'ba.name', t('Name [person]'), true);
         $grid->addColumn('select', 'ba.id', '')
             ->setClassAttribute('text-center text-nowrap');
 

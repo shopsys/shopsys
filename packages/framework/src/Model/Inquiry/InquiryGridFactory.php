@@ -33,7 +33,7 @@ class InquiryGridFactory
         $grid->enablePaging();
         $grid->setDefaultOrder('createdAt', DataSourceInterface::ORDER_DESC);
 
-        $grid->addColumn('createdAt', 'i.createdAt', t('Created'), true);
+        $grid->addColumn('createdAt', 'i.createdAt', t('Created [inquiry]'), true);
         $grid->addColumn('productName', 'productName', t('Product name'), true);
         $grid->addColumn('fullName', 'fullName', t('Full name'), true);
         $grid->addColumn('company', 'company', t('Company (Company number)'), true);

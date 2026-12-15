@@ -4,779 +4,1193 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "\"Valid to\" must be greater than \"Valid from\""
 msgstr "\"Platnost do\" musí být větší než \"Platnost od\""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Account number cannot be longer than {{ limit }} characters."
 msgstr "Číslo účtu nesmí být delší než {{ limit }} znaků."
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Additional description for Zboží.cz cannot be longer than {{ limit }} characters"
 msgstr "Doplňkový popis pro Zboží.cz nemůže být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Additional service with entered catalog number already exists"
 msgstr "Doplňková služba s tímto katalogovým číslem již existuje"
 
+#: src/Form/Constraints/UniqueSlugsOnDomain.php
 msgid "Address {{ url }} already exists."
 msgstr "Adresa {{ url }} již existuje."
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Administrator with email \"{{ value }}\" is already registered"
 msgstr "Aministrátor s e-mailem \"{{ value }}\" je již registrován"
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Administrator with user name \"{{ value }}\" is already registered"
 msgstr "Aministrátor s uživatelským jménem \"{{ value }}\" je již registrován"
 
+#: src/Form/Constraints/NotNegativeMoneyAmount.php
 msgid "Amount of money should be greater than or equal to zero."
 msgstr "Tato částka musí být větší nebo rovna nule."
 
+#: src/Form/Constraints/PositiveMoneyAmount.php
 msgid "Amount of money should be greater to zero."
 msgstr "Tato částka musí být větší než nula."
 
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
 msgid "At least one phone prefix is required"
 msgstr "Je vyžadována alespoň jedna telefonní předvolba"
 
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
 msgid "At least two domains must be selected"
 msgstr "Musí být vybrány alespoň dvě domény"
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "BIC/Swift cannot be longer than {{ limit }} characters."
 msgstr "BIC/Swift nesmí být delší než {{ limit }} znaků."
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Bank account number can contain only letters, numbers, slashes and dashes"
 msgstr "Číslo bankovního účtu může obsahovat pouze písmena, čísla, lomítka a pomlčky"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Bank account number cannot be longer than {{ limit }} characters"
 msgstr "Číslo bankovního účtu nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Constraints/UniqueBillingAddress.php
 msgid "Billing address company number {{ company_number }} already exists for domain {{ domain_id }}."
 msgstr "IČO {{ company_number }} již pro doménu {{ domain_id }} existuje."
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Canonical URL must be an absolute https:// URL"
 msgstr "Kanonická URL musí být absolutní adresa začínající https://"
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Catalog number cannot be longer than {{ limit }} characters"
 msgstr "Katalogové číslo nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Choose image"
 msgstr "Vyberte obrázek"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "City name cannot be longer than {{ limit }} characters"
 msgstr "Název města nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/ColorPickerType.php
 msgid "Color must be a valid hexadecimal code (e.g., #3333ff)"
 msgstr "Barva se zadává v hexa kódu, například #3333ff"
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Company name cannot be longer than {{ limit }} characters"
 msgstr "Název firmy nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Country code cannot be longer than {{ limit }} characters"
-msgstr "Kód země nesmí být delší než {{ limit }} znaků"
+msgstr "Kód země nesmí být delší než {{ limit }} znak|Kód země nesmí být delší než {{ limit }} znaky|Kód země nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Country code with this code already exists"
 msgstr "Takový kód země již existuje"
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Country name cannot be longer than {{ limit }} characters"
 msgstr "Název státu nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Constraints/Country.php
 msgid "Country with code {{ country_code }} does not exists. Available country codes are {{ available_country_codes }}."
 msgstr "Kód státu {{ country_code }} neexistuje. Povolené kódy státu jsou {{ available_country_codes }}."
 
+#: src/Form/Admin/Product/VideoTokenType.php
 msgid "Description cannot be longer than {{ limit }} characters"
 msgstr "Popis nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "EAN cannot be longer than {{ limit }} characters"
 msgstr "EAN nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Mail/MailTemplateFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "Email cannot be longer than {{ limit }} characters"
 msgstr "E-mail nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Email subject cannot be longer than {{ limit }} characters"
 msgstr "Předmět e-mailu nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Constraints/UniqueEmail.php
 msgid "Email {{ email }} is already registered"
 msgstr "E-mail {{ email }} je již registrován"
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Enter date in DD.MM.YYYY format"
 msgstr "Datum zadávejte ve formátu dd.mm.rrrr"
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "External ID cannot be longer than {{ limit }} characters"
 msgstr "Externí ID nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "External bridge ID cannot be longer than {{ limit }} characters"
 msgstr "Externí ID můstku nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Constraints/Contains.php
 msgid "Field must contain {{ needle }}."
 msgstr "Pole musí obsahovat {{ needle }}."
 
+#: src/Form/Constraints/FileExtensionMaxLength.php
 msgid "File extension {{ value }} is too long. It should have {{ limit }} character or less."
 msgstr "Přípona souboru {{ value }} je příliš dlouhá. Měla by mít {{ limit }} znaků nebo méně."
 
+#: src/Form/AbstractFileUploadType.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
+#: src/Form/FileUploadType.php
+#: src/Form/ImageUploadType.php
 msgid "File name cannot be longer than {{ limit }} characters"
 msgstr "Název souboru nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "First name cannot be longer than {{ limit }} characters"
 msgstr "Jméno nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "First name of contact person cannot be longer than {{ limit }} characters"
 msgstr "Jméno kontaktní osoby nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/PromoCode/Constraint/UniqueFlags.php
 msgid "Flag \"{{ flagName }}\" is selected multiple times."
 msgstr "Příznak \"{{ flagName }}\" je zvolen několikrát."
 
+#: src/Form/Admin/Product/Flag/FlagFormType.php
 msgid "Flag name cannot be longer than {{ limit }} characters"
 msgstr "Název příznaku nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Full name cannot be longer than {{ limit }} characters"
 msgstr "Celé jméno nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Heureka/HeurekaShopCertificationFormType.php
 msgid "Heureka API must be {{ limit }} characters"
 msgstr "Heureka API klíč musí mít právě {{ limit }} znaků"
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "IBAN cannot be longer than {{ limit }} characters"
 msgstr "IBAN nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Identification number cannot be longer than {{ limit }} characters"
 msgstr "IČ nesmí být delší než {{ limit }} znaků"
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "Invalid header in the CSV file. Use following columns: {{ columns }}"
 msgstr "Neplatná hlavička v CSV souboru. Použijte následující sloupce: {{ columns }}"
 
+#: src/Form/Constraints/WhitelistPattern.php
 msgid "Invalid whitelist pattern."
 msgstr "Neplatný předpis whitelistu."
 
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
 msgid "Job title cannot be longer than {{ limit }} characters"
 msgstr "Pracovní pozice nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "Last name cannot be longer than {{ limit }} characters"
 msgstr "Příjmení nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Last name of contact person cannot be longer than {{ limit }} characters"
 msgstr "Příjmení kontaktní osoby nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Administrator/AdministratorRoleGroupFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/RoleGroup/CustomerUserRoleGroupFormType.php
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Store/ClosedDayFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
+#: src/Form/BasicFileUploadType.php
+#: src/Form/FileUploadType.php
 msgid "Name cannot be longer than {{ limit }} characters"
 msgstr "Název nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Name for price comparison feeds cannot be longer than {{ limit }} characters"
 msgstr "Název pro zbožové srovnávače nemůže být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/LanguageConstant/LanguageConstantFormType.php
 msgid "Only regular spaces are allowed as whitespace characters."
 msgstr "Pouze běžné mezery jsou povoleny jako bílé znaky."
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Opacity must be between {{ min }} and {{ max }}"
 msgstr "Průhlednost musí být mezi {{ min }} a {{ max }}"
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Opening hours setting is not valid"
 msgstr "Neplaté nastavení otevírací doby"
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Parameter explanation cannot be longer than {{ limit }} characters"
 msgstr "Vysvětlivka parametru nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Product/Parameter/ParameterGroupFormType.php
 msgid "Parameter group name cannot be longer than {{ limit }} characters"
 msgstr "Název skupiny parametrů nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Product/Parameter/ParameterGroupFormType.php
 msgid "Parameter group with this name already exists for the locale \"%locale%\"."
 msgstr "Skupina parametrů se zadaným názvem už existuje pro jazyk \"%locale%\"."
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Parameter name cannot be longer than {{ limit }} characters"
 msgstr "Název parametru nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Product/Parameter/ProductParameterValueFormType.php
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueConversionFormType.php
 msgid "Parameter value cannot be longer than {{ limit }} characters"
 msgstr "Hodnota parametru nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Product/Parameter/ProductParameterValueFormType.php
 msgid "Parameter value must be numeric"
 msgstr "Hodnota parametru musí být číselná"
 
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueConversionFormType.php
 msgid "Parameter value must be of type {{ type }}"
 msgstr "Hodnota parametru musí být typu {{ type }}"
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Parameter with this name already exists for the locale \"%locale%\"."
 msgstr "Parametr se zadaným názvem už existuje pro jazyk \"%locale%\"."
 
+#: src/Form/ProductParameterValueType.php
 msgid "Parameter {{ parameterName }} is used more than once"
 msgstr "Parametr {{ parameterName }} je použit více než jednou"
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Part number cannot be longer than {{ limit }} characters"
 msgstr "Výrobní číslo nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Administrator/AdministratorResetPasswordFormType.php
 msgid "Passwords do not match"
 msgstr "Hesla se neshodují"
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Please choose advertisement area"
 msgstr "Prosím vyberte reklamní plochu"
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Please choose advertisement type"
 msgstr "Prosím vyberte typ reklamy"
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please choose article placement"
 msgstr "Prosím vyberte umístění článku"
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Please choose at least one day"
 msgstr "Vyberte prosím alespoň jeden den"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please choose country"
 msgstr "Prosím vyberte stát"
 
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
 msgid "Please choose default phone prefix"
 msgstr "Prosím vyberte výchozí telefonní předvolbu"
 
+#: src/Form/Admin/Product/Unit/UnitSettingFormType.php
 msgid "Please choose default unit"
 msgstr "Prosím vyberte výchozí jednotku"
 
+#: src/Form/Admin/PromoCode/PromoCodeFlagType.php
 msgid "Please choose flag"
 msgstr "Prosím vyberte příznak"
 
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
 msgid "Please choose gift product"
 msgstr "Prosím vyberte dárkový produkt"
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Please choose image"
 msgstr "Prosím vyberte obrázek"
 
+#: src/Form/Admin/Product/Parameter/ProductParameterValueFormType.php
 msgid "Please choose parameter"
 msgstr "Prosím vyberte parametr"
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please choose review status"
 msgstr "Prosím vyberte stav recenze"
 
+#: src/Form/Admin/PromoCode/PromoCodeFlagType.php
 msgid "Please choose type of limitation"
 msgstr "Prosím vyberte typ omezení"
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Please choose unit"
 msgstr "Prosím vyberte jednotku"
 
+#: src/Form/UrlListType.php
 msgid "Please define at least one URL."
 msgstr "Definujte prosím alespoň jednu URL adresu."
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please enter BIC/SWIFT for domain %domainName%."
 msgstr "Zadejte prosím BIC/SWIFT pro doménu %domainName%."
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Please enter HTML code for advertisement area"
 msgstr "Vyplňte prosím HTML kód pro reklamní plochu"
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please enter IBAN for domain %domainName%."
 msgstr "Zadejte prosím IBAN pro doménu %domainName%."
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please enter URL"
 msgstr "Vyplňte prosím URL"
 
+#: src/Form/Admin/Vat/VatFormType.php
 msgid "Please enter VAT in correct format."
 msgstr "Prosím zadejte DPH v platném formátu"
 
+#: src/Form/Admin/Vat/VatFormType.php
 msgid "Please enter VAT name"
 msgstr "Vyplňte prosím název dph"
 
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Order/OrderTransportFormType.php
+#: src/Form/Admin/Vat/VatFormType.php
+#: src/Form/VatChoiceType.php
 msgid "Please enter VAT rate"
 msgstr "Vyplňte prosím výši DPH"
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please enter VAT rate for domain %domainName%."
 msgstr "Vyplňte prosím sazbu DPH pro doménu %domainName%."
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please enter a valid IBAN."
 msgstr "Vyplňte prosím validní IBAN"
 
+#: src/Form/Admin/PromoCode/PromoCodeLimitType.php
 msgid "Please enter a whole number."
 msgstr "Zadejte prosím celé číslo."
 
+#: src/Form/Admin/Holidays/HolidaysImportFormType.php
 msgid "Please enter a year"
 msgstr "Zadejte prosím rok"
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please enter account number for domain %domainName%."
 msgstr "Zadejte prosím číslo účtu pro doménu %domainName%."
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please enter additional description for Zboží.cz."
 msgstr "Vyplňte prosím doplňkový popis pro Zboží.cz."
 
+#: src/Form/Admin/Mail/MailTemplateSendFormType.php
 msgid "Please enter an ID"
 msgstr "Zadejte prosím ID"
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please enter article content"
 msgstr "Vyplňte prosím text článku"
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please enter article name"
 msgstr "Vyplňte prosím název článku"
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter at least one discount limit"
 msgstr "Vložte, prosím, alespoň jeden limit se slevou"
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Please enter at least one price"
 msgstr "Zadejte prosím aspoň jednu cenu"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Please enter bank account number"
 msgstr "Prosím vyplňte číslo bankovního účtu"
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please enter catalog number"
 msgstr "Vyplňte prosím katalogové číslo"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please enter city"
 msgstr "Vyplňte prosím město"
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Please enter code"
 msgstr "Vyplňte prosím kód"
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
 msgid "Please enter company name"
 msgstr "Vyplňte prosím název firmy"
 
+#: src/Form/Admin/Complaint/Status/ComplaintStatusFormType.php
 msgid "Please enter complaint status name in all languages"
 msgstr "Vyplňte prosím název stavu reklamace ve všech jazycích"
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Please enter country code"
 msgstr "Vyplňte prosím kód země"
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Please enter country name"
 msgstr "Vyplňte prosím název státu"
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter currency code"
 msgstr "Vyplňte prosím kód měny"
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter currency exchange rate"
 msgstr "Vyplňte prosím kurz měny"
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter currency minimum fraction digits"
 msgstr "Prosím zadejte minimální počet desetinných míst měny"
 
+#: src/Form/Admin/Store/ClosedDayFormType.php
 msgid "Please enter date"
 msgstr "Vyplňte prosím datum"
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please enter date of creation"
 msgstr "Vyplňte prosím datum vytvoření"
 
+#: src/Form/Admin/Vat/VatSettingsFormType.php
 msgid "Please enter default VAT"
 msgstr "Prosím zadejte výchozí výši DPH"
 
+#: src/Form/Admin/Pricing/Currency/CurrencySettingsFormType.php
 msgid "Please enter default currency"
 msgstr "Prosím zadejte výchozí měnu"
 
+#: src/Form/Admin/Pricing/Group/PricingGroupSettingsFormType.php
 msgid "Please enter default pricing group"
 msgstr "Prosím zadejte výchozí cenovou skupinu"
 
+#: src/Form/Admin/Complaint/ComplaintItemFormType.php
 msgid "Please enter description"
 msgstr "Prosím zadejte popis"
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Please enter description box background color"
 msgstr "Prosím vyplňte barvu pozadí popisu"
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Please enter description box opacity"
 msgstr "Prosím vyplňte průhlednost popisu"
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter discount percentage"
 msgstr "Vyplňte prosím procento slevy."
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Mail/MailSettingFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter email"
 msgstr "Vyplňte prosím e-mail"
 
+#: src/Form/Admin/Mail/MailTemplateSendFormType.php
 msgid "Please enter email address"
 msgstr "Vyplňte prosím e-mailovou adresu"
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Please enter email content"
 msgstr "Vyplňte prosím text e-mailu"
 
+#: src/Form/Admin/Superadmin/InputPriceTypeFormType.php
 msgid "Please enter entry price type"
 msgstr "Prosím vyplňte typ vstupní ceny"
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter first name"
 msgstr "Vyplňte prosím jméno"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Please enter first name of contact person"
 msgstr "Vyplňte prosím jméno kontaktní osoby"
 
+#: src/Form/Admin/Product/Flag/FlagFormType.php
 msgid "Please enter flag color"
 msgstr "Vyplňte prosím barvu příznaku"
 
+#: src/Form/Admin/Product/Flag/FlagFormType.php
 msgid "Please enter flag name in all languages"
 msgstr "Prosím zadejte název příznaku ve všech jazycích"
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "Please enter full name"
 msgstr "Vyplňte prosím celé jméno"
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Please enter heading (H1)"
 msgstr "Vyplňte prosím nadpis (H1)"
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
 msgid "Please enter identification number"
 msgstr "Vyplňte prosím IČ"
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter last name"
 msgstr "Vyplňte prosím příjmení"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Please enter last name of contact person"
 msgstr "Vyplňte prosím příjmení kontaktní osoby"
 
+#: src/Form/Admin/PromoCode/PromoCodeLimitType.php
 msgid "Please enter limit from"
 msgstr "Prosím vložte limit od"
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Please enter link"
 msgstr "Prosím vyplňte odkaz"
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please enter link URL"
 msgstr "Prosím vyplňte URL odkazu"
 
+#: src/Form/Admin/Login/LoginFormType.php
 msgid "Please enter login"
 msgstr "Vyplňte prosím login"
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Administrator/AdministratorRoleGroupFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/Store/ClosedDayFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please enter name"
 msgstr "Vyplňte prosím název"
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please enter name for price comparison feeds."
 msgstr "Vyplňte prosím název pro zbožové srovnávače."
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Please enter name of advertisement area"
 msgstr "Zadejte prosím název reklamní plochy"
 
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
 msgid "Please enter name of gift plan"
 msgstr "Vyplňte prosím název dárkového plánu"
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please enter navigation item name"
 msgstr "Zadejte prosím název položky navigace"
 
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
 msgid "Please enter notification bar background color"
 msgstr "Vyplňte prosím barvu pozadí notifikační lišty"
 
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
 msgid "Please enter notification bar content"
 msgstr "Vyplňte prosím obsah notifikační lišty"
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter number of rounding places for price without VAT"
 msgstr "Vyplňte prosím počet desetinných míst pro zaokrouhlování ceny bez DPH"
 
+#: src/Form/Admin/ProductReviewPolicy/ProductReviewPolicySettingFormType.php
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter number."
 msgstr "Zadejte prosím číslo."
 
+#: src/Form/Admin/Order/Status/OrderStatusFormType.php
 msgid "Please enter order status name in all languages"
 msgstr "Vyplňte prosím název stavu objednávky ve všech jazycích"
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Please enter page URL"
 msgstr "Odkaz musí být platnou URL adresou"
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Please enter page name"
 msgstr "Prosím vyplňte název stránky"
 
+#: src/Form/Admin/Product/Parameter/ParameterGroupFormType.php
 msgid "Please enter parameter group name"
 msgstr "Prosím vyplňte název skupiny parametrů"
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Please enter parameter name"
 msgstr "Vyplňte prosím název parametru"
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Please enter parameter ordering priority"
 msgstr "Prosím vyplňte prioritu parametru"
 
+#: src/Form/Admin/Product/Parameter/ProductParameterValueFormType.php
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueConversionFormType.php
 msgid "Please enter parameter value"
 msgstr "Prosím vyplňte hodnotu parametru"
 
+#: src/Form/Admin/Login/LoginFormType.php
 msgid "Please enter password"
 msgstr "Vyplňte prosím heslo"
 
+#: src/Form/PhoneType.php
 msgid "Please enter phone prefix"
 msgstr "Vyplňte prosím telefonní předvolbu"
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
 msgid "Please enter postcode"
 msgstr "Vyplňte prosím PSČ"
 
+#: src/Form/Admin/GiftPlan/GiftPriceSettingFormType.php
+#: src/Form/Admin/Order/OrderPaymentFormType.php
+#: src/Form/Admin/Order/OrderTransportFormType.php
+#: src/Form/Admin/PriceList/PriceListProductPickerType.php
+#: src/Form/Admin/Transport/Price/PriceWithLimitType.php
+#: src/Form/Admin/TransportAndPayment/FreeTransportAndPaymentPriceLimitsFormType.php
+#: src/Form/PriceAndVatTableByDomainsType.php
 msgid "Please enter price"
 msgstr "Prosím vyplňte cenu"
 
+#: src/Form/Admin/PriceList/PriceListProductPickerType.php
+#: src/Form/Admin/Product/Price/PricesByPricingGroupsType.php
+#: src/Form/PriceAndVatTableByDomainsType.php
 msgid "Please enter price in correct format (positive number with decimal separator)"
 msgstr "Prosím zadejte cenu v platném formátu (kladné číslo s desetinnou čárkou nebo tečkou)"
 
+#: src/Form/Admin/Pricing/Group/PricingGroupFormType.php
 msgid "Please enter pricing group name"
 msgstr "Vyplňte prosím název cenové skupiny"
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "Please enter product list name"
 msgstr "Vyplňte prosím název ceníku"
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter promo code"
 msgstr "Vyplňte prosím promo kód"
 
+#: src/Form/Admin/Complaint/ComplaintItemFormType.php
+#: src/Form/Admin/Order/OrderItemFormType.php
 msgid "Please enter quantity"
 msgstr "Vyplňte prosím množství"
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter reason for content change"
 msgstr "Prosím vyplňte důvod změny obsahu"
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter reason for rejection"
 msgstr "Prosím vyplňte důvod zamítnutí"
 
+#: src/Form/Admin/PaymentTransaction/PaymentTransactionRefundType.php
 msgid "Please enter refund amount."
 msgstr "Vyplňte prosím částku k refundaci."
 
+#: src/Form/Admin/PaymentTransaction/PaymentTransactionRefundType.php
 msgid "Please enter refunded amount."
 msgstr "Vyplňte prosím refundovanou částku."
 
+#: src/Form/Admin/Customer/RoleGroup/CustomerUserRoleGroupFormType.php
 msgid "Please enter role name"
 msgstr "Vyplňte prosím název"
 
+#: src/Form/Admin/Superadmin/InputPriceTypeFormType.php
 msgid "Please enter selling price type"
 msgstr "Prosím vyplňte typ prodejní ceny"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please enter street"
 msgstr "Vyplňte prosím ulici"
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Please enter subject"
 msgstr "Vyplňte prosím předmět"
 
+#: src/Form/PhoneType.php
 msgid "Please enter telephone number"
 msgstr "Vyplňte prosím telefon"
 
+#: src/Form/AbstractFileUploadType.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
+#: src/Form/FileUploadType.php
 msgid "Please enter the filename"
 msgstr "Prosím vyplňte název souboru"
 
+#: src/Form/Admin/Stock/StockSettingsFormType.php
 msgid "Please enter the number of delivery days."
 msgstr "Zadejte prosím počet dní k doručení"
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter the positive value."
 msgstr "Vyplňte prosím kladnou hodnotu."
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter the quantity."
 msgstr "Vyplňte prosím množství."
 
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
 msgid "Please enter the validity date"
 msgstr "Zadejte prosím datum platnosti"
 
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
 msgid "Please enter the value"
 msgstr "Zadejte prosím hodnotu"
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter the whole number."
 msgstr "Zadejte prosím celé číslo."
 
+#: src/Form/Admin/Store/OpeningHours/OpeningHoursRangeFormType.php
 msgid "Please enter time"
 msgstr "Zadejte čas, prosím"
 
+#: src/Form/Admin/Order/OrderItemFormType.php
 msgid "Please enter total price with VAT"
 msgstr "Vyplňte prosím celkovou cenu s DPH"
 
+#: src/Form/Admin/Order/OrderItemFormType.php
 msgid "Please enter total price without VAT"
 msgstr "Vyplňte prosím celkovou cenu bez DPH"
 
+#: src/Form/Admin/Transport/TransportGroupFormType.php
 msgid "Please enter transport group name"
 msgstr "Vyplňte prosím název skupiny doprav"
 
+#: src/Form/Admin/Product/Unit/UnitFormType.php
 msgid "Please enter unit name in all languages"
 msgstr "Vyplňte prosím název jednotky ve všech jazycích"
 
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Order/OrderPaymentFormType.php
 msgid "Please enter unit price with VAT"
 msgstr "Vyplňte prosím jednotkovou cenu s DPH"
 
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Order/OrderPaymentFormType.php
+#: src/Form/Admin/Order/OrderTransportFormType.php
 msgid "Please enter unit price without VAT"
 msgstr "Vyplňte prosím jednotkovou cenu bez DPH"
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Please enter username"
 msgstr "Vyplňte prosím přihlašovací jméno"
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter valid 3-digit currency code according to ISO 4217 standard (uppercase)"
 msgstr "Prosím zadejte platný třímístný kód měny podle standardu ISO 4217 (velkými písmeny)"
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Mail/MailSettingFormType.php
+#: src/Form/Admin/Mail/MailTemplateSendFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "Please enter valid email"
 msgstr "Vyplňte prosím platný e-mail"
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "Please enter valid from date"
 msgstr "Vyplňte prosím platné datum od"
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "Please enter valid to date"
 msgstr "Vyplňte prosím platné datum do"
 
+#: src/Form/Admin/Product/VideoTokenType.php
 msgid "Please enter video ID"
 msgstr "Prosím vyplňte ID videa"
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Please enter warehouse name"
 msgstr "Vyplňte prosím název skladu"
 
+#: src/Form/Constraints/WhitelistPattern.php
 msgid "Please enter whitelist pattern."
 msgstr "Vyplňte prosím předpis whitelistu."
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Please enter withdrawal deadline."
 msgstr "Vyplňte prosím lhůtu pro odstoupení."
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Please enter withdrawal instructions."
 msgstr "Vyplňte prosím pokyny po odstoupení."
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please enter zip code"
 msgstr "Vyplňte prosím PSČ"
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please select GoPay payment method for enabled domain %domainName%."
 msgstr "Pro povolenou doménu %domainName% vyberte platební metodu GoPay."
 
+#: src/Form/Admin/Holidays/HolidaysImportFormType.php
 msgid "Please select a country"
 msgstr "Prosím vyberte stát"
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please select at least one category"
 msgstr "Prosím vyberte alespoň jednu kategorii"
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please select navigation item type"
 msgstr "Prosím vyberte typ položky navigace"
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please select service type for Zboží.cz."
 msgstr "Vyberte prosím typ služby pro Zboží.cz."
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please select valid navigation item type"
 msgstr "Prosím vyberte platný typ položky navigace"
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
 msgid "Please upload a CSV file"
 msgstr "Nahrajte prosím CSV soubor"
 
+#: src/Form/Constraints/MustUploadFile.php
 msgid "Please upload a file."
 msgstr "Nahrajte prosím soubor."
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Please use each limit only once"
 msgstr "Zadejte prosím každý limit pouze jednou"
 
+#: src/Form/UrlListType.php
 msgid "Previously selected main URL dos not exist any more"
 msgstr "Původně vybraná hlavní URL již neexistuje"
 
+#: src/Form/Admin/GiftPlan/GiftPriceSettingFormType.php
+#: src/Form/Admin/Product/Price/PricesByPricingGroupsType.php
+#: src/Form/Admin/TransportAndPayment/FreeTransportAndPaymentPriceLimitsFormType.php
+#: src/Form/PriceAndVatTableByDomainsType.php
 msgid "Price must be greater or equal to zero"
 msgstr "Cena musí být větší nebo rovna nule"
 
+#: src/Form/Admin/PriceList/PriceListProductPickerType.php
 msgid "Price must be greater to zero"
 msgstr "Cena musí být větší než nula"
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "Product list name cannot be longer than {{ limit }} characters"
 msgstr "Název ceníku nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Product name cannot be longer than {{ limit }} characters"
 msgstr "Název produktu nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Constraints/UniqueProductParameters.php
 msgid "Product parameters are duplicate."
 msgstr "Parametry produktů jsou duplicitní."
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Product prefix name cannot be longer than {{ limit }} characters"
 msgstr "Prefix produktu nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Product suffix name cannot be longer than {{ limit }} characters"
 msgstr "Suffix produktu nesmí být delší než {{ limit }} znaků"
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "Product with catnum {{ catnum }} not found"
 msgstr "Produkt s katalogovým číslem {{ catnum }} nebyl nalezen"
 
+#: src/Form/Constraints/UniqueProductCatnum.php
 msgid "Product with entered catalog number already exists"
 msgstr "Produkt s tímto katalogovým číslem již existuje"
 
+#: src/Model/Order/PromoCode/Exception/NotAvailableForCustomerUserPricingGroup.php
 msgid "Promo code \"%invalidPromoCode%\" is not available for pricing group ID \"%pricingGroupId%\"."
 msgstr "Slevový kupón \"%invalidPromoCode%\" není dostupný pro Vaši cenovou skupinu."
 
+#: src/Model/Order/PromoCode/Exception/AlreadyAppliedPromoCodeException.php
 msgid "Promo code \"%promoCode%\" is already applied."
 msgstr "Slevový kupón \"%promoCode%\" už byl uplatněn."
 
+#: src/Model/Order/PromoCode/Exception/AvailableForRegisteredCustomerUserOnly.php
 msgid "Promo code \"%promoCode%\" is available for registered customer user only."
 msgstr "Slevový kupón \"%promoCode%\" je dostupný jen pro registrované uživatele."
 
+#: src/Model/Order/PromoCode/Exception/NoLongerValidPromoCodeDateTimeException.php
 msgid "Promo code \"%promoCode%\" is no longer valid."
 msgstr "Slevový kupón \"%promoCode%\" už není platný."
 
+#: src/Model/Order/PromoCode/Exception/LimitNotReachedException.php
 msgid "Promo code \"%promoCode%\" is not applicable with current cart total price."
 msgstr "Slevový kupón \"%promoCode%\" není možné uplatnit pro výši nákupu Vašeho košíku."
 
+#: src/Model/Order/PromoCode/Exception/FreeTransportAndPaymentPromoCodeNotNeededException.php
 msgid "Promo code \"%promoCode%\" is not needed because electronic gift vouchers in cart are delivered by email for free."
 msgstr "Slevový kupón \"%promoCode%\" není potřeba, elektronické dárkové poukazy v košíku jsou doručovány e-mailem zdarma."
 
+#: src/Model/Order/PromoCode/Exception/PromoCodeWithoutRelationWithAnyProductFromCurrentCartException.php
 msgid "Promo code \"%promoCode%\" is not valid for any product in cart."
 msgstr "Slevový kupón \"%promoCode%\" není platný pro žádný produkt v košíku."
 
+#: src/Model/Order/PromoCode/Exception/NotYetValidPromoCodeDateTimeException.php
 msgid "Promo code \"%promoCode%\" is not yet valid."
 msgstr "Slevový kupón \"%promoCode%\" není ještě možné uplatnit."
 
+#: src/Form/Admin/Stock/ProductStockFormType.php
 msgid "Quantity must be an integer"
 msgstr "Množství musí být celé číslo"
 
+#: src/Form/Admin/Complaint/ComplaintItemFormType.php
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Product/ProductPromotionXyType.php
 msgid "Quantity must be greater than {{ compared_value }}"
 msgstr "Množství musí být větší než {{ compared_value }}"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Quantity of \"%itemName%\" item must not be greater than the ordered quantity (%orderedQuantity%)"
 msgstr "Množství položky \"%itemName%\" nesmí být vyšší než objednané množství (%orderedQuantity%)"
 
+#: src/Form/Admin/FriendlyUrl/FriendlyUrlFormType.php
 msgid "Redirect target must be relative path (with leading slash) or absolute path starting by protocol (http:// or https://)"
 msgstr "Cíl přesměrování musí být relativní cesta (začínající lomítkem) nebo absolutni cesta začínající protokolem (http:// nebo https://)"
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Same title complement is used on another domain"
 msgstr "Stejný doplněk titulku už je používán na jiné doméně"
 
+#: src/Form/Constraints/UniqueSeoPageSlug.php
 msgid "Seo page with slug {{ pageSlug }} already exists"
 msgstr "Seo stránka se slugem {{ pageSlug }} již existuje"
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Slug can contain only letters, numbers, hyphens, underscores and slashes"
 msgstr "Slug může obsahovat pouze písmena, čísla, pomlčky, podtržítka a lomítka"
 
+#: src/Form/FriendlyUrlType.php
 msgid "Slug containing non-ASCII characters must be URL-encoded. The encoded value of \"%enteredValue%\" is \"%normalizedValue%\"."
 msgstr "Slug obsahující jiné než ASCII znaky musí být URL-zakódován. Zakódovaná hodnota \"%enteredValue%\" je \"%normalizedValue%\"."
 
+#: src/Form/Admin/Complaint/Status/ComplaintStatusFormType.php
+#: src/Form/Admin/Order/Status/OrderStatusFormType.php
 msgid "Status name cannot be longer than {{ limit }} characters"
 msgstr "Název stavu nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Store with this external ID already exists"
 msgstr "Prodejna s tímto externím ID již existuje"
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Street name cannot be longer than {{ limit }} characters"
 msgstr "Název ulice nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Tax number cannot be longer than {{ limit }} characters"
 msgstr "DIČ nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Constraints/UniqueEntityField.php
 msgid "The \"{{ value }}\" value of \"{{ fieldName }}\" field must be unique"
 msgstr "Hodnota \"{{ value }}\" pole \"{{ fieldName }}\" musí být unikátní"
 
+#: src/Form/Constraints/MoneyRange.php
 msgid "The amount of money should be {{ limit }} or less."
 msgstr "Tato částka musí být {{ limit }} nebo méně."
 
+#: src/Form/Constraints/MoneyRange.php
 msgid "The amount of money should be {{ limit }} or more."
 msgstr "Tato částka musí být {{ limit }} nebo více."
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "The email is already registered on given domain."
 msgstr "Tento email je na dané doméně již registrován."
 
+#: src/Form/HoneyPotType.php
 msgid "This field must be empty"
 msgstr "Toto pole musí zůstat prázdné"
 
+#: src/Form/Constraints/Email.php
 msgid "This value is not a valid email address."
 msgstr "Tato hodnota není platnou e-mailovou adresou."
 
+#: src/Form/Admin/Transport/TransportGroupFormType.php
 msgid "Transport group name cannot be longer than {{ limit }} characters"
 msgstr "Název skupiny doprav nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Product/Unit/UnitFormType.php
 msgid "Unit name cannot be longer than {{ limit }} characters"
 msgstr "Název jednotky nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
 msgid "Uploaded file is too large ({{ size }} {{ suffix }}). Maximum size of an file is {{ limit }} {{ suffix }}."
 msgstr "Nahraný soubor je příliš velký ({{ size }} {{ suffix }}). Maximální velikost souboru je {{ limit }} {{ suffix }}."
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationFormType.php
+#: src/Form/Admin/Domain/DomainFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Form/Admin/Transport/TransportGroupFormType.php
 msgid "Uploaded image is too large ({{ size }} {{ suffix }}). Maximum size of an image is {{ limit }} {{ suffix }}."
 msgstr "Nahraný obrázek je příliš velký ({{ size }} {{ suffix }}). Maximální velikost obrázku je {{ limit }} {{ suffix }}."
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Username cannot be longer than {{ limit }} characters"
 msgstr "Přihlašovací jméno nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Vat/VatFormType.php
 msgid "VAT name cannot be longer than {{ limit }} characters"
 msgstr "Název DPH nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Constraints/NotInArray.php
 msgid "Value must not be neither of following: {{ array }}"
 msgstr "Hodnota nesmí být žádná z následujících: {{ array }}"
 
+#: src/Form/Constraints/UniqueCollection.php
 msgid "Values are duplicate."
 msgstr "Hodnoty jsou duplicitní."
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Variable {{ needle }} is required"
 msgstr "Proměnná {{ needle }} je povinná"
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Variant alias cannot be longer than {{ limit }} characters"
 msgstr "Alias varianty nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Warehouse cannot be default on a domain where it is not enabled."
 msgstr "Sklad nemůže být výchozí na doméně, kde není povolen."
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Warehouse name cannot be longer than {{ limit }} characters"
 msgstr "Název skladu nesmí být delší než {{ limit }} znaků"
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Warehouse with this external code already exists"
 msgstr "Sklad s tímto externím kódem již existuje"
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Withdrawal deadline must be a positive number."
 msgstr "Lhůta pro odstoupení musí být kladné číslo."
 
+#: src/Form/Admin/BestsellingProduct/BestsellingProductFormType.php
 msgid "You entered same product twice. In list of bestsellers can be product only once. Please correct it and then save form again."
 msgstr "Zadali jste duplicitní zboží. V seznamu nejprodávanějšího zboží musí být každé zboží jen jedenkrát. Prosím chybu opravte a poté znovu uložte."
 
+#: src/Form/Constraints/NotSelectedDomainToShow.php
 msgid "You have to select any domain."
 msgstr "Musíte vybrat nějakou doménu."
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Zip code cannot be longer than {{ limit }} characters"
 msgstr "PSČ nesmí být delší než {{ limit }} znaků"
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "column {{ column_name }} cannot be empty"
 msgstr "sloupec {{ column_name }} nemůže být prázdný"
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "column {{ column_name }} must be greater than 0"
 msgstr "sloupec {{ column_name }} musí být větší než 0"
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "column {{ column_name }} must be number, {{ value }} provided"
 msgstr "sloupec {{ column_name }} musí obsahovat číslo, bylo zadáno {{ value }}"

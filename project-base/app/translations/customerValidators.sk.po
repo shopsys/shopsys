@@ -4,17 +4,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sk\n"
 
+#: src/FrontendApi/Model/Component/Constraints/ParameterFilter.php
 msgid "An array of values is not supported as an input for \"%type%\" type parameter. Use \"%minimalValue%\" and \"%maximalValue%\" instead."
 msgstr "Pole hodnôt nie je podporované ako vstup pre parameter typu \"%type%\". Použite namiesto toho \"%minimalValue%\" a \"%maximalValue%\"."
 
 msgid "Email cannot be longer than {{ limit }} characters"
-msgstr "E-mail nemôže byť dlþhší ako {{ limit }} znakov"
+msgstr "E-mail nemôže byť dlhší ako {{ limit }} znakov"
 
+#: src/FrontendApi/Model/Component/Constraints/ParameterFilter.php
 msgid "Minimal and maximal value are not supported as an input for other than \"%type%\" type parameter. Use \"%values%\" instead."
 msgstr "Minimálna a maximálna hodnota nie sú podporované ako vstup pre iný ako \"%type%\" typ parametra. Použite namiesto toho \"%values%\"."
 
 msgid "New password must be at least {{ limit }} characters long"
-msgstr "Nové heslo musí mať aspoň {{ limit }} znakov"
+msgstr "Nové heslo musí mať najmenej {{ limit }} znakov"
 
 msgid "Please enter new password"
 msgstr "Prosím, zadajte nové heslo"
@@ -25,8 +27,10 @@ msgstr "Prosím, zadajte platný e-mail"
 msgid "Please enter your email address"
 msgstr "Prosím, zadajte vašu e-mailovú adresu"
 
+#: src/FrontendApi/Model/Component/Constraints/ResetPasswordHash.php
 msgid "Provided hash is not valid."
 msgstr "Poskytnutý hash nie je platný."
 
+#: src/FrontendApi/Model/Component/Constraints/ExistingEmail.php
 msgid "User with provided email address does not exist."
 msgstr "Používateľ so zadanou e-mailovou adresou neexistuje."

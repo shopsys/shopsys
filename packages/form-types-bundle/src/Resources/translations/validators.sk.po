@@ -4,5 +4,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sk\n"
 
+#: src/YesNoType.php
 msgid "Please choose at least one option"
 msgstr "Prosím, vyberte aspoň jednu možnosť"

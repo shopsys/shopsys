@@ -22,6 +22,7 @@ class Translator implements TranslatorInterface, TranslatorBagInterface, LocaleA
     public const string CUSTOMER_TRANSLATION_DOMAIN = 'customerMessages';
     public const string CUSTOMER_VALIDATOR_TRANSLATION_DOMAIN = 'customerValidators';
     public const string SOURCE_LOCALE = 'en';
+    public const string CONTEXT_PATTERN = '~^(.*\S) \[([a-z][a-z0-9 -]*)\]$~su';
 
     protected static ?self $self;
 
@@ -45,6 +46,15 @@ class Translator implements TranslatorInterface, TranslatorBagInterface, LocaleA
         $resolvedDomain = $this->resolveDomain($domain);
 
         $catalogue = $this->originalTranslatorBag->getCatalogue($resolvedLocale);
+        $baseId = $this->getIdWithoutContext($normalizedId);
+
+        if (
+            $baseId !== $normalizedId
+            && !$catalogue->defines($normalizedId, $resolvedDomain)
+            && ($catalogue->defines($baseId, $resolvedDomain) || !$catalogue->has($normalizedId, $resolvedDomain))
+        ) {
+            $normalizedId = $baseId;
+        }
 
         if ($resolvedLocale === self::SOURCE_LOCALE) {
             if ($catalogue->defines($normalizedId, $resolvedDomain)) {
@@ -67,6 +77,15 @@ class Translator implements TranslatorInterface, TranslatorBagInterface, LocaleA
         }
 
         return $message;
+    }
+
+    protected function getIdWithoutContext(string $id): string
+    {
+        if (!str_ends_with($id, ']')) {
+            return $id;
+        }
+
+        return preg_replace(static::CONTEXT_PATTERN, '$1', $id);
     }
 
     protected function resolveLocale(?string $locale): ?string

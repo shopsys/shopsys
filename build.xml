@@ -177,9 +177,9 @@
         </if>
     </target>
 
-    <target name="standards" depends="shopsys_administration.standards,phing-config-check" description="Checks coding standards."/>
+    <target name="standards" depends="shopsys_administration.standards,phing-config-check,translations-lint" description="Checks coding standards."/>
 
-    <target name="standards-diff" depends="shopsys_administration.standards-diff,phing-config-check" description="Checks coding standards in changed files."/>
+    <target name="standards-diff" depends="shopsys_administration.standards-diff,phing-config-check,translations-lint" description="Checks coding standards in changed files."/>
 
     <target name="standards-fix" depends="shopsys_administration.standards-fix,phing-config-fix" description="Automatically fixes *some* coding standards violations in all files. Always run 'standards' to be sure there are no further violations."/>
 
@@ -660,6 +660,24 @@
             <arg value="--output-format=po"/>
             <arg value="--output-dir=${path.packages}/administration/translations"/>
             <arg line="${domains-info.locales}"/>
+        </exec>
+    </target>
+
+    <target name="translations-lint" description="Checks that translation files of all packages and the project do not translate the same message differently and keep its placeholders." hidden="true">
+        <exec executable="${path.php.executable}" passthru="true" checkreturn="true">
+            <arg value="${path.bin-console}"/>
+            <arg value="shopsys:translation:lint"/>
+            <arg value="${path.packages}/administration/translations"/>
+            <arg value="${path.packages}/form-types-bundle/src/Resources/translations"/>
+            <arg value="${path.packages}/framework/src/Resources/translations"/>
+            <arg value="${path.packages}/frontend-api/src/Resources/translations"/>
+            <arg value="${path.packages}/luigis-box/src/Resources/translations"/>
+            <arg value="${path.packages}/mcp/translations"/>
+            <arg value="${path.packages}/product-feed-google/src/Resources/translations"/>
+            <arg value="${path.packages}/product-feed-heureka/src/Resources/translations"/>
+            <arg value="${path.packages}/product-feed-luigis-box/src/Resources/translations"/>
+            <arg value="${path.packages}/product-feed-zbozi/src/Resources/translations"/>
+            <arg value="${path.root}/translations"/>
         </exec>
     </target>
 
