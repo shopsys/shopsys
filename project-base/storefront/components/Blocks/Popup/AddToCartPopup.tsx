@@ -1,5 +1,6 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
 import { OrderItemGiftCard } from 'components/Blocks/OrderItemGiftCard/OrderItemGiftCard';
 import { AdditionalServices } from 'components/Blocks/Product/AdditionalServices/AdditionalServices';
@@ -15,6 +16,7 @@ import { TypeCartItemWithGiftsFragment } from 'graphql/requests/cart/fragments/C
 import { TypeCartItemTypeEnum, TypeRecommendationType } from 'graphql/types';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { useSessionStore } from 'store/useSessionStore';
+import { twJoin } from 'tailwind-merge';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { useProductAdditionalServices } from 'utils/cart/useProductAdditionalServices';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
@@ -85,7 +87,10 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                     <div className="flex flex-row flex-wrap items-center gap-4 lg:flex-nowrap">
                         <div className="grid min-w-0 vl:flex-1 basis-full vl:basis-auto grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto] gap-x-2.5 gap-y-2">
                             <ExtendedNextLink
-                                className="group/product-link col-span-2 col-start-1 row-span-2 row-start-1 grid grid-cols-subgrid grid-rows-subgrid text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden"
+                                className={twJoin(
+                                    PRODUCT_ROW_LINK_CLASS_NAME,
+                                    'col-span-2 col-start-1 row-span-2 row-start-1 grid grid-cols-subgrid grid-rows-subgrid',
+                                )}
                                 data-focus-color="preserve"
                                 href={productUrl}
                                 type={product.__typename === 'RegularProduct' ? 'product' : 'productMainVariant'}
@@ -116,9 +121,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                                     data-tid={TIDs.blocks_product_addtocartpopup_product_name}
                                     id={`added-product-${product.uuid}-name`}
                                 >
-                                    <span className="-mx-1 rounded-detail box-decoration-clone px-1 group-hover/product-link:underline group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default!">
-                                        {product.fullName}
-                                    </span>
+                                    <span className={PRODUCT_ROW_LINK_NAME_CLASS_NAME}>{product.fullName}</span>
                                 </h3>
                             </ExtendedNextLink>
 

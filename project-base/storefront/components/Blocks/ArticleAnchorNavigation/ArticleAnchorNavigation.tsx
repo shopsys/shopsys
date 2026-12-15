@@ -1,5 +1,5 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
-import { getLinkClassName } from 'components/Basic/Link/linkUtils';
+import { CURRENT_NAVIGATION_LINK_CLASS_NAME, getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { IconButton } from 'components/Forms/Button/IconButton';
 import { TIDs } from 'cypress/tids';
 import { type MouseEvent, useEffect, useState } from 'react';
@@ -22,12 +22,13 @@ type ArticleAnchorNavigationLinkProps = {
 const ArticleAnchorNavigationLink: FC<ArticleAnchorNavigationLinkProps> = ({ href, isActive, title, onClick }) => (
     <li>
         <a
+            aria-current={isActive ? 'true' : undefined}
             data-tid={`${TIDs.blog_article_anchor_navigation_link_}${href.slice(1)}`}
             href={href}
             className={twMergeCustom(
                 getLinkClassName({ variant: 'navigation' }),
                 'flex items-center gap-1 text-sm',
-                isActive && 'font-semibold text-text-accent hover:text-text-accent active:text-text-accent',
+                isActive && CURRENT_NAVIGATION_LINK_CLASS_NAME,
             )}
             onClick={onClick}
         >

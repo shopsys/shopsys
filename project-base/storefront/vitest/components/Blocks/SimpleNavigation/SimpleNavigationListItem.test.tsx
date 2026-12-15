@@ -30,8 +30,6 @@ describe('SimpleNavigationListItem', () => {
 
         expect(categoryLink).not.toHaveClass('pointer-fine:hover:-translate-y-0.5');
         expect(categoryLink).not.toHaveClass('motion-reduce:pointer-fine:hover:translate-y-0');
-        expect(categoryLink).toHaveClass(
-            'pointer-fine:hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)]',
-        );
+        expect(categoryLink).toHaveClass('pointer-fine:hover:shadow-card-hovered');
     });
 });

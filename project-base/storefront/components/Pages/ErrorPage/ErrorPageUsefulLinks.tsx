@@ -17,9 +17,9 @@ const ErrorPageNavigationLink: FC<{ item: ErrorPageNavigationItem }> = ({ item }
             href={item.href}
             skeletonType={item.skeletonType}
             className={twMergeCustom(
-                'group flex h-full items-center gap-4 rounded-card border border-background-more bg-background-more p-4 text-text-default no-underline transition-[transform,box-shadow,border-color,background-color,color] duration-200 ease-out hover:no-underline',
+                'group flex h-full items-center gap-4 rounded-card border border-background-more bg-background-more p-4 text-text-default no-underline transition-[box-shadow,border-color,background-color,color] duration-200 ease-out hover:no-underline',
                 'hover:border-border-less hover:bg-background-default hover:text-text-default',
-                'pointer-fine:hover:-translate-y-0.5 pointer-fine:hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)] motion-reduce:duration-0 motion-reduce:pointer-fine:hover:translate-y-0',
+                'pointer-fine:hover:shadow-card-hovered motion-reduce:duration-0',
                 'focus-visible:outline-2 focus-visible:outline-border-default focus-visible:-outline-offset-2',
             )}
         >

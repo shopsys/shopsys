@@ -24,7 +24,7 @@ export const FilterGroupInStock: FC<FilterGroupInStockProps> = ({ inStockCount, 
                 disabled={isDisabled}
                 id={`${idPrefix}onlyInStock`}
                 label={t('In stock')}
-                labelWrapperClassName={isDisabled ? undefined : 'text-text-success hover:text-text-success'}
+                labelWrapperClassName={isDisabled ? undefined : 'text-text-success'}
                 name="onlyInStock"
                 value={!!currentFilter?.onlyInStock}
                 onChange={() => updateFilterInStockQuery(!currentFilter?.onlyInStock)}

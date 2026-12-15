@@ -132,7 +132,7 @@ export const CustomerRecordProductImage: FC<CustomerRecordProductImageProps> = (
     const productImage = (
         <div
             className={twJoin(
-                'relative size-16 shrink-0 rounded-control border border-transparent bg-background-default p-2 transition-all',
+                'relative size-16 shrink-0 rounded-control border border-transparent bg-background-default p-2 transition-colors',
                 isVisible && 'hover:border-border-less',
             )}
             data-tid={tid}

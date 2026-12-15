@@ -66,7 +66,7 @@ export const StyleguideLinks: FC = () => (
                 </>,
                 'Cards are not text links: they react to hover by their surface, never by an underline.',
                 'A product image with its name inside a row with other content is a row link: only the name is underlined on hover.',
-                'Exceptions: the main menu in the header and the muted links of the footer respond with color only, and the icon actions on a product (wishlist, compare, ask a question) stay muted until hover.',
+                'The main menu in the header and the muted links of the footer respond with color only. Elements that are not text links (cards, rows, actions without a surface) answer hover by their role in the Hover section.',
                 'Focus keeps the orange background. Do not style links with underline or text link classes by hand.',
             ]}
         />
@@ -148,7 +148,7 @@ export const StyleguideLinks: FC = () => (
             <StyleguidePreview className="flex flex-wrap items-start gap-x-12 gap-y-8">
                 <StyleguideSpecimen hint="group/card-link +" label="<ExtendedNextLink>">
                     <ExtendedNextLink
-                        className="group/card-link block rounded-lg bg-background-more p-4 text-text-default no-underline transition-colors hover:bg-background-most hover:text-text-default hover:no-underline"
+                        className="group/card-link block rounded-card border border-background-more bg-background-more p-4 text-text-default no-underline transition-[box-shadow,border-color,background-color,color] duration-200 ease-out hover:border-border-less hover:bg-background-default hover:text-text-default hover:no-underline pointer-fine:hover:shadow-card-hovered motion-reduce:duration-0"
                         href="/styleguide"
                         tid={TIDs.styleguide_card_link}
                     >
