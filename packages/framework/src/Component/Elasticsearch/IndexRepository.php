@@ -52,6 +52,29 @@ class IndexRepository
         }
     }
 
+    /**
+     * The alias is moved in a single atomic action, so it never points to both indexes,
+     * and the move fails when the alias is no longer on the source index (e.g. a concurrent migration has already moved it)
+     */
+    public function moveAlias(string $sourceIndexName, IndexDefinition $indexDefinition): void
+    {
+        $indexName = $indexDefinition->getVersionedIndexName();
+        $aliasName = $indexDefinition->getIndexAlias();
+
+        $result = $this->elasticsearchClient->indices()->updateAliases([
+            'body' => [
+                'actions' => [
+                    ['remove' => ['index' => $sourceIndexName, 'alias' => $aliasName, 'must_exist' => true]],
+                    ['add' => ['index' => $indexName, 'alias' => $aliasName]],
+                ],
+            ],
+        ]);
+
+        if (isset($result['error'])) {
+            throw new ElasticsearchCreateAliasException($indexName, $result['error']);
+        }
+    }
+
     public function deleteIndexByIndexDefinition(IndexDefinition $indexDefinition): void
     {
         $indexes = $this->elasticsearchClient->indices();

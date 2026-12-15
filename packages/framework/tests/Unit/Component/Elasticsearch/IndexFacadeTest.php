@@ -66,7 +66,8 @@ class IndexFacadeTest extends TestCase
         $this->indexRepositoryMock->expects($this->any())->method('findCurrentIndexNameForAlias')->willReturn($oldIndexName);
         $this->indexRepositoryMock->expects($this->once())->method('createIndex');
         $this->indexRepositoryMock->expects($this->once())->method('reindex')->with($oldIndexName, $newIndexName);
-        $this->indexRepositoryMock->expects($this->once())->method('createAlias');
+        $this->indexRepositoryMock->expects($this->never())->method('createAlias');
+        $this->indexRepositoryMock->expects($this->once())->method('moveAlias')->with($oldIndexName, $this->anything());
         $this->indexRepositoryMock->expects($this->once())->method('deleteIndex')->with($oldIndexName);
 
         /** @var \Shopsys\FrameworkBundle\Component\Elasticsearch\IndexDefinition|\PHPUnit\Framework\MockObject\Stub $indexDefinitionStub */
@@ -85,7 +86,7 @@ class IndexFacadeTest extends TestCase
         $this->indexRepositoryMock->expects($this->any())->method('findCurrentIndexNameForAlias')->willReturn($oldIndexName);
         $this->indexRepositoryMock->expects($this->never())->method('createIndex');
         $this->indexRepositoryMock->expects($this->never())->method('reindex')->with($oldIndexName, $newIndexName);
-        $this->indexRepositoryMock->expects($this->never())->method('createAlias');
+        $this->indexRepositoryMock->expects($this->never())->method('moveAlias');
         $this->indexRepositoryMock->expects($this->never())->method('deleteIndex')->with($oldIndexName);
 
         /** @var \Shopsys\FrameworkBundle\Component\Elasticsearch\IndexDefinition|\PHPUnit\Framework\MockObject\Stub $indexDefinitionStub */
