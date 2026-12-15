@@ -112,6 +112,21 @@ describe('RangeSlider Component', () => {
             expect(minInput).toBeDisabled();
             expect(maxInput).toBeDisabled();
         });
+
+        test('puts the thumbs at the ends of the track when there is only one value', () => {
+            render(<RangeSlider {...defaultProps} isDisabled max={500} maxValue={500} min={500} minValue={500} />);
+
+            const minThumb = screen.getByLabelText('Minimum value');
+            const maxThumb = screen.getByLabelText('Maximum value');
+
+            // each thumb gets one step of track, so the minimum sits at its start and the maximum at its end
+            expect(minThumb).toHaveAttribute('min', '500');
+            expect(minThumb).toHaveAttribute('max', '501');
+            expect(minThumb).toHaveValue('500');
+            expect(maxThumb).toHaveAttribute('min', '499');
+            expect(maxThumb).toHaveAttribute('max', '500');
+            expect(maxThumb).toHaveValue('500');
+        });
     });
 
     describe('Value Initialization and Updates', () => {

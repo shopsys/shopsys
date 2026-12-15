@@ -6,7 +6,7 @@ type NativeProps = ExtractNativePropsFromDefault<HTMLAttributes<HTMLDivElement>,
 
 export type FormLineWidth = 'half' | 'narrow' | 'wide';
 
-const formLineWidthClassNameByWidth: Record<FormLineWidth, string> = {
+export const formLineWidthClassNameByWidth: Record<FormLineWidth, string> = {
     half: 'col-span-12 md:col-span-6',
     narrow: 'col-span-12  md:col-span-4',
     wide: 'col-span-12  md:col-span-8',

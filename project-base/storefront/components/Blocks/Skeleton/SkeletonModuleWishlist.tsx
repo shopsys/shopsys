@@ -7,11 +7,11 @@ export const SkeletonModuleWishlist: FC = () => (
         <div className="mb-4 flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
                 <Skeleton className="h-8 w-36 lg:h-10" />
-                <Skeleton className="h-9 w-10 xs:w-30 shrink-0" />
+                <Skeleton className="h-9 w-10 xs:w-30 shrink-0 rounded-button" />
             </div>
 
             <div className="flex items-center justify-between gap-2 sm:justify-end">
-                <Skeleton className="h-3 w-20 rounded-sm" />
+                <Skeleton className="h-3 w-20 rounded-detail" />
 
                 <div className="flex items-center gap-1">
                     <Skeleton className="size-8" />

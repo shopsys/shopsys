@@ -36,6 +36,10 @@ pnpm run compile-tailwind-for-admin
 
 The first command rewrites only the palette lines of `theme.css` and keeps everything else. Check the contrast of texts and buttons on the new colors, e.g. on the `/styleguide` page.
 
+## Radii
+
+`--radius-base` in `storefront/styles/theme.css` sets the role radii `detail`, `control`, `card` and `surface`, and the component radii (`rounded-button`, `rounded-input`, `rounded-product-card`, …) follow the roles, so one value makes the whole storefront sharper or softer.
+
 ## Working with classNames
 
 Sometimes, you need to implement a more complex logic than just putting a simple className string. Then we have two utilities: `twJoin` and `twMergeCustom` to help you solve this.

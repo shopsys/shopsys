@@ -5,12 +5,11 @@ import { twJoin } from 'tailwind-merge';
 
 type FormLineErrorProps = {
     inputType: 'textarea' | 'text-input' | 'checkbox' | 'text-input-password' | 'select' | 'dropzone';
-    textInputSize?: 'small' | 'default';
     error?: FieldError;
     id?: string;
 };
 
-export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, textInputSize, id }) => {
+export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, id }) => {
     if (error === undefined) {
         return null;
     }
@@ -21,7 +20,25 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, textIn
     const isSelect = inputType === 'select';
     const isDropzone = inputType === 'dropzone';
 
-    const isTextInputSmall = textInputSize === 'small';
+    // a checkbox has no field to hold the icon, so the icon leads the message, which lines up with the label text
+    // (20px indicator + 8px gap) and keeps a small gap from the checkbox
+    if (isCheckbox) {
+        return (
+            <div className="mt-1 flex items-start gap-1.5 pl-7">
+                <WarningIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-text-error" />
+                {error.message !== undefined && (
+                    <span
+                        id={id}
+                        role="alert"
+                        className="font-secondary text-sm text-text-error"
+                        data-tid={TIDs.form_line_error}
+                    >
+                        {error.message}
+                    </span>
+                )}
+            </div>
+        );
+    }
 
     return (
         <div className="relative">
@@ -29,9 +46,9 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, textIn
                 aria-hidden="true"
                 className={twJoin(
                     'absolute flex size-5 text-text-error',
-                    isInputOrTextArea && `right-3.5 ${isTextInputSmall ? '-top-8.5' : '-top-9.5'}`,
-                    isInputPassword && `right-12 ${isTextInputSmall ? '-top-8' : '-top-9'}`,
-                    isCheckbox && 'top-1/2 right-1 -translate-y-1/2',
+                    // Centred in the 56px field above the error.
+                    isInputOrTextArea && '-top-9.5 right-3.5',
+                    isInputPassword && '-top-9 right-12',
                     isSelect && '-top-9 right-11 z-2',
                     isDropzone && 'top-1 right-0',
                 )}
@@ -40,7 +57,7 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, textIn
                 <span
                     id={id}
                     role="alert"
-                    className={twJoin('font-secondary text-sm text-text-error', isCheckbox && 'block pr-6')}
+                    className="font-secondary text-sm text-text-error"
                     data-tid={TIDs.form_line_error}
                 >
                     {error.message}

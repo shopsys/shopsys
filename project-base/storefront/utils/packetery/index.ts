@@ -1,5 +1,5 @@
 import { TypeOpeningHours, TypeStoreOpeningStatusEnum } from 'graphql/types';
-import { PacketeryExtendedPoint, PacketeryPickFunction, StoreOrPacketeryPoint } from './types';
+import { PacketeryExceptionDay, PacketeryExtendedPoint, PacketeryPickFunction, StoreOrPacketeryPoint } from './types';
 
 /**
  * @see https://docs.packetery.com/01-pickup-point-selection/02-widget-v6.html
@@ -56,6 +56,7 @@ const mapPacketeryOpeningHoursToInternalOpeningHours = (
     };
 
     const internalOpeningHours: TypeOpeningHours = {
+        // set from today's hours once the days are known
         status: TypeStoreOpeningStatusEnum.Closed,
         dayOfWeek: new Date().getDay(),
         openingHoursOfDays: [],
@@ -79,12 +80,19 @@ const mapPacketeryOpeningHoursToInternalOpeningHours = (
         return hours.split(', ').map(parseTimeRange);
     };
 
+    // a holiday or another change of the opening hours replaces the regular hours of its days
+    const getExceptionDay = (isoDate: string) =>
+        packeteryExtendedPoint.exceptionDays.find((exceptionDay) => isDateInExceptionDay(isoDate, exceptionDay));
+
     // Process regular hours and fill internalOpeningHours
     for (const [day, hours] of Object.entries(packeteryExtendedPoint.openingHours.regular)) {
-        const openingHoursRanges = parseOpeningHours(hours as string);
         const date = new Date();
         date.setDate(date.getDate() + ((daysMap[day as keyof typeof daysMap] - date.getDay() + 7) % 7));
-        const isoDate = date.toISOString().split('T')[0];
+        const isoDate = getLocalIsoDate(date);
+        const exceptionDay = getExceptionDay(isoDate);
+        const openingHoursRanges = exceptionDay
+            ? exceptionDay.times.map(({ open, close }) => ({ openingTime: open, closingTime: close }))
+            : parseOpeningHours(hours as string);
 
         internalOpeningHours.openingHoursOfDays.push({
             date: `${isoDate}T00:00:00+02:00`,
@@ -99,6 +107,34 @@ const mapPacketeryOpeningHoursToInternalOpeningHours = (
         return ((a.dayOfWeek - currentDayOfWeek + 7) % 7) - ((b.dayOfWeek - currentDayOfWeek + 7) % 7);
     });
 
-    return { ...internalOpeningHours, exceptionDays: packeteryExtendedPoint.exceptionDays };
+    const todayOpeningHoursRanges = internalOpeningHours.openingHoursOfDays[0]?.openingHoursRanges ?? [];
+    const status = isOpenNow(todayOpeningHoursRanges)
+        ? TypeStoreOpeningStatusEnum.Open
+        : TypeStoreOpeningStatusEnum.Closed;
+
+    return { ...internalOpeningHours, status, exceptionDays: packeteryExtendedPoint.exceptionDays };
+};
+
+// the calendar date of the customer, toISOString() would give the previous day shortly after a local midnight east of UTC
+const getLocalIsoDate = (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+// an exception without an end applies to its first day only; the dates start with YYYY-MM-DD
+const isDateInExceptionDay = (isoDate: string, { from, to }: PacketeryExceptionDay) =>
+    isoDate >= from.slice(0, 10) && isoDate <= (to ?? from).slice(0, 10);
+
+const getCurrentTime = () => {
+    const now = new Date();
+
+    return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+};
+
+// the times are HH:MM strings, so they compare as text
+const isOpenNow = (openingHoursRanges: { openingTime: string; closingTime: string }[]) => {
+    const currentTime = getCurrentTime();
+
+    return openingHoursRanges.some(
+        ({ openingTime, closingTime }) => openingTime <= currentTime && currentTime < closingTime,
+    );
 };
 export const isEmailTransport = (transportTypeCode: string | undefined) => transportTypeCode === 'email';

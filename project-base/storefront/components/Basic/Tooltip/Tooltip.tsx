@@ -112,7 +112,7 @@ export const Tooltip: FC<TooltipProps> = ({
                 <TooltipPrimitive.Content
                     ref={contentRef}
                     className={twJoin(
-                        'tooltip wrap-anywhere z-maximum block max-w-[min(24rem,calc(100vw-2rem))] origin-(--radix-tooltip-content-transform-origin) scale-100 rounded-md bg-background-dark text-text-inverted opacity-100 shadow-sm motion-safe:starting:scale-[0.96] motion-safe:starting:opacity-0 motion-safe:transition-[opacity,scale] motion-safe:duration-140 motion-safe:ease-out',
+                        'tooltip wrap-anywhere z-maximum block max-w-[min(24rem,calc(100vw-2rem))] origin-(--radix-tooltip-content-transform-origin) scale-100 rounded-detail bg-background-dark text-text-inverted opacity-100 shadow-sm motion-safe:starting:scale-[0.96] motion-safe:starting:opacity-0 motion-safe:transition-[opacity,scale] motion-safe:duration-140 motion-safe:ease-out',
                         openOnClick
                             ? 'max-h-(--radix-tooltip-content-available-height) overflow-y-auto overscroll-contain whitespace-pre-line px-3 py-2 text-sm leading-5'
                             : 'pointer-events-none px-2 py-1 text-xs leading-4',

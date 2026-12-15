@@ -113,7 +113,7 @@ describe('MyReviewItem', () => {
         expect(screen.queryByText('John Doe')).not.toBeInTheDocument();
         expect(screen.getByText('Prefix Product Suffix')).toBeInTheDocument();
         expect(screen.getByAltText('Prefix Product Suffix')).toBeInTheDocument();
-        expect(screen.getByText('Review status').parentElement).toHaveClass('ml-auto');
+        expect(screen.getByText('Review status').parentElement).toHaveClass('md:ml-auto');
         expect(container.firstElementChild?.tagName).toBe('LI');
         expect(container.firstElementChild).toHaveAttribute('id', 'product-review-review-uuid');
     });

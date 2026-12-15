@@ -29,7 +29,12 @@ export const OrderConfirmationProducts: FC<OrderConfirmationProductsProps> = ({ 
             <ExpectedDeliveryDateSummary expectedDeliveryDate={expectedDeliveryDate} />
 
             <div className="relative">
-                <ul className={twJoin('flex max-h-125 flex-col gap-2 overflow-y-auto', items.length > 3 && 'pb-10')}>
+                <ul
+                    className={twJoin(
+                        'thin-scrollbar flex max-h-125 flex-col gap-2 overflow-y-auto pr-1',
+                        items.length > 3 && 'pb-10',
+                    )}
+                >
                     {items.map((item) => {
                         if (item.type === TypeOrderItemTypeEnum.Product) {
                             return (

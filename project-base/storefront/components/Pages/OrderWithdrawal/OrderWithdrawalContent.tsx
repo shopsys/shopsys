@@ -149,6 +149,7 @@ export const OrderWithdrawalContent: FC<OrderWithdrawalContentProps> = ({ order 
 
                 <FormProvider {...formProviderMethods}>
                     <Form
+                        className="mx-auto w-full max-w-xl"
                         formName={formMeta.formName}
                         tid={TIDs.order_withdrawal_form}
                         onSubmit={formProviderMethods.handleSubmit(onSubmitHandler)}
