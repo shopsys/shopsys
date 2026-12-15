@@ -4,89 +4,123 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Additional services"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Amount"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/billingAddress.html.twig
 msgid "Billing address"
 msgstr ""
 
+#: src/Model/Product/Brand/BrandBreadcrumbGenerator.php
 msgid "Brand overview"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Catalog number"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/deliveryAddress.html.twig
 msgid "Delivered by email"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/deliveryAddress.html.twig
 msgid "Delivery address"
 msgstr ""
 
+#: src/Model/Store/StoresBreadcrumbGenerator.php
 msgid "Department stores"
 msgstr ""
 
+#: src/Model/Complaint/ComplaintResolutionEnum.php
 msgid "Exchange"
 msgstr ""
 
+#: src/Model/Product/Availability/ProductAvailabilityFacade.php
 msgid "Expecting %date%"
 msgstr ""
 
+#: src/Model/Complaint/ComplaintResolutionEnum.php
 msgid "Fix"
 msgstr ""
 
+#: src/Twig/PriceExtension.php
 msgid "Free"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Gift"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/giftVouchersInfo.html.twig
 msgid "Gift voucher"
 msgstr ""
 
+#: src/Model/Product/Availability/ProductAvailabilityFacade.php
 msgid "In stock"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/paymentInstructions.html.twig
+#: src/Resources/views/Mail/Order/transportInstructions.html.twig
 msgid "Instructions"
 msgstr ""
 
+#: src/Model/Complaint/ComplaintResolutionEnum.php
 msgid "Money return"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/note.html.twig
 msgid "Note"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Order items"
 msgstr ""
 
+#: src/Model/Product/Availability/ProductAvailabilityFacade.php
 msgid "Out of stock"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/paymentInfo.html.twig
 msgid "Payment"
 msgstr ""
 
+#: src/Model/PersonalData/PersonalDataBreadcrumbGenerator.php
 msgid "Personal information export"
 msgstr ""
 
+#: src/Model/PersonalData/PersonalDataBreadcrumbGenerator.php
 msgid "Personal information overview"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/giftVouchersInfo.html.twig
 msgid "Remaining to pay"
 msgstr ""
 
+#: src/Model/Product/Availability/ProductAvailabilityFacade.php
 msgid "Sent by email after payment"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/transportInfo.html.twig
 msgid "Transport"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/products.html.twig
 msgid "Unit price"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/paymentInfo.html.twig
+#: src/Resources/views/Mail/Order/products.html.twig
+#: src/Resources/views/Mail/Order/transportInfo.html.twig
 msgid "ex VAT"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/paymentInfo.html.twig
+#: src/Resources/views/Mail/Order/products.html.twig
+#: src/Resources/views/Mail/Order/transportInfo.html.twig
 msgid "inc VAT"
 msgstr ""

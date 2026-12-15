@@ -4,11 +4,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+#: src/Form/GoogleProductCrudExtension.php
 msgid "Google Shopping product feed"
 msgstr "Google Nákupy feed"
 
+#: src/GoogleFeedInfo.php
 msgid "Google Shopping product feed is not optimized for selling to Australia, Czechia, France, Germany, Italy, Netherlands, Spain, Switzerland, the UK, and the US. It is caused by missing 'shipping' attribute."
 msgstr "Google Nákupy nejsou optimalizovaný pro prodej v Austrálii, Česku, Francii, Německu, Itálii, Nizozemí, Španělsku, Švýcarsku, Spojeném Království a Spojených Státech Amerických. Způsobeno chybějícím parametrem 'shipping'"
 
+#: src/Form/GoogleProductFormType.php
 msgid "Show in feed"
 msgstr "Zobrazit ve feedu"

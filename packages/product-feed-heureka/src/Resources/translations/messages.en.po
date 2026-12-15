@@ -4,29 +4,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/Form/HeurekaFeedSettingCrudExtension.php
 msgid "Heureka XML feed settings"
 msgstr ""
 
+#: src/Form/CategoryFormType.php
 msgid "Heureka category"
 msgstr ""
 
+#: src/Form/HeurekaProductFormType.php
 msgid "Heureka is not available for this domain locale"
 msgstr ""
 
+#: src/Form/CategoryCrudExtension.php
+#: src/Form/HeurekaProductCrudExtension.php
 msgid "Heureka product feed"
 msgstr ""
 
+#: src/Form/CategoryFormType.php
 msgid "Heureka.cz category"
 msgstr ""
 
+#: src/Form/CategoryFormType.php
 msgid "Heureka.sk category"
 msgstr ""
 
+#: src/Form/HeurekaProductFormType.php
 msgid "Maximum price per click"
 msgstr ""
 
+#: src/Form/HeurekaFeedSettingFormType.php
 msgid "Number of delivery days for out of stock products for Heureka XML feed"
 msgstr ""
 
+#: src/Form/HeurekaFeedSettingFormType.php
 msgid "The value is used for DELIVERY_DATE setting in Heureka XML feed. See <a href=\"https://sluzby.heureka.cz/napoveda/xml-feed/#DELIVERY_DATE\">the docs</a> for more information. <br/>The value applies only to products without the \"Expected restocking date\" filled. Otherwise, the number of days is derived from that date."
 msgstr ""

@@ -4,14 +4,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sk\n"
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Expiration date must be today or in the future"
 msgstr "Dátum platnosti musí byť dnešný alebo budúci"
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Please enter expiration date"
 msgstr "Zadajte prosím dátum platnosti"
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Please enter token label"
 msgstr "Zadajte prosím popisok tokenu"
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Token label cannot be longer than {{ limit }} characters"
 msgstr "Popisok tokenu nemôže byť dlhší ako {{ limit }} znakov"

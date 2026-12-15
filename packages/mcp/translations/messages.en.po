@@ -4,45 +4,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: templates/content/changeRequest/list.html.twig
 msgid "%count% changed field|%count% changed fields"
 msgstr ""
 
+#: templates/content/changeRequest/list.html.twig
 msgid "%from% - %to% of %total%"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "1 day"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "14 days"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "31 days"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "7 days"
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Active"
 msgstr ""
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Add the server once, then authenticate it in Claude Code when prompted."
 msgstr ""
 
+#: src/Form/Admin/Mcp/McpOauthAuthorizationFormType.php
 msgid "Allow access"
 msgstr ""
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Approve"
 msgstr ""
 
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
 msgid "Approve MCP access"
 msgstr ""
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Authentication steps"
 msgstr ""
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Authorization header"
 msgstr ""
 
+#: src/EventSubscriber/AdminMenuSubscriber.php
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
 msgid "Authorize MCP client"
 msgstr ""
 
@@ -52,135 +67,184 @@ msgstr ""
 msgid "Categories (%domainName%)"
 msgstr ""
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Claude Code client setup"
 msgstr ""
 
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
 msgid "Client"
 msgstr ""
 
+#: templates/content/superadmin/_generatedTokenContent.html.twig
 msgid "Close"
 msgstr ""
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Complete the browser login and approve MCP access in Shopsys administration."
 msgstr ""
 
 msgid "Content (%locale%)"
 msgstr ""
 
+#: templates/content/superadmin/_claudeSetup.html.twig
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "Copy command"
 msgstr ""
 
+#: templates/content/superadmin/_generatedTokenContent.html.twig
 msgid "Copy the new MCP Bearer token now. It will not be shown again once this window is closed:"
 msgstr ""
 
+#: templates/content/superadmin/_generatedTokenContent.html.twig
 msgid "Copy token"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Created at"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/ManualTokenExpirationPresetEnum.php
 msgid "Custom"
 msgstr ""
 
+#: src/Form/Admin/Mcp/McpOauthAuthorizationFormType.php
 msgid "Deny access"
 msgstr ""
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Discard"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Do you really want to revoke this MCP token?"
 msgstr ""
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Endpoint URL"
 msgstr ""
 
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "Environment variables exported this way are available only in the current shell session unless you add them to your shell profile."
 msgstr ""
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Expiration"
 msgstr ""
 
-msgid "Expired [token]"
+#: templates/content/superadmin/listGrid.html.twig
+msgctxt "token"
+msgid "Expired"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Expires at"
 msgstr ""
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Expires on"
 msgstr ""
 
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "Export the manual token in your current shell, then add the MCP server once."
 msgstr ""
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Failed"
 msgstr ""
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Generate manual token"
 msgstr ""
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Generate token"
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Generated manually"
 msgstr ""
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Generated tokens are shown only once. Copy a new manual token immediately after generation."
 msgstr ""
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Label"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Last used at"
 msgstr ""
 
+#: src/Component/Menu/McpAdminDropdownMenuItemProvider.php
+#: src/EventSubscriber/AdminMenuSubscriber.php
+#: templates/content/changeRequest/list.html.twig
 msgid "MCP change requests"
 msgstr ""
 
+#: templates/content/changeRequest/list.html.twig
 msgid "MCP server"
 msgstr ""
 
+#: src/Controller/Admin/McpServerController.php
 msgid "MCP token \"%tokenLabel%\" revoked"
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Manual"
 msgstr ""
 
+#: src/Component/Menu/McpAdminDropdownMenuItemProvider.php
+#: src/EventSubscriber/AdminMenuSubscriber.php
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "My MCP server"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "My MCP tokens"
 msgstr ""
 
 msgid "Name (%locale%)"
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Never used"
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "No MCP token is currently configured for your administrator account."
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "OAuth client"
 msgstr ""
 
+#: templates/content/superadmin/_claudeSetup.html.twig
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "One-time setup command"
 msgstr ""
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Other MCP clients"
 msgstr ""
 
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "Per-shell token command"
 msgstr ""
 
 msgid "Perex (%locale%)"
 msgstr ""
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Revoke access"
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "Revoked"
 msgstr ""
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Run the command above once in the shell where you use Claude Code."
 msgstr ""
 
@@ -193,80 +257,106 @@ msgstr ""
 msgid "SEO title (%domainName%)"
 msgstr ""
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Select Authenticate for the Shopsys MCP server."
 msgstr ""
 
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Settings"
 msgstr ""
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Show change"
 msgstr ""
 
 msgid "Slug (%domainName%)"
 msgstr ""
 
+#: templates/content/superadmin/_claudeSetup.html.twig
 msgid "Start Claude Code and run /mcp."
 msgstr ""
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Status"
 msgstr ""
 
+#: src/Model/ChangeRequest/McpChangeRequestFacade.php
 msgid "The action no longer exists."
 msgstr ""
 
+#: src/Model/ChangeRequest/McpChangeRequestFacade.php
 msgid "The change can no longer be applied, discard it."
 msgstr ""
 
+#: src/Model/ChangeRequest/McpChangeRequestFacade.php
 msgid "The change could not be applied."
 msgstr ""
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change could not be approved: {{ errorMessage }}"
 msgstr ""
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change request could not be updated: {{ errorMessage }}"
 msgstr ""
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change request failed, update it according to the current data or discard it."
 msgstr ""
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change request has already been resolved."
 msgstr ""
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change request was updated according to the current data, check it and approve it again."
 msgstr ""
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change was approved and applied."
 msgstr ""
 
+#: src/Controller/Admin/McpChangeRequestController.php
 msgid "The change was discarded."
 msgstr ""
 
+#: src/Model/ChangeRequest/McpChangeRequestFacade.php
 msgid "The data has changed since the request was created."
 msgstr ""
 
+#: src/Controller/Admin/McpServerController.php
 msgid "The requested active MCP token was not found."
 msgstr ""
 
+#: templates/content/changeRequest/list.html.twig
 msgid "There are no MCP change requests waiting for your approval."
 msgstr ""
 
+#: templates/content/superadmin/mcpOauthAuthorize.html.twig
 msgid "This client is requesting access to the Shopsys MCP server with your administrator account."
 msgstr ""
 
+#: src/Model/Administrator/McpToken/Grid/McpTokenGridFactory.php
 msgid "Type"
 msgstr ""
 
+#: templates/content/changeRequest/list.html.twig
 msgid "Update according to current data"
 msgstr ""
 
+#: templates/content/superadmin/mcpServer.html.twig
 msgid "Use a manual token for clients such as Codex CLI."
 msgstr ""
 
+#: templates/content/superadmin/_codexSetup.html.twig
 msgid "View Codex CLI instructions"
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "You can generate a new token manually or connect an MCP client using the instructions below."
 msgstr ""
 
+#: templates/content/superadmin/listGrid.html.twig
 msgid "tokens"
 msgstr ""

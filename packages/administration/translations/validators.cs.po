@@ -4,17 +4,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "Payment transaction is not refundable."
 msgstr "Platební transakci nelze refundovat."
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "Refund amount must be greater than zero."
 msgstr "Částka refundace musí být větší než nula."
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "Refunded amount cannot be negative."
 msgstr "Refundovaná částka nemůže být záporná."
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "You can refund only %refundableAmount%."
 msgstr "Můžete refundovat pouze %refundableAmount%."
 
+#: src/Component/OrderDetail/LiveComponent/PaymentTransactionsTabComponent.php
 msgid "You can set refunded amount only up to %paidAmount%."
 msgstr "Refundovanou částku můžete nastavit maximálně na %paidAmount%."

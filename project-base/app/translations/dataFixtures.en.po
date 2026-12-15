@@ -4,2981 +4,3990 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "%articleTitle% | Demo shop"
 msgstr "%articleTitle% | Demo shop"
 
+#: src/DataFixtures/Demo/BrandDataFixture.php
 msgid "%brandName% SEO H1"
 msgstr ""
 
+#: src/DataFixtures/Demo/BrandDataFixture.php
 msgid "%brandName% SEO Title"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "%pageName% (meta description)"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "%pageName% (og description)"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "%pageName% (og title)"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "%topic%: answers to the most frequent questions"
 msgstr "%topic%: answers to the most frequent questions"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "%topic%: common mistakes and how to avoid them"
 msgstr "%topic%: common mistakes and how to avoid them"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "%topic%: five practical tips"
 msgstr "%topic%: five practical tips"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "%topic%: how to choose"
 msgstr "%topic%: how to choose"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "%topic%: ideas for a more comfortable home"
 msgstr "%topic%: ideas for a more comfortable home"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "%topic%: inspiration for every day"
 msgstr "%topic%: inspiration for every day"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "%topic%: practical advice from our experts"
 msgstr "%topic%: practical advice from our experts"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "%topic%: simple upgrades that make a difference"
 msgstr "%topic%: simple upgrades that make a difference"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "%topic%: what to look for"
 msgstr "%topic%: what to look for"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "100 Czech crowns ticket"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "100\" Philips [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "123.8x58.6 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "1366×768 (HD Ready)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "1920×1080 (Full HD)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "2 litre coffeemakers in sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "2-litre-coffeemakers-in-sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "2000 DPI"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "21,5\" Hyundai 22MT44"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "22\" Sencor SLE 22F46DM4 HELLO KITTY"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "220 x 250 x 9 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "24\" Philips [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "240 x 205 x 15 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "2400x600"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "255 x 255 x 15"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "27\" Hyundai PLASMA [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "27\" Hyundai T27D590EY"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "27\" Hyundai T27D590EZ"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "27\" Hyundai [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "295 x 240 x 15 mm <br /> cartridge with active carbon"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "295 x 245 x 15 mm <br /> cartridge with active carbon"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "2W"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "3 language versions"
 msgstr "3 language versions"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "30\" Hyundai 22MT44D"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "310 x 285 x 15 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "310 x 480 x 10"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "32\" Philips 32PFL4308"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "320 x 300 x 10 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "36\" Hyundai PLASMA [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "36\" Hyundai [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "36\" Philips [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "3840×2160 (4K UHD)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "4 W"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "426x306x145 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "440 x 345 x 40 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "449x304x152 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "47 \"LG 47LA790V Luxury TV from the South Korean company LG bears 47LA790S. At first glance its beautiful design that pleases the eye of every lover of pure and precise shapes."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "47\" LG 47LA790V (FHD)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "48\" Philips [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "480 x 310 x 10 mm <br /> <br /> The filter is a need to adjust the scissors to cover the entire surface of the grease filter."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "480 x 310 x 10 mm. The filter is a need to adjust the scissors to cover the entire surface of the grease filter."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "4800x1200"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "495 x 200 x 8 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "51,5\" Sencor [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "54\" Philips [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "60\" Sencor [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "65\" Philips [V]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "800 × 480 px"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "80x70x70 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "<b>You have chosen GoPay Payment, you will be shown a payment gateway.</b>"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "<b>You have chosen payment by credit card. Please finish it in two business days.</b>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2> Cookbook </h2> <br /> <br /> <p> What can be cooked in a steam oven? <br /> Using a steamer Concept is surprisingly versatile. It can be used to prepare appetizers, soups, meat, fish, vegetables, vegetarian dishes, dumplings, rice, fruit and desserts. <br /> 75 pages of cookbooks Concept - cook healthy steamed - contains recipes with practical procedures. Each recipe includes: </p> <br /> <br /> <p> The list of ingredients </p> <br /> <p> Method </p> <br /> <p> How many people </p > <br /> <p> Preparation time </p> <br /> <p> The degree of difficulty </p> <br /> <p> + time + temperature </p> <br /> <br /> From under the lids give you some tips - Asparagus with tuna sauce, salmon in vermouth sauce, soup minestrone, chicken mint surprise Cabbage leaves stuffed with minced meat, grilled chop with vegetables, potatoes baked with blue cheese, pear with chocolate sauce, roasted mandelimi and ice cream, etc."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2> Specifications: </h2> <ul> <li> Height: 140 mm </li> <li> Width: 600 mm </li> <li> Depth: 470 mm </li> <li> Accessories: backflow preventer </li> <li> White execution </li> <li> Top towing - the possibility of recirculation </li> <li> Controls - slider slider </li> <li> 3 levels of performance </li> <li> Max. Performance: 185 m3 / h. </li> <li> Max.hlučnost the highest level of 66 db (A) </li> <li> The bulb 40 W </li> <li> Textile grease filter </li> <li> diameter: 120 mm </li> </ul> <h2> Detailed description: </h2> <ul> <li> Optional Accessories: 1x textile filter 61990026, 1x carbon filter 61990028 </li> <li> 1 motor / fan </li> <li> Minimum distance from electric hob 650 mm </li> <li> Minimum distance from gas hob: 750 mm </li> <li> Net weight: 4 , 5 kg </li> <li> Voltage: 230 V ~ 50Hz </li> <li> Power: 150 W </li> <li> Cord Length: 1.5 m </li> </ul>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>47 \"LG 47LA790V</h2> <p>Luxury TV from the South Korean company LG bears <strong> 47LA790S </strong>. At first glance its <strong> beautiful design </strong> That pleases the eye of every lover of pure and precise shapes. Inside the TV is hidden except <strong> M13 dual-core processor </strong> number of extra features. I so belong to the energy class <strong> A + </strong> . Micro Pixel Control function is performed local dimming backlight and thus significantly <strong> reduces </strong> up to 64 W. This is so gigantic screen with really great.</p><p>{{ productImageUrl }}</p><p>This TV is considerate to your eyes because of the image <strong> eliminates the annoying flicker </strong> caused by conventional 3D glasses, and you so you can enjoy long evenings of film <strong> without fatigue and eye pain </strong> . User-friendly environment allows <strong> adjust the 3D depth effect </strong> and yourself, you can choose whether you prefer comfort or deeper experience when watching 3D content. You could very well happen that while watching a football match <strong> flips the ball right into your living room </strong> Because special functions for image conversion<strong> improve any broadcasting the third dimension </strong>.</p><p>Avid gamers will appreciate the <strong> Dual Play </strong> When television broadcasts two separate 2D images and each player using glasses to see their part to the full screen area. No more worry when a split screen. <strong> Intel WiDi </strong> (Wireless Display), respectively. wireless transmission of video and audio, allows quick and easy connection of TVs and laptops without cables or an Internet connection. It is very convenient and fast you'll love this feature.</p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>A4tech X710BK</h2><p>This gaming mouse features five buttons and a scroll wheel for comfortable navigation of documents and web pages. A dedicated <strong>3XFire</strong> button enables triple-click actions with a single press.</p><p>The optical sensor offers five selectable sensitivity levels: <strong>400, 600, 1200, 1600, and 2000 DPI</strong>, allowing you to adjust precision to your preference. The mouse has an ergonomic design, connects via a high-speed USB interface, and includes <strong>16 KB of internal memory</strong> for storing macros and scripts using the Oscar Mouse Editor.</p><p>{{ productImageUrl }}</p><p>The mouse is fully compatible with modern operating systems, including Windows Vista.</p><br><br><strong>Specifications:</strong><br><br><strong>Interface:</strong><br>USB 2.0<br>PS/2 (via adapter)<br><br><strong>OS Compatibility:</strong><br>Microsoft Windows 2000 / XP / 2003 / Vista"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Canon EH-22L</h2>High quality, elegant, soft, and yet reliably protecting brand case for your Canon digital camera CANON EOS 650D or 700D. Provides protection while traveling from dust, scratches and other negative influences. You also have the camera ready at hand. It fits into the unit with lens 18-55 mm."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Canon EH-22M</h2>High quality, elegant, soft, and yet reliably protecting brand case for your Canon digital camera CANON EOS 650D or 700D. Provides protection while traveling from dust, scratches and other negative influences. You also have the camera ready at hand. It fits into the unit with lens 18-55 mm."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Canon PIXMA MG2450</h2><p>Stylish and affordable, accessible multifunction devices for the home. Easy <strong> printing, scanning and copying </strong> in one device will take much less space and you'll save money than buying individual components. The printing machine uses an innovative print <strong> FINE technology </strong> Which guarantee excellent print quality. The printer has a system of four ink colors hidden in two ink cartridges, which provide easy user service and stable print quality throughout the life. <strong> You can reach the XL cartridges </strong> FINE, which provide significantly greater number of print pages between ink replacement. This is ideal if you are printing large volumes.<br><br>Software <strong> My Image Garden </strong> will reveal the full range of functions PIXMA printers. It offers solutions for the layout and printing photos, scanning, and access to online services. Due to advanced features such as face detection, it will scan all the pictures on your computer (even those long forgotten), and compile them into great designs to print. Service <strong> CREATIVE PARK PREMIUM</strong> you can download and print photos, images and artwork from internationally recognized photographers and artists. Create greeting cards, calendars or stunning 3D paper products, such as the space shuttle Endeavour.</p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Canon PIXMA MG3350 black</h2><p>Features of modern and elegantly prepared MFPs<strong> s new wireless capabilities</strong>. Function <strong>automatic two-sided printing</strong> printing on both sides, which saves paper while producing professional looking documents. The printer uses<strong> ChromaLife100 ink system </strong>with four colors of ink hidden <strong>two print cartridges</strong>That provide easy user service and stable print quality throughout the life. You reach for XL FINE cartridges provide printing multiple pages significantly between individual ink replacement. This is ideal if you often print.<br><br>Do smart device application download <strong>Canon PIXMA Printing Solutions</strong> a straight print or scan. In addition, you can check the printer status and ink levels. They also supported services <strong>Apple AirPrint</strong> and access to the Internet and <strong>Google Cloud Print</strong>. Software <strong>My Image Garden</strong> has a solution for organizing and printing photos, scanning, and access to online services. Due to advanced features such as face detection, you will always find exactly what you're looking for.<br><br><strong>Additional information:</strong><br><br><strong>Print:</strong><br>Technology: 4-ink (in 2 packs) ChromaLife100 system, the head of FINE (2 pl)<br>Borderless printing: A4, Letter, 20 x 25 cm, 13 x 18 cm, 10 x 15 cm<br>Automatic two-sided printing: A4, A5, B5, Letter<br>Printing from Application PIXMA Printing Solutions, Google Cloud Print, Apple AirPrint</p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Canon PIXMA MG3350 black</h2><p>Features of modern and elegantly prepared MFPs<strong> s new wireless capabilities</strong>. Function <strong>automatic two-sided printing</strong> printing on both sides, which saves paper while producing professional looking documents. The printer uses<strong> ChromaLife100 ink system </strong>with four colors of ink hidden <strong>two print cartridges</strong>That provide easy user service and stable print quality throughout the life. You reach for XL FINE cartridges provide printing multiple pages significantly between individual ink replacement. This is ideal if you often print.<br><br>Do smart device application download <strong>Canon PIXMA Printing Solutions</strong> a straight print or scan. In addition, you can check the printer status and ink levels. They also supported services <strong>Apple AirPrint</strong> and access to the Internet and <strong>Google Cloud Print</strong>. Software <strong>My Image Garden</strong> has a solution for organizing and printing photos, scanning, and access to online services. Due to advanced features such as face detection, you will always find exactly what you're looking for.<br><strong>Additional information:</strong><br><strong>Print:</strong><br>Technology: 4-ink (in 2 packs) ChromaLife100 system, the head of FINE (2 pl)<br>Borderless printing: A4, Letter, 20 x 25 cm, 13 x 18 cm, 10 x 15 cm<br>Automatic two-sided printing: A4, A5, B5, Letter<br>Printing from Application PIXMA Printing Solutions, Google Cloud Print, Apple AirPrint</p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>D-Link DGS-105/E</h2>The switch provides a cost-effective way to create a small network or extend existing ones. Connect not only computers, but also a number of network devices such as IP cameras, network printers and more. The switch is equipped with five Gigabit Ethernet ports with auto-sensing speeds, so you shall always have the best performance. To communicate without delay and smooth video streaming has integrated <strong> QoS optimization </strong> . <br><br> Switch functions quickly and easily without complicated setting. But <strong> consistently low power </strong> detect used ports, and if stopping traffic enters Sleep mode. <strong> Rugged metal body is sufficient for cooling without fan </strong> . Together with its small size you can find a place almost anywhere. Also available is a set of <strong> wall mounting </strong> and it can also protect against theft Kensington."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Defender SPK-480</h2><strong>Defender SPK 480</strong>, two portable and practical&nbsp;<strong>2\" broadband&nbsp;</strong>speakers. They have&nbsp;<strong>4 watt output&nbsp;</strong>and are powered by USB. They're made of durable plastic and their&nbsp;compact size is&nbsp;<strong>portable&nbsp;</strong>and easy to fit into any bag or backpack. The speakers connect to notebooks or portable music players via the built-in 3.5 mm jack. Each speaker features its own volume control, and they can be placed near monitors without disturbing image quality due to their magnetic shielding. The silver and black&nbsp;design is simple and modern."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>DéLonghi ECAM 44.660.B</h2><p>Start the morning with your favorite drink with the DeLonghi ECAM 44.660.B Eletta automatic coffee maker.&nbsp; A built in special hot steam/water jet automatically prepares a thick milk froth for cappuccino and tea. Drip coffee lovers can also press their own coffee.</p><h3>Magic Milk Menu button</h3><p><br>A special function is the Milk Menu button, which gives you a choice of milk-based beverages. In addition to the classic cappuccino, latte macchiato, or Latte, you can prepare rare drinks such as Espresso macchiato and a flat white. For a quick and easy treat, you can prepare hot cocoa or a cup of frothed milk, and the size of the beverage can be adjusted based on the cup.&nbsp;&nbsp;</p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>GENIUS SP-M120 black</h2><p> Sleek and compact stereo speakers in combination of black and metallic surface. Speakers provide basic computer sound system with an output of 2 W RMS. On the front is virtually placed in a large volume control, but not forgotten even the popular headphone jack. <br><strong> Specifications: <br> Performance: <br></strong> 2 x 1 W RMS <br><strong> Frequency Range: </strong> 100 Hz - 20KHz <br><strong> Signal/noise ratio: </strong> 75 db <br><strong> Dimensions: </strong> 50 x 90 mm </p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>GIGABYTE GK-KM7580 Black</h2>Quality set keyboard and optical mouse from Gigabyte. Both components are color-matched to the sleek glossy black color. The keyboard has 15 multimedia keys for quick access to the Internet, email and other applications. The multimedia keys also used for various tasks (volume control, ...). Optical mouse has a sensor with a resolution of 500 to 1000 DPI resolution can be switched. Mouse fits both the left and the right hand. Wireless communication provides a miniature USB receiver for keyboard and mouse. This set will contrast nicely on any desk. <br><br><strong> Specifications: </strong> <br><br><strong> Multimedia keys: </strong><br> 15 hotkeys <br><br><strong> Interface: </strong><br> USB receiver <br><br><strong> Communication: </strong><br> wireless, 2.4 GHz band <br><br><strong> Power: </strong><br> Keyboard: 2x AAA <br> Mouse: 2x AAA"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Genius SP-HF150 Black</h2>Compact Speakers Genius SP-HF150 are the perfect accessory for portable computers. It is powered only by the USB port. Yet they can generate high power 4 W RMS. The sound of the smaller 2.5 \"drives is airy, yet does not lack sufficient bass fundament. All of the elegant veneer finish imitating a hidden volume control. <br><strong><br> Specifications: </strong><br><br><strong> Sound characteristics: </strong><br> Power: 2 x 2 W RMS <br> Drivers: 2.5 \"(širokpásmové) <br> Frequency range: 200 to 20 000 Hz <br> Signal-to-Noise Ratio: 70 db <br><br><strong> Connectors: </strong><br> 3.5 mm audio <br> USB for power"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Genius SlimStar i222 CZ+SK Black</h2>GENIUS LuxeMate I222 is a stylish black keyboard, which at first glance invites you to use your Apple design. It will decorate your desk at home or in the office. In addition to the standard layout will delight and a large variety of function keys that enhance control of the internet, email and also a multimedia player. Low profile you use for long periods still feel comfortable. The computer keyboard GENIUS LuxeMate I222 connects via USB interface.<br><br><strong>Specifications:<br><br>Type: </strong>conduction<br><strong>Layout: </strong>Czech<br><strong>Interface: </strong><br>USB<br><strong>Design:</strong><br>Apple design"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>JURA IMPRESSA Z9 One Touch TFT Pianoblack</h2><p> Luxury automatic coffee machine Jura Impressa Z9 One Touch packed with Swiss precision and elegance, which sets new standards. This machine brings you jeich on several levels, such as coffee quality, easy to use and attractive design. The purpose is always the most advanced technology to achieve real, authentic results. The powerful device has intuitive controls and except large 3.5 \"TFT color display. Together with rotary dial allows you to choose between 11 specialties and goes to prepare any coffee you can think of. With the coffee a la carte, allowing you to quickly change settings according to your needs, your options are almost limitless. </p><p> For an authentic experience and to ensure optimal conditions for coffee are two Thermoblocks. The first coffee and hot water, the second is intended to couple. With every cup of coffee is also possible to set the correct brewing temperature, amount of water and grind. Mill technology + Aroma is quiet and up to twice faster than previously used. Grains of coffee while grinding so much heat and so there is no negative influence of taste of coffee. </p><p> Foam crown in drinks Latte macchiato, cappuccino and other specialty are the world extremely popular. Automatic coffee machine in the model IMPRESSA Z9 One Touch is a distinctive design with a combination of pure luxury and sophistication. But technology also has a soft foam that each of trendy coffee specialties will adjust fluffy crown. S cappuccino outlets, which can be adjusted up to 153 mm, there is no problem to use a glass or a latte macchiato. Formed with Swiss precision and elegance with which you prepare the perfect espresso, cappuccino or caffe latte. </p><p> You will enjoy a very low power consumption. If the espresso is separated from the mains power switch, patented innovation JURY Zero Energy Switch (zero energy consumption) will remove any energy at all. Before turning off the espresso is automatically purged and cleansed, which provides him with long life. The unique geometry with finer teeth grinding and new technology supports the lower noise machine when grinding coffee. </p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Logitech S-120 Speaker System</h2> Modern stereo speakers in a stylish black design, with an output of 2.3 W, suitable only for desktops and laptops, but also for CD or MP3 players, and other devices. They are connected via standard stereo jack 3,5 mm. The speakers have a frequency response of 50 Hz to 20 kHz. Easily accessible controls are located on the side of the right speaker with headphone outlet. <br><br><b> Specifications: </b><br><strong><br> Performance: <br></strong> 2.3 W (2 x 1.15 W RMS) <br><br><strong> Frequency response: <br></strong> 50 Hz to 20 kHz <br>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Nikon EH-22L</h2>High quality, elegant, soft, and yet reliably protecting brand case for your Nikon digital camera CANON EOS 650D or 700D. Provides protection while traveling from dust, scratches and other negative influences. You also have the camera ready at hand. It fits into the unit with lens 18-55 mm."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<h2>Steam iron Concept ZN8009 wattage 2200 Watt security system AUTO - SHUT OFF lets much easier and more convenient ironing. </h2> Its other advantage is easy operation and many other practical functions and features, such as 3 m long supply cable through which you will not have to move ironing. Specifications: <ul> <li> Stainless steel soleplate </li><li> Even steam dosage: 20 g / min </li><li> Auto-off function AUTO SHUT-OFF Audible : turn off after 30 seconds in horizontal position and after 8 minutes in the vertical position irons </li><li> The water tank: 300 ml </li><li> Airbrush </li><li> The anti-drip ANTI-DRIP </li><li> Self-cleaning function Self Clean </li><li> The descaling function ANTI-CALC </li><li> Vertical steam </li><li> Notification light </li><li> Thermostat </li><li> 3 m power cable (with swivel 360 °) </li><li> Color: blue + silver </li><li> Power consumption: 2200 W </li><li> Voltage: 230 V </li> </ul> <br/>Accessories: container to refill their water"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<p> A perfectly clean glass ceramic cooktop without leaving stains and does not endanger the environment. </p><br /> <ul> <li> <strong> remove </strong> leftover food, grease, nicotine coating and many other impurities </li><li> <strong> does not harm </strong> rubber and plastics </li><li> <strong> does not </strong> AOX - Adsorbable organic halogens </li><li> biologically <strong> degradable </strong> by OECD </li></ul><br />"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<p> Enjoy quick cooking with special cooking HI-LIGHT zones which warms almost immediately. </p> Reasons to opt just for built-in ceramic plate Concept SDV-3360:<br /> <ol> <li> The built-in ceramic hob SDV-3360 you will be astonished <strong> handy touch controls </strong>. </li><li> Special radiators cooking zones <strong> HI-LIGHT </strong> are able to warm up to a maximum of a few seconds. </li><li> <strong> The residual heat indicator H </strong> - will protect you against nasty burns. Indicates residual temperature of the cooking zone even after power off. </li><li> If you want to directly select the time that you want to cook, be sure to take the opportunity of the <strong> off-delay </strong>. </li></ol><br /> <h2> Specifications: </h2><br /> <ul> <li> Height: 50mm </li><li> Width: 590 mm </li><li> Depth: 520 mm </li><li> Glass ceramics </li><li> Accessories cleaning scraper </li><li> Touch control </li><li> The residual heat indicator - H </li><li> Without frame, orthogonal edges Grounded </li><li> 4 cooking zones </li><li> Auto-off function - EXTRA SECURE </li><li> The off-delay </li><li> Beep </li><li> Control Panel front center </li><li> Child lock </li><li> The ON state </li></ul><br /> <h2> Details: </h2><br /> <ul> <li> Dimensions for installation (HxWxD): 46 x 560 x 490 mm </li><li> Main switch </li><li> <strong> Left Front plate: </strong> Circular HI-LIGHT </li><li> The diameter of the front left plates: 200 mm </li><li> Input left front plate: 1800 W </li><li> <strong> Rear left hotplate: </strong> Circular HI-LIGHT </li><li> The diameter of the rear left of the plate 165 mm </li><li> Input left rear plate: 1200 W </li><li> <strong> The right rear plate: </strong> Circular HI-LIGHT </li><li> The diameter of the rear right plate: 200mm </li><li> Input right rear plates : 1800 W </li><li> <strong> The front right plate: </strong> Circular HI-lihgt </li><li> The diameter of the front right plate 165 mm </li><li> Input right front plate: 1200 W </li><li> Max.příkon-el .: 5500-6600 W </li><li> Weight: 9 kg </li><li> Voltage: 220-240 / 400 V 2N ~ 50/60 Hz </li> </ul>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<p> Hand printing adhesive labels Brother especially suitable for easy marking in warehouses, offices and wherever it is required records or quickly usable labels. The printer boasts a very easy to use, ensuring a perfect look label width from 3.5 mm to 18 mm. You can create labels, barcodes, labels for folders, address and shipping labels, or labels on CD and DVD media. Everything can be created by using the keyboard directly to the printer manual. <br><br> The printer is in addition to ease of use and versatility also very fast. It can print up to 2 cm plate for one second. Very please direct thermal printing technology, which reduces the cost of toner and ink. The printer can be powered by AC adapter, rechargeable battery or alkaline batteries 6 x AA. <br><br><strong> Additional information: </strong><br><br><strong> Print technology: </strong><br> Thermal </p><p><strong> Width TZ tapes: </strong> 3.5/6/9/12/18 (mm) <br><strong> Display: </strong><br> 16 characters x 2 lines <br><strong> Print speed: </strong><br> 20 mm/s <br><strong> Odsřih: </strong><br> handmade <br><strong> Font style: </strong><br> 14 <br><br><strong> Symbols: </strong><br> 617<br><br><strong> Characters in mind: </strong><br> 2800 <br><br><strong> Other features: </strong><br> vertical printing, barcode printing <br><br><strong> Possible sources of supply: </strong><br> AC adapter AD-E001 - (not included) <br> rechargeable battery BA-E001 - (not included) <br> Alkaline Batteries 6 x AA - (not included) <br><strong> Package Contents: </strong><br> Printer PT-H300 <br> starting tape TZe-241 (18 mm black on white, length 4 m) <br> documentation </p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<p> It is safe for you to your loved ones as important as us? In that case, you will appreciate with hob SDV-3460 feature residual heat indicators - H that you and your loved ones will protect against nasty burns. The residual heat indicator signals a residual temperature of the cooking zone even after power off. </p><br /> <h2> Reasons to opt just for built-in ceramic plate Concept SDV-3460: </h2><br /> <ol> <li> The built-in ceramic hob SDV-3460 you will be astonished <strong> handy touch controls </strong>. </li><li> Special radiators cooking zones <strong> HI-LIGHT </strong> are able to warm up to a maximum of a few seconds. </li><li> <strong> The residual heat indicator H </strong> - protects you against nasty burns. Indicates residual temperature of the cooking zone even after power off. </li><li> If you want to directly select the time that you want to cook, be sure to take the opportunity of the <strong> off-delay </strong>. </li></ol><br /> <h2> Specifications: </h2><br /> <ul> <li> Height: 60 mm </li> <li> Width: 590 mm </li><li> Depth: 520 mm </li><li> Glass ceramics </li><li> Accessories cleaning scraper </li><li> Touch control </li><li> The residual heat indicator - H </li><li> Without frame, angled edges Grounded </li><li> 4 cooking zones </li><li> Auto-off function - EXTRA SECURE </li><li> The off-delay </li><li> Beep </li><li> Control Panel front center </li><li> Child lock </li><li> The ON state </li></ul><br /> <h2> Details: </h2><br /> <ul> <li> Dimensions for installation (HxWxD): 50 x 560 x 490 mm </li><li> Main switch </li><li> <strong> Left Front plate: </strong> </li><li> The diameter of the front left plates: 165x265 mm </li><li> Input left front plate: 1100/2000 W </li><li> <strong> Rear Left plate: </strong> Circular HI-LIGHT </li><li> The diameter of the rear left of the plate 165 mm </li><li> Input left rear plate: 1200 W </li><li> <strong> The right rear plate: </strong> Circular HI-LIGHT </li><li> The diameter of the rear right plate: 200mm </li><li> wattage right rear plate: 1800 W </li><li> <strong> The front right plate: </strong> Circular HI-lihgt </li><li> The diameter of the front right plate: 165 mm </li><li> Input right front plate: 1200 W </li><li> Max.příkon-el .: 5700-6800 W </li><li> Weight: 10 kg </li><li> Voltage: 220-240 / 400 V 2N ~ 50/60 Hz </li> </ul>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<p> The minimum space requirements excels sub-mounting range hood OPP-2060th Suitable for very small kitchens. Metal buttons provide ease of use and precise adjustment of the corresponding stage performance. </p> <br /> <br /> <h2> Reasons to choose just the sub-mounting range hood Concept OPP-2060: </h2> <br /> <br /> <ol> <li> Performance is the most important parameter hoods and should be at least equal to ten times the volume of the room. The sub-mounting range hood brand Concept OPP-2060 will surprise performance <strong> 186 m3 per hour </strong>. </li><li> Very practical is the ability to select <strong> 4 Ways exhaust </strong>. </li></ol> Model OPP-2060 is equipped with a practical <strong> metal grease filter </strong>, its maintenance is very easy and unlimited lifespan. If you can not pay out of steam, you can choose instead of exhaust classic <strong> recirculation system </strong> using a carbon filter, which can be bought."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<p><strong>CD/DVD/Blu-ray/HD-DVD</strong>is an affordable program for burning CD/DVD/Blu-ray/HD-DVD media. Intuitive operation with its easy to handle even a novice in this field. Another big advantage is the use of technology burning \"on the fly\", which is spared not only your time but also the capacity of the disk, because the process does not create any storage (temporary) files on your hard disk.<br><br>Worth mentioning is also the fact that<strong> for its operation baking does not use any components of Windows</strong> or other manufacturers. Its functionality is not needed any external libraries or DLL. This makes the software provides high stability, even if your system is corrupted Windows. <strong>This gives you the ability to backup before reinstalling Broken System</strong>. The program is completely in the Czech language.</p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<p>Hewlett-Packard was founded in the difficult times of the Great Depression. The founders were a pair of friends whose name the company still proudly bears. They started their business in an unobtrusive garage near the city of Palo Alto. It is now a national monument. HP’s success lay not in copying existing products, but in the ability and courage to come up with something new.</p><p>The first commercial triumph was an oscillator that surpassed all competition in quality, yet sold at a quarter of the price. In 1968, HP released their first desktop computer - a desktop calculator. The company currently manufactures products primarily related to computer technology - computers and laptops, printers, scanners, digital cameras, servers, and last but not least, calculators.</p><p>Unless otherwise indicated in the product description, packaging does not contain a USB interface cable.</p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<p>Meet the latest generation of LED TVs Philips, which include the thin<strong>Smart TV running Android.</strong> Gets you a fine painting, innovative technologies, including image processing Ambilight and honest materials used in production. It features cutting-edge design structures with an eye for detail that fits into modern interiors. Like basis was inclined central pedestal that represents the geometric pun. On TV it will always look nice even when switched off. </p><p> <strong>The main advantages:</strong> </p><ul><li> Ambilight backlighting - projecting a glow on the wall </li><li> Sharp and smooth image </li><li> Android operating system with applications </li><li> Internet connection </li><li> Remote control with keyboard </li></ul><div data-act=\"block\" contenteditable=\"false\"><div data-act=\"edit\" style=\"position: relative;\" contenteditable=\"false\"><h3> Superior picture </h3><p> <strong>Ambilight backlighting will forever change your perception of television.</strong> This is a unique technology that expands the display area outside the boundaries of the panel itself. 2 Sided glow lit from two sides of the screen to the surrounding walls and creates a breathtaking effect. Natural Motion technology ensures smooth and crisp moving images without blur by increasing the number of frames per second to double. It's handy for example when movie action scenes or sports broadcasts. </p><p> <strong>Micro Dimming Pro conveys a realistic visual experience day and night.</strong> It uses a light sensor and a special software to optimize the contrast of the screen on the basis of light conditions in the environment. The image is analyzed 6400 in different zones, thereby providing authentic and undisturbed experience. Sharp moving images with breathtaking contrast, detail and depth ensure Pixel Precise HD. </p></div></div><div data-act=\"block\" contenteditable=\"false\"><div data-act=\"edit\" style=\"position: relative;\" contenteditable=\"false\"><h3> Android - richer television viewing experience </h3><p> Built-in WiFi module, and an Ethernet port expands the possibilities of television. <strong>Are you tired of watching okoukaných series?</strong> Then drop into online content. Waiting for you Archives TV stations, social networks, YouTube and other corners of the Internet via a web browser. Smart TV is based on Android OS 5.0 (Lollipop), has pre-installed applications and more can be found at Google Play. Use remote control with keyboard for easy typing text or even voice control. Advantage based on Android is also always up to date firmware. And all of you will be taken without waiting for a nimble run television is not only the old operating system, but also 2jádrový processor. </p></div></div><h3> Saving operation </h3><p> Manufacturer did not forget to decent connective equipment. It includes a quartet of HDMI connectors, one Scart and a trio of USB connectors for recording or playback of content by connecting USB disks. There is also support for HbbTV function or even suspend broadcasts EPG 8 days. Tuners are represented DVB-T / T2 / C and television unequivocal advantage of the economic operation. <strong>The TV comes to energy class A +,</strong> and for a very decent cuts only 45 kWh. </p><p><strong>Additional information:</strong> </p><p> <strong>Picture Enhancement:</strong> <br> Natural Motion <br> 500Hz Perfect Motion Rate <br> Pixel Precise HD <br> Micro Dimming Pro </p><p> <strong>Smart TV:</strong> <br> User interaction - multiroom Client and Server, SimplyShare, certified Wi-Fi Certified Miracast <br> Interactive television - HbbTV <br> Program - Suspension of television broadcasting, USB recording <br> Applications SmartTV - Online video store, open an Internet browser, Social TV service, Spotify, TV on Demand, YouTube <br> Easy Installation - Automatic detection equipment Philips Connection Wizard equipment, Network Setup Wizard, the Setup Wizard <br> Easy to use - Universal Smart Menu button, on-screen User Guide <br> Firmware upgradeable - Guide cars. update, Firmware upgradeable via USB, Firmware Update online <br> Screen Format Adjustments - Basic - Fill Screen, Fit to Screen, Advanced - Pan, Zoom, Stretch <br> Philips TV Remote - Applications Channels, Control, NowOnTV, TV guide, Video on demand <br> Remote control - Keyboard </p><p> <strong>Ambilight:</strong> <br> Versions of Ambilight - 2 pages <br> Ambilight - The adaptation of the color of walls, Lounge Mode, Game Mode, Ambilight + hue </p><p> <strong>Multimedia applications:</strong> <br> Video playback formats - Containers: AVI, MKV, H264 / MPEG-4 AVC, MPEG-1, MPEG-2, MPEG-4, WMV9 / VC1, HEVC <br> Format Support subtitles - .SMI, .SRT, .ssa, .SUB, .TXT, .ass <br> Play music formats - AAC, MP3, WAV, WMA (v2 to v9.2), PRO-WMA (v9 and v10) <br> Picture Playback Formats - JPEG, BMP, GIF, JPS, PNG, PNS, BMS, MIT </p><p> <strong style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">Connectivity:</strong><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">4 x HDMI</span> <span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">1 x Scart (RGB / CVBS)</span> <span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">3 x USB</span><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">Wireless Dual Band Wi-Fi Direct, Integrated Wi-Fi 11n 2 × 2</span><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">Other connections: Antenna IEC75, Common Interface Plus (CI +), Ethernet-LAN ??RJ-45, Digital audio output (optical), Audio L / R, Audio Input (DVI), Headphone out, Service connector, the connector Satellite</span><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">HDMI features - Audio Return Channel</span><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">EasyLink (HDMI-CEC) - Pass the remote control signal, System audio control, System standby, One touch play</span> </p><p> <strong>Supplied</strong> <br> Remote control <br> 2 x AAA Batteries <br> Table top stand <br> Power cable <br> Quick start guide use <br> Brochure Legal and safety information </p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<p>This product is not an independently functional unit and may require professional installation.</p>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "<ul><li> Type nozzles: Universal </li><li> Diameter: 32 mm </li><li> Turbobrush Big </li></ul>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "A"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "A and micro B"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "A book is a set of written, printed, illustrated, or blank sheets, made of ink, paper, parchment, or other materials, fastened together to hinge at one side. A single sheet within a book is a leaf, and each side of a leaf is a page. A set of text-filled or illustrated pages produced in electronic format is known as an electronic book, or e-book."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "A cable HDMI - HDMI AM / M 2 m gold-plated connector High Speed HDMI Cable with Ethernet 1.4 support 1080p FULL HD"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "A camera is an optical instrument for recording or capturing images, which may be stored locally, transmitted to another location, or both."
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "A compact city store for quick parcel pickup. Please ring the bell if the door is closed during opening hours."
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "A garden tool is any one of many tools made for gardens and gardening and overlaps with the range of tools made for agriculture and horticulture. Garden tools can also be hand tools and power tools."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "A good partnership starts with reliable data, clear commercial terms, and responsible customer support. Potential partners can contact our demo purchasing team."
 msgstr "A good partnership starts with reliable data, clear commercial terms, and responsible customer support. Potential partners can contact our demo purchasing team."
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "A great product for a very reasonable price."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "A home is made of small everyday moments: a favourite song, a shared film, a photograph worth keeping. At Demo shop, we bring together electronics and accessories that help you enjoy them. Our team makes choosing easier with clear product information and friendly advice."
 msgstr "A home is made of small everyday moments: a favourite song, a shared film, a photograph worth keeping. At Demo shop, we bring together electronics and accessories that help you enjoy them. Our team makes choosing easier with clear product information and friendly advice."
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "A personal computer (PC) is a general-purpose computer whose size, capabilities, and original sale price make it useful for individuals, and is intended to be operated directly by an end-user with no intervening computer time-sharing models that allowed larger, more expensive minicomputer and mainframe systems to be used by many people, usually at the same time."
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "A practical guide to screen size, picture quality, connectivity, and the features worth considering before buying a new television."
 msgstr "A practical guide to screen size, picture quality, connectivity, and the features worth considering before buying a new television."
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "A printer is a peripheral which makes a persistent human readable representation of graphics or text on paper or similar physical media."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "A real policy must identify the controller, purposes, legal bases, retention periods, recipients, security measures, and all rights available to customers."
 msgstr "A real policy must identify the controller, purposes, legal bases, retention periods, recipients, security measures, and all rights available to customers."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "A simple checklist before purchase"
 msgstr "A simple checklist before purchase"
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "A smaller pickup point for prepaid orders and quick returns. Please use the side entrance after 4 PM."
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "A telephone is a telecommunications device that permits two or more users to conduct a conversation when they are too far apart to be heard directly. A telephone converts sound, typically and most efficiently the human voice, into electronic signals suitable for transmission via cables or other transmission media over long distances, and replays such signals simultaneously in audible form to its user."
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "A toy is an item that can be used for play. Toys are generally played with by children and pets. Playing with toys is an enjoyable means of training young children for life in society. Different materials are used to make toys enjoyable to all ages."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "A3"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "A4"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "A4tech X710BK Playing computer mouse has five buttons and scroll button for easier browsing documents or Internet pages."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "A4tech mouse X-710BK, OSCAR Game, 2000DPI, black,"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "About Demo shop"
 msgstr "About Demo shop"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "About us"
 msgstr ""
 
+#: src/DataFixtures/Demo/CustomerUserRoleGroupDataFixture.php
 msgid "Accountant"
 msgstr ""
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Action"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Active"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Active speakers have a built-in amplifier. Passive speakers need an external amplifier."
 msgstr "Active speakers have a built-in amplifier. Passive speakers need an external amplifier."
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Active/Passive"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Adaptive Sync Technology"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Advice for comparing headphones, speakers, and home audio equipment."
 msgstr "Advice for comparing headphones, speakers, and home audio equipment."
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "All kind of electronic devices."
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/ImageDataFixtureNameFactory.php
 msgid "Alternative view of %productName%"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Annual energy consumption"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Any video footage or interview requirements"
 msgstr "Any video footage or interview requirements"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Apple iPhone 5S 64GB, gold"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Aquila Aquagym non-carbonated spring water"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Aquila Aquagym non-carbonated spring water, description."
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Audio and headphones"
 msgstr "Audio and headphones"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Audio and headphones | Demo shop"
 msgstr "Audio and headphones | Demo shop"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Automatic coffee machines"
 msgstr "Automatic coffee machines"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Available delivery and payment methods depend on the destination, order size, stock location, and selected products."
 msgstr "Available delivery and payment methods depend on the destination, order size, stock location, and selected products."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "BROTHER PT-H300"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "Bank transfer"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Before confirming financing, compare the total cost, repayment period, interest, fees, and eligibility conditions shown during checkout."
 msgstr "Before confirming financing, compare the total cost, repayment period, interest, fees, and eligibility conditions shown during checkout."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Begin with the room, the people who use it, and the atmosphere you want to create. A good solution should feel natural rather than forced."
 msgstr "Begin with the room, the people who use it, and the atmosphere you want to create. A good solution should feel natural rather than forced."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Better sleep"
 msgstr "Better sleep"
 
+#: src/DataFixtures/Demo/PriceListDataFixture.php
 msgid "Blue wednesday"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Bluetooth"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Board games"
 msgstr "Board games"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Book 55 best programs for burning CDs and DVDs"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Book Computer for Dummies Digital Photography II"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Book of procedures for dealing with traffic accidents"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Book of traditional Czech fairy tales"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Book scoring system and traffic regulations"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Books"
 msgstr ""
 
+#: src/DataFixtures/Demo/NavigationItemDataFixture.php
 msgid "Bookworm"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Brands"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Bring your story to life with photographs of electronics in everyday settings. For publication-ready files and image credits, contact our press team and let us know which pictures you would like to use."
 msgstr "Bring your story to life with photographs of electronics in everyday settings. For publication-ready files and image credits, contact our press team and let us know which pictures you would like to use."
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Browse all products in our demo shop that were made in Germany."
 msgstr ""
 
+#: src/DataFixtures/Demo/SliderItemDataFixture.php
 msgid "Build scalable B2C and B2B stores on an open commerce platform designed for complex projects."
 msgstr "Build scalable B2C and B2B stores on an open commerce platform designed for complex projects."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Build the idea around your space"
 msgstr "Build the idea around your space"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Building sets"
 msgstr "Building sets"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Bundle promotion – buy three and get one Samsung Smart TV for free."
 msgstr ""
 
+#: src/DataFixtures/Demo/SettingValueDataFixture.php
 msgid "By entering an email below, you can download your personal and other information (for example, order history) from our online store. An email with a link will be sent to you after entering your email address, to verify your identity. Clicking on the link will take you to a page where you’ll be able to download these informations in readable format - it will be the data registered to given email address on this online store domain."
 msgstr ""
 
+#: src/DataFixtures/Demo/SettingValueDataFixture.php
 msgid "By entering an email below, you can view your personal information that we register in our online store. An email with a link will be sent to you after entering your email address, to verify your identity. Clicking on the link will take you to a page listing all the personal details we have connected to your email address."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "CD-R VERBATIM 210MB"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "CRT"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Camera"
 msgstr "Camera"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Camera accessories"
 msgstr "Camera accessories"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Camera lenses"
 msgstr "Camera lenses"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Camera type"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Cameras & Photo"
 msgstr ""
 
+#: src/DataFixtures/Demo/OrderStatusDataFixture.php
 msgid "Canceled"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon EH-22L camera case"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon EH-22L. High quality, elegant, soft, and yet reliably protecting brand case for your Canon digital camera CANON EOS 650D or 700D."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon EH-22M"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon EOS 700D"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon EOS 700D + EF-S 18-55 mm + 75-300 mm DC III DC III Quality digital camera with CMOS sensor with a resolution of 18 megapixels"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon EOS 700D + EF-S 18-55 mm + 75-300 mm DC III DC III Quality digital camera with CMOS sensor with a resolution of 18 megapixels, which is to take the top photo in a professional style. Innovative DIGIC 5 image processing delivers powerful in any situation. A high sensitivity range up to ISO 12800 lets you capture great images even in dim light"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon EOS 700D + EF-S 18-55 mm + 75-300 mm DC III DC III Quality digital camera with CMOS sensor with a resolution of 18 megapixels, which is to take the top photo in a professional style. Innovative DIGIC 5 image processing delivers powerful in any situation. A high sensitivity range up to ISO 12800 lets you capture great images even in dim light, even without a flash. Automatic smart scene mode analyzes the scene and automatically selects the best settings for the camera. View images, focus, or even pictures can be taken using a 3 \"touch screen TFT Clear View II with a whopping resolution of 1.04 million pixels and a vari-angle. With this camera out of you in a moment become a professional cameraman. It makes it possible to shoot stunning movies in Full HD 1080p. Hybrid AF technology enables continuous focus during movie shooting and using the built-in microphone ozvučíme your images are high quality stereo sound. Autofocus system comprising nine cross-type AF points to capture fast-moving objects without any blurring. Thanks to continuous shooting at up to 5 frames per second, you'll never miss a crucial moment for getting the best picture possible.The HDR Backlight Control mode, the camera takes three different exposures and combines them into one, in order to preserve details in shadows and areas with high brightness. In Night Scene mode, the camera takes the hand of multiple images at high shutter speeds and combining them together and thus prevents blurring. Captured images and videos simply adding it to an SD Memory Card, SDHC and SDXC, thanks to the integrated connector is miniHDMI you can conveniently viewed on your LCD or plasma TV. The camera can buy a wide range of lenses, flashes and accessories that are compatible with the EOS system."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon EOS 700E"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon MG3550"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon MG3650"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon PIXMA MG2450"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon PIXMA MG2650"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon PIXMA iP7250"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Canon PIXMA iP7350"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Cap with air conditioning, convenient for hot days."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Cap with solar-powered fan, white"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Capacity"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Capsule coffee machines"
 msgstr "Capsule coffee machines"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Care and maintenance"
 msgstr "Care and maintenance"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Care and maintenance | Demo shop"
 msgstr "Care and maintenance | Demo shop"
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Cart"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "Cash"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "Cash on delivery"
 msgstr ""
 
+#: src/DataFixtures/Demo/NavigationItemDataFixture.php
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Catalog"
 msgstr ""
 
+#: src/DataFixtures/Demo/CustomerUserRoleGroupDataFixture.php
 msgid "Catalog user"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "Channel tuning was confusing and took much longer than expected."
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Check the details that affect daily use"
 msgstr "Check the details that affect daily use"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Check the store detail before visiting for its current address, opening hours, available services, and holiday schedule."
 msgstr "Check the store detail before visiting for its current address, opening hours, available services, and holiday schedule."
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Children's books"
 msgstr "Children's books"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Choose a solution that will last"
 msgstr "Choose a solution that will last"
 
+#: src/DataFixtures/Demo/ClosedDayDataFixture.php
 msgid "Christmas Day"
 msgstr ""
 
+#: src/DataFixtures/Demo/ClosedDayDataFixture.php
 msgid "Christmas Eve"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Circumaural"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Cleaner 3in1 stainless steel appliances (4039286078461)"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Cleaning and upkeep"
 msgstr "Cleaning and upkeep"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Cleaning and upkeep | Demo shop"
 msgstr "Cleaning and upkeep | Demo shop"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Clear advice and practical tips for %articleTitle%."
 msgstr "Clear advice and practical tips for %articleTitle%."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Coarse grater blade RM-3240/3250"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Coffee & tea"
 msgstr "Coffee & tea"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Coffee Machines"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Coffee grinders"
 msgstr "Coffee grinders"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Coffee machine"
 msgstr "Coffee machine"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Coffeemakers or coffee machines are cooking appliances used to brew coffee. While there are many different types of coffeemakers using a number of different brewing principles, in the most common devices, coffee grounds are placed in a paper or metal filter inside a funnel, which is set over a glass or ceramic coffee pot, a cooking pot in the kettle family. Cold water is poured into a separate chamber, which is than heated up to the boiling point, and directed into the funnel."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Collection of classical Czech fairy tales."
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Color"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Color printing"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Compact Design, Big Value"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Compact Speakers Genius SP-HF150 are the perfect accessory for portable computers."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "Compact, easy to set up and ideal for a smaller room."
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Compare dimensions, controls, connectivity, energy consumption, and warranty conditions before making the final choice."
 msgstr "Compare dimensions, controls, connectivity, energy consumption, and warranty conditions before making the final choice."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Complaint"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Computer accessories"
 msgstr "Computer accessories"
 
+#: src/DataFixtures/Demo/ParameterGroupDataFixture.php
 msgid "Connection method"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Connectivity at Your Fingertips"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Connectors"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Consent must be voluntary, specific, informed, and easy to withdraw. Refusing optional consent must not prevent completion of an ordinary purchase."
 msgstr "Consent must be voluntary, specific, informed, and easy to withdraw. Refusing optional consent must not prevent completion of an ordinary purchase."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Consider how the product or idea will fit into your daily routine, available space, and household budget. Clear priorities make every following decision easier."
 msgstr "Consider how the product or idea will fit into your daily routine, available space, and household budget. Clear priorities make every following decision easier."
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Construction"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 msgstr "Consumers may return eligible online purchases within the period shown in the applicable terms and conditions."
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Contact us"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Cookie consent"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Cooperation"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Coupon valued to 100 Czech crowns."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Coupon valued to 100 Czech crowns. You can cash it at any exchange office"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Cover"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "Credit card"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Crevice nozzle VP-4290"
 msgstr ""
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "Custom engraving"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Customer - change password"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Customer - complaint detail"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Customer - complaints"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Customer - edit profile"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Customer - new complaint"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Customer - order detail"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Customer - orders"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Customer - users"
 msgstr ""
 
+#: src/Migrations/Version20201010164758.php
 msgid "Customer activation"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Customer care every workday"
 msgstr "Customer care every workday"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Customer care will explain the next steps, including delivery to a service centre, assessment, repair, replacement, or another available resolution."
 msgstr "Customer care will explain the next steps, including delivery to a service centre, assessment, repair, replacement, or another available resolution."
 
+#: src/DataFixtures/Demo/CustomerUserRoleGroupDataFixture.php
 msgid "Customer manager"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Customer reviews help shoppers make informed decisions and share their experience with purchased products."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Cyklocomputer – cyklonavigation with preset maps, color display 3\", training programmes, WiFi"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Czech"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Czech Heritage Certified"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "Czech post"
 msgstr ""
 
+#: src/DataFixtures/Demo/CountryDataFixture.php
 msgid "Czech republic"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "Czech state post service."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "D-Link"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "DVB-T"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "DVB-T Receiver HD - MPEG4, MPEG2, USB recording, timeshift"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "DVB-T Receiver HD - MPEG4, MPEG2, USB recording, timeshift, EPG, HDMI 1.3, USB, SCART, coaxial output, power antenna 5V/50mA"
 msgstr ""
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "Damage insurance for 2 years"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "DeLonghi ECAM 44.660 B Eletta Plus"
 msgstr ""
 
+#: src/Migrations/Version20201010164758.php
 msgid "Dear customer,<br/> <br/> you can finish registration and set new password via this <a href=\"{activation_url}\" tabindex=\"0\">link</a>.<br/> <br/> Best regards"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Deep baking sheet ETV-2560/2860/2960 / 3160bc"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Default variant - prefix"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Default variant - suffix"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Defender 2.0 SPK-480"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Defender SPK-480, easy to fit into any bag or backpack"
 msgstr ""
 
+#: src/DataFixtures/Demo/AdvertDataFixture.php
 msgid "Demo advert"
 msgstr ""
 
+#: src/DataFixtures/Demo/AdvertDataFixture.php
 msgid "Demo category advert"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Demo shop is a sample electronics retailer built to demonstrate a complete modern shopping experience."
 msgstr "Demo shop is a sample electronics retailer built to demonstrate a complete modern shopping experience."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Demo shop presentation"
 msgstr "Demo shop presentation"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Demo stores provide personal collection, product advice, and selected customer-care services."
 msgstr "Demo stores provide personal collection, product advice, and selected customer-care services."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Department stores services"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Desktop computers"
 msgstr "Desktop computers"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Determination"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/ImageDataFixtureNameFactory.php
 msgid "Developer working with Shopsys Platform documentation"
 msgstr "Developer working with Shopsys Platform documentation"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Camera - Waterproof, shockproof, freezeproof, 16.1 Mpx CCD"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Camera - Waterproof, shockproof, freezeproof, 16.1 Mpx CCD, 4x zoom (29-108 mm), 2.7\" LCD display, Li-Ion, HD video, SD/SDHC/SDXC, time lapse recording, stabilizer"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Camera CMOS 16 megapixel, 24x zoom, 3.0 \"LCD, Li-Ion, FullHD video, histogram, HDR"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Camera CMOS 16 megapixel, 24x zoom, 3.0 \"LCD, Li-Ion, FullHD video, histogram, HDR, optical stabilizer, SD/SDHC/SDXC, face detection, USB"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Camera CMOS Exmor R1 20.2 megapixel, 3.6x zoom"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Camera CMOS Exmor R1 20.2 megapixel, 3.6x zoom (28-100 mm F1.8), Full HD video (1920 x 1080) 50p, 3 \"LCD, Li-Ion, MS DUO + \\u200b\\u200bSD/SDHC/SDXC, Face Detection, Intelligent stabilizer"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Camera Nikon VH-520 16 megapixel, 24x zoom, 3.0 \"LCD, Li-Ion, FullHD video"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Camera Nikon VH-520 16 megapixel, 24x zoom, 3.0 \"LCD, Li-Ion, FullHD video, histogram, HDR, optical stabilizer, SD/SDHC/SDXC, face detection, USB"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Voice Reco.rder Olympus VN-733PC is profiled primarily intuitive operation and long battery lif."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Digital Voice Reco.rder Olympus VN-733PC is profiled primarily intuitive operation and long battery life . Its user offers 4 gigabytes internal memory and a new slot for microSD cards. O capacity certainly will not be a shortage in power saving mode, LP handle record up to 1600 hours of recording"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Digital cameras"
 msgstr "Digital cameras"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Dimensions"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Dina is preparing a comfortable home office and compares a monitor, headphones, and practical accessories before ordering."
 msgstr "Dina is preparing a comfortable home office and compares a monitor, headphones, and practical accessories before ordering."
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "Discontinued product"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Discover new products, useful features, and updates from the world of electronics."
 msgstr "Discover new products, useful features, and updates from the world of electronics."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Discover the secret of people with us."
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Display"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Display size"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Display type"
 msgstr ""
 
+#: src/DataFixtures/Demo/OrderStatusDataFixture.php
 msgid "Done"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Downloadable Demo shop press image"
 msgstr "Downloadable Demo shop press image"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Downloadable images"
 msgstr "Downloadable images"
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "Drone delivery"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "DéLonghi ECAM 44.660.B. Start the morning with your favorite drink with the DeLonghi ECAM 44.660.B Eletta automatic coffee maker"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/ImageDataFixtureNameFactory.php
 msgid "E-commerce order preparation in a modern warehouse"
 msgstr "E-commerce order preparation in a modern warehouse"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Ear Coupling"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Easy printing, scanning and copying in one device will take much less space and you'll save money than buying individual components."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Easy printing, scanning and copying in one device will take much less space and you'll save money than buying individual components. The printing machine uses an innovative print FINE technology Which guarantee excellent print quality."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Eco-Friendly Printing"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Electronic devices"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Electronic gift voucher"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Electronic gift voucher %value% %currency%"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Electronic stuff"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Electronics"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Electronics and home"
 msgstr "Electronics and home"
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "Electronics from most expensive"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "Electronics in black"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "Electronics in red"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "Electronics with LED technology and size 30 inch in sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "Electronics without HDMI in sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Elegant Hardcover Edition"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Element arrangement"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Endless Shopping Possibilities"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Energy efficiency class"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Energy-Efficient Design"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Energy-efficient home"
 msgstr "Energy-efficient home"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Enjoy quick cooking with special cooking HI-LIGHT zones"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Enter"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Ergonomic Excellence"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Ergonomics"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Estimated electricity use in one year, measured in kilowatt-hours."
 msgstr "Estimated electricity use in one year, measured in kilowatt-hours."
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "Expect delivery by the end of next month"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Explore electronics"
 msgstr "Explore electronics"
 
+#: src/DataFixtures/Demo/SliderItemDataFixture.php
 msgid "Explore the documentation"
 msgstr "Explore the documentation"
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "Extended warranty for 5 years"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Extension rod plastic TM-4610"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Family entertainment"
 msgstr "Family entertainment"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Features of modern and elegantly prepared MFPs with new wireless capabilities. Function automatic two-sided printing"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Fiction"
 msgstr "Fiction"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Filter carbon OPK4290"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Filter input VP-9161 / SF-9162 / SF-8210"
 msgstr ""
 
+#: src/DataFixtures/Demo/SliderItemDataFixture.php
 msgid "Find practical guides, architecture concepts, and step-by-step instructions for building with Shopsys Platform."
 msgstr "Find practical guides, architecture concepts, and step-by-step instructions for building with Shopsys Platform."
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "First demo SEO page"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "First subsection %locale%"
 msgstr "Buying guides"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "First subsection %locale% - h1"
 msgstr "Buying guides"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Floor nozzle metal VP-9310"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Floor nozzle metal yellow VP-9141ye"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Fluorescent green laces. Visible at any condition."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Fluorescent laces, green"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Fold-up"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Follow the manufacturer instructions, disconnect devices before cleaning, use suitable accessories, and avoid moisture, heat, and blocked ventilation."
 msgstr "Follow the manufacturer instructions, disconnect devices before cleaning, use suitable accessories, and avoid moisture, heat, and blocked ventilation."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Follow the manufacturer instructions, disconnect the device when necessary, and avoid aggressive cleaners or excessive moisture."
 msgstr "Follow the manufacturer instructions, disconnect the device when necessary, and avoid aggressive cleaners or excessive moisture."
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Food"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Food is any substance consumed to provide nutritional support for the body. It is usually of plant or animal origin, and contains essential nutrients, such as fats, proteins, vitamins, or minerals. The substance is ingested by an organism and assimilated by the organism's cells to provide energy, maintain life, or stimulate growth."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "For press"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Forgotten password"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Frequently Asked Questions FAQ"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "From a cosy film night to capturing a weekend away, the right technology makes everyday moments more enjoyable. Explore our selection of televisions and accessories for your next story."
 msgstr "From a cosy film night to capturing a weekend away, the right technology makes everyday moments more enjoyable. Explore our selection of televisions and accessories for your next story."
 
+#: src/DataFixtures/Demo/DemoDataFactory/ImageDataFixtureNameFactory.php
 msgid "Front view of %productName%"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "Full HD Electronics with LED technology and USB"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterGroupDataFixture.php
 msgid "Functions"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "GENIUS LuxeMate I222 is a stylish black keyboard, which at first glance invites you to use your Apple design."
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "GHz"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "GIGABYTE KM7580 CZ"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "GPS module"
 msgstr ""
 
+#: src/DataFixtures/Demo/NavigationItemDataFixture.php
 msgid "Gadgets"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Gaming mouse"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Garden tools"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Genius NetScroll 310 silver"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Genius SP-U150X black-green"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Genius SlimStar i820"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Genius repro SP-M120 black"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Get to know Shopsys"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Gift voucher - electronic or printed"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Gift voucher for purchases in our online store. The voucher can be redeemed in the cart."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Gift voucher for purchases in our online store. The voucher can be redeemed in the cart. It applies to the entire assortment including transport and payment costs and can be used only once, in its full value."
 msgstr ""
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "Gift wrapping"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Glass cleaner and a glass-ceramic plates (4019786908123)"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "GoPay - Payment By Card"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "GoPay - Quick Bank Account Transfer"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Goods care"
 msgstr ""
 
+#: src/DataFixtures/Demo/NavigationItemDataFixture.php
 msgid "Growing"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Guides for choosing television size, picture quality, and practical features."
 msgstr "Guides for choosing television size, picture quality, and practical features."
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "HDMI"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "HEPA filter CN-9240 (VP-9241)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "HEPA filter SF-9161 / SF-8210"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "HEPA filter VP-9241"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "HEPA filter VP-9711/12"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "HP Deskjet Ink Advantage 1515 (B2L57C)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "HP Deskjet Ink Advantage 1615 (B2L57C)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "HQ speakers from well known brand."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "HTC Desire 816 White"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Hand printing adhesive labels Brother especially suitable for easy marking in warehouses, offices and wherever it is required records or quickly usable labels. The printer boasts a very easy to us"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Hand tools"
 msgstr "Hand tools"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Have you ever experienced an accident and didn't know how to react? Or are you going to? This book is just for you!"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Headphones"
 msgstr "Headphones"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Height"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Hello Kitty TV"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Hello Kitty TV, LED, 55 cm diagonal, 1920x1080 Full HD."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Hello Kitty Television"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Hello Kitty approved"
 msgstr ""
 
+#: src/DataFixtures/Demo/SliderItemDataFixture.php
 msgid "Help us build ambitious e-commerce projects. Explore open roles and grow with Shopsys."
 msgstr "Help us build ambitious e-commerce projects. Explore open roles and grow with Shopsys."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Here you can find quick answers about orders, availability, delivery, payment, returns, complaints, and customer accounts."
 msgstr "Here you can find quick answers about orders, availability, delivery, payment, returns, complaints, and customer accounts."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Hewlett-Packard was founded in the difficult times of the Great Depression."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Hewlett-Packard was founded in the difficult times of the Great Depression. The founders were a pair of friends whose name the company still proudly bears."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "High quality, elegant, soft, and yet reliably protecting brand case for your Canon digital camera CANON EOS 650D or 700D."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Home Listening"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Home cinema"
 msgstr "Home cinema"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Home cinema systems"
 msgstr "Home cinema systems"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Home office"
 msgstr "Home office"
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Homepage"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Hose VP-9241"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Hose VP-9310"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "How Dina chooses reliable electronics"
 msgstr "How Dina chooses reliable electronics"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "How the technology works"
 msgstr "How the technology works"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "How to choose the right TV for your living room"
 msgstr "How to choose the right TV for your living room"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "How to clean a television screen safely"
 msgstr "How to clean a television screen safely"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "How we work with reviews"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "I have mixed feelings about this variant."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "I need a few more days to form a final opinion."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "I would like to see this product available again."
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "ISO"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Iconic Design"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "If a product develops a fault, prepare the order number, a clear description of the problem, and any useful photographs."
 msgstr "If a product develops a fault, prepare the order number, a clear description of the problem, and any useful photographs."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "If the answer is not listed, contact customer care with your order number so the team can help without unnecessary delay."
 msgstr "If the answer is not listed, contact customer care with your order number so the team can help without unnecessary delay."
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "If you take buses 9, 13 and 24 from the main station, get off at the Outlet Arena Moravia stop. There is no train stop, but there is a parking lot for horses."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Immersive Full HD resolution"
 msgstr ""
 
+#: src/DataFixtures/Demo/OrderStatusDataFixture.php
 msgid "In Progress"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Indicates whether the device can connect wirelessly to nearby Bluetooth devices."
 msgstr "Indicates whether the device can connect wirelessly to nearby Bluetooth devices."
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Inkjet printers"
 msgstr "Inkjet printers"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Innovative Technology"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Installment plan"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Interface"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Intuitive operation with its easy to handle even a novice in this field. Another big advantage is the use of technology burning \"on the fly\", which is spared not only your time but also the capacity of the disk, because the process does not create any storage (temporary) files on your hard disk."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "It does the job, but I expected a bit more."
 msgstr ""
 
+#: src/DataFixtures/Demo/PriceListDataFixture.php
 msgid "Items on sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "JURA Impressa J9 TFT Carbon"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Job at Shopsys"
 msgstr ""
 
+#: src/DataFixtures/Demo/SliderItemDataFixture.php
 msgid "Join our team"
 msgstr "Join our team"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Kabel HDMI A - HDMI A M/M 2m gold-plated connectors High Speed HD"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Key facts"
 msgstr "Key facts"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Knife potato RM-3240/3250"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "LCD"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "LED"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "LG 22MT44D 21,5\""
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "LG 22MT44D 30\""
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "LG 22MT44D 51,5\""
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "LG 22MT44D 60\""
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "LG 47LA790W (FHD)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "LG 58LA790W (FHD)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "LG E410 Optimus L1 II White"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Laptop"
 msgstr "Laptop"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Laptops"
 msgstr "Laptops"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Laser printers"
 msgstr "Laser printers"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Let us help with your story"
 msgstr "Let us help with your story"
 
+#: src/DataFixtures/Demo/CustomerUserRoleGroupDataFixture.php
 msgid "Limited user"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Limited-time Samsung Smart TV promotion. Purchase three televisions and receive the fourth one free thanks to the 3+1 promotion automatically applied in the cart."
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Localization"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Login"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Logitech S120 black"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Look beyond the first impression and compare durability, running costs, service options, and features you will genuinely use."
 msgstr "Look beyond the first impression and compare durability, running costs, service options, and features you will genuinely use."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Looking for footage to accompany your story? Contact our press team to discuss product demonstrations and video materials for your publication."
 msgstr "Looking for footage to accompany your story? Contact our press team to discuss product demonstrations and video materials for your publication."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Luxury automatic coffee machine Jura Impressa Z9 One Touch packed with Swiss precision and elegance, which sets new standards. This machine brings you jeich on several levels, such as coffee quality, easy to use and attractive design."
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "MB"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "MIO Cyclo 100, bicycle computer, 1,8\""
 msgstr ""
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Made in CZ"
 msgstr ""
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Made in DE"
 msgstr ""
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Made in SK"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Magazine capacity for beans"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Magical Journeys Await Within"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Main blog page - %locale%"
 msgstr "Advice and inspiration"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Main blog page - %locale% - H1"
 msgstr "Advice and inspiration"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Main blog page - %locale% - Title"
 msgstr "Advice and inspiration | Demo shop"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Main blog page - %locale% - meta description"
 msgstr "Practical guides, product tips, and inspiration to help you choose the right products and get the most from them."
 
+#: src/DataFixtures/Demo/ParameterGroupDataFixture.php
 msgid "Main information"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterGroupDataFixture.php
 msgid "Main information mouse"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Material"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Maximum size"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Media contact"
 msgstr "Media contact"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Media type"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Meet our team and see the products up close. Please arrange interviews, photography, and filming in advance with our press contact so we can prepare for your visit."
 msgstr "Meet our team and see the products up close. Please arrange interviews, photography, and filming in advance with our press contact so we can prepare for your visit."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Meet the latest generation of LED TVs Philips, which include the thin Smart TV running Android."
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Memory card support"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Metal grease filter OPK-4290"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Metal grease filter OPK-5660 / OPK-5760 / OPK-6690"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Metal grease filter OPV-3260"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Microsoft Basic Optical Mouse, black"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Milk reservoir capacity"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Million-euro toilet paper"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Mini CD-R 8 cm"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Mobile Phones"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Mobile phone - Apple A7 with 64-bit architecture, 4\" Retina Touch display 1136x640, 32GB internal memory, WiFi 802.11a/b/g/n, Bluetooth 4.0, 8 Mpx camera with LED flash, GPS, Fingerprint sensor, iOS 7"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Mobile phone 4.5 \"800x480, processor, Quad-Core 1.2GHz, RAM 768 megabytes internal memory of 4GB"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Mobile phone 4.5 \"800x480, processor, Quad-Core 1.2GHz, RAM 768 megabytes internal memory of 4GB, microSD up to 64GB, 5 megapixel camera, GPS, WiFi, Bluetooth 4.0, NFC, 3G, microUSB, Li-Ion 2000 mAh, Android 4.4"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Mobile phone 4.6 \"1280x720, Qualcomm MSM8960Pro 1.7 GHz"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Mobile phone 4.6 \"1280x720, Qualcomm MSM8960Pro 1.7 GHz, 1GB RAM, 8GB 8MPx camera, GPS, WiFi, Bluetooth, FM, micro USB, Android 4.1"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Mobile phone 4.7\" 720x1280, procesor 1,5GHz, internal memory 16GB, camera 8mpx, GPS, WiFi, Bluetooth, 3G, FM, microSD, micro USB, Android 4.0"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Mobile phone accessories"
 msgstr "Mobile phone accessories"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Modern features combine sensors, software, and efficient hardware. Understanding their purpose makes technical specifications easier to compare."
 msgstr "Modern features combine sensors, software, and efficient hardware. Understanding their purpose makes technical specifications easier to compare."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Modern stereo speakers in a stylish black design, with an output of 2.3 W, suitable only for desktops and laptops, but also for CD or MP3 players."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Mouse game, 8200dpi laser sensor, 7 programmable buttons + 2D wheel 12000fps, 1ms response, EasyShift, USB, LED backlight, Turbo Core V2, Black"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "Mpx"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Multimedia"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "My daughter loves it and the Full HD picture is surprisingly good for this size."
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "NFC"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "NS-9020 Limpio/Clipper/Nino replacement paper bags for VP902/3/9010"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "NS-9030 Clipper replacement paper bags for VP-903/913"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "NS-9040 Jumbo replacement paper bags for VP-9040"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "NS-9310 Infant replacement bags of paper for the VP-9310"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "NS-9710 Prominent replacement paper bags for VP-9711/12/13"
 msgstr ""
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "New"
 msgstr ""
 
+#: src/DataFixtures/Demo/ClosedDayDataFixture.php
 msgid "New Year's Day"
 msgstr ""
 
-msgid "New [adjective]"
+#: src/DataFixtures/Demo/OrderStatusDataFixture.php
+msgctxt "adjective"
+msgid "New"
 msgstr "New"
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "New computers with USB"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "New driving rules and tips just for you!"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "New features make sense when they solve a real need. Compare them with the equipment you already own and the way you use it."
 msgstr "New features make sense when they solve a real need. Compare them with the equipment you already own and the way you use it."
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "New password"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Nikon COS 700D"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Nikon DMC FT5EP"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Nikon EOS 700D + EF-S 18-55 mm + 75-300 mm DC III DC III Quality digital camera with CMOS sensor with a resolution of 18 megapixels, which is to take the top photo in a professional style. Innovative DIGIC 5 image processing delivers powerful in any situation. A high sensitivity range up to ISO 12800 lets you capture great images even in dim light, even without a flash. Automatic smart scene mode analyzes the scene and automatically selects the best settings for the camera. View images, focus, or even pictures can be taken using a 3 \"touch screen TFT Clear View II with a whopping resolution of 1.04 million pixels and a vari-angle. With this camera out of you in a moment become a professional cameraman. It makes it possible to shoot stunning movies in Full HD 1080p. Hybrid AF technology enables continuous focus during movie shooting and using the built-in microphone ozvučíme your images are high quality stereo sound. Autofocus system comprising nine cross-type AF points to capture fast-moving objects without any blurring. Thanks to continuous shooting at up to 5 frames per second, you'll never miss a crucial moment for getting the best picture possible.The HDR Backlight Control mode, the camera takes three different exposures and combines them into one, in order to preserve details in shadows and areas with high brightness. In Night Scene mode, the camera takes the hand of multiple images at high shutter speeds and combining them together and thus prevents blurring. Captured images and videos simply adding it to an SD Memory Card, SDHC and SDXC, thanks to the integrated connector is miniHDMI you can conveniently viewed on your LCD or plasma TV. The camera can buy a wide range of lenses, flashes and accessories that are compatible with the EOS system."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Nikon ND-22L"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Nikon TS-800"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Nikon VH-520"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "No"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "No Expiry"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "No Obligations"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Non-fiction"
 msgstr "Non-fiction"
 
+#: src/DataFixtures/Demo/NotificationBarDataFixture.php
 msgid "Notification in the bar, notification of a new event."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Nozzle with brush VP-4290"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Number of buttons"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Number of colors"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Number of processor cores"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OKI MC861cdxm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OKI MC861cdxn+ (01318206)"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "OLED, QLED, and Mini LED explained"
 msgstr "OLED, QLED, and Mini LED explained"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OLYMPUS ME-34 Compact directional microphone suitable for recording lectures"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OLYMPUS VH-520"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OLYMPUS VH-620"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OPK44xx carbon filter / OPK-5690 / OPK5790 / OPO55xx"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OPK5660 carbon filter / OPK5760 / OPK6690"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OPP-1060 Hood sub-mounting 60 cm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OPP-2060 Hood sub-mounting 60 cm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "OPV-3260 Built-in retractable hood is 60 cm"
 msgstr ""
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "Old appliance removal"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Online shopping"
 msgstr "Online shopping"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Open"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Optical"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Optional consent can be used for clearly described purposes such as personalised marketing or selected analytics."
 msgstr "Optional consent can be used for clearly described purposes such as personalised marketing or selected analytics."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Orava LT-823 C82B"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Orava LT-823 C82C"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Order - contact information"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Order - transport and payment"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Order confirmation"
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "Orders are available at the pickup counter next to the checkout area. Short-term parking is possible in front of the store."
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "Orders are prepared at the ground-floor counter next to the showroom. Staff can help you check the product before you leave."
 msgstr ""
 
+#: src/DataFixtures/Demo/PricingGroupDataFixture.php
 msgid "Ordinary customer"
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "Ostrava department store"
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "Ostrava department store offers personal pickup, a service desk and a wide range of electronics in stock."
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "Ostrava department store | Demo shop"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Other"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Our demo team brings together technology, logistics, content, and customer care. Open roles would normally be listed here with responsibilities and contact details."
 msgstr "Our demo team brings together technology, logistics, content, and customer care. Open roles would normally be listed here with responsibilities and contact details."
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Our electronics include devices used for entertainment (flat screen TVs, DVD players, DVD movies, iPods, video games, remote control cars, etc.), communications (telephones, cell phones, email-capable laptops, etc.) and home office activities (e.g., desktop computers, printers, paper shredders, etc.). Choose a television for movie nights, a computer for work and study, or a mobile phone for staying in touch on the go. Explore cameras and accessories for capturing everyday moments, printers for your home office, and audio equipment for listening to your favourite music. When comparing devices, consider their size, performance, connectivity, and compatibility with the equipment you already own. Use the subcategories to narrow your selection, then filter products by the features that matter to you. Product details provide specifications and availability to help you compare your options. Whether you are replacing a single device or equipping a new home, start with how and where you plan to use it."
 msgstr "Our electronics include devices used for entertainment (flat screen TVs, DVD players, DVD movies, iPods, video games, remote control cars, etc.), communications (telephones, cell phones, email-capable laptops, etc.) and home office activities (e.g., desktop computers, printers, paper shredders, etc.). Choose a television for movie nights, a computer for work and study, or a mobile phone for staying in touch on the go. Explore cameras and accessories for capturing everyday moments, printers for your home office, and audio equipment for listening to your favourite music. When comparing devices, consider their size, performance, connectivity, and compatibility with the equipment you already own. Use the subcategories to narrow your selection, then filter products by the features that matter to you. Product details provide specifications and availability to help you compare your options. Whether you are replacing a single device or equipping a new home, start with how and where you plan to use it."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Our sample stores combine personal collection with practical assistance before and after purchase."
 msgstr "Our sample stores combine personal collection with practical assistance before and after purchase."
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Outdoor toys"
 msgstr "Outdoor toys"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Overall performance"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "PANASONIC DMC FT5EP"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "PLASMA"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "POS cookbook_steam oven GB"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "PPL"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "PRIMECOOLER PC-AD2 3D glasses"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "Packeta"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "Packeta delivery company"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Pages count"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Pantry staples"
 msgstr "Pantry staples"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Parallel port"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "Pay by bank transfer {qr_code}"
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "Pay later"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Perfectly cleans, treats and protects stainless steel surfaces in one step.<ul> <li> <strong> remove </strong> without smudges dust, dirt, fingerprints and grease </li><li> long-lasting protective film <strong> repellent </strong> water and prevents new settling of dirt </li><li> <strong> acts </strong> antistatically </li></ul>"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Personal Computers & accessories"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "Personal collection"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Personal data export"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Personal data overview"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Photographer's dream. Main camera with 13-megapixel front camera and a 5 megapixel guarantee photos in high definition on each side. Thanks to the built-in tools for editing and sharing can capture moving images in HD and combine the results to show from multiple angles."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Photographer's dream. Main camera with 13-megapixel front camera and a 5 megapixel guarantee photos in high definition on each side. Thanks to the built-in tools for editing and sharing can capture moving images in HD and combine the results to show from multiple angles. Incredible design, giant 5,5palcový display with HD resolution, two front stereo speakers, customized channels with real-time information and a quad-core processor - all combine to form one of the best smartphones in the world."
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "Pick up your order at the service desk near the entrance. The team can also accept returns on weekdays."
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "Pick-up counter is right behind the main entrance. Parking is available in the courtyard for short stops."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Planning an interview or looking for a comment on home electronics? Write to press@demo-shop.example with your topic and deadline. Our press team will help you find the right information."
 msgstr "Planning an interview or looking for a comment on home electronics? Write to press@demo-shop.example with your topic and deadline. Our press team will help you find the right information."
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "Please contact our support team. We will guide you through the channel setup step by step."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Pocket-friendly"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Possible dates for a store visit or a product demonstration"
 msgstr "Possible dates for a store visit or a product demonstration"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Pot holder, black"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Power supply"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Power tools"
 msgstr "Power tools"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Powerful color inkjet printer A4 size, quality photo printing"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Powerful color inkjet printer A4 size, quality photo printing, high resolution up to 9600 x 2400dpi, the rate of up to 15 st. / Min in monochrome and up to 10 st. / Min in color, duplex printing, tray for up to 125 sheets, USB 2.0, WiFi 802.11b / g / n, possibility of printing discs. Canon PIXMA iP7250 is a compact portable printer for home or office thous. This is a quality color inkjet printer up to A4 with gentle tiskem.Má stylish and compact design with a hinged upper portion serving as a feeder print media. It is intended primarily for use as a small family or a printer portable printer - especially for printing photographs. It allows users to print documents and fotografií.Je equipped with precision 1 picolitre FINE for printing with tiny particles. It allows you to achieve resolutions up to 9600 x 2400dpi. The printer has five individual ink tanks with the ChromaLife100 + .Tiskárna can print borderless photos. Maximum print speed is 15 pages per minute in black and white or 10 in color. E.g. print borderless 10 x 15 cm photo takes about 21 seconds. The printer also offers direct disc printing and automatic two-sided tisk.Připojení to the computer is done via the USB 2.0 port or through a wireless interface, WiFi 802.11b / g / n. The printer has the dimensions 451 x 368 x 128 mm and weighs 6.6 kg. The included software for easy photo printing My Image Garden."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Powerful color inkjet printer A4 size, quality photo printing, high resolution up to 9600 x 2400dpi, the rate of up to 15 st. / Min in monochrome and up to 10 st. / Min in color, duplex printing, tray for up to 125 sheets, USB 2.0, WiFi 802.11b / g / n, possibility of printing discs. Canon PIXMA iP7250 is a compact portable printer for home or office thous. This is a quality color inkjet printer up to A4 with gentle tiskem.Má stylish and compact design with a hinged upper portion serving as a feeder print media. It is intended primarily for use as a small family or a printer portable printer - especially for printing photographs. It allows users to print documents and fotografií.Je equipped with precision 1 picolitre FINE for printing with tiny particles. It allows you to achieve resolutions up to 9600 x 2400dpi. The printer has five individual ink tanks with the ChromaLife100 +. Printer can print borderless photos. Maximum print speed is 15 pages per minute in black and white or 10 in color. E.g. print borderless 10 x 15 cm photo takes about 21 seconds. The printer also offers direct disc printing and automatic two-sided tisk.Připojení to the computer is done via the USB 2.0 port or through a wireless interface, WiFi 802.11b / g / n. The printer has the dimensions 451 x 368 x 128 mm and weighs 6.6 kg. The included software for easy photo printing My Image Garden."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Practical and stylish optical mouse ideal for everyday office use.With its ergonomic shape fits perfect and is suitable for left and for right-handers."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Practical and stylish optical mouse ideal for everyday office use.With its ergonomic shape fits perfect and is suitable for left and for right-handers.Using an optical sensor with high sensitivity is move the cursor on the screen fast and smooth.Benefits are also programmable buttons to help with easy access to the programs and documents you use most often.The computer mouse simply connect using a cable with a USB connector and the support Plug and Play, no need to install drivers and you can immediately get to work."
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Prefer improvements you will use every day"
 msgstr "Prefer improvements you will use every day"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Premium Performance"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "PremiumCord micro USB, A-B, 1m"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Pressure"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Prevent common problems"
 msgstr "Prevent common problems"
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Price hit"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Prime flour 1 kg"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Prime flour for creating your own cake. Now with special discount."
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Print resolution"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Print technology"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Printed gift voucher %value% %currency%"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Printer supplies"
 msgstr "Printer supplies"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Printers"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Privacy policy"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "Probably best value for your money"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Processor frequency"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Product care"
 msgstr "Product care"
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Product comparison"
 msgstr ""
 
+#: src/DataFixtures/Demo/OrderWithdrawalRequestDataFixture.php
 msgid "Product does not match description, I want to return the entire order."
 msgstr ""
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Product gift"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Product inspiration"
 msgstr "Product inspiration"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Product materials"
 msgstr "Product materials"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Product news"
 msgstr "Product news"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Product news | Demo shop"
 msgstr "Product news | Demo shop"
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Products made in Germany"
 msgstr ""
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Products made in Germany | Demo shop"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Products worth comparing"
 msgstr "Products worth comparing"
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "Professional assembly"
 msgstr ""
 
+#: src/DataFixtures/Demo/PriceListDataFixture.php
 msgid "Promoted products"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterGroupDataFixture.php
 msgid "Properties"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Quality digital camera with CMOS sensor with a resolution of 18 megapixels"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Quality set keyboard and optical mouse from Gigabyte. Both components are color-matched to the sleek glossy black color."
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "Quick and Safe payment via bank account transfer."
 msgstr ""
 
+#: src/DataFixtures/Demo/PaymentDataFixture.php
 msgid "Quick, cheap and reliable!"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "RAM"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "ROCCAT Kone Pure Optical Gaming Mouse"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Read practical advice in the article: %articleTitle%"
 msgstr "Read practical advice in the article: %articleTitle%"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Recording on"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Red and green paper glasses for watching"
 msgstr ""
 
+#: src/DataFixtures/Demo/VatDataFixture.php
 msgid "Reduced rate"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Reducing the diameter of 35 mm to 32 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Reduction Avg. OPK OPO 150/120 mm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Reflective tape for safe movement on the road"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Registration"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Regular care helps electronics remain safe, reliable, and pleasant to use for longer."
 msgstr "Regular care helps electronics remain safe, reliable, and pleasant to use for longer."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Regular light maintenance, careful storage, and timely replacement of worn accessories help products work reliably for longer."
 msgstr "Regular light maintenance, careful storage, and timely replacement of worn accessories help products work reliably for longer."
 
+#: src/DataFixtures/Demo/DemoDataFactory/ImageDataFixtureNameFactory.php
 msgid "Remote control of %productName%"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Replacement textile bag for vacuum cleaners CONCEPT Sprinter - VP9070. Package: 1 pc"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Resolution"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Resolution of rear camera"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Resolution of sensor"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Responsive and Reliable"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Return the product complete, safely packed, and with its accessories. This demonstration text is not a substitute for the legally required instructions of a real merchant."
 msgstr "Return the product complete, safely packed, and with its accessories. This demonstration text is not a substitute for the legally required instructions of a real merchant."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Right-handed"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "SDV 3360-built ceramic plate 60 cm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "SDV 3460-built ceramic plate 60 cm"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "SLR"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "SMS-9170 SMS IQ SPACE spare bags"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "SONY DSCRX100"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "SONY Xperia SP C5303"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Safe cleaning routines and simple maintenance for everyday electronics."
 msgstr "Safe cleaning routines and simple maintenance for everyday electronics."
 
+#: src/DataFixtures/Demo/FlagDataFixture.php
 msgid "Sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Samsung Galaxy Core 2 (SM-G355) - black"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Samsung Galaxy Core Plus (SM-G350) - white"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Samsung Smart TV 3+1 Promo Pack"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Samsung T27D590EW"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Samsung T27D590EX"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Samsung T27D590EY"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Samsung T27D590EZ"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Samsung UE75HU7500 (UHD)"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Screen size"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Screen technologies"
 msgstr "Screen technologies"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Screen technologies | Demo shop"
 msgstr "Screen technologies | Demo shop"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Seamless Control"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Search"
 msgstr ""
 
+#: src/DataFixtures/Demo/ClosedDayDataFixture.php
 msgid "Second Christmas Day"
 msgstr ""
 
+#: src/DataFixtures/Demo/VatDataFixture.php
 msgid "Second reduced rate"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Second subsection %locale%"
 msgstr "Inspiration"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Second subsection %locale% - h1"
 msgstr "Inspiration"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Selected purchases may be divided into regular payments through an external financing provider."
 msgstr "Selected purchases may be divided into regular payments through an external financing provider."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Sencor SDB 4002M4"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Sennheiser HD 700"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Sensitivity"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Set priorities before comparing models"
 msgstr "Set priorities before comparing models"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
 msgstr "She checks dimensions, compatibility, warranty conditions, and delivery options so every product fits the way she works."
 
+#: src/DataFixtures/Demo/SliderItemDataFixture.php
 msgid "Shopsys Platform"
 msgstr "Shopsys Platform"
 
+#: src/DataFixtures/Demo/OrganizationDataFixture.php
 msgid "Shopsys Platform is an e-commerce platform for growing online stores. This demo shop presents its features on a catalog of electronics, books, toys and more."
 msgstr ""
 
+#: src/DataFixtures/Demo/ImageDataFixture.php
 msgid "Shopsys logo"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/ImageDataFixtureNameFactory.php
 msgid "Shopsys team collaborating in an office"
 msgstr "Shopsys team collaborating in an office"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Side mount plates - few ETV-2860"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Simple Genius Mouse NetScroll 310 offers the most widely used functional elements of a basic ergonomics. It has an optical sensor with a resolution of 800 DPI, which can handle work on a large number of standard surfaces."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Simple Genius Mouse NetScroll 310 offers the most widely used functional elements of a basic ergonomics. It has an optical sensor with a resolution of 800 DPI, which can handle work on a large number of standard surfaces. There are two classic buttons and the third with the paging function wheel. Genius NetScroll 310 is equipped with modern USB interface and finds use in conserving ambidextrous or in an office environment. <br><strong> Specifications: </strong><br><strong> Supported OS: </strong><br> Microsoft Windows 7, Vista, XP, 2003, 2000, 98SE <br> Mac OS 8.6 or later"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Simple advice to keep products working well and looking their best."
 msgstr "Simple advice to keep products working well and looking their best."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Simple maintenance that extends appliance life"
 msgstr "Simple maintenance that extends appliance life"
 
+#: src/DataFixtures/Demo/ParameterGroupDataFixture.php
 msgid "Size and weight"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Sleek and compact stereo speakers in combination of black and metallic surface."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Slicer Pizza ETV-2860"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Slim Profile"
 msgstr ""
 
+#: src/DataFixtures/Demo/CountryDataFixture.php
 msgid "Slovakia"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Small, thoughtful changes often bring more comfort than a complete redesign. Focus on practical details that simplify familiar routines."
 msgstr "Small, thoughtful changes often bring more comfort than a complete redesign. Focus on practical details that simplify familiar routines."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Smart kitchen"
 msgstr "Smart kitchen"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Smart technology"
 msgstr "Smart technology"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Smartphones"
 msgstr "Smartphones"
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Smartwatches"
 msgstr "Smartwatches"
 
+#: src/DataFixtures/Demo/NavigationItemDataFixture.php
 msgid "Snack"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Snacks"
 msgstr "Snacks"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Spare paper bags for vacuum cleaners CONCEPT Clipper 9030/31/32/33 VP and VP 9130/31/32"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Spare paper bags for vacuum cleaners CONCEPT Clipper 9030/31/32/33 VP and VP 9130/31/32. Packaging: 5 pieces of bags + input and output filter."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Spare paper bags for vacuum cleaners CONCEPT INFANT VP 9310th Package: 5 pieces of bags + 2."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Spare paper bags for vacuum cleaners CONCEPT Jumbo VP 9"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Spare paper bags for vacuum cleaners CONCEPT Jumbo VP 9,041th Package: 5 pieces of bags + input and output filter."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Spare paper bags for vacuum cleaners CONCEPT Limpio VP 9020/21"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Spare paper bags for vacuum cleaners CONCEPT Limpio VP 9020/21, Clipper VP and VP 913_ 903_, Nino VP 9010 Packaging: 5 pieces of bags + input and output filter."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Spare paper bags for vacuum cleaners CONCEPT Prominent VP 9711/12/13"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Spare paper bags for vacuum cleaners CONCEPT Prominent VP 9711/12/13. Packaging: 5 pieces of bags + input and output filter."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Speakers 2 x 3W RMS, 2.0 stereo, portable, volume control, frequency range of 150Hz-20kHz, sensitivity 80dB"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Speakers 2 x 3W RMS, 2.0 stereo, portable, volume control, frequency range of 150Hz-20kHz, sensitivity 80dB, 4Ohm impedance, power supply via USB, 3.5 mm audio jack, dimensions 85x85x107mm, weight 550 g"
 msgstr ""
 
+#: src/DataFixtures/Demo/PriceListDataFixture.php
 msgid "Special offers"
 msgstr ""
 
+#: src/DataFixtures/Demo/VatDataFixture.php
 msgid "Standard rate"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Start with your everyday needs"
 msgstr "Start with your everyday needs"
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Stores"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Stores and locations"
 msgstr "Stores and locations"
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "Suitable for all kinds of goods"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Super LCD"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Supported OS"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "System type"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TFT"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TK-9710 Turbo brush Prominent VP 971"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TS-9080 replacement bag for textile VP-9080"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TS-9170 replacement bag for textile VP-9171"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TV CRT, 100Hz, diagonal 80cm 100Hz, Full HD 1920 x 1080, DVB-T / C, 2x HDMI, USB, CI +, VGA, SCART, speakers 16W, energy. Class A +"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TV Cinema 3D LED SMART diagonal 119 cm, 700 MCI, 1920x1080 Full HD"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TV Cinema 3D LED SMART diagonal 119 cm, 700 MCI, 1920x1080 Full HD, DVB-S / S2 / T / T2 / C, 3x HDMI, 3x USB, CI, SCART, MHL, LAN, HbbTV, WiFi, Miracast / WiDi, WebOS, Web browser, Dual Core, 2 pieces 3D glasses AG-F310, magical driver energ. Class A +"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TV LED, 100Hz, diagonal 32 inches 100Hz, Full HD 1920 x 1080, DVB-T / C, 2x HDMI, USB, CI +, VGA, SCART, speakers 16W, energy. Class A +"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TV LED, 100Hz, diagonal 80cm 100Hz, Full HD 1920 x 1080, DVB-T / C, 2x HDMI, USB, CI +, VGA, SCART, speakers 16W, energy. Class A +"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TV PLASMA, 100Hz, diagonal 80cm 100Hz, Full HD 1920 x 1080, DVB-T / C, 2x HDMI, USB, CI +, VGA, SCART, speakers 16W, energy. Class A +"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TV SMART LED TV, 147 cm diagonal, 4K Ultra HD 3840x2160 4K upscaler"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "TV SMART LED TV, 147 cm diagonal, 4K Ultra HD 3840x2160 4K upscaler, DVB-S2 / T2 / C, H.265, 3x HDMI, 3x USB, Scart, CI +, LAN, WiFi, Miracast, DLNA, MHL, HbbTV, Web browser, webOS 2.0, 2x10W speakers, magical MR15 driver, energ. Class A +"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "TV, audio"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "TV, audio from the cheapest"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "TV, audio in sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "TV, audio plasma with HDMI"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Technology"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Technology and trends"
 msgstr "Technology and trends"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Technology and trends | Demo shop"
 msgstr "Technology and trends | Demo shop"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Telescopic metal pipes VP-9161"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Telescopic pipe VP918x VP802x"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television Hyundai [M]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television LED, 55 cm diagonal, 1920x1080 Full HD, DVB-T MPEG4 tuner with USB recording and playback"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television LED, 55 cm diagonal, 1920x1080 Full HD, DVB-T MPEG4 tuner with USB recording and playback (DivX, XviD, MP3, WMA, JPEG), HDMI, SCART, VGA, pink execution, energ. Class B"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television LED, diagonal 82 cm, 1366x768, DVB-T/C MPEG4 tuner"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television LED, diagonal 82 cm, 1366x768, DVB-T/C MPEG4 tuner, 2x HDMI"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television LED, diagonal 82 cm, 1366x768, DVB-T/C MPEG4 tuner, 2x HDMI, USB, SCART, VGA, headphone jack, USB/HDD recording, hotel mode, Energ. Class A"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television Philips [M]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television SMART 3D LED, 189 cm diagonal, CMR 1000 4K Ultra HD 3840x2160, DVB-S2 / T2 / C, 4x HDMI, 3x USB, CI +, LAN, WiFi, DLNA, MHL, HbbTV, Tizen OS, energ. Class A"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television SMART 3D LED, 189 cm diagonal."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television Sencor [M]"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television monitor IPS, 16: 9, 5M: 1, 200cd/m2, 5ms GTG, FullHD 1920x1080"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television monitor IPS, 16: 9, 5M: 1, 200cd/m2, 5ms GTG, FullHD 1920x1080, DVB-S2/T2/C, 2x HDMI, USB, SCART, 2 x 5W speakers, energ. Class A"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television monitor LED 16: 9, 5M: 1, 250cd/m2, 9.5ms"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television monitor LED 16: 9, 5M: 1, 250cd/m2, 9.5ms, 1366x768"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Television monitor LED 16: 9, 5M: 1, 250cd/m2, 9.5ms, 1366x768, DVB-T/C, HDMI, SCART, D-Sub, USB, speakers, Energ. Class A"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Television or TV is a telecommunication medium used for transmitting sound with moving images in monochrome (black-and-white), or in color, and in two or three dimensions"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Televisions"
 msgstr "Televisions"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Televisions and displays"
 msgstr "Televisions and displays"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Televisions and displays | Demo shop"
 msgstr "Televisions and displays | Demo shop"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Terms and conditions of department stores"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Terms and conditions of eshop"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "Thank you for the feedback. We have passed your note about the remote control to the manufacturer."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "Thank you for your review. We are sorry the product did not fully meet your expectations."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "That is wonderful to hear. Thank you for choosing our shop."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The TV monitor PLS LED, 1000:1, 5ms, 1920x1080, tuner DVB-T/C, PiP +, 2x HDMI, MHL, USB, CI, Scart, 2x 5W speakers, remote control"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "The amount of data the device can store."
 msgstr "The amount of data the device can store."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "The best technology saves time, reduces energy consumption, or improves comfort while remaining simple to control and maintain."
 msgstr "The best technology saves time, reduces energy consumption, or improves comfort while remaining simple to control and maintain."
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "The branch is close to the business center entrance. Staff will prepare your order at the front desk after you show the order number."
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "The camera design, such as a compact camera or a digital SLR."
 msgstr "The camera design, such as a compact camera or a digital SLR."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "The checkout always shows the current price and estimated delivery time before the order is confirmed."
 msgstr "The checkout always shows the current price and estimated delivery time before the order is confirmed."
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The colors are vivid and the size is just right for a desk."
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "The colour of the product exterior."
 msgstr "The colour of the product exterior."
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The design is lovely, but the built-in speakers sound weaker than I expected."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The filter carbon OPK-4360/4390"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The filter carbon OPK-7790"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The filter carbon OPP-1060"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The filter carbon OPP-2060"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "The images and file formats you need"
 msgstr "The images and file formats you need"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The minimum space requirements excels sub-mounting range hood OPP-2060th"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "The most useful innovations improve picture, sound, comfort, or energy efficiency without making everyday operation more complicated."
 msgstr "The most useful innovations improve picture, sound, comfort, or energy efficiency without making everyday operation more complicated."
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The photo does not meet our review guidelines."
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "The pickup desk is inside the shopping passage on the first floor. For bulky orders, please call the store before arrival."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The picture is sharp and the pink design looks great in the children's room."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The printer uses ChromaLife100 ink system with four colors of ink hidden two print cartridges"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The product arrived in good condition."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The product exceeded my expectations and was delivered quickly."
 msgstr ""
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "The product will be assembled and installed by our certified technician."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The quality is excellent and the product works exactly as described."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The review contains promotional content unrelated to the product."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The review does not meet our review guidelines."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The selected variant did not meet my needs."
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "The store is located in the city center close to the tram stop. Larger orders can be loaded from the side entrance."
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "The store is located near the main road with convenient access by car. Heavy items can be collected from the loading zone."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The switch provides a cost-effective way to create a small network or extend existing ones. Connect not only computers, but also a number of network devices such as IP cameras, network printers and more."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The telescopic hood is very elegant and practical variant of the classical extractor with minimum space requirements"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "The telescopic hood is very elegant and practical variant of the classical extractor with minimum space requirements, making it suitable for small kitchens. Stainless steel front bar with rocker switch for easy operation. <h2> Reasons to opt just for telescopic cooker hood Concept OPV-3260: </h2> <ol> <li> Performance is the most important parameter hoods and should be at least equal to ten times the volume of the room. Telescopic cooker hood Brand Concept OPV-3260 will surprise you <strong> output of 198 m3 per hour </strong>. </li> <li> Model AL-3260 is equipped with two mA practical metal grease filters, whose maintenance is very easy and unlimited lifespan. If you can not pay out of steam, you can choose instead of exhaust classic <strong> recirculation system </strong> using two carbon filters, which can be bought (kat.číslo: 61990005). </li> </ol> <h2> Specifications: </h2> <ul> <li> Height: 175 mm </li> <li> Width: 600 mm </li> <li> Depth: 310-470 mm </li> <li> Accessories: backflow preventer </li> <li> Stainless steel front bar </li> <li> Ability to upper exhaust or recirculation </li> <li> Rocker Switch </li> <li> 2 power levels </li> <li> Max. Performance 198 m3 / h. </li> <li> Max.hlučnost the highest level of 66 db (A) </li> <li> The bulb 40 W </li> <li> 2x the grease filter </li> <li> diameter: 120 mm </li> </ul> <h2> Detailed description: </h2> <ul> <li> Optional Accessories: 2x carbon filter 61990005 </li> <li> 1 motor / fan </li> <li> Minimum distance from electric hob 650 mm </li> <li> Minimum distance from gas hob: 750 mm </li> <li> Dimensions for installation (HxWxD): 133 x 560 x 272 mm </li> <li> Net weight: 5.9 kg </li> <li> Voltage: 230 V ~ 50Hz </li> <li> Power: 150 W </li> <li> Cord Length: 2.2 m </li> </ul>"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "The television works well, but the remote control buttons could be easier to read."
 msgstr ""
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "The warranty of the product is extended to 5 years in total."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "These demonstration store terms summarise reservations, personal collection, payment, returns, and complaint handling at sample branches."
 msgstr "These demonstration store terms summarise reservations, personal collection, payment, returns, and complaint handling at sample branches."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "These demonstration terms describe the usual flow of ordering, payment, delivery, complaints, and returns in a sample online store."
 msgstr "These demonstration terms describe the usual flow of ordering, payment, delivery, complaints, and returns in a sample online store."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "They are illustrative demo content only and must not be used as legal terms for a real business without professional review and company-specific information."
 msgstr "They are illustrative demo content only and must not be used as legal terms for a real business without professional review and company-specific information."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "They are intended only for product demonstration and require legal and operational adaptation before use by a real retailer."
 msgstr "They are intended only for product demonstration and require legal and operational adaptation before use by a real retailer."
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "This branch is suitable for larger orders. Use the marked customer parking spots next to the warehouse ramp."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "This demonstration privacy policy explains how a sample online store may process account, order, communication, and technical data."
 msgstr "This demonstration privacy policy explains how a sample online store may process account, order, communication, and technical data."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "This guide takes a practical look at %articleTitle% and focuses on decisions that make a real difference in everyday use."
 msgstr "This guide takes a practical look at %articleTitle% and focuses on decisions that make a real difference in everyday use."
 
+#: src/DataFixtures/Demo/BrandDataFixture.php
 msgid "This is SEO meta description of brand %brandName%."
 msgstr ""
 
+#: src/DataFixtures/Demo/BrandDataFixture.php
 msgid "This is description of brand %brandName%."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "This luminiscent tape might prevent you from dying."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "This pot holder is used to hold pots. No more burnt kitchen tables!"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "This product is not an independently functional unit and may require professional installation."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "This product is terrible, and anyone who buys it has no idea what they are doing."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "This review contains an external advertisement."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "This review contains content that cannot be published."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "This review contains content that is not suitable for publication."
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Three new televisions worth knowing about"
 msgstr "Three new televisions worth knowing about"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Ticket for 100 CZK"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Ticket for 100 Czech crowns"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "To track your package, click on this link: <a href=\"{tracking_url}\" tabindex=\"0\">{tracking_number}</a>."
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "To track your package, click on this link: <a href=\"{tracking_url}\" tabindex=\"0\">{tracking_url}</a>."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Toilet paper with Euro pictures. Even you can feel rich now!"
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "Tomorrow will be 20% discount for all items"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Toner for MC861/ 851, 7000 pages"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Toys"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Transport and payment"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Tube type: Universal. Diameter: 32mm."
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Tuner"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Type nozzles: Universal. Diameter: 32 mm. Turbobrush: Big."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Typical services include order pickup, basic product advice, complaint intake, returns, and information about delivery options."
 msgstr "Typical services include order pickup, basic product advice, complaint intake, returns, and information about delivery options."
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "USB"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Understand OLED, QLED, Mini LED, resolution, HDR, and refresh rates."
 msgstr "Understand OLED, QLED, Mini LED, resolution, HDR, and refresh rates."
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "Understand the technologies and trends shaping modern homes."
 msgstr "Understand the technologies and trends shaping modern homes."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Unforgettable Tales"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Unleash Your Gaming Potential"
 msgstr ""
 
+#: src/DataFixtures/Demo/StoreDataFixture.php
 msgid "Use the pickup window on the left side of the building for prepaid orders. The main entrance stays available for returns and complaints."
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Use the related products as a starting point and compare the parameters that matter for your situation."
 msgstr "Use the related products as a starting point and compare the parameters that matter for your situation."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Use the right tools and a gentle routine"
 msgstr "Use the right tools and a gentle routine"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Useful information from Demo shop: %articleTitle%."
 msgstr "Useful information from Demo shop: %articleTitle%."
 
+#: src/DataFixtures/Demo/CustomerUserRoleGroupDataFixture.php
 msgid "User"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "User consent policy"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Using a steamer Concept is surprisingly versatile. It can be used to prepare appetizers, soups, meat, fish, vegetables, vegetarian dishes, dumplings, rice, fruit and desserts."
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "V"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "VERBATIM 1TB external HDD 2,5\" USB 3.0 GT SuperSpeed red"
 msgstr ""
 
+#: src/DataFixtures/Demo/PricingGroupDataFixture.php
 msgid "VIP"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Video"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Video materials"
 msgstr "Video materials"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Viewfinder type"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "W"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Warranty"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Watch broadcast in stunning Full HD, while at the same stylish devices work."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Watch broadcast in stunning Full HD, while at the same stylish devices work. TD590 Monitor allows you to quickly and easily switch between TV and computer monitor or test your multitasking skills and watch TV while working on a split screen. In addition, it offers flexible connectivity options to your entertainment and multimedia can be enjoyed to the fullest. This monitor is perfect for studio flats, rooms in dormitories and small living rooms. Why should you buy two devices when one can do it more?"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Water reservoir capacity"
 msgstr ""
 
+#: src/DataFixtures/Demo/CategoryDataFixture.php
 msgid "Watering systems"
 msgstr "Watering systems"
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "We are glad the television found the perfect place in your home."
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "We are looking forward to your visit."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "We are sorry the selected variant did not meet your needs. Our customer care team will be happy to help you choose a more suitable product."
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductReviewDataFixture.php
 msgid "We are sorry the sound did not meet your expectations. Our support team can help you choose compatible external speakers."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "We can help you select products for a comparison, explain their features, and prepare supporting materials. Tell us who you are writing for so we can tailor the selection to your readers."
 msgstr "We can help you select products for a comparison, explain their features, and prepare supporting materials. Tell us who you are writing for so we can tailor the selection to your readers."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "We focus on clear product information, straightforward ordering, and helpful customer care from selection to delivery."
 msgstr "We focus on clear product information, straightforward ordering, and helpful customer care from selection to delivery."
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "We publish reviews after checking that they comply with our review guidelines. Reviews from customers whose purchase we can confirm are marked as verified purchases."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "We welcome curious people who enjoy improving online shopping and solving practical customer problems."
 msgstr "We welcome curious people who enjoy improving online shopping and solving practical customer problems."
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "We will collect and ecologically dispose of your old appliance."
 msgstr ""
 
+#: src/DataFixtures/Demo/AdditionalServiceDataFixture.php
 msgid "We will engrave a text of your choice on the product."
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "We work with manufacturers, distributors, service partners, and creators who can bring useful products and knowledge to customers."
 msgstr "We work with manufacturers, distributors, service partners, and creators who can bring useful products and knowledge to customers."
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Weekend photography"
 msgstr "Weekend photography"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Weight"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Welcome to the Demo shop press centre. Here you can find company information, product selections, visual materials, and contacts for media enquiries."
 msgstr "Welcome to the Demo shop press centre. Here you can find company information, product selections, visual materials, and contacts for media enquiries."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Well known USB cable with A and micro B connectors."
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "What artificial intelligence changes in home electronics"
 msgstr "What artificial intelligence changes in home electronics"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "What is genuinely new"
 msgstr "What is genuinely new"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "What is new in wireless headphones"
 msgstr "What is new in wireless headphones"
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "What it means in everyday use"
 msgstr "What it means in everyday use"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "What to include in your request"
 msgstr "What to include in your request"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "What you should know"
 msgstr "What you should know"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Where to find us"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Who will benefit most"
 msgstr "Who will benefit most"
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "WiFi"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Wide Color Gamut"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Winch throttle silver VP-9711/12"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Windows 2000/XP/Vista/7"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Wired"
 msgstr ""
 
+#: src/DataFixtures/Demo/SeoPageDataFixture.php
 msgid "Wishlist"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Withdrawal from contract"
 msgstr ""
 
+#: src/DataFixtures/Demo/OrderStatusDataFixture.php
 msgid "Withdrawn"
 msgstr ""
 
+#: src/DataFixtures/Demo/DemoDataFactory/BlogArticleContentFactory.php
 msgid "Write down the features you need, the limits of your space, and a realistic budget. This quickly separates useful options from unnecessary extras."
 msgstr "Write down the features you need, the limits of your space, and a realistic budget. This quickly separates useful options from unnecessary extras."
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Xtreamer SW4"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Xtreamer SW4 is all-encompassing amusement system, bringing fun to your TV. Games, movies and many more functions"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Xtreamer SW4 is all-encompassing amusement system, bringing fun to your TV. Games, movies and many more functions in HD quality"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Xtreamer SW5"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Xtreamer SW5 is all-encompassing amusement system, bringing fun to your TV. Games, movies and many more functions"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "Xtreamer SW5 is all-encompassing amusement system, bringing fun to your TV. Games, movies and many more functions in HD quality"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "YENKEE YSP 1005WH white"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "Yes"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "You will be welcomed by friendly staff!"
 msgstr ""
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Your audience and the products you are interested in"
 msgstr "Your audience and the products you are interested in"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Your deadline and preferred contact details"
 msgstr "Your deadline and preferred contact details"
 
+#: src/DataFixtures/Demo/ArticleDataFixture.php
 msgid "Your publication and the topic of your story"
 msgstr "Your publication and the topic of your story"
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "ZN-8009 steam iron Ferrato stainless steel 2200 Watt Blue"
 msgstr ""
 
+#: src/DataFixtures/Demo/VatDataFixture.php
 msgid "Zero rate"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterDataFixture.php
 msgid "Zoom"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "bar"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "battery"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterColorValueDataFixture.php
+#: src/DataFixtures/Demo/ProductDataFixture.php
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "black"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "classic"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "cm"
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "description - First subsection %locale%"
 msgstr "Clear advice to help you compare features and choose the right product."
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "description - Main blog page - %locale%"
 msgstr "Practical guides, product tips, and inspiration to help you choose the right products and get the most from them."
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "description - Second subsection %locale%"
 msgstr "Ideas for making your home more comfortable, connected, and enjoyable."
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of 2 litre coffeemakers in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of Electronics from most expensive seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of Electronics in black seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of Electronics in red seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of Electronics with LED technology and size 30 inch in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of Electronics without HDMI in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of Full HD Electronics with LED technology and USB seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of New computers with USB seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of TV, audio from the cheapest seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of TV, audio in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "description of TV, audio plasma with HDMI seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "electronics-color-black"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "electronics-color-red"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "electronics-from-most-expensive"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "electronics-full-hd-led-usb"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "electronics-led-30-inch-in-sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "electronics-without-hdmi-in-sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "fits into VP812x VP9520"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "flash disk"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "g"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "hardcover"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "in"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "inkjet"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "kW"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "kWh"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "kg"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "l"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "m"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "media 210MB, 24min., writing speed 24x, slim box"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of 2 litre coffeemakers in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of Electronics from most expensive seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of Electronics in black seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of Electronics in red seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of Electronics with LED technology and size 30 inch in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of Full HD Electronics with LED technology and USB seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of New computers with USB seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of TV, audio from the cheapest seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of TV, audio in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "meta description of TV, audio plasma with HDMI seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "metal"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "ml"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "m³"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "new-pc-with-usb"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "one-slotted"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "optical"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "paper"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "plasma"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "plastic"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterColorValueDataFixture.php
+#: src/DataFixtures/Demo/ProductDataFixture.php
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "red"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of 2 litre coffeemakers in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of Electronics from most expensive seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of Electronics in black seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of Electronics in red seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of Electronics with LED technology and size 30 inch in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of Electronics without HDMI in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of Full HD Electronics with LED technology and USB seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of New computers with USB seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of TV, audio from the cheapest seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of TV, audio in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "short description of TV, audio plasma with HDMI seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "t"
 msgstr ""
 
+#: src/DataFixtures/Demo/TransportDataFixture.php
 msgid "the Czech Post will try to deliver your parcel on time, but it will not succeed and despite the constant presence of your person at home, it will not catch you and you will have to pick up the parcel personally at the counter. Here, however, you have to endure an endlessly long line and an eternally grumpy lady postman."
 msgstr ""
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "title - First subsection %locale%"
 msgstr "Buying guides | Demo shop"
 
+#: src/DataFixtures/Demo/BlogArticleDataFixture.php
 msgid "title - Second subsection %locale%"
 msgstr "Inspiration | Demo shop"
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of 2 litre coffeemakers in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of Electronics from most expensive seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of Electronics in black seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of Electronics in red seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of Electronics with LED technology and size 30 inch in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of Full HD Electronics with LED technology and USB seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of New computers with USB seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of TV, audio from the cheapest seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of TV, audio in sale seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "title of TV, audio plasma with HDMI seo category"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "tv-audio-from-cheapest"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "tv-audio-from-cheapest-b2b"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "tv-audio-in-sale"
 msgstr ""
 
+#: src/DataFixtures/Demo/ReadyCategorySeoDataFixture.php
 msgid "tv-audio-plasma-with-hdmi"
 msgstr ""
 
+#: src/DataFixtures/Demo/ParameterColorValueDataFixture.php
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "white"
 msgstr ""
 
+#: src/DataFixtures/Demo/ProductDataFixture.php
 msgid "wood"
 msgstr ""
 
+#: src/DataFixtures/Demo/UnitDataFixture.php
 msgid "years"
 msgstr ""
 
+#: src/DataFixtures/Demo/SettingValueDataFixture.php
 msgid "| Demo eshop"
 msgstr ""

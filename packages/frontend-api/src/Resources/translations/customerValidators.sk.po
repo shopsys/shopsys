@@ -10,6 +10,7 @@ msgstr "Číslo bankového účtu môže obsahovať iba písmená, čísla, lom�
 msgid "Bank account number cannot be longer than {{ limit }} characters"
 msgstr "Číslo bankového účtu nemôže byť dlhšie ako {{ limit }} znakov"
 
+#: src/Component/Constraints/UniqueBillingAddressApi.php
 msgid "Billing address company number {{ company_number }} already exists. Contact customer support."
 msgstr "IČO spoločnosti {{ company_number }} na fakturačnej adrese už existuje. Kontaktujte zákaznícku podporu."
 
@@ -28,24 +29,30 @@ msgstr "Názov reklamovaného produktu nemôže byť dlhší ako {{ limit }} zna
 msgid "Complaint item name is required"
 msgstr "Názov reklamovaného produktu je povinný"
 
+#: src/Component/Constraints/CustomerUserRoleGroupAssignable.php
 msgid "Customer role group cannot be assigned."
 msgstr "Túto skupinu rolí zákazníka nemôžete priradiť."
 
+#: src/Component/Constraints/CustomerUserRoleGroupAllowEdit.php
 msgid "Customer role group cannot be changed."
 msgstr "Skupina rolí zákazníka sa nedá zmeniť."
 
+#: src/Component/Constraints/CustomerUserRoleGroup.php
 msgid "Customer role group not found."
 msgstr "Skupina rolí zákazníka nebola nájdená."
 
 msgid "Description is required"
 msgstr "Popis je povinný"
 
+#: src/Model/Customer/User/RegistrationDataFactory.php
 msgid "Email cannot be longer than {{ limit }} characters"
 msgstr "E-mail nemôže byť dlhší ako {{ limit }} znakov"
 
+#: src/Model/Customer/User/RegistrationDataFactory.php
 msgid "Email is not filled"
 msgstr "E-mail nie je vyplnený"
 
+#: src/Model/Customer/User/RegistrationDataFactory.php
 msgid "Email is not valid"
 msgstr "E-mail nie je platný"
 
@@ -73,6 +80,7 @@ msgstr "Nové heslo musí mať najmenej {{ limit }} znakov"
 msgid "Old password must be at least {{ limit }} characters long"
 msgstr "Staré heslo musí mať najmenej {{ limit }} znakov"
 
+#: src/Component/Constraints/PromoCode.php
 msgid "Only one promo code can be applied in the cart."
 msgstr "V košíku je možné uplatniť iba jeden zľavový kupón."
 
@@ -91,21 +99,28 @@ msgstr "Číslo objednávky alebo dokladu je povinné"
 msgid "Password must be at least {{ limit }} characters long"
 msgstr "Heslo musí mať najmenej {{ limit }} znakov"
 
+#: src/Component/Constraints/PaymentInExistingOrder.php
 msgid "Payment cannot be changed"
 msgstr "Platba sa nedá zmeniť"
 
+#: src/Component/Constraints/PaymentInOrder.php
 msgid "Payment must be set in cart before sending the order"
 msgstr "Platba musí byť nastavená v košíku pred odoslaním objednávky"
 
+#: src/Component/Constraints/PaymentInCart.php
+#: src/Component/Constraints/PaymentInOrder.php
 msgid "Payment with provided UUID is not available"
 msgstr "Platba s uvedeným UUID nie je dostupná"
 
+#: src/Component/Constraints/PaymentInExistingOrder.php
 msgid "Payment {{ paymentUuid }} cannot be used with SWIFT {{ swift }}"
 msgstr "Platba {{ paymentUuid }} sa nedá použiť so SWIFT kódom {{ swift }}"
 
+#: src/Component/Constraints/PaymentInExistingOrder.php
 msgid "Payment {{ paymentUuid }} is not available for order {{ orderUuid }}"
 msgstr "Platba {{ paymentUuid }} nie je dostupná pre objednávku {{ orderUuid }}"
 
+#: src/Component/Constraints/TransportInCart.php
 msgid "Pickup place with provided UUID is not available"
 msgstr "Výdajné miesto s uvedeným UUID nie je dostupné"
 
@@ -115,6 +130,7 @@ msgstr "Prosím, priložte súbory"
 msgid "Please check Tax number format"
 msgstr "Prosím, skontrolujte formát DIČ"
 
+#: src/Component/Constraints/PaymentTransportRelation.php
 msgid "Please choose a valid combination of transport and payment"
 msgstr "Prosím, vyberte platnú kombináciu dopravy a platby"
 
@@ -202,12 +218,15 @@ msgstr "Prosím, vyplňte iba čísla"
 msgid "Postcode cannot be longer than {{ limit }} characters"
 msgstr "PSČ nemôže byť dlhšie ako {{ limit }} znakov"
 
+#: src/Component/Constraints/PromoCode.php
 msgid "Promo code is already applied in the current cart."
 msgstr "Zľavový kupón je už použitý v aktuálnom košíku."
 
+#: src/Component/Constraints/PromoCode.php
 msgid "Promo code is available for registered customers only."
 msgstr "Zľavový kupón je dostupný iba pre registrovaných zákazníkov."
 
+#: src/Component/Constraints/PromoCode.php
 msgid "Promo code is not available for your pricing group. Maybe you forgot to log in."
 msgstr "Zľavový kupón nie je dostupný pre vašu cenovú skupinu. Možno ste zabudli sa prihlásiť."
 
@@ -226,18 +245,24 @@ msgstr "Spôsob riešenia je povinný"
 msgid "Review text cannot be longer than {{ limit }} characters"
 msgstr "Text recenzie nesmie byť dlhší ako {{ limit }} znakov"
 
+#: src/Component/Constraints/ComplaintResolution.php
 msgid "Selected complaint resolution is not supported"
 msgstr "Vybraný spôsob riešenia reklamácie nie je podporovaný"
 
+#: src/Component/Constraints/ComplaintResolution.php
 msgid "Selected complaint resolution requires bank account number to be filled"
 msgstr "Vybraný spôsob riešenia reklamácie vyžaduje vyplnenie čísla bankového účtu"
 
+#: src/Component/Constraints/TransportInOrder.php
 msgid "Selected transport is not available"
 msgstr "Vybraná doprava nie je dostupná"
 
+#: src/Component/Constraints/TransportInCart.php
+#: src/Component/Constraints/TransportInOrder.php
 msgid "Selected transport needs to have pickup place identifier set"
 msgstr "Vybraná doprava vyžaduje nastavenie identifikátora výdajného miesta"
 
+#: src/Component/Constraints/TransportInCart.php
 msgid "Selected transport weight limit has been exceeded"
 msgstr "Hmotnostný limit vybranej dopravy bol prekročený"
 
@@ -265,51 +290,66 @@ msgstr "Telefónna predvoľba nemôže byť dlhšia ako {{ limit }} znakov"
 msgid "The file {{ name }} is too big."
 msgstr "Súbor {{ name }} je príliš veľký."
 
+#: src/Component/Constraints/GiftVoucher.php
 msgid "The gift voucher has already been redeemed or cancelled."
 msgstr "Darčekový poukaz už bol uplatnený alebo stornovaný."
 
+#: src/Component/Constraints/GiftVoucher.php
 msgid "The gift voucher is already applied in the current cart."
 msgstr "Darčekový poukaz je už v košíku uplatnený."
 
+#: src/Component/Constraints/GiftVoucher.php
 msgid "The gift voucher is no longer valid. Check it, please."
 msgstr "Darčekový poukaz už nie je platný. Skontrolujte ho, prosím."
 
+#: src/Component/Constraints/GiftVoucher.php
 msgid "The gift voucher is not valid. Check it, please."
 msgstr "Darčekový poukaz nie je platný. Skontrolujte ho, prosím."
 
+#: src/Component/Constraints/PaymentInCart.php
 msgid "The payment is not allowed in combination with already selected transport"
 msgstr "Táto platba nie je povolená v kombinácii s už vybratou dopravou"
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code can only be used for a higher total price."
 msgstr "Zľavový kupón sa dá použiť iba pri vyššej celkovej cene."
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is no longer valid. Check it, please."
 msgstr "Zľavový kupón už nie je platný. Prosím, skontrolujte ho."
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is not applicable to any of the products in your cart. Check it, please."
 msgstr "Zľavový kupón sa nedá použiť na žiaden z produktov vo vašom košíku. Prosím, skontrolujte ho."
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is not needed because electronic gift vouchers in your cart are delivered by email for free."
 msgstr "Zľavový kupón nie je potrebný, elektronické darčekové poukazy vo vašom košíku sú doručované e-mailom zadarmo."
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is not valid or it has been already used. Check it, please."
 msgstr "Zľavový kupón nie je platný alebo už bol použitý. Prosím, skontrolujte ho."
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is not valid yet. Check it, please."
 msgstr "Zľavový kupón ešte nie je platný. Prosím, skontrolujte ho."
 
+#: src/Component/Constraints/TransportInCart.php
 msgid "The transport is not allowed in combination with already selected payment"
 msgstr "Táto doprava nie je povolená v kombinácii s už vybratou platbou"
 
+#: src/Component/Constraints/ProductInOrder.php
 msgid "There are no products in the cart"
 msgstr "V košíku nie sú žiadne produkty"
 
 msgid "This email is already registered"
 msgstr "Tento e-mail je už zaregistrovaný"
 
+#: src/Component/Constraints/TransportInOrder.php
 msgid "Transport must be set in cart before sending the order"
 msgstr "Doprava musí byť nastavená v košíku pred odoslaním objednávky"
 
+#: src/Component/Constraints/TransportInCart.php
 msgid "Transport with provided UUID is not available"
 msgstr "Doprava s uvedeným UUID nie je dostupná"
 
@@ -319,9 +359,11 @@ msgstr "Typ súboru {{ name }} nie je podporovaný."
 msgid "You can upload up to {{ limit }} photos"
 msgstr "Môžete nahrať najviac {{ limit }} fotografií"
 
+#: src/Component/Constraints/CustomerUserRoleGroupChangeAllowed.php
 msgid "You cannot change the role group of this customer user to this role group."
 msgstr "Skupinu rolí tohto zákazníka nemôžete zmeniť na túto skupinu."
 
+#: src/Component/Constraints/DeliveryAddressUuid.php
 msgid "You must be logged in if you want to provide the delivery address UUID in the order input"
 msgstr "Musíte byť prihlásený, ak chcete zadať UUID dodacej adresy v objednávke"
 

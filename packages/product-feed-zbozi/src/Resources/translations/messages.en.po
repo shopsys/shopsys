@@ -4,20 +4,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/Form/ZboziProductFormType.php
 msgid "Maximum price per click"
 msgstr "Maximum price per click"
 
+#: src/Form/ZboziProductFormType.php
 msgid "Maximum price per click in offers"
 msgstr "Maximum price per click in offers"
 
+#: src/Form/ZboziProductFormType.php
 msgid "Offer in feed"
 msgstr "Offer in feed"
 
+#: src/Form/CategoryFormType.php
 msgid "Zbozi category"
 msgstr "Zbozi category"
 
+#: src/Form/CategoryFormType.php
 msgid "Zbozi.cz category"
 msgstr "Zbozi.cz category"
 
+#: src/Form/CategoryCrudExtension.php
+#: src/Form/ZboziProductCrudExtension.php
 msgid "Zbozi.cz product feed"
 msgstr "Zbozi.cz product feed"

@@ -4,8 +4,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/Controller/Admin/CustomerUserController.php
 msgid "Customer not found."
 msgstr ""
 
+#: src/Model/Customer/User/CustomerUserLoginInformationProvider.php
 msgid "{0}Customer has not logged in yet.|[1,Inf[ Customer uses login via %loginTypes%."
 msgstr ""

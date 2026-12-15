@@ -4,4070 +4,5956 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
-msgid "Articles in footer %number%"
-msgstr ""
-
-msgid "Bulk coupons with prefix %prefix%"
-msgstr ""
-
-msgid "Complaint - %statusName%"
-msgstr ""
-
-msgid "Created [complaint]"
-msgstr ""
-
-msgid "Created [inquiry]"
-msgstr ""
-
-msgid "Do you really want to display %count% product?|Do you really want to display %count% products?"
-msgstr ""
-
-msgid "Do you really want to hide %count% product?|Do you really want to hide %count% products?"
-msgstr ""
-
-msgid "Gift voucher %code%"
-msgstr ""
-
-msgid "Name [person]"
-msgstr ""
-
-msgid "Order - %statusName%"
-msgstr ""
-
-msgid "Order number %number%"
-msgstr ""
-
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
 msgid "\"Valid to\" must be greater than \"Valid from\""
 msgstr ""
 
+#: src/Resources/views/Mail/ContactForm/mail.html.twig
 msgid "%name% agrees with privacy policy."
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "(minutes:seconds)"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationSelectorFormType.php
 msgid "-- Choose a flag --"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationSelectorFormType.php
 msgid "-- Choose a value --"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationSelectorFormType.php
 msgid "-- Choose an ordering --"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "-- Choose area --"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/PrivacyPolicySettingFormType.php
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
+#: src/Form/Admin/ProductReviewPolicy/ProductReviewPolicySettingFormType.php
+#: src/Form/Admin/UserConsentPolicy/UserConsentPolicySettingFormType.php
 msgid "-- Choose article --"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "-- Choose article position --"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "-- Choose brand --"
 msgstr ""
 
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
 msgid "-- Choose default prefix --"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "-- Choose group --"
 msgstr ""
 
+#: src/Form/PhoneType.php
 msgid "-- Choose prefix --"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "-- Choose transport group --"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
+#: src/Form/Admin/Product/Unit/UnitSettingFormType.php
 msgid "-- Choose unit --"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
 msgid "-- Create new price list --"
 msgstr ""
 
+#: src/Form/Admin/BestsellingProduct/BestsellingProductFormType.php
 msgid "-- auto filled --"
 msgstr ""
 
+#: src/Form/AdditionalServicePriceAndVatTableByDomainsType.php
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "---"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Stock/ProductStockFormType.php
 msgid "0"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
+#: src/Form/Admin/FriendlyUrl/FriendlyUrlFormType.php
 msgid "301 (Permanent redirect)"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
+#: src/Form/Admin/FriendlyUrl/FriendlyUrlFormType.php
 msgid "302 (Temporary redirect)"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">Domain \"%domainName%\" has no default warehouse.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">Phone prefixes are not configured for domain %domainName%.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">Privacy policy article for domain %domainName% is not set.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">Product review policy article for domain %domainName% is not set.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">Public holidays for year %year% are not set.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">Shipping or payment is not set for domain %domainName%.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">Some required email templates are not fully set.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">Term and conditions article for domain %domainName% is not set.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">There are no countries, you need to create some.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">There are no warehouses, you need to create some.</a>"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "<a href=\"%url%\">User consent policy article for domain %domainName% is not set.</a>"
 msgstr ""
 
+#: src/Controller/Admin/PromoCodeController.php
 msgid "<strong>%count%</strong> promo code has been created|<strong>%count%</strong> promo codes have been created"
 msgstr ""
 
+#: src/Controller/Admin/CategorySeoController.php
 msgid "<strong><a href=\"{{ url }}\">SEO category</a></strong> has been saved"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "A customer has requested withdrawal from contract for the following order"
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleProvider.php
 msgid "Access to all the complaints created under the user's company"
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleProvider.php
 msgid "Access to all the orders created under the user's company"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Accessories"
 msgstr ""
 
+#: src/Model/Module/ModuleList.php
 msgid "Accessories in purchase confirmation box"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Resources/views/Front/Content/Payment/qrCode.html.twig
 msgid "Account number"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Model/Order/PromoCode/Grid/PromoCodeGridFactory.php
 msgid "Active"
 msgstr ""
 
+#: src/Form/AbstractMultiplePickerType.php
 msgid "Add"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFlagCollectionType.php
 msgid "Add another flag"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeLimitCollectionType.php
 msgid "Add another limit"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/MailWhitelistFormType.php
 msgid "Add another mail whitelist pattern"
 msgstr ""
 
+#: src/Form/ProductParameterValueType.php
 msgid "Add another parameter"
 msgstr ""
 
+#: src/Form/TransportInputPricesType.php
 msgid "Add another price with weight limit"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Add customer user"
 msgstr ""
 
+#: src/Form/FilesType.php
 msgid "Add files"
 msgstr ""
 
+#: src/Form/InteractiveCollectionType.php
 msgid "Add item"
 msgstr ""
 
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
 msgid "Add language combination"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeLimitCollectionType.php
 msgid "Add limit"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Add new customer user to %companyName%"
 msgstr ""
 
+#: src/Form/Admin/Store/OpeningHours/OpeningHoursRangeCollectionFormType.php
 msgid "Add opening hours"
 msgstr ""
 
+#: src/Form/ProductsType.php
 msgid "Add product"
 msgstr ""
 
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
 msgid "Add some alternate language combinations"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFlagCollectionType.php
 msgid "Add some flag"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/MailWhitelistFormType.php
 msgid "Add some mail whitelist patterns"
 msgstr ""
 
+#: src/Form/ProductParameterValueType.php
 msgid "Add some parameters"
 msgstr ""
 
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
 msgid "Add to products"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Add variant"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Add video"
 msgstr ""
 
+#: assets/js/admin/components/PickerWindow.js
+#: assets/js/admin/components/PriceListProductPickerWindow.js
+#: assets/js/admin/components/ProductsPickerWindow.js
 msgid "Added"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Additional description for Zboží.cz"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Additional information"
 msgstr ""
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "Additional login info"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Additional services"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Address"
 msgstr ""
 
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
 msgid "Admin inquiry detail URL"
 msgstr ""
 
+#: src/Controller/Admin/LocalizationController.php
 msgid "Administration localization was changed to \"%locale%\""
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Administrator \"{{ name }}\" now has superadmin permissions."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Administrator <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created. A link to set a password has been sent to his email."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Administrator <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Administrator <strong>{{ name }}</strong> deleted."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Administrator <strong>{{ name }}</strong> is the only one and can't be deleted."
 msgstr ""
 
+#: src/Model/Mail/MailTemplateSender/AdministratorResetPasswordMailTemplateSender.php
 msgid "Administrator ID"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
 msgid "Administrator role group <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was created"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
 msgid "Administrator role group <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was edited"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
 msgid "Administrator role group <strong>{{ name }}</strong> deleted."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Administrators"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Administrators overview"
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "All feeds successfully scheduled."
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleProvider.php
+#: src/Model/Customer/User/Role/CustomerUserRoleSectionProvider.php
 msgid "All roles"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductMassActionFormType.php
 msgid "All search results"
 msgstr ""
 
+#: src/Form/Admin/Transfer/TransferIssueSearchFormType.php
 msgid "All transfers"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Allow negative stock"
 msgstr ""
 
+#: src/Form/Admin/Order/Status/OrderStatusFormType.php
+#: src/Model/Order/Status/Grid/OrderStatusGridFactory.php
 msgid "Allow product reviews"
 msgstr ""
 
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
 msgid "Alternate language domains"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Alternate language settings"
 msgstr ""
 
+#: src/Controller/Admin/SeoController.php
 msgid "Alternate language settings modified"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "An email with 6 digit code was sent to your email address."
 msgstr ""
 
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
 msgid "Ancestor category"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Applies to Heureka, Google, Zboží.cz and Mergado feeds together."
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdminDomainsFormType.php
 msgid "Apply"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Apply according to customer"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Apply according to date and time limit"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Apply according to product flags"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Apply according to the total price of the order"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Apply to selected brands"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Apply to selected categories"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Apply to selected products"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewImageFormType.php
+#: src/Model/ProductReview/ProductReviewStatusEnum.php
 msgid "Approved"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Approved with zero amount"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Are you sure you want to promote this user to Superadmin?"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Area"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Article"
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Article \"%name%\" set for displaying legal conditions. This setting will be lost. Do you really want to delete it?"
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Article \"%name%\" set for displaying product review policy information. This setting will be lost. Do you really want to delete it?"
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Article \"%name%\" set for displaying user consent policy information. This setting will be lost. Do you really want to delete it?"
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Article <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Article <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Article <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Article data"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Article image"
 msgstr ""
 
+#: src/Model/Blog/Article/BlogArticleStatusEnum.php
 msgid "Article is accessible via direct URL only, with noindex/nofollow."
 msgstr ""
 
+#: src/Model/Blog/Article/BlogArticleStatusEnum.php
 msgid "Article is only visible in administration."
 msgstr ""
 
+#: src/Model/Blog/Article/BlogArticleStatusEnum.php
 msgid "Article is ready to be displayed on the storefront."
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
+#: src/Model/Article/ArticleFacade.php
+msgid "Articles in footer %number%"
+msgstr ""
+
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Articles overview"
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Articles without positioning"
 msgstr ""
 
+#: src/Form/ProductType.php
 msgid "Assign product"
 msgstr ""
 
+#: assets/js/admin/components/PriceListProductPicker.js
+#: assets/js/admin/components/productsPicker.js
 msgid "Assign products"
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Assign products with parameters to the category first."
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Assign to category"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Assigned stores"
 msgstr ""
 
+#: src/Component/EntityLog/ChangeSet/Formatter/ResolvedChangesFormatter.php
 msgid "Attribute %attribute% was changed %changes%"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Authentication code"
 msgstr ""
 
+#: src/Form/Admin/Blog/BlogArticleFormType.php
 msgid "Author"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Authorized service"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Autocomplete favorites"
 msgstr ""
 
+#: src/Controller/Admin/AutocompleteController.php
 msgid "Autocomplete favorites successfully saved for the selected domain."
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Automated filters"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Available"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Available payment methods"
 msgstr ""
 
+#: src/Form/WysiwygTypeExtension.php
 msgid "Available placeholders"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Available shipping methods"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Average duration from all runs in last seven days"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Avg duration"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Resources/views/Front/Content/Payment/qrCode.html.twig
 msgid "BIC/Swift"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/CategorySeoFilterFormType.php
 msgid "Back to category selection"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
+#: src/Controller/Admin/DeliveryAddressController.php
 msgid "Back to customer {{ name }}"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationFormType.php
 msgid "Back to overview of available combinations"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationSelectorFormType.php
 msgid "Back to parameter selection"
 msgstr ""
 
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
 msgid "Background color"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Bank account number"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Bank account payment declined"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Bank payment confirmed by advice"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Bank payment confirmed by statement"
 msgstr ""
 
+#: src/Model/Payment/PaymentTypeEnum.php
 msgid "Bank transfer"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Bank transfer not completed"
 msgstr ""
 
+#: src/Model/Payment/PaymentTypeEnum.php
+#: src/Model/Product/ProductTypeEnum.php
 msgid "Basic"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationSelectorFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Product/Flag/FlagFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
+#: src/Form/Admin/Seo/SeoPageFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Basic information"
 msgstr ""
 
+#: src/Model/Order/PromoCode/Grid/PromoCodeMassGeneratedBatchGridFactory.php
 msgid "Batch ID"
 msgstr ""
 
+#: src/Controller/Admin/ComplaintStatusController.php
 msgid "Because status \"%name%\" is used with other complaints also, you have to choose a new status which will replace the existing one. Which status you want to set to these complaints? When changing this, there won't be emails sent to customers."
 msgstr ""
 
+#: src/Controller/Admin/OrderStatusController.php
 msgid "Because status \"%name%\" is used with other orders also, you have to choose a new status which will replace the existing one. Which status you want to set to these orders? When changing this, there won't be emails sent to customers."
 msgstr ""
 
+#: src/Controller/Admin/BestsellingProductController.php
 msgid "Best-selling products of category <strong><a href=\"{{ url }}\">{{ name }}</a></strong> set."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Bestsellers"
 msgstr ""
 
+#: src/Form/Admin/BestsellingProduct/BestsellingProductFormType.php
 msgid "Bestselling products"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Billing address"
 msgstr ""
 
+#: src/Controller/Admin/BillingAddressController.php
 msgid "Billing address <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Billing and delivery address"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Billing data"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Blog"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Blog article"
 msgstr ""
 
+#: src/Controller/Admin/BlogArticleController.php
 msgid "Blog article <strong><a href=\"{{ url }}\">{{ name }}</a></strong> has been created"
 msgstr ""
 
+#: src/Controller/Admin/BlogArticleController.php
 msgid "Blog article <strong><a href=\"{{ url }}\">{{ name }}</a></strong> has been updated"
 msgstr ""
 
+#: src/Controller/Admin/BlogArticleController.php
 msgid "Blog article <strong>{{ name }}</strong> has been removed"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Blog articles"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Blog categories"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Blog category"
 msgstr ""
 
+#: src/Controller/Admin/BlogCategoryController.php
 msgid "Blog category <strong><a href=\"{{ url }}\">{{ name }}</a></strong> has been created"
 msgstr ""
 
+#: src/Controller/Admin/BlogCategoryController.php
 msgid "Blog category <strong><a href=\"{{ url }}\">{{ name }}</a></strong> has been updated"
 msgstr ""
 
+#: src/Controller/Admin/BlogCategoryController.php
 msgid "Blog category <strong>{{ name }}</strong> has been removed"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Model/Product/AdvancedSearch/Filter/ProductBrandFilter.php
 msgid "Brand"
 msgstr ""
 
+#: src/Controller/Admin/BrandController.php
 msgid "Brand <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/BrandController.php
 msgid "Brand <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/BrandController.php
 msgid "Brand <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Brands"
 msgstr ""
 
+#: assets/js/admin/bootstrap/file_input.js
 msgid "Browse files"
 msgstr ""
 
+#: assets/js/admin/components/PromoCodeGroup.js
+msgid "Bulk coupons with prefix %prefix%"
+msgstr ""
+
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Bulk creation of promo codes"
 msgstr ""
 
+#: src/Controller/Admin/ProductController.php
 msgid "Bulk editing done"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Bulk promo code generation"
 msgstr ""
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Button text"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductPromotionXyType.php
 msgid "Buy quantity"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/CategorySeoFilterFormType.php
 msgid "By flag"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "By how many working days the service extends the estimated delivery time of the order."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "CMS"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
 msgid "CSV file"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
 msgid "CSV file must be in UTF-8 encoding with columns \"{{ columns }}\". A comma is recommended as a column delimiter and a dot (.) as a decimal separator."
 msgstr ""
 
+#: src/Form/Admin/Stock/StockSettingsFormType.php
 msgid "Calendar days needed to move the goods to the store warehouse when the store does not have enough in stock (or has no warehouse assigned). They are added to the expected personal pickup date; when the resulting day is not a delivery day of the transport or the store is closed, the date is moved to the nearest allowed day."
 msgstr ""
 
+#: assets/js/admin/components/FilePicker.js
 msgid "Cancel"
 msgstr ""
 
+#: src/Migrations/Version20180603135341.php
 msgid "Canceled"
 msgstr ""
 
+#: src/Model/GiftVoucher/GiftVoucherStatusEnum.php
 msgid "Cancelled"
 msgstr ""
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "Cannot read file."
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Canonical URL"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Cardholder canceled the payment"
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleProvider.php
 msgid "Cart manipulation and order creation"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Model/Product/AdvancedSearch/Filter/ProductCatnumFilter.php
+#: src/Model/Product/ProductGridFactory.php
 msgid "Catalog number"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Categories"
 msgstr ""
 
+#: assets/js/admin/components/CategoryTreeSorting.js
 msgid "Categories order saved."
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
+#: src/Form/Admin/Category/TopCategory/TopCategoriesFormType.php
+#: src/Model/Product/AdvancedSearch/Filter/ProductCategoryFilter.php
 msgid "Category"
 msgstr ""
 
+#: src/Controller/Admin/CategoryController.php
 msgid "Category <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/CategoryController.php
 msgid "Category <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was modified"
 msgstr ""
 
+#: src/Controller/Admin/CategoryController.php
 msgid "Category <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationFormType.php
 msgid "Category description"
 msgstr ""
 
+#: src/Model/CategorySeo/ReadyCategorySeoMixGridFactory.php
 msgid "Category name"
 msgstr ""
 
+#: src/Controller/Admin/TopCategoryController.php
 msgid "Category settings on the main page successfully changed"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Category with prefilled filters"
 msgstr ""
 
+#: assets/js/admin/components/PriceListProductPicker.js
 msgid "Changing the domain will cause the loss of unsaved changes. Do you want to continue?"
 msgstr ""
 
+#: src/Form/AbstractSinglePickerType.php
 msgid "Choose"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/PrivacyPolicySettingFormType.php
 msgid "Choose article, which will serve as privacy policy with which the customer has to agree when creating order or registering user."
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Choose article, which will serve as terms and conditions with which the customer has to agree when creating order."
 msgstr ""
 
+#: src/Form/BlogArticleAuthorPickerType.php
 msgid "Choose author"
 msgstr ""
 
+#: src/Form/ProductType.php
 msgid "Choose product"
 msgstr ""
 
+#: src/Form/Admin/ProductReviewPolicy/ProductReviewPolicySettingFormType.php
 msgid "Choose the article that explains how product reviews are collected, verified, and moderated on this domain. Customers see a link to it next to the reviews."
 msgstr ""
 
+#: src/Form/Admin/UserConsentPolicy/UserConsentPolicySettingFormType.php
 msgid "Choose the article that provides information about how user consent is obtained, managed, and withdrawn on this domain."
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Chosen payment information (image, name, price)"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Chosen payment name"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Chosen shipping information (image, name, price)"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Chosen shipping name"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Seo/SeoSettingFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "City"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Clean Storefront Cache"
 msgstr ""
 
+#: assets/js/admin/components/SinglePicker.js
 msgid "Close"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Country/CountryFormType.php
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
+#: src/Model/GiftVoucher/Grid/GiftVoucherGridFactory.php
+#: src/Model/Order/PromoCode/Grid/PromoCodeGridFactory.php
+#: src/Model/Pricing/Currency/Grid/CurrencyGridFactory.php
 msgid "Code"
 msgstr ""
 
+#: src/Resources/views/Mail/GiftVoucher/giftVoucherPdf.html.twig
 msgid "Code for redemption"
 msgstr ""
 
+#: src/Form/Admin/Heureka/HeurekaShopCertificationFormType.php
 msgid "Code of service Heureka - Verified by Customer"
 msgstr ""
 
+#: assets/js/admin/components/PromoCodeGroup.js
 msgid "Collapse"
 msgstr ""
 
+#: src/Component/EntityLog/ChangeSet/Formatter/ResolvedChangesFormatter.php
 msgid "Collection %collectionAttribute% was changed:<br> %changes%"
 msgstr ""
 
+#: src/Form/Admin/Product/Flag/FlagFormType.php
+#: src/Model/Product/Flag/FlagGridFactory.php
 msgid "Color"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueFormType.php
 msgid "Color pattern icon"
 msgstr ""
 
+#: src/Model/CategorySeo/ReadyCategorySeoMixGridFactory.php
 msgid "Combination of parameters and their values"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Communication with customer"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Company"
 msgstr ""
 
+#: src/Model/Inquiry/InquiryGridFactory.php
 msgid "Company (Company number)"
 msgstr ""
 
+#: src/Model/Customer/User/AdvancedSearch/Filter/CustomerUserCompanyTaxNumberFilter.php
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
 msgid "Company Tax number"
 msgstr ""
 
+#: src/Model/Customer/User/AdvancedSearch/Filter/CustomerUserCompanyCustomerFilter.php
 msgid "Company customer"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Company data"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Company description"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Seo/SeoSettingFormType.php
+#: src/Model/Customer/User/AdvancedSearch/Filter/CustomerUserCompanyNameFilter.php
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
 msgid "Company name"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Seo/SeoSettingFormType.php
+#: src/Model/Customer/User/AdvancedSearch/Filter/CustomerUserCompanyNumberFilter.php
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
 msgid "Company number"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Company registration number, e.g. 12345678. Do not confuse it with the tax identification number or VAT identification number."
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
+msgid "Complaint - %statusName%"
+msgstr ""
+
+#: src/Model/Mail/MailTemplateSender/ComplaintMailTemplateSender.php
 msgid "Complaint ID"
 msgstr ""
 
+#: src/Model/Complaint/ComplaintGridFactory.php
 msgid "Complaint Nr."
 msgstr ""
 
+#: src/Controller/Admin/ComplaintController.php
 msgid "Complaint Nr. <strong><a href=\"{{ url }}\">{{ number }}</a></strong> modified"
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleProvider.php
 msgid "Complaint creation"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Complaint detail URL"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Model/Complaint/AdvancedSearch/Filter/ComplaintNumberFilter.php
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Complaint number"
 msgstr ""
 
+#: src/Model/Mail/Grid/MailTemplateGridFactory.php
 msgid "Complaint status"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Complaints"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Complement to title"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Complement to title will be set as suffix to all titles e.g. if complement is set “ | My shop” and product name is “iPhone 7” the result title for this products page will be “iPhone 7 | My shop”."
 msgstr ""
 
+#: src/Resources/views/Mail/GiftVoucher/giftVoucherPdf.html.twig
 msgid "Conditions"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Confirm code and disable two-factor authentication"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Confirm code and enable two-factor authentication"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
+#: src/Model/ContactForm/ContactFormFacade.php
 msgid "Contact form"
 msgstr ""
 
+#: src/Controller/Admin/ContactFormSettingsController.php
 msgid "Contact form settings modified"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Contact us"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/Mail/MailTemplateFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
 msgid "Content"
 msgstr ""
 
+#: src/Form/Admin/CspHeaderSetting/CspHeaderSettingFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Content-Security-Policy header"
 msgstr ""
 
+#: src/Controller/Admin/CspHeaderController.php
 msgid "Content-Security-Policy header has been set."
 msgstr ""
 
+#: src/Controller/Admin/ParameterValueController.php
 msgid "Convert values associated with parameter - %name%"
 msgstr ""
 
+#: assets/js/admin/components/StoreCoordinates.js
 msgid "Coordinates could not be loaded for the entered address."
 msgstr "Coordinates could not be loaded for the entered address."
 
+#: assets/js/admin/components/StoreCoordinates.js
 msgid "Coordinates loaded"
 msgstr "Coordinates loaded"
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Copy administrator role group"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Could not reach authorization centre"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Countries"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Holidays/HolidaysImportFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Seo/SeoSettingFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Country"
 msgstr ""
 
+#: src/Controller/Admin/CountryController.php
 msgid "Country <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/CountryController.php
 msgid "Country <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Model/Country/Grid/CountryGridFactory.php
 msgid "Country code"
 msgstr ""
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Country code in <a href=\"%wikiLink%\" target=\"_blank\">ISO 3166-1 alpha-2</a>"
 msgstr ""
 
+#: src/Form/Admin/Product/VariantFormType.php
 msgid "Create"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Create and download CSV"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Create variant"
 msgstr ""
 
+#: src/Component/EntityLog/ChangeSet/Formatter/CollectionChangesFormatter.php
 msgid "Created %dataType%: %readableValue%"
 msgstr ""
 
+#: src/Model/Complaint/ComplaintGridFactory.php
+msgctxt "complaint"
+msgid "Created"
+msgstr ""
+
+#: src/Model/Inquiry/InquiryGridFactory.php
+msgctxt "inquiry"
+msgid "Created"
+msgstr ""
+
+#: src/Model/Watchdog/WatchdogGridFactory.php
 msgid "Created at"
 msgstr ""
 
+#: src/Model/Complaint/AdvancedSearch/Filter/ComplaintCreateDateFilter.php
+#: src/Model/Order/AdvancedSearch/Filter/OrderCreateDateFilter.php
 msgid "Created on"
 msgstr ""
 
+#: src/Controller/Admin/CountryController.php
+#: src/Controller/Admin/CustomerUserRoleGroupController.php
+#: src/Controller/Admin/FlagController.php
+#: src/Controller/Admin/ParameterController.php
+#: src/Controller/Admin/SeoPageController.php
+#: src/Model/Complaint/Status/Grid/ComplaintStatusInlineEdit.php
+#: src/Model/Order/Status/Grid/OrderStatusInlineEdit.php
+#: src/Model/Product/Unit/UnitInlineEdit.php
 msgid "Creating a record requires all domains to be enabled as domain-specific fields cannot be empty. If you want to proceed, select all domains in the Domain filter in the header first."
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Creation date"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Cron \"{{ name }}\" was disabled"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Cron \"{{ name }}\" was enabled"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Cron \"{{ name }}\" was scheduled"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Cron detail"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Cron detail - %name%"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Cron overview (%instanceName%)"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Cron runs"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Currencies and rounding"
 msgstr ""
 
+#: src/Controller/Admin/CurrencyController.php
 msgid "Currency <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Controller/Admin/CurrencyController.php
 msgid "Currency settings modified"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Custom"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Model/Complaint/ComplaintGridFactory.php
 msgid "Customer"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Customer <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Customer <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Customer <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateSender/CustomerMailTemplateSender.php
+#: src/Model/Order/AdvancedSearch/Filter/OrderCustomerIdFilter.php
 msgid "Customer ID"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Customer activation"
 msgstr ""
 
+#: src/Model/Order/AdvancedSearch/Filter/OrderCityFilter.php
 msgid "Customer city"
 msgstr ""
 
+#: src/Model/GiftVoucher/Grid/GiftVoucherGridFactory.php
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Customer email"
 msgstr ""
 
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
+#: src/Model/Order/AdvancedSearch/Filter/OrderEmailFilter.php
+#: src/Model/ProductQuestion/Mail/ProductQuestionMailTemplateVariablesProvider.php
 msgid "Customer email address"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Customer has not given PSD2 consent"
 msgstr ""
 
+#: src/Model/Order/AdvancedSearch/Filter/OrderLastNameFilter.php
 msgid "Customer last name"
 msgstr ""
 
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
+#: src/Model/Order/AdvancedSearch/Filter/OrderNameFilter.php
+#: src/Model/ProductQuestion/Mail/ProductQuestionMailTemplateVariablesProvider.php
 msgid "Customer name"
 msgstr ""
 
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
+#: src/Model/Order/AdvancedSearch/Filter/OrderPhoneNumberFilter.php
 msgid "Customer phone number"
 msgstr ""
 
+#: src/Model/ProductQuestion/Mail/ProductQuestionMailTemplateVariablesProvider.php
 msgid "Customer question"
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleProvider.php
 msgid "Customer sees prices"
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleProvider.php
 msgid "Customer self manage"
 msgstr ""
 
+#: src/Model/Order/AdvancedSearch/Filter/OrderStreetFilter.php
 msgid "Customer street"
 msgstr ""
 
+#: src/Controller/Admin/CustomerUserRoleGroupController.php
 msgid "Customer user role group <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was created"
 msgstr ""
 
+#: src/Controller/Admin/CustomerUserRoleGroupController.php
 msgid "Customer user role group <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was edited"
 msgstr ""
 
+#: src/Controller/Admin/CustomerUserRoleGroupController.php
 msgid "Customer user role group <strong>{{ name }}</strong> deleted."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Customer user role groups"
 msgstr ""
 
+#: src/Model/Order/AdvancedSearch/Filter/OrderCustomerIdFilter.php
 msgid "Customer with ID %customerId% not found."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Customers"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Customers overview"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Dashboard"
 msgstr ""
 
+#: src/Form/Admin/Store/ClosedDayFormType.php
 msgid "Date"
 msgstr ""
 
+#: src/Controller/Admin/TransferIssueController.php
 msgid "Date and time"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Date and time of order creation"
 msgstr ""
 
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Model/Blog/Article/BlogArticleGridFactory.php
 msgid "Date of creation"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Model/Blog/Article/BlogArticleGridFactory.php
 msgid "Date of publication"
 msgstr ""
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "Date of registration and privacy policy agreement"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockSettingsFormType.php
 msgid "Days for transfer between warehouses"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Days of the week when the transport delivers"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Days until delivery"
 msgstr ""
 
+#: src/Migrations/Version20240910054629.php
 msgid "Dear customer, <br /><br />Your complaint with number {complaint_number} from order number {order_number} created {date} with preferred resolution {complaint_resolution} has been finished. For more information, visit <a href=\"{complaint_detail_url}\" tabindex=\"0\">complaint detail</a>.<br /><br />Do you need anything else? Visit our <a href=\"{url}\" tabindex=\"0\">website</a>."
 msgstr ""
 
+#: src/Migrations/Version20261119110000.php
 msgid "Dear customer, <br /><br />Your complaint with number {complaint_number} from order number {order_number} created {date} with preferred resolution {complaint_resolution} has been rejected. For more information, visit <a href=\"{complaint_detail_url}\" tabindex=\"0\">complaint detail</a>.<br /><br />Do you need anything else? Visit our <a href=\"{url}\" tabindex=\"0\">website</a>."
 msgstr ""
 
+#: src/Migrations/Version20240910054629.php
 msgid "Dear customer, <br /><br />Your complaint with number {complaint_number} from order number {order_number} created {date} with preferred resolution {complaint_resolution} is being processed. For more information, visit <a href=\"{complaint_detail_url}\" tabindex=\"0\">complaint detail</a>.<br /><br />Do you need anything else? Visit our <a href=\"{url}\" tabindex=\"0\">website</a>."
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - account error"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - card blocked"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - card expired"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - insufficient funds"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - invalid CVV"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - limit reached"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - payment card error"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - payment not allowed"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - problem at issuer's side"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - technical issues"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined by issuer - wrong card number"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Declined in the 3DS server"
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Decrease"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Default (not set)"
 msgstr ""
 
+#: src/Component/Domain/DomainDataCreator.php
+#: src/Form/Admin/Vat/VatSettingsFormType.php
 msgid "Default VAT rate"
 msgstr ""
 
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
 msgid "Default phone prefix"
 msgstr ""
 
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
 msgid "Default phone prefix must be enabled"
 msgstr ""
 
+#: src/Component/Domain/DomainDataCreator.php
 msgid "Default pricing group"
 msgstr ""
 
+#: src/Controller/Admin/PricingGroupController.php
 msgid "Default pricing group settings modified"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Default store"
 msgstr ""
 
+#: src/Form/Admin/Product/Unit/UnitSettingFormType.php
 msgid "Default unit"
 msgstr ""
 
+#: src/Controller/Admin/UnitController.php
 msgid "Default unit settings modified"
 msgstr ""
 
+#: src/Form/Admin/Product/Unit/UnitSettingFormType.php
 msgid "Default unit will be used when creating new product"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Default warehouse"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Deferred payment option"
 msgstr ""
 
+#: src/Component/Grid/Grid.php
 msgid "Delete"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Delivered at"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Delivers on e-shop internal days as well"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Delivers on public holidays as well"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Delivery"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Delivery address"
 msgstr ""
 
+#: src/Controller/Admin/DeliveryAddressController.php
 msgid "Delivery address <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/DeliveryAddressController.php
 msgid "Delivery address <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/DeliveryAddressController.php
 msgid "Delivery address <strong>{{ deliveryAddressFullAddress }}</strong> deleted"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Delivery address is the same as billing address"
 msgstr ""
 
+#: src/Model/Complaint/AdvancedSearch/Filter/ComplaintDeliveryCityFilter.php
 msgid "Delivery city"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Delivery extension in working days"
 msgstr ""
 
+#: src/Model/Complaint/AdvancedSearch/Filter/ComplaintDeliveryLastNameFilter.php
 msgid "Delivery last name"
 msgstr ""
 
+#: src/Model/Complaint/AdvancedSearch/Filter/ComplaintDeliveryPhoneNumberFilter.php
 msgid "Delivery phone number"
 msgstr ""
 
+#: src/Model/Complaint/AdvancedSearch/Filter/ComplaintDeliveryStreetFilter.php
 msgid "Delivery street"
 msgstr ""
 
+#: src/Migrations/Version20260617120000.php
 msgid "Delivery to address"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/Product/VideoTokenType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Description"
 msgstr ""
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Description background color"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Description can be set on product detail of the main product."
 msgstr ""
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Description opacity"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Directions"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Disable two factor authentication"
 msgstr ""
 
+#: src/Model/Order/PromoCode/Grid/PromoCodeGridFactory.php
 msgid "Discount"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Discount (%)"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Discount type"
 msgstr ""
 
+#: src/Form/Admin/Product/Flag/FlagFormType.php
+#: src/Form/Admin/Product/ProductMassActionFormType.php
+#: src/Model/Product/Flag/FlagGridFactory.php
 msgid "Display"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Display and availability"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Display date FROM"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Display date TO"
 msgstr ""
 
+#: src/Model/Category/AutomatedFilter/NewProductsCategoryAutomatedFilter.php
 msgid "Display new products only"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/Country/CountryFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Stock/StockFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Display on"
 msgstr ""
 
+#: src/Model/Category/AutomatedFilter/OnStockCategoryAutomatedFilter.php
 msgid "Display on stock products only"
 msgstr ""
 
+#: src/Model/Category/AutomatedFilter/SpecialPricesCategoryAutomatedFilter.php
 msgid "Display products with special prices only"
 msgstr ""
 
+#: src/Component/UploadedFile/Grid/UploadedFileGridFactory.php
 msgid "Do you really want to delete this file? It will be permanently deleted and unassigned from related records."
 msgstr ""
 
+#: assets/js/admin/components/GridInlineEdit.js
 msgid "Do you really want to discard all changes?"
 msgstr ""
 
+#: assets/js/admin/components/MassActionConfirm.js
+msgid "Do you really want to display %count% product?|Do you really want to display %count% products?"
+msgstr ""
+
+#: assets/js/admin/components/MassActionConfirm.js
+msgid "Do you really want to hide %count% product?|Do you really want to hide %count% products?"
+msgstr ""
+
+#: src/Controller/Admin/TransferIssueController.php
 msgid "Do you really want to mark this issue as resolved?"
 msgstr ""
 
+#: src/Controller/Admin/CurrencyController.php
 msgid "Do you really want to remove currency \"%name%\" permanently?"
 msgstr ""
 
+#: assets/js/admin/components/OrderItems.js
 msgid "Do you really want to remove item \"<i>%itemName%</i>\" from the order?"
 msgstr ""
 
+#: src/Controller/Admin/PricingGroupController.php
 msgid "Do you really want to remove pricing group \"%name%\" permanently? It is not used anywhere."
 msgstr ""
 
+#: src/Controller/Admin/VatController.php
 msgid "Do you really want to remove rate \"%name%\" permanently? It is not used anywhere."
 msgstr ""
 
+#: src/Controller/Admin/ComplaintStatusController.php
 msgid "Do you really want to remove status of complaint \"%name%\" permanently? It is not used anywhere."
 msgstr ""
 
+#: src/Controller/Admin/OrderStatusController.php
 msgid "Do you really want to remove status of orders \"%name%\" permanently? It is not used anywhere."
 msgstr ""
 
+#: src/Controller/Admin/SeoPageController.php
 msgid "Do you really want to remove this SEO page?"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
 msgid "Do you really want to remove this administrator role group?"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Do you really want to remove this administrator?"
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Do you really want to remove this article?"
 msgstr ""
 
+#: src/Controller/Admin/BlogArticleController.php
 msgid "Do you really want to remove this blog article?"
 msgstr ""
 
+#: src/Controller/Admin/BrandController.php
 msgid "Do you really want to remove this brand? If it is used anywhere it will be unset."
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleGroupGridFactory.php
 msgid "Do you really want to remove this customer user role group?"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
+#: src/Form/Admin/Customer/BillingAddressAndRelatedInfoFormType.php
 msgid "Do you really want to remove this customer?"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressAndRelatedInfoFormType.php
 msgid "Do you really want to remove this delivery address?"
 msgstr ""
 
+#: src/Controller/Admin/FlagController.php
 msgid "Do you really want to remove this flag?"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Do you really want to remove this friendly URL? Removing friendly URL may have bad impact to SEO performance."
 msgstr ""
 
+#: src/Controller/Admin/GiftPlanController.php
 msgid "Do you really want to remove this gift plan?"
 msgstr ""
 
+#: src/Model/LanguageConstant/LanguageConstantGridFactory.php
 msgid "Do you really want to remove this language constant translation?"
 msgstr ""
 
+#: src/Model/Product/Parameter/ParameterGridFactory.php
 msgid "Do you really want to remove this parameter? Deleting the parameter will remove this parameter from the products and parameters of the extended SEO category where the parameter is assigned. This step is irreversible!"
 msgstr ""
 
+#: src/Model/Payment/Grid/PaymentGridFactory.php
 msgid "Do you really want to remove this payment?"
 msgstr ""
 
+#: src/Model/Product/ProductGridFactory.php
 msgid "Do you really want to remove this product?"
 msgstr ""
 
+#: src/Model/Order/PromoCode/Grid/PromoCodeGridFactory.php
 msgid "Do you really want to remove this promo code?"
 msgstr ""
 
+#: src/Model/Transport/Grid/TransportGridFactory.php
 msgid "Do you really want to remove this shipping?"
 msgstr ""
 
+#: src/Controller/Admin/NewsletterController.php
 msgid "Do you really want to remove this subscriber?"
 msgstr ""
 
+#: src/Controller/Admin/StockController.php
 msgid "Do you really want to remove this warehouse? By deleting this warehouse you will remove all stock quantities from products and association to stores. This step is irreversible!"
 msgstr ""
 
+#: src/Controller/Admin/UnitController.php
 msgid "Do you really want to remove unit \"%name%\" permanently? It is not used anywhere."
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Model/Complaint/ComplaintGridFactory.php
 msgid "Domain"
 msgstr ""
 
+#: src/Controller/Admin/DomainController.php
 msgid "Domain <strong>{{ name }}</strong> modified. Try clearing your browser cache (CTRL+F5) if you can't see the new icon."
 msgstr ""
 
+#: src/Controller/Admin/DomainController.php
 msgid "Domain name"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Domains"
 msgstr ""
 
+#: src/Migrations/Version20180603135341.php
 msgid "Done"
 msgstr ""
 
+#: src/Model/GiftVoucher/Grid/GiftVoucherGridFactory.php
 msgid "Download PDF"
 msgstr ""
 
+#: src/Model/Order/PromoCode/Grid/PromoCodeMassGeneratedBatchGridFactory.php
 msgid "Download file"
 msgstr ""
 
+#: src/Model/Blog/Article/BlogArticleStatusEnum.php
 msgid "Draft"
 msgstr ""
 
+#: src/Model/Order/PromoCode/Grid/PromoCodeGridFactory.php
 msgid "Duplicate"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Duplicate transaction"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Duplicate transaction reversal"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Duration (mm:ss)"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/MailWhitelistFormType.php
 msgid "E-mail addresses whitelist"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/MailWhitelistFormType.php
 msgid "E-mail whitelist is currently forced by MAILER_FORCE_WHITELIST environment variable. Whitelist is always active."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "E-mail whitelist settings"
 msgstr ""
 
+#: src/Controller/Admin/SuperadminController.php
 msgid "E-mail whitelist settings modified"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/MailWhitelistFormType.php
 msgid "E-mails are sent to addresses which comply with at least one regular expression. You can use <a href=\"https://regex101.com\">https://regex101.com</a> for validating regular expressions."
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "E-shop URL address"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "E-shop identification"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "E-shop name"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "E-shop response"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "EAN"
 msgstr ""
 
+#: src/Component/Grid/Grid.php
 msgid "Edit"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing SEO page"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing administrator"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Editing administrator - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing administrator role group"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
 msgid "Editing administrator role group - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing article"
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Editing article - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing bestseller"
 msgstr ""
 
+#: src/Controller/Admin/BillingAddressController.php
 msgid "Editing billing address - %name%"
 msgstr ""
 
+#: src/Controller/Admin/BlogArticleController.php
 msgid "Editing blog article - %name%"
 msgstr ""
 
+#: src/Controller/Admin/BlogCategoryController.php
 msgid "Editing blog category - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing brand"
 msgstr ""
 
+#: src/Controller/Admin/BrandController.php
 msgid "Editing brand - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing category"
 msgstr ""
 
+#: src/Controller/Admin/CategoryController.php
 msgid "Editing category - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing complaint"
 msgstr ""
 
+#: src/Controller/Admin/ComplaintController.php
 msgid "Editing complaint - Nr. %number%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing country"
 msgstr ""
 
+#: src/Controller/Admin/CountryController.php
 msgid "Editing country - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing customer"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Editing customer - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing customer user role group"
 msgstr ""
 
+#: src/Controller/Admin/CustomerUserRoleGroupController.php
 msgid "Editing customer user role group - %name%"
 msgstr ""
 
+#: src/Controller/Admin/DeliveryAddressController.php
 msgid "Editing delivery address - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing domain"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing email template"
 msgstr ""
 
+#: src/Controller/Admin/MailController.php
 msgid "Editing email template - %name%"
 msgstr ""
 
+#: src/Controller/Admin/UploadedFileController.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing file"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing flag"
 msgstr ""
 
+#: src/Controller/Admin/FlagController.php
 msgid "Editing flag - {{ name }}"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing gift plan"
 msgstr ""
 
+#: src/Controller/Admin/GiftPlanController.php
 msgid "Editing gift plan - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing gift voucher"
 msgstr ""
 
+#: src/Controller/Admin/GiftVoucherController.php
 msgid "Editing gift voucher - %code%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing order"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing parameter"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing parameter value of type color"
 msgstr ""
 
+#: src/Controller/Admin/ParameterValueController.php
 msgid "Editing parameter value of type color - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing payment"
 msgstr ""
 
+#: src/Controller/Admin/PaymentController.php
 msgid "Editing payment - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing product"
 msgstr ""
 
+#: src/Controller/Admin/ProductController.php
 msgid "Editing product - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing promo code"
 msgstr ""
 
+#: src/Controller/Admin/PromoCodeController.php
 msgid "Editing promo code - %code%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Editing shipping"
 msgstr ""
 
+#: src/Controller/Admin/TransportController.php
 msgid "Editing shipping - %name%"
 msgstr ""
 
+#: src/Controller/Admin/StockController.php
 msgid "Editing warehouse - %name%"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
+#: src/Controller/Admin/CustomerController.php
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Migrations/Version20260904093000.php
+#: src/Model/Customer/User/AdvancedSearch/Filter/CustomerUserEmailFilter.php
+#: src/Model/Inquiry/InquiryGridFactory.php
+#: src/Model/Mail/MailTemplateConfiguration.php
+#: src/Model/Transport/TransportTypeEnum.php
+#: src/Model/Watchdog/WatchdogGridFactory.php
+#: src/Resources/views/Mail/ContactForm/mail.html.twig
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Email"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Email allowed recipients (whitelist)"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "Email name"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Email newsletter"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Email settings"
 msgstr ""
 
+#: src/Controller/Admin/MailController.php
 msgid "Email settings modified."
 msgstr ""
 
+#: src/Controller/Admin/MailController.php
 msgid "Email template <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Email templates"
 msgstr ""
 
+#: src/Twig/MailerSettingExtension.php
 msgid "Email whitelist is enabled on some domains. Only emails matching the whitelist will be sent."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Enable two-factor authentication"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/MailWhitelistFormType.php
 msgid "Enable whitelist"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Enabled"
 msgstr ""
 
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
 msgid "Enabled phone prefixes"
 msgstr ""
 
+#: src/Form/Admin/Heureka/HeurekaShopCertificationFormType.php
 msgid "Enter 32-digit code which will be sent to server"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Enter in the store local time"
 msgstr ""
 
+#: src/Form/DateTimeType.php
 msgid "Enter the date and time in the format dd.mm.yyyy hh:mm (e.g. 31.12.2023 10:12:00)"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Enter the date in the format dd.mm.yyyy (e.g. 31.12.2023)"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Entered code is not valid"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Entity"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Entity ID"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/InputPriceTypeFormType.php
 msgid "Entry price type"
 msgstr ""
 
+#: src/Controller/Admin/MailController.php
 msgid "Error occurred while sending email."
 msgstr ""
 
+#: assets/js/admin/components/FileUpload.js
 msgid "Error occurred while uploading file."
 msgstr ""
 
+#: assets/js/admin/components/FileUpload.js
 msgid "Error occurred while uploading file: %message%"
 msgstr ""
 
+#: assets/js/admin/components/GridInlineEdit.js
+#: assets/js/common/utils/Ajax.js
 msgid "Error occurred, try again please."
 msgstr ""
 
+#: src/Model/Complaint/ComplaintResolutionEnum.php
 msgid "Exchange"
 msgstr ""
 
+#: src/Model/Pricing/Currency/Grid/CurrencyGridFactory.php
 msgid "Exchange rate"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Exclude from sale on domains"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Exclude from sale on whole eshop"
 msgstr ""
 
+#: src/Model/Product/AdvancedSearch/Filter/ProductCalculatedSellingDeniedFilter.php
 msgid "Excluded from sale"
 msgstr ""
 
+#: src/Form/Admin/Store/ClosedDayFormType.php
 msgid "Excluded stores"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Excluded transports"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/InputPriceTypeFormType.php
 msgid "Excluding VAT"
 msgstr ""
 
+#: src/Form/Admin/Domain/DomainFormType.php
 msgid "Existing icon"
 msgstr ""
 
+#: assets/js/admin/components/PromoCodeGroup.js
 msgid "Expand"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Expected delivery date"
 msgstr ""
 
+#: assets/js/admin/components/Statistics.js
 msgid "Expected maximum duration"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Expected restocking date"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Explanation"
 msgstr ""
 
+#: src/Component/UploadedFile/Grid/AbstractUploadedFileGridFactory.php
 msgid "Ext."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Extended SEO categories"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Extended SEO category - category selection"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Extended SEO category - combinations"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Extended SEO category - filters"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Extended SEO category - set combinations with SEO values"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Extended return period"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Extended warranty"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "External ID"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "External bridge ID"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "Facebook URL"
 msgstr ""
 
+#: src/Form/Admin/Autocomplete/AutocompleteFavoriteFormType.php
 msgid "Favorite Brands"
 msgstr ""
 
+#: src/Form/Admin/Autocomplete/AutocompleteFavoriteFormType.php
 msgid "Favorite Categories"
 msgstr ""
 
+#: src/Form/Admin/Autocomplete/AutocompleteFavoriteFormType.php
 msgid "Favorite Products"
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "Feed"
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "Feed \"{{ feedName }}\" not found."
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "Feed \"{{ feedName }}\" on domain ID {{ domainId }} not found."
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "Feed \"{{ feedName }}\" on domain ID {{ domainId }} successfully scheduled."
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "Feed \"{{ feedName }}\" successfully generated."
 msgstr ""
 
+#: src/Controller/Admin/UploadedFileController.php
 msgid "File <strong>{{ fileName }}</strong> deleted"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoRobotsSettingFormType.php
 msgid "File content"
 msgstr ""
 
+#: assets/js/admin/components/FileUpload.js
 msgid "File is in unsupported format"
 msgstr ""
 
+#: assets/js/admin/components/FileUpload.js
 msgid "File is too big"
 msgstr ""
 
+#: src/Controller/Admin/DomainController.php
 msgid "File type not supported."
 msgstr ""
 
+#: src/Form/AbstractFileUploadType.php
 msgid "File upload failed"
 msgstr ""
 
+#: src/Controller/Admin/DomainController.php
 msgid "File upload failed, try again please."
 msgstr ""
 
+#: src/Component/UploadedFile/Grid/AbstractUploadedFileGridFactory.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
 msgid "Filename"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Files"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Files overview"
 msgstr ""
 
+#: src/Controller/Admin/UploadedFileController.php
 msgid "Files uploaded:"
 msgstr ""
 
+#: src/Controller/Admin/CategorySeoController.php
 msgid "Fill URL also for selected domain"
 msgstr ""
 
+#: src/Controller/Admin/CategorySeoController.php
 msgid "Fill URL only for selected domain"
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Filter parameters"
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Filter parameters closed by default"
 msgstr ""
 
+#: assets/js/admin/components/MultiplePicker.js
+#: assets/js/admin/components/PriceListProductPicker.js
+#: assets/js/admin/components/productsPicker.js
 msgid "Finish assigning"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Finished at"
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "First column categories"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Model/Customer/User/AdvancedSearch/Filter/CustomerUserFirstNameFilter.php
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "First name"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "First name (may be empty when the customer registers via a social network)"
 msgstr ""
 
+#: src/Model/Complaint/ComplaintResolutionEnum.php
 msgid "Fix"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationSelectorFormType.php
+#: src/Model/CategorySeo/ReadyCategorySeoMixGridFactory.php
+#: src/Model/Product/AdvancedSearch/Filter/ProductFlagFilter.php
 msgid "Flag"
 msgstr ""
 
+#: src/Controller/Admin/FlagController.php
 msgid "Flag <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/FlagController.php
 msgid "Flag <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/FlagController.php
 msgid "Flag <strong>{{ name }}</strong> cannot be deleted"
 msgstr ""
 
+#: src/Controller/Admin/FlagController.php
 msgid "Flag <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Flags"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "Footer"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "Footer Text"
 msgstr ""
 
+#: src/Controller/Admin/VatController.php
 msgid "For deleting rate \"%name%\" you have to choose other one to be set everywhere where the existing one is used. After changing the VAT rate products prices will be recalculated - base price with VAT will remain same. Which unit you want to set instead?"
 msgstr ""
 
+#: src/Controller/Admin/UnitController.php
 msgid "For deleting unit \"%name%\" you have to choose other one to be set everywhere where the existing one is used. Which unit you want to set instead?"
 msgstr ""
 
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
 msgid "For more information about hreflang tags, see the <a href=\"https://developers.google.com/search/docs/specialty/international/localized-versions\">Google documentation</a>"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "For registered customers only"
 msgstr ""
 
+#: src/Controller/Admin/PricingGroupController.php
 msgid "For removing pricing group \"%name%\" you have to choose other one to be set everywhere where the existing one is used. Which pricing group you want to set instead?"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "For the electronic gift voucher type, stock levels are ignored and the product is always available."
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Forgotten administrator password sending"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Forgotten password sending"
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Fourth column categories"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Free accessories"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Free case"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Free gift"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Free installation"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductPromotionXyType.php
 msgid "Free quantity"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Free return shipping"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Free shipping and payment"
 msgstr ""
 
+#: src/Controller/Admin/TransportAndPaymentController.php
 msgid "Free shipping and payment settings saved"
 msgstr ""
 
+#: src/Model/Order/PromoCode/PromoCodeTypeEnum.php
 msgid "Free transport and payment"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Frequency"
 msgstr ""
 
+#: src/Form/DaysOfWeekType.php
 msgid "Friday"
 msgstr ""
 
+#: src/Controller/Admin/UnusedFriendlyUrlController.php
 msgid "Friendly URL \"%slug%\" was removed."
 msgstr ""
 
+#: src/Model/Administrator/RoleGroup/AdministratorRoleGroup.php
 msgid "Full access"
 msgstr ""
 
+#: src/Model/Administrator/RoleGroup/AdministratorRoleGroup.php
 msgid "Full access (view only)"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
+#: src/Controller/Admin/CustomerController.php
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Model/Inquiry/InquiryGridFactory.php
+#: src/Resources/views/Mail/ContactForm/mail.html.twig
 msgid "Full name"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "General tax identification number (DIČ in Slovakia, e.g. 2120123456). Enter the VAT identification number separately."
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "Generate"
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "Generated"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Generated batches"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Gift packaging"
 msgstr ""
 
+#: src/Controller/Admin/GiftPlanController.php
 msgid "Gift plan <a href=\"{{ url }}\"><strong>{{ name }}</strong></a> created"
 msgstr ""
 
+#: src/Controller/Admin/GiftPlanController.php
 msgid "Gift plan <a href=\"{{ url }}\"><strong>{{ name }}</strong></a> modified"
 msgstr ""
 
+#: src/Controller/Admin/GiftPlanController.php
 msgid "Gift plan <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Gift plans"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPriceSettingFormType.php
 msgid "Gift price (with VAT)"
 msgstr ""
 
+#: src/Controller/Admin/GiftPlanController.php
 msgid "Gift price saved"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
 msgid "Gift product"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
+#: src/Model/Payment/PaymentTypeEnum.php
+#: src/Resources/views/Mail/GiftVoucher/giftVoucherPdf.html.twig
 msgid "Gift voucher"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderMapper.php
+msgid "Gift voucher %code%"
+msgstr ""
+
+#: src/Model/Product/ProductTypeEnum.php
 msgid "Gift voucher - electronic"
 msgstr ""
 
+#: src/Model/Product/ProductTypeEnum.php
 msgid "Gift voucher - printed"
 msgstr ""
 
+#: src/Controller/Admin/GiftVoucherController.php
 msgid "Gift voucher <strong><a href=\"{{ url }}\">{{ code }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/GiftVoucherController.php
 msgid "Gift voucher <strong><a href=\"{{ url }}\">{{ code }}</a></strong> modified"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Gift vouchers"
 msgstr ""
 
+#: src/Model/Payment/PaymentTypeEnum.php
 msgid "GoPay"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "GoPay payment method"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
+#: src/Model/Product/Parameter/ParameterGridFactory.php
+#: src/Model/Transport/Grid/TransportGridFactory.php
 msgid "Group"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "HTML code"
 msgstr ""
 
+#: src/Model/Product/AdvancedSearch/Filter/ProductHasPromotionXyFilter.php
 msgid "Has X+Y promotion"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Heading (H1)"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Heureka"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Hidden"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Hidden copy"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Hidden in GoPay"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
+#: src/Form/Admin/Product/ProductMassActionFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Hide"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Hide advertisement"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Hide on domain"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Hide product"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductMassActionFormType.php
 msgid "Hiding product"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Holidays import"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Home page"
 msgstr ""
 
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
 msgid "Hreflang tags help search engines understand the language and regional targeting of your content. By selecting multiple domains, you ensure that hreflang tags will be properly rendered in sitemap and on the page. Search engines then properly index and display the correct versions of your content to users across different regions."
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
 msgid "I buy on company behalf"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Resources/views/Front/Content/Payment/qrCode.html.twig
 msgid "IBAN"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Country/CountryFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/Stock/StockFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "ID"
 msgstr ""
 
+#: src/Twig/ProductExtension.php
 msgid "ID %productId%"
 msgstr ""
 
+#: src/Controller/Admin/DomainController.php
 msgid "Icon"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "If enabled, a cart containing this product can only use personal pickup at store transports."
 msgstr ""
 
+#: src/Form/Admin/Holidays/HolidaysImportFormType.php
 msgid "If the country is not listed, you have to <a href=\"%countryCreateUrl%\" target=\"_blank\">create</a> it first. Or, in rare scenarios, your country code might not be <a href=\"%supportedCountriesUrl%\" target=\"_blank\">supported</a>."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "If the product is out of stock, its availability is displayed as \"Expecting [date]\". A date in the past is ignored."
 msgstr ""
 
+#: src/Form/FriendlyUrlType.php
 msgid "If the slug contains non-ASCII characters (e.g. \"café\"), encode it as URL-encoded form (e.g. \"caf%C3%A9\"). You can use https://www.urlencoder.org/."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "If you allow negative stock, it is possible to order more items than are currently in stock."
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Image"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Image with link"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Images"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
 msgid "Import"
 msgstr ""
 
+#: src/Form/Admin/Holidays/HolidaysImportFormType.php
 msgid "Import for domain"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Import price list"
 msgstr ""
 
+#: src/Migrations/Version20180603135341.php
+#: src/Migrations/Version20240816221930.php
+#: src/Model/Complaint/Status/ComplaintStatusTypeEnum.php
 msgid "In Progress"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/InputPriceTypeFormType.php
 msgid "Including VAT"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoRobotsSettingFormType.php
 msgid "Incorrect settings may have a negative impact on the correct functionality of the e-shop."
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Increase"
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleSectionProvider.php
 msgid "Individual roles"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Information about order rounding item (empty if there is no rounding)"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Information about redeemed gift vouchers and the remaining amount to pay (empty if there are no gift vouchers)"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Information for customers"
 msgstr ""
 
+#: src/Twig/InputPriceLabelExtension.php
 msgid "Input price with VAT"
 msgstr ""
 
+#: src/Twig/InputPriceLabelExtension.php
 msgid "Input price without VAT"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Inquiries"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateSender/InquiryMailTemplateSender.php
 msgid "Inquiry ID"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Inquiry detail"
 msgstr ""
 
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
 msgid "Inquiry info sent to administrator"
 msgstr ""
 
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
 msgid "Inquiry info sent to customer"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "Instagram URL"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Installment purchase option"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Instructions"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Integrations"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Internal name of the page for the administration, it is not displayed on the storefront."
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Internal note"
 msgstr ""
 
+#: src/Form/Admin/CspHeaderSetting/CspHeaderSettingFormType.php
 msgid "It is highly recommended to test this setting on devel or CI server before it is applied in production!"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "JPG or PNG, up to 8 MB. Recommended size: 1200×630 px (1.91:1), acceptable minimum: 600×315 px, required minimum: 200×200 px."
 msgstr ""
 
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
 msgid "Job title"
 msgstr ""
 
+#: src/Form/Admin/LanguageConstant/LanguageConstantFormType.php
+#: src/Model/LanguageConstant/LanguageConstantGridFactory.php
 msgid "Key"
 msgstr ""
 
+#: src/Controller/Admin/DomainController.php
+#: src/Model/LanguageConstant/LanguageConstantGridFactory.php
 msgid "Language"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Language constant translation"
 msgstr ""
 
+#: src/Controller/Admin/LanguageConstantController.php
 msgid "Language constant translation <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/LanguageConstantController.php
 msgid "Language constant translation <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Controller/Admin/LanguageConstantController.php
 msgid "Language constant translation <strong>{{ name }}</strong> not found"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Language constants"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Last duration"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Last finished at"
 msgstr ""
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "Last login"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Last modification"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Model/Customer/User/AdvancedSearch/Filter/CustomerUserLastNameFilter.php
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Last name"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Last name (may be empty when the customer registers via a social network)"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Last order"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Last started at"
 msgstr ""
 
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "Last update"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Latitude"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Legal conditions"
 msgstr ""
 
+#: src/Controller/Admin/LegalConditionsController.php
 msgid "Legal conditions settings modified."
 msgstr ""
 
+#: src/Model/PriceList/ImportPriceListResult.php
 msgid "Line:"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Link"
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
+#: src/Model/Navigation/NavigationItemTypeEnum.php
 msgid "Link URL"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Link to complete the registration"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Link to confirm the withdrawal request"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Link to the log in page"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "LinkedIn URL"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "List of language constants"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "List of products in order (image, name, quantity, price per unit including VAT, total price per item including VAT)"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Lists and nomenclatures"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Load coordinates by address"
 msgstr "Load coordinates by address"
 
+#: src/Controller/Admin/LocalizationController.php
 msgid "Locale \"%locale%\" is not supported. You can choose only from the following locales: \"%supportedLocales%\"."
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Location"
 msgstr ""
 
+#: src/Controller/Admin/LoginController.php
 msgid "Log in failed."
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Login name"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Longitude"
 msgstr ""
 
+#: src/Model/CategorySeo/ReadyCategorySeoMixGridFactory.php
 msgid "Main URL"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "Main administrator email"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
 msgid "Main products"
 msgstr ""
 
+#: src/Form/Admin/ContactForm/ContactFormSettingsFormType.php
 msgid "Main text"
 msgstr ""
 
+#: src/Form/Admin/Product/VariantFormType.php
 msgid "Main variant"
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleProvider.php
 msgid "Manage all customers under the user's company (includes managing own data)"
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleProvider.php
 msgid "Manage company data (e.g., billing address)"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Map coordinates in decimal format"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Max duration"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Maximal duration from all runs in last seven days"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Measurement units"
 msgstr ""
 
+#: src/Resources/views/Mail/ContactForm/mail.html.twig
 msgid "Message"
 msgstr ""
 
+#: src/Controller/Admin/TransferIssueController.php
 msgid "Message text"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Meta description"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Meta robots"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Min duration"
 msgstr ""
 
+#: src/Model/Pricing/Currency/Grid/CurrencyGridFactory.php
 msgid "Min fraction digits"
 msgstr ""
 
+#: src/Form/Admin/ProductReviewPolicy/ProductReviewPolicySettingFormType.php
 msgid "Minimal average rating in product lists"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Minimal duration from all runs in last seven days"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Moderation"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Modifications"
 msgstr ""
 
+#: src/Form/Admin/Module/ModulesFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Modules"
 msgstr ""
 
+#: src/Controller/Admin/SuperadminController.php
 msgid "Modules configuration modified"
 msgstr ""
 
+#: src/Form/DaysOfWeekType.php
 msgid "Monday"
 msgstr ""
 
+#: src/Model/Complaint/ComplaintResolutionEnum.php
 msgid "Money return"
 msgstr ""
 
+#: src/Component/UploadedFile/Grid/AbstractUploadedFileGridFactory.php
+#: src/Controller/Admin/ArticleController.php
+#: src/Controller/Admin/BrandController.php
+#: src/Controller/Admin/DefaultController.php
+#: src/Controller/Admin/GiftPlanController.php
+#: src/Controller/Admin/StockController.php
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/Country/CountryFormType.php
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Product/Flag/FlagFormType.php
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
+#: src/Form/Admin/Product/Parameter/ParameterGroupFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/Product/Unit/UnitFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/Stock/StockFormType.php
+#: src/Form/Admin/Store/ClosedDayFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Form/Admin/Transport/TransportGroupFormType.php
+#: src/Model/Blog/Article/BlogArticleGridFactory.php
+#: src/Model/Complaint/Status/Grid/ComplaintStatusGridFactory.php
+#: src/Model/Country/Grid/CountryGridFactory.php
+#: src/Model/Mail/Grid/MailTemplateGridFactory.php
+#: src/Model/Order/Status/Grid/OrderStatusGridFactory.php
+#: src/Model/Payment/Grid/PaymentGridFactory.php
+#: src/Model/Pricing/Currency/Grid/CurrencyGridFactory.php
+#: src/Model/Pricing/Group/Grid/PricingGroupGridFactory.php
+#: src/Model/Pricing/Vat/VatGridFactory.php
+#: src/Model/Product/Flag/FlagGridFactory.php
+#: src/Model/Product/Parameter/ParameterGridFactory.php
+#: src/Model/Product/ProductGridFactory.php
+#: src/Model/Product/Unit/UnitGridFactory.php
+#: src/Model/Transport/Grid/TransportGridFactory.php
 msgid "Name"
 msgstr ""
 
+#: src/Model/Product/Parameter/ParameterGridFactory.php
 msgid "Name %locale%"
 msgstr ""
 
+#: src/Controller/Admin/BlogArticleAuthorPickerController.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+msgctxt "person"
+msgid "Name"
+msgstr ""
+
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Name for price comparison feeds"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Twig/NameFallbackExtension.php
 msgid "Name has not been entered in your current language"
 msgstr ""
 
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
+#: src/Form/BasicFileUploadType.php
+#: src/Form/FileUploadType.php
 msgid "Name in the corresponding locale must be filled-in in order to display the file on the storefront"
 msgstr ""
 
+#: src/Model/Blog/Article/BlogArticlePublishingGuardSubscriber.php
 msgid "Name must be defined."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Name prefix"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
 msgid "Name serves only for internal use within the administration."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Name suffix"
 msgstr ""
 
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
 msgid "Names"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Names for price comparison feeds of the chosen services are exported to the Google feed custom label with a recommended maximum length of 100 characters (including the separators between the names)."
 msgstr ""
 
+#: src/Model/LanguageConstant/LanguageConstantGridFactory.php
 msgid "Namespace"
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Navigation item type"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New SEO page"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "New Withdrawal Request"
 msgstr ""
 
-msgid "New [adjective]"
+#: src/Migrations/Version20180603135341.php
+#: src/Migrations/Version20240816221930.php
+#: src/Model/Complaint/Status/ComplaintStatusTypeEnum.php
+msgctxt "adjective"
+msgid "New"
 msgstr "New"
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New administrator"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New administrator role group"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New article"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New blog article"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New blog category"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New brand"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New category"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New country"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New customer"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New customer user role group"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New delivery address"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New flag"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New gift plan"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New gift voucher"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New parameter"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "New password settings URL address"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New payment"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New product"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New promo code"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New shipping"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "New warehouse"
 msgstr ""
 
+#: src/Model/Order/Mail/WithdrawalAdminMailFacade.php
 msgid "New withdrawal request for order {orderNumber}"
 msgstr ""
 
+#: src/Component/EntityLog/ChangeSet/Formatter/BooleanDataTypeFormatter.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Model/Order/AdvancedSearch/Filter/OrderPaidFilter.php
 msgid "No"
 msgstr ""
 
+#: src/Twig/MailerSettingExtension.php
 msgid "No email whitelist is enabled, all emails will be sent."
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ProductParameterValueFormType.php
 msgid "No group"
 msgstr ""
 
+#: src/Form/Admin/FriendlyUrl/FriendlyUrlFormType.php
 msgid "No redirect"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "No warehouse associated"
 msgstr ""
 
+#: src/Model/Order/PromoCode/PromoCodeTypeEnum.php
 msgid "Nominal"
 msgstr ""
 
+#: src/Model/Payment/OrderRoundingTypeEnum.php
 msgid "None"
 msgstr ""
 
+#: assets/js/admin/components/ProductsPickerWindow.js
 msgid "Not possible to assign product to itself"
 msgstr ""
 
+#: assets/js/admin/components/PickerWindow.js
 msgid "Not possible to assign to itself"
 msgstr ""
 
+#: src/Controller/Admin/ProductController.php
 msgid "Not possible to create variations of products that are already variant or main variant."
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
+#: src/Model/Mail/MailTemplateConfiguration.php
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Note"
 msgstr ""
 
+#: src/Form/EmptyMessageChoiceTypeExtension.php
 msgid "Nothing to choose from."
 msgstr ""
 
+#: src/Form/Admin/Stock/StockSettingsFormType.php
 msgid "Number of delivery days for out of stock products in XML feeds"
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Number of filter parameters displayed in the sidebar"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Number of generated promo codes"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Number of orders"
 msgstr ""
 
+#: src/Model/Module/ModuleList.php
 msgid "Number of products in filter"
 msgstr ""
 
+#: src/Model/Watchdog/WatchdogGridFactory.php
 msgid "Number of watchdogs"
 msgstr ""
 
+#: src/Controller/Admin/LoginController.php
 msgid "Oh, you just tried to log in using default credentials. We do not allow that on production environment. If you are random hacker, please go somewhere else. If you are authorized user, please use another account or contact developers and change password during deployment."
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Old appliance removal"
 msgstr ""
 
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
 msgid "One domain cannot be used in two groups"
 msgstr ""
 
+#: assets/js/admin/components/ProductAdditionalServices.js
 msgid "Only 100 characters will be exported to the Google feed custom label, so not all chosen services may appear in it."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductMassActionFormType.php
 msgid "Only checked products"
 msgstr ""
 
+#: src/Model/Category/AutomatedFilter/NewProductsCategoryAutomatedFilter.php
 msgid "Only products with \"Selling start date\" not older than %count% days are displayed"
 msgstr ""
 
+#: src/Model/Category/AutomatedFilter/SpecialPricesCategoryAutomatedFilter.php
 msgid "Only products with active special price from a price list be displayed"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Open Graph"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Open Graph description"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Open Graph title"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Open in new window"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Opening hours"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
+msgid "Order - %statusName%"
+msgstr ""
+
+#: src/Model/Mail/MailTemplateSender/GiftVoucherMailTemplateSender.php
+#: src/Model/Mail/MailTemplateSender/OrderMailTemplateSender.php
+#: src/Model/Mail/MailTemplateSender/WithdrawalConfirmationMailTemplateSender.php
 msgid "Order ID"
 msgstr ""
 
+#: src/Model/Complaint/ComplaintGridFactory.php
 msgid "Order Nr."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Order confirmation page"
 msgstr ""
 
+#: src/Controller/Admin/CustomerCommunicationController.php
 msgid "Order confirmation page content modified"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Order date"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Order detail URL address"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Order information"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
+#: src/Model/Complaint/AdvancedSearch/Filter/ComplaintOrderNumberFilter.php
+#: src/Model/Mail/MailTemplateConfiguration.php
+#: src/Model/Order/AdvancedSearch/Filter/OrderNumberFilter.php
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Order number"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderMapper.php
+msgid "Order number %number%"
+msgstr ""
+
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Order or document number"
 msgstr ""
 
+#: assets/js/admin/components/GridDragAndDrop.js
+#: assets/js/admin/components/GridMultipleDragAndDrop.js
 msgid "Order saved"
 msgstr ""
 
+#: assets/js/admin/components/GridMultipleDragAndDrop.js
 msgid "Order saving failed"
 msgstr ""
 
+#: src/Form/Admin/CustomerCommunication/CustomerUserCommunicationFormType.php
 msgid "Order sent page content"
 msgstr ""
 
+#: src/Model/Mail/Grid/MailTemplateGridFactory.php
 msgid "Order status"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Order total rounding"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Order withdrawal confirmation"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationSelectorFormType.php
+#: src/Model/CategorySeo/ReadyCategorySeoMixGridFactory.php
 msgid "Ordering"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Ordering priority"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Orders"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Orders value"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Organization"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Organization logo"
 msgstr ""
 
+#: src/Form/Admin/LanguageConstant/LanguageConstantFormType.php
+#: src/Model/LanguageConstant/LanguageConstantGridFactory.php
 msgid "Original translation"
 msgstr ""
 
+#: src/Component/Security/Role/Section/AbstractRoleSectionProvider.php
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Other"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
 msgid "Overwrite Price list"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "PSD2 payment declined"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "PSD2 requested account not found"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Package tracking"
 msgstr ""
 
+#: src/Model/Transport/TransportTypeEnum.php
 msgid "Packetery"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
+#: src/Model/Seo/Page/SeoPageGridFactory.php
 msgid "Page name"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
+#: src/Model/Seo/Page/SeoPageGridFactory.php
 msgid "Page slug"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Page title"
 msgstr ""
 
+#: src/Model/Order/AdvancedSearch/Filter/OrderPaidFilter.php
 msgid "Paid"
 msgstr ""
 
+#: src/Controller/Admin/ParameterController.php
 msgid "Parameter <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/ParameterController.php
 msgid "Parameter <strong><a href=\"{{ url }}\">{{ name }}</a></strong> edited"
 msgstr ""
 
+#: src/Controller/Admin/ParameterController.php
 msgid "Parameter <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Parameter type"
 msgstr ""
 
+#: src/Controller/Admin/ParameterValueController.php
 msgid "Parameter value"
 msgstr ""
 
+#: src/Controller/Admin/ParameterValueController.php
 msgid "Parameter value <strong><a href=\"{{ url }}\">{{ parameterValue.text }}</a></strong> modified."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Parameter value of type color"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Parameter values"
 msgstr ""
 
+#: src/Controller/Admin/ParameterValueController.php
 msgid "Parameter values associated with parameter - <strong><a href=\"{{ url }}\">{{ parameterName }}</a></strong> modified."
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationSelectorFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Parameters"
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Parameters above the highlighted line are displayed in the sidebar."
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Parameters order in category"
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "Parent category"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Model/Product/AdvancedSearch/Filter/ProductPartnoFilter.php
 msgid "PartNo (serial number)"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Administrator/AdministratorResetPasswordFormType.php
 msgid "Password"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorResetPasswordFormType.php
 msgid "Password again"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Password has been successfully set."
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorResetPasswordFormType.php
 msgid "Password has to include <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"upper\">uppercase letters</span>, <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"lower\">lowercase letters</span>, <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"number\">numbers</span> and must be <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"length\">longer than 10 characters</span>."
 msgstr ""
 
+#: src/Controller/Admin/PaymentController.php
 msgid "Payment <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/PaymentController.php
 msgid "Payment <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/PaymentController.php
 msgid "Payment <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment authorized"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment canceled"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment canceled by customer"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment created"
 msgstr ""
 
+#: src/Form/Admin/CustomerCommunication/CustomerUserCommunicationFormType.php
 msgid "Payment failed page content"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment has expired"
 msgstr ""
 
+#: src/Form/Admin/CustomerCommunication/CustomerUserCommunicationFormType.php
 msgid "Payment in process page content"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Payment instructions"
 msgstr ""
 
+#: src/Resources/views/Front/Content/Payment/qrCode.html.twig
 msgid "Payment instructions for bank transfer and QR payment"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment is being processed in the Bitcoin network"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment made after expiration"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment method chosen"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment not completed"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment not completed - Customer is not authorized to perform transaction"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment not completed - Duplicate payment"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment not completed - Reason was shown to customer"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment not completed - Sum of credited amounts exceeded total amount"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment not completed - User not authorized"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment not completed yet"
 msgstr ""
 
+#: src/Controller/Admin/PaymentController.php
 msgid "Payment of type Gift voucher cannot be created, exactly one must always exist."
 msgstr ""
 
+#: src/Controller/Admin/PaymentController.php
 msgid "Payment of type Gift voucher cannot be deleted, exactly one must always exist."
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment paid"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment partially refunded"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment refunded"
 msgstr ""
 
+#: src/Form/Admin/CustomerCommunication/CustomerUserCommunicationFormType.php
 msgid "Payment successful page content"
 msgstr ""
 
+#: src/Controller/Admin/PaymentController.php
 msgid "Payment type cannot be changed from or to type Gift voucher, exactly one payment of type Gift voucher must always exist."
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Payment was not paid in full"
 msgstr ""
 
+#: src/Model/ProductReview/ProductReviewStatusEnum.php
 msgid "Pending"
 msgstr ""
 
+#: src/Model/Pricing/Vat/VatGridFactory.php
 msgid "Percent"
 msgstr ""
 
+#: src/Model/Order/PromoCode/PromoCodeTypeEnum.php
 msgid "Percents"
 msgstr ""
 
+#: src/Form/Admin/Blog/BlogArticleFormType.php
 msgid "Perex"
 msgstr ""
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "Personal data"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Personal data access"
 msgstr ""
 
+#: src/Controller/Admin/PersonalDataController.php
 msgid "Personal data site content updated successfully"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Personal information export"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Personal information overview"
 msgstr ""
 
+#: src/Migrations/Version20240403091822.php
+#: src/Model/Transport/TransportTypeEnum.php
 msgid "Personal pickup"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Personal pickup only"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Model/Inquiry/InquiryGridFactory.php
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Phone"
 msgstr ""
 
+#: src/Form/Constraints/PhoneNumberValidator.php
 msgid "Phone number {{ value }} is too long. Maximum length is {{ limit }} characters."
 msgstr ""
 
+#: src/Controller/Admin/PhonePrefixController.php
 msgid "Phone prefix settings modified."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Phone prefixes"
 msgstr ""
 
+#: src/Migrations/Version20260617120000.php
 msgid "Pickup point"
 msgstr ""
 
+#: assets/js/admin/components/GridInlineEdit.js
 msgid "Please check following information:"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
+#: src/Controller/Admin/AdministratorRoleGroupController.php
+#: src/Controller/Admin/ArticleController.php
+#: src/Controller/Admin/BestsellingProductController.php
+#: src/Controller/Admin/BillingAddressController.php
+#: src/Controller/Admin/BlogArticleController.php
+#: src/Controller/Admin/BlogCategoryController.php
+#: src/Controller/Admin/BrandController.php
+#: src/Controller/Admin/CategoryController.php
+#: src/Controller/Admin/ComplaintController.php
+#: src/Controller/Admin/CountryController.php
+#: src/Controller/Admin/CustomerController.php
+#: src/Controller/Admin/CustomerUserRoleGroupController.php
+#: src/Controller/Admin/DeliveryAddressController.php
+#: src/Controller/Admin/DomainController.php
+#: src/Controller/Admin/FlagController.php
+#: src/Controller/Admin/GiftPlanController.php
+#: src/Controller/Admin/GiftVoucherController.php
+#: src/Controller/Admin/LanguageConstantController.php
+#: src/Controller/Admin/LegalConditionsController.php
+#: src/Controller/Admin/MailController.php
+#: src/Controller/Admin/ParameterController.php
+#: src/Controller/Admin/ParameterValueController.php
+#: src/Controller/Admin/PaymentController.php
+#: src/Controller/Admin/PhonePrefixController.php
+#: src/Controller/Admin/ProductController.php
+#: src/Controller/Admin/PromoCodeController.php
+#: src/Controller/Admin/SeoController.php
+#: src/Controller/Admin/SeoPageController.php
+#: src/Controller/Admin/StockController.php
+#: src/Controller/Admin/SuperadminController.php
+#: src/Controller/Admin/TransportAndPaymentController.php
+#: src/Controller/Admin/TransportController.php
+#: src/Controller/Admin/UploadedFileController.php
+#: src/Controller/Admin/UserConsentPolicyController.php
 msgid "Please check the correctness of all data filled."
 msgstr ""
 
+#: src/Form/Constraints/PhoneNumberPrefixConsistencyValidator.php
 msgid "Please enter phone prefix"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewImageFormType.php
 msgid "Please enter reason for photo rejection"
 msgstr ""
 
+#: src/Controller/Admin/ProductController.php
 msgid "Please fill all default values before creating a product"
 msgstr ""
 
+#: src/Component/GrapesJs/EnsureCorrectGrapesJsFormatHelper.php
 msgid "Please replace this text with your own content."
 msgstr ""
 
+#: src/Controller/Admin/SelectAdminDomainsController.php
 msgid "Please select at least one domain."
 msgstr ""
 
+#: assets/js/admin/components/FileUpload.js
 msgid "Please wait until all files are uploaded and try again."
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Seo/SeoSettingFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Postcode"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Preferred resolution"
 msgstr ""
 
+#: src/Model/Order/PromoCode/Grid/PromoCodeGridFactory.php
 msgid "Prefix"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Prefix (e.g. \"SPRING_\")"
 msgstr ""
 
+#: src/Component/UploadedFile/Grid/AbstractUploadedFileGridFactory.php
+#: src/Controller/Admin/ParameterValueController.php
+#: src/Model/Blog/Article/BlogArticleStatusEnum.php
 msgid "Preview"
 msgstr ""
 
+#: src/Form/PriceAndVatTableByDomainsType.php
+#: src/Model/Payment/Grid/PaymentGridFactory.php
+#: src/Model/Product/ProductGridFactory.php
 msgid "Price"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Price comparison feeds"
 msgstr ""
 
+#: src/Model/Order/AdvancedSearch/Filter/OrderPriceFilterWithVatFilter.php
 msgid "Price including VAT"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Price including VAT rounding"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Price list overview"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Model/Transport/Grid/TransportGridFactory.php
 msgid "Prices"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Prices and VAT"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Pricing"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "Pricing group"
 msgstr ""
 
+#: src/Controller/Admin/PricingGroupController.php
 msgid "Pricing group \"%name%\" set as default. For deleting it you have to choose other one to be set everywhere where the existing one is used. Which pricing group you want to set instead?"
 msgstr ""
 
+#: src/Controller/Admin/PricingGroupController.php
 msgid "Pricing group <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Controller/Admin/PricingGroupController.php
 msgid "Pricing group <strong>{{ name }}</strong> deleted and replaced by group <strong>{{ newName }}</strong>."
 msgstr ""
 
+#: src/Controller/Admin/PricingGroupController.php
 msgid "Pricing group is used and cannot be deleted without choosing a replacement."
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Pricing groups"
 msgstr ""
 
+#: src/Controller/Admin/SuperadminController.php
 msgid "Pricing settings modified"
 msgstr ""
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Priority"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/PrivacyPolicySettingFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Privacy policy"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Product"
 msgstr ""
 
+#: src/Controller/Admin/ProductController.php
 msgid "Product <strong><a href=\"{{ url }}\">{{ product|productDisplayName }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/ProductController.php
 msgid "Product <strong><a href=\"{{ url }}\">{{ product|productDisplayName }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/ProductController.php
 msgid "Product <strong>{{ product|productDisplayName }}</strong> deleted"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateSender/ProductQuestionMailTemplateSender.php
+#: src/Model/Mail/MailTemplateSender/WatchdogMailTemplateSender.php
 msgid "Product ID"
 msgstr ""
 
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
+#: src/Model/Watchdog/WatchdogGridFactory.php
 msgid "Product catnum"
 msgstr ""
 
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
+#: src/Model/ProductQuestion/Mail/ProductQuestionMailTemplateVariablesProvider.php
+#: src/Model/Watchdog/Mail/WatchdogMailTemplateVariablesProvider.php
 msgid "Product detail URL"
 msgstr ""
 
+#: src/Migrations/Version20250915101119.php
 msgid "Product gift"
 msgstr ""
 
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
+#: src/Model/Watchdog/Mail/WatchdogMailTemplateVariablesProvider.php
 msgid "Product image URL"
 msgstr ""
 
+#: src/Model/Order/AdvancedSearch/Filter/OrderProductFilter.php
 msgid "Product in order"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Product is main variant."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Product is variant"
 msgstr ""
 
+#: src/Model/Inquiry/InquiryGridFactory.php
+#: src/Model/Inquiry/Mail/InquiryMailTemplateVariablesProvider.php
+#: src/Model/Product/AdvancedSearch/Filter/ProductNameFilter.php
+#: src/Model/ProductQuestion/Mail/ProductQuestionMailTemplateVariablesProvider.php
+#: src/Model/Watchdog/Mail/WatchdogMailTemplateVariablesProvider.php
+#: src/Model/Watchdog/WatchdogGridFactory.php
 msgid "Product name"
 msgstr ""
 
+#: src/Model/ProductQuestion/Mail/ProductQuestionMailTemplateVariablesProvider.php
 msgid "Product question sent to administrator"
 msgstr ""
 
+#: src/Model/ProductQuestion/Mail/ProductQuestionMailTemplateVariablesProvider.php
 msgid "Product question sent to customer"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Product review policy"
 msgstr ""
 
+#: src/Form/Admin/ProductReviewPolicy/ProductReviewPolicySettingFormType.php
 msgid "Product review policy article"
 msgstr ""
 
+#: src/Controller/Admin/TopProductController.php
 msgid "Product settings on the main page successfully changed"
 msgstr ""
 
+#: src/Model/Watchdog/Mail/WatchdogMailTemplateVariablesProvider.php
 msgid "Product stock quantity"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Product type"
 msgstr ""
 
+#: src/Form/Admin/PriceList/PriceListFormType.php
+#: src/Form/Admin/Product/TopProduct/TopProductsFormType.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Products"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Products excluded from sale can't be displayed on lists and can't be searched. Product detail is available by direct access from the URL, but it is not possible to add product to cart."
 msgstr ""
 
+#: src/Model/Complaint/Status/Grid/ComplaintStatusGridFactory.php
 msgid "Products of complaints in the statuses \"In Progress\" and \"Resolved, the products cannot be complained about again\" (e.g. money return) stay claimed. Products of complaints in the status \"Resolved, the products can be complained about again\" (e.g. rejection or fix) can be claimed in new complaints."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Products overview"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/CategorySeoFilterFormType.php
 msgid "Products parameters of selected category"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Products stocked in a warehouse assigned to a store are ready for personal pickup there, products from other warehouses are transferred first (transfer days are set per domain). Warehouses are assigned to stores on the store detail. <a href=\"%warehousesUrl%\" target=\"_blank\">Manage warehouses</a> &middot; <a href=\"%storesUrl%\" target=\"_blank\">Manage stores</a> &middot; <a href=\"%transferDaysUrl%\" target=\"_blank\">Set transfer days</a>"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Products stocked in the selected warehouse are ready for personal pickup at this store. Products from other warehouses are transferred first, which postpones the expected delivery date by the transfer days set per domain. <a href=\"%listUrl%\">Manage warehouses</a> &middot; <a href=\"%settingsUrl%\">Set transfer days</a>"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Products stocked in this warehouse are ready for personal pickup at these stores. A warehouse is assigned to a store on the store detail. <a href=\"%listUrl%\">Manage stores</a>"
 msgstr ""
 
+#: src/Form/Admin/ProductReviewPolicy/ProductReviewPolicySettingFormType.php
 msgid "Products with a lower average rating do not show stars in product lists (the product detail always shows them). Leave empty to show stars for every reviewed product. It's possible to set a value from 1 to 5 with one decimal place (e.g., 4.5)."
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFlagType.php
 msgid "Products with this flag"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFlagType.php
 msgid "Products without this flag"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Professional appliance installation"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
+#: src/Model/Order/Processing/OrderProcessorMiddleware/ApplyNominalPromoCodeMiddleware.php
+#: src/Model/Order/Processing/OrderProcessorMiddleware/ApplyPercentagePromoCodeMiddleware.php
 msgid "Promo code"
 msgstr ""
 
+#: src/Controller/Admin/PromoCodeController.php
 msgid "Promo code <strong><a href=\"{{ url }}\">{{ code }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/PromoCodeController.php
 msgid "Promo code <strong><a href=\"{{ url }}\">{{ code }}</a></strong> was modified"
 msgstr ""
 
+#: src/Controller/Admin/PromoCodeController.php
 msgid "Promo code <strong>{{ code }}</strong> deleted."
 msgstr ""
 
+#: src/Model/Order/PromoCode/Grid/PromoCodeMassGeneratedBatchGridFactory.php
 msgid "Promo code prefix"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Promo codes"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Promote user to Superadmin"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Promoted categories"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Promoted products"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Promotion X + Y free"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Promotion can be set on specific variant."
 msgstr ""
 
+#: src/Model/Order/Processing/OrderProcessorMiddleware/ApplyPromotionXyMiddleware.php
+#: src/Model/Product/Flag/PromotionFlagFacade.php
 msgid "Promotion {{ x }} + {{ y }} free"
 msgstr ""
 
+#: src/Form/Admin/Store/ClosedDayFormType.php
 msgid "Public holiday"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Public holidays and e-shop internal days are managed in the <a href=\"%closedDaysUrl%\" target=\"_blank\">Holidays and internal days</a> administration; the carrier's own days off are not taken into account."
 msgstr ""
 
+#: src/Form/Admin/Store/ClosedDayFormType.php
 msgid "Public holidays are taken into account when calculating the order withdrawal deadline. The flag also determines which transport delivery setting applies to this day."
 msgstr ""
 
+#: src/Model/Blog/Article/BlogArticleStatusEnum.php
 msgid "Published"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Published anonymously"
 msgstr ""
 
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
 msgid "Purchased in order"
 msgstr ""
 
+#: src/Model/Payment/PaymentInstructionFacade.php
+#: src/Resources/views/Front/Content/Payment/qrCode.html.twig
 msgid "QR code"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueFormType.php
 msgid "RGB Hex"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Reason for content change"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewImageFormType.php
 msgid "Reason for photo rejection"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Reason for rejection"
 msgstr ""
 
+#: src/Model/GiftVoucher/GiftVoucherStatusEnum.php
 msgid "Redeemed"
 msgstr ""
 
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
 msgid "Redeemed in order"
 msgstr ""
 
+#: src/Resources/views/Mail/GiftVoucher/giftVoucherPdf.html.twig
 msgid "Redemption:"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Redirect target"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Redirect type"
 msgstr ""
 
+#: src/Form/Admin/PaymentTransaction/PaymentTransactionRefundType.php
 msgid "Refund amount"
 msgstr ""
 
+#: src/Form/Admin/PaymentTransaction/PaymentTransactionRefundType.php
 msgid "Refunded amount"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Registration confirmation"
 msgstr ""
 
+#: src/Migrations/Version20261119110000.php
+#: src/Model/ProductReview/ProductReviewStatusEnum.php
 msgid "Rejected"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Related products"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Remaining number of uses"
 msgstr ""
 
+#: src/Component/EntityLog/ChangeSet/Formatter/CollectionChangesFormatter.php
 msgid "Removed %dataType%: %readableValue%"
 msgstr ""
 
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
 msgid "Replace file"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Requested at"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewImageFormType.php
 msgid "Required when the photo is rejected."
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Required when the review content is changed. The reason is stored in the review history only."
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Required when the review is rejected."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
+#: src/Controller/Admin/CustomerController.php
 msgid "Reset password request was sent to <strong>{{ email }}</strong>"
 msgstr ""
 
+#: src/Migrations/Version20240816221930.php
 msgid "Resolved"
 msgstr ""
 
+#: src/Model/Complaint/Status/ComplaintStatusTypeEnum.php
 msgid "Resolved, the products can be complained about again"
 msgstr ""
 
+#: src/Model/Complaint/Status/ComplaintStatusTypeEnum.php
 msgid "Resolved, the products cannot be complained about again"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Response published on %date%"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Review content"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Robots.txt"
 msgstr ""
 
+#: src/Controller/Admin/SeoController.php
 msgid "Robots.txt settings modified"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Customer/RoleGroup/CustomerUserRoleGroupFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "Role"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Role Group"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Role Groups"
 msgstr ""
 
+#: src/Controller/Admin/CustomerUserRoleGroupController.php
 msgid "Role group <strong>{{ roleGroupName }}</strong> cannot be deleted, because some customer users are using it"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
 msgid "Role group cannot be deleted, because some administrators are using it: {{ names }}"
 msgstr ""
 
+#: src/Form/Admin/Customer/RoleGroup/CustomerUserRoleGroupFormType.php
+#: src/Model/Customer/User/Role/CustomerUserRoleGroupGridFactory.php
 msgid "Role group name"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
 msgid "Role group name <strong>{{ name }}</strong> is already used"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
+#: src/Form/Admin/Administrator/AdministratorRoleGroupFormType.php
 msgid "Role name"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorRoleGroupFormType.php
 msgid "Roles"
 msgstr ""
 
+#: src/Model/Order/Item/OrderItemDataFactory.php
 msgid "Rounding"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Rounding item with 0 % VAT will be added to the order. It is used for payment in cash."
 msgstr ""
 
+#: src/Model/Pricing/Currency/Grid/CurrencyGridFactory.php
 msgid "Rounding places of price without VAT and VAT amount"
 msgstr ""
 
+#: src/Model/Pricing/Currency/Grid/CurrencyGridFactory.php
 msgid "Rounding type"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoGroupType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "SEO"
 msgstr ""
 
+#: src/Controller/Admin/SeoPageController.php
 msgid "SEO Page <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/SeoPageController.php
 msgid "SEO Page <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/SeoPageController.php
 msgid "SEO Page <strong>{{ name }}</strong> removed"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "SEO and Open Graph"
 msgstr ""
 
+#: src/Controller/Admin/SeoController.php
 msgid "SEO and Open Graph settings modified"
 msgstr ""
 
+#: src/Controller/Admin/CategorySeoController.php
 msgid "SEO combination of category with ID {{ ReadyCategorySeoMixId }} has been removed"
 msgstr ""
 
+#: src/Controller/Admin/CategorySeoController.php
 msgid "SEO combination of category with ID {{ ReadyCategorySeoMixId }} has not been removed, because it was not found"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "SEO pages"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "SMS was sent but not delivered yet"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Sales including/excluding VAT settings"
 msgstr ""
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "Sales representative"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateSender/ProductQuestionMailTemplateSender.php
 msgid "Sample customer name"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateSender/ProductQuestionMailTemplateSender.php
 msgid "Sample product question."
 msgstr ""
 
+#: src/Form/DaysOfWeekType.php
 msgid "Saturday"
 msgstr ""
 
+#: src/Form/Admin/BestsellingProduct/BestsellingProductFormType.php
+#: src/Form/Admin/LanguageConstant/LanguageConstantFormType.php
 msgid "Save"
 msgstr ""
 
+#: src/Form/Admin/BestsellingProduct/BestsellingProductFormType.php
+#: src/Form/Admin/LanguageConstant/LanguageConstantFormType.php
 msgid "Save and close"
 msgstr ""
 
+#: src/Form/Admin/Autocomplete/AutocompleteFavoriteFormType.php
+#: src/Form/Admin/Category/TopCategory/TopCategoriesFormType.php
+#: src/Form/Admin/ContactForm/ContactFormSettingsFormType.php
+#: src/Form/Admin/CspHeaderSetting/CspHeaderSettingFormType.php
+#: src/Form/Admin/CustomerCommunication/CustomerUserCommunicationFormType.php
+#: src/Form/Admin/Heureka/HeurekaShopCertificationFormType.php
+#: src/Form/Admin/LegalConditions/PrivacyPolicySettingFormType.php
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
+#: src/Form/Admin/Mail/MailSettingFormType.php
+#: src/Form/Admin/Module/ModulesFormType.php
+#: src/Form/Admin/PersonalData/PersonalDataFormType.php
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
+#: src/Form/Admin/Product/Parameter/Value/SliderParameterValuesUpdateFormType.php
+#: src/Form/Admin/Product/TopProduct/TopProductsFormType.php
+#: src/Form/Admin/ProductReviewPolicy/ProductReviewPolicySettingFormType.php
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
+#: src/Form/Admin/Seo/SeoRobotsSettingFormType.php
+#: src/Form/Admin/Seo/SeoSettingFormType.php
+#: src/Form/Admin/Superadmin/InputPriceTypeFormType.php
+#: src/Form/Admin/Superadmin/MailWhitelistFormType.php
+#: src/Form/Admin/TransportAndPayment/FreeTransportAndPaymentPriceLimitsFormType.php
+#: src/Form/Admin/UserConsentPolicy/UserConsentPolicySettingFormType.php
 msgid "Save changes"
 msgstr ""
 
+#: src/Form/Admin/Vat/VatSettingsFormType.php
 msgid "Save default VAT rate"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencySettingsFormType.php
 msgid "Save default currencies"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Group/PricingGroupSettingsFormType.php
 msgid "Save default pricing group"
 msgstr ""
 
+#: src/Form/Admin/Product/Unit/UnitSettingFormType.php
 msgid "Save default unit"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPriceSettingFormType.php
 msgid "Save gift price setting"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockSettingsFormType.php
 msgid "Save warehouse settings"
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "Schedule"
 msgstr ""
 
+#: src/Form/Admin/Autocomplete/AutocompleteFavoriteFormType.php
 msgid "Search and select products..."
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Second column categories"
 msgstr ""
 
+#: assets/js/admin/components/SinglePicker.js
+#: src/Form/AbstractSinglePickerType.php
 msgid "Select"
 msgstr ""
 
+#: src/Form/Admin/Holidays/HolidaysImportFormType.php
 msgid "Select country"
 msgstr ""
 
+#: assets/js/admin/components/FilePicker.js
+#: src/Form/FilesType.php
 msgid "Select file"
 msgstr ""
 
+#: assets/js/admin/components/MultiplePicker.js
 msgid "Select items"
 msgstr ""
 
+#: src/Controller/Admin/SeoPageController.php
 msgid "Selected SEO page cannot be deleted"
 msgstr ""
 
+#: src/Controller/Admin/SeoPageController.php
 msgid "Selected SEO page does not exist"
 msgstr ""
 
+#: src/Controller/Admin/VatController.php
 msgid "Selected VAT doesn't exist"
 msgstr ""
 
+#: src/Controller/Admin/VatController.php
 msgid "Selected VAT doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Selected administrated doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorRoleGroupController.php
 msgid "Selected administrator role group doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/ArticleController.php
 msgid "Selected article doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/BlogArticleController.php
 msgid "Selected blog article does not exist."
 msgstr ""
 
+#: src/Controller/Admin/BlogCategoryController.php
 msgid "Selected blog category does not exist."
 msgstr ""
 
+#: src/Controller/Admin/BrandController.php
 msgid "Selected brand doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/CategoryController.php
 msgid "Selected category doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/ComplaintStatusController.php
 msgid "Selected complaint status doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/CurrencyController.php
 msgid "Selected currency doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Selected customer doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/DeliveryAddressController.php
 msgid "Selected delivery address doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/UploadedFileController.php
 msgid "Selected file doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/FlagController.php
 msgid "Selected flag doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/GiftPlanController.php
 msgid "Selected gift plan doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/OrderStatusController.php
 msgid "Selected order status doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/ParameterController.php
 msgid "Selected parameter doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/PaymentController.php
 msgid "Selected payment doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/PricingGroupController.php
 msgid "Selected pricing group doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/ProductController.php
 msgid "Selected product doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/PromoCodeController.php
 msgid "Selected promo code doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/PricingGroupController.php
 msgid "Selected replacement pricing group must be a different pricing group from the same domain."
 msgstr ""
 
+#: src/Controller/Admin/TransportController.php
 msgid "Selected shipping doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/NewsletterController.php
 msgid "Selected subscriber doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/TransferIssueController.php
 msgid "Selected transfer issue was not found"
 msgstr ""
 
+#: src/Controller/Admin/UnitController.php
 msgid "Selected unit doesn't exist"
 msgstr ""
 
+#: src/Controller/Admin/UnitController.php
 msgid "Selected unit doesn't exist."
 msgstr ""
 
+#: src/Controller/Admin/StockController.php
 msgid "Selected warehouse does not exist."
 msgstr ""
 
+#: src/Controller/Admin/WatchdogController.php
 msgid "Selected watchdog does not exist."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Selling end date"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/InputPriceTypeFormType.php
 msgid "Selling price type"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Selling start date"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateSendFormType.php
 msgid "Send"
 msgstr ""
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "Send confirmation email about registration to customer"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Send email about change to this status"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateSendFormType.php
 msgid "Send mail to"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Send me authentication code"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "Send reset password"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Send reset password email"
 msgstr ""
 
+#: src/Twig/MailerSettingExtension.php
 msgid "Sending emails is turned off, no email will be sent from the app."
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Service type for Zboží.cz"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductMassActionFormType.php
 msgid "Set"
 msgstr ""
 
+#: src/Controller/Admin/StockController.php
 msgid "Setting for domain \"%domainName%\" was saved."
 msgstr "Nastavení pro doménu \"%domainName%\" bylo uloženo."
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/CustomerCommunication/CustomerUserCommunicationFormType.php
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
+#: src/Form/Admin/Heureka/HeurekaShopCertificationFormType.php
+#: src/Form/Admin/LegalConditions/PrivacyPolicySettingFormType.php
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
+#: src/Form/Admin/Mail/MailSettingFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
+#: src/Form/Admin/ProductReviewPolicy/ProductReviewPolicySettingFormType.php
+#: src/Form/Admin/Seo/SeoSettingFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/UserConsentPolicy/UserConsentPolicySettingFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Settings"
 msgstr ""
 
+#: src/Controller/Admin/HeurekaController.php
 msgid "Settings modified."
 msgstr ""
 
+#: src/Controller/Admin/TransportController.php
 msgid "Shipping <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/TransportController.php
 msgid "Shipping <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was modified"
 msgstr ""
 
+#: src/Controller/Admin/TransportController.php
 msgid "Shipping <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Shipping instructions"
 msgstr ""
 
+#: src/Controller/Admin/TransportController.php
 msgid "Shipping of type Email cannot be created, exactly one must always exist."
 msgstr ""
 
+#: src/Controller/Admin/TransportController.php
 msgid "Shipping of type Email cannot be deleted, exactly one must always exist."
 msgstr ""
 
+#: src/Controller/Admin/TransportController.php
 msgid "Shipping type cannot be changed from or to type Email, exactly one shipping of type Email must always exist."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Shippings and payments"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Short description"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Short description %number%"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Short description USP"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Short description can be set in the main variant."
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationFormType.php
 msgid "Short description of category"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/CategorySeoFilterFormType.php
 msgid "Show combinations"
 msgstr ""
 
+#: src/Model/Inquiry/InquiryGridFactory.php
+#: src/Model/Watchdog/WatchdogGridFactory.php
 msgid "Show detail"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Show in price comparison feeds"
 msgstr ""
 
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationFormType.php
 msgid "Show in the category"
 msgstr ""
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Show more"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Site"
 msgstr ""
 
+#: src/Component/UploadedFile/Grid/AbstractUploadedFileGridFactory.php
 msgid "Size"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Slug"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Sorting priority"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Special message"
 msgstr ""
 
+#: src/Migrations/Version20240403091822.php
+#: src/Model/Transport/TransportTypeEnum.php
 msgid "Standard"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
 msgid "Started at"
 msgstr ""
 
+#: src/Controller/Admin/DefaultController.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Model/Blog/Article/BlogArticleGridFactory.php
+#: src/Model/Complaint/ComplaintGridFactory.php
+#: src/Model/GiftVoucher/Grid/GiftVoucherGridFactory.php
 msgid "Status"
 msgstr ""
 
+#: src/Migrations/Version20240910054629.php
+#: src/Migrations/Version20261119110000.php
 msgid "Status of complaint with number {complaint_number} from order number {order_number} created on {date} has changed"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Status of complaints"
 msgstr ""
 
+#: src/Controller/Admin/ComplaintStatusController.php
 msgid "Status of complaints <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Controller/Admin/ComplaintStatusController.php
 msgid "Status of complaints <strong>{{ name }}</strong> is reserved and can't be deleted"
 msgstr ""
 
+#: src/Controller/Admin/ComplaintStatusController.php
 msgid "Status of complaints <strong>{{ oldName }}</strong> replaced by status <strong>{{ newName }}</strong> and deleted."
 msgstr ""
 
+#: src/Model/Order/AdvancedSearch/Filter/OrderStatusFilter.php
 msgid "Status of order"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Status of orders"
 msgstr ""
 
+#: src/Controller/Admin/OrderStatusController.php
 msgid "Status of orders <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Controller/Admin/OrderStatusController.php
 msgid "Status of orders <strong>{{ name }}</strong> reserved and can't be deleted"
 msgstr ""
 
+#: src/Controller/Admin/OrderStatusController.php
 msgid "Status of orders <strong>{{ oldName }}</strong> replaced by status <strong>{{ newName }}</strong> and deleted."
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Stocking"
 msgstr ""
 
+#: src/Component/Router/FriendlyUrl/FriendlyUrlGridFactory.php
 msgid "Store"
 msgstr ""
 
+#: src/Controller/Admin/RedisController.php
 msgid "Storefront queries cache has been cleaned."
 msgstr ""
 
+#: src/Controller/Admin/StockController.php
 msgid "Stores"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Street"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Street and house number"
 msgstr ""
 
+#: src/Model/Navigation/NavigationItemTypeEnum.php
 msgid "Subcategories"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
+#: src/Model/Mail/Grid/MailTemplateGridFactory.php
 msgid "Subject"
 msgstr ""
 
+#: src/Controller/Admin/NewsletterController.php
 msgid "Subscribed at"
 msgstr ""
 
+#: src/Controller/Admin/NewsletterController.php
 msgid "Subscriber <strong>{{ email }}</strong> deleted"
 msgstr ""
 
+#: assets/js/admin/components/FileUpload.js
 msgid "Successfully uploaded"
 msgstr ""
 
+#: src/Form/DaysOfWeekType.php
 msgid "Sunday"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Super Administrator"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Superadmin"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Superadmin permissions"
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Supported formats: /url-address, url-address, https://example.com/url-address"
 msgstr ""
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "System data"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Tax identification number"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Tax number"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Technical error on issuer's side"
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Model/Customer/User/AdvancedSearch/Filter/CustomerUserTelephoneFilter.php
 msgid "Telephone"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Terms and conditions"
 msgstr ""
 
+#: src/Controller/Admin/MailController.php
 msgid "Test email sent to %email%."
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Text review"
 msgstr ""
 
+#: src/Form/Admin/Category/CategoryFormType.php
 msgid "The first parameters in the category order are shown. Enter 0 to show parameters only in the All filters popup."
 msgstr ""
 
+#: src/Resources/views/Mail/GiftVoucher/giftVoucherPdf.html.twig
 msgid "The gift voucher applies to all goods and services. The gift voucher cannot be redeemed after the stated validity date; after the validity expires, its value is forfeited without any right to compensation. The voucher cannot be exchanged for cash. The goods or services must be of equal or higher value."
 msgstr ""
 
+#: src/Model/Customer/User/Role/CustomerUserRoleSectionProvider.php
 msgid "The group is granted all current roles and also any roles added in the future."
 msgstr ""
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "The higher the priority, the higher the country will be shown in the listings. Countries with the same priority will be sorted alphabetically."
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueFormType.php
 msgid "The icon takes precedence over the RGB color value. You can upload a PNG, JPG, GIF, or SVG file."
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "The instructions are presented to the customer after they submit the order withdrawal request."
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "The number of days between the order dispatch and the delivery. 0 means the goods are delivered on the dispatch day itself."
 msgstr ""
 
+#: src/Form/Admin/Domain/DomainFormType.php
 msgid "The optimal size of the icon is 46x26 px. Only PNG format is allowed."
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "The pickup dates are driven by the weekly opening hours of the <a href=\"%storesUrl%\" target=\"_blank\">stores</a> and by the <a href=\"%closedDaysUrl%\" target=\"_blank\">Holidays and internal days</a> — a store excluded from a closed day hands the orders over even on that day."
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "The selected value is always used as is. \"Default (not set)\" leaves the decision to the storefront, which applies its own rules for this page, e.g. noindex for filtered listings, cart or checkout."
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "The slug has to match the storefront configuration of the page, consult a developer if you are not sure about a change. If the slug belongs to another entity, e.g. an article, the page uses the SEO settings of that entity."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "The stock quantities are set for the product variants separately."
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "There is one parameter slider that does not have its numeric values filled in.|There are %count% parameter sliders that do not have their numeric values filled in."
 msgstr ""
 
+#: assets/js/admin/components/CategoryTreeSorting.js
 msgid "There was an error while saving. The order isn't saved."
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "These details are published as structured data on every page of the storefront and also fill the Open Graph (og) tags that social networks read when a page is shared. The company name is the site name (og:site_name) of every shared page. The logo is the shared image (og:image) only if the page has no image of its own, e.g. the homepage without an Open Graph image in its <a href=\"%seoPagesUrl%\" target=\"_blank\">SEO page</a>, flag pages, or products and categories without images.<br>Static pages (homepage, cart, search…) take the shared title, description and image from their SEO page; entities (such as products, categories, articles, brands and stores) use their own image, page title and meta description."
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Third column categories"
 msgstr ""
 
+#: src/Controller/Admin/ParameterValueController.php
 msgid "This action is only available for parameter type slider."
 msgstr ""
 
+#: src/Controller/Admin/CurrencyController.php
 msgid "This currency can't be deleted, it is set as default or is saved with order."
 msgstr ""
 
+#: src/Resources/views/Mail/ContactForm/mail.html.twig
 msgid "This email was sent from the contact form located below the panel of categories."
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "This is a cross-domain canonical URL – it points to a different domain than the one being edited."
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "This is used for ordering of parameters on product detail and ordering of parameters on search page when using Luigi's Box. For ordering of parameters in filter use settings in the category."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "This item can be set in product detail of a specific variant"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "This payment method is hidden by GoPay on domains: %domains%"
 msgstr ""
 
+#: src/Controller/Admin/StockController.php
 msgid "This warehouse is default on at least one domain. You cannot delete it."
 msgstr ""
 
+#: src/Controller/Admin/CustomerController.php
 msgid "This will send an email to customer user for resetting password. Do you really want to send it ?"
 msgstr ""
 
+#: src/Form/DaysOfWeekType.php
 msgid "Thursday"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "TikTok URL"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Title, description and image shown when this page is shared on social networks. If the Open Graph title or description is empty, the page title or meta description is used. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\" target=\"_blank\">SEO and Open Graph</a> is used."
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "To display the QR code to the customer, insert the <code>%placeholder%</code> placeholder into the payment instructions."
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "To fifty hundredths (halfs)"
 msgstr ""
 
+#: src/Model/Payment/OrderRoundingTypeEnum.php
 msgid "To five cents (0.05)"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "To hundredths (cents)"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "To whole numbers"
 msgstr ""
 
+#: src/Model/Payment/OrderRoundingTypeEnum.php
 msgid "To whole numbers (1.00)"
 msgstr ""
 
+#: src/Controller/Admin/LoginController.php
 msgid "Too many login attempts. Please try again later."
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Total order price (excluding VAT)"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Total order price (including VAT)"
 msgstr ""
 
+#: src/Resources/views/Front/Content/Payment/qrCode.html.twig
 msgid "Total price"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Tracking URL"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Tracking URL variables"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Tracking instructions"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Tracking instructions variables"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Tracking number"
 msgstr ""
 
+#: src/Controller/Admin/TransferIssueController.php
 msgid "Transfer"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Transfer issues overview"
 msgstr ""
 
+#: src/Controller/Admin/TransferIssueController.php
 msgid "Transfer problem has been marked as resolved"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Transport group"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Transport type"
 msgstr ""
 
+#: src/Form/DaysOfWeekType.php
 msgid "Tuesday"
 msgstr ""
 
+#: src/Model/Mail/MailTemplateConfiguration.php
 msgid "Two factor authentication code"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Two factor authentication is already enabled."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Two factor authentication is not enabled."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Two factor authentication was disabled"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Two factor authentication was enabled"
 msgstr ""
 
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
 msgid "Two selected domains cannot have the same language"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/Complaint/Status/ComplaintStatusFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Model/Complaint/Status/Grid/ComplaintStatusGridFactory.php
+#: src/Model/Product/Parameter/ParameterGridFactory.php
 msgid "Type"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "URL"
 msgstr ""
 
+#: src/Form/Admin/Seo/DomainSeoType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "URL addresses"
 msgstr ""
 
+#: assets/js/admin/components/PickerWindow.js
+#: assets/js/admin/components/ProductsPickerWindow.js
 msgid "Unable to add"
 msgstr ""
 
+#: assets/js/admin/components/PriceListProductPickerWindow.js
 msgid "Unable to add product"
 msgstr ""
 
+#: src/Model/Blog/Article/Exception/BlogArticleStatusTransitionException.php
 msgid "Unable to change status for domain %name%:"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Unable to deliver SMS"
 msgstr ""
 
+#: src/Controller/Admin/LanguageConstantController.php
 msgid "Unable to load list of language constants"
 msgstr ""
 
+#: src/Controller/Admin/FileUploadController.php
 msgid "Unexpected error occurred, file was not uploaded."
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Model/Product/Parameter/ParameterGridFactory.php
 msgid "Unit"
 msgstr ""
 
+#: src/Controller/Admin/UnitController.php
 msgid "Unit \"%name%\" set as default. For deleting existing unit you have to choose new default unit. Which unit you want to set instead?"
 msgstr ""
 
+#: src/Controller/Admin/UnitController.php
 msgid "Unit <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Controller/Admin/UnitController.php
 msgid "Unit <strong>{{ name }}</strong> deleted and replaced by unit <strong>{{ newName }}</strong>"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Unknown configuration"
 msgstr ""
 
+#: src/Form/PhoneType.php
 msgid "Unknown prefix"
 msgstr ""
 
+#: src/Model/GiftVoucher/GiftVoucherStatusEnum.php
 msgid "Unredeemed"
 msgstr ""
 
+#: assets/js/admin/components/FormChangeInfo.js
 msgid "Unsaved changes"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Unsupported payment card region"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Unsupported two factor authentication method"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Unused friendly URL list"
 msgstr ""
 
+#: src/Model/Watchdog/WatchdogGridFactory.php
 msgid "Updated at"
 msgstr ""
 
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
 msgid "Upload"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Upload attachment"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Upload files"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Form/Admin/Transport/TransportGroupFormType.php
 msgid "Upload image"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Upload image for mobile devices"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
 msgid "Upload new image"
 msgstr ""
 
+#: src/Controller/Admin/UploadedFileController.php
 msgid "Uploaded file <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: assets/js/admin/components/FileUpload.js
 msgid "Uploading..."
 msgstr ""
 
+#: src/Model/Product/AdvancedSearch/Filter/ProductUponInquiryFilter.php
+#: src/Model/Product/ProductTypeEnum.php
 msgid "Upon inquiry"
 msgstr ""
 
+#: src/Controller/Admin/FeedController.php
 msgid "Url address"
 msgstr ""
 
+#: src/Form/AdditionalServicePriceAndVatTableByDomainsType.php
 msgid "Use VAT rate of the product"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "User consent policy"
 msgstr ""
 
+#: src/Form/Admin/UserConsentPolicy/UserConsentPolicySettingFormType.php
 msgid "User consent policy article"
 msgstr ""
 
+#: src/Controller/Admin/UserConsentPolicyController.php
 msgid "User consent policy settings modified."
 msgstr ""
 
+#: src/Form/Admin/LanguageConstant/LanguageConstantFormType.php
+#: src/Model/LanguageConstant/LanguageConstantGridFactory.php
 msgid "User translation"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Username"
 msgstr ""
 
+#: src/Form/VatChoiceType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "VAT"
 msgstr ""
 
+#: src/Controller/Admin/VatController.php
 msgid "VAT <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Controller/Admin/VatController.php
 msgid "VAT <strong>{{ name }}</strong> deleted and replaced by <strong>{{ newName }}</strong>."
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "VAT identification number"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "VAT identification number including the country prefix (IČ DPH in Slovakia, e.g. SK2120123456). Leave empty if the organization has no VAT identification number."
 msgstr ""
 
+#: src/Controller/Admin/VatController.php
 msgid "VAT settings modified"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Valid from"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Valid to"
 msgstr ""
 
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
+#: src/Model/GiftVoucher/Grid/GiftVoucherGridFactory.php
+#: src/Model/Watchdog/WatchdogGridFactory.php
+#: src/Resources/views/Mail/GiftVoucher/giftVoucherPdf.html.twig
 msgid "Valid until"
 msgstr ""
 
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
+#: src/Model/GiftVoucher/Grid/GiftVoucherGridFactory.php
 msgid "Value"
 msgstr ""
 
+#: src/Resources/views/Front/Content/Payment/qrCode.html.twig
 msgid "Variable symbol"
 msgstr ""
 
+#: src/Controller/Admin/ProductController.php
 msgid "Variant <strong><a href=\"{{ url }}\">{{ productVariant|productDisplayName }}</a></strong> successfully created."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Variant alias"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/Product/VariantFormType.php
 msgid "Variants"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Videos"
 msgstr ""
 
+#: src/Model/Product/ProductGridFactory.php
 msgid "Visibility"
 msgstr ""
 
+#: src/Form/Admin/Blog/BlogArticleFormType.php
 msgid "Visible on homepage"
 msgstr ""
 
+#: src/Migrations/Version20260805070000.php
 msgid "Voucher"
 msgstr ""
 
+#: src/Model/AdditionalService/ZboziServiceTypeEnum.php
 msgid "Voucher for next purchase"
 msgstr ""
 
+#: src/Resources/views/Mail/GiftVoucher/giftVoucherPdf.html.twig
 msgid "Voucher value"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Waiting for an offline transfer to be finished"
 msgstr ""
 
+#: src/Model/GoPay/GoPayOrderStatus.php
 msgid "Waiting for an online bank transfer to be completed"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Warehouse"
 msgstr ""
 
+#: src/Twig/RequiredSettingExtension.php
 msgid "Warehouse <a href=\"%url%\">%stockName%</a> is set as default on domain \"%domainName%\" but is not enabled there."
 msgstr ""
 
+#: src/Controller/Admin/StockController.php
 msgid "Warehouse <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr ""
 
+#: src/Controller/Admin/StockController.php
 msgid "Warehouse <strong><a href=\"{{ url }}\">{{ name }}</a></strong> modified"
 msgstr ""
 
+#: src/Controller/Admin/StockController.php
 msgid "Warehouse <strong>{{ name }}</strong> deleted"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Warehouse detail"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockSettingsFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Warehouse settings"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Warehouses"
 msgstr ""
 
+#: src/Model/Watchdog/Mail/WatchdogMailTemplateVariablesProvider.php
 msgid "Watchdog"
 msgstr ""
 
+#: src/Controller/Admin/WatchdogController.php
 msgid "Watchdog - %name%"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Watchdog detail"
 msgstr ""
 
+#: src/Controller/Admin/WatchdogController.php
 msgid "Watchdog for email <strong>{{ email }}</strong> has been removed"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "Watchdogs"
 msgstr ""
 
+#: src/Form/DaysOfWeekType.php
 msgid "Wednesday"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Weight (g)"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Model/Order/AdvancedSearch/Filter/OrderWithdrawalRequestFilter.php
 msgid "Withdrawal Request"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Withdrawal deadline (days)"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Withdrawal from contract"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Withdrawal instructions"
 msgstr ""
 
+#: src/Resources/views/Mail/Order/withdrawalAdminMail.html.twig
 msgid "Withdrawal request details"
 msgstr ""
 
+#: src/Migrations/Version20251124135249.php
 msgid "Withdrawn"
 msgstr ""
 
+#: src/Model/AdminNavigation/SideMenuBuilder.php
 msgid "XML Feeds"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockSettingsFormType.php
 msgid "XML feeds settings"
 msgstr ""
 
+#: src/Form/Admin/Holidays/HolidaysImportFormType.php
 msgid "Year"
 msgstr ""
 
+#: src/Component/EntityLog/ChangeSet/Formatter/BooleanDataTypeFormatter.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Model/Order/AdvancedSearch/Filter/OrderPaidFilter.php
 msgid "Yes"
 msgstr ""
 
+#: src/Form/AdditionalServicePriceAndVatTableByDomainsType.php
 msgid "Yes = the service is an ancillary supply and takes over the VAT rate of the product it is attached to in the cart. No = the service is a separate supply with its own VAT rate."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "You are allowed to disable two factor authentication only to yourself."
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "You are allowed to set up two factor authentication only to yourself."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "You can set the categories on product detail of the main variant"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "You can set the prices on product detail of specific variant."
 msgstr ""
 
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "You can upload following formats: PNG, JPG"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Form/Admin/Transport/TransportGroupFormType.php
 msgid "You can upload following formats: PNG, JPG, GIF"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "You can't delete yourself."
 msgstr ""
 
+#: assets/js/common/utils/Ajax.js
 msgid "You don't have permission to perform this action."
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/Value/SliderParameterValuesUpdateFormType.php
 msgid "You have changed a parameter type which requires conversion of its values to a %type%. Here is a list of values, that needs to be reviewed."
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "You have to create some payment first."
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "You have to create some shipping first."
 msgstr ""
 
+#: src/Form/Admin/FriendlyUrl/FriendlyUrlFormType.php
 msgid "You have to set redirect code for redirect."
 msgstr ""
 
+#: assets/js/admin/components/MailTemplate.js
 msgid "You have unsaved changes, save them first, please."
 msgstr ""
 
+#: src/Component/Form/TimedSpamValidationListener.php
 msgid "You must wait 1 second before submitting the form.|You must wait %count% seconds before submitting the form."
 msgstr ""
 
+#: src/Form/Admin/Product/VideoTokenType.php
 msgid "Youtube ID"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "Youtube URL"
 msgstr ""
 
+#: src/Model/Advert/AdvertPositionRegistry.php
 msgid "above footer"
 msgstr ""
 
+#: src/Model/Advert/AdvertPositionRegistry.php
 msgid "above order summary in cart"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "after"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "before"
 msgstr ""
 
+#: src/Component/Security/Role/Permission.php
 msgid "create"
 msgstr ""
 
+#: src/Component/Security/Role/Permission.php
 msgid "delete"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "does not exist"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "doesn't include"
 msgstr ""
 
+#: src/Component/Security/Role/Permission.php
 msgid "edit"
 msgstr ""
 
+#: src/Component/EntityLog/ChangeSet/Formatter/CollectionChangesFormatter.php
+#: src/Component/EntityLog/ChangeSet/Formatter/DateTimeDataTypeFormatter.php
+#: src/Component/EntityLog/ChangeSet/Formatter/MoneyDataTypeFormatter.php
+#: src/Component/EntityLog/ChangeSet/Formatter/ScalarDataTypeFormatter.php
 msgid "empty value"
 msgstr ""
 
+#: src/Resources/views/Mail/GiftVoucher/giftVoucherPdf.html.twig
 msgid "enter the code in the cart into the field for discount coupons and gift vouchers."
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "exists"
 msgstr ""
 
+#: src/Component/EntityLog/ChangeSet/Formatter/AbstractChangeSetFormatter.php
 msgid "from %oldReadableValue% to %newReadableValue%"
 msgstr ""
 
+#: src/Component/Security/Role/Permission.php
 msgid "full"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "higher or equal"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "higher than"
 msgstr ""
 
+#: src/Model/Advert/AdvertPositionRegistry.php
 msgid "in category (between first and second row of products)"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "include"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "is"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "lower or equal"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "lower than"
 msgstr ""
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "never"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "not"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "not entered"
 msgstr ""
 
+#: src/Form/Admin/AdvancedSearch/AdvancedSearchOperatorTranslation.php
 msgid "not registered customer"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/Value/SliderParameterValuesUpdateFormType.php
 msgid "numbers"
 msgstr ""
 
+#: src/Form/FriendlyUrlType.php
 msgid "slug"
 msgstr ""
 
+#: src/Model/Advert/AdvertPositionRegistry.php
 msgid "under heading"
 msgstr ""
 
+#: src/Component/Security/Role/Permission.php
 msgid "view"
 msgstr ""
 
+#: src/Twig/InputPriceLabelExtension.php
 msgid "with VAT"
 msgstr ""
 
+#: src/Twig/InputPriceLabelExtension.php
 msgid "without VAT"
 msgstr ""
 
+#: src/Model/Article/ArticleFacade.php
 msgid "without positioning"
 msgstr ""

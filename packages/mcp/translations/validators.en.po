@@ -4,14 +4,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Expiration date must be today or in the future"
 msgstr ""
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Please enter expiration date"
 msgstr ""
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Please enter token label"
 msgstr ""
 
+#: src/Form/Admin/Mcp/GenerateManualTokenFormType.php
 msgid "Token label cannot be longer than {{ limit }} characters"
 msgstr ""

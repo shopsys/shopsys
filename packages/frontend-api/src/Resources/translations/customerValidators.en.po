@@ -10,6 +10,7 @@ msgstr ""
 msgid "Bank account number cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Component/Constraints/UniqueBillingAddressApi.php
 msgid "Billing address company number {{ company_number }} already exists. Contact customer support."
 msgstr ""
 
@@ -28,24 +29,30 @@ msgstr ""
 msgid "Complaint item name is required"
 msgstr ""
 
+#: src/Component/Constraints/CustomerUserRoleGroupAssignable.php
 msgid "Customer role group cannot be assigned."
 msgstr ""
 
+#: src/Component/Constraints/CustomerUserRoleGroupAllowEdit.php
 msgid "Customer role group cannot be changed."
 msgstr ""
 
+#: src/Component/Constraints/CustomerUserRoleGroup.php
 msgid "Customer role group not found."
 msgstr ""
 
 msgid "Description is required"
 msgstr ""
 
+#: src/Model/Customer/User/RegistrationDataFactory.php
 msgid "Email cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Model/Customer/User/RegistrationDataFactory.php
 msgid "Email is not filled"
 msgstr ""
 
+#: src/Model/Customer/User/RegistrationDataFactory.php
 msgid "Email is not valid"
 msgstr ""
 
@@ -73,6 +80,7 @@ msgstr ""
 msgid "Old password must be at least {{ limit }} characters long"
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "Only one promo code can be applied in the cart."
 msgstr ""
 
@@ -91,21 +99,28 @@ msgstr ""
 msgid "Password must be at least {{ limit }} characters long"
 msgstr ""
 
+#: src/Component/Constraints/PaymentInExistingOrder.php
 msgid "Payment cannot be changed"
 msgstr ""
 
+#: src/Component/Constraints/PaymentInOrder.php
 msgid "Payment must be set in cart before sending the order"
 msgstr ""
 
+#: src/Component/Constraints/PaymentInCart.php
+#: src/Component/Constraints/PaymentInOrder.php
 msgid "Payment with provided UUID is not available"
 msgstr ""
 
+#: src/Component/Constraints/PaymentInExistingOrder.php
 msgid "Payment {{ paymentUuid }} cannot be used with SWIFT {{ swift }}"
 msgstr ""
 
+#: src/Component/Constraints/PaymentInExistingOrder.php
 msgid "Payment {{ paymentUuid }} is not available for order {{ orderUuid }}"
 msgstr ""
 
+#: src/Component/Constraints/TransportInCart.php
 msgid "Pickup place with provided UUID is not available"
 msgstr ""
 
@@ -115,6 +130,7 @@ msgstr ""
 msgid "Please check Tax number format"
 msgstr ""
 
+#: src/Component/Constraints/PaymentTransportRelation.php
 msgid "Please choose a valid combination of transport and payment"
 msgstr ""
 
@@ -202,12 +218,15 @@ msgstr ""
 msgid "Postcode cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "Promo code is already applied in the current cart."
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "Promo code is available for registered customers only."
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "Promo code is not available for your pricing group. Maybe you forgot to log in."
 msgstr ""
 
@@ -226,18 +245,24 @@ msgstr ""
 msgid "Review text cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Component/Constraints/ComplaintResolution.php
 msgid "Selected complaint resolution is not supported"
 msgstr ""
 
+#: src/Component/Constraints/ComplaintResolution.php
 msgid "Selected complaint resolution requires bank account number to be filled"
 msgstr ""
 
+#: src/Component/Constraints/TransportInOrder.php
 msgid "Selected transport is not available"
 msgstr ""
 
+#: src/Component/Constraints/TransportInCart.php
+#: src/Component/Constraints/TransportInOrder.php
 msgid "Selected transport needs to have pickup place identifier set"
 msgstr ""
 
+#: src/Component/Constraints/TransportInCart.php
 msgid "Selected transport weight limit has been exceeded"
 msgstr ""
 
@@ -265,51 +290,66 @@ msgstr ""
 msgid "The file {{ name }} is too big."
 msgstr ""
 
+#: src/Component/Constraints/GiftVoucher.php
 msgid "The gift voucher has already been redeemed or cancelled."
 msgstr ""
 
+#: src/Component/Constraints/GiftVoucher.php
 msgid "The gift voucher is already applied in the current cart."
 msgstr ""
 
+#: src/Component/Constraints/GiftVoucher.php
 msgid "The gift voucher is no longer valid. Check it, please."
 msgstr ""
 
+#: src/Component/Constraints/GiftVoucher.php
 msgid "The gift voucher is not valid. Check it, please."
 msgstr ""
 
+#: src/Component/Constraints/PaymentInCart.php
 msgid "The payment is not allowed in combination with already selected transport"
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code can only be used for a higher total price."
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is no longer valid. Check it, please."
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is not applicable to any of the products in your cart. Check it, please."
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is not needed because electronic gift vouchers in your cart are delivered by email for free."
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is not valid or it has been already used. Check it, please."
 msgstr ""
 
+#: src/Component/Constraints/PromoCode.php
 msgid "The promo code is not valid yet. Check it, please."
 msgstr ""
 
+#: src/Component/Constraints/TransportInCart.php
 msgid "The transport is not allowed in combination with already selected payment"
 msgstr ""
 
+#: src/Component/Constraints/ProductInOrder.php
 msgid "There are no products in the cart"
 msgstr ""
 
 msgid "This email is already registered"
 msgstr ""
 
+#: src/Component/Constraints/TransportInOrder.php
 msgid "Transport must be set in cart before sending the order"
 msgstr ""
 
+#: src/Component/Constraints/TransportInCart.php
 msgid "Transport with provided UUID is not available"
 msgstr ""
 
@@ -319,9 +359,11 @@ msgstr ""
 msgid "You can upload up to {{ limit }} photos"
 msgstr ""
 
+#: src/Component/Constraints/CustomerUserRoleGroupChangeAllowed.php
 msgid "You cannot change the role group of this customer user to this role group."
 msgstr ""
 
+#: src/Component/Constraints/DeliveryAddressUuid.php
 msgid "You must be logged in if you want to provide the delivery address UUID in the order input"
 msgstr ""
 

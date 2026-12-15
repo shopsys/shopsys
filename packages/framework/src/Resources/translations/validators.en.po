@@ -4,779 +4,1193 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "\"Valid to\" must be greater than \"Valid from\""
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Account number cannot be longer than {{ limit }} characters."
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Additional description for Zboží.cz cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Additional service with entered catalog number already exists"
 msgstr ""
 
+#: src/Form/Constraints/UniqueSlugsOnDomain.php
 msgid "Address {{ url }} already exists."
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Administrator with email \"{{ value }}\" is already registered"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Administrator with user name \"{{ value }}\" is already registered"
 msgstr ""
 
+#: src/Form/Constraints/NotNegativeMoneyAmount.php
 msgid "Amount of money should be greater than or equal to zero."
 msgstr ""
 
+#: src/Form/Constraints/PositiveMoneyAmount.php
 msgid "Amount of money should be greater to zero."
 msgstr ""
 
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
 msgid "At least one phone prefix is required"
 msgstr ""
 
+#: src/Form/Admin/Seo/HreflangSettingFormType.php
 msgid "At least two domains must be selected"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "BIC/Swift cannot be longer than {{ limit }} characters."
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Bank account number can contain only letters, numbers, slashes and dashes"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Bank account number cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Constraints/UniqueBillingAddress.php
 msgid "Billing address company number {{ company_number }} already exists for domain {{ domain_id }}."
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Canonical URL must be an absolute https:// URL"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Catalog number cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Choose image"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "City name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/ColorPickerType.php
 msgid "Color must be a valid hexadecimal code (e.g., #3333ff)"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Company name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Country code cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Country code with this code already exists"
 msgstr ""
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Country name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Constraints/Country.php
 msgid "Country with code {{ country_code }} does not exists. Available country codes are {{ available_country_codes }}."
 msgstr ""
 
+#: src/Form/Admin/Product/VideoTokenType.php
 msgid "Description cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "EAN cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Mail/MailTemplateFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "Email cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Email subject cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Constraints/UniqueEmail.php
 msgid "Email {{ email }} is already registered"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Enter date in DD.MM.YYYY format"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "External ID cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "External bridge ID cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Constraints/Contains.php
 msgid "Field must contain {{ needle }}."
 msgstr ""
 
+#: src/Form/Constraints/FileExtensionMaxLength.php
 msgid "File extension {{ value }} is too long. It should have {{ limit }} character or less."
 msgstr ""
 
+#: src/Form/AbstractFileUploadType.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
+#: src/Form/FileUploadType.php
+#: src/Form/ImageUploadType.php
 msgid "File name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "First name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "First name of contact person cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/Constraint/UniqueFlags.php
 msgid "Flag \"{{ flagName }}\" is selected multiple times."
 msgstr ""
 
+#: src/Form/Admin/Product/Flag/FlagFormType.php
 msgid "Flag name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Full name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Heureka/HeurekaShopCertificationFormType.php
 msgid "Heureka API must be {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "IBAN cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Identification number cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "Invalid header in the CSV file. Use following columns: {{ columns }}"
 msgstr ""
 
+#: src/Form/Constraints/WhitelistPattern.php
 msgid "Invalid whitelist pattern."
 msgstr ""
 
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
 msgid "Job title cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "Last name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Last name of contact person cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Administrator/AdministratorRoleGroupFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/RoleGroup/CustomerUserRoleGroupFormType.php
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Store/ClosedDayFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
+#: src/Form/BasicFileUploadType.php
+#: src/Form/FileUploadType.php
 msgid "Name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Name for price comparison feeds cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/LanguageConstant/LanguageConstantFormType.php
 msgid "Only regular spaces are allowed as whitespace characters."
 msgstr ""
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Opacity must be between {{ min }} and {{ max }}"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Opening hours setting is not valid"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Parameter explanation cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterGroupFormType.php
 msgid "Parameter group name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterGroupFormType.php
 msgid "Parameter group with this name already exists for the locale \"%locale%\"."
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Parameter name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ProductParameterValueFormType.php
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueConversionFormType.php
 msgid "Parameter value cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ProductParameterValueFormType.php
 msgid "Parameter value must be numeric"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueConversionFormType.php
 msgid "Parameter value must be of type {{ type }}"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Parameter with this name already exists for the locale \"%locale%\"."
 msgstr ""
 
+#: src/Form/ProductParameterValueType.php
 msgid "Parameter {{ parameterName }} is used more than once"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Part number cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorResetPasswordFormType.php
 msgid "Passwords do not match"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Please choose advertisement area"
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Please choose advertisement type"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please choose article placement"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Please choose at least one day"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please choose country"
 msgstr ""
 
+#: src/Form/Admin/PhonePrefix/PhonePrefixSettingsFormType.php
 msgid "Please choose default phone prefix"
 msgstr ""
 
+#: src/Form/Admin/Product/Unit/UnitSettingFormType.php
 msgid "Please choose default unit"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFlagType.php
 msgid "Please choose flag"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
 msgid "Please choose gift product"
 msgstr ""
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Please choose image"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ProductParameterValueFormType.php
 msgid "Please choose parameter"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please choose review status"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFlagType.php
 msgid "Please choose type of limitation"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Please choose unit"
 msgstr ""
 
+#: src/Form/UrlListType.php
 msgid "Please define at least one URL."
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please enter BIC/SWIFT for domain %domainName%."
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Please enter HTML code for advertisement area"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please enter IBAN for domain %domainName%."
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please enter URL"
 msgstr ""
 
+#: src/Form/Admin/Vat/VatFormType.php
 msgid "Please enter VAT in correct format."
 msgstr ""
 
+#: src/Form/Admin/Vat/VatFormType.php
 msgid "Please enter VAT name"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Order/OrderTransportFormType.php
+#: src/Form/Admin/Vat/VatFormType.php
+#: src/Form/VatChoiceType.php
 msgid "Please enter VAT rate"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please enter VAT rate for domain %domainName%."
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please enter a valid IBAN."
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeLimitType.php
 msgid "Please enter a whole number."
 msgstr ""
 
+#: src/Form/Admin/Holidays/HolidaysImportFormType.php
 msgid "Please enter a year"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please enter account number for domain %domainName%."
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please enter additional description for Zboží.cz."
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateSendFormType.php
 msgid "Please enter an ID"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please enter article content"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please enter article name"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter at least one discount limit"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Please enter at least one price"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Please enter bank account number"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please enter catalog number"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please enter city"
 msgstr ""
 
+#: src/Controller/Admin/AdministratorController.php
 msgid "Please enter code"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
 msgid "Please enter company name"
 msgstr ""
 
+#: src/Form/Admin/Complaint/Status/ComplaintStatusFormType.php
 msgid "Please enter complaint status name in all languages"
 msgstr ""
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Please enter country code"
 msgstr ""
 
+#: src/Form/Admin/Country/CountryFormType.php
 msgid "Please enter country name"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter currency code"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter currency exchange rate"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter currency minimum fraction digits"
 msgstr ""
 
+#: src/Form/Admin/Store/ClosedDayFormType.php
 msgid "Please enter date"
 msgstr ""
 
+#: src/Form/Admin/Article/ArticleFormType.php
 msgid "Please enter date of creation"
 msgstr ""
 
+#: src/Form/Admin/Vat/VatSettingsFormType.php
 msgid "Please enter default VAT"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencySettingsFormType.php
 msgid "Please enter default currency"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Group/PricingGroupSettingsFormType.php
 msgid "Please enter default pricing group"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintItemFormType.php
 msgid "Please enter description"
 msgstr ""
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Please enter description box background color"
 msgstr ""
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Please enter description box opacity"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter discount percentage"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Mail/MailSettingFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter email"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateSendFormType.php
 msgid "Please enter email address"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Please enter email content"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/InputPriceTypeFormType.php
 msgid "Please enter entry price type"
 msgstr ""
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter first name"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Please enter first name of contact person"
 msgstr ""
 
+#: src/Form/Admin/Product/Flag/FlagFormType.php
 msgid "Please enter flag color"
 msgstr ""
 
+#: src/Form/Admin/Product/Flag/FlagFormType.php
 msgid "Please enter flag name in all languages"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Mail/MailSettingFormType.php
 msgid "Please enter full name"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoAttributesType.php
 msgid "Please enter heading (H1)"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
 msgid "Please enter identification number"
 msgstr ""
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter last name"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Please enter last name of contact person"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeLimitType.php
 msgid "Please enter limit from"
 msgstr ""
 
+#: src/Form/Admin/Slider/SliderItemFormType.php
 msgid "Please enter link"
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please enter link URL"
 msgstr ""
 
+#: src/Form/Admin/Login/LoginFormType.php
 msgid "Please enter login"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Administrator/AdministratorRoleGroupFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/Store/ClosedDayFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please enter name"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please enter name for price comparison feeds."
 msgstr ""
 
+#: src/Form/Admin/Advert/AdvertFormType.php
 msgid "Please enter name of advertisement area"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPlanFormType.php
 msgid "Please enter name of gift plan"
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please enter navigation item name"
 msgstr ""
 
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
 msgid "Please enter notification bar background color"
 msgstr ""
 
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
 msgid "Please enter notification bar content"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter number of rounding places for price without VAT"
 msgstr ""
 
+#: src/Form/Admin/ProductReviewPolicy/ProductReviewPolicySettingFormType.php
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter number."
 msgstr ""
 
+#: src/Form/Admin/Order/Status/OrderStatusFormType.php
 msgid "Please enter order status name in all languages"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Please enter page URL"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Please enter page name"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterGroupFormType.php
 msgid "Please enter parameter group name"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Please enter parameter name"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ParameterFormType.php
 msgid "Please enter parameter ordering priority"
 msgstr ""
 
+#: src/Form/Admin/Product/Parameter/ProductParameterValueFormType.php
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueConversionFormType.php
 msgid "Please enter parameter value"
 msgstr ""
 
+#: src/Form/Admin/Login/LoginFormType.php
 msgid "Please enter password"
 msgstr ""
 
+#: src/Form/PhoneType.php
 msgid "Please enter phone prefix"
 msgstr ""
 
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
 msgid "Please enter postcode"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPriceSettingFormType.php
+#: src/Form/Admin/Order/OrderPaymentFormType.php
+#: src/Form/Admin/Order/OrderTransportFormType.php
+#: src/Form/Admin/PriceList/PriceListProductPickerType.php
+#: src/Form/Admin/Transport/Price/PriceWithLimitType.php
+#: src/Form/Admin/TransportAndPayment/FreeTransportAndPaymentPriceLimitsFormType.php
+#: src/Form/PriceAndVatTableByDomainsType.php
 msgid "Please enter price"
 msgstr ""
 
+#: src/Form/Admin/PriceList/PriceListProductPickerType.php
+#: src/Form/Admin/Product/Price/PricesByPricingGroupsType.php
+#: src/Form/PriceAndVatTableByDomainsType.php
 msgid "Please enter price in correct format (positive number with decimal separator)"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Group/PricingGroupFormType.php
 msgid "Please enter pricing group name"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "Please enter product list name"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter promo code"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintItemFormType.php
+#: src/Form/Admin/Order/OrderItemFormType.php
 msgid "Please enter quantity"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter reason for content change"
 msgstr ""
 
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
 msgid "Please enter reason for rejection"
 msgstr ""
 
+#: src/Form/Admin/PaymentTransaction/PaymentTransactionRefundType.php
 msgid "Please enter refund amount."
 msgstr ""
 
+#: src/Form/Admin/PaymentTransaction/PaymentTransactionRefundType.php
 msgid "Please enter refunded amount."
 msgstr ""
 
+#: src/Form/Admin/Customer/RoleGroup/CustomerUserRoleGroupFormType.php
 msgid "Please enter role name"
 msgstr ""
 
+#: src/Form/Admin/Superadmin/InputPriceTypeFormType.php
 msgid "Please enter selling price type"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please enter street"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Please enter subject"
 msgstr ""
 
+#: src/Form/PhoneType.php
 msgid "Please enter telephone number"
 msgstr ""
 
+#: src/Form/AbstractFileUploadType.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
+#: src/Form/FileUploadType.php
 msgid "Please enter the filename"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockSettingsFormType.php
 msgid "Please enter the number of delivery days."
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter the positive value."
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter the quantity."
 msgstr ""
 
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
 msgid "Please enter the validity date"
 msgstr ""
 
+#: src/Form/Admin/GiftVoucher/GiftVoucherFormType.php
 msgid "Please enter the value"
 msgstr ""
 
+#: src/Form/Admin/PromoCode/PromoCodeFormType.php
 msgid "Please enter the whole number."
 msgstr ""
 
+#: src/Form/Admin/Store/OpeningHours/OpeningHoursRangeFormType.php
 msgid "Please enter time"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderItemFormType.php
 msgid "Please enter total price with VAT"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderItemFormType.php
 msgid "Please enter total price without VAT"
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportGroupFormType.php
 msgid "Please enter transport group name"
 msgstr ""
 
+#: src/Form/Admin/Product/Unit/UnitFormType.php
 msgid "Please enter unit name in all languages"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Order/OrderPaymentFormType.php
 msgid "Please enter unit price with VAT"
 msgstr ""
 
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Order/OrderPaymentFormType.php
+#: src/Form/Admin/Order/OrderTransportFormType.php
 msgid "Please enter unit price without VAT"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Please enter username"
 msgstr ""
 
+#: src/Form/Admin/Pricing/Currency/CurrencyFormType.php
 msgid "Please enter valid 3-digit currency code according to ISO 4217 standard (uppercase)"
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
+#: src/Form/Admin/Mail/MailSettingFormType.php
+#: src/Form/Admin/Mail/MailTemplateSendFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Order/OrderWithdrawalFormType.php
+#: src/Form/Admin/ProductReview/ProductReviewFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
 msgid "Please enter valid email"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "Please enter valid from date"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "Please enter valid to date"
 msgstr ""
 
+#: src/Form/Admin/Product/VideoTokenType.php
 msgid "Please enter video ID"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Please enter warehouse name"
 msgstr ""
 
+#: src/Form/Constraints/WhitelistPattern.php
 msgid "Please enter whitelist pattern."
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Please enter withdrawal deadline."
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Please enter withdrawal instructions."
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Please enter zip code"
 msgstr ""
 
+#: src/Form/Admin/Payment/PaymentFormType.php
 msgid "Please select GoPay payment method for enabled domain %domainName%."
 msgstr ""
 
+#: src/Form/Admin/Holidays/HolidaysImportFormType.php
 msgid "Please select a country"
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please select at least one category"
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please select navigation item type"
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
 msgid "Please select service type for Zboží.cz."
 msgstr ""
 
+#: src/Form/Admin/Navigation/NavigationItemFormType.php
 msgid "Please select valid navigation item type"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
 msgid "Please upload a CSV file"
 msgstr ""
 
+#: src/Form/Constraints/MustUploadFile.php
 msgid "Please upload a file."
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportFormType.php
 msgid "Please use each limit only once"
 msgstr ""
 
+#: src/Form/UrlListType.php
 msgid "Previously selected main URL dos not exist any more"
 msgstr ""
 
+#: src/Form/Admin/GiftPlan/GiftPriceSettingFormType.php
+#: src/Form/Admin/Product/Price/PricesByPricingGroupsType.php
+#: src/Form/Admin/TransportAndPayment/FreeTransportAndPaymentPriceLimitsFormType.php
+#: src/Form/PriceAndVatTableByDomainsType.php
 msgid "Price must be greater or equal to zero"
 msgstr ""
 
+#: src/Form/Admin/PriceList/PriceListProductPickerType.php
 msgid "Price must be greater to zero"
 msgstr ""
 
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/PriceList/PriceListFormType.php
 msgid "Product list name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Product name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Constraints/UniqueProductParameters.php
 msgid "Product parameters are duplicate."
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Product prefix name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Product suffix name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "Product with catnum {{ catnum }} not found"
 msgstr ""
 
+#: src/Form/Constraints/UniqueProductCatnum.php
 msgid "Product with entered catalog number already exists"
 msgstr ""
 
+#: src/Model/Order/PromoCode/Exception/NotAvailableForCustomerUserPricingGroup.php
 msgid "Promo code \"%invalidPromoCode%\" is not available for pricing group ID \"%pricingGroupId%\"."
 msgstr ""
 
+#: src/Model/Order/PromoCode/Exception/AlreadyAppliedPromoCodeException.php
 msgid "Promo code \"%promoCode%\" is already applied."
 msgstr ""
 
+#: src/Model/Order/PromoCode/Exception/AvailableForRegisteredCustomerUserOnly.php
 msgid "Promo code \"%promoCode%\" is available for registered customer user only."
 msgstr ""
 
+#: src/Model/Order/PromoCode/Exception/NoLongerValidPromoCodeDateTimeException.php
 msgid "Promo code \"%promoCode%\" is no longer valid."
 msgstr ""
 
+#: src/Model/Order/PromoCode/Exception/LimitNotReachedException.php
 msgid "Promo code \"%promoCode%\" is not applicable with current cart total price."
 msgstr ""
 
+#: src/Model/Order/PromoCode/Exception/FreeTransportAndPaymentPromoCodeNotNeededException.php
 msgid "Promo code \"%promoCode%\" is not needed because electronic gift vouchers in cart are delivered by email for free."
 msgstr ""
 
+#: src/Model/Order/PromoCode/Exception/PromoCodeWithoutRelationWithAnyProductFromCurrentCartException.php
 msgid "Promo code \"%promoCode%\" is not valid for any product in cart."
 msgstr ""
 
+#: src/Model/Order/PromoCode/Exception/NotYetValidPromoCodeDateTimeException.php
 msgid "Promo code \"%promoCode%\" is not yet valid."
 msgstr ""
 
+#: src/Form/Admin/Stock/ProductStockFormType.php
 msgid "Quantity must be an integer"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintItemFormType.php
+#: src/Form/Admin/Order/OrderItemFormType.php
+#: src/Form/Admin/Product/ProductPromotionXyType.php
 msgid "Quantity must be greater than {{ compared_value }}"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
 msgid "Quantity of \"%itemName%\" item must not be greater than the ordered quantity (%orderedQuantity%)"
 msgstr ""
 
+#: src/Form/Admin/FriendlyUrl/FriendlyUrlFormType.php
 msgid "Redirect target must be relative path (with leading slash) or absolute path starting by protocol (http:// or https://)"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoSettingFormType.php
 msgid "Same title complement is used on another domain"
 msgstr ""
 
+#: src/Form/Constraints/UniqueSeoPageSlug.php
 msgid "Seo page with slug {{ pageSlug }} already exists"
 msgstr ""
 
+#: src/Form/Admin/Seo/SeoPageFormType.php
 msgid "Slug can contain only letters, numbers, hyphens, underscores and slashes"
 msgstr ""
 
+#: src/Form/FriendlyUrlType.php
 msgid "Slug containing non-ASCII characters must be URL-encoded. The encoded value of \"%enteredValue%\" is \"%normalizedValue%\"."
 msgstr ""
 
+#: src/Form/Admin/Complaint/Status/ComplaintStatusFormType.php
+#: src/Form/Admin/Order/Status/OrderStatusFormType.php
 msgid "Status name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Store with this external ID already exists"
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Street name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
 msgid "Tax number cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Constraints/UniqueEntityField.php
 msgid "The \"{{ value }}\" value of \"{{ fieldName }}\" field must be unique"
 msgstr ""
 
+#: src/Form/Constraints/MoneyRange.php
 msgid "The amount of money should be {{ limit }} or less."
 msgstr ""
 
+#: src/Form/Constraints/MoneyRange.php
 msgid "The amount of money should be {{ limit }} or more."
 msgstr ""
 
+#: src/Form/Admin/Customer/User/CustomerUserFormType.php
 msgid "The email is already registered on given domain."
 msgstr ""
 
+#: src/Form/HoneyPotType.php
 msgid "This field must be empty"
 msgstr ""
 
+#: src/Form/Constraints/Email.php
 msgid "This value is not a valid email address."
 msgstr ""
 
+#: src/Form/Admin/Transport/TransportGroupFormType.php
 msgid "Transport group name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Product/Unit/UnitFormType.php
 msgid "Unit name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
+#: src/Form/Admin/PriceList/ImportPriceListFormType.php
+#: src/Form/Admin/Product/Parameter/Value/ParameterValueFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/UploadedFile/UploadedFileFormType.php
 msgid "Uploaded file is too large ({{ size }} {{ suffix }}). Maximum size of an file is {{ limit }} {{ suffix }}."
 msgstr ""
 
+#: src/Form/Admin/AdditionalService/AdditionalServiceFormType.php
+#: src/Form/Admin/Advert/AdvertFormType.php
+#: src/Form/Admin/Article/ArticleFormType.php
+#: src/Form/Admin/Blog/BlogArticleAuthorFormType.php
+#: src/Form/Admin/Blog/BlogArticleFormType.php
+#: src/Form/Admin/Blog/BlogCategoryFormType.php
+#: src/Form/Admin/Category/CategoryFormType.php
+#: src/Form/Admin/CategorySeo/ReadyCategorySeoCombinationFormType.php
+#: src/Form/Admin/Domain/DomainFormType.php
+#: src/Form/Admin/NotificationBar/NotificationBarFormType.php
+#: src/Form/Admin/Payment/PaymentFormType.php
+#: src/Form/Admin/Product/Brand/BrandFormType.php
+#: src/Form/Admin/Product/ProductFormType.php
+#: src/Form/Admin/SalesRepresentative/SalesRepresentativeFormType.php
+#: src/Form/Admin/Slider/SliderItemFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
+#: src/Form/Admin/Transport/TransportFormType.php
+#: src/Form/Admin/Transport/TransportGroupFormType.php
 msgid "Uploaded image is too large ({{ size }} {{ suffix }}). Maximum size of an image is {{ limit }} {{ suffix }}."
 msgstr ""
 
+#: src/Form/Admin/Administrator/AdministratorFormType.php
 msgid "Username cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Vat/VatFormType.php
 msgid "VAT name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Constraints/NotInArray.php
 msgid "Value must not be neither of following: {{ array }}"
 msgstr ""
 
+#: src/Form/Constraints/UniqueCollection.php
 msgid "Values are duplicate."
 msgstr ""
 
+#: src/Form/Admin/Mail/MailTemplateFormType.php
 msgid "Variable {{ needle }} is required"
 msgstr ""
 
+#: src/Form/Admin/Product/ProductFormType.php
 msgid "Variant alias cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Warehouse cannot be default on a domain where it is not enabled."
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Warehouse name cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Form/Admin/Stock/StockFormType.php
 msgid "Warehouse with this external code already exists"
 msgstr ""
 
+#: src/Form/Admin/LegalConditions/TermsAndConditionsSettingFormType.php
 msgid "Withdrawal deadline must be a positive number."
 msgstr ""
 
+#: src/Form/Admin/BestsellingProduct/BestsellingProductFormType.php
 msgid "You entered same product twice. In list of bestsellers can be product only once. Please correct it and then save form again."
 msgstr ""
 
+#: src/Form/Constraints/NotSelectedDomainToShow.php
 msgid "You have to select any domain."
 msgstr ""
 
+#: src/Form/Admin/Complaint/ComplaintFormType.php
+#: src/Form/Admin/Customer/BillingAddressFormType.php
+#: src/Form/Admin/Customer/DeliveryAddressFormType.php
+#: src/Form/Admin/Order/OrderFormType.php
+#: src/Form/Admin/Store/StoreFormType.php
 msgid "Zip code cannot be longer than {{ limit }} characters"
 msgstr ""
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "column {{ column_name }} cannot be empty"
 msgstr ""
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "column {{ column_name }} must be greater than 0"
 msgstr ""
 
+#: src/Model/PriceList/PriceListFacade.php
 msgid "column {{ column_name }} must be number, {{ value }} provided"
 msgstr ""
