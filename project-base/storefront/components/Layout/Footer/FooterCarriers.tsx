@@ -4,20 +4,8 @@ import { Tooltip } from 'components/Basic/Tooltip/Tooltip';
 import { TIDs } from 'cypress/tids';
 import { useTransportsImage } from 'graphql/requests/transports/queries/TransportsImage.generated';
 import { getImageAlt } from 'utils/imageAltText';
-import { FooterSocialLinks } from './FooterSocialLinks';
-import { FOOTER_CARRIERS_CLASS_NAME, FOOTER_EXTRAS_CLASS_NAME } from './footerUtils';
 
-/**
- * The row under the columns: the logos of the carriers on the left, the social networks on the right.
- */
-export const FooterExtras: FC = () => (
-    <div className={FOOTER_EXTRAS_CLASS_NAME}>
-        <FooterCarriers />
-        <FooterSocialLinks className="lg:ml-auto" />
-    </div>
-);
-
-const FooterCarriers: FC = () => {
+export const FooterCarriers: FC = () => {
     const [{ data: transportsImages, fetching: areTransportsImagesFetching }] = useTransportsImage();
 
     const transportsWithImages = transportsImages?.transports.filter((transport) => transport.mainImage) || [];
@@ -32,7 +20,7 @@ const FooterCarriers: FC = () => {
     }
 
     return (
-        <div className={FOOTER_CARRIERS_CLASS_NAME} data-tid={TIDs.footer_payment_images}>
+        <div className="flex flex-wrap justify-center gap-2 lg:justify-start" data-tid={TIDs.footer_payment_images}>
             {transportsWithImages.map((transport, index) => (
                 <Tooltip key={transport.mainImage?.name || index} label={transport.name}>
                     <div className="rounded-detail bg-footer-logo flex h-9 min-w-20 items-center justify-center px-3">
