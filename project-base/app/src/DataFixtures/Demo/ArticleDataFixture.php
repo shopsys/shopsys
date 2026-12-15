@@ -85,7 +85,7 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_1,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Job at Shopsys',
-                self::ATTRIBUTE_NAME_KEY => t('Job at Shopsys', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_NAME_KEY => t('Careers', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
                     t('We welcome curious people who enjoy improving online shopping and solving practical customer problems.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
@@ -94,7 +94,7 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_1,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Cooperation',
-                self::ATTRIBUTE_NAME_KEY => t('Cooperation', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_NAME_KEY => t('Partnerships', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
                     t('We work with manufacturers, distributors, service partners, and creators who can bring useful products and knowledge to customers.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
@@ -103,21 +103,30 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_1,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'For press',
-                self::ATTRIBUTE_NAME_KEY => t('For press', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_NAME_KEY => t('Press', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createForPressArticleText($locale, $homepageUrl, $categoryUrl),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_1,
             ], [
-                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Goods care',
-                self::ATTRIBUTE_NAME_KEY => t('Goods care', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Frequently Asked Questions FAQ',
+                self::ATTRIBUTE_NAME_KEY => t('FAQ', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('Regular care helps electronics remain safe, reliable, and pleasant to use for longer.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                    t('Here you can find quick answers about orders, availability, delivery, payment, returns, complaints, and customer accounts.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
-                    t('Follow the manufacturer instructions, disconnect devices before cleaning, use suitable accessories, and avoid moisture, heat, and blocked ventilation.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                    t('If the answer is not listed, contact customer care with your order number so the team can help without unnecessary delay.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                ),
+                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_2,
+            ], [
+                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Transport and payment',
+                self::ATTRIBUTE_NAME_KEY => t('Shipping and payment', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
+                    t('Available delivery and payment methods depend on the destination, order size, stock location, and selected products.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                    $heading,
+                    t('The checkout always shows the current price and estimated delivery time before the order is confirmed.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 ),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_2,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Installment plan',
-                self::ATTRIBUTE_NAME_KEY => t('Installment plan', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_NAME_KEY => t('Pay in instalments', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
                     t('Selected purchases may be divided into regular payments through an external financing provider.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
@@ -125,35 +134,18 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 ),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_2,
             ], [
-                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Complaint',
-                self::ATTRIBUTE_NAME_KEY => t('Complaint', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Terms and conditions of eshop',
+                self::ATTRIBUTE_NAME_KEY => t('Terms and conditions', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('If a product develops a fault, prepare the order number, a clear description of the problem, and any useful photographs.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                    t('These demonstration terms describe the usual flow of ordering, payment, delivery, complaints, and returns in a sample online store.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
-                    t('Customer care will explain the next steps, including delivery to a service centre, assessment, repair, replacement, or another available resolution.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                    t('They are illustrative demo content only and must not be used as legal terms for a real business without professional review and company-specific information.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 ),
-                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_2,
-            ], [
-                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Frequently Asked Questions FAQ',
-                self::ATTRIBUTE_NAME_KEY => t('Frequently Asked Questions FAQ', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('Here you can find quick answers about orders, availability, delivery, payment, returns, complaints, and customer accounts.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                    $heading,
-                    t('If the answer is not listed, contact customer care with your order number so the team can help without unnecessary delay.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                ),
-                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_3,
-            ], [
-                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Transport and payment',
-                self::ATTRIBUTE_NAME_KEY => t('Transport and payment', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('Available delivery and payment methods depend on the destination, order size, stock location, and selected products.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                    $heading,
-                    t('The checkout always shows the current price and estimated delivery time before the order is confirmed.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                ),
-                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_3,
+                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_NONE,
+                self::REFERENCE_NAME_KEY => self::ARTICLE_TERMS_AND_CONDITIONS,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Withdrawal from contract',
-                self::ATTRIBUTE_NAME_KEY => t('Withdrawal from contract', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_NAME_KEY => t('Returns', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
                     t('Consumers may return eligible online purchases within the period shown in the applicable terms and conditions.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
@@ -161,17 +153,26 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 ),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_3,
             ], [
-                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Terms and conditions of eshop',
-                self::ATTRIBUTE_NAME_KEY => t('Terms and conditions of eshop', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Complaint',
+                self::ATTRIBUTE_NAME_KEY => t('Complaints', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('These demonstration terms describe the usual flow of ordering, payment, delivery, complaints, and returns in a sample online store.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                    t('If a product develops a fault, prepare the order number, a clear description of the problem, and any useful photographs.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
-                    t('They are illustrative demo content only and must not be used as legal terms for a real business without professional review and company-specific information.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                    t('Customer care will explain the next steps, including delivery to a service centre, assessment, repair, replacement, or another available resolution.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                ),
+                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_3,
+            ], [
+                self::ATTRIBUTE_PLAIN_NAME_KEY => 'Goods care',
+                self::ATTRIBUTE_NAME_KEY => t('Product care', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
+                    t('Regular care helps electronics remain safe, reliable, and pleasant to use for longer.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                    $heading,
+                    t('Follow the manufacturer instructions, disconnect devices before cleaning, use suitable accessories, and avoid moisture, heat, and blocked ventilation.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 ),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_3,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Where to find us',
-                self::ATTRIBUTE_NAME_KEY => t('Where to find us', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_NAME_KEY => t('Our stores', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
                     t('Demo stores provide personal collection, product advice, and selected customer-care services.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
@@ -180,7 +181,7 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_4,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Department stores services',
-                self::ATTRIBUTE_NAME_KEY => t('Department stores services', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_NAME_KEY => t('Store services', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
                     t('Our sample stores combine personal collection with practical assistance before and after purchase.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
@@ -189,14 +190,13 @@ class ArticleDataFixture extends AbstractReferenceFixture
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_4,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Terms and conditions of department stores',
-                self::ATTRIBUTE_NAME_KEY => t('Terms and conditions of department stores', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                self::ATTRIBUTE_NAME_KEY => t('Store terms', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
                     t('These demonstration store terms summarise reservations, personal collection, payment, returns, and complaint handling at sample branches.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                     $heading,
                     t('They are intended only for product demonstration and require legal and operational adaptation before use by a real retailer.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 ),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_4,
-                self::REFERENCE_NAME_KEY => self::ARTICLE_TERMS_AND_CONDITIONS,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Privacy policy',
                 self::ATTRIBUTE_NAME_KEY => t('Privacy policy', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
@@ -215,7 +215,7 @@ class ArticleDataFixture extends AbstractReferenceFixture
                     $heading,
                     t('Consent must be voluntary, specific, informed, and easy to withdraw. Refusing optional consent must not prevent completion of an ordinary purchase.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
                 ),
-                self::ATTRIBUTE_PLACEMENT_KEY => $domainConfig->getId() === Domain::SECOND_DOMAIN_ID ? Article::PLACEMENT_FOOTER_2 : Article::PLACEMENT_NONE,
+                self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_NONE,
                 self::REFERENCE_NAME_KEY => self::USER_CONSENT_POLICY_ARTICLE,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'How we work with reviews',

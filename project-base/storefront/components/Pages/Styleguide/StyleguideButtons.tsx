@@ -119,7 +119,10 @@ export const StyleguideButtons: FC = () => {
                 <StyleguideMatrix columns={['Variant', 'Default', 'Disabled']} rows={variantRows} />
             </StyleguideSubSection>
 
-            <StyleguideSubSection description="For buttons on dark backgrounds." title="Inverted variant">
+            <StyleguideSubSection
+                description="For secondary actions on dark backgrounds; the main action of a dark block (newsletter) stays primary."
+                title="Inverted variant"
+            >
                 <StyleguidePreview background="brand" className="flex flex-wrap gap-8">
                     <StyleguideSpecimen label="inverted">
                         <Button variant="inverted">Continue</Button>

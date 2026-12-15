@@ -1,12 +1,8 @@
-import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
-import { getLinkClassName } from 'components/Basic/Link/linkUtils';
-import { useGetNewTabAriaLabel } from 'components/Basic/Link/NewTabHint';
 import { getCouldNotFindUserConsentPolicyArticleUrl } from 'components/Blocks/UserConsent/userConsentUtils';
 import { Button } from 'components/Forms/Button/Button';
-import { FooterContainer } from 'components/Layout/Footer/FooterContainer';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
-import { FOOTER_THEME } from 'config/theme';
+import { FOOTER_THEME, Theme } from 'config/theme';
 import { TIDs } from 'cypress/tids';
 import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -14,13 +10,20 @@ import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationa
 import { twMergeCustom } from 'utils/twMerge';
 import logo from '/public/images/shopsys-logo.svg';
 import invertedLogo from '/public/images/shopsys-logo-inverted.svg';
+import { FooterLink } from './FooterLink';
 
-export const FooterCopyright: FC = () => {
+type FooterCopyrightProps = {
+    // the styleguide shows both themes; the site uses the configured one
+    theme?: Theme;
+};
+
+export const FooterCopyright: FC<FooterCopyrightProps> = ({ theme = FOOTER_THEME, className }) => {
     const { t } = useTranslation();
-    const getNewTabAriaLabel = useGetNewTabAriaLabel();
     const { url } = useDomainConfig();
     const [settingsResponse] = useSettingsQuery();
     const [userConsentUrl] = getInternationalizedStaticUrls(['/user-consent'], url);
+    const termsAndConditionsArticleUrl = settingsResponse.data?.settings?.termsAndConditionsArticleUrl;
+    const privacyPolicyArticleUrl = settingsResponse.data?.settings?.privacyPolicyArticleUrl;
     const currentYear = new Date().getFullYear();
 
     const handleBackToTop = () => {
@@ -28,54 +31,54 @@ export const FooterCopyright: FC = () => {
     };
 
     return (
-        <FooterContainer>
-            <div className="flex flex-col items-center gap-5 lg:gap-2">
-                <div
-                    className="flex w-full items-center justify-center text-center text-footer-foreground text-sm"
-                    data-tid={TIDs.footer_copyright}
-                >
-                    {t('footerCopyright', { currentYear })}
-                </div>
+        <div
+            className={twMergeCustom(
+                'flex flex-col items-center gap-3 py-6 text-footer-foreground-less text-sm leading-5 lg:flex-row lg:flex-wrap lg:justify-between lg:gap-x-8',
+                className,
+            )}
+        >
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start">
+                <span data-tid={TIDs.footer_copyright}>{t('footerCopyright', { currentYear })}</span>
 
-                <div className="flex items-center justify-center gap-1.5 text-footer-foreground text-sm">
-                    {t('Customized E-shop by')}
-
-                    <a
-                        aria-label={getNewTabAriaLabel(t('Visit Shopsys.com', { ns: 'accessibility' }), '_blank')}
-                        data-tid={TIDs.footer_logo}
-                        href="https://www.shopsys.com"
-                        rel="noreferrer"
-                        tabIndex={0}
-                        target="_blank"
-                    >
-                        <Image alt="" height="24" src={FOOTER_THEME === 'dark' ? invertedLogo : logo} />
-                    </a>
-                </div>
-
-                {!getCouldNotFindUserConsentPolicyArticleUrl(settingsResponse) && (
-                    <ExtendedNextLink
-                        aria-label={t('Update your consent. Go to user consent update page', { ns: 'accessibility' })}
-                        className={twMergeCustom(
-                            getLinkClassName(),
-                            'text-footer-link text-sm hover:text-footer-link-hovered active:text-footer-link-hovered',
-                        )}
-                        href={userConsentUrl}
-                        skeletonType="user-consent"
-                        title={t('User consent page')}
-                    >
-                        {t('Update your consent')}
-                    </ExtendedNextLink>
+                {!!termsAndConditionsArticleUrl && (
+                    <FooterLink href={termsAndConditionsArticleUrl} type="article">
+                        {t('Terms and conditions')}
+                    </FooterLink>
                 )}
 
-                <Button
-                    aria-label={t('Go to top of the page', { ns: 'accessibility' })}
-                    className="vl:hidden w-auto"
-                    variant={FOOTER_THEME === 'dark' ? 'inverted' : 'ghost'}
-                    onClick={handleBackToTop}
-                >
-                    {t('Back to top')}
-                </Button>
+                {!!privacyPolicyArticleUrl && (
+                    <FooterLink href={privacyPolicyArticleUrl} type="article">
+                        {t('Privacy policy')}
+                    </FooterLink>
+                )}
+
+                {!getCouldNotFindUserConsentPolicyArticleUrl(settingsResponse) && (
+                    <FooterLink href={userConsentUrl} skeletonType="user-consent" title={t('User consent page')}>
+                        {t('Cookie settings')}
+                    </FooterLink>
+                )}
             </div>
-        </FooterContainer>
+
+            {/* the whole signature is the link, so its accessible name matches the visible text */}
+            <FooterLink
+                className="flex items-center gap-1.5 py-0.5"
+                href="https://www.shopsys.com"
+                rel="noreferrer"
+                target="_blank"
+                tid={TIDs.footer_logo}
+            >
+                {t('Customized E-shop by')}
+                <Image alt="Shopsys" height="20" src={theme === 'dark' ? invertedLogo : logo} />
+            </FooterLink>
+
+            <Button
+                aria-label={t('Go to top of the page', { ns: 'accessibility' })}
+                className="vl:hidden w-auto"
+                variant={theme === 'dark' ? 'inverted' : 'ghost'}
+                onClick={handleBackToTop}
+            >
+                {t('Back to top')}
+            </Button>
+        </div>
     );
 };

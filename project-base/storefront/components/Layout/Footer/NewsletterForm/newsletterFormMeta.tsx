@@ -1,7 +1,4 @@
-import { Link } from 'components/Basic/Link/Link';
 import { validateEmail } from 'components/Forms/validationRules';
-import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
-import Trans from 'next-translate/Trans';
 import { UseFormReturn } from 'react-hook-form';
 import { NewsletterFormType } from 'types/form';
 import { FormMeta } from 'types/formMeta';
@@ -10,8 +7,6 @@ import { useFormWrapper } from 'utils/forms/useFormWrapper';
 import { yupResolver } from 'utils/forms/yupResolver';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import * as Yup from 'yup';
-
-const newsletterAgreementTextTwClass = 'text-text-inverted text-sm';
 
 export const useNewsletterForm = (): [UseFormReturn<NewsletterFormType>, NewsletterFormType] => {
     const { t } = useTranslation();
@@ -38,23 +33,4 @@ export const useNewsletterFormMeta = (): FormMeta<NewsletterFormType, { error: s
             email: t('Your email'),
         }),
     };
-};
-
-export const useNewsletterSubscriptionAgreement = () => {
-    const [{ data: settingsData }] = useSettingsQuery();
-    const privacyPolicyArticleUrl = settingsData?.settings?.privacyPolicyArticleUrl;
-
-    return (
-        <Trans
-            defaultTrans="By submitting, you agree to receive our newsletter. <lnk1>Personal data processing</lnk1>."
-            i18nKey="NewsletterSubscriptionAgreement"
-            components={{
-                lnk1: privacyPolicyArticleUrl ? (
-                    <Link className="text-sm" tone="inverted" href={privacyPolicyArticleUrl} target="_blank" />
-                ) : (
-                    <span className={newsletterAgreementTextTwClass} />
-                ),
-            }}
-        />
-    );
 };
