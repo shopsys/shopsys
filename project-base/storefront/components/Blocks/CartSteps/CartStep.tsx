@@ -1,3 +1,4 @@
+import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
 import { PageType } from 'store/slices/createPageLoadingStateSlice';
 import { twJoin } from 'tailwind-merge';
 import { useCartStepNavigation } from 'utils/cart/useCartStepNavigation';
@@ -24,11 +25,17 @@ export const CartStep: FC<CartStepProps> = ({
 }) => {
     const { t } = useTranslation();
     const isDisabled = (activeStep === 1 && step === 3 && !isClickable) || activeStep === step;
+    const isCompleted = step < activeStep;
+    // the checkmark of a finished step is hidden from screen readers, so the name of the button says it
+    const ariaLabel = isCompleted
+        ? t('Go to {{ step }} step, completed', { ns: 'accessibility', step })
+        : t('Go to {{ step }} step', { ns: 'accessibility', step });
 
     return (
         <li>
             <button
-                aria-label={t('Go to {{ step }} step', { ns: 'accessibility', step: step })}
+                aria-current={step === activeStep ? 'step' : undefined}
+                aria-label={ariaLabel}
                 disabled={isDisabled}
                 tabIndex={0}
                 className={twJoin(
@@ -46,7 +53,12 @@ export const CartStep: FC<CartStepProps> = ({
                             : 'bg-background-accent-less text-text-accent',
                     )}
                 >
-                    <span className="h4">{step}</span>
+                    {/* a finished step shows a checkmark, the step number stays in the accessible name of the button */}
+                    {isCompleted ? (
+                        <CheckmarkIcon aria-hidden="true" className="size-5" />
+                    ) : (
+                        <span className="h4">{step}</span>
+                    )}
                 </span>
 
                 <span

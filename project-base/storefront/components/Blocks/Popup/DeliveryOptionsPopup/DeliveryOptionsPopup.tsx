@@ -1,3 +1,4 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
 import { StoreIcon } from 'components/Basic/Icon/StoreIcon';
 import { TruckClockIcon } from 'components/Basic/Icon/TruckClockIcon';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
@@ -80,7 +81,14 @@ export const DeliveryOptionsPopup: FC<DeliveryOptionsPopupProps> = ({ products, 
                     </p>
                 );
             case 'empty':
-                return <p className="mt-5">{t('No delivery options are available for this product.')}</p>;
+                return (
+                    <EmptyState
+                        className="mt-5"
+                        icon={TruckClockIcon}
+                        size="compact"
+                        title={t('No delivery options are available for this product')}
+                    />
+                );
             case 'loading':
             case 'loaded':
                 return (
