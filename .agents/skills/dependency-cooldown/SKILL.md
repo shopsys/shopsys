@@ -40,6 +40,8 @@ so a collision breaks builds instead of only an update.
   `composer.json` and `project-base/app/composer.json`. Add and remove every exception in
   both, and verify both: `composer update --dry-run` in the root and
   `composer update --dry-run --no-scripts --working-dir=project-base/app`.
+  `utils/license-acknowledgements-generator/composer.json` is a separate project with its own
+  `composer.lock` and carries only the period, without the exceptions.
 - **Packages do not carry the policy.** No `packages/*/composer.json` has `config.policy` or
   the `composer-plugin-api` requirement, and none should get them. Composer reads `config`
   only from the root package, so the policy of a package would apply only in the CI of its

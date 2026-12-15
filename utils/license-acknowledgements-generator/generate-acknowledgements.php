@@ -32,7 +32,7 @@ echo " ✓\n";
 
 function installLicenseReport(): void
 {
-    shell_exec('npm install -g --no-save license-report > /dev/null 2>&1');
+    shell_exec('npm install -g --no-save --min-release-age=7 license-report > /dev/null 2>&1');
 }
 
 function installPhpDependencies(): void

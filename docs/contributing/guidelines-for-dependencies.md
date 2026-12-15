@@ -24,6 +24,7 @@ It limits the exposure to a compromised release, as most malicious versions are 
 - without `composer.lock` (the monorepo), `composer install` resolves the dependencies and the cooldown applies
 - `shopsys/*` packages are exempt, as they are our own releases and projects need to install them right after they are tagged
 - the packages do not carry the policy in their own `composer.json`: Composer reads `config` only from the root package, so it would apply only in the CI of their split repositories, and there it would not hold during a collision with a security advisory (see below)
+- `utils/license-acknowledgements-generator` is a separate Composer project with its own `composer.lock`, its `composer.json` carries the same period
 - `composer outdated` marks the versions that are still in cooldown
 - to install a version that is still in cooldown (e.g., a security fix you have reviewed), update only that package with `composer update --no-cooldown vendor/package`
 - a later full `composer update` replaces such a version with the newest one outside the cooldown, or fails when no other version satisfies the constraints, so wait for the cooldown to pass or update the other packages partially
