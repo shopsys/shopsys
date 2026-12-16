@@ -75,9 +75,6 @@ importers:
       graphql:
         specifier: ~16.14.2
         version: 16.14.2
-      graphql-tag:
-        specifier: ~2.12.7
-        version: 2.12.7(graphql@16.14.2)
       js-base64:
         specifier: ~3.9.4
         version: 3.9.4

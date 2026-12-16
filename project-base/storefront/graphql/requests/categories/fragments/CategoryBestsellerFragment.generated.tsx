@@ -3,7 +3,7 @@
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
-import gql from 'graphql-tag';
+import { gql } from '@urql/core';
 import { ListedProductFragment } from '../../products/fragments/ListedProductFragment.generated';
 /** Product Availability statuses */
 export type TypeAvailabilityStatusEnum =

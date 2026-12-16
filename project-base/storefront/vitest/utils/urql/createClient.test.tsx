@@ -1,5 +1,5 @@
 import { cleanup, render, waitFor } from '@testing-library/react';
-import gql from 'graphql-tag';
+import { gql } from '@urql/core';
 import { Provider, ssrExchange, useQuery } from 'urql';
 import { createClient } from 'urql/createClient';
 import type { AppRedisClient } from 'utils/redis/redisClient';

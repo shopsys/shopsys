@@ -3,7 +3,7 @@
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
-import gql from 'graphql-tag';
+import { gql } from '@urql/core';
 import { CustomerUserRoleGroupFragment } from './CustomerUserRoleGroupGragment.generated';
 /** Available customer user roles */
 export type TypeCustomerUserRoleEnum =

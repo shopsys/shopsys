@@ -3,7 +3,7 @@
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
-import gql from 'graphql-tag';
+import { gql } from '@urql/core';
 import { BreadcrumbFragment } from '../../breadcrumbs/fragments/BreadcrumbFragment.generated';
 import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
 import { SeoAttributesFragment } from '../../seo/fragments/SeoAttributesFragment.generated';
