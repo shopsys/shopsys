@@ -106,10 +106,12 @@ export const chooseTransportPersonalCollectionAndStore = (
 export const changeSelectionOfTransportByName = (transportName: string, transportGroupName?: string) => {
     cy.get('body').then(($body) => {
         const transportLabelSelector = `[data-tid="${TIDs.pages_order_transport}"] [data-tid="${TIDs.pages_order_selectitem_label_name}"]`;
-        const visibleTransportLabel = $body.find(transportLabelSelector).toArray().find(
-            (transportLabel) =>
-                transportLabel.textContent?.includes(transportName) && Cypress.$(transportLabel).is(':visible'),
-        );
+        const isClickableTransportLabel = (transportLabel: HTMLElement) =>
+            transportLabel.textContent?.includes(transportName) &&
+            Cypress.$(transportLabel).is(':visible') &&
+            // a collapsing transport group panel is inert until its exit animation ends and it is removed
+            transportLabel.closest('[inert]') === null;
+        const visibleTransportLabel = $body.find(transportLabelSelector).toArray().find(isClickableTransportLabel);
 
         if (visibleTransportLabel) {
             cy.wrap(visibleTransportLabel).click('left');
