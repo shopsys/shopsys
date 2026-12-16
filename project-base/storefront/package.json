@@ -36,7 +36,7 @@
         "@urql/devtools": "~2.0.3",
         "@urql/exchange-auth": "~3.0.0",
         "@urql/exchange-graphcache": "~9.0.3",
-        "cookie": "~1.1.1",
+        "cookie": "~2.0.2",
         "cookies-next": "~6.2.0",
         "framer-motion": "^13.5.1",
         "google-map-react": "^2.2.5",

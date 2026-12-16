@@ -67,8 +67,8 @@ importers:
         specifier: ~9.0.3
         version: 9.0.3(@urql/core@6.0.4(graphql@17.1.0))(graphql@17.1.0)
       cookie:
-        specifier: ~1.1.1
-        version: 1.1.1
+        specifier: ~2.0.2
+        version: 2.0.2
       cookies-next:
         specifier: ~6.2.0
         version: 6.2.0(next@16.5.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -3311,6 +3311,10 @@ packages:
   cookie@1.1.1:
     resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
     engines: {node: '>=18'}
+
+  cookie@2.0.2:
+    resolution: {integrity: sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw==}
+    engines: {node: '>=22'}
 
   cookies-next@6.2.0:
     resolution: {integrity: sha512-2J2ykMx+9McDzSVIlWizrLhrH/WDjBRZrEiNwHWPx1eWMtpDf+81FUXUHNMvHIrgo2STCDyKuxxzs6FUrKXMHQ==}
@@ -7952,6 +7956,8 @@ snapshots:
   convert-source-map@2.0.0: {}
 
   cookie@1.1.1: {}
+
+  cookie@2.0.2: {}
 
   cookies-next@6.2.0(next@16.5.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
