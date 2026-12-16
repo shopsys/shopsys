@@ -170,18 +170,27 @@ const getMutationName = (operation: Operation): string => {
     return operationDefinition?.name?.value ?? 'UnknownMutation';
 };
 
+// The user already sees these outcomes, or the browser never reached the API, so Sentry gets nothing to act on.
+const isExpectedMutationError = (error: CombinedError, mutationName: string): boolean => {
+    const isUnreachableApi = error.networkError !== undefined && error.response === undefined;
+    const isGraphqlErrorOnly =
+        !error.networkError && (error.response?.status ?? 200) < 500 && error.graphQLErrors.length > 0;
+    const isValidationError =
+        isGraphqlErrorOnly && error.graphQLErrors.every(({ extensions }) => extensions.validation !== undefined);
+    const isInvalidLogin =
+        isGraphqlErrorOnly &&
+        mutationName === 'LoginMutation' &&
+        error.graphQLErrors.every(({ extensions }) => extensions.userCode === 'invalid-credentials');
+
+    return isUnreachableApi || isValidationError || isInvalidLogin;
+};
+
 const handleErrorMessagesForMutation = (error: CombinedError, t: Translate, operation: Operation) => {
     const parsedErrors = getUserFriendlyErrors(error, t);
     const mutationName = getMutationName(operation);
     const config = MUTATION_ERROR_CONFIG[mutationName];
-    const isExpectedLoginError =
-        mutationName === 'LoginMutation' &&
-        !error.networkError &&
-        (error.response?.status ?? 200) < 500 &&
-        error.graphQLErrors.length > 0 &&
-        error.graphQLErrors.every(({ extensions }) => extensions.userCode === 'invalid-credentials');
 
-    if (!isNoLogError(parsedErrors.applicationError?.type ?? '') && !isExpectedLoginError) {
+    if (!isNoLogError(parsedErrors.applicationError?.type ?? '') && !isExpectedMutationError(error, mutationName)) {
         logException(error, {
             graphQLErrors: JSON.stringify(error.graphQLErrors),
             networkError: error.networkError,
