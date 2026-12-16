@@ -63,9 +63,7 @@ export const FilterGroupParameters: FC<FilterGroupParametersProps> = ({
     const [isWithAllItemsShown, setIsWithAllItemsShown] = useState(isWithHiddenCheckedItem);
 
     const shownOptions = isCheckboxType ? parameter.values.slice(0, defaultNumberOfShownParameters) : [];
-    // Only slider parameters fetch their unit
-    const unitName = 'unit' in parameter ? parameter.unit?.name : undefined;
-    const titleWithUnit = title + (unitName ? ` (${unitName})` : '');
+    const titleWithUnit = title + (parameter.unit?.name ? ` (${parameter.unit.name})` : '');
     const contentId = createAriaParameter(`${idPrefix}filter-group`, titleWithUnit);
 
     const renderCheckboxOption = (parameterValueOption: (typeof shownOptions)[number], index: number) => {

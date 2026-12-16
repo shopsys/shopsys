@@ -37,6 +37,10 @@ fragment ProductFilterOptionsFragment on ProductFilterOptions {
                 isAbsolute
                 isSelected
             }
+            unit {
+                __typename
+                name
+            }
             isCollapsed
         }
         ... on ParameterColorFilterOption {
@@ -54,6 +58,10 @@ fragment ProductFilterOptionsFragment on ProductFilterOptions {
                 colorIcon {
                     url
                 }
+            }
+            unit {
+                __typename
+                name
             }
             isCollapsed
         }
