@@ -45,9 +45,7 @@ export const AutocompleteFavoritesResult: FC<AutocompleteFavoritesResultProps> =
                             textSize: 'xs',
                             textSizePrice: 'base',
                             visibleItemsConfig: { price: true, priceFromWord: true },
-                            onClick: () => {
-                                onClosePopupCallback();
-                            },
+                            onNavigate: onClosePopupCallback,
                         }}
                     />
                 </div>
