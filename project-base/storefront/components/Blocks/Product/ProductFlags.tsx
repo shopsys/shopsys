@@ -16,8 +16,7 @@ type ProductFlagsProps = {
 };
 
 type ProductFlagItem =
-    | { type: 'flag'; flag: TypeSimpleFlagFragment }
-    | { type: 'discount'; percentageDiscount: number };
+    { type: 'flag'; flag: TypeSimpleFlagFragment } | { type: 'discount'; percentageDiscount: number };
 
 export const ProductFlags: FC<ProductFlagsProps> = ({
     className,

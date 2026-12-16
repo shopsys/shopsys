@@ -5,9 +5,7 @@ import {
 } from 'graphql/types';
 
 export type ParametersType =
-    | TypeParameterCheckboxFilterOption
-    | TypeParameterColorFilterOption
-    | TypeParameterSliderFilterOption;
+    TypeParameterCheckboxFilterOption | TypeParameterColorFilterOption | TypeParameterSliderFilterOption;
 
 export type FilterOptionsParameterUrlQueryType = {
     parameter: string;

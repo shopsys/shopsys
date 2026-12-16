@@ -5,8 +5,7 @@ type CartItem = TypeCartFragment['items'][number];
 type RemovedGift = TypeCartFragment['removedProductGifts'][number];
 
 type GiftState =
-    | { state: 'added'; cartItem: CartItem; listIndex: number }
-    | { state: 'removed'; removedGift: RemovedGift };
+    { state: 'added'; cartItem: CartItem; listIndex: number } | { state: 'removed'; removedGift: RemovedGift };
 
 export type CartProductGift = GiftState & {
     relatedProducts: Pick<CartItem['product'], 'uuid' | 'fullName'>[];

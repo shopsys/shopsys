@@ -54,9 +54,7 @@ export type GtmConsentUpdateEventType = GtmEventInterface<
 export type GtmChangeCartItemEventType = GtmAddToCartEventType | GtmRemoveFromCartEventType;
 export type GtmChangeWishlistItemEventType = GtmAddToWishlistEventType | GtmRemoveFromWishlistEventType;
 export type GtmChangeProductListItemEventType =
-    | GtmChangeWishlistItemEventType
-    | GtmAddToComparisonEventType
-    | GtmRemoveFromComparisonEventType;
+    GtmChangeWishlistItemEventType | GtmAddToComparisonEventType | GtmRemoveFromComparisonEventType;
 
 type GtmAddToCartEventType = GtmEventInterface<
     GtmEventType.add_to_cart,

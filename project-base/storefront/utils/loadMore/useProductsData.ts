@@ -32,9 +32,7 @@ import { readProductsFromCache } from './readProductsFromCache';
 
 type ProductsQueryData = TypeCategoryProductsQuery | TypeBrandProductsQuery | TypeFlagProductsQuery;
 type ProductsQueryVariables =
-    | TypeCategoryProductsQueryVariables
-    | TypeFlagProductsQueryVariables
-    | TypeBrandProductsQueryVariables;
+    TypeCategoryProductsQueryVariables | TypeFlagProductsQueryVariables | TypeBrandProductsQueryVariables;
 
 export const useProductsData = (
     queryDocument: DocumentNode,
