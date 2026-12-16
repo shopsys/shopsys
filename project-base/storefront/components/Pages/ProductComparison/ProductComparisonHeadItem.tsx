@@ -64,6 +64,9 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
         <Reorder.Item
             as="div"
             value={product.uuid}
+            // overrides Reorder's tab stop: a focused column would enable its built-in keyboard
+            // reordering, which skips saving the order; products are reordered with the drag handle
+            tabIndex={undefined}
             dragListener={false}
             dragControls={dragControls}
             drag={canReorder ? 'x' : false}
