@@ -1,16 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';
-import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
-import { AvailabilityFragment } from '../../availabilities/fragments/AvailabilityFragment.generated';
-import { ProductPriceFragment } from '../../products/fragments/ProductPriceFragment.generated';
-import { SimpleBrandFragment } from '../../brands/fragments/SimpleBrandFragment.generated';
-import { ParameterFragment } from '../../parameters/fragments/ParameterFragment.generated';
-import { AdditionalServiceFragment } from '../../additionalServices/fragments/AdditionalServiceFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Product Availability statuses */
 export type TypeAvailabilityStatusEnum =
   /** Product availability status for electronically delivered products */
@@ -130,10 +123,4 @@ export const CartItemFragment = gql`
     ...AdditionalServiceFragment
   }
 }
-    ${SimpleFlagFragment}
-${ImageFragment}
-${AvailabilityFragment}
-${ProductPriceFragment}
-${SimpleBrandFragment}
-${ParameterFragment}
-${AdditionalServiceFragment}`;
+    `;

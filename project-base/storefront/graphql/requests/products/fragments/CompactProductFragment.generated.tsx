@@ -1,13 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';
-import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
-import { ListedProductPriceFragment } from './ListedProductPriceFragment.generated';
-import { AvailabilityFragment } from '../../availabilities/fragments/AvailabilityFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Product Availability statuses */
 export type TypeAvailabilityStatusEnum =
   /** Product availability status for electronically delivered products */
@@ -96,7 +92,4 @@ export const CompactProductFragment = gql`
     }
   }
 }
-    ${SimpleFlagFragment}
-${ImageFragment}
-${ListedProductPriceFragment}
-${AvailabilityFragment}`;
+    `;

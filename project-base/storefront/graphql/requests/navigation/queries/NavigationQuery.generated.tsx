@@ -1,14 +1,16 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { CategoriesByColumnFragment } from '../fragments/CategoriesByColumnsFragment.generated';
+import { ColumnCategoriesFragment } from '../fragments/ColumnCategoriesFragment.generated';
+import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 export type TypeFriendlyUrlRouteEnum =
   | 'FRONT_ARTICLE_DETAIL'
   | 'FRONT_BLOGARTICLE_DETAIL'
@@ -32,7 +34,9 @@ export const NavigationQueryDocument = gql`
     ...CategoriesByColumnFragment
   }
 }
-    ${CategoriesByColumnFragment}`;
+    ${CategoriesByColumnFragment}
+${ColumnCategoriesFragment}
+${ImageFragment}`;
 
 export function useNavigationQuery(options?: Omit<Urql.UseQueryArgs<TypeNavigationQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeNavigationQuery, TypeNavigationQueryVariables>({ query: NavigationQueryDocument, ...options });

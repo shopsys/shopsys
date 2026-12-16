@@ -1,15 +1,21 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { ListedProductFragment } from '../fragments/ListedProductFragment.generated';
+import { CompactProductFragment } from '../fragments/CompactProductFragment.generated';
+import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';
+import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+import { ListedProductPriceFragment } from '../fragments/ListedProductPriceFragment.generated';
+import { AvailabilityFragment } from '../../availabilities/fragments/AvailabilityFragment.generated';
 import { AdditionalServiceFragment } from '../../additionalServices/fragments/AdditionalServiceFragment.generated';
+import { PriceFragment } from '../../prices/fragments/PriceFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Product Availability statuses */
 export type TypeAvailabilityStatusEnum =
   /** Product availability status for electronically delivered products */
@@ -59,7 +65,13 @@ export const ProductVariantsQueryDocument = gql`
   }
 }
     ${ListedProductFragment}
-${AdditionalServiceFragment}`;
+${CompactProductFragment}
+${SimpleFlagFragment}
+${ImageFragment}
+${ListedProductPriceFragment}
+${AvailabilityFragment}
+${AdditionalServiceFragment}
+${PriceFragment}`;
 
 export function useProductVariantsQuery(options: Omit<Urql.UseQueryArgs<TypeProductVariantsQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeProductVariantsQuery, TypeProductVariantsQueryVariables>({ query: ProductVariantsQueryDocument, ...options });

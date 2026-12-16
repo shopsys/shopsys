@@ -1,14 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { SeoAttributesFragment } from '../../seo/fragments/SeoAttributesFragment.generated';
-import { CountryFragment } from '../../countries/fragments/CountryFragment.generated';
-import { OpeningHoursFragment } from './OpeningHoursFragment.generated';
-import { BreadcrumbFragment } from '../../breadcrumbs/fragments/BreadcrumbFragment.generated';
-import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Status of store opening */
 export type TypeStoreOpeningStatusEnum =
   /** Store is currently closed */
@@ -54,8 +49,4 @@ export const StoreDetailFragment = gql`
     ...ImageFragment
   }
 }
-    ${SeoAttributesFragment}
-${CountryFragment}
-${OpeningHoursFragment}
-${BreadcrumbFragment}
-${ImageFragment}`;
+    `;

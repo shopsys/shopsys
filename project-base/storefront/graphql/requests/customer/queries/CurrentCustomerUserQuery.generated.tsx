@@ -1,14 +1,20 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { CurrentCustomerUserFragment } from '../fragments/CurrentCustomerUserFragment.generated';
+import { BaseCustomerUserFragment } from '../fragments/BaseCustomerUserFragment.generated';
+import { CountryFragment } from '../../countries/fragments/CountryFragment.generated';
+import { DeliveryAddressFragment } from '../fragments/DeliveryAddressFragment.generated';
+import { CustomerUserRoleGroupFragment } from '../fragments/CustomerUserRoleGroupGragment.generated';
+import { SalesRepresentativeFragment } from '../fragments/SalesRepresentativeFragment.generated';
+import { LoginInfoFragment } from '../fragments/LoginInfoFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Available customer user roles */
 export type TypeCustomerUserRoleEnum =
   | 'ROLE_API_ALL'
@@ -44,7 +50,13 @@ export const CurrentCustomerUserQueryDocument = gql`
     ...CurrentCustomerUserFragment
   }
 }
-    ${CurrentCustomerUserFragment}`;
+    ${CurrentCustomerUserFragment}
+${BaseCustomerUserFragment}
+${CountryFragment}
+${DeliveryAddressFragment}
+${CustomerUserRoleGroupFragment}
+${SalesRepresentativeFragment}
+${LoginInfoFragment}`;
 
 export function useCurrentCustomerUserQuery(options?: Omit<Urql.UseQueryArgs<TypeCurrentCustomerUserQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeCurrentCustomerUserQuery, TypeCurrentCustomerUserQueryVariables>({ query: CurrentCustomerUserQueryDocument, ...options });

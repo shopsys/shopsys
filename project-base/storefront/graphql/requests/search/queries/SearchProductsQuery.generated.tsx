@@ -1,14 +1,22 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { SearchResultsConnectionFragment } from '../fragments/SearchResultsConnectionFragment.generated';
+import { ProductFilterOptionsFragment } from '../../productFilterOptions/fragments/ProductFilterOptionsFragment.generated';
+import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';
+import { ListedProductConnectionFragment } from '../../products/fragments/ListedProductConnectionFragment.generated';
+import { ListedProductFragment } from '../../products/fragments/ListedProductFragment.generated';
+import { CompactProductFragment } from '../../products/fragments/CompactProductFragment.generated';
+import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+import { ListedProductPriceFragment } from '../../products/fragments/ListedProductPriceFragment.generated';
+import { AvailabilityFragment } from '../../availabilities/fragments/AvailabilityFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Product Availability statuses */
 export type TypeAvailabilityStatusEnum =
   /** Product availability status for electronically delivered products */
@@ -107,12 +115,26 @@ export const SearchProductsQueryDocument = gql`
     orderingMode: $orderingMode
     filter: $filter
     first: $pageSize
-    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier, parameters: $parameters, sessionId: $sessionId}
+    searchInput: {
+      search: $search
+      isAutocomplete: $isAutocomplete
+      userIdentifier: $userIdentifier
+      parameters: $parameters
+      sessionId: $sessionId
+    }
   ) {
     ...SearchResultsConnectionFragment
   }
 }
-    ${SearchResultsConnectionFragment}`;
+    ${SearchResultsConnectionFragment}
+${ProductFilterOptionsFragment}
+${SimpleFlagFragment}
+${ListedProductConnectionFragment}
+${ListedProductFragment}
+${CompactProductFragment}
+${ImageFragment}
+${ListedProductPriceFragment}
+${AvailabilityFragment}`;
 
 export function useSearchProductsQuery(options: Omit<Urql.UseQueryArgs<TypeSearchProductsQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeSearchProductsQuery, TypeSearchProductsQueryVariables>({ query: SearchProductsQueryDocument, ...options });

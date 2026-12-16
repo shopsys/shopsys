@@ -1,10 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { CartItemModificationFragment } from './CartItemModificationFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 export type TypeCartItemModificationsFragment = { __typename: 'CartItemModificationsResult', noLongerListableCartItems: Array<{ __typename: 'CartItem', uuid: string, product:
       | { __typename: 'MainVariant', uuid: string, fullName: string }
       | { __typename: 'RegularProduct', uuid: string, fullName: string }
@@ -46,4 +45,4 @@ export const CartItemModificationsFragment = gql`
     ...CartItemModificationFragment
   }
 }
-    ${CartItemModificationFragment}`;
+    `;

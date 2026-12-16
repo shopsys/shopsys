@@ -1,14 +1,22 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { ProductListFragment } from '../fragments/ProductListFragment.generated';
+import { ProductInProductListFragment } from '../fragments/ProductInProductListFragment.generated';
+import { ListedProductFragment } from '../../products/fragments/ListedProductFragment.generated';
+import { CompactProductFragment } from '../../products/fragments/CompactProductFragment.generated';
+import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';
+import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+import { ListedProductPriceFragment } from '../../products/fragments/ListedProductPriceFragment.generated';
+import { AvailabilityFragment } from '../../availabilities/fragments/AvailabilityFragment.generated';
+import { ParameterFragment } from '../../parameters/fragments/ParameterFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Product Availability statuses */
 export type TypeAvailabilityStatusEnum =
   /** Product availability status for electronically delivered products */
@@ -69,7 +77,15 @@ export const ProductListQueryDocument = gql`
     ...ProductListFragment
   }
 }
-    ${ProductListFragment}`;
+    ${ProductListFragment}
+${ProductInProductListFragment}
+${ListedProductFragment}
+${CompactProductFragment}
+${SimpleFlagFragment}
+${ImageFragment}
+${ListedProductPriceFragment}
+${AvailabilityFragment}
+${ParameterFragment}`;
 
 export function useProductListQuery(options: Omit<Urql.UseQueryArgs<TypeProductListQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeProductListQuery, TypeProductListQueryVariables>({ query: ProductListQueryDocument, ...options });

@@ -1,14 +1,17 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { ComplaintOrderedItemFragment } from '../fragments/ComplaintOrderedItemFragment.generated';
+import { OrderItemAdditionalServiceFragment } from '../../orders/fragments/OrderItemAdditionalServiceFragment.generated';
+import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+import { PriceFragment } from '../../prices/fragments/PriceFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** One of possible types of the order item */
 export type TypeOrderItemTypeEnum =
   | 'additionalService'
@@ -69,11 +72,7 @@ export type TypeOrderedItemsQueryVariables = Exact<{
 }>;
 
 
-export type TypeOrderedItemsQuery = { orderItems: { __typename: 'OrderItemConnection', totalCount: number, edges: Array<{ __typename: 'OrderItemEdge', node: { uuid: string, name: string, quantity: number, remainingComplaintQuantity: number, unit: string | null, totalPrice: { priceWithVat: string }, relatedItems: Array<{ __typename: 'OrderItem', uuid: string, name: string, catnum: string | null, quantity: number, unit: string | null, type: Types.TypeOrderItemTypeEnum, mainImage: { __typename: 'Image', name: string | null, url: string } | null, unitPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, totalPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string } }>, order: { uuid: string, number: string, creationDate: string }, product:
-          | { fullName: string, isVisible: boolean, slug: string, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null }
-          | { fullName: string, isVisible: boolean, slug: string, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null }
-          | { fullName: string, isVisible: boolean, slug: string, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null }
-         | null } | null } | null> | null } };
+export type TypeOrderedItemsQuery = { orderItems: { __typename: 'OrderItemConnection', totalCount: number, edges: Array<{ __typename: 'OrderItemEdge', node: { uuid: string, name: string, quantity: number, remainingComplaintQuantity: number, unit: string | null, totalPrice: { priceWithVat: string }, relatedItems: Array<{ __typename: 'OrderItem', uuid: string, name: string, catnum: string | null, quantity: number, unit: string | null, type: Types.TypeOrderItemTypeEnum, mainImage: { __typename: 'Image', name: string | null, url: string } | null, unitPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, totalPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string } }>, order: { uuid: string, number: string, creationDate: string }, product: { fullName: string, isVisible: boolean, slug: string, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null } | null } | null } | null> | null } };
 
 
 export const OrderedItemsQueryDocument = gql`
@@ -89,7 +88,10 @@ export const OrderedItemsQueryDocument = gql`
     }
   }
 }
-    ${ComplaintOrderedItemFragment}`;
+    ${ComplaintOrderedItemFragment}
+${OrderItemAdditionalServiceFragment}
+${ImageFragment}
+${PriceFragment}`;
 
 export function useOrderedItemsQuery(options?: Omit<Urql.UseQueryArgs<TypeOrderedItemsQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeOrderedItemsQuery, TypeOrderedItemsQueryVariables>({ query: OrderedItemsQueryDocument, ...options });

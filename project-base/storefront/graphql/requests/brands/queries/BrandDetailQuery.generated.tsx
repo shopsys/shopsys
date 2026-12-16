@@ -1,14 +1,21 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { BrandDetailFragment } from '../fragments/BrandDetailFragment.generated';
+import { BreadcrumbFragment } from '../../breadcrumbs/fragments/BreadcrumbFragment.generated';
+import { SeoAttributesFragment } from '../../seo/fragments/SeoAttributesFragment.generated';
+import { HreflangLinksFragment } from '../../hreflangLinks/fragments/HreflangLinksFragment.generated';
+import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+import { ListedProductConnectionPreviewFragment } from '../../products/fragments/ListedProductConnectionPreviewFragment.generated';
+import { ProductFilterOptionsFragment } from '../../productFilterOptions/fragments/ProductFilterOptionsFragment.generated';
+import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Represents a parameter filter */
 export type TypeParameterFilter = {
   /** The parameter maximal value (for parameters with "slider" type) */
@@ -74,7 +81,14 @@ export const BrandDetailQueryDocument = gql`
     ...BrandDetailFragment
   }
 }
-    ${BrandDetailFragment}`;
+    ${BrandDetailFragment}
+${BreadcrumbFragment}
+${SeoAttributesFragment}
+${HreflangLinksFragment}
+${ImageFragment}
+${ListedProductConnectionPreviewFragment}
+${ProductFilterOptionsFragment}
+${SimpleFlagFragment}`;
 
 export function useBrandDetailQuery(options?: Omit<Urql.UseQueryArgs<TypeBrandDetailQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeBrandDetailQuery, TypeBrandDetailQueryVariables>({ query: BrandDetailQueryDocument, ...options });
