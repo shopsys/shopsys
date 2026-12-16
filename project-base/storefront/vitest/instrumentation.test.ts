@@ -10,7 +10,11 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 vi.mock('redis', () => ({ createClient: vi.fn() }));
 vi.mock('utils/errors/logException', () => ({ logException: vi.fn() }));
-vi.mock('@sentry/nextjs', () => ({ init: vi.fn(), captureRequestError: vi.fn() }));
+vi.mock('@sentry/nextjs', () => ({
+    init: vi.fn(),
+    captureRequestError: vi.fn(),
+    withScope: vi.fn((callback) => callback({ setLevel: vi.fn(), setFingerprint: vi.fn() })),
+}));
 
 describe('Redis startup instrumentation', () => {
     let finishConnecting: () => void;
