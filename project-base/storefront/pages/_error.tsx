@@ -1,7 +1,6 @@
 import { Error404Content } from 'components/Pages/ErrorPage/Error404Content';
 import { Error500Content } from 'components/Pages/ErrorPage/Error500Content';
 import { MinimalErrorContent } from 'components/Pages/ErrorPage/MinimalErrorContent';
-import { TypeCustomerUserRoleEnum } from 'graphql/types';
 import { GetServerSidePropsContext, NextPage, NextPageContext } from 'next';
 import loadNamespaces from 'next-translate/loadNamespaces';
 import { ReactElement } from 'react';
@@ -16,7 +15,6 @@ type ErrorPageProps = {
     err?: string;
     domainConfig?: DomainConfigType;
     cookiesStore?: CookiesStoreState;
-    customerUserRoles?: TypeCustomerUserRoleEnum[];
 };
 
 const ErrorPage: NextPage<ErrorPageProps> = ({ statusCode, err, domainConfig }): ReactElement => {
@@ -82,7 +80,6 @@ ErrorPage.getInitialProps = async (context: NextPageContext): Promise<ErrorPageP
                 err: errorMessage,
                 domainConfig,
                 cookiesStore: cookiesStoreState,
-                customerUserRoles: [],
             };
         } catch (e) {
             // getDomainConfig failed (e.g., unknown domain) - fall back to minimal rendering
@@ -103,7 +100,6 @@ ErrorPage.getInitialProps = async (context: NextPageContext): Promise<ErrorPageP
                 err: errorMessage,
                 domainConfig,
                 cookiesStore: getCookiesStoreState(domainConfig),
-                customerUserRoles: [],
             };
         } catch {
             // getClientDomainConfig failed - fall through to minimal rendering
