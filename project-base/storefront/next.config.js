@@ -18,7 +18,10 @@ const nextConfig = {
     experimental: {
         scrollRestoration: true,
         proxyPrefetch: 'strict',
+        agentUpgrade: false,
     },
+    // Agent instructions are maintained in the repository's own AGENTS.md files, so `next dev` must not generate another one in the storefront.
+    agentRules: false,
     reactCompiler: true,
     reactStrictMode: true,
     assetPrefix: process.env.CDN_DOMAIN ?? undefined,
