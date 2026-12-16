@@ -94,12 +94,8 @@ export const ProductDetailFilesSection = ({ files, sectionRef }: ProductDetailFi
                                 </div>
 
                                 <Tooltip label={downloadTooltipLabel}>
-                                    <a
-                                        aria-label={getNewTabAriaLabel(downloadAccessibleLabel, '_blank')}
-                                        href={file.url}
-                                        rel="noopener noreferrer"
-                                        target="_blank"
-                                    >
+                                    {/* The file is sent as an attachment, so it downloads without leaving the page. */}
+                                    <a aria-label={downloadAccessibleLabel} href={file.url}>
                                         <DownloadIcon className="size-6" />
                                     </a>
                                 </Tooltip>
