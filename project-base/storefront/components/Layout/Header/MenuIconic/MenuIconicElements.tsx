@@ -40,7 +40,7 @@ export const MenuIconicSubItemLink: FC<MenuIconicItemLinkProps> = ({
     disabled,
 }) => {
     const menuIconicSubItemLinkTwClass = twJoin(
-        'flex w-full cursor-pointer items-center gap-5 rounded-md px-3 py-4 font-semibold text-sm text-text-default no-underline hover:text-text-default hover:no-underline',
+        'text-text-default hover:text-text-default flex w-full cursor-pointer items-center gap-5 rounded-md px-3 py-4 text-sm font-semibold no-underline hover:no-underline',
         isActive && 'text-text-accent!',
     );
 
@@ -149,7 +149,7 @@ export const MenuIconicItemUserAuthenticatedContentListItem: FC<
 > = ({ children, className, isActive = false }) => (
     <li
         className={twMergeCustom(
-            'h-14 rounded-xl border border-background-default bg-background-more',
+            'border-background-default bg-background-more h-14 rounded-xl border',
             'hover:border-border-less hover:bg-background-default',
             isActive && 'border-border-less bg-background-default',
             className,
@@ -183,7 +183,7 @@ export const MenuIconicItemUserPopover: FC<MenuIconicItemUserPopoverProps> = ({
                 <AnimateAppearDiv
                     id={id}
                     className={twMergeCustom(
-                        'pointer-events-auto absolute right-0 z-cart max-h-[70dvh] w-89 origin-top-right overflow-y-auto rounded-xl border border-border-less bg-background-default p-4 shadow-xl',
+                        'z-cart border-border-less bg-background-default pointer-events-auto absolute right-0 max-h-[70dvh] w-89 origin-top-right overflow-y-auto rounded-xl border p-4 shadow-xl',
                         topClassName,
                     )}
                 >

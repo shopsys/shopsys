@@ -16,7 +16,7 @@ export const getButtonClassName = (
     hasDisabledCursor: ButtonBaseProps['hasDisabledCursor'],
 ) => {
     return twJoin(
-        'inline-flex h-fit w-auto cursor-pointer items-center justify-center gap-2 rounded-button text-center font-secondary font-semibold transition-all hover:no-underline',
+        'rounded-button font-secondary inline-flex h-fit w-auto cursor-pointer items-center justify-center gap-2 text-center font-semibold transition-all hover:no-underline',
         'outline-2 -outline-offset-2',
         size === 'small' && 'px-3 py-2.5 text-xs',
         size === 'medium' && 'px-3 py-2.5 text-xs sm:px-4 sm:py-2 sm:text-sm',

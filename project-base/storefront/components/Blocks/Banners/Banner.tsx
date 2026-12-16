@@ -48,17 +48,17 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
                                 needsBackdrop && (lightText ? 'bg-black/65' : 'bg-white/85'),
                             )}
                         >
-                            <span className="wrap-anywhere line-clamp-5 select-text font-bold text-3xl vl:text-5xl leading-[1.1] lg:text-4xl">
+                            <span className="vl:text-5xl line-clamp-5 text-3xl leading-[1.1] font-bold wrap-anywhere select-text lg:text-4xl">
                                 {banner.name}
                             </span>
                             {banner.description && (
-                                <p className="wrap-anywhere mt-2 line-clamp-10 max-w-prose select-text text-inherit leading-relaxed">
+                                <p className="mt-2 line-clamp-10 max-w-prose leading-relaxed wrap-anywhere text-inherit select-text">
                                     {banner.description}
                                 </p>
                             )}
                         </div>
-                        <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold text-base-black shadow-sm">
-                            <span className="wrap-anywhere min-w-0 select-text">
+                        <span className="text-base-black inline-flex max-w-full items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold shadow-sm">
+                            <span className="min-w-0 wrap-anywhere select-text">
                                 {banner.buttonText || t('Show more')}
                             </span>
                             <ArrowIcon aria-hidden="true" className="size-5 shrink-0 -rotate-90" />

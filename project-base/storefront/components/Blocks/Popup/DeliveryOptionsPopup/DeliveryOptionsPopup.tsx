@@ -75,7 +75,7 @@ export const DeliveryOptionsPopup: FC<DeliveryOptionsPopupProps> = ({ products, 
                 return <p className="mt-5">{t('Choose a variant to see the delivery options.')}</p>;
             case 'error':
                 return (
-                    <p className="mt-5 text-text-error">
+                    <p className="text-text-error mt-5">
                         {t('Delivery options could not be loaded. Please try again later.')}
                     </p>
                 );
@@ -160,7 +160,7 @@ export const DeliveryOptionsPopup: FC<DeliveryOptionsPopupProps> = ({ products, 
                 data-tid={TIDs.product_detail_delivery_options_popup}
                 id={DELIVERY_OPTIONS_POPUP_COMPACT_SCROLL_TARGET_ID}
             >
-                <p className="text-sm text-text-less">
+                <p className="text-text-less text-sm">
                     {t(
                         'Valid when buying this product alone, the final options may differ based on the cart contents.',
                     )}
@@ -195,7 +195,7 @@ const getDeliveryOptionsPanelClassName = (isOpen: boolean): string =>
         'flex min-h-0 flex-col overflow-hidden max-lg:rounded-xl max-lg:border max-lg:transition',
         isOpen
             ? 'max-lg:border-border-less max-lg:bg-background-default'
-            : 'max-lg:border-transparent max-lg:bg-background-more max-lg:hover:border-border-less max-lg:hover:bg-background-default',
+            : 'max-lg:bg-background-more max-lg:hover:border-border-less max-lg:hover:bg-background-default max-lg:border-transparent',
     );
 
 type FormatPrice = ReturnType<typeof useFormatPrice>;

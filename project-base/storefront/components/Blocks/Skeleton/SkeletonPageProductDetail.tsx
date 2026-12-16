@@ -22,16 +22,16 @@ export const SkeletonPageProductDetail: FC<SkeletonPageProductDetailProps> = ({ 
             <Webline>
                 <div
                     className={twJoin(
-                        'flex vl:grid vl:grid-cols-[3fr_2fr] vl:grid-rows-[auto_1fr] flex-col gap-6',
+                        'vl:grid vl:grid-cols-[3fr_2fr] vl:grid-rows-[auto_1fr] flex flex-col gap-6',
                         isMainVariant ? 'vl:gap-y-2' : 'vl:gap-y-5',
                     )}
                 >
-                    <div className="order-1 vl:col-start-2 vl:row-start-1">
+                    <div className="vl:col-start-2 vl:row-start-1 order-1">
                         {!isMainVariant && <Skeleton className="mb-1 h-6 w-2/6" />}
                         <Skeleton className="h-8 w-5/6 lg:h-10" />
                     </div>
 
-                    <div className="order-2 vl:col-start-1 vl:row-span-2 vl:row-start-1 flex w-full flex-col items-center gap-6">
+                    <div className="vl:col-start-1 vl:row-span-2 vl:row-start-1 order-2 flex w-full flex-col items-center gap-6">
                         <div className="flex w-full flex-col items-center justify-center gap-6">
                             <Skeleton className="vl:size-125 h-80 w-full lg:h-125" />
                         </div>
@@ -43,7 +43,7 @@ export const SkeletonPageProductDetail: FC<SkeletonPageProductDetailProps> = ({ 
                         </div>
                     </div>
 
-                    <div className="order-3 vl:col-start-2 vl:row-start-2 flex w-full flex-1 flex-col gap-5">
+                    <div className="vl:col-start-2 vl:row-start-2 order-3 flex w-full flex-1 flex-col gap-5">
                         <div className="flex items-center gap-5">
                             <Skeleton className="h-4 w-20 rounded-sm" />
                             <Skeleton className="h-4 w-20 rounded-sm" />
@@ -57,13 +57,13 @@ export const SkeletonPageProductDetail: FC<SkeletonPageProductDetailProps> = ({ 
                         </div>
 
                         {isMainVariant ? (
-                            <div className="flex flex-col gap-4 rounded-xl bg-skeleton-less p-4 sm:p-5">
+                            <div className="bg-skeleton-less flex flex-col gap-4 rounded-xl p-4 sm:p-5">
                                 <SkeletonModuleProductDetailAddToCart size="large" />
                                 <Skeleton className="h-6 w-40" />
                             </div>
                         ) : (
                             <>
-                                <div className="flex min-w-0 flex-col gap-6 rounded-xl bg-skeleton-less p-4 sm:p-5">
+                                <div className="bg-skeleton-less flex min-w-0 flex-col gap-6 rounded-xl p-4 sm:p-5">
                                     <div className="flex flex-col gap-2">
                                         <Skeleton className="h-8 w-24" />
                                         <Skeleton className="h-5 w-2/5" />
@@ -114,7 +114,7 @@ export const SkeletonPageProductDetail: FC<SkeletonPageProductDetailProps> = ({ 
                         {createEmptyArray(5).map((_, index) => (
                             <div
                                 key={index}
-                                className="mx-auto flex w-full max-w-sm flex-col items-center gap-2 rounded-xl bg-skeleton-less p-4 vl:p-5 md:max-w-none lg:grid lg:grid-cols-[4rem_minmax(0,1fr)_minmax(10rem,1fr)_auto] lg:gap-4"
+                                className="bg-skeleton-less vl:p-5 mx-auto flex w-full max-w-sm flex-col items-center gap-2 rounded-xl p-4 md:max-w-none lg:grid lg:grid-cols-[4rem_minmax(0,1fr)_minmax(10rem,1fr)_auto] lg:gap-4"
                             >
                                 <Skeleton className="h-48 w-full shrink-0 lg:h-16 lg:w-16" />
 

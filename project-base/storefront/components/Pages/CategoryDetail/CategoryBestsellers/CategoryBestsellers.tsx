@@ -69,14 +69,14 @@ export const CategoryBestsellers: FC<CategoryBestsellersProps> = ({ products }) 
     useGtmSliderProductListViewEvent(shownProducts, GtmProductListNameType.bestsellers);
 
     return (
-        <div className="relative rounded-xl bg-background-more p-5">
+        <div className="bg-background-more relative rounded-xl p-5">
             <h2 className="sr-only">{t('Bestsellers')}</h2>
 
-            <div className="wrap-break-word mb-3 text-center font-secondary font-semibold text-lg">
+            <div className="font-secondary mb-3 text-center text-lg font-semibold wrap-break-word">
                 {t('Do not want to choose? Choose certainty')}
             </div>
 
-            <div className="mb-3 flex flex-col divide-y divide-border-less" id="bestsellers-list" ref={listRef}>
+            <div className="divide-border-less mb-3 flex flex-col divide-y" id="bestsellers-list" ref={listRef}>
                 <AnimatePresence initial={false}>
                     {shownProducts.map((product, index) => (
                         <AnimateCollapseDiv key={product.uuid} className={twJoin('block!')} keyName={product.uuid}>

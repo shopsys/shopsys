@@ -116,7 +116,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                             <WalletIcon className="size-4 sm:size-6" />
                         </div>
 
-                        <span className={twJoin('h5 text-center text-xs sm:text-sm lg:text-md', 'text-text-error')}>
+                        <span className={twJoin('h5 lg:text-md text-center text-xs sm:text-sm', 'text-text-error')}>
                             {t('Payment failed')}
                         </span>
                     </div>
@@ -199,7 +199,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                 </OrderDetailRowInfo>
             )}
 
-            <div className="rounded-xl bg-background-more p-5">
+            <div className="bg-background-more rounded-xl p-5">
                 <div data-tid={TIDs.order_detail_items}>
                     {filteredOrderItems.map((orderItem) => (
                         <OrderDetailOrderItem
@@ -220,7 +220,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                     ))}
                 </div>
 
-                <div className="mt-8 flex flex-col gap-2 font-secondary font-semibold text-sm">
+                <div className="font-secondary mt-8 flex flex-col gap-2 text-sm font-semibold">
                     <span className="text-lg">{t('Order summary')}</span>
 
                     {order.promoCode && (
@@ -243,7 +243,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                                 {t('Total price')}
 
                                 <div className="flex flex-col items-end gap-2">
-                                    <strong className="text-lg text-price">
+                                    <strong className="text-price text-lg">
                                         {formatPrice(order.totalPrice.priceWithVat)}
                                     </strong>
 
@@ -255,7 +255,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                         )}
 
                     {order.giftVouchers.length > 0 && (
-                        <div className="flex flex-col gap-2 border-border-less border-t-1 pt-2">
+                        <div className="border-border-less flex flex-col gap-2 border-t-1 pt-2">
                             {order.giftVouchers.map((giftVoucher) => (
                                 <div
                                     key={giftVoucher.code}
@@ -268,7 +268,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                                     </Flag>
 
                                     {isPriceVisible(giftVoucher.valueWithVat) && (
-                                        <span className="col-start-2 row-start-2 justify-self-end whitespace-nowrap text-price-discounted sm:ml-auto">
+                                        <span className="text-price-discounted col-start-2 row-start-2 justify-self-end whitespace-nowrap sm:ml-auto">
                                             {`-${formatPrice(giftVoucher.valueWithVat)}`}
                                         </span>
                                     )}
@@ -276,10 +276,10 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                             ))}
 
                             {isPriceVisible(order.remainingAmountToPay) && (
-                                <div className="flex items-baseline justify-between gap-2 border-border-less border-t-[3px] pt-4">
+                                <div className="border-border-less flex items-baseline justify-between gap-2 border-t-[3px] pt-4">
                                     <span className="text-lg">{t('Remaining to pay')}</span>
 
-                                    <strong className="whitespace-nowrap text-lg text-price-default">
+                                    <strong className="text-price-default text-lg whitespace-nowrap">
                                         {formatPrice(order.remainingAmountToPay, { explicitZero: true })}
                                     </strong>
                                 </div>
@@ -306,7 +306,7 @@ type OrderDetailRowInfoProps = {
 
 const OrderDetailRowInfo: FC<OrderDetailRowInfoProps> = ({ tid, title, children }) => {
     return (
-        <CustomerRecordRowInfo className="rounded-xl bg-background-more p-5" tid={tid} title={title}>
+        <CustomerRecordRowInfo className="bg-background-more rounded-xl p-5" tid={tid} title={title}>
             {children}
         </CustomerRecordRowInfo>
     );

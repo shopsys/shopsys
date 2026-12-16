@@ -48,12 +48,12 @@ export const ProductComparisonVariantGroup: FC<ProductComparisonVariantGroupProp
 
     return (
         <div
-            className="flex flex-wrap items-center gap-4 rounded-xl bg-background-more p-4"
+            className="bg-background-more flex flex-wrap items-center gap-4 rounded-xl p-4"
             data-comparison-variant-group
         >
             <div className="min-w-0 flex-1">
                 <p className="font-semibold">{product.fullName}</p>
-                <p className="mt-1 text-sm text-text-less">
+                <p className="text-text-less mt-1 text-sm">
                     {t('Choose a specific variant to compare its price and parameters.')}
                 </p>
             </div>

@@ -86,7 +86,7 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
                     </p>
 
                     {formattedDistance !== null && (
-                        <p className="whitespace-nowrap text-input-placeholder-default text-xs">{formattedDistance}</p>
+                        <p className="text-input-placeholder-default text-xs whitespace-nowrap">{formattedDistance}</p>
                     )}
 
                     {store.expectedDeliveryDate !== undefined && (
@@ -108,7 +108,7 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
 
                             {hasTodayOpeningHours && (
                                 <OpeningHoursToday
-                                    className="ml-0 shrink-0 whitespace-nowrap text-xs"
+                                    className="ml-0 shrink-0 text-xs whitespace-nowrap"
                                     openingHours={store.openingHours}
                                 />
                             )}
@@ -127,7 +127,7 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
             {!isSelectionMode && (
                 <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center">
                     <ArrowIcon
-                        className={twMergeCustom('size-6 text-icon-less transition', isExpanded && 'rotate-180')}
+                        className={twMergeCustom('text-icon-less size-6 transition', isExpanded && 'rotate-180')}
                     />
                 </span>
             )}
@@ -139,13 +139,13 @@ const StoreSelectionIndicator: FC<{ isSelected: boolean }> = ({ isSelected }) =>
     <span
         aria-hidden="true"
         className={twMergeCustom(
-            'flex size-5 min-w-5 rounded-full border-2 bg-input-bg-default p-1.25 transition xl:mt-0',
+            'bg-input-bg-default flex size-5 min-w-5 rounded-full border-2 p-1.25 transition xl:mt-0',
             isSelected ? 'border-input-border-active bg-input-fill' : 'border-input-border-default',
         )}
     >
         <span
             className={twMergeCustom(
-                'h-full w-full rounded-full bg-icon-inverted opacity-0 transition',
+                'bg-icon-inverted h-full w-full rounded-full opacity-0 transition',
                 isSelected && 'opacity-100',
             )}
         />

@@ -77,10 +77,10 @@ export const ProductReviewsSorting: FC<ProductReviewsSortingProps> = ({ activeOr
                                 key={option.value}
                                 aria-pressed={isActive}
                                 className={twJoin(
-                                    'relative min-h-11 cursor-pointer rounded-sm px-1 font-secondary text-sm transition-colors after:absolute after:right-1 after:bottom-0 after:left-1 after:h-0.5 after:rounded-full after:transition-colors',
+                                    'font-secondary relative min-h-11 cursor-pointer rounded-sm px-1 text-sm transition-colors after:absolute after:right-1 after:bottom-0 after:left-1 after:h-0.5 after:rounded-full after:transition-colors',
                                     isActive
-                                        ? 'font-bold text-text-default after:bg-link-default'
-                                        : 'font-semibold text-text-less after:bg-transparent hover:text-text-default',
+                                        ? 'text-text-default after:bg-link-default font-bold'
+                                        : 'text-text-less hover:text-text-default font-semibold after:bg-transparent',
                                 )}
                                 type="button"
                                 onClick={() => handleOrderingModeChange(option.value)}
@@ -117,7 +117,7 @@ export const ProductReviewsSorting: FC<ProductReviewsSortingProps> = ({ activeOr
                 <fieldset
                     id={mobileMenuId}
                     className={twJoin(
-                        'absolute top-full right-0 left-0 z-above mt-2 flex-col divide-y divide-border-less overflow-hidden rounded-md border border-border-less bg-background-default shadow-lg',
+                        'z-above divide-border-less border-border-less bg-background-default absolute top-full right-0 left-0 mt-2 flex-col divide-y overflow-hidden rounded-md border shadow-lg',
                         isMobileMenuOpen ? 'flex' : 'hidden',
                     )}
                 >
@@ -131,7 +131,7 @@ export const ProductReviewsSorting: FC<ProductReviewsSortingProps> = ({ activeOr
                                 key={option.value}
                                 aria-pressed={isActive}
                                 className={twJoin(
-                                    'flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left font-secondary font-semibold text-sm hover:bg-background-more',
+                                    'font-secondary hover:bg-background-more flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold',
                                     isActive && 'bg-background-more text-text-default',
                                 )}
                                 type="button"

@@ -20,10 +20,10 @@ export const BlogSignpostCategoryLink: FC<BlogSignpostCategoryLinkProps> = ({
         href={blogCategory.link}
         type="blogCategory"
         className={twMergeCustom(
-            'flex w-full items-center font-secondary text-sm text-text-default no-underline transition-colors',
+            'font-secondary text-text-default flex w-full items-center text-sm no-underline transition-colors',
             variant === 'item' &&
-                'rounded-md bg-background-more px-3 py-2 font-semibold hover:bg-background-most hover:text-text-default hover:no-underline focus-visible:outline-2 focus-visible:outline-input-border-active focus-visible:outline-offset-2 active:bg-background-most',
-            variant === 'overview' && 'w-fit px-2 py-1 text-link-default underline-offset-2 hover:underline',
+                'bg-background-more hover:bg-background-most hover:text-text-default focus-visible:outline-input-border-active active:bg-background-most rounded-md px-3 py-2 font-semibold hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2',
+            variant === 'overview' && 'text-link-default w-fit px-2 py-1 underline-offset-2 hover:underline',
             isCurrent && 'text-link-default',
             isCurrent &&
                 variant === 'item' &&

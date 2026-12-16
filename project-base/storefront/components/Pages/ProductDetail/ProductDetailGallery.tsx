@@ -66,7 +66,7 @@ export const ProductDetailGallery: FC<ProductDetailGalleryProps> = ({
     };
 
     return (
-        <div className="flex w-full min-w-0 basis-1/2 vl:basis-3/5 flex-col items-center gap-4">
+        <div className="vl:basis-3/5 flex w-full min-w-0 basis-1/2 flex-col items-center gap-4">
             <ProductDetailGalleryMain
                 categoryName={categoryName}
                 flags={flags}

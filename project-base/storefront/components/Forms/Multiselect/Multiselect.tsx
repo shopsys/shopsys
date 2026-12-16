@@ -108,14 +108,14 @@ export function MultiSelect<T extends string | number = string>({
 
     return (
         <div className={twMergeCustom('flex w-full flex-col gap-4', className)}>
-            {!comboBoxConfig && tooltip && <div className="mr-4 flex items-center text-sm lg:text-md">{tooltip}</div>}
+            {!comboBoxConfig && tooltip && <div className="lg:text-md mr-4 flex items-center text-sm">{tooltip}</div>}
             <div className={twMergeCustom('relative w-full', inputWrapperClassName)} ref={ref}>
                 <div
                     className={twMergeCustom(
-                        'group flex h-14 justify-between rounded-md border-2 border-input-border-default bg-input-bg-default text-input-text-default hover:border-input-border-hovered',
-                        isOpen && 'justify-between rounded-b-none border-input-border-active',
+                        'group border-input-border-default bg-input-bg-default text-input-text-default hover:border-input-border-hovered flex h-14 justify-between rounded-md border-2',
+                        isOpen && 'border-input-border-active justify-between rounded-b-none',
                         (isDisabled || isLoading) &&
-                            'pointer-events-none cursor-no-drop border-input-border-disabled bg-input-bg-disabled text-input-text-disabled',
+                            'border-input-border-disabled bg-input-bg-disabled text-input-text-disabled pointer-events-none cursor-no-drop',
                         hasError && 'border-input-border-error hover:border-input-border-error',
                         inputClassName,
                     )}
@@ -129,7 +129,7 @@ export function MultiSelect<T extends string | number = string>({
                                 ref={inputRef}
                                 value={comboBoxConfig.searchValue}
                                 className={twJoin(
-                                    'size-full bg-transparent px-3 text-md! outline-hidden',
+                                    'text-md! size-full bg-transparent px-3 outline-hidden',
                                     'placeholder:text-input-placeholder-default placeholder:hover:text-input-placeholder-hovered placeholder:focus:text-input-placeholder-active placeholder:disabled:text-input-placeholder-disabled',
                                     comboBoxConfig.searchInputClassName,
                                 )}
@@ -138,14 +138,14 @@ export function MultiSelect<T extends string | number = string>({
                             />
                             <span
                                 className={twJoin(
-                                    'pointer-events-none absolute font-secondary text-input-placeholder-default transition-all group-hover:text-input-placeholder-hovered',
+                                    'font-secondary text-input-placeholder-default group-hover:text-input-placeholder-hovered pointer-events-none absolute transition-all',
                                     isOpen || comboBoxConfig.searchValue || selectedOptions.length > 0
                                         ? 'top-2.25 text-sm'
-                                        : 'top-1/2 left-3 -translate-y-1/2 font-semibold text-md',
+                                        : 'text-md top-1/2 left-3 -translate-y-1/2 font-semibold',
                                 )}
                             >
                                 {label}
-                                {isRequired && <span className="ml-1 text-text-error">*</span>}
+                                {isRequired && <span className="text-text-error ml-1">*</span>}
                             </span>
                         </>
                     ) : (
@@ -159,18 +159,18 @@ export function MultiSelect<T extends string | number = string>({
                         >
                             <span
                                 className={twJoin(
-                                    'absolute font-secondary text-input-placeholder-default transition-all group-hover:text-input-placeholder-hovered',
+                                    'font-secondary text-input-placeholder-default group-hover:text-input-placeholder-hovered absolute transition-all',
                                     isOpen || selectedOptions.length > 0
                                         ? 'top-2.25 text-sm'
-                                        : 'top-1/2 -translate-y-1/2 font-semibold text-md',
+                                        : 'text-md top-1/2 -translate-y-1/2 font-semibold',
                                 )}
                             >
                                 {label}
-                                {isRequired && <span className="ml-1 text-text-error">*</span>}
+                                {isRequired && <span className="text-text-error ml-1">*</span>}
                             </span>
 
                             {selectedOptions.length > 0 && (
-                                <span className="whitespace-nowrap font-secondary font-semibold text-input-text-default">
+                                <span className="font-secondary text-input-text-default font-semibold whitespace-nowrap">
                                     {`${selectedOptions.length} selected`}
                                 </span>
                             )}
@@ -214,7 +214,7 @@ export function MultiSelect<T extends string | number = string>({
                             >
                                 {selected.label}
 
-                                <CloseIcon className="ml-2 w-3 cursor-pointer text-icon-less group-hover/tag:text-icon-inverted" />
+                                <CloseIcon className="text-icon-less group-hover/tag:text-icon-inverted ml-2 w-3 cursor-pointer" />
                             </Tag>
                         ))}
                     </div>

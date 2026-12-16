@@ -48,12 +48,12 @@ export const ProductVariantsPopup: FC<ProductVariantsPopupProps> = ({
 
     return (
         <Popup
-            className="h-[min(52rem,calc(100dvh-2rem))] max-h-[calc(100dvh-2rem)] vl:max-h-[85vh] overflow-hidden"
+            className="vl:max-h-[85vh] h-[min(52rem,calc(100dvh-2rem))] max-h-[calc(100dvh-2rem)] overflow-hidden"
             contentClassName="flex min-h-0 flex-1 flex-col"
             title={t('Choose a variant')}
         >
             <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <p className="wrap-break-word min-w-0 flex-1 text-sm text-text-less">{productName}</p>
+                <p className="text-text-less min-w-0 flex-1 text-sm wrap-break-word">{productName}</p>
 
                 <LinkButton
                     className="group shrink-0"

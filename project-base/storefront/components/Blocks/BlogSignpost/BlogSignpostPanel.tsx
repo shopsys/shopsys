@@ -61,7 +61,7 @@ export const BlogSignpostPanel: FC<BlogSignpostPanelProps> = ({
                 aria-hidden={!isActive || undefined}
                 id={getBlogSignpostPanelId(blogCategory.uuid)}
                 className={twJoin(
-                    'flex flex-col gap-2 bg-background-default motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out',
+                    'bg-background-default flex flex-col gap-2 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out',
                     isActive ? 'relative translate-x-0' : 'pointer-events-none absolute inset-x-0 top-0',
                     !isActive && (isAncestorOfActivePanel ? '-translate-x-full' : 'translate-x-full'),
                     !isActive && !isTransitioningPanel && 'invisible',
@@ -76,7 +76,7 @@ export const BlogSignpostPanel: FC<BlogSignpostPanelProps> = ({
                 {!isRoot && parentPanelUuid && (
                     <>
                         <button
-                            className="group flex w-fit cursor-pointer items-center gap-1 px-2 py-1 font-secondary text-sm text-text-less transition-colors hover:text-link-hovered"
+                            className="group font-secondary text-text-less hover:text-link-hovered flex w-fit cursor-pointer items-center gap-1 px-2 py-1 text-sm transition-colors"
                             type="button"
                             onClick={() => onPanelChange(parentPanelUuid)}
                         >
@@ -84,7 +84,7 @@ export const BlogSignpostPanel: FC<BlogSignpostPanelProps> = ({
                             {t('Back')}
                         </button>
 
-                        <span className="min-w-0 truncate px-3 pt-1 font-secondary font-semibold text-text-less text-xs uppercase">
+                        <span className="font-secondary text-text-less min-w-0 truncate px-3 pt-1 text-xs font-semibold uppercase">
                             {blogCategory.name}
                         </span>
                     </>
@@ -100,7 +100,7 @@ export const BlogSignpostPanel: FC<BlogSignpostPanelProps> = ({
                     />
                 ))}
 
-                <div className="mt-2 border-border-less border-t pt-3">
+                <div className="border-border-less mt-2 border-t pt-3">
                     <BlogSignpostCategoryLink
                         blogCategory={blogCategory}
                         isCurrent={isCurrent}

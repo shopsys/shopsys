@@ -112,10 +112,10 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
 
         return (
             <div className="flex items-center justify-between gap-2 pb-5">
-                <span className="font-semibold text-sm">{orderItem.name}</span>
+                <span className="text-sm font-semibold">{orderItem.name}</span>
 
                 {isPriceVisible(orderItem.totalPrice.priceWithVat) && (
-                    <div className="whitespace-nowrap font-bold font-secondary text-price-discounted">
+                    <div className="font-secondary text-price-discounted font-bold whitespace-nowrap">
                         {formatPrice(mapPriceForCalculations(orderItem.totalPrice.priceWithVat))}
                     </div>
                 )}
@@ -147,16 +147,16 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
         <div
             className={twJoin(
                 'font-secondary font-semibold first:border-none',
-                'border-t border-t-border-default py-5 first:pt-0 last:pb-0',
+                'border-t-border-default border-t py-5 first:pt-0 last:pb-0',
             )}
         >
             <div className="relative flex flex-col gap-3">
                 <div
                     className={twMergeCustom(
-                        'flex vl:grid w-full vl:grid-cols-[3fr_2fr_1fr_2fr] flex-wrap items-center justify-between gap-3 vl:gap-5',
+                        'vl:grid vl:grid-cols-[3fr_2fr_1fr_2fr] vl:gap-5 flex w-full flex-wrap items-center justify-between gap-3',
                     )}
                 >
-                    <div className="flex vl:w-auto w-full items-center gap-5">
+                    <div className="vl:w-auto flex w-full items-center gap-5">
                         <div className="flex size-20 shrink-0" data-tid={TIDs.order_detail_item_image}>
                             <Image
                                 alt={generateProductImageAlt(
@@ -174,7 +174,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
                         <div className="flex flex-col gap-2">
                             {orderItem.product?.isVisible ? (
                                 <ExtendedNextLink
-                                    className="vl:w-fit w-full text-sm text-text-default no-underline hover:text-text-hovered hover:underline"
+                                    className="vl:w-fit text-text-default hover:text-text-hovered w-full text-sm no-underline hover:underline"
                                     href={orderItem.product.slug}
                                     skeletonType="product"
                                     aria-label={t('Go to product {{ productName }}', {
@@ -185,13 +185,13 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
                                     {orderItem.name}
                                 </ExtendedNextLink>
                             ) : (
-                                <span className="text-sm text-text-default">{orderItem.name}</span>
+                                <span className="text-text-default text-sm">{orderItem.name}</span>
                             )}
 
                             {showComplaintButton && (
                                 <button
                                     aria-haspopup="dialog"
-                                    className="inline-flex cursor-pointer items-center self-baseline whitespace-nowrap rounded-sm text-link-default text-sm underline outline-hidden hover:text-link-hovered"
+                                    className="text-link-default hover:text-link-hovered inline-flex cursor-pointer items-center self-baseline rounded-sm text-sm whitespace-nowrap underline outline-hidden"
                                     data-tid={TIDs.order_detail_create_complaint_button}
                                     tabIndex={0}
                                     aria-label={t('Create complaint for product {{ productName }}', {
@@ -207,7 +207,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
 
                             {showWriteReviewButton && (
                                 <ExtendedNextLink
-                                    className="inline-flex items-center self-baseline whitespace-nowrap rounded-sm text-link-default text-sm hover:text-link-hovered"
+                                    className="text-link-default hover:text-link-hovered inline-flex items-center self-baseline rounded-sm text-sm whitespace-nowrap"
                                     href={getWriteReviewUrl()}
                                     tid={TIDs.order_detail_write_review_button}
                                     skeletonType="product"
@@ -222,7 +222,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
                             )}
 
                             {hasAlreadyReviewed && (
-                                <p className="inline-flex items-center self-baseline whitespace-nowrap text-sm text-text-less">
+                                <p className="text-text-less inline-flex items-center self-baseline text-sm whitespace-nowrap">
                                     <StarIcon aria-hidden className="mr-1 size-5" />
                                     {t('Already reviewed.')}
                                 </p>
@@ -232,7 +232,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
 
                     {orderItem.catnum && (
                         <SelectableCode
-                            className="vl:w-auto w-full text-sm text-text-less"
+                            className="vl:w-auto text-text-less w-full text-sm"
                             label={t('Code')}
                             value={orderItem.catnum}
                         />
@@ -248,7 +248,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
                 </div>
 
                 {purchasedGiftVouchersForItem.length > 0 && (
-                    <div className="-ml-4 vl:ml-0 flex w-full flex-wrap items-center gap-2">
+                    <div className="vl:ml-0 -ml-4 flex w-full flex-wrap items-center gap-2">
                         {purchasedGiftVouchersForItem.map((giftVoucher, giftVoucherIndex) => (
                             <Link
                                 key={giftVoucher.pdfUrl}
@@ -270,7 +270,7 @@ export const OrderDetailOrderItem: FC<OrderDetailOrderItemProps> = ({
 
             <AdditionalServiceSummaryList
                 showHeading
-                className="mt-3 vl:ml-25 border-border-less border-t pt-3"
+                className="vl:ml-25 border-border-less mt-3 border-t pt-3"
                 isPriceHighlighted={false}
                 services={additionalServiceLines}
             />

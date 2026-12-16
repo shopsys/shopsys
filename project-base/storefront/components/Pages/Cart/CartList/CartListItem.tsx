@@ -192,11 +192,11 @@ export const CartListItem: FC<CartListItemProps> = ({
             </div>
 
             <h3
-                className="w-fit max-w-full font-secondary font-semibold text-sm group-hover/product-link:underline lg:text-sm"
+                className="font-secondary w-fit max-w-full text-sm font-semibold group-hover/product-link:underline lg:text-sm"
                 data-tid={TIDs.pages_cart_list_item_name}
                 id={`product-${uuid}-name`}
             >
-                <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500 group-focus-visible/product-link:text-text-default!">
+                <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                     {product.fullName}
                 </span>
             </h3>
@@ -208,22 +208,22 @@ export const CartListItem: FC<CartListItemProps> = ({
             <section
                 aria-describedby={cartItemDescriptionId}
                 aria-labelledby={`product-${uuid}-name`}
-                className="relative vl:grid vl:grid-cols-[minmax(26rem,1fr)_8.75rem_minmax(7rem,8rem)_minmax(7rem,max-content)_1.5rem] items-center vl:gap-x-4 xxl:gap-x-10 rounded-xl bg-background-more p-4 vl:p-5 xl:grid-cols-[minmax(32rem,1fr)_8.75rem_minmax(8rem,10rem)_minmax(8rem,max-content)_1.5rem] xl:gap-x-8"
+                className="vl:grid vl:grid-cols-[minmax(26rem,1fr)_8.75rem_minmax(7rem,8rem)_minmax(7rem,max-content)_1.5rem] vl:gap-x-4 xxl:gap-x-10 bg-background-more vl:p-5 relative items-center rounded-xl p-4 xl:grid-cols-[minmax(32rem,1fr)_8.75rem_minmax(8rem,10rem)_minmax(8rem,max-content)_1.5rem] xl:gap-x-8"
                 data-tid={TIDs.pages_cart_list_item_ + product.catalogNumber}
             >
                 <p className="sr-only" id={cartItemDescriptionId}>
                     {cartItemSummary}
                 </p>
 
-                <div className="relative flex vl:contents flex-row flex-wrap items-center justify-between gap-4">
+                <div className="vl:contents relative flex flex-row flex-wrap items-center justify-between gap-4">
                     {isProductGift && <GiftBadge />}
 
-                    <div className="vl:col-start-1 grid basis-full grid-cols-[5rem_minmax(0,1fr)] vl:grid-cols-[5rem_minmax(8rem,1fr)_1rem_10rem] vl:items-center gap-x-2.5 pt-0 pr-10 vl:pr-0 xl:grid-cols-[5rem_minmax(0,1fr)_2.5rem_13rem]">
+                    <div className="vl:col-start-1 vl:grid-cols-[5rem_minmax(8rem,1fr)_1rem_10rem] vl:items-center vl:pr-0 grid basis-full grid-cols-[5rem_minmax(0,1fr)] gap-x-2.5 pt-0 pr-10 xl:grid-cols-[5rem_minmax(0,1fr)_2.5rem_13rem]">
                         <div className="relative col-span-2 flex min-h-20 flex-col justify-center gap-2 pl-22.5">
                             {hasProductDetailLink ? (
                                 <ExtendedNextLink
                                     preventRedirectOnTextSelection
-                                    className="group/product-link w-fit max-w-full select-text text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden"
+                                    className="group/product-link text-text-default hover:text-text-default w-fit max-w-full no-underline select-text hover:no-underline focus-visible:outline-hidden"
                                     data-focus-color="preserve"
                                     draggable={false}
                                     href={productSlug}
@@ -241,14 +241,14 @@ export const CartListItem: FC<CartListItemProps> = ({
                             )}
 
                             <SelectableCode
-                                className="block text-sm text-text-less"
+                                className="text-text-less block text-sm"
                                 label={t('Code')}
                                 value={product.catalogNumber}
                             />
                         </div>
 
                         {product.promotionBuyQuantity !== null && product.promotionFreeQuantity !== null && (
-                            <div className="col-start-2 text-text-less text-xs">
+                            <div className="text-text-less col-start-2 text-xs">
                                 {t('Promotion {{ x }} + {{ y }} free', {
                                     x: product.promotionBuyQuantity,
                                     y: product.promotionFreeQuantity,
@@ -259,7 +259,7 @@ export const CartListItem: FC<CartListItemProps> = ({
                         {isCartItemPartiallyAvailable(product, quantity) ? (
                             <CartItemPartialAvailability
                                 id={cartItemAvailabilityDescriptionId}
-                                className="col-start-2 vl:col-start-4 vl:row-span-3 vl:row-start-1 vl:w-40 min-w-0 vl:self-center text-sm xl:w-52"
+                                className="vl:col-start-4 vl:row-span-3 vl:row-start-1 vl:w-40 vl:self-center col-start-2 min-w-0 text-sm xl:w-52"
                                 expectedRestockingDate={product.expectedRestockingDate}
                                 stockQuantity={product.stockQuantity ?? 0}
                                 unitName={product.unit.name}
@@ -270,13 +270,13 @@ export const CartListItem: FC<CartListItemProps> = ({
                                 availability={product.availability}
                                 availableStoresCount={product.availableStoresCount}
                                 isPersonalPickupOnly={product.isPersonalPickupOnly}
-                                className="col-start-2 vl:col-start-4 vl:row-span-3 vl:row-start-1 vl:w-40 min-w-0 vl:self-center xl:w-52"
+                                className="vl:col-start-4 vl:row-span-3 vl:row-start-1 vl:w-40 vl:self-center col-start-2 min-w-0 xl:w-52"
                                 isInquiryType={product.isInquiryType}
                             />
                         )}
                     </div>
 
-                    <div className="flex vl:contents flex-col justify-between gap-2">
+                    <div className="vl:contents flex flex-col justify-between gap-2">
                         {isProduct ? (
                             <Spinbox
                                 defaultValue={visibleQuantity}
@@ -316,16 +316,16 @@ export const CartListItem: FC<CartListItemProps> = ({
                         )}
 
                         {isProduct && isPriceVisible(product.price.priceWithVat) && (
-                            <div className="vl:col-start-3 whitespace-nowrap font-secondary xl:w-40">
+                            <div className="vl:col-start-3 font-secondary whitespace-nowrap xl:w-40">
                                 <span className="font-semibold">{formatPrice(product.price.priceWithVat)}</span>
-                                <span className="text-sm text-text-less">&nbsp;/&nbsp;{product.unit.name}</span>
+                                <span className="text-text-less text-sm">&nbsp;/&nbsp;{product.unit.name}</span>
                             </div>
                         )}
 
                         {isProductGift && isPriceVisible(product.giftPrice.priceWithVat) && (
-                            <div className="vl:col-start-3 whitespace-nowrap font-secondary xl:w-40">
+                            <div className="vl:col-start-3 font-secondary whitespace-nowrap xl:w-40">
                                 <span className="font-semibold">{formatPrice(product.giftPrice.priceWithVat)}</span>
-                                <span className="text-sm text-text-less">&nbsp;/&nbsp;{product.unit.name}</span>
+                                <span className="text-text-less text-sm">&nbsp;/&nbsp;{product.unit.name}</span>
                             </div>
                         )}
                     </div>
@@ -349,7 +349,7 @@ export const CartListItem: FC<CartListItemProps> = ({
 
                     <IconButton
                         Icon={TrashCanIcon}
-                        className="vl:static absolute top-2.5 right-2.5 vl:col-start-5 flex items-center"
+                        className="vl:static vl:col-start-5 absolute top-2.5 right-2.5 flex items-center"
                         disabled={isRemovingFromCart}
                         shape="rounded"
                         size="small"

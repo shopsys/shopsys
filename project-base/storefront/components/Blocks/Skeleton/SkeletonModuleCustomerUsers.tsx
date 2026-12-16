@@ -8,7 +8,7 @@ export const SkeletonCustomerUsersTable: FC = () => (
         {[0, 1, 2].map((index) => (
             <div
                 key={index}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-border-less/50 border-b px-2 py-4 sm:flex sm:flex-row"
+                className="border-border-less/50 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b px-2 py-4 sm:flex sm:flex-row"
             >
                 <div className="col-span-2 flex flex-col gap-2 sm:w-1/2">
                     <Skeleton className="h-4 w-36" />

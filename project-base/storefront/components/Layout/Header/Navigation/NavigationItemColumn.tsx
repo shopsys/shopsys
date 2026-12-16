@@ -34,7 +34,7 @@ export const NavigationItemColumn: FC<NavigationItemColumnProps> = ({
                     return (
                         <li
                             key={columnCategory.uuid}
-                            className="group/main-category min-w-0 rounded-lg p-2 transition-colors hover:bg-background-more"
+                            className="group/main-category hover:bg-background-more min-w-0 rounded-lg p-2 transition-colors"
                             style={{
                                 gridColumn: columnCategories.columnNumber,
                                 gridRow: columnCategoryIndex + 1,
@@ -42,7 +42,7 @@ export const NavigationItemColumn: FC<NavigationItemColumnProps> = ({
                         >
                             <ExtendedNextLink
                                 className={twJoin(
-                                    'grid min-h-10 max-w-full items-center gap-3 rounded-sm font-bold font-secondary text-text-default no-underline hover:underline',
+                                    'font-secondary text-text-default grid min-h-10 max-w-full items-center gap-3 rounded-sm font-bold no-underline hover:underline',
                                     hasMainImage ? 'grid-cols-[40px_1fr]' : 'ml-13 w-fit',
                                 )}
                                 href={columnCategory.slug}
@@ -69,7 +69,7 @@ export const NavigationItemColumn: FC<NavigationItemColumnProps> = ({
                                     {columnCategory.children.map((columnCategoryChild) => (
                                         <li key={columnCategoryChild.name} className="group/child-category">
                                             <ExtendedNextLink
-                                                className="inline-block max-w-full self-start rounded-sm font-secondary font-semibold text-sm text-text-default no-underline hover:underline"
+                                                className="font-secondary text-text-default inline-block max-w-full self-start rounded-sm text-sm font-semibold no-underline hover:underline"
                                                 href={columnCategoryChild.slug}
                                                 skeletonType={skeletonType}
                                                 onClick={onLinkClick}

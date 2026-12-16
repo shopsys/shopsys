@@ -41,14 +41,14 @@ export const DatePicker: FC<DatePickerProps> = ({ id, label, name, value, onChan
 
     return (
         <Popover.Root open={isOpen} onOpenChange={setIsOpen}>
-            <div className={twMergeCustom('relative w-full font-secondary', className)}>
+            <div className={twMergeCustom('font-secondary relative w-full', className)}>
                 <input name={name} type="hidden" value={value} />
 
                 <Popover.Trigger asChild>
                     <button
                         aria-label={label}
                         className={twMergeCustom(
-                            'group flex h-14 w-full cursor-pointer items-center rounded-input border-2 border-input-border-default bg-input-bg-default px-3 pt-5 text-left font-semibold text-input-text-default transition hover:border-input-border-hovered hover:text-input-text-hovered focus:border-input-border-active focus:text-input-text-active focus:outline-hidden',
+                            'group rounded-input border-input-border-default bg-input-bg-default text-input-text-default hover:border-input-border-hovered hover:text-input-text-hovered focus:border-input-border-active focus:text-input-text-active flex h-14 w-full cursor-pointer items-center border-2 px-3 pt-5 text-left font-semibold transition focus:outline-hidden',
                             isOpen && 'border-input-border-active text-input-text-active',
                         )}
                         id={id}
@@ -57,10 +57,10 @@ export const DatePicker: FC<DatePickerProps> = ({ id, label, name, value, onChan
                     >
                         <span
                             className={twJoin(
-                                'pointer-events-none absolute left-3 block max-w-[calc(100%-3rem)] truncate text-input-placeholder-default transition-all group-hover:text-input-placeholder-hovered group-focus:text-input-placeholder-active',
+                                'text-input-placeholder-default group-hover:text-input-placeholder-hovered group-focus:text-input-placeholder-active pointer-events-none absolute left-3 block max-w-[calc(100%-3rem)] truncate transition-all',
                                 isOpen || value !== ''
                                     ? 'top-2 text-sm'
-                                    : 'top-1/2 -translate-y-1/2 font-semibold text-base',
+                                    : 'top-1/2 -translate-y-1/2 text-base font-semibold',
                             )}
                         >
                             {label}
@@ -76,7 +76,7 @@ export const DatePicker: FC<DatePickerProps> = ({ id, label, name, value, onChan
             <Popover.Portal>
                 <Popover.Content
                     align="start"
-                    className="z-maximum mt-1 rounded-input border border-input-border-default bg-background-default p-3 shadow-lg"
+                    className="z-maximum rounded-input border-input-border-default bg-background-default mt-1 border p-3 shadow-lg"
                     sideOffset={4}
                 >
                     <DayPicker
@@ -95,7 +95,7 @@ export const DatePicker: FC<DatePickerProps> = ({ id, label, name, value, onChan
                     <div className="flex items-center justify-between gap-4">
                         {value !== '' && (
                             <button
-                                className="cursor-pointer rounded-button px-2 py-1 font-secondary font-semibold text-link-default text-sm underline hover:text-link-hovered"
+                                className="rounded-button font-secondary text-link-default hover:text-link-hovered cursor-pointer px-2 py-1 text-sm font-semibold underline"
                                 type="button"
                                 onClick={() => {
                                     onChange('');
@@ -107,7 +107,7 @@ export const DatePicker: FC<DatePickerProps> = ({ id, label, name, value, onChan
                         )}
 
                         <button
-                            className="ml-auto cursor-pointer rounded-button px-2 py-1 font-secondary font-semibold text-link-default text-sm underline hover:text-link-hovered"
+                            className="rounded-button font-secondary text-link-default hover:text-link-hovered ml-auto cursor-pointer px-2 py-1 text-sm font-semibold underline"
                             type="button"
                             onClick={() => {
                                 onChange(formatDatePickerValue(new Date()));

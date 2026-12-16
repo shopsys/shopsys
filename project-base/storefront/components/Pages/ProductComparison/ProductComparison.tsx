@@ -46,7 +46,7 @@ export const ProductComparison: FC = () => {
                                 {title}
                             </h1>
                             {concreteProducts.length === 1 && (
-                                <p className="mt-2 text-sm text-text-less">
+                                <p className="text-text-less mt-2 text-sm">
                                     {t('One more product and you can compare')}
                                 </p>
                             )}

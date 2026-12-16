@@ -34,7 +34,7 @@ type ToastMessageContentProps = {
 
 const ToastMessageContent: FC<ToastMessageContentProps> = ({ message, tid, action }) => (
     <div className={action ? 'custom-toast-content flex min-w-0 flex-1 items-center gap-3' : 'custom-toast-content'}>
-        <span className={action ? 'wrap-break-word min-w-0 flex-1' : undefined} data-tid={tid}>
+        <span className={action ? 'min-w-0 flex-1 wrap-break-word' : undefined} data-tid={tid}>
             {message}
         </span>
         {action}

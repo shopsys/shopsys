@@ -39,8 +39,8 @@ export const AdditionalServiceSummaryList: FC<AdditionalServiceSummaryListProps>
     return (
         <div className={twMergeCustom('flex flex-col gap-2', className)}>
             {showHeading && (
-                <span className="flex items-center gap-2 font-secondary font-semibold text-sm text-text-less">
-                    <WrenchIcon aria-hidden="true" className="size-4 shrink-0 text-text-less" />
+                <span className="font-secondary text-text-less flex items-center gap-2 text-sm font-semibold">
+                    <WrenchIcon aria-hidden="true" className="text-text-less size-4 shrink-0" />
                     {t('Additional services')}
                 </span>
             )}
@@ -54,7 +54,7 @@ export const AdditionalServiceSummaryList: FC<AdditionalServiceSummaryListProps>
                     return (
                         <li
                             key={service.uuid}
-                            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-sm text-text-less"
+                            className="text-text-less grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-sm"
                         >
                             <span className="flex min-w-0 items-center gap-2">
                                 {service.imageUrl && (
@@ -68,7 +68,7 @@ export const AdditionalServiceSummaryList: FC<AdditionalServiceSummaryListProps>
                                 )}
 
                                 <span className="flex min-w-0 flex-col">
-                                    <span className="wrap-break-words font-semibold text-text-default">
+                                    <span className="wrap-break-words text-text-default font-semibold">
                                         {service.name}
                                     </span>
 
@@ -76,19 +76,19 @@ export const AdditionalServiceSummaryList: FC<AdditionalServiceSummaryListProps>
                                         service.deliveryDaysExtension !== null &&
                                         service.deliveryDaysExtension !== undefined &&
                                         service.deliveryDaysExtension > 0 && (
-                                            <span className="font-normal text-text-less text-xs">
+                                            <span className="text-text-less text-xs font-normal">
                                                 {t('Extends delivery by {{ count }} working days', {
                                                     count: service.deliveryDaysExtension,
                                                 })}
                                             </span>
                                         )}
 
-                                    <span className="font-normal text-text-default text-xs">
+                                    <span className="text-text-default text-xs font-normal">
                                         {quantityAndUnitPriceLabel}
                                     </span>
 
                                     {service.code && (
-                                        <span className="font-normal text-xs">{`${t('Code')}: ${service.code}`}</span>
+                                        <span className="text-xs font-normal">{`${t('Code')}: ${service.code}`}</span>
                                     )}
                                 </span>
                             </span>

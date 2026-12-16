@@ -19,7 +19,7 @@ export const NavigationItemContent: FC<NavigationItemContentProps> = ({ isDropdo
             >
                 <ArrowIcon
                     className={twJoin(
-                        'size-6 text-header-foreground transition',
+                        'text-header-foreground size-6 transition',
                         isMenuOpened && 'group-hover:text-header-hovered',
                     )}
                 />

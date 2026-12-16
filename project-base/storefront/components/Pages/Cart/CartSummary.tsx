@@ -8,8 +8,8 @@ type CartSummaryProps = {
 };
 
 export const CartSummary: FC<CartSummaryProps> = ({ cartPreviewRef }) => (
-    <div className="mt-5 vl:mt-8 flex vl:flex-row flex-col vl:justify-between gap-8">
-        <div className="flex w-full vl:max-w-106 flex-col gap-6">
+    <div className="vl:mt-8 vl:flex-row vl:justify-between mt-5 flex flex-col gap-8">
+        <div className="vl:max-w-106 flex w-full flex-col gap-6">
             <FreeTransportRange />
 
             <PromoCode />

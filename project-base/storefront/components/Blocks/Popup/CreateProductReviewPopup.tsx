@@ -145,7 +145,7 @@ export const CreateProductReviewPopup: FC<CreateProductReviewPopupProps> = ({
                                 name={formMeta.fields.rating.name}
                                 render={({ fieldState: { error }, field }) => (
                                     <FormLine>
-                                        <span className="mb-1 block font-semibold text-sm">
+                                        <span className="mb-1 block text-sm font-semibold">
                                             {formMeta.fields.rating.label} <span className="text-text-error">*</span>
                                         </span>
 
@@ -245,7 +245,7 @@ export const CreateProductReviewPopup: FC<CreateProductReviewPopupProps> = ({
                                     label: (
                                         <span className="flex flex-col gap-0.5">
                                             {formMeta.fields.isAnonymous.label}
-                                            <span className="font-normal text-sm text-text-less">
+                                            <span className="text-text-less text-sm font-normal">
                                                 {t(
                                                     'If checked, "Anonymous customer" is displayed with the review instead of your name.',
                                                 )}
@@ -255,7 +255,7 @@ export const CreateProductReviewPopup: FC<CreateProductReviewPopupProps> = ({
                                 }}
                             />
 
-                            <p className="border-border-less border-t pt-4 text-sm text-text-less">
+                            <p className="border-border-less text-text-less border-t pt-4 text-sm">
                                 {t('The review will be published once approved.')}
 
                                 {productReviewPolicyArticleUrl && (

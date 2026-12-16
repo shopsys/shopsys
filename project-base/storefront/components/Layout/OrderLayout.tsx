@@ -56,7 +56,7 @@ export const OrderLayout: FC<OrderLayoutProps> = ({ children, page, isFetchingDa
                 <footer
                     data-footer-theme={FOOTER_THEME}
                     aria-label={t('Site information', { ns: 'accessibility' })}
-                    className="mt-auto h-fit bg-footer-background-order text-footer-foreground"
+                    className="bg-footer-background-order text-footer-foreground mt-auto h-fit"
                 >
                     <Footer simpleFooter />
                 </footer>

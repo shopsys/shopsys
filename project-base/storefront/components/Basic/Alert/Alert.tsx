@@ -37,7 +37,7 @@ export const Alert: FC<AlertProps> = ({ icon: Icon, title, variant, tid, childre
             {Icon && (
                 <span
                     className={twMergeCustom(
-                        'flex size-9 shrink-0 items-center justify-center rounded-full bg-background-default',
+                        'bg-background-default flex size-9 shrink-0 items-center justify-center rounded-full',
                         iconVariantClasses[variant],
                     )}
                 >

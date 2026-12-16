@@ -19,7 +19,7 @@ export const Logo: FC<LogoProps> = ({ imageClassName }) => {
     return (
         <ExtendedNextLink
             aria-label={t('Go to homepage', { ns: 'accessibility' })}
-            className="group order-2 vl:order-1 flex-1 vl:flex-none rounded-md vl:px-0"
+            className="group vl:order-1 vl:flex-none vl:px-0 order-2 flex-1 rounded-md"
             href="/"
             tid={TIDs.header_homepage_link}
             title={t('Homepage')}
@@ -29,7 +29,7 @@ export const Logo: FC<LogoProps> = ({ imageClassName }) => {
                 priority
                 alt="Shopsys.com"
                 className={twMergeCustom(
-                    'h-auto vl:w-40 w-32 max-w-full group-focus-visible:brightness-0',
+                    'vl:w-40 h-auto w-32 max-w-full group-focus-visible:brightness-0',
                     imageClassName,
                 )}
                 src={headerLogos[HEADER_THEME]}

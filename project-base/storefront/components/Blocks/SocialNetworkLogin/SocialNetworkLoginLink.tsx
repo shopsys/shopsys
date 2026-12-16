@@ -45,8 +45,8 @@ export const SocialNetworkLoginLink: FC<SocialNetworkLoginLinkProps> = ({
             href={href}
             tid={`${TIDs.social_network_login_link_}${socialNetwork}`}
             className={twJoin(
-                'relative flex w-full items-center justify-center gap-2 rounded-input bg-background-default text-text-default no-underline transition-colors hover:bg-background-more hover:no-underline',
-                isLastUsed ? 'border-2 border-background-accent p-2.75' : 'border p-3',
+                'rounded-input bg-background-default text-text-default hover:bg-background-more relative flex w-full items-center justify-center gap-2 no-underline transition-colors hover:no-underline',
+                isLastUsed ? 'border-background-accent border-2 p-2.75' : 'border p-3',
                 isCompact && 'min-w-0 gap-2 text-sm [&>svg]:size-5',
                 isCompact && !isLastUsed && 'border-border-less',
             )}

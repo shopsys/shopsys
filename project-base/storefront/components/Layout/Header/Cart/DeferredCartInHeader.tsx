@@ -21,7 +21,7 @@ export const DeferredCartInHeader: FC<DeferredCartInHeaderProps> = ({ isDesktop 
     }
 
     return (
-        <div className="order-3 vl:order-4 vl:flex hidden">
+        <div className="vl:order-4 vl:flex order-3 hidden">
             {shouldRender && isDesktop ? <CartInHeader /> : <SkeletonModuleCartInHeader />}
         </div>
     );

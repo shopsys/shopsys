@@ -233,7 +233,7 @@ export const ProductsSlider: FC<ProductsSliderProps> = (props) => {
                 {isWithControls && (
                     <div
                         className={twMergeCustom(
-                            'absolute -top-10 right-0 vl:flex hidden items-center justify-center gap-2',
+                            'vl:flex absolute -top-10 right-0 hidden items-center justify-center gap-2',
                             variant === 'article' && 'top-0',
                         )}
                     >
@@ -276,7 +276,7 @@ export const ProductsSlider: FC<ProductsSliderProps> = (props) => {
             </div>
 
             <span
-                className="sr-only scroll-mt-fixed-header focus-visible:outline-hidden"
+                className="scroll-mt-fixed-header sr-only focus-visible:outline-hidden"
                 id={ariaAnchorName}
                 tabIndex={-1}
             >

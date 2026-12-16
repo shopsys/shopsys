@@ -7,7 +7,7 @@ import { twJoin } from 'tailwind-merge';
 import { twMergeCustom } from 'utils/twMerge';
 
 export const FilterGroupWrapper: FC<{ isStandalone?: boolean }> = ({ children, isStandalone }) => (
-    <div className={isStandalone ? '' : 'py-4 vl:py-5'}>{children}</div>
+    <div className={isStandalone ? '' : 'vl:py-5 py-4'}>{children}</div>
 );
 
 export const FilterGroupTitle: FC<{
@@ -31,9 +31,9 @@ export const FilterGroupTitle: FC<{
                 onClick={onClick}
             >
                 {title}
-                {isActive && <span className="vl:hidden size-2 shrink-0 rounded-full bg-link-default" />}
+                {isActive && <span className="vl:hidden bg-link-default size-2 shrink-0 rounded-full" />}
                 <ArrowIcon
-                    className={twJoin('absolute right-0 size-5 select-none text-xs transition', isOpen && 'rotate-180')}
+                    className={twJoin('absolute right-0 size-5 text-xs transition select-none', isOpen && 'rotate-180')}
                 />
             </button>
             {afterTitle}
@@ -50,8 +50,8 @@ export const FilterGroupContent: FC<{ keyName?: string; id?: string; isStandalon
     <AnimateCollapseDiv className="block!" keyName={keyName}>
         <div
             className={twMergeCustom(
-                'flex! flex-col flex-wrap gap-2.5 pt-4 vl:pt-2.5 pb-1 vl:pb-0',
-                isStandalone && 'gap-4 pt-0 vl:pt-0',
+                'vl:pt-2.5 vl:pb-0 flex! flex-col flex-wrap gap-2.5 pt-4 pb-1',
+                isStandalone && 'vl:pt-0 gap-4 pt-0',
             )}
             id={id}
         >
@@ -85,7 +85,7 @@ export const ShowAllButton: FC<{ onClick: () => void }> = ({ children, onClick }
 );
 
 export const SelectedParametersName: FC = ({ children }) => (
-    <p className="font-secondary font-semibold text-input-placeholder-default text-xs">{children}</p>
+    <p className="font-secondary text-input-placeholder-default text-xs font-semibold">{children}</p>
 );
 
 export const SelectedParametersList: FC<{ keyName?: string }> = ({ children, keyName }) => (

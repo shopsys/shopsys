@@ -51,7 +51,7 @@ export const UserConsentForm: FC<UserConsentFormProps> = ({ layout = 'default', 
     return (
         <FormProvider {...formProviderMethods}>
             <div className={twMergeCustom('flex flex-col gap-5', isCompact ? 'gap-4' : 'mx-auto w-full max-w-2xl')}>
-                <div className="divide-y divide-border-less overflow-hidden rounded-xl border border-border-less bg-background-more">
+                <div className="divide-border-less border-border-less bg-background-more divide-y overflow-hidden rounded-xl border">
                     <ToggleSwitchControlled
                         ariaLabel={t('Toggle marketing consent', { ns: 'accessibility' })}
                         control={formProviderMethods.control}
@@ -131,7 +131,7 @@ type ToggleContentProps = {
 const ToggleContent: FC<ToggleContentProps> = ({ isCompact, name, toggleSwitch, toggleSwitchId }) => (
     <label
         className={twMergeCustom(
-            'flex cursor-pointer items-center justify-between gap-4 px-4 font-secondary font-semibold text-sm transition-colors hover:bg-background-default',
+            'font-secondary hover:bg-background-default flex cursor-pointer items-center justify-between gap-4 px-4 text-sm font-semibold transition-colors',
             isCompact ? 'min-h-13 py-2.5' : 'min-h-16 py-3',
         )}
         htmlFor={toggleSwitchId}

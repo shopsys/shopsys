@@ -116,16 +116,16 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
     return (
         <section
             aria-labelledby={`product-gifts-${parentCartItemUuid}-heading`}
-            className="vl:col-span-full mt-4 vl:grid vl:grid-cols-subgrid border-border-less border-t pt-4"
+            className="vl:col-span-full vl:grid vl:grid-cols-subgrid border-border-less mt-4 border-t pt-4"
         >
             <h4
-                className="vl:col-span-full mb-3 flex items-center gap-2 vl:pl-22.5 font-secondary font-semibold text-sm text-text-less"
+                className="vl:col-span-full vl:pl-22.5 font-secondary text-text-less mb-3 flex items-center gap-2 text-sm font-semibold"
                 id={`product-gifts-${parentCartItemUuid}-heading`}
             >
-                <GiftIcon aria-hidden="true" className="size-4 shrink-0 text-text-less" />
+                <GiftIcon aria-hidden="true" className="text-text-less size-4 shrink-0" />
                 {t('Gift with purchase')}
             </h4>
-            <ul className="vl:col-span-full flex vl:grid vl:grid-cols-subgrid flex-col gap-4 vl:gap-x-[inherit]">
+            <ul className="vl:col-span-full vl:grid vl:grid-cols-subgrid vl:gap-x-[inherit] flex flex-col gap-4">
                 {gifts.map((giftItem) => {
                     const gift =
                         giftItem.state === 'added' ? giftItem.cartItem.product : giftItem.removedGift.giftProduct;
@@ -150,7 +150,7 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
                                 giftItem.state === 'added' && 'vl:grid-cols-subgrid vl:gap-x-[inherit]',
                             )}
                         >
-                            <div className="vl:col-start-1 flex min-w-0 items-center gap-2 vl:pl-22.5 [&>div:first-child]:w-fit [&>div:first-child]:shrink-0 [&>div:first-child]:self-stretch">
+                            <div className="vl:col-start-1 vl:pl-22.5 flex min-w-0 items-center gap-2 [&>div:first-child]:w-fit [&>div:first-child]:shrink-0 [&>div:first-child]:self-stretch">
                                 <Checkbox
                                     disabled={isDisabled}
                                     id={checkboxId}
@@ -184,7 +184,7 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
                                         width={56}
                                     />
                                 </label>
-                                <div className="min-w-0 font-secondary text-sm">
+                                <div className="font-secondary min-w-0 text-sm">
                                     <label
                                         data-tid={TIDs.pages_cart_gift_checkbox_label}
                                         htmlFor={checkboxId}
@@ -197,7 +197,7 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
                                         {giftItem.state === 'removed' && showUnitPrice && (
                                             <span className="block whitespace-nowrap md:ml-2 md:inline">
                                                 + {formatPrice(gift.giftPrice.priceWithVat)}{' '}
-                                                <span className="font-normal text-text-less">/ {gift.unit.name}</span>
+                                                <span className="text-text-less font-normal">/ {gift.unit.name}</span>
                                             </span>
                                         )}
                                     </label>
@@ -220,7 +220,7 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
                                             />
                                         ))}
                                     {giftItem.relatedProducts.length > 1 && (
-                                        <p className="mt-1 text-text-less text-xs">
+                                        <p className="text-text-less mt-1 text-xs">
                                             {t('Gift for: {{ products }}', {
                                                 products: giftItem.relatedProducts
                                                     .map((product) => product.fullName)
@@ -231,9 +231,9 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
                                 </div>
                             </div>
                             {giftItem.state === 'added' && (
-                                <div className="flex vl:contents flex-wrap items-center justify-between gap-x-3 gap-y-1 pl-23">
+                                <div className="vl:contents flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pl-23">
                                     <div className="vl:col-start-2">
-                                        <span className="vl:hidden text-sm text-text-less tabular-nums">
+                                        <span className="vl:hidden text-text-less text-sm tabular-nums">
                                             {showUnitPrice ? (
                                                 <>
                                                     {giftItem.cartItem.quantity} ×{' '}
@@ -250,11 +250,11 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
                                         </span>
                                     </div>
                                     {showUnitPrice && (
-                                        <div className="vl:col-start-3 vl:block hidden whitespace-nowrap font-secondary">
+                                        <div className="vl:col-start-3 vl:block font-secondary hidden whitespace-nowrap">
                                             <span className="font-semibold">
                                                 {formatPrice(gift.giftPrice.priceWithVat)}
                                             </span>
-                                            <span className="text-sm text-text-less">
+                                            <span className="text-text-less text-sm">
                                                 &nbsp;/&nbsp;{gift.unit.name}
                                             </span>
                                         </div>

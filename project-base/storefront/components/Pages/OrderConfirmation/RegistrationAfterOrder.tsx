@@ -95,7 +95,7 @@ export const RegistrationAfterOrder: FC<RegistrationAfterOrderProps> = ({
     ];
 
     return (
-        <div className="flex flex-col rounded-xl bg-background-more p-5">
+        <div className="bg-background-more flex flex-col rounded-xl p-5">
             <h2>{t('Finish registration to loyalty program.')}</h2>
 
             <p className="sr-only" id="registration-after-order-password-label">
@@ -105,7 +105,7 @@ export const RegistrationAfterOrder: FC<RegistrationAfterOrderProps> = ({
             <ul className="flex flex-col gap-2 py-5">
                 {registrationAfterOrderUsp.map((text) => (
                     <li key={text} className="flex items-center gap-2">
-                        <ThumbUpIcon className="size-6 text-text-accent" />
+                        <ThumbUpIcon className="text-text-accent size-6" />
                         <span className="h5 text-text-accent">{text}</span>
                     </li>
                 ))}

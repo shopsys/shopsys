@@ -32,14 +32,14 @@ export const DeliveryOptionsPanel: FC<DeliveryOptionsPanelProps> = ({
             <button
                 aria-controls={panelId}
                 aria-expanded={isOpen}
-                className="flex w-full cursor-pointer items-center gap-3 px-4 vl:px-5 py-4 text-left lg:hidden"
+                className="vl:px-5 flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left lg:hidden"
                 id={toggleButtonId}
                 type="button"
                 onClick={onToggle}
             >
                 <span
                     className={twJoin(
-                        'flex h-10 w-14 min-w-14 items-center justify-center rounded-xl text-icon-accent',
+                        'text-icon-accent flex h-10 w-14 min-w-14 items-center justify-center rounded-xl',
                         isOpen ? 'bg-background-more' : 'bg-background-default',
                     )}
                 >
@@ -47,16 +47,16 @@ export const DeliveryOptionsPanel: FC<DeliveryOptionsPanelProps> = ({
                 </span>
 
                 <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="font-secondary font-semibold text-text-default">{title}</span>
+                    <span className="font-secondary text-text-default font-semibold">{title}</span>
 
                     {summary !== null && (
-                        <span className="font-secondary font-semibold text-sm text-text-less">{summary}</span>
+                        <span className="font-secondary text-text-less text-sm font-semibold">{summary}</span>
                     )}
                 </span>
 
                 <ArrowIcon
                     aria-hidden="true"
-                    className={twJoin('size-5 shrink-0 text-icon-accent transition', isOpen && 'rotate-180')}
+                    className={twJoin('text-icon-accent size-5 shrink-0 transition', isOpen && 'rotate-180')}
                 />
             </button>
 

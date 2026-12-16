@@ -84,7 +84,7 @@ export const OpeningHours: FC<{
                 openingHours.exceptionDays?.map((exceptionDay) => (
                     <div
                         key={exceptionDay.from}
-                        className={twMergeCustom('px-3 pt-0 pb-3 text-text-error text-xs', className)}
+                        className={twMergeCustom('text-text-error px-3 pt-0 pb-3 text-xs', className)}
                     >
                         {formatExceptionDayText(exceptionDay)}
                     </div>
@@ -92,7 +92,7 @@ export const OpeningHours: FC<{
 
             <ul
                 aria-label={t('Opening hours', { ns: 'accessibility' })}
-                className={twMergeCustom('flex flex-col gap-1 self-baseline text-text-default text-xs', className)}
+                className={twMergeCustom('text-text-default flex flex-col gap-1 self-baseline text-xs', className)}
                 data-tid={TIDs.opening_hours}
             >
                 {openingHoursOfDays.map(({ date, dayOfWeek, openingHoursRanges }) => {

@@ -36,11 +36,11 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
             </div>
 
             {/* Mobile accordion layout */}
-            <div className="rounded-xl bg-footer-surface px-5 py-4 lg:hidden">
+            <div className="bg-footer-surface rounded-xl px-5 py-4 lg:hidden">
                 <button
                     aria-controls={contentId}
                     aria-expanded={isExpanded}
-                    className="flex w-full cursor-pointer items-center justify-between text-footer-foreground"
+                    className="text-footer-foreground flex w-full cursor-pointer items-center justify-between"
                     tabIndex={0}
                     type="button"
                     onClick={toggleExpanded}
@@ -49,7 +49,7 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
 
                     <ArrowIcon
                         className={twMergeCustom(
-                            '0 size-6 rotate-0 text-footer-icon transition-all',
+                            '0 text-footer-icon size-6 rotate-0 transition-all',
                             isExpanded && 'rotate-180',
                         )}
                     />
@@ -76,7 +76,7 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
 };
 
 const FooterMenuItemTitle: FC<{ title: string }> = ({ title }) => {
-    return <span className="font-secondary font-semibold text-xs uppercase tracking-wider">{title}</span>;
+    return <span className="font-secondary text-xs font-semibold tracking-wider uppercase">{title}</span>;
 };
 
 const FooterMenuItemLink: FC<{ item: TypeSimpleNotBlogArticleFragment }> = ({ item }) => {
@@ -86,7 +86,7 @@ const FooterMenuItemLink: FC<{ item: TypeSimpleNotBlogArticleFragment }> = ({ it
 
     return (
         <ExtendedNextLink
-            className="block font-secondary font-semibold text-footer-foreground text-sm tracking-wider no-underline hover:text-footer-foreground hover:underline"
+            className="font-secondary text-footer-foreground hover:text-footer-foreground block text-sm font-semibold tracking-wider no-underline hover:underline"
             href={isArticleSite ? item.slug : item.url}
             rel={item.external ? 'nofollow noreferrer noopener' : undefined}
             skeletonType={isArticleSite ? 'article' : undefined}

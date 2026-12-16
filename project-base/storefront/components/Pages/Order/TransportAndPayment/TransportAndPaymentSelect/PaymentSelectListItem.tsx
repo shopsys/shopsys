@@ -70,7 +70,7 @@ export const PaymentListItem: FC<PaymentListItemProps> = ({
                     id={payment.uuid}
                     label={paymentLabel}
                     labelWrapperClassName={twJoin(
-                        'px-4 vl:px-5 py-4 peer-focus-visible:outline-2 peer-focus-visible:outline-input-border-active peer-focus-visible:outline-offset-2 [&>span:first-child]:hidden',
+                        'vl:px-5 peer-focus-visible:outline-input-border-active px-4 py-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 [&>span:first-child]:hidden',
                     )}
                     name="payment"
                     shouldUseFocusOnlyArrowKeys
@@ -78,7 +78,7 @@ export const PaymentListItem: FC<PaymentListItemProps> = ({
                     onClick={changePayment}
                 />
             ) : (
-                <div className="w-full px-4 vl:px-5 py-4 font-secondary font-semibold text-sm">{paymentLabel}</div>
+                <div className="vl:px-5 font-secondary w-full px-4 py-4 text-sm font-semibold">{paymentLabel}</div>
             )}
         </TransportAndPaymentListItem>
     );

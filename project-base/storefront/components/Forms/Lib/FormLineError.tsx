@@ -28,7 +28,7 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, textIn
             <WarningIcon
                 aria-hidden="true"
                 className={twJoin(
-                    'absolute flex size-5 text-text-error',
+                    'text-text-error absolute flex size-5',
                     isInputOrTextArea && `right-3.5 ${isTextInputSmall ? '-top-8.5' : '-top-9.5'}`,
                     isInputPassword && `right-12 ${isTextInputSmall ? '-top-8' : '-top-9'}`,
                     isCheckbox && 'top-1/2 right-1 -translate-y-1/2',
@@ -40,7 +40,7 @@ export const FormLineError: FC<FormLineErrorProps> = ({ inputType, error, textIn
                 <span
                     id={id}
                     role="alert"
-                    className={twJoin('font-secondary text-sm text-text-error', isCheckbox && 'block pr-6')}
+                    className={twJoin('font-secondary text-text-error text-sm', isCheckbox && 'block pr-6')}
                     data-tid={TIDs.form_line_error}
                 >
                     {error.message}

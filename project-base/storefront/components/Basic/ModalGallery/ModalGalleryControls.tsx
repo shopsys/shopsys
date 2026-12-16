@@ -19,7 +19,7 @@ export const ModalGalleryNavigation: FC<ModalGalleryNavigationProps> = ({ onPrev
     return (
         <div
             aria-label={t('Gallery navigation', { ns: 'accessibility' })}
-            className="pointer-events-none absolute inset-0 z-above vl:block hidden"
+            className="z-above vl:block pointer-events-none absolute inset-0 hidden"
             role="toolbar"
         >
             <MediaCarouselNavigationButton

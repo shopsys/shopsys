@@ -29,12 +29,12 @@ export const AdditionalServiceAddOnPrice: FC<AdditionalServiceAddOnPriceProps> =
     const displayedPrice = quantity === undefined ? priceWithVat : mapPriceForCalculations(priceWithVat) * quantity;
 
     return (
-        <span className="inline-flex items-baseline gap-1 whitespace-nowrap font-secondary text-sm">
-            <span className={twMergeCustom('font-semibold text-text-default', isHighlighted && 'text-price-default')}>
+        <span className="font-secondary inline-flex items-baseline gap-1 text-sm whitespace-nowrap">
+            <span className={twMergeCustom('text-text-default font-semibold', isHighlighted && 'text-price-default')}>
                 {showAddSign && '+ '}
                 {formatPrice(displayedPrice)}
             </span>
-            {showUnit && <span className="text-sm text-text-less">/ {unitName}</span>}
+            {showUnit && <span className="text-text-less text-sm">/ {unitName}</span>}
         </span>
     );
 };
@@ -60,27 +60,27 @@ export const AdditionalServiceCartPrice: FC<AdditionalServiceCartPriceProps> = (
 
     return (
         <>
-            <span className="flex vl:hidden w-full items-baseline justify-between whitespace-nowrap font-secondary md:w-auto md:flex-col md:items-end">
+            <span className="vl:hidden font-secondary flex w-full items-baseline justify-between whitespace-nowrap md:w-auto md:flex-col md:items-end">
                 <span className="inline-flex items-baseline gap-1 text-sm">
-                    <span className="font-semibold text-text-default">
+                    <span className="text-text-default font-semibold">
                         {quantity} × {formatPrice(priceWithVat)}
                     </span>
                     <span className="text-text-less">/ {unitName}</span>
                 </span>
-                <span className="ml-auto font-semibold text-price-default text-sm md:ml-0">
+                <span className="text-price-default ml-auto text-sm font-semibold md:ml-0">
                     {formatPrice(displayedPrice)}
                 </span>
             </span>
 
             <span className="vl:col-start-2 vl:block hidden min-w-35 text-center">{quantity}</span>
 
-            <span className="vl:col-start-3 vl:block hidden whitespace-nowrap font-secondary">
+            <span className="vl:col-start-3 vl:block font-secondary hidden whitespace-nowrap">
                 <span className="font-semibold">{formatPrice(priceWithVat)}</span>
-                <span className="text-sm text-text-less">&nbsp;/&nbsp;{unitName}</span>
+                <span className="text-text-less text-sm">&nbsp;/&nbsp;{unitName}</span>
             </span>
 
             <span className="vl:col-start-4 vl:flex hidden items-center justify-end">
-                <span className="whitespace-nowrap text-right font-bold font-secondary text-price-default">
+                <span className="font-secondary text-price-default text-right font-bold whitespace-nowrap">
                     {formatPrice(displayedPrice)}
                 </span>
             </span>

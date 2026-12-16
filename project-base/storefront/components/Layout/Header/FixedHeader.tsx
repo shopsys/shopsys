@@ -27,7 +27,7 @@ export const FixedHeader: FC<FixedHeaderProps> = ({ fixedHeaderRef, hreflangLink
     return (
         <div
             className={twJoin(
-                'fixed inset-x-0 top-0 z-1040 bg-header-background shadow-lg',
+                'bg-header-background fixed inset-x-0 top-0 z-1040 shadow-lg',
                 RemoveScroll.classNames.fullWidth,
                 isVisible
                     ? 'motion-safe:animate-[fixedHeaderSlideDown_200ms_ease-out]'
@@ -43,7 +43,7 @@ export const FixedHeader: FC<FixedHeaderProps> = ({ fixedHeaderRef, hreflangLink
                 <div className="group/header flex flex-wrap items-center justify-between gap-x-7 gap-y-3 pt-3">
                     <Logo imageClassName="vl:w-32" />
 
-                    <div className="order-6 vl:order-2 h-10 w-full vl:max-w-md vl:flex-1 lg:relative lg:order-4 lg:w-full xl:ml-12">
+                    <div className="vl:order-2 vl:max-w-md vl:flex-1 order-6 h-10 w-full lg:relative lg:order-4 lg:w-full xl:ml-12">
                         <AutocompleteSearch inputClassName="h-10" inputId="fixed-header-search-input" />
                     </div>
 
@@ -52,7 +52,7 @@ export const FixedHeader: FC<FixedHeaderProps> = ({ fixedHeaderRef, hreflangLink
 
                         <LanguageSwitcher isCompact hreflangLinks={hreflangLinks} />
 
-                        {canCreateOrder && <CartInHeader className="order-3 vl:order-4" isCompact />}
+                        {canCreateOrder && <CartInHeader className="vl:order-4 order-3" isCompact />}
                     </div>
                 </div>
             </Webline>

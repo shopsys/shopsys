@@ -18,7 +18,7 @@ export const StyleguideButtons: FC = () => {
             </StyleguideSubSection>
 
             <StyleguideSubSection title="Inverted (dark backgrounds)">
-                <div className="flex w-fit flex-wrap gap-3 rounded-md bg-background-brand p-4">
+                <div className="bg-background-brand flex w-fit flex-wrap gap-3 rounded-md p-4">
                     <Button variant="inverted">Inverted</Button>
                 </div>
             </StyleguideSubSection>

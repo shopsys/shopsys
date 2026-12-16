@@ -140,8 +140,8 @@ const OrderConfirmationPage: FC<ServerSidePropsType> = () => {
 
                 <OrderConfirmationStepper flow={stepperFlow} />
 
-                <div className="grid vl:grid-cols-3 gap-4 vl:gap-10">
-                    <div className="vl:col-span-2 flex vl:flex-col flex-col-reverse gap-4">
+                <div className="vl:grid-cols-3 vl:gap-10 grid gap-4">
+                    <div className="vl:col-span-2 vl:flex-col flex flex-col-reverse gap-4">
                         {shouldShowPaymentGateway && (
                             <div className="mt-4">
                                 <GoPayGateway orderUrlHash={order.urlHash} orderUuid={order.uuid} />

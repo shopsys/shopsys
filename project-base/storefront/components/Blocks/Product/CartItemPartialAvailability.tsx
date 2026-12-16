@@ -23,12 +23,12 @@ export const CartItemPartialAvailability: FC<CartItemPartialAvailabilityProps> =
 
     return (
         <div id={id} className={twMergeCustom('flex flex-col gap-0.5 text-left', className)}>
-            <span className="flex items-center gap-1 text-availability-in-stock">
+            <span className="text-availability-in-stock flex items-center gap-1">
                 <ProductAvailabilityIcon className="size-3.5 shrink-0" status={TypeAvailabilityStatusEnum.InStock} />
                 {t('In stock {{ quantity }} {{ unit }}', { quantity: stockQuantity, unit: unitName })}
             </span>
             {expectedRestockingDate ? (
-                <span className="flex items-center gap-1 text-availability-expected-restock">
+                <span className="text-availability-expected-restock flex items-center gap-1">
                     <ProductAvailabilityIcon
                         className="size-3.5 shrink-0"
                         status={TypeAvailabilityStatusEnum.ExpectedRestock}
@@ -36,7 +36,7 @@ export const CartItemPartialAvailability: FC<CartItemPartialAvailabilityProps> =
                     {t('More expected on {{ date }}', { date: formatDate(expectedRestockingDate) })}
                 </span>
             ) : (
-                <span className="flex items-center gap-1 text-availability-out-of-stock">
+                <span className="text-availability-out-of-stock flex items-center gap-1">
                     <ProductAvailabilityIcon
                         className="size-3.5 shrink-0"
                         status={TypeAvailabilityStatusEnum.OutOfStock}

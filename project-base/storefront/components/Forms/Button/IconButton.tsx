@@ -85,17 +85,17 @@ const getIconButtonClassName = (
         size === 'medium' && 'size-10',
         size === 'large' && 'size-12',
         variant === 'default' && [
-            'border border-icon-button-default-border-default bg-icon-button-default-bg-default/90 text-icon-button-default-icon-default shadow-sm backdrop-blur-xs',
+            'border-icon-button-default-border-default bg-icon-button-default-bg-default/90 text-icon-button-default-icon-default border shadow-sm backdrop-blur-xs',
             'hover:bg-icon-button-default-bg-hovered hover:text-icon-button-default-icon-hovered',
             'active:bg-icon-button-default-bg-active active:text-icon-button-default-icon-active',
             'disabled:border-icon-button-default-border-disabled disabled:bg-icon-button-default-bg-disabled disabled:text-icon-button-default-icon-disabled',
         ],
         variant === 'ghost' && [
-            'border border-transparent bg-transparent text-icon-button-ghost-icon-default shadow-none',
+            'text-icon-button-ghost-icon-default border border-transparent bg-transparent shadow-none',
             'hover:bg-icon-button-ghost-bg-hovered hover:text-icon-button-ghost-icon-hovered',
             'active:bg-icon-button-ghost-bg-active active:text-icon-button-ghost-icon-active',
             'aria-pressed:text-icon-accent',
-            'disabled:bg-transparent disabled:text-icon-button-ghost-icon-disabled',
+            'disabled:text-icon-button-ghost-icon-disabled disabled:bg-transparent',
         ],
     );
 

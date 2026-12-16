@@ -62,9 +62,9 @@ export const ModalGalleryVideo: FC<ModalGalleryVideoProps> = ({
             {isSelected && !isIframeLoaded && (
                 <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute z-above flex size-full items-center justify-center"
+                    className="z-above pointer-events-none absolute flex size-full items-center justify-center"
                 >
-                    <SpinnerIcon className="size-8 text-text-inverted" />
+                    <SpinnerIcon className="text-text-inverted size-8" />
                 </span>
             )}
         </>

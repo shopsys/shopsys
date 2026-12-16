@@ -56,7 +56,7 @@ export const NotImplementedTooltip: FC = ({ children, className }) => {
             {children}
             <div
                 className={twJoin(
-                    'pointer-events-none invisible absolute -bottom-8 left-1/2 z-tooltip h-6 -translate-x-1/2 leading-4 opacity-0 transition-opacity',
+                    'z-tooltip pointer-events-none invisible absolute -bottom-8 left-1/2 h-6 -translate-x-1/2 leading-4 opacity-0 transition-opacity',
                     'group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100',
                     notImplementedTagTwClass,
                 )}

@@ -53,7 +53,7 @@ export const ModalGalleryCarousel: FC<ModalGalleryCarouselProps> = ({
                                 aria-selected={index === selectedIndex}
                                 data-focus-style="ring"
                                 className={twJoin(
-                                    'flex size-20 snap-center items-center justify-center rounded-lg border-2 border-transparent bg-background-more p-1 transition-[border-color,opacity] hover:border-border-default hover:opacity-100',
+                                    'bg-background-more hover:border-border-default flex size-20 snap-center items-center justify-center rounded-lg border-2 border-transparent p-1 transition-[border-color,opacity] hover:opacity-100',
                                     index === selectedIndex ? 'border-border-accent' : 'cursor-pointer opacity-60',
                                 )}
                                 role="tab"
@@ -88,7 +88,7 @@ export const ModalGalleryCarousel: FC<ModalGalleryCarouselProps> = ({
                                             width={80}
                                         />
 
-                                        <PlayIcon className="absolute top-1/2 left-1/2 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background-accent text-text-inverted" />
+                                        <PlayIcon className="bg-background-accent text-text-inverted absolute top-1/2 left-1/2 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full" />
                                     </span>
                                 )}
 

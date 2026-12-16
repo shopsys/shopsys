@@ -72,9 +72,9 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
                         aria-expanded={isBlogSignpostOpen}
                         variant="secondary"
                         className={twJoin(
-                            'relative w-full justify-between text-md!',
-                            'xl:pointer-events-none xl:bg-transparent xl:p-0 xl:font-semibold xl:text-text-default xl:outline-hidden',
-                            'max-xl:py-2.5 max-xl:font-default',
+                            'text-md! relative w-full justify-between',
+                            'xl:text-text-default xl:pointer-events-none xl:bg-transparent xl:p-0 xl:font-semibold xl:outline-hidden',
+                            'max-xl:font-default max-xl:py-2.5',
                             isBlogSignpostOpen && 'max-xl:z-aboveOverlay',
                         )}
                         onClick={() => setIsBlogSignpostOpen(!isBlogSignpostOpen)}
@@ -90,9 +90,9 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
                     aria-label={t('Browse articles by topic')}
                     id="blog-signpost-navigation"
                     className={twJoin(
-                        'w-full rounded-xl p-4 shadow-[inset_0_0_0_1px] shadow-border-less',
+                        'shadow-border-less w-full rounded-xl p-4 shadow-[inset_0_0_0_1px]',
                         isBlogSignpostOpen
-                            ? 'max-xl:absolute max-xl:top-full max-xl:z-aboveOverlay max-xl:mt-1 max-xl:max-h-[70dvh] max-xl:overflow-y-auto max-xl:rounded-2xl max-xl:bg-background-default max-xl:p-5'
+                            ? 'max-xl:z-aboveOverlay max-xl:bg-background-default max-xl:absolute max-xl:top-full max-xl:mt-1 max-xl:max-h-[70dvh] max-xl:overflow-y-auto max-xl:rounded-2xl max-xl:p-5'
                             : 'max-xl:hidden',
                     )}
                 >

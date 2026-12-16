@@ -30,7 +30,7 @@ export const PromotedCategoriesContent: FC<PromotedCategoriesContentProps> = ({ 
         <ul
             className={twMergeCustom(
                 'hide-scrollbar vl:overflow-visible overflow-x-auto overflow-y-hidden overscroll-x-contain',
-                'grid auto-cols-[150px] vl:grid-flow-row grid-flow-col vl:grid-cols-5 gap-3 vl:gap-5 lg:auto-cols-[200px]',
+                'vl:grid-flow-row vl:grid-cols-5 vl:gap-5 grid auto-cols-[150px] grid-flow-col gap-3 lg:auto-cols-[200px]',
                 hasFeaturedCategory ? 'vl:h-75 vl:grid-rows-2 xl:h-85' : 'vl:h-40 vl:grid-rows-1',
             )}
         >

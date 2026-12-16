@@ -25,8 +25,8 @@ export const ProductDetailPrice: FC<ProductDetailPriceProps> = ({ productPrice }
             <div className="flex flex-wrap items-center gap-x-2">
                 <div
                     className={twMergeCustom(
-                        'whitespace-nowrap font-bold font-secondary text-2xl text-price-default',
-                        isSpecialPrice && 'font-semibold text-md text-price-before line-through',
+                        'font-secondary text-price-default text-2xl font-bold whitespace-nowrap',
+                        isSpecialPrice && 'text-md text-price-before font-semibold line-through',
                     )}
                 >
                     {formatPrice(productPrice.basicPrice.priceWithVat)}
@@ -36,7 +36,7 @@ export const ProductDetailPrice: FC<ProductDetailPriceProps> = ({ productPrice }
                     <>
                         <Flag type="discount">-{productPrice.percentageDiscount}%</Flag>
 
-                        <div className="whitespace-nowrap font-bold font-secondary text-2xl text-price-discounted">
+                        <div className="font-secondary text-price-discounted text-2xl font-bold whitespace-nowrap">
                             {formatPrice(productPrice.priceWithVat)}
                         </div>
                     </>

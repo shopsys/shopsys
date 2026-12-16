@@ -31,14 +31,14 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
         return (
             <li
                 className={twMergeCustom(
-                    'group relative grid select-none gap-4 rounded-xl border border-background-more bg-background-more p-3 text-left transition',
+                    'group border-background-more bg-background-more relative grid gap-4 rounded-xl border p-3 text-left transition select-none',
                     'hover:border-border-less hover:bg-background',
                     'sm:p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center',
                     className,
                 )}
             >
                 <ExtendedNextLink
-                    className="grid min-w-0 grid-cols-[80px_minmax(0,1fr)] gap-3 rounded-xl text-text-default no-underline hover:text-text-default hover:no-underline sm:gap-4 xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,280px)] xl:items-center min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content]"
+                    className="text-text-default hover:text-text-default grid min-w-0 grid-cols-[80px_minmax(0,1fr)] gap-3 rounded-xl no-underline hover:no-underline min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content] sm:gap-4 xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,280px)] xl:items-center"
                     draggable={false}
                     href={product.slug}
                     type={product.isMainVariant ? 'productMainVariant' : 'product'}
@@ -59,7 +59,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                             visibleItemsConfig={visibleItemsConfig}
                         />
 
-                        <div className="wrap-break-word overflow-hidden font-secondary font-semibold text-sm group-hover:text-text-default group-hover:underline xl:max-w-70">
+                        <div className="font-secondary group-hover:text-text-default overflow-hidden text-sm font-semibold wrap-break-word group-hover:underline xl:max-w-70">
                             {product.fullName}
                         </div>
 
@@ -104,21 +104,21 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
     return (
         <li
             className={twMergeCustom(
-                'group relative flex select-none flex-col gap-2.5 rounded-xl border border-background-more bg-background-more px-2.5 py-5 text-left transition sm:px-5',
+                'group border-background-more bg-background-more relative flex flex-col gap-2.5 rounded-xl border px-2.5 py-5 text-left transition select-none sm:px-5',
                 size === 'small' && 'p-5',
                 'hover:border-border-less hover:bg-background',
                 className,
             )}
         >
             <ExtendedNextLink
-                className="flex select-none flex-col gap-2.5 text-text-default no-underline hover:text-text-default hover:no-underline"
+                className="text-text-default hover:text-text-default flex flex-col gap-2.5 no-underline select-none hover:no-underline"
                 draggable={false}
                 href={product.slug}
                 type={product.isMainVariant ? 'productMainVariant' : 'product'}
             >
                 <ProductListItemImage product={product} size={size} visibleItemsConfig={visibleItemsConfig} />
 
-                <div className="line-clamp-3 min-h-15 font-secondary font-semibold text-sm group-hover:text-text-default group-hover:underline">
+                <div className="font-secondary group-hover:text-text-default line-clamp-3 min-h-15 text-sm font-semibold group-hover:underline">
                     {product.fullName}
                 </div>
 
@@ -135,7 +135,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                         availability={product.availability}
                         availableStoresCount={product.availableStoresCount}
                         isPersonalPickupOnly={product.isPersonalPickupOnly}
-                        className="min-h-10 xs:min-h-15 sm:min-h-10"
+                        className="xs:min-h-15 min-h-10 sm:min-h-10"
                         isInquiryType={product.isInquiryType}
                     />
                 )}

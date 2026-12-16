@@ -79,7 +79,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                 role="button"
                 tabIndex={!cart?.items.length ? -1 : 0}
                 className={twMergeCustom(
-                    'group relative vl:flex outline-hidden group-has-[[aria-haspopup=menu][aria-expanded=true]]/header:z-aboveOverlay',
+                    'group vl:flex group-has-[[aria-haspopup=menu][aria-expanded=true]]/header:z-aboveOverlay relative outline-hidden',
                     className,
                 )}
                 onClick={() => !isDesktop && setIsActive(!isActive)}
@@ -96,8 +96,8 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                 {isCartFetchingOrUnavailable && (
                     <Loader
                         className={twJoin(
-                            'absolute inset-0 z-overlay flex h-full w-full items-center',
-                            'justify-center rounded-lg bg-background-more py-2 opacity-50',
+                            'z-overlay absolute inset-0 flex h-full w-full items-center',
+                            'bg-background-more justify-center rounded-lg py-2 opacity-50',
                         )}
                     />
                 )}
@@ -108,8 +108,8 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                     tabIndex={-1}
                     tid={TIDs.header_cart_link}
                     className={twJoin(
-                        'vl:flex hidden cursor-pointer items-center justify-center gap-x-3 rounded-lg border px-3 no-underline transition-all hover:no-underline group-hover:shadow-lg',
-                        'group-focus-visible:bg-orange-500 group-focus-visible:text-text-default',
+                        'vl:flex hidden cursor-pointer items-center justify-center gap-x-3 rounded-lg border px-3 no-underline transition-all group-hover:shadow-lg hover:no-underline',
+                        'group-focus-visible:text-text-default group-focus-visible:bg-orange-500',
                         isCompact ? 'h-10' : 'h-11',
                         cart?.items.length ? nonEmptyCartTwClassName : emptyCartTwClassName,
                         !isPriceVisible(cart?.totalItemsPrice.priceWithVat) && cart?.items.length
@@ -123,7 +123,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                     </span>
 
                     {isPriceVisibleOrEmtpyCart && (
-                        <span className={twJoin('vl:block hidden font-bold font-secondary text-sm')}>
+                        <span className={twJoin('vl:block font-secondary hidden text-sm font-bold')}>
                             {cart?.items.length
                                 ? formatPrice(cart.totalItemsPrice.priceWithVat, {
                                       explicitZero: true,
@@ -140,12 +140,12 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                     tabIndex={-1}
                     title={t('Cart')}
                     className={twJoin(
-                        'flex vl:hidden h-full w-full cursor-pointer items-center justify-center rounded-md border p-3 text-lg no-underline transition-colors hover:no-underline',
+                        'vl:hidden flex h-full w-full cursor-pointer items-center justify-center rounded-md border p-3 text-lg no-underline transition-colors hover:no-underline',
                         'border-button-primary-border-default bg-button-primary-bg-default text-button-primary-text-default',
                         isActiveDelayed &&
                             'hover:border-button-primary-border-hovered hover:bg-button-primary-bg-hovered hover:text-button-primary-text-hovered',
                         'active:border-button-primary-border-active active:bg-button-primary-bg-active active:text-button-primary-text-active',
-                        'group-focus-visible:bg-orange-500 group-focus-visible:text-text-default',
+                        'group-focus-visible:text-text-default group-focus-visible:bg-orange-500',
                     )}
                     type="button"
                     onClick={() => setIsActive(!isActive)}
@@ -155,7 +155,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                 </button>
 
                 <Drawer
-                    className="flex w-full min-w-0 max-w-137 flex-col overflow-hidden"
+                    className="flex w-full max-w-137 min-w-0 flex-col overflow-hidden"
                     isActive={isActive}
                     setIsActive={setIsActive}
                     title={t('Cart')}

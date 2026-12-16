@@ -11,7 +11,7 @@ export const ProductEmailDeliveryInfo: FC = ({ className }) => {
 
     return (
         <p
-            className={twMergeCustom('flex w-fit items-center gap-1 text-sm text-text-less', className)}
+            className={twMergeCustom('text-text-less flex w-fit items-center gap-1 text-sm', className)}
             data-tid={TIDs.product_detail_email_delivery_info}
         >
             <MailIcon className="size-6 shrink-0" />

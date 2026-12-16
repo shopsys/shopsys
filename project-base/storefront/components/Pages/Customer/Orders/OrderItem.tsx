@@ -65,7 +65,7 @@ export const OrderItem: FC<OrderItemProps> = ({ order, addOrderItemsToEmptyCart,
             </span>
 
             <div className="flex flex-1 flex-col gap-2.5">
-                <div className="flex vl:flex-row flex-col gap-x-8 gap-y-2">
+                <div className="vl:flex-row flex flex-col gap-x-8 gap-y-2">
                     <CustomerRecordColumnInfo tid={TIDs.order_list_item_number} title={t('Order number')}>
                         <ExtendedNextLink
                             aria-describedby={orderSummaryId}

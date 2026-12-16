@@ -27,13 +27,13 @@ export const FooterCopyright: FC = () => {
         <FooterContainer>
             <div className="flex flex-col items-center gap-5 lg:gap-2">
                 <div
-                    className="flex w-full items-center justify-center text-center text-footer-foreground text-sm"
+                    className="text-footer-foreground flex w-full items-center justify-center text-center text-sm"
                     data-tid={TIDs.footer_copyright}
                 >
                     {t('footerCopyright', { currentYear })}
                 </div>
 
-                <div className="flex items-center justify-center gap-1.5 text-footer-foreground text-sm">
+                <div className="text-footer-foreground flex items-center justify-center gap-1.5 text-sm">
                     {t('Customized E-shop by')}
 
                     <a
@@ -51,7 +51,7 @@ export const FooterCopyright: FC = () => {
                 {!getCouldNotFindUserConsentPolicyArticleUrl(settingsResponse) && (
                     <ExtendedNextLink
                         aria-label={t('Update your consent. Go to user consent update page', { ns: 'accessibility' })}
-                        className="text-footer-link text-sm leading-6 hover:text-footer-link-hovered"
+                        className="text-footer-link hover:text-footer-link-hovered text-sm leading-6"
                         href={userConsentUrl}
                         skeletonType="user-consent"
                         title={t('User consent page')}

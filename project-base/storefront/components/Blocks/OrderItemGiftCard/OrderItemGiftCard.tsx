@@ -50,7 +50,7 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
 }) => {
     const { t } = useTranslation();
     const quantityContent = (
-        <span className="whitespace-nowrap font-semibold text-sm">
+        <span className="text-sm font-semibold whitespace-nowrap">
             {quantity} {unit}
         </span>
     );
@@ -59,13 +59,13 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
         <li
             data-tid={tid}
             className={twMergeCustom(
-                'flex min-w-0 flex-col gap-3 rounded-xl bg-background-more p-4 font-secondary',
+                'bg-background-more font-secondary flex min-w-0 flex-col gap-3 rounded-xl p-4',
                 isNested && 'bg-transparent p-0',
                 className,
             )}
         >
-            <div className="flex items-center gap-2 font-secondary font-semibold text-sm text-text-less">
-                <GiftIcon aria-hidden="true" className="size-4 shrink-0 text-text-less" />
+            <div className="font-secondary text-text-less flex items-center gap-2 text-sm font-semibold">
+                <GiftIcon aria-hidden="true" className="text-text-less size-4 shrink-0" />
                 {t('Gift with purchase')}
             </div>
             <div
@@ -89,12 +89,12 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
                         <ExtendedNextLink
                             href={productUrl}
                             skeletonType="product"
-                            className="wrap-break-words font-semibold text-sm text-text-default no-underline hover:underline"
+                            className="wrap-break-words text-text-default text-sm font-semibold no-underline hover:underline"
                         >
                             {fullName}
                         </ExtendedNextLink>
                     ) : (
-                        <span className="wrap-break-words font-semibold text-sm">{fullName}</span>
+                        <span className="wrap-break-words text-sm font-semibold">{fullName}</span>
                     )}
                     {availability && (
                         <ProductAvailability
@@ -107,13 +107,13 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
                     )}
                     {catnum && (
                         <SelectableCode
-                            className="mt-1 block text-sm text-text-less"
+                            className="text-text-less mt-1 block text-sm"
                             label={t('Code')}
                             value={catnum}
                         />
                     )}
                     {relatedProductNames && relatedProductNames.length > 1 && (
-                        <p className="mt-1 text-text-less text-xs">
+                        <p className="text-text-less mt-1 text-xs">
                             {t('Gift for: {{ products }}', { products: relatedProductNames.join(', ') })}
                         </p>
                     )}

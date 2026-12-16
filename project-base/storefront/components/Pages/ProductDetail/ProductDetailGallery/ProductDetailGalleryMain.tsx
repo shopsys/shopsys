@@ -134,14 +134,14 @@ export const ProductDetailGalleryMain: FC<ProductDetailGalleryMainProps> = ({
                 {hasMultipleItems && (
                     <>
                         <MediaCarouselNavigationButton
-                            className="absolute top-1/2 left-2 z-above vl:flex hidden -translate-y-1/2"
+                            className="z-above vl:flex absolute top-1/2 left-2 hidden -translate-y-1/2"
                             direction="previous"
                             size="large"
                             title={t('Previous')}
                             onClick={selectPreviousItem}
                         />
                         <MediaCarouselNavigationButton
-                            className="absolute top-1/2 right-2 z-above vl:flex hidden -translate-y-1/2"
+                            className="z-above vl:flex absolute top-1/2 right-2 hidden -translate-y-1/2"
                             direction="next"
                             size="large"
                             title={t('Next')}
@@ -149,7 +149,7 @@ export const ProductDetailGalleryMain: FC<ProductDetailGalleryMainProps> = ({
                         />
 
                         <MediaCarouselPositionCounter
-                            className="absolute top-0 right-0 z-above"
+                            className="z-above absolute top-0 right-0"
                             isVisible={isPositionCounterVisible}
                             itemCount={galleryItems.length}
                             selectedIndex={selectedIndex}

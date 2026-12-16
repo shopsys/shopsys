@@ -126,7 +126,7 @@ export const SkeletonManager: FC<SkeletonManagerProps> = ({
                         key="skeleton"
                         animate={{ opacity: 1 }}
                         aria-hidden="true"
-                        className="pointer-events-none relative z-above bg-background-default"
+                        className="z-above bg-background-default pointer-events-none relative"
                         exit={{ opacity: 0 }}
                         inert
                         transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: 'easeOut' }}

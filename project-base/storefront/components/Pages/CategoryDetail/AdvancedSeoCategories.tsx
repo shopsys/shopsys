@@ -18,7 +18,7 @@ export const AdvancedSeoCategories: FC<AdvancedSeoCategoriesProps> = ({ readyCat
             {readyCategorySeoMixLinks.map((item) => (
                 <Tag
                     key={item.slug}
-                    className="wrap-break-word min-w-0 max-w-full shrink whitespace-normal bg-background-accent-less text-center text-text-default"
+                    className="bg-background-accent-less text-text-default max-w-full min-w-0 shrink text-center wrap-break-word whitespace-normal"
                     href={item.slug}
                     type="category"
                 >

@@ -59,14 +59,14 @@ export const BannerImage: FC<BannerImageProps> = ({ mobileSrc, desktopSrc, mobil
                     />
                 </Head>
             )}
-            <div className="relative col-start-1 row-start-1 min-h-62.5 vl:min-h-106.25 w-full overflow-hidden md:min-h-86.25">
+            <div className="vl:min-h-106.25 relative col-start-1 row-start-1 min-h-62.5 w-full overflow-hidden md:min-h-86.25">
                 <picture>
                     <source media="(min-width: 769px)" srcSet={`${desktopImageSrc}?width=1400`} />
                     <source media="(max-width: 768px)" srcSet={`${mobileImageSrc}?width=480`} />
                     <img
                         {...mobileImageProps}
                         alt={isDesktop === false ? mobileAlt : desktopAlt}
-                        className="h-full w-full object-cover vl:motion-safe:transition-transform vl:motion-safe:duration-300 vl:motion-safe:ease-out vl:motion-safe:group-hover:scale-105"
+                        className="vl:motion-safe:transition-transform vl:motion-safe:duration-300 vl:motion-safe:ease-out vl:motion-safe:group-hover:scale-105 h-full w-full object-cover"
                         decoding={isFirst ? 'auto' : 'async'}
                         fetchPriority={isFirst ? 'high' : undefined}
                         loading={isFirst ? 'eager' : 'lazy'}

@@ -15,7 +15,7 @@ export const FooterMenu: FC<FooterMenuProps> = ({ footerArticles }) => {
         <FooterContainer>
             <nav
                 aria-label={t('Footer navigation', { ns: 'accessibility' })}
-                className="flex vl:flex-row flex-col gap-7 lg:gap-6"
+                className="vl:flex-row flex flex-col gap-7 lg:gap-6"
             >
                 <div className="flex flex-1 flex-col gap-1.5 lg:flex-row lg:gap-6">
                     {footerArticles.map((item) => (

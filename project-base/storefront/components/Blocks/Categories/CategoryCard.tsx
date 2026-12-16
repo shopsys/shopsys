@@ -59,8 +59,8 @@ export const CategoryCard: FC<CategoryCardProps> = ({
     const imageWrapperClassName = twJoin(
         'relative flex shrink-0 items-center justify-center',
         isCatalogVariant && 'size-31.25 lg:size-33.75 xl:size-36.25',
-        variant === 'homepage' && !isLarge && 'size-22.5 vl:size-20 xl:size-27.5',
-        variant === 'homepage' && isLarge && 'size-22.5 vl:size-33.75 xl:size-42.5',
+        variant === 'homepage' && !isLarge && 'vl:size-20 size-22.5 xl:size-27.5',
+        variant === 'homepage' && isLarge && 'vl:size-33.75 size-22.5 xl:size-42.5',
     );
 
     const imageContent = itemImage ? (
@@ -84,7 +84,7 @@ export const CategoryCard: FC<CategoryCardProps> = ({
             <div className={twJoin(isLarge && 'vl:min-w-0')}>
                 <Heading className="h5 line-clamp-2">{category.name}</Heading>
                 {variant === 'homepage' && isLarge && (
-                    <p className="mt-2 vl:block hidden font-secondary font-semibold text-sm text-text-less">
+                    <p className="vl:block font-secondary text-text-less mt-2 hidden text-sm font-semibold">
                         {t('Our most popular category')}
                     </p>
                 )}
@@ -101,9 +101,9 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                 onClick={() => promotion && onGtmPromotionClickEventHandler(promotion, href)}
                 className={twMergeCustom(
                     'flex aspect-square size-full max-h-37.5 cursor-pointer flex-col items-center justify-center gap-0 rounded-xl px-5 py-2.5 text-center no-underline transition-[box-shadow,border-color,background-color,color] duration-300 ease-in-out',
-                    'border border-background-more bg-background-more text-text-default',
+                    'border-background-more bg-background-more text-text-default border',
                     'group-hover:border-border-less group-hover:bg-background-default group-hover:text-text-default group-hover:no-underline',
-                    'pointer-fine:group-hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)] motion-reduce:duration-0',
+                    'motion-reduce:duration-0 pointer-fine:group-hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)]',
                     'vl:aspect-auto vl:max-h-none vl:px-4 vl:py-2.5',
                     isLarge && 'vl:gap-4 vl:px-6 vl:py-5 xl:px-8',
                 )}
@@ -120,9 +120,9 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                 href={href}
                 type={linkType}
                 className={twMergeCustom(
-                    'flex h-full cursor-pointer flex-col items-center gap-4 rounded-xl border border-background-more bg-background-more p-5 text-center text-text-default no-underline transition-[box-shadow,border-color,background-color,color] duration-200 ease-out hover:no-underline',
+                    'border-background-more bg-background-more text-text-default flex h-full cursor-pointer flex-col items-center gap-4 rounded-xl border p-5 text-center no-underline transition-[box-shadow,border-color,background-color,color] duration-200 ease-out hover:no-underline',
                     'hover:border-border-less hover:bg-background-default hover:text-text-default',
-                    'pointer-fine:hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)] motion-reduce:duration-0',
+                    'motion-reduce:duration-0 pointer-fine:hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)]',
                 )}
             >
                 {primaryContent}
@@ -133,15 +133,15 @@ export const CategoryCard: FC<CategoryCardProps> = ({
     return (
         <article
             className={twMergeCustom(
-                'flex h-full flex-col rounded-xl border border-background-more bg-background-more p-5 text-text-default transition-[box-shadow,border-color,background-color,color] duration-200 ease-out',
+                'border-background-more bg-background-more text-text-default flex h-full flex-col rounded-xl border p-5 transition-[box-shadow,border-color,background-color,color] duration-200 ease-out',
                 'hover:border-border-less hover:bg-background-default',
-                'pointer-fine:hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)] motion-reduce:duration-0',
+                'motion-reduce:duration-0 pointer-fine:hover:shadow-[0_12px_24px_-18px_rgb(37_40_61/40%),0_4px_10px_-8px_rgb(37_40_61/24%)]',
                 'justify-start',
             )}
         >
             <ExtendedNextLink
                 aria-label={primaryAriaLabel}
-                className="flex cursor-pointer flex-col items-center gap-4 rounded-lg text-center text-text-default no-underline transition hover:no-underline"
+                className="text-text-default flex cursor-pointer flex-col items-center gap-4 rounded-lg text-center no-underline transition hover:no-underline"
                 href={href}
                 type={linkType}
             >
@@ -151,9 +151,9 @@ export const CategoryCard: FC<CategoryCardProps> = ({
             <ul className="mt-5 flex flex-wrap items-center gap-2 leading-none">
                 {visibleChildren.map((child, index) => (
                     <li key={child.slug}>
-                        {index > 0 && <ChevronEmptyDotIcon className="mr-2 size-1 text-icon-accent" />}
+                        {index > 0 && <ChevronEmptyDotIcon className="text-icon-accent mr-2 size-1" />}
                         <ExtendedNextLink
-                            className="rounded-sm font-secondary font-semibold text-text-default text-xs no-underline hover:text-text-default hover:underline"
+                            className="font-secondary text-text-default hover:text-text-default rounded-sm text-xs font-semibold no-underline hover:underline"
                             href={`${getStringWithoutTrailingSlash(child.slug)}/`}
                             type={getLinkType(child.__typename)}
                         >
@@ -163,9 +163,9 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                 ))}
                 {hasHiddenChildren && (
                     <li className="inline">
-                        <ChevronEmptyDotIcon className="mr-2 size-1 text-icon-accent" />
+                        <ChevronEmptyDotIcon className="text-icon-accent mr-2 size-1" />
                         <ExtendedNextLink
-                            className="inline-flex items-center gap-1 rounded-sm font-secondary font-semibold text-text-default text-xs no-underline hover:text-text-default hover:underline"
+                            className="font-secondary text-text-default hover:text-text-default inline-flex items-center gap-1 rounded-sm text-xs font-semibold no-underline hover:underline"
                             href={href}
                             type={linkType}
                         >

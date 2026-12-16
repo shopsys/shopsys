@@ -79,7 +79,7 @@ export const SortingBar: FC<SortingBarProps> = ({ sorting, totalCount, customSor
 
     return (
         <div
-            className="relative flex scroll-mt-fixed-header flex-col gap-2.5 vl:border-border-less vl:border-b sm:flex-row sm:items-center sm:justify-between"
+            className="scroll-mt-fixed-header vl:border-border-less vl:border-b relative flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
             id={PRODUCT_LIST_CONTROLS_ELEMENT_ID}
         >
             <MobileSortingActions
@@ -105,7 +105,7 @@ export const SortingBar: FC<SortingBarProps> = ({ sorting, totalCount, customSor
             <div
                 aria-label={t('Sort options', { ns: 'accessibility' })}
                 role="listbox"
-                className="vl:flex hidden vl:flex-row vl:gap-2.5 rounded-xl bg-background-default"
+                className="vl:flex vl:flex-row vl:gap-2.5 bg-background-default hidden rounded-xl"
             >
                 <SortingBarOptions
                     itemRole="option"

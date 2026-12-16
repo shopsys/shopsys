@@ -41,8 +41,8 @@ export const MyReviewItem: FC<MyReviewItemProps> = ({ productReview }) => {
             status={productReview.isVerifiedPurchase ? 'verifiedPurchase' : undefined}
         >
             {productReview.rejectedImagesCount > 0 && (
-                <div className="flex items-center gap-2 rounded-md border border-toast-border-warning bg-toast-bg-warning p-3">
-                    <InfoIcon className="size-5 shrink-0 text-icon-warning" />
+                <div className="border-toast-border-warning bg-toast-bg-warning flex items-center gap-2 rounded-md border p-3">
+                    <InfoIcon className="text-icon-warning size-5 shrink-0" />
                     <p className="m-0 text-sm">
                         {t('{{ count }} attached photos were rejected during moderation.', {
                             count: productReview.rejectedImagesCount,
@@ -51,11 +51,11 @@ export const MyReviewItem: FC<MyReviewItemProps> = ({ productReview }) => {
                 </div>
             )}
             {productReview.status === TypeProductReviewStatusEnum.Rejected && productReview.rejectionReason && (
-                <div className="flex flex-col gap-1 rounded-md border border-toast-border-error bg-toast-bg-error p-3">
-                    <p className="m-0 font-semibold text-sm text-toast-text-error">{t('Rejection reason')}</p>
-                    <p className="m-0 whitespace-pre-line text-sm">{productReview.rejectionReason}</p>
+                <div className="border-toast-border-error bg-toast-bg-error flex flex-col gap-1 rounded-md border p-3">
+                    <p className="text-toast-text-error m-0 text-sm font-semibold">{t('Rejection reason')}</p>
+                    <p className="m-0 text-sm whitespace-pre-line">{productReview.rejectionReason}</p>
 
-                    <p className="m-0 text-text-less text-xs">
+                    <p className="text-text-less m-0 text-xs">
                         {t('If you have any comments or questions about reviews, contact us at')}{' '}
                         <Link isExternal href={`mailto:${productReviewContactEmail}`} className="text-xs">
                             {productReviewContactEmail}

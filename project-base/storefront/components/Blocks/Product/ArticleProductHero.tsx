@@ -60,7 +60,7 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
     return (
         <article
             className={twMergeCustom(
-                'group relative grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[repeat(4,auto)_0_repeat(3,auto)] gap-x-5 vl:gap-x-8 rounded-2xl border border-transparent bg-background-more p-5 text-left transition hover:border-border-less hover:bg-background-default md:grid-cols-[240px_minmax(0,1fr)_auto] md:grid-rows-[repeat(3,auto)_0_repeat(3,auto)]',
+                'group vl:gap-x-8 bg-background-more hover:border-border-less hover:bg-background-default relative grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[repeat(4,auto)_0_repeat(3,auto)] gap-x-5 rounded-2xl border border-transparent p-5 text-left transition md:grid-cols-[240px_minmax(0,1fr)_auto] md:grid-rows-[repeat(3,auto)_0_repeat(3,auto)]',
                 product.__typename === 'MainVariant' && 'grid-rows-[repeat(8,auto)] md:grid-rows-[repeat(7,auto)]',
             )}
             data-product-catnum={product.catalogNumber}
@@ -68,7 +68,7 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
         >
             <ExtendedNextLink
                 preventRedirectOnTextSelection
-                className="group/product-link col-span-2 col-start-1 row-span-8 row-start-1 grid select-text grid-cols-subgrid grid-rows-subgrid text-text-default no-underline hover:no-underline focus-visible:outline-hidden md:col-span-3 md:col-start-1 md:row-span-7 md:row-start-1"
+                className="group/product-link text-text-default col-span-2 col-start-1 row-span-8 row-start-1 grid grid-cols-subgrid grid-rows-subgrid no-underline select-text hover:no-underline focus-visible:outline-hidden md:col-span-3 md:col-start-1 md:row-span-7 md:row-start-1"
                 data-focus-color="preserve"
                 draggable={false}
                 href={product.slug}
@@ -111,15 +111,15 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
                         />
                     </div>
 
-                    <h3 className="wrap-break-word col-span-2 col-start-1 row-start-2 mb-2 overflow-hidden font-secondary font-semibold text-lg leading-tight group-hover:text-text-default group-hover:underline sm:text-xl">
-                        <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500 group-focus-visible/product-link:text-text-default!">
+                    <h3 className="font-secondary group-hover:text-text-default col-span-2 col-start-1 row-start-2 mb-2 overflow-hidden text-lg leading-tight font-semibold wrap-break-word group-hover:underline sm:text-xl">
+                        <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                             {product.fullName}
                         </span>
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="col-span-2 col-start-1 row-start-4 mb-2 flex w-fit items-center gap-1.5 whitespace-nowrap rounded-md bg-background-default px-2.5 py-1.5 font-secondary text-xs group-hover:text-text-default">
-                            <VariantIcon className="size-3 text-text-accent" />
+                        <div className="bg-background-default font-secondary group-hover:text-text-default col-span-2 col-start-1 row-start-4 mb-2 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap">
+                            <VariantIcon className="text-text-accent size-3" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>
                     )}
@@ -146,11 +146,11 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
             </ExtendedNextLink>
 
             <ProductListReviewsSummaryLink
-                className="relative z-above col-span-2 col-start-1 row-start-4 mb-2 min-w-0 md:col-start-2 md:row-start-3"
+                className="z-above relative col-span-2 col-start-1 row-start-4 mb-2 min-w-0 md:col-start-2 md:row-start-3"
                 product={product}
             />
 
-            <div className="absolute top-3 right-3 z-above flex shrink-0 items-center self-start justify-self-end md:relative md:top-auto md:right-auto md:col-start-3 md:row-start-1 md:-mt-2 md:-mr-2">
+            <div className="z-above absolute top-3 right-3 flex shrink-0 items-center self-start justify-self-end md:relative md:top-auto md:right-auto md:col-start-3 md:row-start-1 md:-mt-2 md:-mr-2">
                 <ProductCompareButton
                     isProductInComparison={isProductOrItsVariantInComparison(product.uuid)}
                     isVariantSelection={isMainVariant && !isProductInComparison(product.uuid)}
@@ -169,7 +169,7 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
                 />
             </div>
 
-            <div className="relative z-above col-span-2 col-start-1 row-start-8 w-full max-w-60 md:col-start-2 md:row-start-7">
+            <div className="z-above relative col-span-2 col-start-1 row-start-8 w-full max-w-60 md:col-start-2 md:row-start-7">
                 {shouldShowProductActionSkeleton ? (
                     <ProductActionSkeleton className="w-full" isWithAddToCart isWithProductListButtons={false} />
                 ) : (

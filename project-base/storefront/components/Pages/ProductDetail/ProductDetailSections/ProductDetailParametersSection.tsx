@@ -42,20 +42,20 @@ type ParameterTableProps = {
 
 const ParameterTable = ({ parameters }: ParameterTableProps) => (
     <Table
-        className="overflow-hidden rounded-xl border border-border-less bg-background-more"
+        className="border-border-less bg-background-more overflow-hidden rounded-xl border"
         tableClassName="md:table-fixed"
     >
         {parameters.map((parameter) => (
             <Row
                 key={parameter.uuid}
-                className="block border-border-less border-b bg-transparent last:border-b-0 odd:bg-transparent md:table-row"
+                className="border-border-less block border-b bg-transparent last:border-b-0 odd:bg-transparent md:table-row"
             >
                 <Cell
                     isHead
-                    className="block p-4 text-left align-top md:table-cell md:w-[42%] md:border-border-less md:border-r md:px-6"
+                    className="md:border-border-less block p-4 text-left align-top md:table-cell md:w-[42%] md:border-r md:px-6"
                     scope="row"
                 >
-                    <span className="flex items-center gap-1 font-normal text-sm">
+                    <span className="flex items-center gap-1 text-sm font-normal">
                         {parameter.name}
                         <span className="flex h-lh items-center">
                             <ParameterExplanation explanation={parameter.explanation} name={parameter.name} />
@@ -63,7 +63,7 @@ const ParameterTable = ({ parameters }: ParameterTableProps) => (
                     </span>
                 </Cell>
 
-                <Cell className="block bg-background-default p-4 align-top text-sm md:table-cell md:px-6">
+                <Cell className="bg-background-default block p-4 align-top text-sm md:table-cell md:px-6">
                     <div className="inline-flex flex-wrap gap-1">{renderParameterValues(parameter)}</div>
                 </Cell>
             </Row>

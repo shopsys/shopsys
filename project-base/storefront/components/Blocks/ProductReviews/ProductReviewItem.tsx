@@ -52,7 +52,7 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
     return (
         <li
             className={twMergeCustom(
-                'flex flex-col gap-2 border-b border-b-border-less py-5 last:border-b-0',
+                'border-b-border-less flex flex-col gap-2 border-b py-5 last:border-b-0',
                 className,
             )}
             id={id}
@@ -62,13 +62,13 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                     <ExtendedNextLink
                         {...reviewSubjectLink}
                         preventRedirectOnTextSelection
-                        className="group/product-link contents text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden"
+                        className="group/product-link text-text-default hover:text-text-default contents no-underline hover:no-underline focus-visible:outline-hidden"
                         data-focus-color="preserve"
                     >
                         <div className="row-span-2">{leadingContent}</div>
 
-                        <span className="w-fit min-w-0 font-semibold group-hover/product-link:text-link-hovered group-hover/product-link:underline">
-                            <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500 group-focus-visible/product-link:text-text-default!">
+                        <span className="group-hover/product-link:text-link-hovered w-fit min-w-0 font-semibold group-hover/product-link:underline">
+                            <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                                 {reviewTitle}
                             </span>
                         </span>
@@ -79,7 +79,7 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                             {leadingContent ?? (
                                 <span
                                     aria-hidden="true"
-                                    className="mt-1 flex size-10 shrink-0 items-center justify-center rounded-full bg-background-most font-semibold"
+                                    className="bg-background-most mt-1 flex size-10 shrink-0 items-center justify-center rounded-full font-semibold"
                                 >
                                     {reviewerInitial ?? <UserIcon className="size-5" />}
                                 </span>
@@ -126,21 +126,21 @@ export const ProductReviewItem: FC<ProductReviewItemProps> = ({
                     />
 
                     {productReview.responseText && (
-                        <div className="flex flex-col gap-1 rounded-md bg-background-more p-4">
-                            <div className="flex flex-wrap items-center gap-2 font-semibold text-sm">
+                        <div className="bg-background-more flex flex-col gap-1 rounded-md p-4">
+                            <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                                 <div className="flex items-center gap-1">
                                     <WriteIcon aria-hidden className="size-4" focusable="false" />
                                     {t('Shop response')}
                                 </div>
 
                                 {productReview.responseCreatedAt && (
-                                    <span className="font-normal text-text-less text-xs">
+                                    <span className="text-text-less text-xs font-normal">
                                         {formatDate(productReview.responseCreatedAt)}
                                     </span>
                                 )}
                             </div>
 
-                            <p className="m-0 whitespace-pre-line text-sm">{productReview.responseText}</p>
+                            <p className="m-0 text-sm whitespace-pre-line">{productReview.responseText}</p>
                         </div>
                     )}
 

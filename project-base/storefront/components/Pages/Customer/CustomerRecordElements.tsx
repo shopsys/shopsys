@@ -14,7 +14,7 @@ type CustomerRecordCardProps = {
 export const CustomerRecordCard: FC<CustomerRecordCardProps> = ({ children, className }) => (
     <div
         className={twMergeCustom(
-            'flex vl:flex-row flex-col flex-wrap justify-between gap-4 rounded-xl bg-background-more p-5',
+            'vl:flex-row bg-background-more flex flex-col flex-wrap justify-between gap-4 rounded-xl p-5',
             className,
         )}
     >
@@ -35,9 +35,9 @@ export const CustomerRecordElementWithImage: FC<CustomerRecordElementWithImagePr
     imageAlt,
     tid,
 }) => (
-    <div className="flex items-center gap-4 font-secondary font-semibold">
+    <div className="font-secondary flex items-center gap-4 font-semibold">
         <div
-            className="flex h-12 w-20 shrink-0 items-center justify-center rounded-xl bg-background-default"
+            className="bg-background-default flex h-12 w-20 shrink-0 items-center justify-center rounded-xl"
             data-tid={tid}
         >
             <Image
@@ -68,7 +68,7 @@ export const CustomerRecordColumnInfo: FC<CustomerRecordColumnInfoProps> = ({
     valueClassName,
     tid,
 }) => (
-    <div className={twMergeCustom('flex min-w-25 flex-col gap-1 font-secondary font-semibold text-sm', className)}>
+    <div className={twMergeCustom('font-secondary flex min-w-25 flex-col gap-1 text-sm font-semibold', className)}>
         <span className="text-text-less">{title}</span>
         <span className={valueClassName} data-tid={tid}>
             {children}
@@ -92,10 +92,10 @@ export const CustomerRecordRowInfo: FC<CustomerRecordRowInfoProps> = ({
     tid,
 }) => (
     <div
-        className={twMergeCustom('flex vl:flex-row flex-col vl:items-center gap-1 vl:gap-3 text-sm', className)}
+        className={twMergeCustom('vl:flex-row vl:items-center vl:gap-3 flex flex-col gap-1 text-sm', className)}
         data-tid={tid}
     >
-        <span className={twMergeCustom('min-w-25 font-secondary font-semibold text-text-less', titleClassName)}>
+        <span className={twMergeCustom('font-secondary text-text-less min-w-25 font-semibold', titleClassName)}>
             {title}
         </span>
         {children}
@@ -134,7 +134,7 @@ export const CustomerRecordProductImage: FC<CustomerRecordProductImageProps> = (
     const productImage = (
         <div
             className={twJoin(
-                'relative size-16 shrink-0 rounded-xl border border-transparent bg-base-white p-2 transition-all',
+                'bg-base-white relative size-16 shrink-0 rounded-xl border border-transparent p-2 transition-all',
                 isVisible && 'hover:border-border-less',
             )}
             data-tid={tid}
@@ -148,7 +148,7 @@ export const CustomerRecordProductImage: FC<CustomerRecordProductImageProps> = (
             )}
 
             {quantity > 1 && (
-                <CountBadge className="absolute -top-2 -right-2 bg-icon-accent-brand-less text-text-inverted">
+                <CountBadge className="bg-icon-accent-brand-less text-text-inverted absolute -top-2 -right-2">
                     {quantity}
                 </CountBadge>
             )}

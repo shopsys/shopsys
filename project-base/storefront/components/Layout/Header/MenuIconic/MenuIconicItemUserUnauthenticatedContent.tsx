@@ -36,7 +36,7 @@ const RegistrationBenefits: FC<RegistrationBenefitsProps> = ({ idPrefix, registr
     return (
         <section
             aria-labelledby={titleId}
-            className="relative isolate vl:order-1 vl:flex hidden min-w-0 flex-col justify-center overflow-hidden bg-background-accent-less px-6 vl:px-10 py-10 vl:py-12 text-text-default"
+            className="vl:order-1 vl:flex bg-background-accent-less vl:px-10 vl:py-12 text-text-default relative isolate hidden min-w-0 flex-col justify-center overflow-hidden px-6 py-10"
         >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 overflow-hidden">
                 <Image
@@ -46,14 +46,14 @@ const RegistrationBenefits: FC<RegistrationBenefitsProps> = ({ idPrefix, registr
                 />
             </div>
 
-            <h3 className="font-semibold text-2xl leading-8 tracking-tight" id={titleId}>
+            <h3 className="text-2xl leading-8 font-semibold tracking-tight" id={titleId}>
                 {t('Why create an account?')}
             </h3>
 
             <ul className="mt-7 mb-9 flex flex-col gap-5" id={listId}>
                 {registrationBenefits.map(({ Icon, text }) => (
-                    <li key={text} className="flex items-center gap-3 text-md text-text-default leading-6">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-background-default/80 text-icon-accent">
+                    <li key={text} className="text-md text-text-default flex items-center gap-3 leading-6">
+                        <span className="bg-background-default/80 text-icon-accent flex size-9 shrink-0 items-center justify-center rounded-lg">
                             <Icon aria-hidden="true" className="size-5" focusable="false" />
                         </span>
                         <span>{text}</span>
@@ -88,9 +88,9 @@ export const MenuIconicItemUserUnauthenticatedContent: FC<MenuIconicItemUserUnau
     const setLoginFormEmail = useSessionStore((store) => store.setLoginFormEmail);
 
     return (
-        <div className="grid w-full vl:grid-cols-2 text-left">
-            <div className="vl:order-2 w-full min-w-0 px-6 vl:px-10 vl:py-12 pt-14 pb-8">
-                <h3 className="mb-6 vl:mb-7 text-balance font-semibold text-2xl leading-8 tracking-tight">
+        <div className="vl:grid-cols-2 grid w-full text-left">
+            <div className="vl:order-2 vl:px-10 vl:py-12 w-full min-w-0 px-6 pt-14 pb-8">
+                <h3 className="vl:mb-7 mb-6 text-2xl leading-8 font-semibold tracking-tight text-balance">
                     {t('Login')}
                 </h3>
 
@@ -103,7 +103,7 @@ export const MenuIconicItemUserUnauthenticatedContent: FC<MenuIconicItemUserUnau
                 />
             </div>
 
-            <p className="vl:hidden bg-background-accent-less px-6 py-6 text-center text-sm text-text-less">
+            <p className="vl:hidden bg-background-accent-less text-text-less px-6 py-6 text-center text-sm">
                 {t("Don't have an account?")}{' '}
                 <ExtendedNextLink
                     className="inline-block font-semibold"

@@ -62,7 +62,7 @@ export const NavigationMoreItem: FC<NavigationMoreItemProps> = ({
                 aria-controls={menuId}
                 aria-expanded={isOpened}
                 className={twMergeCustom(
-                    'relative m-0 flex cursor-pointer items-center whitespace-nowrap rounded-sm border-0 bg-transparent p-5 font-secondary font-semibold text-sm vl:text-base group-first-of-type:pl-0 group-last-of-type:pr-0',
+                    'font-secondary vl:text-base relative m-0 flex cursor-pointer items-center rounded-sm border-0 bg-transparent p-5 text-sm font-semibold whitespace-nowrap group-first-of-type:pl-0 group-last-of-type:pr-0',
                     'text-header-foreground',
                     'hover:text-header-hovered group-hover:text-header-hovered',
                     'active:text-header-hovered',
@@ -80,7 +80,7 @@ export const NavigationMoreItem: FC<NavigationMoreItemProps> = ({
                 >
                     <ArrowIcon
                         className={twJoin(
-                            'size-5 text-header-foreground transition',
+                            'text-header-foreground size-5 transition',
                             isOpened && 'group-hover:text-header-hovered',
                         )}
                     />

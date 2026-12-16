@@ -224,8 +224,8 @@ export const FilterPanel: FC<FilterPanelProps> = ({
         <div
             className={
                 isDesktop
-                    ? 'flex shrink-0 items-center justify-between gap-4 border-border-less border-t pt-5'
-                    : 'flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-2 bg-background-more px-5 py-4'
+                    ? 'border-border-less flex shrink-0 items-center justify-between gap-4 border-t pt-5'
+                    : 'bg-background-more flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-4'
             }
         >
             {(currentFilter !== null || !!originalCategorySlug) && (
@@ -249,13 +249,13 @@ export const FilterPanel: FC<FilterPanelProps> = ({
         return (
             <section
                 aria-label={t('Product filters', { ns: 'accessibility' })}
-                className="relative z-aboveOverlay flex h-full flex-col bg-background-default pb-1"
+                className="z-aboveOverlay bg-background-default relative flex h-full flex-col pb-1"
                 data-tid={TIDs.filter_panel}
                 id="filter-panel"
             >
-                <div className="grid grid-cols-[2.25rem_1fr_2.25rem] items-center border-border-less border-b bg-background-more p-5">
+                <div className="border-border-less bg-background-more grid grid-cols-[2.25rem_1fr_2.25rem] items-center border-b p-5">
                     <span aria-hidden="true" />
-                    <h2 className="min-w-0 truncate text-center font-secondary font-semibold">{t('Filters')}</h2>
+                    <h2 className="font-secondary min-w-0 truncate text-center font-semibold">{t('Filters')}</h2>
                     <DrawerCloseButton
                         aria-label={t('Close filter panel', { ns: 'accessibility' })}
                         title={t('Close filter panel')}
@@ -264,7 +264,7 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                 </div>
                 <div className="h-full overflow-y-scroll px-5">
                     {shouldDisplayInStockFilter && <FilterGroupInStock inStockCount={filterOptions.inStock} />}
-                    <div className="divide-y divide-border-less">
+                    <div className="divide-border-less divide-y">
                         {filterGroups
                             .filter((group) => group.id !== 'availability')
                             .map((group) => (
@@ -289,12 +289,12 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                     href="#product-list"
                     title={t('Skip filters', { ns: 'accessibility' })}
                 />
-                <h2 className="h5 rounded-t-md border-border-less border-b bg-background-more px-4 py-3">
+                <h2 className="h5 border-border-less bg-background-more rounded-t-md border-b px-4 py-3">
                     {t('Filters')}
                 </h2>
                 <div>
                     {primaryGroups.find((group) => group.id === 'availability')?.content}
-                    <div className="divide-y divide-border-less">
+                    <div className="divide-border-less divide-y">
                         {primaryGroups
                             .filter((group) => group.id !== 'availability')
                             .map((group) => (

@@ -297,7 +297,7 @@ export const Spinbox = forwardRef<HTMLInputElement, SpinboxProps>(
             <div
                 aria-busy={hasPendingLook}
                 className={twMergeCustom(
-                    'inline-flex h-fit w-full shrink-0 items-center justify-between overflow-hidden rounded-counter bg-background-default outline outline-gray-400 -outline-offset-1',
+                    'rounded-counter bg-background-default inline-flex h-fit w-full shrink-0 items-center justify-between overflow-hidden outline -outline-offset-1 outline-gray-400',
                     className,
                 )}
             >
@@ -346,7 +346,7 @@ export const Spinbox = forwardRef<HTMLInputElement, SpinboxProps>(
                     tid={TIDs.spinbox_input}
                     type="number"
                     className={twJoin(
-                        'w-13 text-center font-secondary font-semibold text-input-text-default text-lg outline-hidden',
+                        'font-secondary text-input-text-default w-13 text-center text-lg font-semibold outline-hidden',
                     )}
                     onBlur={handleBlur}
                     onInput={handleInput}
@@ -426,7 +426,7 @@ const SpinboxButton: FC<SpinboxButtonProps> = ({
             data-tid={tid}
             tabIndex={disabled ? -1 : 0}
             className={twMergeCustom([
-                'relative flex cursor-pointer items-center justify-center rounded-input border-none',
+                'rounded-input relative flex cursor-pointer items-center justify-center border-none',
                 size === 'small' && 'size-9',
                 size === 'medium' && 'size-9',
                 size === 'large' && 'size-9 sm:size-10',

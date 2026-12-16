@@ -155,10 +155,10 @@ export const LoginForm: FC<LoginFormProps> = ({
                         {settingsData?.settings?.socialNetworkLoginConfig !== undefined &&
                             settingsData.settings.socialNetworkLoginConfig.length > 0 && (
                                 <>
-                                    <div className="flex items-center gap-3 text-sm text-text-less">
-                                        <div className="h-px flex-1 bg-background-accent-less" />
+                                    <div className="text-text-less flex items-center gap-3 text-sm">
+                                        <div className="bg-background-accent-less h-px flex-1" />
                                         <span>{isSingleColumn ? t('or continue with') : t('or')}</span>
-                                        <div className="h-px flex-1 bg-background-accent-less" />
+                                        <div className="bg-background-accent-less h-px flex-1" />
                                     </div>
 
                                     <SocialNetworkLogin

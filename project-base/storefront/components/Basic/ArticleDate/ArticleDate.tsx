@@ -27,7 +27,7 @@ export const ArticleDate: FC<ArticleDate> = ({ date, tid, className }) => {
 
     return (
         <time
-            className={twJoin('font-secondary font-semibold text-sm text-text-less', className)}
+            className={twJoin('font-secondary text-text-less text-sm font-semibold', className)}
             data-tid={tid}
             dateTime={isoDateTime}
         >

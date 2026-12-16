@@ -31,7 +31,7 @@ export const AddressList: FC<AddressListProps> = ({
     return (
         <div className="flex flex-col gap-5">
             {deliveryAddresses.length > 0 && (
-                <div className="grid w-full vl:grid-cols-2 gap-4" data-tid={TIDs.blocks_addresslist}>
+                <div className="vl:grid-cols-2 grid w-full gap-4" data-tid={TIDs.blocks_addresslist}>
                     {deliveryAddresses.map((address) => (
                         <AddressCard
                             key={address.uuid}

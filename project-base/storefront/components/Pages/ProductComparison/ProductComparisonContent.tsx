@@ -106,7 +106,7 @@ export const ProductComparisonContent: FC<ProductComparisonContentProps> = ({
                                         }
                                         width={40}
                                     />
-                                    <span className="wrap-break-word min-w-0 font-semibold leading-relaxed">
+                                    <span className="min-w-0 leading-relaxed font-semibold wrap-break-word">
                                         {option.label}
                                     </span>
                                 </div>
@@ -131,7 +131,7 @@ export const ProductComparisonContent: FC<ProductComparisonContentProps> = ({
                 <m.section
                     layoutScroll
                     aria-label={t('Compared products and parameters')}
-                    className="relative overflow-x-auto overscroll-x-contain rounded-lg border border-border-less"
+                    className="border-border-less relative overflow-x-auto overscroll-x-contain rounded-lg border"
                     ref={table.scrollRef}
                     onScroll={table.calcMaxMarginLeft}
                 >
@@ -164,7 +164,7 @@ export const ProductComparisonContent: FC<ProductComparisonContentProps> = ({
                             <tbody className="block md:table-row-group">
                                 <tr className="block md:table-row">
                                     <td
-                                        className="block border-border-less border-t bg-table-bg-default p-0 md:table-cell"
+                                        className="border-border-less bg-table-bg-default block border-t p-0 md:table-cell"
                                         colSpan={visibleProducts.length + 1}
                                     >
                                         <div

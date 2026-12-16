@@ -40,7 +40,7 @@ export const OrderItemProducts = ({ items, orderLink }: OrderItemProductsProps) 
 
                 {items.length > 4 && (
                     <ExtendedNextLink
-                        className="flex size-16 items-center justify-center rounded-xl border border-transparent bg-base-white p-2 no-underline transition-all hover:border-border-less"
+                        className="bg-base-white hover:border-border-less flex size-16 items-center justify-center rounded-xl border border-transparent p-2 no-underline transition-all"
                         href={orderLink}
                         type="orderDetail"
                     >

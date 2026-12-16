@@ -15,13 +15,13 @@ const ClusterMarker: FC<{ count: number; onClick: () => void }> = ({ count, onCl
         <Tooltip label={label}>
             <button
                 aria-label={label}
-                className="absolute size-11 -translate-x-1/2 -translate-y-full text-background-brand"
+                className="text-background-brand absolute size-11 -translate-x-1/2 -translate-y-full"
                 type="button"
                 onClick={onClick}
             >
                 <GoogleMapMarkerIcon className="size-11" />
 
-                <CountBadge className="absolute -top-1 right-0.5 bg-icon-accent text-text-inverted">{count}</CountBadge>
+                <CountBadge className="bg-icon-accent text-text-inverted absolute -top-1 right-0.5">{count}</CountBadge>
             </button>
         </Tooltip>
     );
@@ -46,7 +46,7 @@ const SingleMarker: FC<{ onClick: () => void; isActive: boolean; isDetail?: bool
                 <GoogleMapMarkerIcon
                     isSingle
                     className={twJoin(
-                        'size-11 text-background-brand',
+                        'text-background-brand size-11',
                         isActive && 'origin-bottom scale-125',
                         isDetail ? 'cursor-default' : 'cursor-pointer',
                     )}
@@ -64,7 +64,7 @@ type SearchMarkerProps = {
 
 export const GoogleMapSearchMarker: FC<SearchMarkerProps> = ({ title }) => (
     <div className="absolute -translate-x-1/2 -translate-y-full" title={title}>
-        <GoogleMapSearchMarkerIcon className="size-11 text-price-discounted" />
+        <GoogleMapSearchMarkerIcon className="text-price-discounted size-11" />
     </div>
 );
 

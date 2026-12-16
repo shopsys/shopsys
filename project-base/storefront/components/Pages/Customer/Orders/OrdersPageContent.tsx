@@ -50,7 +50,7 @@ export const OrdersPageContent: FC<OrdersPageContentProps> = ({ paginationScroll
         ordersData?.orders?.totalCount ?? getOrderCountByStatus(orderStatusCounts, activeStatusCode);
 
     return (
-        <div className="flex scroll-mt-fixed-header flex-col gap-5" ref={paginationScrollTargetRef}>
+        <div className="scroll-mt-fixed-header flex flex-col gap-5" ref={paginationScrollTargetRef}>
             <OrdersFilter orderStatusCounts={orderStatusCounts} />
 
             <OrdersContent

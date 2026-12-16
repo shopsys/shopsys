@@ -16,7 +16,7 @@ export const DeliveryOptionsLink: FC<DeliveryOptionsLinkProps> = ({ products, pr
     return (
         <button
             aria-haspopup="dialog"
-            className="group flex w-fit cursor-pointer items-center gap-1 rounded-md text-sm text-text-less hover:text-link-default"
+            className="group text-text-less hover:text-link-default flex w-fit cursor-pointer items-center gap-1 rounded-md text-sm"
             data-tid={TIDs.product_detail_delivery_options_link}
             type="button"
             onClick={() => openDeliveryOptionsPopup(products, preselectedProductUuid)}

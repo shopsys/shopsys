@@ -41,7 +41,7 @@ export const OrderItemProductCard: FC<OrderItemProductCardProps> = ({
     areAdditionalServicePricesHighlighted,
 }) => {
     return (
-        <li className="flex flex-col gap-1 rounded-xl bg-background-more p-4 font-secondary">
+        <li className="bg-background-more font-secondary flex flex-col gap-1 rounded-xl p-4">
             <div className="flex items-center gap-2.5">
                 <div
                     className="flex size-20 shrink-0 items-center justify-center"
@@ -58,11 +58,11 @@ export const OrderItemProductCard: FC<OrderItemProductCardProps> = ({
 
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-2.5">
                     <div className="flex flex-col gap-0.5">
-                        <span className="wrap-break-words max-w-44 font-semibold text-sm">{fullName}</span>
+                        <span className="wrap-break-words max-w-44 text-sm font-semibold">{fullName}</span>
                         {product !== undefined &&
                             (isCartItemPartiallyAvailable(product, quantity) ? (
                                 <CartItemPartialAvailability
-                                    className="font-semibold text-xs"
+                                    className="text-xs font-semibold"
                                     expectedRestockingDate={product.expectedRestockingDate}
                                     stockQuantity={product.stockQuantity ?? 0}
                                     unitName={unit ?? ''}
@@ -77,7 +77,7 @@ export const OrderItemProductCard: FC<OrderItemProductCardProps> = ({
                             ))}
                     </div>
 
-                    <span className="whitespace-nowrap font-semibold text-sm">
+                    <span className="text-sm font-semibold whitespace-nowrap">
                         {quantity} {unit}
                     </span>
                 </div>
@@ -85,11 +85,11 @@ export const OrderItemProductCard: FC<OrderItemProductCardProps> = ({
 
             <OrderItemProductPrice freeQuantity={freeQuantity} productPrice={price} quantity={quantity} unit={unit} />
 
-            {gifts && <ul className="mt-3 border-border-less border-t pt-3">{gifts}</ul>}
+            {gifts && <ul className="border-border-less mt-3 border-t pt-3">{gifts}</ul>}
 
             {additionalServices && (
                 <AdditionalServiceSummaryList
-                    className={gifts ? 'mt-5' : 'mt-2.5 border-border-less border-t pt-2.5'}
+                    className={gifts ? 'mt-5' : 'border-border-less mt-2.5 border-t pt-2.5'}
                     isPriceHighlighted={areAdditionalServicePricesHighlighted}
                     services={additionalServices}
                     showHeading

@@ -64,7 +64,7 @@ export const CategoryDetailContent: FC<CategoryDetailContentProps> = ({ category
                 />
 
                 <div
-                    className="flex flex-1 scroll-mt-fixed-header flex-col gap-5 focus-visible:outline-hidden"
+                    className="scroll-mt-fixed-header flex flex-1 flex-col gap-5 focus-visible:outline-hidden"
                     data-tid={TIDs.product_list}
                     id="product-list"
                     tabIndex={-1}
@@ -72,7 +72,7 @@ export const CategoryDetailContent: FC<CategoryDetailContentProps> = ({ category
                     {!!category.bestsellers.length && <CategoryBestsellers products={category.bestsellers} />}
 
                     <div
-                        className="flex scroll-mt-fixed-header vl:flex-col flex-col-reverse"
+                        className="scroll-mt-fixed-header vl:flex-col flex flex-col-reverse"
                         ref={paginationScrollTargetRef}
                     >
                         <DeferredFilterSelectedParameters filterOptions={category.products.productFilterOptions} />

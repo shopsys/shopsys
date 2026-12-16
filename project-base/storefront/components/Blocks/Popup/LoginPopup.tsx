@@ -12,8 +12,8 @@ export const LoginPopup: FC<LoginFormProps> = ({
 
     return (
         <LoginPopupLayout title={title}>
-            <div className="px-6 vl:px-10 vl:py-12 pt-14 pb-8">
-                <h3 className="mb-7 text-balance font-semibold text-2xl leading-8 tracking-tight">{title}</h3>
+            <div className="vl:px-10 vl:py-12 px-6 pt-14 pb-8">
+                <h3 className="mb-7 text-2xl leading-8 font-semibold tracking-tight text-balance">{title}</h3>
                 <LoginForm
                     defaultEmail={defaultEmail}
                     formName={formName}

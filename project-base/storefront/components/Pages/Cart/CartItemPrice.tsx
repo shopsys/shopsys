@@ -23,12 +23,12 @@ export const CartItemPrice: FC<CartItemPriceProps> = ({ productPrice, quantity, 
     }
 
     return (
-        <div className={twMergeCustom('flex vl:w-32 items-center justify-end', className)}>
-            <div className="flex flex-col gap-0.5 whitespace-nowrap text-right font-bold font-secondary">
+        <div className={twMergeCustom('vl:w-32 flex items-center justify-end', className)}>
+            <div className="font-secondary flex flex-col gap-0.5 text-right font-bold whitespace-nowrap">
                 <div
                     className={twMergeCustom(
                         'text-price-default',
-                        isLowerPriceApplied && 'font-semibold text-price-before text-sm line-through',
+                        isLowerPriceApplied && 'text-price-before text-sm font-semibold line-through',
                     )}
                 >
                     {formatPrice(mapPriceForCalculations(productPrice.basicPrice.priceWithVat) * quantity)}

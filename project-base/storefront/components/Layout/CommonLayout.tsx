@@ -143,7 +143,7 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                 seo={seo}
             />
 
-            <div className="flex h-full min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] vl:pb-0">
+            <div className="vl:pb-0 flex h-full min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))]">
                 <AccessibilityNavigation />
 
                 <NotificationBars />
@@ -175,7 +175,7 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                 </header>
 
                 <main
-                    className="mt-4 mb-10 flex scroll-mt-fixed-header flex-col focus-visible:outline-hidden"
+                    className="scroll-mt-fixed-header mt-4 mb-10 flex flex-col focus-visible:outline-hidden"
                     id="main-content"
                     tabIndex={-1}
                     aria-label={
@@ -206,7 +206,7 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                     data-footer-theme={FOOTER_THEME}
                     data-tid={TIDs.site_footer}
                     aria-label={t('Site information and navigation', { ns: 'accessibility' })}
-                    className="mt-auto h-fit bg-footer-background text-footer-foreground"
+                    className="bg-footer-background text-footer-foreground mt-auto h-fit"
                 >
                     <DeferredNewsletterForm />
 

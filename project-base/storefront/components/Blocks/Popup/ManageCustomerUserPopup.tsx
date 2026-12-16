@@ -203,7 +203,7 @@ export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({
                                 aria-label={t('Select role group', { ns: 'accessibility' })}
                                 data-tid={`${formMeta.formName}-${formMeta.fields.roleGroup.name}`}
                                 className={twJoin(
-                                    'flex flex-col gap-2 vl:gap-4',
+                                    'vl:gap-4 flex flex-col gap-2',
                                     isRoleGroupDisabled ? 'pointer-events-none opacity-50' : undefined,
                                 )}
                             >

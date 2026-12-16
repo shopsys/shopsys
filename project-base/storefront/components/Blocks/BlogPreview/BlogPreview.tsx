@@ -27,14 +27,14 @@ export const BlogPreview: FC<BlogPreviewProps> = ({ blogArticles, blogName, blog
     const isDesktop = useMediaMin('xl');
 
     return (
-        <Webline className="relative z-above">
+        <Webline className="z-above relative">
             <div className="mb-5 flex items-center justify-between">
                 <h2 className="h3 text-text-inverted">{blogName || t('Magazine')}</h2>
 
                 {!!blogUrl && (
                     <ExtendedNextLink
                         aria-label={t('Go to all articles page', { ns: 'accessibility' })}
-                        className="group flex items-center gap-2 font-secondary font-semibold text-sm text-text-inverted tracking-wide no-underline hover:text-text-inverted"
+                        className="group font-secondary text-text-inverted hover:text-text-inverted flex items-center gap-2 text-sm font-semibold tracking-wide no-underline"
                         href={blogUrl}
                         type="blogCategory"
                     >

@@ -70,7 +70,7 @@ const DeliveryOptionsVariantContent: FC<{ product: DeliveryOptionsProduct; tid?:
             </span>
 
             {isPriceVisible(product.price.priceWithVat) && (
-                <span className="ml-auto shrink-0 pr-2 font-secondary font-semibold text-sm">
+                <span className="font-secondary ml-auto shrink-0 pr-2 text-sm font-semibold">
                     {formatPrice(product.price.priceWithVat)}
                 </span>
             )}

@@ -147,7 +147,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                 <SearchInput
                     aria-haspopup="listbox"
                     ariaLabelForSearchButton={t('Go to search page', { ns: 'accessibility' })}
-                    className={twMergeCustom('w-full border-header-search', inputClassName)}
+                    className={twMergeCustom('border-header-search w-full', inputClassName)}
                     inputId={inputId}
                     inputRef={searchInputRef}
                     label={t('Write what you are looking for...')}

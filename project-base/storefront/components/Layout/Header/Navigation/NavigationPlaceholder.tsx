@@ -20,7 +20,7 @@ export const NavigationPlaceholder: FC<NavigationPlaceholderProps> = ({ navigati
             id="main-navigation"
             tabIndex={-1}
         >
-            <ul className="mask-[linear-gradient(to_right,black_calc(100%-32px),transparent_100%)] relative vl:flex hidden w-full overflow-hidden">
+            <ul className="vl:flex relative hidden w-full overflow-hidden mask-[linear-gradient(to_right,black_calc(100%-32px),transparent_100%)]">
                 {navigation?.length
                     ? navigation.map((navigationItem, index) => {
                           const link = navigationItem.link;
@@ -62,7 +62,7 @@ export const NavigationPlaceholder: FC<NavigationPlaceholderProps> = ({ navigati
                       })
                     : [...Array(SKELETON_COUNT)].map((_, index) => (
                           <li key={index} className="relative m-0 flex items-center p-5 first:pl-0">
-                              <Skeleton className="h-6 w-28 bg-skeleton-default" />
+                              <Skeleton className="bg-skeleton-default h-6 w-28" />
                           </li>
                       ))}
             </ul>

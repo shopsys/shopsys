@@ -70,12 +70,12 @@ export const ModalGallery: FC<ModalGalleryProps> = ({
             <div
                 aria-labelledby={galleryTitleId}
                 aria-modal="true"
-                className="fixed inset-0 z-maximum grid h-screen select-none grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-background-default p-2 outline-hidden supports-[height:100dvh]:h-dvh sm:p-4"
+                className="z-maximum bg-background-default fixed inset-0 grid h-screen grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-2 outline-hidden select-none supports-[height:100dvh]:h-dvh sm:p-4"
                 ref={modalRef}
                 role="dialog"
             >
                 <header className="z-above flex h-12 min-w-0 items-center justify-between gap-3">
-                    <h2 className="min-w-0 truncate text-sm text-text-less sm:text-base" id={galleryTitleId}>
+                    <h2 className="text-text-less min-w-0 truncate text-sm sm:text-base" id={galleryTitleId}>
                         {galleryTitle}
                     </h2>
                     <ModalGalleryCloseButton ref={closeButtonRef} onClose={onCloseModal} />

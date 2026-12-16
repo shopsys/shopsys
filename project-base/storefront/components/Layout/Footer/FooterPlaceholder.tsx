@@ -21,11 +21,11 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
         <>
             {!simpleFooter && !!footerArticles?.length && (
                 <FooterContainer>
-                    <nav className="flex vl:flex-row flex-col gap-7 lg:gap-6">
+                    <nav className="vl:flex-row flex flex-col gap-7 lg:gap-6">
                         <div className="flex flex-1 flex-col gap-1.5 lg:flex-row lg:gap-6">
                             {footerArticles.map((item) => (
                                 <div key={item.title} className="hidden lg:flex lg:flex-1 lg:flex-col lg:gap-6">
-                                    <h3 className="font-secondary font-semibold text-xs uppercase tracking-wider">
+                                    <h3 className="font-secondary text-xs font-semibold tracking-wider uppercase">
                                         {item.title}
                                     </h3>
 
@@ -33,7 +33,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                                         {item.items.map((article) => (
                                             <li key={article.uuid}>
                                                 <ExtendedNextLink
-                                                    className="block font-secondary font-semibold text-footer-foreground text-sm tracking-wider no-underline hover:text-footer-foreground hover:underline"
+                                                    className="font-secondary text-footer-foreground hover:text-footer-foreground block text-sm font-semibold tracking-wider no-underline hover:underline"
                                                     rel={article.external ? 'nofollow noreferrer noopener' : undefined}
                                                     target={article.external ? '_blank' : undefined}
                                                     href={
@@ -53,7 +53,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
 
                         {/* Contacts skeleton with data for crawlers */}
                         <div className="flex flex-col gap-4">
-                            <div className="relative flex gap-4 rounded-lg bg-footer-surface p-4">
+                            <div className="bg-footer-surface relative flex gap-4 rounded-lg p-4">
                                 <a
                                     aria-label={t('Call us at {{ phone }}. {{ openingHours }}', {
                                         ns: 'accessibility',
@@ -72,7 +72,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                                 </div>
                             </div>
 
-                            <div className="relative flex gap-4 rounded-lg bg-footer-surface p-4">
+                            <div className="bg-footer-surface relative flex gap-4 rounded-lg p-4">
                                 <a
                                     aria-label={t('Write to us at {{ email }}. {{ emailSubtitle }}', {
                                         ns: 'accessibility',
@@ -121,13 +121,13 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
             <FooterContainer>
                 <div className="flex flex-col items-center gap-5 lg:gap-2">
                     <div
-                        className="flex w-full items-center justify-center text-center text-footer-foreground text-sm"
+                        className="text-footer-foreground flex w-full items-center justify-center text-center text-sm"
                         data-tid={TIDs.footer_copyright}
                     >
                         {t('footerCopyright', { currentYear })}
                     </div>
 
-                    <div className="flex items-center justify-center gap-1.5 text-footer-foreground text-sm">
+                    <div className="text-footer-foreground flex items-center justify-center gap-1.5 text-sm">
                         <a className="sr-only" href="https://www.shopsys.com" rel="noreferrer" target="_blank">
                             {t('Customized E-shop by')} Shopsys
                         </a>
@@ -135,7 +135,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                     </div>
 
                     <ExtendedNextLink
-                        className="text-footer-link text-sm leading-6 hover:text-footer-link-hovered"
+                        className="text-footer-link hover:text-footer-link-hovered text-sm leading-6"
                         href={userConsentUrl}
                     >
                         {t('User consent update')}

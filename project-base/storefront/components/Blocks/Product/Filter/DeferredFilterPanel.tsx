@@ -36,5 +36,5 @@ export const DeferredFilterPanel: FC<FilterPanelProps> = (props) => {
         );
     }
 
-    return <div className="vl:block hidden vl:w-56">{filterPanel}</div>;
+    return <div className="vl:block vl:w-56 hidden">{filterPanel}</div>;
 };

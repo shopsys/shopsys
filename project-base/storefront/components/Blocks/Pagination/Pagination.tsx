@@ -97,7 +97,7 @@ export const Pagination: FC<PaginationProps> = ({
         type === 'blog' ? t('articles count', { count: loadMoreCount }) : t('products count', { count: loadMoreCount });
 
     return (
-        <div className="mt-5 flex vl:flex-row flex-col items-center justify-between gap-5">
+        <div className="vl:flex-row mt-5 flex flex-col items-center justify-between gap-5">
             {isWithLoadMore && hasNextPage && loadMoreCount > 0 && (
                 <Button
                     variant="secondary"

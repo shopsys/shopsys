@@ -17,10 +17,10 @@ export const ProductReviewsSummaryPanel: FC<ProductReviewsSummaryPanelProps> = (
     const formattedAverageRating = formatAverageRating(averageRating, defaultLocale);
 
     return (
-        <div className="rounded-xl bg-background-more px-5 py-5 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-10 lg:px-10">
+        <div className="bg-background-more rounded-xl px-5 py-5 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-10 lg:px-10">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10 lg:contents">
                 <div className="flex flex-col items-center gap-1">
-                    <span className="font-bold font-secondary text-5xl">{formattedAverageRating}</span>
+                    <span className="font-secondary text-5xl font-bold">{formattedAverageRating}</span>
 
                     <ReviewStars
                         starClassName="size-5"
@@ -31,7 +31,7 @@ export const ProductReviewsSummaryPanel: FC<ProductReviewsSummaryPanelProps> = (
                         rating={averageRating}
                     />
 
-                    <span className="text-sm text-text-less">
+                    <span className="text-text-less text-sm">
                         {t('out of 5')} · {t('{{ count }} reviews', { count: summary.totalCount })}
                     </span>
                 </div>
@@ -44,7 +44,7 @@ export const ProductReviewsSummaryPanel: FC<ProductReviewsSummaryPanelProps> = (
                                 <StarIcon aria-hidden="true" className="size-3.5 text-orange-500" fill="currentColor" />
                             </span>
 
-                            <span className="h-2 flex-1 overflow-hidden rounded-full bg-background-most">
+                            <span className="bg-background-most h-2 flex-1 overflow-hidden rounded-full">
                                 <span
                                     className="block h-full rounded-full bg-orange-500"
                                     style={{
@@ -56,14 +56,14 @@ export const ProductReviewsSummaryPanel: FC<ProductReviewsSummaryPanelProps> = (
                                 />
                             </span>
 
-                            <span className="w-8 shrink-0 text-right text-text-less">{ratingCount.count}</span>
+                            <span className="text-text-less w-8 shrink-0 text-right">{ratingCount.count}</span>
                         </li>
                     ))}
                 </ul>
             </div>
 
             {children && (
-                <div className="mt-4 flex flex-col-reverse items-center gap-3 border-border-less border-t pt-4 lg:mt-0 lg:items-stretch lg:border-t-0 lg:pt-0">
+                <div className="border-border-less mt-4 flex flex-col-reverse items-center gap-3 border-t pt-4 lg:mt-0 lg:items-stretch lg:border-t-0 lg:pt-0">
                     {children}
                 </div>
             )}

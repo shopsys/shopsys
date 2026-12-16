@@ -25,7 +25,7 @@ export const ExpectedDeliveryDateInfo: FC<ExpectedDeliveryDateInfoProps> = ({
     if (expectedDeliveryDateMessage !== null) {
         return (
             <div
-                className={twMergeCustom('font-secondary font-semibold text-sm text-text-success', className)}
+                className={twMergeCustom('font-secondary text-text-success text-sm font-semibold', className)}
                 data-tid={TIDs.expected_delivery_date_message}
             >
                 {expectedDeliveryDateMessage}
@@ -41,7 +41,7 @@ export const ExpectedDeliveryDateInfo: FC<ExpectedDeliveryDateInfoProps> = ({
         <Tooltip label={resolvedUnknownDeliveryDateExplanation} placement="bottom">
             <div
                 aria-describedby={explanationId}
-                className={twMergeCustom('flex items-center gap-1 text-text-less text-xs', className)}
+                className={twMergeCustom('text-text-less flex items-center gap-1 text-xs', className)}
                 // biome-ignore lint/a11y/noNoninteractiveTabindex: The focus makes the tooltip explanation reachable for keyboard users.
                 tabIndex={0}
             >

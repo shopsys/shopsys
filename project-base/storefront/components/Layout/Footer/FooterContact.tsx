@@ -10,7 +10,7 @@ export const FooterContact: FC<FooterContactProps> = ({ icon, title, subtitle, h
     return (
         <a
             aria-label={ariaLabel}
-            className="group flex cursor-pointer gap-4 text-nowrap rounded-lg bg-footer-surface p-4 font-secondary font-semibold text-footer-link no-underline"
+            className="group bg-footer-surface font-secondary text-footer-link flex cursor-pointer gap-4 rounded-lg p-4 font-semibold text-nowrap no-underline"
             href={href}
             tabIndex={0}
             title={title}
@@ -19,7 +19,7 @@ export const FooterContact: FC<FooterContactProps> = ({ icon, title, subtitle, h
 
             <div className="flex flex-col">
                 <span className="text-footer-link text-lg group-hover:underline">{title}</span>
-                <span className="text-footer-foreground text-xs uppercase tracking-wider">{subtitle}</span>
+                <span className="text-footer-foreground text-xs tracking-wider uppercase">{subtitle}</span>
             </div>
         </a>
     );

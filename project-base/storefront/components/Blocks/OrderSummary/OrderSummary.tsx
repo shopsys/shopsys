@@ -52,7 +52,7 @@ export const OrderSummary: FC<OrderSummaryProps> = ({ activeStep, isTransportOrP
     );
 
     return (
-        <div className="vl:sticky vl:top-2 vl:col-span-1 flex flex-col gap-2 vl:self-start">
+        <div className="vl:sticky vl:top-2 vl:col-span-1 vl:self-start flex flex-col gap-2">
             <span className="h4">{t('Your order')}</span>
 
             {activeStep >= 3 && (

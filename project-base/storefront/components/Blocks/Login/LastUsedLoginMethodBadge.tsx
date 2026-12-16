@@ -7,7 +7,7 @@ export const LastUsedLoginMethodBadge: FC = () => {
     return (
         <span
             data-tid={TIDs.last_used_login_method_badge}
-            className="absolute -top-2.5 right-2 z-above inline-flex w-fit items-center text-nowrap rounded-full bg-background-accent px-2 py-0.5 font-secondary font-semibold text-text-inverted text-xs"
+            className="z-above bg-background-accent font-secondary text-text-inverted absolute -top-2.5 right-2 inline-flex w-fit items-center rounded-full px-2 py-0.5 text-xs font-semibold text-nowrap"
         >
             {t('Last used')}
         </span>

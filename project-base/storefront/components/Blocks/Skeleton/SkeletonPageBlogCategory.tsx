@@ -25,7 +25,7 @@ export const SkeletonPageBlogCategory: FC = () => (
                         </VerticalStack>
                     </div>
 
-                    <Skeleton className="h-11 vl:h-112.5 rounded-xl xl:w-75" />
+                    <Skeleton className="vl:h-112.5 h-11 rounded-xl xl:w-75" />
                 </div>
             </Webline>
         </div>
