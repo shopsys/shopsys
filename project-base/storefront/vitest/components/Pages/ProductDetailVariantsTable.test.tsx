@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { ProductVariantsTable } from 'components/Pages/ProductDetail/ProductDetailVariantsTable';
 import { TypeMainVariantDetailFragment } from 'graphql/requests/products/fragments/MainVariantDetailFragment.generated';
 import { TypeAvailabilityStatusEnum, TypeProductTypeEnum } from 'graphql/types';
@@ -47,6 +47,12 @@ vi.mock('utils/product/showWatchdogButton', () => ({
     showWatchdogButton: () => false,
 }));
 
+vi.mock('next/router', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+
+vi.mock('utils/queryParams/useCurrentFilterQuery', () => ({
+    useCurrentFilterQuery: () => null,
+}));
+
 vi.mock('components/Layout/Webline/Webline', () => ({
     Webline: ({ children }: PropsWithChildren) => <div>{children}</div>,
 }));
@@ -92,6 +98,7 @@ const variant = {
     unit: {
         name: 'pcs',
     },
+    flags: [],
     additionalServices: [],
 } as unknown as TypeMainVariantDetailFragment['variants'][number];
 
@@ -136,6 +143,31 @@ describe('ProductVariantsTable', () => {
         expect(screen.getByText('In stock')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /In stock/ })).not.toBeInTheDocument();
     });
+
+    test("shows each variant's own flags in its row", () => {
+        const saleFlag = { __typename: 'Flag' as const, uuid: 'sale-flag', name: 'Sale', rgbColor: '#ff0000' };
+        const newFlag = { __typename: 'Flag' as const, uuid: 'new-flag', name: 'New', rgbColor: '#00ff00' };
+        const variants = [
+            { ...variant, uuid: 'sale-variant', catalogNumber: 'V1', fullName: 'Sale variant', flags: [saleFlag] },
+            { ...variant, uuid: 'new-variant', catalogNumber: 'V2', fullName: 'New variant', flags: [newFlag] },
+            { ...variant, uuid: 'unflagged-variant', catalogNumber: 'V3', fullName: 'Unflagged variant', flags: [] },
+        ];
+
+        render(<ProductVariantsTable deliveryOptionsProducts={[]} variants={variants} />);
+
+        const [saleVariantRow, newVariantRow, unflaggedVariantRow] = screen
+            .getAllByRole('listitem')
+            .map((row) => within(row));
+
+        expect(saleVariantRow.getByText('Sale variant')).toBeInTheDocument();
+        expect(saleVariantRow.getByText('Sale')).toBeInTheDocument();
+        expect(saleVariantRow.queryByText('New')).not.toBeInTheDocument();
+        expect(newVariantRow.getByText('New')).toBeInTheDocument();
+        expect(newVariantRow.queryByText('Sale')).not.toBeInTheDocument();
+        expect(unflaggedVariantRow.queryByText('Sale')).not.toBeInTheDocument();
+        expect(unflaggedVariantRow.queryByText('New')).not.toBeInTheDocument();
+    });
+
     test('targets the concrete variant when adding it to comparison or wishlist', () => {
         render(<ProductVariantsTable deliveryOptionsProducts={[variant]} variants={[variant]} />);
 
