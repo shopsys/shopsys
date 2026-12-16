@@ -27,7 +27,7 @@
         "knip": "knip"
     },
     "dependencies": {
-        "@hookform/resolvers": "~5.9.1",
+        "@hookform/resolvers": "~7.0.20",
         "@next/bundle-analyzer": "~16.4.6",
         "@radix-ui/react-popover": "^1.1.23",
         "@radix-ui/react-tooltip": "^1.2.16",
