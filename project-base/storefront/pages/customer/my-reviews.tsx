@@ -18,7 +18,6 @@ import { GtmPageType } from 'gtm/enums/GtmPageType';
 import { useGtmStaticPageReadyEvent } from 'gtm/factories/useGtmStaticPageReadyEvent';
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
 import { useRef } from 'react';
-import { OperationResult } from 'urql';
 import { createClient } from 'urql/createClient';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getNumberFromUrlQuery } from 'utils/parsing/getNumberFromUrlQuery';
@@ -70,8 +69,8 @@ export const getServerSideProps = getServerSidePropsWrapper(
                 context,
             });
 
-            const settingsResult: OperationResult<TypeSettingsQuery, TypeSettingsQueryVariables> = await client
-                .query(SettingsQueryDocument, {})
+            const settingsResult = await client
+                .query<TypeSettingsQuery, TypeSettingsQueryVariables>(SettingsQueryDocument, {})
                 .toPromise();
             const areProductReviewsEnabled = settingsResult.data?.settings?.productReviewsEnabled === true;
 

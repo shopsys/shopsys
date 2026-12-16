@@ -46,7 +46,8 @@ const config: CodegenConfig = {
                 baseTypesPath: 'types',
                 extension: '.generated.tsx',
             } as NearOperationFileConfig,
-            config: codegenTypescriptConfig,
+            // The urql parser is already in the bundle, unlike the larger parser of the graphql package used by graphql-tag
+            config: { ...codegenTypescriptConfig, gqlImport: '@urql/core#gql' },
             plugins: [{ add: { content: '// @ts-nocheck' } }, 'typescript-operations', 'typescript-urql'],
         },
     },
