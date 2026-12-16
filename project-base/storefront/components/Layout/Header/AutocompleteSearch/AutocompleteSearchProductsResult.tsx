@@ -55,8 +55,8 @@ export const AutocompleteSearchProductsResult: FC<AutocompleteSearchProductsResu
                             GtmSectionType.product,
                             product.fullName,
                         );
-                        onClosePopupCallback();
                     },
+                    onNavigate: onClosePopupCallback,
                 }}
             />
         </div>

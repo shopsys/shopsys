@@ -33,6 +33,8 @@ type ProductListItemGridViewProps = Pick<
     product: TypeCompactProductFragment;
     visibleItemsConfig: NonNullable<ProductItemProps['visibleItemsConfig']>;
     onProductClick: () => void;
+    /** Runs only when the product link navigates in this tab, not when it opens elsewhere (new tab, window). */
+    onProductNavigate?: () => void;
     forwardedRef: Ref<HTMLLIElement>;
     productListButtons?: ReactNode;
     availability?: ReactNode;
@@ -47,6 +49,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
     imageCount,
     isWithImageGallery = false,
     onProductClick,
+    onProductNavigate,
     product,
     size = 'large',
     textSize = 'sm',
@@ -115,6 +118,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                     })}
                     aria-describedby={productLinkAriaDescribedBy}
                     onMouseUp={onProductClick}
+                    onNavigate={onProductNavigate}
                 >
                     <div className="row-start-1">
                         <ProductListItemImage
