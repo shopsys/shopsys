@@ -4,6 +4,8 @@
     "{{ count }} attached photos were rejected during moderation._other": "{{ count }} attached photos were rejected during moderation.",
     "{{ count }} error type(s) being ignored_one": "{{ count }} error type is being ignored",
     "{{ count }} error type(s) being ignored_other": "{{ count }} error types are being ignored",
+    "{{ count }} min read_one": "{{ count }} min read",
+    "{{ count }} min read_other": "{{ count }} min read",
     "{{ count }} reviews_one": "{{ count }} review",
     "{{ count }} reviews_other": "{{ count }} reviews",
     "{{ count }} stores_one": "{{ count }} store",
