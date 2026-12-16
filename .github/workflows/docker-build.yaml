@@ -976,7 +976,7 @@ jobs:
                     fi
     translations-dump-check:
         name: Check all translations and icons are dumped
-        needs: build-php-fpm-image
+        needs: [build-php-fpm-image, build-storefront-ci-image]
         if: |
             (github.event.action != 'labeled' || github.event.label.name == 'regenerate screenshots') &&
             always() && !failure() && !cancelled() &&
@@ -984,7 +984,8 @@ jobs:
                 github.event.pull_request.head.repo.full_name == 'shopsys/shopsys' ||
                 github.ref_protected == true
             ) &&
-            (needs.build-php-fpm-image.result == 'success' || needs.build-php-fpm-image.result == 'skipped')
+            (needs.build-php-fpm-image.result == 'success' || needs.build-php-fpm-image.result == 'skipped') &&
+            (needs.build-storefront-ci-image.result == 'success' || needs.build-storefront-ci-image.result == 'skipped')
         runs-on: ubuntu-22.04
         steps:
             -   name: GIT checkout branch - ${{ github.ref }}
@@ -1033,7 +1034,7 @@ jobs:
                     fi
     check-console-commands:
         name: Check that all console commands that are not used during installation are passing
-        needs: build-php-fpm-image
+        needs: [build-php-fpm-image, build-storefront-ci-image, build-elasticsearch-image]
         if: |
             (github.event.action != 'labeled' || github.event.label.name == 'regenerate screenshots') &&
             always() && !failure() && !cancelled() &&
@@ -1041,7 +1042,9 @@ jobs:
                 github.event.pull_request.head.repo.full_name == 'shopsys/shopsys' ||
                 github.ref_protected == true
             ) &&
-            (needs.build-php-fpm-image.result == 'success' || needs.build-php-fpm-image.result == 'skipped')
+            (needs.build-php-fpm-image.result == 'success' || needs.build-php-fpm-image.result == 'skipped') &&
+            (needs.build-storefront-ci-image.result == 'success' || needs.build-storefront-ci-image.result == 'skipped') &&
+            (needs.build-elasticsearch-image.result == 'success' || needs.build-elasticsearch-image.result == 'skipped')
         runs-on: ubuntu-22.04
         steps:
             -   name: GIT checkout branch - ${{ github.ref }}
@@ -1073,7 +1076,7 @@ jobs:
                 run: ./.github/scripts/check-maintenance-mode-during-migrations.sh
     check-licenses:
         name: Check licenses of dependencies in Composer and NPM (php-fpm & storefront)
-        needs: [build-php-fpm-image, build-storefront-image]
+        needs: [build-php-fpm-image, build-storefront-ci-image, build-elasticsearch-image]
         if: |
             (github.event.action != 'labeled' || github.event.label.name == 'regenerate screenshots') &&
             always() && !failure() && !cancelled() &&
@@ -1082,7 +1085,8 @@ jobs:
                 github.ref_protected == true
             ) &&
             (needs.build-php-fpm-image.result == 'success' || needs.build-php-fpm-image.result == 'skipped') &&
-            (needs.build-storefront-image.result == 'success' || needs.build-storefront-image.result == 'skipped')
+            (needs.build-storefront-ci-image.result == 'success' || needs.build-storefront-ci-image.result == 'skipped') &&
+            (needs.build-elasticsearch-image.result == 'success' || needs.build-elasticsearch-image.result == 'skipped')
         runs-on: ubuntu-22.04
         steps:
             -   name: GIT checkout branch - ${{ github.ref }}
