@@ -95,10 +95,9 @@ const sentryConfig = {
         // biome-ignore lint/suspicious/noConsole: Sentry build integration intentionally reports plugin issues to the terminal.
         console.warn(`Sentry CLI Plugin: ${err.message}`);
     },
-    sourcemaps: {
-        disable: process.env.APP_ENV === 'development',
-        deleteSourcemapsAfterUpload: true,
-    },
+    // Development builds get no debug IDs, so the plugin uploads no source maps either (the successor of `disable: true`).
+    // Other builds upload the source maps and remove them from the build output.
+    sourcemaps: process.env.APP_ENV === 'development' ? { injectDebugIds: false } : { delete: true },
 
     widenClientFileUpload: true,
     reactComponentAnnotation: {
