@@ -91,7 +91,7 @@ test:storefront-standards-with-codegen-with-tests-with-licenses-check:
         - build-storefront
     before_script:
         - corepack enable
-        - corepack prepare --activate pnpm@10.30.3
+        - corepack prepare --activate pnpm@10.34.10
         - pnpm config set store-dir .pnpm-store
         - apk add --no-cache grep git
         - cp ./app/schema.graphql ./storefront/schema.graphql

@@ -2,7 +2,7 @@ FROM node:24.24.0-alpine3.24 AS development
 
 ENV COREPACK_HOME=/usr/local/share/corepack
 RUN apk add --no-cache icu-data-full libc6-compat
-RUN corepack enable && corepack prepare pnpm@10.30.3 --activate
+RUN corepack enable && corepack prepare pnpm@10.34.10 --activate
 
 ARG HOME_DIR=/home/node
 ARG APP_DIR=$HOME_DIR/app
