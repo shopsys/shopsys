@@ -22,7 +22,6 @@ import { GtmPageType } from 'gtm/enums/GtmPageType';
 import { useGtmStaticPageReadyEvent } from 'gtm/factories/useGtmStaticPageReadyEvent';
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
 import { useRouter } from 'next/router';
-import { OperationResult } from 'urql';
 import { createClient } from 'urql/createClient';
 import { getBasePathWithLocale } from 'utils/domain/domainUtils';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -94,12 +93,14 @@ export const getServerSideProps = getServerSidePropsWrapper(
                 context,
             });
 
-            const orderResponse: OperationResult<TypeOrderDetailByHashQuery, TypeOrderDetailByHashQueryVariables> =
-                await client
-                    ?.query(OrderDetailByHashQueryDocument, {
+            const orderResponse = await client
+                ?.query<TypeOrderDetailByHashQuery, TypeOrderDetailByHashQueryVariables>(
+                    OrderDetailByHashQueryDocument,
+                    {
                         urlHash: context.params.urlHash,
-                    })
-                    .toPromise();
+                    },
+                )
+                .toPromise();
 
             const orderUuid = orderResponse.data?.order?.uuid;
 

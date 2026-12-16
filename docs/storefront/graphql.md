@@ -26,7 +26,7 @@ You can see a possibility for automation, and you are right. All of this can be 
 make generate-schema
 ```
 
-After this, you should see your hooks generated near your operation files, and the global types file generated in as `/graphql/types.ts`.
+After this, you should see your hooks generated near your operation files, and the global types file generated in as `/graphql/types.ts`. The generated documents use `gql` from `@urql/core`, so the `graphql` parser does not end up in the client bundle.
 
 ## Generated types and fragments
 

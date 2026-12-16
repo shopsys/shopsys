@@ -1,7 +1,7 @@
 // @ts-nocheck
 import * as Types from '../../../types';
 
-import gql from 'graphql-tag';
+import { gql } from '@urql/core';
 import { ListedProductFragment } from '../fragments/ListedProductFragment.generated';
 import { CompactProductFragment } from '../fragments/CompactProductFragment.generated';
 import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';

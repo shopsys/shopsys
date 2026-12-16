@@ -19,7 +19,8 @@ export const getUrqlExchanges = (
     domainConfig: DomainConfigType,
     context?: GetServerSidePropsContext | NextPageContext,
 ): ClientOptions['exchanges'] => [
-    devtoolsExchange,
+    // Devtools are disabled in production anyway; the inline check lets the build drop them with the graphql parser they import
+    ...(process.env.NODE_ENV === 'development' ? [devtoolsExchange] : []),
     dedupExchange,
     ...(!isClient && context?.res && isServerTimingEnabled() ? [getServerTimingExchange(context.res)] : []),
     // Graphcache runs only on the client. On the server, parallel query execution causes
