@@ -328,6 +328,8 @@ type BlogArticle implements Breadcrumb & Slug & ArticleInterface & Hreflang & Se
   perex: String
   "Date and time of the blog article publishing"
   publishDate: DateTime
+  "Estimated reading time of the blog article text in minutes (0 when the article has no text)"
+  readingTime: Int!
   "SEO attributes of the blog article page"
   seo: SeoAttributes!
   "The blog article URL slug"
