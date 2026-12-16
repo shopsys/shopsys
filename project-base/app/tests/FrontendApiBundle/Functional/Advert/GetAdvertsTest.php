@@ -6,7 +6,9 @@ namespace Tests\FrontendApiBundle\Functional\Advert;
 
 use App\DataFixtures\Demo\AdvertDataFixture;
 use App\DataFixtures\Demo\CategoryDataFixture;
+use App\DataFixtures\Demo\FlagDataFixture;
 use App\Model\Category\Category;
+use App\Model\Product\Flag\Flag;
 use League\Flysystem\MountManager;
 use Override;
 use Ramsey\Uuid\Uuid;
@@ -14,6 +16,8 @@ use Shopsys\FrameworkBundle\Component\FileUpload\FileUpload;
 use Shopsys\FrameworkBundle\Component\FileUpload\ImageUploadData;
 use Shopsys\FrameworkBundle\Component\Image\Image;
 use Shopsys\FrameworkBundle\Component\Image\ImageFacade;
+use Shopsys\FrameworkBundle\Component\Router\DomainRouter;
+use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlRouteNameEnum;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Advert\Advert;
 use Shopsys\FrameworkBundle\Model\Advert\AdvertDataFactory;
@@ -209,7 +213,11 @@ final class GetAdvertsTest extends GraphQlTestCase
                         t('Demo advert', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
                     ),
                 ],
-                'link' => 'https://www.shopsys.cz/',
+                'link' => $this->getLocalizedPathOnFirstDomainByRouteName(
+                    FriendlyUrlRouteNameEnum::FRONT_FLAG_DETAIL,
+                    ['id' => $this->getReference(FlagDataFixture::FLAG_PRODUCT_ACTION, Flag::class)->getId()],
+                    DomainRouter::SLUG,
+                ),
             ],
             [
                 'name' => t('Demo category advert', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
@@ -225,7 +233,11 @@ final class GetAdvertsTest extends GraphQlTestCase
                         t('Demo category advert', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
                     ),
                 ],
-                'link' => 'https://www.shopsys.com/',
+                'link' => $this->getLocalizedPathOnFirstDomainByRouteName(
+                    FriendlyUrlRouteNameEnum::FRONT_PRODUCT_LIST,
+                    ['id' => $this->getReference(CategoryDataFixture::CATEGORY_PC, Category::class)->getId()],
+                    DomainRouter::SLUG,
+                ),
             ],
             [
                 'name' => 'Test advert footer 1',
