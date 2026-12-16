@@ -3117,6 +3117,15 @@ Date and time of the blog article publishing
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="blogarticle.readingtime">readingTime</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+Estimated reading time of the blog article text in minutes (0 when the article has no text)
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="blogarticle.seo">seo</strong></td>
 <td valign="top"><a href="#seoattributes">SeoAttributes</a>!</td>
 <td>

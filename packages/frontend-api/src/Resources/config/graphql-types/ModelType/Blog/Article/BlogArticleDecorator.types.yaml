@@ -39,6 +39,9 @@ BlogArticleDecorator:
             perex:
                 type: "String"
                 description: "The blog article perex"
+            readingTime:
+                type: "Int!"
+                description: "Estimated reading time of the blog article text in minutes (0 when the article has no text)"
             seo:
                 type: "SeoAttributes!"
                 description: "SEO attributes of the blog article page"

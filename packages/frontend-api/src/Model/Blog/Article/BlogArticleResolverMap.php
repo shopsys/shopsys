@@ -9,6 +9,7 @@ use Overblog\GraphQLBundle\Resolver\ResolverMap;
 use Override;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlFacade;
+use Shopsys\FrameworkBundle\Model\Blog\Article\BlogArticleReadingTimeCalculation;
 use Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategory;
 use Shopsys\FrameworkBundle\Model\Seo\HreflangLinksFacade;
 use Shopsys\FrontendApiBundle\Model\Seo\SeoAttributesQueryDtoFactory;
@@ -22,6 +23,7 @@ class BlogArticleResolverMap extends ResolverMap
         protected readonly SeoAttributesQueryDtoFactory $seoAttributesQueryDtoFactory,
         protected readonly FriendlyUrlFacade $friendlyUrlFacade,
         protected readonly DataLoaderInterface $blogCategoriesVisibleBatchLoader,
+        protected readonly BlogArticleReadingTimeCalculation $blogArticleReadingTimeCalculation,
     ) {
     }
 
@@ -55,6 +57,9 @@ class BlogArticleResolverMap extends ResolverMap
                 },
                 'hreflangLinks' => function (array $blogArticleData) {
                     return $this->hreflangLinksFacade->getHreflangLinksWithIncludedDomainUrl($blogArticleData['hreflangLinks']);
+                },
+                'readingTime' => function (array $blogArticleData) {
+                    return $this->blogArticleReadingTimeCalculation->calculateReadingTimeInMinutes($blogArticleData['text']);
                 },
                 'mainBlogCategoryUuid' => function (array $blogArticleData) {
                     return $blogArticleData['mainBlogCategoryUuid'];
