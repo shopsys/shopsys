@@ -3,6 +3,7 @@ import { useOpenDeliveryOptionsPopup } from 'components/Blocks/Popup/DeliveryOpt
 import { AdditionalServices } from 'components/Blocks/Product/AdditionalServices/AdditionalServices';
 import { ProductAction } from 'components/Blocks/Product/ProductAction';
 import { ProductAvailability } from 'components/Blocks/Product/ProductAvailability';
+import { ProductFlags } from 'components/Blocks/Product/ProductFlags';
 import { ProductPrice } from 'components/Blocks/Product/ProductPrice';
 import { ProductListItemButtons } from 'components/Blocks/Product/ProductsList/ProductListItemActions';
 import { PRODUCT_VARIANTS_ID } from 'components/Blocks/Product/productActionConstants';
@@ -121,8 +122,17 @@ const ProductVariantRow: FC<ProductVariantRowProps> = ({ variant, index, onAvail
                     />
                 </div>
 
-                <div className="wrap-break-word line-clamp-2 min-h-10 min-w-0 text-center font-secondary font-semibold text-sm lg:line-clamp-none lg:min-h-fit lg:text-left">
-                    {variant.fullName}
+                <div className="flex w-full min-w-0 flex-col items-center gap-1.5 lg:items-start">
+                    <div className="wrap-break-word line-clamp-2 min-h-10 min-w-0 text-center font-secondary font-semibold text-sm lg:line-clamp-none lg:min-h-fit lg:text-left">
+                        {variant.fullName}
+                    </div>
+
+                    <ProductFlags
+                        className="relative flex-row flex-wrap justify-center lg:justify-start"
+                        flags={variant.flags}
+                        percentageDiscount={null}
+                        variant="detail"
+                    />
                 </div>
 
                 <ProductVariantAvailability variant={variant} onClick={onAvailabilityClick} />
