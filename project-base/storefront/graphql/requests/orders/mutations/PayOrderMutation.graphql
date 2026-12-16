@@ -1,9 +1,7 @@
 mutation PayOrderMutation($orderUuid: Uuid!, $orderUrlHash: String) {
     PayOrder(orderUuid: $orderUuid, orderUrlHash: $orderUrlHash) {
         goPayCreatePaymentSetup {
-            gatewayUrl
-            goPayId
-            embedJs
+            ...GoPayCreatePaymentSetupFragment
         }
     }
 }

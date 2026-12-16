@@ -1,6 +1,7 @@
+import { TypeCountryFragment } from 'graphql/requests/countries/fragments/CountryFragment.generated';
+import { TypeCustomerUserRoleGroupFragment } from 'graphql/requests/customer/fragments/CustomerUserRoleGroupGragment.generated';
 import { TypeLoginInfoFragment } from 'graphql/requests/customer/fragments/LoginInfoFragment.generated';
 import { TypeSalesRepresentativeFragment } from 'graphql/requests/customer/fragments/SalesRepresentativeFragment.generated';
-import { TypeCountry, TypeCustomerUserRoleGroup } from 'graphql/types';
 
 export enum CustomerTypeEnum {
     CommonCustomer = 'commonCustomer',
@@ -25,7 +26,7 @@ export type DeliveryAddressType = {
     telephone: string;
     firstName: string;
     lastName: string;
-    country: TypeCountry;
+    country: TypeCountryFragment;
 };
 
 export type CustomerUserType = {
@@ -52,7 +53,7 @@ export type CurrentCustomerType = {
     street: string;
     city: string;
     postcode: string;
-    country: TypeCountry;
+    country: TypeCountryFragment;
     newsletterSubscription: boolean;
     companyName: string;
     companyNumber: string;
@@ -66,6 +67,6 @@ export type CurrentCustomerType = {
     hasPasswordSet: boolean;
     loginInfo: TypeLoginInfoFragment;
     roles: string[];
-    roleGroup: TypeCustomerUserRoleGroup;
+    roleGroup: TypeCustomerUserRoleGroupFragment;
     salesRepresentative?: TypeSalesRepresentativeFragment | null;
 };

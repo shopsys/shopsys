@@ -1,5 +1,5 @@
 import { TIDs } from 'cypress/tids';
-import { TypeAvailability } from 'graphql/types';
+import { TypeAvailabilityFragment } from 'graphql/requests/availabilities/fragments/AvailabilityFragment.generated';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getInStockAvailabilityDetails } from 'utils/product/getInStockAvailabilityDetails';
 import { twMergeCustom } from 'utils/twMerge';
@@ -8,7 +8,7 @@ import { ProductAvailabilityIcon } from './ProductAvailabilityIcon';
 
 type ProductAvailabilityProps = {
     id?: string;
-    availability: TypeAvailability;
+    availability: Pick<TypeAvailabilityFragment, 'name' | 'status'>;
     availableStoresCount: number | null;
     displayMode?: 'compact' | 'default' | 'detail' | 'inline';
     isInquiryType: boolean;

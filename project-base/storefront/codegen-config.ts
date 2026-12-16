@@ -37,7 +37,8 @@ const config: CodegenConfig = {
             },
         },
         './graphql/types.ts': {
-            config: codegenTypescriptConfig,
+            // Only enums, input types and scalars, so that code uses the fragment types describing what was actually fetched
+            config: { ...codegenTypescriptConfig, onlyOperationTypes: true },
             plugins: ['typescript'],
         },
         './graphql/': {

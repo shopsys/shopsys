@@ -1,7 +1,8 @@
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
+import { TypeLoginResultFragment } from 'graphql/requests/auth/fragments/LoginResultFragment.generated';
 import { useRegistrationByOrderMutation } from 'graphql/requests/registration/mutations/RegistrationByOrderMutation.generated';
 import { useRegistrationMutation } from 'graphql/requests/registration/mutations/RegistrationMutation.generated';
-import { TypeLoginResult, TypeRegistrationByOrderInput, TypeRegistrationDataInput } from 'graphql/types';
+import { TypeRegistrationByOrderInput, TypeRegistrationDataInput } from 'graphql/types';
 import { GtmFormType } from 'gtm/enums/GtmFormType';
 import { onGtmSendFormEventHandler } from 'gtm/handlers/onGtmSendFormEventHandler';
 import { useRouter } from 'next/router';
@@ -59,7 +60,7 @@ export const useRegistration = () => {
         return registerResult.error;
     };
 
-    async function processRegisterResult(registerResultData: TypeLoginResult) {
+    async function processRegisterResult(registerResultData: TypeLoginResultFragment) {
         updateCartUuid(null);
         updateProductListUuids({});
 

@@ -2,8 +2,8 @@ import { Webline } from 'components/Layout/Webline/Webline';
 import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { HEADER_THEME } from 'config/theme';
 import { TIDs } from 'cypress/tids';
+import { TypeHreflangLinksFragment } from 'graphql/requests/hreflangLinks/fragments/HreflangLinksFragment.generated';
 import { TypeNavigationQuery } from 'graphql/requests/navigation/queries/NavigationQuery.generated';
-import { TypeHreflangLink } from 'graphql/types';
 import type { RefCallback } from 'react';
 import { RemoveScroll } from 'react-remove-scroll';
 import { twJoin } from 'tailwind-merge';
@@ -15,7 +15,7 @@ import { MenuIconic } from './MenuIconic/MenuIconic';
 import { Navigation } from './Navigation/Navigation';
 
 type FixedHeaderProps = {
-    hreflangLinks?: TypeHreflangLink[];
+    hreflangLinks?: TypeHreflangLinksFragment[];
     fixedHeaderRef: RefCallback<HTMLDivElement>;
     isVisible: boolean;
     navigation?: TypeNavigationQuery['navigation'];

@@ -1,5 +1,5 @@
 import { useCurrentCustomerUserQueryData } from 'components/providers/CurrentCustomerUserProvider';
-import { TypeDeliveryAddress } from 'graphql/types';
+import { TypeDeliveryAddressFragment } from 'graphql/requests/customer/fragments/DeliveryAddressFragment.generated';
 import { CurrentCustomerType, DeliveryAddressType } from 'types/customer';
 
 export const useCurrentCustomerData = (): CurrentCustomerType | undefined => {
@@ -47,7 +47,7 @@ export const useCurrentCustomerData = (): CurrentCustomerType | undefined => {
     };
 };
 
-const mapDeliveryAddress = (apiDeliveryAddressData: TypeDeliveryAddress): DeliveryAddressType => {
+const mapDeliveryAddress = (apiDeliveryAddressData: TypeDeliveryAddressFragment): DeliveryAddressType => {
     return {
         ...apiDeliveryAddressData,
         companyName: apiDeliveryAddressData.companyName ?? '',
@@ -68,6 +68,6 @@ const mapDeliveryAddress = (apiDeliveryAddressData: TypeDeliveryAddress): Delive
     };
 };
 
-const mapDeliveryAddresses = (apiDeliveryAddressesData: TypeDeliveryAddress[]): DeliveryAddressType[] => {
+const mapDeliveryAddresses = (apiDeliveryAddressesData: TypeDeliveryAddressFragment[]): DeliveryAddressType[] => {
     return apiDeliveryAddressesData.map((address) => mapDeliveryAddress(address));
 };
