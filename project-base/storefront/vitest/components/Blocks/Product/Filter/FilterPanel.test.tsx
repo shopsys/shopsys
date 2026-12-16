@@ -186,6 +186,7 @@ describe('FilterPanel Component', () => {
                 name: 'Color',
                 uuid: 'color-uuid',
                 isCollapsed: false,
+                unit: null,
                 values: [
                     {
                         __typename: 'ParameterValueFilterOption' as const,
@@ -211,6 +212,7 @@ describe('FilterPanel Component', () => {
                 name: 'Size',
                 uuid: 'size-uuid',
                 isCollapsed: false,
+                unit: null,
                 values: [
                     {
                         __typename: 'ParameterValueFilterOption' as const,
@@ -684,6 +686,7 @@ describe('FilterPanel Component', () => {
                     name: `Parameter ${i}`,
                     uuid: `param-${i}-uuid`,
                     isCollapsed: false,
+                    unit: null,
                     values: [
                         {
                             __typename: 'ParameterValueFilterOption' as const,
