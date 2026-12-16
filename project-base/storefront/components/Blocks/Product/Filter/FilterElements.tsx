@@ -2,6 +2,7 @@ import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseD
 import { AnimateSlideDiv } from 'components/Basic/Animations/AnimateSlideDiv';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
+import { AnimatePresence } from 'framer-motion';
 import { ReactNode } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { twMergeCustom } from 'utils/twMerge';
@@ -64,10 +65,25 @@ export const FilterGroupContentItem: FC<{ isDisabled: boolean }> = ({ children, 
     <div className={twJoin('w-full min-w-0', isDisabled && 'opacity-30')}>{children}</div>
 );
 
-export const FilterGroupHiddenItems: FC<{ keyName: string }> = ({ children, keyName }) => (
-    <AnimateCollapseDiv className="flex! w-full min-w-0 flex-col gap-2.5" keyName={keyName}>
-        {children}
-    </AnimateCollapseDiv>
+/**
+ * Options behind Show more. The wrapper stays in the DOM while they are collapsed, so the button's `aria-controls`
+ * always points at an existing element, and `contents` keeps the options in the group's own layout.
+ */
+export const FilterGroupHiddenItems: FC<{ id: string; isShown: boolean; keyName: string }> = ({
+    children,
+    id,
+    isShown,
+    keyName,
+}) => (
+    <div className="contents" id={id}>
+        <AnimatePresence initial={false}>
+            {isShown && (
+                <AnimateCollapseDiv className="flex! w-full min-w-0 flex-col gap-2.5" keyName={keyName}>
+                    {children}
+                </AnimateCollapseDiv>
+            )}
+        </AnimatePresence>
+    </div>
 );
 
 export const SelectedParametersName: FC = ({ children }) => (

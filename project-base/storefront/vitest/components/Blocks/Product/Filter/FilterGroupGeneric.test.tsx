@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { FilterGroupGeneric, MappedFilterOption } from 'components/Blocks/Product/Filter/FilterGroupGeneric';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
@@ -133,6 +133,13 @@ const mockBrandOptions: MappedFilterOption[] = [
     createMockBrandOption('brand-4', 'Microsoft'),
     createMockBrandOption('brand-5', 'Sony'),
 ];
+
+const getControlledElement = (button: HTMLElement) => {
+    const controlledElement = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    expect(controlledElement).toBeInTheDocument();
+
+    return controlledElement as HTMLElement;
+};
 
 const defaultProps = {
     title: 'Test Filter',
@@ -308,9 +315,11 @@ describe('FilterGroupGeneric', () => {
             const showMoreButton = screen.getByRole('button', { name: /Show more/i });
             expect(showMoreButton).toHaveAttribute('type', 'button');
             expect(showMoreButton).toHaveAttribute('aria-expanded', 'false');
-            expect(document.getElementById(showMoreButton.getAttribute('aria-controls') ?? '')).toContainElement(
-                showMoreButton,
-            );
+
+            // The button controls only the collapsed options, which keep their element while hidden.
+            const controlledElement = getControlledElement(showMoreButton);
+            expect(controlledElement).not.toContainElement(showMoreButton);
+            expect(within(controlledElement).queryAllByRole('checkbox')).toHaveLength(0);
         });
 
         test('show less button is properly rendered', () => {
@@ -320,6 +329,10 @@ describe('FilterGroupGeneric', () => {
 
             const showLessButton = screen.getByRole('button', { name: /Show less/i });
             expect(showLessButton).toHaveAttribute('aria-expanded', 'true');
+
+            expect(within(getControlledElement(showLessButton)).getAllByRole('checkbox')).toHaveLength(
+                defaultProps.options.length - defaultProps.defaultNumberOfShownItems,
+            );
         });
     });
 

@@ -50,6 +50,7 @@ export const FilterGroupGeneric: FC<FilterGroupGenericProps> = ({
 
     const selectedItems = currentFilter?.[filterField];
     const contentId = createAriaParameter(`${idPrefix}filter-group`, title);
+    const hiddenItemsId = `${contentId}-hidden-options`;
 
     const { isShowLessMoreShown, isWithAllItemsShown, setAreAllItemsShown } = useFilterShowLess(
         options,
@@ -120,19 +121,19 @@ export const FilterGroupGeneric: FC<FilterGroupGenericProps> = ({
                     <FilterGroupContent id={contentId} isStandalone={isStandalone}>
                         {shownOptions.map(renderOption)}
 
-                        <AnimatePresence initial={false}>
-                            {isWithAllItemsShown && (
-                                <FilterGroupHiddenItems keyName={`${filterField}-hidden-options`}>
-                                    {hiddenOptions.map((option, index) =>
-                                        renderOption(option, index + defaultNumberOfShownItems),
-                                    )}
-                                </FilterGroupHiddenItems>
+                        <FilterGroupHiddenItems
+                            id={hiddenItemsId}
+                            isShown={!!isWithAllItemsShown}
+                            keyName={`${filterField}-hidden-options`}
+                        >
+                            {hiddenOptions.map((option, index) =>
+                                renderOption(option, index + defaultNumberOfShownItems),
                             )}
-                        </AnimatePresence>
+                        </FilterGroupHiddenItems>
 
                         {isShowLessMoreShown && (
                             <ShowMoreButton
-                                controlsId={contentId}
+                                controlsId={hiddenItemsId}
                                 isExpanded={isWithAllItemsShown}
                                 onClick={() => setAreAllItemsShown((prev) => !prev)}
                             >

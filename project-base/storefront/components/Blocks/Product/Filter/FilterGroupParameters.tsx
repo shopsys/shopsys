@@ -65,6 +65,7 @@ export const FilterGroupParameters: FC<FilterGroupParametersProps> = ({
     const shownOptions = isCheckboxType ? parameter.values.slice(0, defaultNumberOfShownParameters) : [];
     const titleWithUnit = title + (parameter.unit?.name ? ` (${parameter.unit.name})` : '');
     const contentId = createAriaParameter(`${idPrefix}filter-group`, titleWithUnit);
+    const hiddenItemsId = `${contentId}-hidden-options`;
 
     const renderCheckboxOption = (parameterValueOption: (typeof shownOptions)[number], index: number) => {
         const isChecked = getIsSelectedParameterValue(
@@ -116,19 +117,19 @@ export const FilterGroupParameters: FC<FilterGroupParametersProps> = ({
                             <>
                                 {shownOptions.map(renderCheckboxOption)}
 
-                                <AnimatePresence initial={false}>
-                                    {isWithAllItemsShown && (
-                                        <FilterGroupHiddenItems keyName={`${parameter.uuid}-hidden-options`}>
-                                            {hiddenOptions.map((option, index) =>
-                                                renderCheckboxOption(option, index + defaultNumberOfShownParameters),
-                                            )}
-                                        </FilterGroupHiddenItems>
+                                <FilterGroupHiddenItems
+                                    id={hiddenItemsId}
+                                    isShown={isWithAllItemsShown}
+                                    keyName={`${parameter.uuid}-hidden-options`}
+                                >
+                                    {hiddenOptions.map((option, index) =>
+                                        renderCheckboxOption(option, index + defaultNumberOfShownParameters),
                                     )}
-                                </AnimatePresence>
+                                </FilterGroupHiddenItems>
 
                                 {!!hiddenOptions.length && (
                                     <ShowMoreButton
-                                        controlsId={contentId}
+                                        controlsId={hiddenItemsId}
                                         isExpanded={isWithAllItemsShown}
                                         onClick={() => setIsWithAllItemsShown((prev) => !prev)}
                                     >
