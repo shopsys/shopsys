@@ -1,7 +1,7 @@
 import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
 import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
-import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { LoaderWithOverlay } from 'components/Basic/Loader/LoaderWithOverlay';
+import { TextButton } from 'components/Basic/TextButton/TextButton';
 import { GiftVouchersExceedPayableAmountWarning } from 'components/Pages/Order/GiftVouchersExceedPayableAmountWarning';
 import { PacketeryContainer } from 'components/Pages/Order/TransportAndPayment/PacketeryContainer';
 import {
@@ -432,13 +432,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
 type ResetButtonProps = { text: string; onClick: () => void; tid: string; disabled?: boolean };
 
 const ResetButton: FC<ResetButtonProps> = ({ text, onClick, tid, disabled }) => (
-    <button
-        className={getLinkClassName({ variant: 'action' })}
-        data-tid={tid}
-        disabled={disabled}
-        tabIndex={0}
-        onClick={onClick}
-    >
+    <TextButton disabled={disabled} tid={tid} onClick={onClick}>
         {text}
-    </button>
+    </TextButton>
 );
