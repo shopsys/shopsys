@@ -6,7 +6,7 @@ export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' |
 import * as Types from '../../../types';
 
 import { gql } from '@urql/core';
-import { TokenFragments } from '../../auth/fragments/TokensFragment.generated';
+import { LoginResultFragment } from '../../auth/fragments/LoginResultFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
 export type TypeRecoverPasswordMutationVariables = Exact<{
@@ -26,13 +26,10 @@ export const RecoverPasswordMutationDocument = gql`
   RecoverPassword(
     input: {email: $email, hash: $hash, newPassword: $newPassword, cartUuid: $cartUuid, productListsUuids: $productListsUuids}
   ) {
-    tokens {
-      ...TokenFragments
-    }
-    showCartMergeInfo
+    ...LoginResultFragment
   }
 }
-    ${TokenFragments}`;
+    ${LoginResultFragment}`;
 
 export function useRecoverPasswordMutation() {
   return Urql.useMutation<TypeRecoverPasswordMutation, TypeRecoverPasswordMutationVariables>(RecoverPasswordMutationDocument);

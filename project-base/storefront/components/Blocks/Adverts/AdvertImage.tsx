@@ -1,7 +1,7 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
 import { TypeAdvertsFragment_AdvertImage } from 'graphql/requests/adverts/fragments/AdvertsFragment.generated';
-import { TypeImage } from 'graphql/types';
+import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
 import { onGtmPromotionClickEventHandler } from 'gtm/handlers/onGtmPromotionClickEventHandler';
 import { GtmPromotionType } from 'gtm/types/events';
 import { getImageProps, type ImageLoader } from 'next/image';
@@ -10,8 +10,8 @@ import { getImageAlt } from 'utils/imageAltText';
 import { useMediaMin } from 'utils/ui/useMediaMin';
 
 type ImageComponentProps = {
-    mainImage: TypeImage | null;
-    mainImageMobile: TypeImage | null;
+    mainImage: TypeImageFragment | null;
+    mainImageMobile: TypeImageFragment | null;
     altBackup: string;
     positionName: TypeAdvertsFragment_AdvertImage['positionName'];
 };

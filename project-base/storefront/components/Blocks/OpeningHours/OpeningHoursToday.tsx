@@ -1,11 +1,11 @@
 import { TIDs } from 'cypress/tids';
-import { TypeOpeningHours } from 'graphql/types';
+import { TypeOpeningHoursFragment } from 'graphql/requests/stores/fragments/OpeningHoursFragment.generated';
 import { formatAccessibleTime } from 'utils/accessibility/formatAccessibleTime';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
 
 type OpeningHoursTodayProps = {
-    openingHours: TypeOpeningHours;
+    openingHours: TypeOpeningHoursFragment;
     className?: string;
 };
 

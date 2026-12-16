@@ -1,13 +1,6 @@
-import {
-    TypeParameterCheckboxFilterOption,
-    TypeParameterColorFilterOption,
-    TypeParameterSliderFilterOption,
-} from 'graphql/types';
+import { TypeProductFilterOptionsFragment } from 'graphql/requests/productFilterOptions/fragments/ProductFilterOptionsFragment.generated';
 
-export type ParametersType =
-    | TypeParameterCheckboxFilterOption
-    | TypeParameterColorFilterOption
-    | TypeParameterSliderFilterOption;
+export type ParametersType = NonNullable<TypeProductFilterOptionsFragment['parameters']>[number];
 
 export type FilterOptionsParameterUrlQueryType = {
     parameter: string;
