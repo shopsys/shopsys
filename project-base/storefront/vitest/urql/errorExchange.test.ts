@@ -339,6 +339,26 @@ describe('getErrorExchange', () => {
         expect(logExceptionMock).not.toHaveBeenCalled();
     });
 
+    test('still reports a mutation when the server cannot reach the API', async () => {
+        runtime.isClient = false;
+        const operation = {
+            key: 1,
+            kind: 'mutation',
+            query: parse('mutation AddToCartMutation { __typename }'),
+            variables: {},
+            context: {},
+        } as Operation;
+        const error = new CombinedError({ networkError: new TypeError('fetch failed') });
+        const exchange = getErrorExchange(
+            ((value: string) => value) as never,
+            { url: 'http://example.com' } as never,
+        )({ forward: () => fromValue({ operation, error } as never) } as never);
+
+        await toPromise(exchange(fromValue(operation)));
+
+        expect(logExceptionMock).toHaveBeenCalledOnce();
+    });
+
     test('still shows the user a toast when the browser cannot reach the API', async () => {
         const operation = {
             key: 1,
@@ -441,6 +461,11 @@ describe('getErrorExchange', () => {
                     },
                 ],
             }),
+        },
+        {
+            scenario: 'a failure of our own request code without an HTTP response',
+            query: parse('mutation AddToCartMutation { __typename }'),
+            error: new CombinedError({ networkError: new Error('Unable to refresh the access token') }),
         },
         {
             scenario: 'invalid credentials from another mutation',

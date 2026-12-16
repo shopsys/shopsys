@@ -170,9 +170,11 @@ const getMutationName = (operation: Operation): string => {
     return operationDefinition?.name?.value ?? 'UnknownMutation';
 };
 
-// The user already sees these outcomes, or the browser never reached the API, so Sentry gets nothing to act on.
+// The user already sees these outcomes, or the visitor's browser never reached the API, so Sentry gets nothing to act on.
+// fetch() rejects with a TypeError only on network failures; on the server the same failure means our API is down.
 const isExpectedMutationError = (error: CombinedError, mutationName: string): boolean => {
-    const isUnreachableApi = error.networkError !== undefined && error.response === undefined;
+    const isUnreachableApiFromBrowser =
+        isClient && error.networkError instanceof TypeError && error.response === undefined;
     const isGraphqlErrorOnly =
         !error.networkError && (error.response?.status ?? 200) < 500 && error.graphQLErrors.length > 0;
     const isValidationError =
@@ -182,7 +184,7 @@ const isExpectedMutationError = (error: CombinedError, mutationName: string): bo
         mutationName === 'LoginMutation' &&
         error.graphQLErrors.every(({ extensions }) => extensions.userCode === 'invalid-credentials');
 
-    return isUnreachableApi || isValidationError || isInvalidLogin;
+    return isUnreachableApiFromBrowser || isValidationError || isInvalidLogin;
 };
 
 const handleErrorMessagesForMutation = (error: CombinedError, t: Translate, operation: Operation) => {
