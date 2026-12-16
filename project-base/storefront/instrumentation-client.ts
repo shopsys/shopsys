@@ -25,6 +25,8 @@ if (isSentryEnabled) {
         release: release,
         tracesSampleRate: 0.1,
         denyUrls: [/^https?:\/\/([a-z0-9-]+\.)*(smartsupp\.com|smartsuppchat\.com|smartsuppcdn\.com)\//],
+        // Google Maps loads its modules on demand; a failed load is caused by the visitor's network, not our code.
+        ignoreErrors: [/^Could not load "\w+"\.$/],
         integrations: [
             sentryFeedbackUrlPrivacyIntegration(),
             Sentry.browserTracingIntegration(),
