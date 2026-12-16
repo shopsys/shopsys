@@ -1,4 +1,5 @@
 import { ArticleDate } from 'components/Basic/ArticleDate/ArticleDate';
+import { ArticleReadingTime } from 'components/Basic/ArticleReadingTime/ArticleReadingTime';
 import { Flag } from 'components/Basic/Flag/Flag';
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
 import { Image } from 'components/Basic/Image/Image';
@@ -54,6 +55,8 @@ export const BlogArticleDetailContent: FC<BlogArticleDetailContentProps> = ({ bl
                         date={blogArticle.publishDate}
                         tid={TIDs.blog_article_publication_date}
                     />
+
+                    <ArticleReadingTime className="mr-3.5" readingTime={blogArticle.readingTime} />
 
                     {blogArticle.author && (
                         <div className="mr-3.5 flex items-center gap-2" data-tid={TIDs.blog_article_author}>
