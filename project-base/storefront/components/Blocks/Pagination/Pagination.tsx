@@ -92,7 +92,7 @@ export const Pagination: FC<PaginationProps> = ({
 
     const seenProducts = currentPageWithLoadMore * pageSize;
     const remainingProducts = totalCount - seenProducts;
-    const loadMoreCount = remainingProducts > pageSize ? pageSize : remainingProducts;
+    const loadMoreCount = Math.min(remainingProducts, pageSize);
     const itemsLabel =
         type === 'blog' ? t('articles count', { count: loadMoreCount }) : t('products count', { count: loadMoreCount });
 
