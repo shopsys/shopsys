@@ -2756,7 +2756,7 @@ msgid "Please replace this text with your own content."
 msgstr "Prosím, nahradte tento text vlastným obsahom."
 
 msgid "Please select at least one domain."
-msgstr "Prosím, vyberte at least one domain."
+msgstr "Prosím, vyberte aspoň jednu doménu."
 
 msgid "Please wait until all files are uploaded and try again."
 msgstr "Prosím, počkajte, kým sa nevynahrajú všetky súbory a skúste to znova."
