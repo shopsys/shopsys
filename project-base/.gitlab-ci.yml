@@ -84,7 +84,7 @@ test:standards-with-graphql-schema-check:
 test:storefront-standards-with-codegen-with-tests-with-licenses-check:
     stage: test
     <<: *only-default
-    image: node:24.22.3-alpine3.23
+    image: node:24.24.0-alpine3.24
     tags:
         - tests
     needs:
@@ -327,8 +327,8 @@ review:
 ai:acceptance-criteria:
     stage: ai-review
     # Digest-pinned like the MCP images, because this job holds the Jira and Claude credentials and a floating tag
-    # would let a silently-updated upstream image run with them. This digest is node:24.22.3-alpine3.23.
-    image: node@sha256:3946fb783fdce8a2812136ea694bc95c698c4f4096f3fd18568dc27a8ac389dc
+    # would let a silently-updated upstream image run with them. This digest is node:24.24.0-alpine3.24.
+    image: node@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
     # Only public MCP images are used; skip the inherited GitLab registry login before Docker is installed.
     before_script: []
     tags:
@@ -496,8 +496,8 @@ ai:security-review:
     stage: ai-review
     # The same digest-pinned image as ai:acceptance-criteria, so there is one pinned digest to maintain and a
     # silently-updated upstream image can never run while holding the Claude credential.
-    # This digest is node:24.22.3-alpine3.23.
-    image: node@sha256:3946fb783fdce8a2812136ea694bc95c698c4f4096f3fd18568dc27a8ac389dc
+    # This digest is node:24.24.0-alpine3.24.
+    image: node@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
     # This job does not use Docker or the GitLab registry.
     before_script: []
     tags:
@@ -688,7 +688,7 @@ service:merge_request:
         - chmod +x ./deploy/deploy-project.sh && ./deploy/deploy-project.sh deploy
 
 sentry-release-commits:
-    image: node:24.22.3-alpine3.23
+    image: node:24.24.0-alpine3.24
     stage: deploy
     needs: []
     tags:
