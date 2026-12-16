@@ -2,9 +2,14 @@ import { IgnoredErrorsManager } from 'components/Blocks/IgnoredErrorsManager/Ign
 import { StyleguidePreview, StyleguideSubSection } from 'components/Pages/Styleguide/StyleguideElements';
 import { IGNORED_ERRORS_KEY } from 'utils/errors/ignoredErrors';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { isEnvironment } from 'utils/isEnvironment';
 
 export const ErrorDebugSettingsContent: FC = () => {
     const { t } = useTranslation();
+
+    if (!isEnvironment('development')) {
+        return null;
+    }
 
     return (
         <StyleguideSubSection
