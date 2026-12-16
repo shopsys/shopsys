@@ -12,6 +12,7 @@ fragment BlogArticleDetailFragment on BlogArticle {
         ...BreadcrumbFragment
     }
     perex
+    readingTime
     text
     modifiedAt
     publishDate
