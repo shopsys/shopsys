@@ -132,6 +132,7 @@ export enum TIDs {
     pages_order_email_gift_voucher_info = 'pages_order_email_gift_voucher_info',
     pages_order_email_gift_voucher_description = 'pages_order_email_gift_voucher_description',
     pages_order_no_available_payment_info = 'pages_order_no_available_payment_info',
+    pages_order_no_available_transport_info = 'pages_order_no_available_transport_info',
     pages_order_paid_by_gift_voucher_info = 'pages_order_paid_by_gift_voucher_info',
     pages_order_gift_vouchers_exceed_payable_amount_warning = 'pages_order_gift_vouchers_exceed_payable_amount_warning',
     transport_group_button = 'transport_group_button',
