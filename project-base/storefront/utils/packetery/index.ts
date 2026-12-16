@@ -1,4 +1,5 @@
-import { TypeOpeningHours, TypeStoreOpeningStatusEnum } from 'graphql/types';
+import { TypeOpeningHoursFragment } from 'graphql/requests/stores/fragments/OpeningHoursFragment.generated';
+import { TypeStoreOpeningStatusEnum } from 'graphql/types';
 import { PacketeryExtendedPoint, PacketeryPickFunction, StoreOrPacketeryPoint } from './types';
 
 /**
@@ -55,7 +56,7 @@ const mapPacketeryOpeningHoursToInternalOpeningHours = (
         sunday: 7,
     };
 
-    const internalOpeningHours: TypeOpeningHours = {
+    const internalOpeningHours: TypeOpeningHoursFragment = {
         status: TypeStoreOpeningStatusEnum.Closed,
         dayOfWeek: new Date().getDay(),
         openingHoursOfDays: [],

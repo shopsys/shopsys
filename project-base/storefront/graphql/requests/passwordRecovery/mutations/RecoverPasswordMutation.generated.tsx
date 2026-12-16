@@ -2,6 +2,7 @@
 import * as Types from '../../../types';
 
 import { gql } from '@urql/core';
+import { LoginResultFragment } from '../../auth/fragments/LoginResultFragment.generated';
 import { TokenFragments } from '../../auth/fragments/TokensFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
@@ -32,13 +33,11 @@ export const RecoverPasswordMutationDocument = gql`
       productListsUuids: $productListsUuids
     }
   ) {
-    tokens {
-      ...TokenFragments
-    }
-    showCartMergeInfo
+    ...LoginResultFragment
   }
 }
-    ${TokenFragments}`;
+    ${LoginResultFragment}
+${TokenFragments}`;
 
 export function useRecoverPasswordMutation() {
   return Urql.useMutation<TypeRecoverPasswordMutation, TypeRecoverPasswordMutationVariables>(RecoverPasswordMutationDocument);

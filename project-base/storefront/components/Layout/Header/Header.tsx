@@ -1,6 +1,6 @@
 import { Webline } from 'components/Layout/Webline/Webline';
 import { TIDs } from 'cypress/tids';
-import { TypeHreflangLink } from 'graphql/types';
+import { TypeHreflangLinksFragment } from 'graphql/requests/hreflangLinks/fragments/HreflangLinksFragment.generated';
 import dynamic from 'next/dynamic';
 import { useMediaMin } from 'utils/ui/useMediaMin';
 import { DeferredAutocompleteSearch } from './AutocompleteSearch/DeferredAutocompleteSearch';
@@ -12,7 +12,7 @@ import { DeferredMenuIconic } from './MenuIconic/DeferredMenuIconic';
 const HeaderContact = dynamic(() => import('./Contact/HeaderContact').then((component) => component.HeaderContact));
 
 type HeaderProps = {
-    hreflangLinks?: TypeHreflangLink[];
+    hreflangLinks?: TypeHreflangLinksFragment[];
     simpleHeader?: boolean;
 };
 

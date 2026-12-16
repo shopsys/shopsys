@@ -10,7 +10,6 @@ import { useRouter } from 'next/router';
 import { useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
 import { useSessionStore } from 'store/useSessionStore';
-import { ParametersType } from 'types/productFilter';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getPriceRounded, isPriceVisible } from 'utils/mappers/price';
 import { useCurrentFilterQuery } from 'utils/queryParams/useCurrentFilterQuery';
@@ -169,7 +168,7 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                         }
                         isActive={isActive}
                         isStandalone={isStandalone}
-                        parameter={parameter as ParametersType}
+                        parameter={parameter}
                         parameterIndex={index}
                         title={parameter.name}
                     />

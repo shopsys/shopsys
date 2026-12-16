@@ -1,5 +1,7 @@
 import { TypeCreateOrderMutationVariables } from '../../graphql/requests/orders/mutations/CreateOrderMutation.generated';
-import { TypeAppliedGiftVoucher, TypePhoneDataInput, TypePromoCode, TypeRegistrationDataInput } from '../../graphql/types';
+import { TypeAppliedGiftVoucherFragment } from '../../graphql/requests/cart/fragments/AppliedGiftVoucherFragment.generated';
+import { TypePromoCodeFragment } from '../../graphql/requests/cart/fragments/PromoCodeFragment.generated';
+import { TypePhoneDataInput, TypeRegistrationDataInput } from '../../graphql/types';
 import 'cypress-real-events';
 import { b2bDomain, PERSIST_STORE_NAME, staticData } from 'fixtures/demodata';
 
@@ -224,8 +226,8 @@ Cypress.Commands.add('addPromoCodeToCartForTest', (promoCode: string) => {
             .then((cart) => {
                 expect(cart.uuid).equal(cartUuid);
                 const appliedCodes = [
-                    ...cart.promoCodes.map((promoCodeLocal: TypePromoCode) => promoCodeLocal.code),
-                    ...cart.giftVouchers.map((giftVoucher: TypeAppliedGiftVoucher) => giftVoucher.code),
+                    ...cart.promoCodes.map((promoCodeLocal: TypePromoCodeFragment) => promoCodeLocal.code),
+                    ...cart.giftVouchers.map((giftVoucher: TypeAppliedGiftVoucherFragment) => giftVoucher.code),
                 ];
                 expect(appliedCodes).to.include(promoCode);
             });
@@ -275,7 +277,7 @@ Cypress.Commands.add('addGiftVoucherToCartForTest', (giftVoucherCode: string) =>
             .then((cart) => {
                 expect(cart.uuid).equal(cartUuid);
                 const appliedGiftVoucherCodes = cart.giftVouchers.map(
-                    (giftVoucher: TypeAppliedGiftVoucher) => giftVoucher.code,
+                    (giftVoucher: TypeAppliedGiftVoucherFragment) => giftVoucher.code,
                 );
                 expect(appliedGiftVoucherCodes).to.include(giftVoucherCode);
             });
