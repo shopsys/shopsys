@@ -84,12 +84,14 @@ test:standards-with-graphql-schema-check:
 test:storefront-standards-with-codegen-with-tests-with-licenses-check:
     stage: test
     <<: *only-default
-    image: node:24.24.0-alpine3.24
+    image: node:26.15.1-alpine3.24
     tags:
         - tests
     needs:
         - build-storefront
     before_script:
+        # Node.js 25+ no longer bundles Corepack
+        - npm install --global --no-audit --no-fund --ignore-scripts corepack@0.37.0
         - corepack enable
         - corepack prepare --activate pnpm@10.34.10
         - pnpm config set store-dir .pnpm-store
@@ -327,8 +329,8 @@ review:
 ai:acceptance-criteria:
     stage: ai-review
     # Digest-pinned like the MCP images, because this job holds the Jira and Claude credentials and a floating tag
-    # would let a silently-updated upstream image run with them. This digest is node:24.24.0-alpine3.24.
-    image: node@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
+    # would let a silently-updated upstream image run with them. This digest is node:26.15.1-alpine3.24.
+    image: node@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f
     # Only public MCP images are used; skip the inherited GitLab registry login before Docker is installed.
     before_script: []
     tags:
@@ -496,8 +498,8 @@ ai:security-review:
     stage: ai-review
     # The same digest-pinned image as ai:acceptance-criteria, so there is one pinned digest to maintain and a
     # silently-updated upstream image can never run while holding the Claude credential.
-    # This digest is node:24.24.0-alpine3.24.
-    image: node@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
+    # This digest is node:26.15.1-alpine3.24.
+    image: node@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f
     # This job does not use Docker or the GitLab registry.
     before_script: []
     tags:
@@ -688,7 +690,7 @@ service:merge_request:
         - chmod +x ./deploy/deploy-project.sh && ./deploy/deploy-project.sh deploy
 
 sentry-release-commits:
-    image: node:24.24.0-alpine3.24
+    image: node:26.15.1-alpine3.24
     stage: deploy
     needs: []
     tags:
