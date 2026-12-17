@@ -13,28 +13,28 @@ export const BlogArticleAuthorBox: FC<BlogArticleAuthorBoxProps> = ({ author }) 
     const { t } = useTranslation();
 
     return (
-        <div className="bg-background-more flex flex-col gap-4 rounded p-5" data-tid={TIDs.blog_article_author_box}>
-            <span className="h5">{t('Author of the article')}</span>
+        <section
+            aria-label={t('Author of the article')}
+            className="border-border-less flex items-start gap-5 border-t pt-8 md:items-center"
+            data-tid={TIDs.blog_article_author_box}
+        >
+            {author.mainImage ? (
+                <Image
+                    alt={getImageAlt(author.mainImage.name, author.name)}
+                    className="size-20 shrink-0 rounded-full object-cover"
+                    height={80}
+                    src={author.mainImage.url}
+                    width={80}
+                />
+            ) : (
+                <UserIcon className="bg-background-more text-text-less size-20 shrink-0 rounded-full p-4" />
+            )}
 
-            <div className="flex items-start gap-4">
-                {author.mainImage ? (
-                    <Image
-                        alt={getImageAlt(author.mainImage.name, author.name)}
-                        className="size-16 shrink-0 rounded-full object-cover"
-                        height={64}
-                        src={author.mainImage.url}
-                        width={64}
-                    />
-                ) : (
-                    <UserIcon className="bg-background text-text-less size-16 shrink-0 rounded-full p-3" />
-                )}
-
-                <div className="flex flex-col gap-1">
-                    <span className="font-bold">{author.name}</span>
-                    {!!author.jobTitle && <span className="text-text-less text-sm">{author.jobTitle}</span>}
-                    {!!author.description && <p className="mt-1 text-sm whitespace-pre-line">{author.description}</p>}
-                </div>
+            <div className="flex flex-col gap-1">
+                <span className="text-xl font-bold">{author.name}</span>
+                {!!author.jobTitle && <span className="text-md text-text-less">{author.jobTitle}</span>}
+                {!!author.description && <p className="text-md mt-2 whitespace-pre-line">{author.description}</p>}
             </div>
-        </div>
+        </section>
     );
 };
