@@ -1,0 +1,11 @@
+{
+    "packages": {
+        "wildcard-vendor/with-plain-tag": [
+            {
+                "version": "3.0.0",
+                "time": "2026-11-20T10:00:00+00:00",
+                "published-time": "2026-11-20T10:05:00+00:00"
+            }
+        ]
+    }
+}

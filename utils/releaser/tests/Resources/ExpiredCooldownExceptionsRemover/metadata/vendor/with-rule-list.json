@@ -1,0 +1,14 @@
+{
+    "packages": {
+        "vendor/with-rule-list": [
+            {
+                "version": "1.0.1",
+                "time": "2026-11-20T10:00:00+00:00",
+                "published-time": "2026-11-20T10:05:00+00:00"
+            },
+            {
+                "version": "1.0.0"
+            }
+        ]
+    }
+}

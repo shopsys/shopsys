@@ -22,6 +22,7 @@ use Shopsys\Releaser\ReleaseWorker\ReleaseCandidate\UpdateChangelogReleaseWorker
 use Shopsys\Releaser\ReleaseWorker\ReleaseCandidate\UpdateLicenseAcknowledgementsReleaseWorker;
 use Shopsys\Releaser\ReleaseWorker\ReleaseCandidate\UpdateUpgradeReleaseWorker;
 use Shopsys\Releaser\ReleaseWorker\ReleaseCandidate\ValidateConflictsInComposerJsonReleaseWorker;
+use Shopsys\Releaser\ReleaseWorker\ReleaseCandidate\ValidateCooldownExceptionsInComposerJsonReleaseWorker;
 use Shopsys\Releaser\ReleaseWorker\ReleaseCandidate\ValidateRequireFormatInComposerJsonReleaseWorker;
 use Shopsys\Releaser\ReleaseWorker\ReleaseCandidate\VerifyCliIsRunningReleaseWorker;
 use Shopsys\Releaser\ReleaseWorker\ReleaseCandidate\VerifyMinorUpgradeReleaseWorker;
@@ -38,6 +39,7 @@ return [
     StopMergingReleaseWorker::class,
     ValidateRequireFormatInComposerJsonReleaseWorker::class,
     ValidateConflictsInComposerJsonReleaseWorker::class,
+    ValidateCooldownExceptionsInComposerJsonReleaseWorker::class,
     SetFrameworkBundleVersionReleaseWorker::class,
     ResolveDocsTodoReleaseWorker::class,
     UpdateChangelogReleaseWorker::class,
