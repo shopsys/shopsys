@@ -11,6 +11,7 @@ import { useCookiesStore } from 'store/useCookiesStore';
 import { createEmptyArray } from 'utils/arrays/createEmptyArray';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { calculatePageSize } from 'utils/loadMore/calculatePageSize';
+import { getValidLoadMore } from 'utils/loadMore/getValidLoadMore';
 import { useCurrentLoadMoreQuery } from 'utils/queryParams/useCurrentLoadMoreQuery';
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { ProductItemProps, ProductListViewModeType } from './ProductListItem';
@@ -52,7 +53,7 @@ export const ProductsList: FC<ProductsListProps> = ({
     productItemProps,
 }) => {
     const { t } = useTranslation();
-    const currentLoadMore = useCurrentLoadMoreQuery();
+    const currentLoadMore = getValidLoadMore(useCurrentLoadMoreQuery());
     const currentPage = useCurrentPageQuery();
     const productListViewMode = useCookiesStore((store) => store.productListViewMode);
     const currentProductListTwClass = getProductListTwClass(productListViewMode);
@@ -67,7 +68,8 @@ export const ProductsList: FC<ProductsListProps> = ({
 
     const isListSkeletonVisible = !products?.length || !!areProductsFetching;
     const isLoadMoreSkeletonVisible = !isListSkeletonVisible && isLoadingMoreProducts && loadingMoreProductsCount > 0;
-    const listSkeleton = (
+    // the crossfade keeps the last skeleton while it fades out, so it is built only while the list loads
+    const listSkeleton = isListSkeletonVisible && (
         <div className={currentProductListTwClass}>
             {createEmptyArray(calculatePageSize(currentLoadMore)).map((_, index) => (
                 <SkeletonModuleProductListItem key={index} productListViewMode={productListViewMode} />
