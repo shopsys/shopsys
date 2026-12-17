@@ -15,7 +15,7 @@ export type TypeBlogArticlesQueryVariables = Exact<{
 }>;
 
 
-export type TypeBlogArticlesQuery = { blogArticles: { __typename: 'BlogArticleConnection', edges: Array<{ __typename: 'BlogArticleEdge', node: { __typename: 'BlogArticle', uuid: string, name: string, link: string, publishDate: string | null, perex: string | null, slug: string, mainImage: { __typename: 'Image', name: string | null, url: string } | null, blogCategories: Array<{ __typename: 'BlogCategory', uuid: string, name: string, link: string, parent: { name: string } | null }> } | null } | null> | null } };
+export type TypeBlogArticlesQuery = { blogArticles: { __typename: 'BlogArticleConnection', edges: Array<{ __typename: 'BlogArticleEdge', node: { __typename: 'BlogArticle', uuid: string, name: string, link: string, publishDate: string | null, perex: string | null, readingTime: number, slug: string, mainImage: { __typename: 'Image', name: string | null, url: string } | null, blogCategories: Array<{ __typename: 'BlogCategory', uuid: string, name: string, link: string, parent: { name: string } | null }> } | null } | null> | null } };
 
 
 export const BlogArticlesQueryDocument = gql`

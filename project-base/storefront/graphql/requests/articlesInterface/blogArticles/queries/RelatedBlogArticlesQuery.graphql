@@ -1,0 +1,7 @@
+query RelatedBlogArticlesQuery($uuid: Uuid!) {
+    blogArticle(uuid: $uuid) {
+        relatedBlogArticles {
+            ...ListedBlogArticleFragment
+        }
+    }
+}

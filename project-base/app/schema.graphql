@@ -328,6 +328,10 @@ type BlogArticle implements Breadcrumb & Slug & ArticleInterface & Hreflang & Se
   perex: String
   "Date and time of the blog article publishing"
   publishDate: DateTime
+  "Estimated reading time of the blog article text in minutes (0 when the article has no text)"
+  readingTime: Int!
+  "Two published blog articles with the publish date closest to this one from its main blog category, filled up from the closest parent categories (the root blog category is used only when it is the main one)"
+  relatedBlogArticles: [BlogArticle!]!
   "SEO attributes of the blog article page"
   seo: SeoAttributes!
   "The blog article URL slug"

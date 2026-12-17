@@ -383,6 +383,10 @@ export type TypeBlogArticle = TypeArticleInterface & TypeBreadcrumb & TypeHrefla
   perex: Maybe<Scalars['String']['output']>;
   /** Date and time of the blog article publishing */
   publishDate: Maybe<Scalars['DateTime']['output']>;
+  /** Estimated reading time of the blog article text in minutes (0 when the article has no text) */
+  readingTime: Scalars['Int']['output'];
+  /** Two published blog articles with the publish date closest to this one from its main blog category, filled up from the closest parent categories (the root blog category is used only when it is the main one) */
+  relatedBlogArticles: Array<TypeBlogArticle>;
   /** SEO attributes of the blog article page */
   seo: TypeSeoAttributes;
   /** The blog article URL slug */

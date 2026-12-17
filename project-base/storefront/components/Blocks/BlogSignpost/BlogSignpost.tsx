@@ -1,7 +1,7 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { Overlay } from 'components/Basic/Overlay/Overlay';
 import { Button } from 'components/Forms/Button/Button';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { ListedBlogCategoryRecursiveType } from 'types/blogCategory';
 import { findActiveBlogCategoryPath } from 'utils/blogCategory/findActiveBlogCategoryPath';
@@ -16,6 +16,7 @@ type BlogSignpostProps = {
 export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeItem }) => {
     const { t } = useTranslation();
     const [isBlogSignpostOpen, setIsBlogSignpostOpen] = useState(false);
+    const navigationId = useId();
     const activeArticleCategoryPathUuids = useMemo(
         () => findActiveBlogCategoryPath(blogCategoryItems, activeItem),
         [activeItem, blogCategoryItems],
@@ -68,7 +69,7 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
             <div className="relative flex flex-col gap-y-2.5">
                 <div className="cursor-pointer xl:cursor-text">
                     <Button
-                        aria-controls="blog-signpost-navigation"
+                        aria-controls={navigationId}
                         aria-expanded={isBlogSignpostOpen}
                         variant="secondary"
                         className={twJoin(
@@ -88,7 +89,7 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
 
                 <nav
                     aria-label={t('Browse articles by topic')}
-                    id="blog-signpost-navigation"
+                    id={navigationId}
                     className={twJoin(
                         'w-full rounded-xl p-4 shadow-[inset_0_0_0_1px] shadow-border-less',
                         isBlogSignpostOpen
@@ -104,6 +105,7 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
                             activePanelPathUuids={activePanelPathUuids}
                             activePanelUuid={activePanelUuid}
                             blogCategory={mainBlogCategory}
+                            panelIdPrefix={navigationId}
                             panelUuidToFocus={panelUuidToFocus}
                             previousPanelUuid={previousPanelUuid}
                             onPanelChange={handlePanelChange}
