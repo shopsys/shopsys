@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Form;
 
+use League\Flysystem\FilesystemOperator;
 use Override;
 use Shopsys\FrameworkBundle\Component\FileUpload\ImageUploadData;
 use Shopsys\FrameworkBundle\Component\Image\Config\ImageConfig;
@@ -21,9 +22,11 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final class ImageUploadType extends AbstractType
 {
@@ -31,6 +34,8 @@ final class ImageUploadType extends AbstractType
         private readonly ImageFacade $imageFacade,
         private readonly ImagesIdsToImagesTransformer $imagesIdsToImagesTransformer,
         private readonly ImageConfig $imageConfig,
+        private readonly ImageProcessor $imageProcessor,
+        private readonly FilesystemOperator $filesystem,
     ) {
     }
 
@@ -39,6 +44,7 @@ final class ImageUploadType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => ImageUploadData::class,
+            'file_content_constraints' => [new Constraints\Callback($this->validateImageContent(...))],
             'entity' => null,
             'image_type' => null,
             'multiple' => null,
@@ -62,6 +68,13 @@ final class ImageUploadType extends AbstractType
                 );
             },
         );
+    }
+
+    public function validateImageContent(File $file, ExecutionContextInterface $context): void
+    {
+        if ($this->imageProcessor->getValidatedImageContent($this->filesystem->read($file->getPathname()), $file->getExtension()) === null) {
+            $context->buildViolation('This file is not a valid image.')->addViolation();
+        }
     }
 
     #[Override]
