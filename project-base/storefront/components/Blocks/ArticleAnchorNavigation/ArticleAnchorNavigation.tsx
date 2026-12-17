@@ -1,7 +1,9 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
+import { ArticleAnchorNavigationIndicator } from 'components/Blocks/ArticleAnchorNavigation/ArticleAnchorNavigationIndicator';
+import { useActiveArticleHeading } from 'components/Blocks/ArticleAnchorNavigation/useActiveArticleHeading';
 import { IconButton } from 'components/Forms/Button/IconButton';
 import { TIDs } from 'cypress/tids';
-import { type MouseEvent, useEffect, useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import { type ArticleHeading } from 'types/articleHeading';
 import { ARTICLE_INTRODUCTION_ANCHOR_ID } from 'utils/articleHeadingAnchors';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -23,13 +25,13 @@ const ArticleAnchorNavigationLink: FC<ArticleAnchorNavigationLinkProps> = ({ hre
         <a
             data-tid={`${TIDs.blog_article_anchor_navigation_link_}${href.slice(1)}`}
             href={href}
+            aria-current={isActive ? 'location' : undefined}
             className={twMergeCustom(
-                'font-secondary text-text-default hover:text-link-hovered flex items-center gap-1 rounded-sm text-sm font-semibold no-underline',
-                isActive && 'text-link-default no-underline',
+                'text-text-less hover:text-text-default block rounded-none py-2 pl-4 text-sm no-underline transition-colors hover:no-underline',
+                isActive && 'text-link-default hover:text-link-default',
             )}
             onClick={onClick}
         >
-            {isActive && <ArrowIcon className="text-link-default rotate-90 transition" />}
             {title}
         </a>
     </li>
@@ -37,19 +39,9 @@ const ArticleAnchorNavigationLink: FC<ArticleAnchorNavigationLinkProps> = ({ hre
 
 export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ headings }) => {
     const { t } = useTranslation();
-    const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
+    const { activeHeadingId, activateHeading } = useActiveArticleHeading(headings.map((heading) => heading.id));
     const [isBackToTopVisible, setIsBackToTopVisible] = useState(false);
-
-    useEffect(() => {
-        const updateActiveHeadingFromHash = () => {
-            setActiveHeadingId(window.location.hash.slice(1) || ARTICLE_INTRODUCTION_ANCHOR_ID);
-        };
-
-        updateActiveHeadingFromHash();
-        window.addEventListener('hashchange', updateActiveHeadingFromHash);
-
-        return () => window.removeEventListener('hashchange', updateActiveHeadingFromHash);
-    }, []);
+    const headingListRef = useRef<HTMLUListElement>(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -73,7 +65,7 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
             return false;
         }
 
-        setActiveHeadingId(headingId);
+        activateHeading(headingId);
         window.history.replaceState(null, '', `#${headingId}`);
         headingElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -87,7 +79,7 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
     };
 
     const handleBackToTopClick = () => {
-        setActiveHeadingId(ARTICLE_INTRODUCTION_ANCHOR_ID);
+        activateHeading(ARTICLE_INTRODUCTION_ANCHOR_ID);
         window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -96,12 +88,15 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
         <>
             <nav
                 aria-label={t('Article content')}
-                className="flex flex-col gap-2.5"
+                className="flex flex-col gap-3"
                 data-tid={TIDs.blog_article_anchor_navigation}
             >
-                <p className="font-secondary font-semibold">{t('Article content')}</p>
+                <p className="font-semibold">{t('Article content')}</p>
 
-                <ul className="bg-background-more flex flex-col gap-2.5 rounded-xl p-5">
+                <ul
+                    ref={headingListRef}
+                    className="before:bg-border-less relative flex flex-col before:absolute before:inset-y-0 before:left-px before:w-px before:rounded-full"
+                >
                     <ArticleAnchorNavigationLink
                         href={`#${ARTICLE_INTRODUCTION_ANCHOR_ID}`}
                         isActive={activeHeadingId === ARTICLE_INTRODUCTION_ANCHOR_ID}
@@ -118,6 +113,7 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
                             onClick={handleAnchorLinkClick(heading.id)}
                         />
                     ))}
+                    <ArticleAnchorNavigationIndicator activeHeadingId={activeHeadingId} listRef={headingListRef} />
                 </ul>
             </nav>
 
