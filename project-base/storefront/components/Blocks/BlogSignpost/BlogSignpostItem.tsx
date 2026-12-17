@@ -8,6 +8,7 @@ type BlogSignpostItemProps = {
     activeItem: string;
     blogCategory: ListedBlogCategoryRecursiveType;
     activeArticleCategoryPathUuids: string[];
+    panelIdPrefix: string;
     onPanelChange: (uuid: string) => void;
 };
 
@@ -15,6 +16,7 @@ export const BlogSignpostItem: FC<BlogSignpostItemProps> = ({
     blogCategory,
     activeItem,
     activeArticleCategoryPathUuids,
+    panelIdPrefix,
     onPanelChange,
 }) => {
     const hasChildren = !!blogCategory.children?.length;
@@ -25,7 +27,7 @@ export const BlogSignpostItem: FC<BlogSignpostItemProps> = ({
         <>
             {hasChildren ? (
                 <button
-                    aria-controls={getBlogSignpostPanelId(blogCategory.uuid)}
+                    aria-controls={getBlogSignpostPanelId(panelIdPrefix, blogCategory.uuid)}
                     className={twMergeCustom(
                         'group flex w-full cursor-pointer items-center justify-between rounded-md bg-background-more px-3 py-2 text-left font-secondary font-semibold text-sm text-text-default transition-colors hover:bg-background-most focus-visible:outline-2 focus-visible:outline-input-border-active focus-visible:outline-offset-2 active:bg-background-most',
                         isInActivePath &&
