@@ -20,10 +20,10 @@ class QueryResultMcpNormalizerTest extends TestCase
         $queryResultMcpNormalizer = new QueryResultMcpNormalizer();
 
         $normalizedRows = $queryResultMcpNormalizer->normalizeRows([
-            ['value' => $value],
+            [$value],
         ]);
 
-        $this->assertSame([['value' => $expectedValue]], $normalizedRows);
+        $this->assertSame([[$expectedValue]], $normalizedRows);
     }
 
     /**

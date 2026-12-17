@@ -208,32 +208,61 @@ class SqlExecutorTest extends TestCase
         );
     }
 
+    public function testExecuteReturnsRowsAsListsOfValuesInOrderOfColumns(): void
+    {
+        $sqlExecutionResult = $this->executeWithQueryResult(2, [['id' => 1, 'catnum' => 'A10']]);
+
+        $this->assertTrue($sqlExecutionResult->isValid);
+        $this->assertSame(['id', 'catnum'], $sqlExecutionResult->data['columns'] ?? null);
+        $this->assertSame([[1, 'A10']], $sqlExecutionResult->data['rows'] ?? null);
+        $this->assertSame(1, $sqlExecutionResult->data['row_count'] ?? null);
+    }
+
+    public function testExecuteRejectsResultWithColumnsOfSameName(): void
+    {
+        $sqlExecutionResult = $this->executeWithQueryResult(2, [['id' => 10]]);
+
+        $this->assertEquals(
+            SqlExecutionResult::createInvalid(SqlExecutor::ERROR_DUPLICATE_COLUMN_NAMES),
+            $sqlExecutionResult,
+        );
+    }
+
+    public function testExecuteReturnsEmptyResult(): void
+    {
+        $sqlExecutionResult = $this->executeWithQueryResult(1, []);
+
+        $this->assertTrue($sqlExecutionResult->isValid);
+        $this->assertSame([], $sqlExecutionResult->data['columns'] ?? null);
+        $this->assertSame([], $sqlExecutionResult->data['rows'] ?? null);
+        $this->assertSame(0, $sqlExecutionResult->data['row_count'] ?? null);
+    }
+
     public function testExecuteReturnsAtMostConfiguredNumberOfRows(): void
     {
+        $sqlExecutionResult = $this->executeWithQueryResult(1, [['id' => 1], ['id' => 2], ['id' => 3]]);
+
+        $this->assertSame(2, $sqlExecutionResult->data['row_count'] ?? null);
+        $this->assertSame([[1], [2]], $sqlExecutionResult->data['rows'] ?? null);
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows
+     */
+    private function executeWithQueryResult(int $columnCount, array $rows): SqlExecutionResult
+    {
         $queryResult = $this->createStub(Result::class);
-        $queryResult->method('fetchAssociative')
-            ->willReturnOnConsecutiveCalls(
-                ['id' => 1],
-                ['id' => 2],
-                ['id' => 3],
-                false,
-            );
+        $queryResult->method('columnCount')->willReturn($columnCount);
+        $queryResult->method('fetchAssociative')->willReturnOnConsecutiveCalls(...[...$rows, false]);
 
         $mcpConnection = $this->createStub(Connection::class);
         $mcpConnection->method('executeQuery')
             ->willReturn($queryResult);
 
-        $sqlExecutionResult = $this->createSqlExecutor(
+        return $this->createSqlExecutor(
             $mcpConnection,
             SqlQueryValidationResult::createValid(self::SIMPLE_SELECT_SQL),
         )->execute(self::SIMPLE_SELECT_SQL);
-
-        $this->assertTrue($sqlExecutionResult->isValid);
-        $this->assertSame(2, $sqlExecutionResult->data['rowCount'] ?? null);
-        $this->assertSame([
-            ['id' => 1],
-            ['id' => 2],
-        ], $sqlExecutionResult->data['rows'] ?? null);
     }
 
     private function createSqlExecutor(

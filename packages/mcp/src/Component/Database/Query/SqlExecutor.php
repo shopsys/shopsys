@@ -14,6 +14,7 @@ class SqlExecutor
 {
     protected const string ERROR_EXECUTION_FAILED = 'SQL execution failed.';
     protected const string ERROR_SYSTEM_UNAVAILABLE = 'System is temporarily unavailable, try it later.';
+    public const string ERROR_DUPLICATE_COLUMN_NAMES = 'The result of the SQL query contains several columns of the same name. Give each of them a unique alias.';
     public const string ERROR_UNDEFINED_COLUMN = 'The SQL query references a column that does not exist or is not exposed through MCP. Use getDatabaseSchema to see the exposed columns.';
     public const string ERROR_UNDEFINED_NAMED_COLUMN_FORMAT = 'The SQL query references the column "%s", which does not exist or is not exposed through MCP. Use getDatabaseSchema to see the exposed columns.';
     public const string ERROR_UNDEFINED_TABLE = 'The SQL query references a table that does not exist. Use getDatabaseTableNames to see the exposed tables.';
@@ -42,31 +43,37 @@ class SqlExecutor
 
         $singleStatementSql = $sqlQueryValidationResult->singleStatementSql;
 
-        $startedAt = microtime(true);
-
         try {
-            $rows = $this->executeQuery($singleStatementSql);
+            return $this->executeQuery($singleStatementSql);
         } catch (DbalException $exception) {
             return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createInvalid($this->getExecutionErrorMessage($exception, $singleStatementSql));
         }
-
-        return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createValid([
-            'columnNames' => $rows !== [] ? array_keys(reset($rows)) : [],
-            'rows' => $rows,
-            'rowCount' => count($rows),
-            'durationMs' => round((microtime(true) - $startedAt) * 1000, 3),
-        ]);
     }
 
     /**
-     * @return array<int, array<string, string|int|float|bool|null>>
+     * The result has the same shape as the one of the tool executeVeverkaSql, so that the AI client reads both the same way.
+     * Only the key truncated is left out, because the validated query always has its own LIMIT.
+     * The names of the columns are taken from the first row, because Result::getColumnName() sends extra queries to the PostgreSQL catalog for every column.
      */
-    protected function executeQuery(string $sql): array
+    protected function executeQuery(string $sql): SqlExecutionResult
     {
+        $startedAt = microtime(true);
         $result = $this->mcpConnection->executeQuery($sql);
 
         try {
-            return $this->queryResultMcpNormalizer->normalizeRows($this->fetchLimitedRows($result));
+            $rows = $this->fetchLimitedRows($result);
+            $columnNames = array_map(strval(...), array_keys($rows[0] ?? []));
+
+            if ($rows !== [] && count($columnNames) < $result->columnCount()) {
+                return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createInvalid(self::ERROR_DUPLICATE_COLUMN_NAMES);
+            }
+
+            return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createValid([
+                'columns' => $columnNames,
+                'rows' => $this->queryResultMcpNormalizer->normalizeRows(array_map(array_values(...), $rows)),
+                'row_count' => count($rows),
+                'duration_ms' => round((microtime(true) - $startedAt) * 1000, 3),
+            ]);
         } finally {
             $result->free();
         }
@@ -131,7 +138,7 @@ class SqlExecutor
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return list<array<string, mixed>>
      */
     protected function fetchLimitedRows(Result $result): array
     {

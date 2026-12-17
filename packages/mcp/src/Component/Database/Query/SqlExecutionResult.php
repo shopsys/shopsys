@@ -8,10 +8,10 @@ class SqlExecutionResult
 {
     /**
      * @param array{
-     *     columnNames: array<string>,
-     *     rows: array<int, array<string, string|int|float|bool|null>>,
-     *     rowCount: int,
-     *     durationMs: float
+     *     columns: list<string>,
+     *     rows: list<list<string|int|float|bool|null>>,
+     *     row_count: int,
+     *     duration_ms: float
      * }|null $data
      */
     protected function __construct(
@@ -23,10 +23,10 @@ class SqlExecutionResult
 
     /**
      * @param array{
-     *     columnNames: array<string>,
-     *     rows: array<int, array<string, string|int|float|bool|null>>,
-     *     rowCount: int,
-     *     durationMs: float
+     *     columns: list<string>,
+     *     rows: list<list<string|int|float|bool|null>>,
+     *     row_count: int,
+     *     duration_ms: float
      * } $data
      */
     public static function createValid(array $data): self
