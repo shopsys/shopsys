@@ -27,7 +27,7 @@ class SearchEventCollectorTest extends TestCase
             return new MockResponse('', ['http_code' => 202]);
         });
         $searchEventCollector = new SearchEventCollector(
-            new VeverkaClient($httpClient, new NullLogger(), new VeverkaConfig('https://veverka.test', 'test-token')),
+            new VeverkaClient($httpClient, new NullLogger(), new VeverkaConfig('https://veverka.test', 'test-token', '')),
         );
 
         $searchEvent = new SearchEvent(SearchEvent::TYPE_SEARCH, 'veverka', 12, new DateTimeImmutable(), 1, 'https://www.example.com', null);

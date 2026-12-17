@@ -59,7 +59,7 @@ class ProductSearchQuery extends AbstractQuery
      */
     protected function shouldCollectSearchEvent(Argument $argument): bool
     {
-        return $this->veverkaConfig->isEnabled()
+        return $this->veverkaConfig->isWritingEnabled()
             && trim($argument['searchInput']['search'] ?? '') !== ''
             && ($argument['after'] ?? '') === ''
             && $argument['filter'] === null;
