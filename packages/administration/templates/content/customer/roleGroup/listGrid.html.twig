@@ -1,0 +1,12 @@
+{% extends '@ShopsysAdministration/datagrid/grid.html.twig' %}
+
+{% block grid_value_cell_id_roles %}
+    {% set allRoles = constant('Shopsys\\FrameworkBundle\\Model\\Customer\\User\\Role\\CustomerUserRole::ROLE_API_ALL') %}
+    {% set assignedRoles = allRoles in value ? [allRoles] : value %}
+
+    <div class="d-flex flex-wrap gap-1">
+        {% for role in assignedRoles %}
+            <span class="badge bg-secondary-lt text-wrap">{{ roleLabels[role] ?? role }}</span>
+        {% endfor %}
+    </div>
+{% endblock %}
