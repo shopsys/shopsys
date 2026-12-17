@@ -11,7 +11,7 @@ import {
     useDeliveryAddressForm,
     useDeliveryAddressFormMeta,
 } from 'components/Pages/Customer/EditProfile/deliveryAddressFormMeta';
-import { mapDeliveryAddress, useCurrentCustomerData } from 'connectors/customer/CurrentCustomer';
+import { mapDeliveryAddress } from 'connectors/customer/CurrentCustomer';
 import { TIDs } from 'cypress/tids';
 import { useCreateDeliveryAddressMutation } from 'graphql/requests/customer/mutations/CreateDeliveryAddressMutation.generated';
 import { useEditDeliveryAddressMutation } from 'graphql/requests/customer/mutations/EditDeliveryAddressMutation.generated';
@@ -24,6 +24,7 @@ import { useErrorHandler } from 'utils/errors/useErrorHandler';
 import { blurInput } from 'utils/forms/blurInput';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
+import { v4 as uuidV4 } from 'uuid';
 
 type DeliveryAddressPopupProps = {
     /**
@@ -41,7 +42,6 @@ type DeliveryAddressPopupProps = {
  */
 export const DeliveryAddressPopup: FC<DeliveryAddressPopupProps> = ({ deliveryAddress, onCreate }) => {
     const { t } = useTranslation();
-    const user = useCurrentCustomerData();
     const [, editDeliveryAddress] = useEditDeliveryAddressMutation();
     const [, createDeliveryAddress] = useCreateDeliveryAddressMutation();
     const closePortalContent = useSessionStore((s) => s.closePortalContent);
@@ -113,13 +113,13 @@ export const DeliveryAddressPopup: FC<DeliveryAddressPopupProps> = ({ deliveryAd
             return;
         }
 
-        // the API returns all addresses of the customer, the created one is the one that was not there before
-        const previousDeliveryAddressUuids =
-            user?.deliveryAddresses.map((savedDeliveryAddress) => savedDeliveryAddress.uuid) ?? [];
+        // the API returns all addresses of the customer, so the new address gets its UUID here and is found by it,
+        // even when another window added an address in the meantime
+        const createdDeliveryAddressUuid = uuidV4();
 
         const createDeliveryAddressResult = await createDeliveryAddress({
             input: {
-                uuid: null,
+                uuid: createdDeliveryAddressUuid,
                 ...mutationInput,
             },
         });
@@ -130,7 +130,7 @@ export const DeliveryAddressPopup: FC<DeliveryAddressPopupProps> = ({ deliveryAd
         }
 
         const createdDeliveryAddress = createDeliveryAddressResult.data?.CreateDeliveryAddress.find(
-            (savedDeliveryAddress) => !previousDeliveryAddressUuids.includes(savedDeliveryAddress.uuid),
+            (savedDeliveryAddress) => savedDeliveryAddress.uuid === createdDeliveryAddressUuid,
         );
 
         showSuccessMessage(t('Your delivery address has been created'));

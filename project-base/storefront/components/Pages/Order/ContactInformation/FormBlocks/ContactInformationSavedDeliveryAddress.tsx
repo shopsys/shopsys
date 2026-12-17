@@ -64,14 +64,13 @@ export const ContactInformationSavedDeliveryAddress: FC<ContactInformationSavedD
         deliveryAddressList.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')?.focus();
     };
 
-    // Button does not forward its ref, so the row looks the button up
-    const focusChangeButtonWhenRendered = (selectedDeliveryAddressRow: HTMLDivElement | null) => {
-        if (!selectedDeliveryAddressRow || pendingFocusRef.current !== 'changeButton') {
+    const focusChangeButtonWhenRendered = (changeButton: HTMLButtonElement | null) => {
+        if (!changeButton || pendingFocusRef.current !== 'changeButton') {
             return;
         }
 
         pendingFocusRef.current = null;
-        selectedDeliveryAddressRow.querySelector('button')?.focus();
+        changeButton.focus();
     };
 
     if (deliveryAddresses.length === 0) {
@@ -129,7 +128,6 @@ export const ContactInformationSavedDeliveryAddress: FC<ContactInformationSavedD
                 {!isDeliveryAddressListOpen && selectedDeliveryAddress && (
                     <AnimateCollapseDiv key="selected-delivery-address" className="block!">
                         <div
-                            ref={focusChangeButtonWhenRendered}
                             className={twJoin('flex items-start justify-between gap-4 py-4', FIELD_BOX_ROW_CLASS_NAME)}
                             data-tid={TIDs.contact_information_selected_delivery_address}
                         >
@@ -142,6 +140,7 @@ export const ContactInformationSavedDeliveryAddress: FC<ContactInformationSavedD
                                 aria-describedby={selectedDeliveryAddressId}
                                 aria-label={t('Change delivery address', { ns: 'accessibility' })}
                                 className="shrink-0"
+                                ref={focusChangeButtonWhenRendered}
                                 size="small"
                                 tid={TIDs.contact_information_change_delivery_address_button}
                                 variant="outline"
