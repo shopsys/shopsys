@@ -192,7 +192,47 @@
             "cooldown": {
                 "period": "7 days",
                 "ignore": {
-                    "shopsys/*": "Our own packages, projects need to install new releases right after they are tagged"
+                    "shopsys/*": "Our own packages, projects need to install new releases right after they are tagged",
+                    "guzzlehttp/guzzle": {
+                        "constraint": "7.19.1",
+                        "reason": "security release fixing PKSA-m2sm-vwsc-j9wy, removable after 2026-12-24"
+                    },
+                    "guzzlehttp/psr7": {
+                        "constraint": "2.13.8",
+                        "reason": "required by guzzlehttp/guzzle 7.19.1 fixing PKSA-m2sm-vwsc-j9wy, removable after 2026-12-22"
+                    },
+                    "scheb/2fa-bundle": {
+                        "constraint": "7.17.0",
+                        "reason": "security release fixing PKSA-h4jw-3vfp-6m6r and 5 more advisories, removable after 2026-12-22"
+                    },
+                    "scheb/2fa-email": {
+                        "constraint": "7.17.0",
+                        "reason": "security release fixing PKSA-g6b5-74bb-mpwx, removable after 2026-12-22"
+                    },
+                    "scheb/2fa-google-authenticator": {
+                        "constraint": "7.17.0",
+                        "reason": "required by scheb/2fa-bundle 7.17.0 fixing PKSA-h4jw-3vfp-6m6r, removable after 2026-12-22"
+                    },
+                    "symfony/*": {
+                        "constraint": "7.4.27",
+                        "reason": "security release fixing PKSA-496j-r5k5-v5rj, PKSA-8c2p-bf47-97n3 and other advisories of 16 components, removable after 2026-12-23"
+                    },
+                    "symfony/ux-icons": {
+                        "constraint": "2.36.5",
+                        "reason": "security release fixing PKSA-wjn2-g8wh-hgtc and 4 more advisories, removable after 2026-12-22"
+                    },
+                    "symfony/ux-live-component": {
+                        "constraint": "3.9.1",
+                        "reason": "security release fixing PKSA-pftt-tv87-jfwt and 6 more advisories, removable after 2026-12-23"
+                    },
+                    "symfony/ux-twig-component": {
+                        "constraint": "3.9.1",
+                        "reason": "required by symfony/ux-live-component 3.9.1 fixing PKSA-pftt-tv87-jfwt, removable after 2026-12-22"
+                    },
+                    "webonyx/graphql-php": {
+                        "constraint": "15.53.2",
+                        "reason": "security release fixing PKSA-y19g-qzpp-y38g, removable after 2026-12-24"
+                    }
                 }
             }
         }
