@@ -7,6 +7,7 @@ import { BlogLayout } from 'components/Layout/BlogLayout';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { BlogArticleAuthorBox } from 'components/Pages/BlogArticle/BlogArticleAuthorBox';
 import { BlogArticleByline } from 'components/Pages/BlogArticle/BlogArticleByline';
+import { BlogArticleRelatedArticles } from 'components/Pages/BlogArticle/BlogArticleRelatedArticles';
 import { TIDs } from 'cypress/tids';
 import { TypeBlogArticleDetailFragment } from 'graphql/requests/articlesInterface/blogArticles/fragments/BlogArticleDetailFragment.generated';
 import { useMemo } from 'react';
@@ -75,6 +76,8 @@ export const BlogArticleDetailContent: FC<BlogArticleDetailContentProps> = ({ bl
                 )}
 
                 {blogArticle.author && <BlogArticleAuthorBox author={blogArticle.author} />}
+
+                <BlogArticleRelatedArticles key={blogArticle.uuid} blogArticleUuid={blogArticle.uuid} />
             </BlogLayout>
 
             <DeferredLastVisitedProducts />
