@@ -1,0 +1,14 @@
+{
+    "packages": {
+        "vendor/in-cooldown": [
+            {
+                "version": "2.0.1",
+                "time": "2026-12-12T10:00:00+00:00",
+                "published-time": "2026-12-12T10:05:00+00:00"
+            },
+            {
+                "version": "2.0.0"
+            }
+        ]
+    }
+}

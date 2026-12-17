@@ -1,7 +1,6 @@
 import type { ReviewedProductVariantType } from 'components/Blocks/ProductReviews/productReviewTypes';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { TypeFileFragment } from 'graphql/requests/files/fragments/FileFragment.generated';
-import { TypeParameterFragment } from 'graphql/requests/parameters/fragments/ParameterFragment.generated';
 import { TypeProductReviewConnectionFragment } from 'graphql/requests/productReviews/fragments/ProductReviewConnectionFragment.generated';
 import { TypeListedProductFragment } from 'graphql/requests/products/fragments/ListedProductFragment.generated';
 import { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
@@ -19,7 +18,7 @@ import { PRODUCT_DETAIL_SECTIONS_IDS } from './productDetailSectionsConstants';
 
 type ProductDetailSectionsProps = {
     description: string | null;
-    parameters: TypeParameterFragment[];
+    parameters: TypeProductDetailFragment['parameters'];
     relatedProducts: TypeListedProductFragment[];
     files: TypeFileFragment[];
     product?: TypeProductDetailFragment;

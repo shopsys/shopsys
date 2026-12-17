@@ -5000,6 +5000,15 @@ Status of the complaint
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="complaint.statustype">statusType</strong></td>
+<td valign="top"><a href="#complaintstatusenum">ComplaintStatusEnum</a>!</td>
+<td>
+
+Type of the complaint status
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="complaint.uuid">uuid</strong></td>
 <td valign="top"><a href="#uuid">Uuid</a>!</td>
 <td>
@@ -8753,6 +8762,15 @@ Represents a parameter
 </thead>
 <tbody>
 <tr>
+<td colspan="2" valign="top"><strong id="parameter.explanation">explanation</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Localized explanation of the parameter
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="parameter.group">group</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td>
@@ -8820,6 +8838,15 @@ Parameter filter option
 </thead>
 <tbody>
 <tr>
+<td colspan="2" valign="top"><strong id="parametercheckboxfilteroption.explanation">explanation</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Localized explanation of the parameter
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="parametercheckboxfilteroption.iscollapsed">isCollapsed</strong></td>
 <td valign="top"><a href="#boolean">Boolean</a>!</td>
 <td>
@@ -8882,6 +8909,15 @@ Parameter filter option
 </thead>
 <tbody>
 <tr>
+<td colspan="2" valign="top"><strong id="parametercolorfilteroption.explanation">explanation</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Localized explanation of the parameter
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="parametercolorfilteroption.iscollapsed">isCollapsed</strong></td>
 <td valign="top"><a href="#boolean">Boolean</a>!</td>
 <td>
@@ -8943,6 +8979,15 @@ Parameter filter option
 </tr>
 </thead>
 <tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="parametersliderfilteroption.explanation">explanation</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Localized explanation of the parameter
+
+</td>
+</tr>
 <tr>
 <td colspan="2" valign="top"><strong id="parametersliderfilteroption.iscollapsed">isCollapsed</strong></td>
 <td valign="top"><a href="#boolean">Boolean</a>!</td>
@@ -11758,6 +11803,15 @@ Returns User consent policy article's url
 </tr>
 </thead>
 <tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="slideritem.buttontext">buttonText</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Custom text for the slider button
+
+</td>
+</tr>
 <tr>
 <td colspan="2" valign="top"><strong id="slideritem.description">description</strong></td>
 <td valign="top"><a href="#string">String</a></td>
@@ -17406,6 +17460,15 @@ Represents parameter filter option
 </tr>
 </thead>
 <tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="parameterfilteroptioninterface.explanation">explanation</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Localized explanation of the parameter
+
+</td>
+</tr>
 <tr>
 <td colspan="2" valign="top"><strong id="parameterfilteroptioninterface.iscollapsed">isCollapsed</strong></td>
 <td valign="top"><a href="#boolean">Boolean</a>!</td>

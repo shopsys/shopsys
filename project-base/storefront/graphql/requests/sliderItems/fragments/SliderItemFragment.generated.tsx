@@ -16,7 +16,7 @@ export type TypeFriendlyUrlRouteEnum =
   | 'FRONT_PRODUCT_LIST'
   | 'FRONT_STORES_DETAIL';
 
-export type TypeSliderItemFragment = { __typename: 'SliderItem', uuid: string, name: string, link: string, routeName: Types.TypeFriendlyUrlRouteEnum | null, description: string | null, rgbBackgroundColor: string, opacity: number, webMainImage: { __typename: 'Image', name: string | null, url: string }, mobileMainImage: { __typename: 'Image', name: string | null, url: string } };
+export type TypeSliderItemFragment = { __typename: 'SliderItem', uuid: string, name: string, link: string, routeName: Types.TypeFriendlyUrlRouteEnum | null, description: string | null, buttonText: string | null, rgbBackgroundColor: string, opacity: number, webMainImage: { __typename: 'Image', name: string | null, url: string }, mobileMainImage: { __typename: 'Image', name: string | null, url: string } };
 
 export const SliderItemFragment = gql`
     fragment SliderItemFragment on SliderItem {
@@ -26,6 +26,7 @@ export const SliderItemFragment = gql`
   link
   routeName
   description
+  buttonText
   rgbBackgroundColor
   opacity
   webMainImage: mainImage(type: "web") {

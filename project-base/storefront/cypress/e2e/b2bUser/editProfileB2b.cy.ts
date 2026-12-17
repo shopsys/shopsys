@@ -20,6 +20,16 @@ describe('Edit Profile B2B Restrictions', () => {
         initializePersistStoreInLocalStorageToDefaultValues();
     });
 
+    it('redirects a catalog user from the overview to the profile and omits the overview from navigation', () => {
+        loginAndVisitB2bPage('catalogUser', b2bUrl.customer.overview);
+
+        cy.location('pathname').should('eq', b2bUrl.customer.editProfile);
+        cy.getByTID([TIDs.user_menu_edit_profile_link]).should('exist');
+        cy.getByTID([TIDs.user_menu_account_overview_link]).should('not.exist');
+        cy.getByTID([TIDs.breadcrumbs_tail]).should('exist');
+        cy.getByTID([TIDs.breadcrumbs]).find('a').should('have.length', 1).and('have.attr', 'href', '/');
+    });
+
     describe('As B2B Owner (can manage company data)', () => {
         beforeEach(() => {
             loginAndVisitB2bPage('owner', b2bUrl.customer.editProfile);

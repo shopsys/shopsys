@@ -67,6 +67,7 @@ const props: FilterPanelProps = {
         parameters: [
             {
                 __typename: 'ParameterCheckboxFilterOption',
+                explanation: null,
                 uuid: 'material',
                 name: 'Material',
                 isCollapsed: false,
@@ -83,6 +84,7 @@ const props: FilterPanelProps = {
             },
             {
                 __typename: 'ParameterColorFilterOption',
+                explanation: null,
                 uuid: 'color',
                 name: 'Color',
                 isCollapsed: false,
@@ -101,6 +103,7 @@ const props: FilterPanelProps = {
             },
             {
                 __typename: 'ParameterSliderFilterOption',
+                explanation: null,
                 singleValueCount: null,
                 uuid: 'size',
                 name: 'Screen size',
@@ -113,6 +116,7 @@ const props: FilterPanelProps = {
             },
             {
                 __typename: 'ParameterCheckboxFilterOption',
+                explanation: null,
                 uuid: 'connection',
                 name: 'Connection',
                 isCollapsed: false,
@@ -120,6 +124,7 @@ const props: FilterPanelProps = {
             },
             {
                 __typename: 'ParameterCheckboxFilterOption',
+                explanation: null,
                 uuid: 'warranty',
                 name: 'Warranty',
                 isCollapsed: false,
@@ -127,6 +132,7 @@ const props: FilterPanelProps = {
             },
             {
                 __typename: 'ParameterCheckboxFilterOption',
+                explanation: null,
                 uuid: 'advanced',
                 name: 'Advanced',
                 isCollapsed: false,

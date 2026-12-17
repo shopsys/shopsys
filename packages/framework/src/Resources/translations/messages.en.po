@@ -553,6 +553,9 @@ msgstr ""
 msgid "Bulk promo code generation"
 msgstr ""
 
+msgid "Button text"
+msgstr ""
+
 msgid "Buy quantity"
 msgstr ""
 
@@ -620,6 +623,9 @@ msgid "Category description"
 msgstr ""
 
 msgid "Category name"
+msgstr ""
+
+msgid "Category settings on the main page successfully changed"
 msgstr ""
 
 msgid "Category with prefilled filters"
@@ -1579,6 +1585,9 @@ msgstr ""
 msgid "Expected restocking date"
 msgstr ""
 
+msgid "Explanation"
+msgstr ""
+
 msgid "Ext."
 msgstr ""
 
@@ -2222,9 +2231,6 @@ msgid "Name must be defined."
 msgstr ""
 
 msgid "Name prefix"
-msgstr ""
-
-msgid "Name serves only for internal use within the administration"
 msgstr ""
 
 msgid "Name serves only for internal use within the administration."
@@ -3356,6 +3362,9 @@ msgid "Show in price comparison feeds"
 msgstr ""
 
 msgid "Show in the category"
+msgstr ""
+
+msgid "Show more"
 msgstr ""
 
 msgid "Site"

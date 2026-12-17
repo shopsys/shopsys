@@ -120,6 +120,7 @@ class ProductElasticsearchConverter
             $filledParameter['parameter_id'] = $parameter['parameter_id'] ?? '';
             $filledParameter['parameter_uuid'] = $parameter['parameter_uuid'] ?? '';
             $filledParameter['parameter_name'] = $parameter['parameter_name'] ?? '';
+            $filledParameter['parameter_explanation'] = $parameter['parameter_explanation'] ?? null;
             $filledParameter['parameter_value_id'] = $parameter['parameter_value_id'] ?? '';
             $filledParameter['parameter_value_uuid'] = $parameter['parameter_value_uuid'] ?? '';
             $filledParameter['parameter_value_text'] = $parameter['parameter_value_text'] ?? '';

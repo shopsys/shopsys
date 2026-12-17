@@ -553,6 +553,9 @@ msgstr "Hromadné upravovanie dokončené"
 msgid "Bulk promo code generation"
 msgstr "Hromadné generovanie promo kódov"
 
+msgid "Button text"
+msgstr "Text tlačidla"
+
 msgid "Buy quantity"
 msgstr "Kupované množstvo"
 
@@ -621,6 +624,9 @@ msgstr "Popis kategórie"
 
 msgid "Category name"
 msgstr "Názov kategórie"
+
+msgid "Category settings on the main page successfully changed"
+msgstr "Nastavenia kategórií na hlavnej stránke boli úspešne zmenené."
 
 msgid "Category with prefilled filters"
 msgstr "Kategória s predvyplnénými filtrami"
@@ -1579,6 +1585,9 @@ msgstr "Očakávané maximálne trvanie"
 msgid "Expected restocking date"
 msgstr "Predpokladaný dátum naskladnenia"
 
+msgid "Explanation"
+msgstr "Vysvetlivka"
+
 msgid "Ext."
 msgstr "Ext."
 
@@ -2223,9 +2232,6 @@ msgstr "Názov musí byť definovaný."
 
 msgid "Name prefix"
 msgstr "Predpona názvu"
-
-msgid "Name serves only for internal use within the administration"
-msgstr "Názov slúži iba pre interné použitie v rámci administrácie"
 
 msgid "Name serves only for internal use within the administration."
 msgstr "Názov slúži iba pre interné použitie v rámci administrácie."
@@ -3357,6 +3363,9 @@ msgstr "Zobrazovať vo feedoch pre porovnávače tovaru"
 
 msgid "Show in the category"
 msgstr "Zobraziť in the category"
+
+msgid "Show more"
+msgstr "Zobraziť viac"
 
 msgid "Site"
 msgstr "Stránka"

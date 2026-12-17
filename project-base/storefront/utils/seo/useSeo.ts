@@ -51,7 +51,7 @@ export const useSeo = ({
     const router = useRouter();
 
     const [{ data: settingsData }] = useSettingsQuery();
-    const seoPage = useSeoPage();
+    const { seoPage, isSeoPageFetching } = useSeoPage();
 
     const titleSuffix = settingsData?.settings?.seo.titleAddOn;
     const organization = settingsData?.settings?.seo.organization;
@@ -76,6 +76,7 @@ export const useSeo = ({
     const ogImageUrl = ogImageSource ? `${ogImageSource.url}?preset=og` : undefined;
 
     return {
+        isSeoPageFetching,
         title: title ?? '',
         titleSuffix: titleSuffix ?? '',
         description: seoPage?.seo.metaDescription || getMetaDescription(seo?.metaDescription, defaultDescription),

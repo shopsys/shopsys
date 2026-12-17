@@ -1,3 +1,4 @@
+import { ParameterExplanation } from 'components/Blocks/Product/ParameterExplanation';
 import { KeyboardEvent, ReactElement, useEffect, useId, useRef, useState } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
@@ -5,6 +6,7 @@ import { twMergeCustom } from 'utils/twMerge';
 export type FilterPanelGroup = {
     id: string;
     title: string;
+    explanation?: string | null;
     isActive: boolean;
     isAvailable: boolean;
     content: ReactElement;
@@ -128,7 +130,10 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
                         }
                     }}
                 >
-                    <h3 className="mb-6 font-secondary font-semibold text-xl">{selectedGroup.title}</h3>
+                    <div className="mb-6 flex items-center gap-1">
+                        <h3 className="font-secondary font-semibold text-xl">{selectedGroup.title}</h3>
+                        <ParameterExplanation explanation={selectedGroup.explanation} name={selectedGroup.title} />
+                    </div>
                     {isSelectedGroupAvailable ? (
                         <div key={selectedGroup.id}>{selectedGroup.content}</div>
                     ) : (

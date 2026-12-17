@@ -10,7 +10,8 @@ export const getLoginUrlWithRedirect = (
 ): string => {
     const [loginUrl] = getInternationalizedStaticUrls(['/login'], domainUrl);
 
-    const redirectQuery = redirectTargetUrl.length > 0 ? `?r=${getStringWithoutLeadingSlash(redirectTargetUrl)}` : '';
+    const redirectQuery =
+        redirectTargetUrl.length > 0 ? `?r=${encodeURIComponent(getStringWithoutLeadingSlash(redirectTargetUrl))}` : '';
 
     return getBasePathWithLocale(`${loginUrl}${redirectQuery}`, context);
 };

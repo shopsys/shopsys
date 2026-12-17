@@ -1,0 +1,69 @@
+name: Remove expired cooldown exceptions
+
+on:
+    schedule:
+        -   cron: '0 3 * * *'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: remove-expired-cooldown-exceptions
+    cancel-in-progress: false
+
+jobs:
+    remove-expired-cooldown-exceptions:
+        name: Remove expired cooldown exceptions from composer.json files
+        runs-on: ubuntu-22.04
+        timeout-minutes: 10
+        env:
+            PULL_REQUEST_BRANCH: automation/remove-expired-cooldown-exceptions
+        steps:
+            -   name: GIT checkout with the token whose pushes trigger CI
+                uses: actions/checkout@v7
+                with:
+                    token: ${{ secrets.ACTIONS_GIT_PUSH_TOKEN }}
+            -   name: Remove expired cooldown exceptions
+                env:
+                    PHP_IMAGE: php:8.5-cli@sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618
+                run: |
+                    docker run --rm \
+                        --volume "${PWD}/.github/scripts/remove-expired-cooldown-exceptions.php:/monorepo/.github/scripts/remove-expired-cooldown-exceptions.php:ro" \
+                        --volume "${PWD}/utils/releaser/src/ExpiredCooldownExceptionsRemover.php:/monorepo/utils/releaser/src/ExpiredCooldownExceptionsRemover.php:ro" \
+                        --volume "${PWD}/composer.json:/monorepo/composer.json" \
+                        --volume "${PWD}/project-base/app/composer.json:/monorepo/project-base/app/composer.json" \
+                        --workdir /monorepo \
+                        "${PHP_IMAGE}" php .github/scripts/remove-expired-cooldown-exceptions.php composer.json project-base/app/composer.json
+            -   name: Open pull request with the removal
+                env:
+                    GH_TOKEN: ${{ secrets.ACTIONS_GIT_PUSH_TOKEN }}
+                    BASE_BRANCH: ${{ github.ref_name }}
+                run: |
+                    if git diff --quiet -- composer.json project-base/app/composer.json; then
+                        echo "No cooldown exception is expired."
+                        exit 0
+                    fi
+
+                    if git fetch --quiet origin "${PULL_REQUEST_BRANCH}" && git diff --quiet FETCH_HEAD -- composer.json project-base/app/composer.json; then
+                        echo "The pull request branch already holds this removal."
+                    else
+                        git config user.name 'ShopsysBot'
+                        git config user.email 'shopsysbot@users.noreply.github.com'
+                        git checkout -B "${PULL_REQUEST_BRANCH}"
+                        git add composer.json project-base/app/composer.json
+                        git commit -m "removed expired cooldown exceptions"
+                        git push --force origin "${PULL_REQUEST_BRANCH}"
+                    fi
+
+                    if [ -n "$(gh pr list --head "${PULL_REQUEST_BRANCH}" --state open --json number --jq '.[].number')" ]; then
+                        echo "The pull request is already open."
+                        exit 0
+                    fi
+
+                    gh pr create \
+                        --base "${BASE_BRANCH}" \
+                        --head "${PULL_REQUEST_BRANCH}" \
+                        --label "split and check packages" \
+                        --title "Remove expired cooldown exceptions" \
+                        --body "The versions covered by the removed exceptions in \`config.policy.cooldown.ignore\` are already older than the cooldown period, so the exceptions have no effect anymore and the dependencies resolve to the same versions without them."

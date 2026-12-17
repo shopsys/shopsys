@@ -33,6 +33,7 @@ class ParameterWithValuesFactory
         return [
             'uuid' => $product['parameter_uuid'],
             'name' => $product['parameter_name'],
+            'explanation' => $product['parameter_explanation'] ?? null,
             'group' => $product['parameter_group'],
             'type' => $product['parameter_type'],
             'unit' => $product['parameter_unit'] ? ['name' => $product['parameter_unit']] : null,

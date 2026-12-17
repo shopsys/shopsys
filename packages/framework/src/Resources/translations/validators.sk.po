@@ -166,6 +166,9 @@ msgstr "Priehľadnosť musí byť medzi {{ min }} a {{ max }}"
 msgid "Opening hours setting is not valid"
 msgstr "Nastavenie otváracích hodín nie je platné"
 
+msgid "Parameter explanation cannot be longer than {{ limit }} characters"
+msgstr "Vysvetlivka parametra nesmie byť dlhšia ako {{ limit }} znakov"
+
 msgid "Parameter group name cannot be longer than {{ limit }} characters"
 msgstr "Názov skupiny parametrov nemôže byť dlhší ako {{ limit }} znakov"
 

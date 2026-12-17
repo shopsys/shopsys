@@ -697,6 +697,7 @@ class ParameterRepository
                 pv.id as parameter_value_id,
                 p.uuid as parameter_uuid,
                 pt.name as parameter_name,
+                pt.explanation as parameter_explanation,
                 pv.uuid as parameter_value_uuid,
                 pv.text as parameter_value_text,
                 pv.numericValue as parameter_value_numeric_value,

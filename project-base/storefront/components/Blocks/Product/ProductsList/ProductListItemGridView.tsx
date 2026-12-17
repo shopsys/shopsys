@@ -101,6 +101,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
 
             <div className="grid grow grid-cols-1 grid-rows-[auto_auto_minmax(0,1fr)_auto_auto_auto_auto]">
                 <ExtendedNextLink
+                    data-pagination-item-link
                     preventRedirectOnTextSelection
                     className="group/product-link col-start-1 row-start-1 row-end-7 -mx-2.5 grid select-text grid-cols-1 grid-rows-subgrid rounded-xl px-2.5 text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden sm:-mx-5 sm:px-5"
                     data-focus-color="preserve"

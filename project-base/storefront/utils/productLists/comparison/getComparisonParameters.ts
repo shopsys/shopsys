@@ -3,6 +3,7 @@ import { TypeProductInProductListFragment } from 'graphql/requests/productLists/
 export type ComparisonParameter = {
     uuid: string;
     name: string;
+    explanation: string | null;
     group: string | null;
     unit: string | null;
     values: (string[] | null)[];
@@ -37,6 +38,7 @@ export const getComparisonParameters = (
         return {
             uuid: parameter.uuid,
             name: parameter.name,
+            explanation: parameter.explanation,
             group: parameter.group,
             unit: parameter.unit?.name ?? null,
             values,

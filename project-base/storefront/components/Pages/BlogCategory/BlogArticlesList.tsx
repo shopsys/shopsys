@@ -3,6 +3,7 @@ import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNext
 import { Flag } from 'components/Basic/Flag/Flag';
 import { Image } from 'components/Basic/Image/Image';
 import { SkeletonModuleArticleBlog } from 'components/Blocks/Skeleton/SkeletonModuleArticleBlog';
+import { usePaginatedListRef } from 'components/providers/PaginationProvider';
 import { DEFAULT_BLOG_PAGE_SIZE } from 'config/constants';
 import { TIDs } from 'cypress/tids';
 import { TypeListedBlogArticleFragment } from 'graphql/requests/articlesInterface/blogArticles/fragments/ListedBlogArticleFragment.generated';
@@ -16,11 +17,13 @@ type BlogArticlesListProps = {
 };
 
 export const BlogArticlesList: FC<BlogArticlesListProps> = ({ blogArticles, isLoadingMoreBlogCategoryArticles }) => {
+    const listRef = usePaginatedListRef();
     return (
-        <ul className="flex w-full flex-col gap-y-5">
+        <ul ref={listRef} className="flex w-full flex-col gap-y-5">
             {blogArticles.map((blogArticle) => (
                 <li key={blogArticle.uuid} className="w-full">
                     <ExtendedNextLink
+                        data-pagination-item-link
                         href={blogArticle.link}
                         type="blogArticle"
                         className={twJoin(

@@ -109,6 +109,12 @@ export const useProductListMetadata = (
         fetching: !hydrated || (eligible && (result.fetching || (summary === undefined && !result.error))),
         readyForDetails:
             eligible && !mutating && !result.fetching && !result.stale && !result.error && summary !== undefined,
+        getCachedSummary: () =>
+            client.readQuery<TypeProductListSummaryQuery, TypeProductListSummaryQueryVariables>(
+                ProductListSummaryQueryDocument,
+                { input: { type, uuid: getSelection().uuid } },
+                { requestPolicy: 'cache-only' },
+            )?.data?.productList,
         getSelection,
         isCurrentSelection,
         invalidate,

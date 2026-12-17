@@ -3,7 +3,6 @@ import { ProductDetailFilesSection } from 'components/Pages/ProductDetail/Produc
 import { ProductDetailParametersSection } from 'components/Pages/ProductDetail/ProductDetailSections/ProductDetailParametersSection';
 import { ProductDetailStickyAction } from 'components/Pages/ProductDetail/ProductDetailSections/ProductDetailStickyAction';
 import { TypeFileFragment } from 'graphql/requests/files/fragments/FileFragment.generated';
-import { TypeParameterFragment } from 'graphql/requests/parameters/fragments/ParameterFragment.generated';
 import { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
 import { TypeParameterTypeEnum } from 'graphql/types';
 import { createRef } from 'react';
@@ -44,8 +43,9 @@ vi.mock('utils/i18n/useTranslationWrapper', () => ({
     }),
 }));
 
-const parameter: TypeParameterFragment = {
+const parameter: TypeProductDetailFragment['parameters'][number] = {
     __typename: 'Parameter',
+    explanation: null,
     group: 'Display',
     name: 'Technology',
     type: TypeParameterTypeEnum.Checkbox,
@@ -108,6 +108,22 @@ describe('Product detail accessibility', () => {
         expect(rowHeader).toHaveAttribute('scope', 'row');
         expect(screen.getAllByText('Technology')).toHaveLength(1);
         expect(screen.getByRole('cell', { name: 'LED' })).toBeInTheDocument();
+    });
+
+    test('only offers explanations for parameters with translated text', () => {
+        renderWithTooltipProvider(
+            <ProductDetailParametersSection
+                parameters={[
+                    parameter,
+                    { ...parameter, name: 'Panel', uuid: 'panel', explanation: 'Panel technology' },
+                ]}
+                sectionRef={createRef()}
+            />,
+        );
+
+        expect(screen.queryByRole('button', { name: 'Explanation for Technology' })).not.toBeInTheDocument();
+        fireEvent.focus(screen.getByRole('button', { name: 'Explanation for Panel' }));
+        expect(screen.getByRole('tooltip')).toHaveTextContent('Panel technology');
     });
 
     test('includes the PDF format and file size in file link names', () => {

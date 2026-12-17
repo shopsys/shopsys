@@ -208,6 +208,7 @@ export const url = {
         orderDetail: route['/order-detail/:urlHash']?.replace('/:urlHash', '') as string,
     },
     customer: {
+        overview: route['/customer'] as string,
         orders: route['/customer/orders'] as string,
         editProfile: route['/customer/edit-profile'] as string,
         complaints: route['/customer/complaints'] as string,
@@ -243,6 +244,7 @@ export const b2bUrl = {
         ) as string,
     },
     customer: {
+        overview: b2bRoute['/customer'] as string,
         users: b2bRoute['/customer/users'] as string,
         complaints: b2bRoute['/customer/complaints'] as string,
         newComplaint: b2bRoute['/customer/new-complaint'] as string,

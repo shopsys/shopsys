@@ -20,12 +20,11 @@ description: The command catalog for this Shopsys project — how to build, run,
 ./scripts/mutagen-down.sh    # stop everything
 
 # macOS — manual Mutagen workflow
-docker compose --profile mutagen up -d   # start sidecar containers first
-mutagen project start                    # start file sync
-mutagen sync list                        # wait for "Watching"
-docker compose up -d                     # start remaining containers
-mutagen project terminate                # stop file sync (before stopping containers)
-docker compose --profile mutagen down    # stop all containers
+docker compose up -d mutagen-php-fpm mutagen-storefront   # start only the sidecar containers first
+mutagen project start                                     # start file sync
+docker compose up -d                                      # start remaining containers
+mutagen project terminate                                 # stop file sync (before stopping containers)
+docker compose --profile mutagen down                     # stop all containers
 ```
 
 Services: main app `http://127.0.0.1:8000` · admin `http://127.0.0.1:8000/admin` · storefront `http://127.0.0.1:3000` · Adminer `http://127.0.0.1:1100`.

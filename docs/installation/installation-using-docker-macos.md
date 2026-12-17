@@ -18,6 +18,7 @@ This solution uses [_Mutagen_](https://mutagen.io) (for relatively fast two-way 
     - At least version **8.5 or higher**
 - [Composer](https://getcomposer.org/doc/00-intro.md#installation-linux-unix-osx)
 - [Docker Desktop](https://docs.docker.com/engine/install/)
+    - With Docker Engine at least version **26 or higher**
     - Enable Docker Compose V2 in General settings
     - We recommend to set at least 8 GB RAM, 4 CPUs and 512 MB Swap in `Docker -> Preferences… -> Resources -> ADVANCED`
 - [Mutagen](https://mutagen.io/) (install using [Mutagen installation guide](https://mutagen.io/documentation/introduction/installation))
@@ -106,17 +107,14 @@ On macOS, you want to synchronize folders using Mutagen as it enables faster per
 **Option B: Manual steps**
 
 ```sh
-# 1. Start sidecar containers for Mutagen (with the 'mutagen' profile)
-docker compose --profile mutagen up -d --build
+# 1. Start only the sidecar containers for Mutagen
+docker compose up -d mutagen-php-fpm mutagen-storefront
 
 # 2. Start Mutagen file synchronization
 mutagen project start
 
-# 3. Wait for initial sync to complete (check status with: mutagen sync list)
-#    Look for "Watching for changes" status
-
-# 4. Start all remaining containers
-docker compose up -d
+# 3. Build and start all remaining containers
+docker compose up -d --build
 ```
 
 !!! tip

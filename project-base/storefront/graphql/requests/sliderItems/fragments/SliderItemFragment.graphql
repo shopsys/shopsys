@@ -5,6 +5,7 @@ fragment SliderItemFragment on SliderItem {
     link
     routeName
     description
+    buttonText
     rgbBackgroundColor
     opacity
     webMainImage: mainImage(type: "web") {

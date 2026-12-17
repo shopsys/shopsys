@@ -16,6 +16,7 @@ class ParameterDataFixtureData
         public ?ParameterGroup $parameterGroup = null,
         public ?Unit $unit = null,
         public int $orderingPriority = 0,
+        public ?string $explanation = null,
     ) {
     }
 }

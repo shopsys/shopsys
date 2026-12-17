@@ -23,12 +23,14 @@ import { showErrorMessage } from 'utils/toasts/showErrorMessage';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
 
 type ComparisonOptions = {
+    beforeProductRemove?: (productUuid: string, order: string[]) => void;
     onProductRemoved?: (productUuid: string) => void;
     onProductRemoveError?: (productUuid: string) => void;
     showAddSuccessMessage?: boolean;
 };
 
 export const useComparison = ({
+    beforeProductRemove,
     onProductRemoved,
     onProductRemoveError,
     showAddSuccessMessage = true,
@@ -44,12 +46,15 @@ export const useComparison = ({
 
     const {
         productListSummary,
+        getCachedSummary,
         removeList,
         isProductInList,
         isProductOrItsVariantInList,
         toggleProductInList,
+        addProductToList,
         moveProduct,
     } = useProductList(TypeProductListTypeEnum.Comparison, {
+        beforeProductRemove,
         addProductError: (productUuid) => {
             clearProductListGtmContext(productUuid);
             showErrorMessage(t('Unable to add product to comparison.'));
@@ -94,9 +99,17 @@ export const useComparison = ({
 
     return {
         comparisonSummary: productListSummary,
+        getCachedSummary,
         isProductInComparison: isProductInList,
         isProductOrItsVariantInComparison: isProductOrItsVariantInList,
         toggleProductInComparison,
+        restoreProductInComparison: (product: ProductInterfaceType) =>
+            toggleProductInListWithGtm(
+                product,
+                GtmProductListNameType.product_comparison_page,
+                undefined,
+                addProductToList,
+            ),
         removeComparison: removeList,
         moveProductInComparison: moveProduct,
     };

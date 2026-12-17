@@ -962,6 +962,8 @@ export type TypeComplaint = {
   preferredResolution: TypeComplaintResolution;
   /** Status of the complaint */
   status: Scalars['String']['output'];
+  /** Type of the complaint status */
+  statusType: TypeComplaintStatusEnum;
   /** UUID */
   uuid: Scalars['Uuid']['output'];
 };
@@ -2593,6 +2595,8 @@ export type TypePageInfo = {
 /** Represents a parameter */
 export type TypeParameter = {
   __typename?: 'Parameter';
+  /** Localized explanation of the parameter */
+  explanation: Maybe<Scalars['String']['output']>;
   /** Parameter group to which the parameter is assigned */
   group: Maybe<Scalars['String']['output']>;
   /** Parameter name */
@@ -2609,6 +2613,8 @@ export type TypeParameter = {
 /** Parameter filter option */
 export type TypeParameterCheckboxFilterOption = TypeParameterFilterOptionInterface & {
   __typename?: 'ParameterCheckboxFilterOption';
+  /** Localized explanation of the parameter */
+  explanation: Maybe<Scalars['String']['output']>;
   /** Indicator whether the parameter should be collapsed based on the current category setting */
   isCollapsed: Scalars['Boolean']['output'];
   /** The parameter name */
@@ -2624,6 +2630,8 @@ export type TypeParameterCheckboxFilterOption = TypeParameterFilterOptionInterfa
 /** Parameter filter option */
 export type TypeParameterColorFilterOption = TypeParameterFilterOptionInterface & {
   __typename?: 'ParameterColorFilterOption';
+  /** Localized explanation of the parameter */
+  explanation: Maybe<Scalars['String']['output']>;
   /** Indicator whether the parameter should be collapsed based on the current category setting */
   isCollapsed: Scalars['Boolean']['output'];
   /** The parameter name */
@@ -2650,6 +2658,8 @@ export type TypeParameterFilter = {
 
 /** Represents parameter filter option */
 export type TypeParameterFilterOptionInterface = {
+  /** Localized explanation of the parameter */
+  explanation: Maybe<Scalars['String']['output']>;
   /** Indicator whether the parameter should be collapsed based on the current category setting */
   isCollapsed: Scalars['Boolean']['output'];
   /** The parameter name */
@@ -2663,6 +2673,8 @@ export type TypeParameterFilterOptionInterface = {
 /** Parameter filter option */
 export type TypeParameterSliderFilterOption = TypeParameterFilterOptionInterface & {
   __typename?: 'ParameterSliderFilterOption';
+  /** Localized explanation of the parameter */
+  explanation: Maybe<Scalars['String']['output']>;
   /** Indicator whether the parameter should be collapsed based on the current category setting */
   isCollapsed: Scalars['Boolean']['output'];
   /** Can be used in filter */
@@ -4264,6 +4276,8 @@ export type TypeSettings = {
 
 export type TypeSliderItem = {
   __typename?: 'SliderItem';
+  /** Custom text for the slider button */
+  buttonText: Maybe<Scalars['String']['output']>;
   /** Slider description */
   description: Maybe<Scalars['String']['output']>;
   /** Slider item images */

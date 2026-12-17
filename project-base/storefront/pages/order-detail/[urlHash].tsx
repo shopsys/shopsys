@@ -53,6 +53,7 @@ const OrderDetailByHashPage: FC = () => {
             <CommonLayout
                 breadcrumbs={breadcrumbs}
                 defaultMetaRobots="noindex"
+                isFetchingData={isOrderFetching && !orderData?.order}
                 defaultTitle={`${t('Order number')} ${orderData?.order?.number ?? ''}`}
             >
                 {!!orderData?.order && (

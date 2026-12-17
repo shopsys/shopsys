@@ -1,6 +1,7 @@
 import { Adverts } from 'components/Blocks/Adverts/Adverts';
 import { SkeletonModuleProductListItem } from 'components/Blocks/Skeleton/SkeletonModuleProductListItem';
 import { CategoryDetailContentMessage } from 'components/Pages/CategoryDetail/CategoryDetailContentMessage';
+import { usePaginatedListRef } from 'components/providers/PaginationProvider';
 import { DEFAULT_PAGE_SIZE } from 'config/constants';
 import { TypeCategoryDetailFragment } from 'graphql/requests/categories/fragments/CategoryDetailFragment.generated';
 import { TypeListedProductFragment } from 'graphql/requests/products/fragments/ListedProductFragment.generated';
@@ -50,6 +51,7 @@ export const ProductsList: FC<ProductsListProps> = ({
     gtmMessageOrigin = GtmMessageOriginType.other,
     productItemProps,
 }) => {
+    const listRef = usePaginatedListRef();
     const { t } = useTranslation();
     const currentLoadMore = useCurrentLoadMoreQuery();
     const currentPage = useCurrentPageQuery();
@@ -70,6 +72,7 @@ export const ProductsList: FC<ProductsListProps> = ({
                 <h2 className="sr-only">{t('Product list')}</h2>
 
                 <ProductsListContent
+                    ref={listRef}
                     className={currentProductListTwClass}
                     gtmMessageOrigin={gtmMessageOrigin}
                     gtmProductListName={gtmProductListName}

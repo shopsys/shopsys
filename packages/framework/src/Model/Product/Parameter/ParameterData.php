@@ -12,6 +12,11 @@ class ParameterData
     public $name;
 
     /**
+     * @var array<string, string|null>
+     */
+    public $explanation = [];
+
+    /**
      * @var string|null
      */
     public $uuid;

@@ -10,6 +10,7 @@ import { useUpdateFilterQuery } from 'utils/queryParams/useUpdateFilterQuery';
 import { getEmptyDefaultProductFiltersMap } from 'utils/seoCategories/getEmptyDefaultProductFiltersMap';
 import { useMediaMin } from 'utils/ui/useMediaMin';
 import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+import { renderWithTooltipProvider } from 'vitest/helpers/renderWithTooltipProvider';
 
 vi.mock('utils/i18n/useTranslationWrapper', () => ({
     default: () => ({ t: (key: string) => key }),
@@ -66,6 +67,7 @@ const props: FilterPanelProps = {
         flags: [],
         parameters: Array.from({ length: 7 }, (_, index) => ({
             __typename: 'ParameterCheckboxFilterOption',
+            explanation: null,
             uuid: `parameter-${index}`,
             name: `Parameter ${index}`,
             isCollapsed: false,
@@ -273,11 +275,11 @@ describe('Desktop filter popup', () => {
         const opener = screen.getByRole('button', { name: /^All filters/ });
 
         await user.click(opener);
-        const popup = await screen.findByRole('dialog', { name: 'Product filter' });
+        const popup = await screen.findByRole('dialog', { name: 'Filters' });
 
         expect(within(popup).getAllByRole('tab')).toHaveLength(7);
         expect(within(popup).getByRole('region', { name: 'Product filters' })).toBeInTheDocument();
-        expect(within(popup).getByRole('heading', { name: 'Product filter' })).toHaveFocus();
+        expect(within(popup).getByRole('heading', { name: 'Filters' })).toHaveFocus();
         await user.click(within(popup).getByRole('tab', { name: 'Parameter 6' }));
         expect(within(popup).getByRole('tabpanel', { name: 'Parameter 6' })).toContainElement(
             within(popup).getByRole('button', { name: 'Parameter 6' }),
@@ -289,6 +291,27 @@ describe('Desktop filter popup', () => {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
         expect(resetAllFilterQueries).not.toHaveBeenCalled();
         await waitFor(() => expect(opener).toHaveFocus());
+    });
+
+    test('dismisses the parameter explanation before closing the filter dialog', async () => {
+        const user = userEvent.setup();
+        const filterOptions = props.productFilterOptions;
+        const parameters = filterOptions.parameters!.map((parameter) => ({
+            ...parameter,
+            explanation: 'How to choose',
+        }));
+        renderWithTooltipProvider(<FilterPanel {...props} productFilterOptions={{ ...filterOptions, parameters }} />);
+
+        await user.click(screen.getByRole('button', { name: /^All filters/ }));
+        const dialog = await screen.findByRole('dialog');
+        await user.click(within(dialog).getByRole('button', { name: /Explanation for/ }));
+        expect(screen.getByRole('tooltip')).toHaveTextContent('How to choose');
+
+        await user.keyboard('{Escape}');
+        expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+        expect(dialog).toBeInTheDocument();
+        await user.keyboard('{Escape}');
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     test('Escape and the close button preserve applied filters', async () => {

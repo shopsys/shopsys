@@ -2,6 +2,7 @@ import { useCurrentCustomerData } from 'connectors/customer/CurrentCustomer';
 import { TypeCustomerUserRoleEnum } from 'graphql/types';
 import { createContext, useContext } from 'react';
 import { CustomerUserAreaEnum } from 'types/customer';
+import { getCustomerDashboardPermissions } from 'utils/user/getCustomerDashboardPermissions';
 import { useDomainConfig } from './DomainConfigProvider';
 
 const CustomerUserRolesContext = createContext<TypeCustomerUserRoleEnum[] | null>(null);
@@ -33,27 +34,7 @@ export const useAuthorization = () => {
         !isCompanyUser || customerUserRoles.includes(TypeCustomerUserRoleEnum.RoleApiManageCompanyData);
     const canManagePersonalData = customerUserRoles.includes(TypeCustomerUserRoleEnum.RoleApiCustomerSelfManage);
 
-    const canCreateOrder = isCompanyUser
-        ? customerUserRoles.includes(TypeCustomerUserRoleEnum.RoleApiCartAndOrderCreation)
-        : true;
-
-    const canViewCompanyOrders = isCompanyUser
-        ? customerUserRoles.includes(TypeCustomerUserRoleEnum.RoleApiCompanyOrdersView)
-        : true;
-
-    const canCreateComplaint = isCompanyUser
-        ? customerUserRoles.includes(TypeCustomerUserRoleEnum.RoleApiComplaintCreation) &&
-          (canCreateOrder || canViewCompanyOrders)
-        : true;
-
-    const canViewCompanyComplaints = isCompanyUser
-        ? customerUserRoles.includes(TypeCustomerUserRoleEnum.RoleApiCompanyComplaintsView)
-        : true;
-
-    const canRequestWithdrawal = isCompanyUser
-        ? customerUserRoles.includes(TypeCustomerUserRoleEnum.RoleApiCartAndOrderCreation) &&
-          (canCreateOrder || canViewCompanyOrders)
-        : true;
+    const dashboardPermissions = getCustomerDashboardPermissions(customerUserRoles, !!isCompanyUser);
 
     return {
         currentCustomerUserUuid: currentCustomerUser?.uuid,
@@ -62,11 +43,8 @@ export const useAuthorization = () => {
         canManageUsers,
         canManageCompanyData,
         canManagePersonalData,
-        canCreateOrder,
-        canViewCompanyOrders,
-        canCreateComplaint,
-        canViewCompanyComplaints,
+        ...dashboardPermissions,
         canSeePrices,
-        canRequestWithdrawal,
+        canRequestWithdrawal: dashboardPermissions.canCreateOrder,
     };
 };

@@ -1,3 +1,4 @@
+import { RouteTitle } from 'components/Layout/RouteAnnouncer';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
 import { TypeSeoAttributesFragment } from 'graphql/requests/seo/fragments/SeoAttributesFragment.generated';
@@ -12,6 +13,7 @@ import { getDocumentTitle } from 'utils/seo/getDocumentTitle';
 import { useSeo } from 'utils/seo/useSeo';
 
 type SeoMetaProps = {
+    isTitleReady?: boolean;
     seo?: TypeSeoAttributesFragment | null;
     defaultTitle?: string | null;
     defaultDescription?: string | null;
@@ -25,6 +27,7 @@ type SeoMetaProps = {
 };
 
 export const SeoMeta: FC<SeoMetaProps> = ({
+    isTitleReady = true,
     seo,
     defaultTitle,
     defaultDescription,
@@ -42,6 +45,7 @@ export const SeoMeta: FC<SeoMetaProps> = ({
     const {
         title,
         titleSuffix,
+        isSeoPageFetching,
         description,
         ogTitle: ogTitleFromProps,
         ogDescription: ogDescriptionFromProps,
@@ -88,9 +92,10 @@ export const SeoMeta: FC<SeoMetaProps> = ({
     const { language, region } = new Intl.Locale(defaultLocale).maximize();
     const ogLocale = region ? `${language}_${region}` : language;
 
-    return (
+    const documentTitle = getDocumentTitle(title, titleSuffix);
+    const head = (
         <Head>
-            <title>{getDocumentTitle(title, titleSuffix)}</title>
+            <title>{documentTitle}</title>
 
             {description && <meta content={description} name="description" />}
             {metaRobots && <meta content={metaRobots} name="robots" />}
@@ -127,5 +132,12 @@ export const SeoMeta: FC<SeoMetaProps> = ({
 
             {children}
         </Head>
+    );
+
+    return (
+        <>
+            {head}
+            <RouteTitle key={currentUri} isReady={isTitleReady && !isSeoPageFetching} title={documentTitle} />
+        </>
     );
 };

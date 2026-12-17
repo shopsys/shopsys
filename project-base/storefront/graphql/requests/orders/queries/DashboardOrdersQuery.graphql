@@ -1,0 +1,23 @@
+query DashboardOrdersQuery {
+    orders(first: 3) {
+        edges {
+            node {
+                uuid
+                number
+                date: creationDate
+                status
+                hasExternalPayment
+                hasPaymentInProcess
+                isPaid
+                statusType
+            }
+        }
+    }
+    orderStatusCounts {
+        status {
+            code
+            type
+        }
+        count
+    }
+}

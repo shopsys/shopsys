@@ -41,6 +41,17 @@ class ParameterTranslation extends AbstractTranslation
     }
 
     /**
+     * @var string|null
+     */
+    #[AsMcpColumn]
+    #[ORM\Column(type: 'text', nullable: true)]
+    protected $explanation {
+        set {
+            $this->explanation = ExtendedClassNameResolver::resolve(TransformStringHelper::class)::getTrimmedStringOrNullOnEmpty($value);
+        }
+    }
+
+    /**
      * @return string|null
      */
     public function getName()
@@ -54,5 +65,21 @@ class ParameterTranslation extends AbstractTranslation
     public function setName($name): void
     {
         $this->name = $name;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getExplanation()
+    {
+        return $this->explanation;
+    }
+
+    /**
+     * @param string|null $explanation
+     */
+    public function setExplanation($explanation): void
+    {
+        $this->explanation = $explanation;
     }
 }

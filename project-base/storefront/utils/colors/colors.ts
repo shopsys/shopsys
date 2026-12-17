@@ -63,6 +63,9 @@ const getContrastRatio = (color1: RgbColor, color2: RgbColor): number => {
     return (lighter + 0.05) / (darker + 0.05);
 };
 
+const defaultTextColor = { r: 37, g: 40, b: 61 };
+const invertedTextColor = { r: 255, g: 255, b: 255 };
+
 export const getYIQContrastTextColor = (colorString: string) => {
     const color = getRGBFromColorString(colorString);
 
@@ -70,10 +73,25 @@ export const getYIQContrastTextColor = (colorString: string) => {
         return 'text-text-inverted';
     }
 
-    const defaultTextColor = { r: 37, g: 40, b: 61 };
-    const invertedTextColor = { r: 255, g: 255, b: 255 };
-
     return getContrastRatio(color, defaultTextColor) >= getContrastRatio(color, invertedTextColor)
         ? 'text-base-black'
         : 'text-text-inverted';
+};
+
+export const needsBannerTextBackdrop = (background: string, opacity: number, lightText: boolean) => {
+    const color = getRGBFromColorString(background);
+    if (!color) {
+        return true;
+    }
+
+    // Test the brightest possible photo under light text and the darkest under dark text.
+    const photo = lightText ? 255 : 0;
+    const composite = (channel: number) => channel * opacity + photo * (1 - opacity);
+
+    return (
+        getContrastRatio(
+            { r: composite(color.r), g: composite(color.g), b: composite(color.b) },
+            lightText ? invertedTextColor : defaultTextColor,
+        ) < 4.5
+    );
 };

@@ -27,6 +27,7 @@ fragment ProductDetailInterfaceFragment on Product {
     }
     parameters {
         ...ParameterFragment
+        explanation
     }
     accessories {
         ...ListedProductFragment

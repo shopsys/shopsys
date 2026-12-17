@@ -14,6 +14,7 @@ export const useProductList = (
         removeError: () => void;
         addProductSuccess: (productUuid: string) => void;
         addProductError: (productUuid: string) => void;
+        beforeProductRemove?: (productUuid: string, order: string[]) => void;
         removeProductSuccess: (productUuid: string) => void;
         removeProductError: (productUuid: string) => void;
     },
@@ -61,6 +62,10 @@ export const useProductList = (
         const onSuccess = remove ? callbacks.removeProductSuccess : callbacks.addProductSuccess;
         try {
             const input = { productUuid, productListInput: { uuid: selection.uuid, type: productListType } };
+            if (remove && callbacks.beforeProductRemove) {
+                const list = state.getCachedSummary();
+                if (list) callbacks.beforeProductRemove(productUuid, list.productUuids);
+            }
             const result = remove ? await removeMutation({ input }) : await addMutation({ input });
             if (!state.isCurrentSelection(selection)) return;
             const data = result.data;
@@ -119,10 +124,12 @@ export const useProductList = (
 
     return {
         productListSummary: state.summary,
+        getCachedSummary: state.getCachedSummary,
         isProductInList,
         isProductOrItsVariantInList,
         removeList,
         toggleProductInList,
+        addProductToList: (uuid: string) => state.enqueueMutation(uuid, () => changeProduct(uuid, false)),
         moveProduct,
     };
 };

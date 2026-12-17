@@ -134,6 +134,7 @@ class ProductElasticsearchConverterTest extends TestCase
                     'parameter_value_id' => 1,
                     'parameter_uuid' => '',
                     'parameter_name' => '',
+                    'parameter_explanation' => null,
                     'parameter_value_uuid' => '',
                     'parameter_value_text' => '',
                     'parameter_group' => null,

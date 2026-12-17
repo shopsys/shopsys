@@ -45,6 +45,7 @@ class SliderItemDataFactory
         $sliderItemData->image = $this->imageUploadDataFactory->createFromEntityAndType($sliderItem, SliderItemFacade::IMAGE_TYPE_WEB);
         $sliderItemData->mobileImage = $this->imageUploadDataFactory->createFromEntityAndType($sliderItem, SliderItemFacade::IMAGE_TYPE_MOBILE);
         $sliderItemData->description = $sliderItem->getDescription();
+        $sliderItemData->buttonText = $sliderItem->getButtonText();
         $sliderItemData->rgbBackgroundColor = $sliderItem->getRgbBackgroundColor();
         $sliderItemData->opacity = $sliderItem->getOpacity();
         $sliderItemData->datetimeVisibleFrom = $sliderItem->getDatetimeVisibleFrom();

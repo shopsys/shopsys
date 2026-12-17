@@ -86,6 +86,81 @@ describe('Tooltip', () => {
         expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
     });
 
+    test('keeps a hovered explanation mounted throughout a mouse click', () => {
+        renderTooltip(
+            <Tooltip openOnClick label="Fabric composition">
+                <button type="button">Material</button>
+            </Tooltip>,
+        );
+        const trigger = screen.getByRole('button', { name: 'Material' });
+        fireEvent.pointerMove(trigger, { pointerType: 'mouse' });
+        act(() => {
+            vi.advanceTimersByTime(250);
+        });
+        const explanation = screen.getByRole('tooltip');
+        act(() => {
+            vi.advanceTimersByTime(1);
+        });
+
+        fireEvent.pointerDown(trigger, { pointerType: 'mouse' });
+        expect(screen.getByRole('tooltip')).toBe(explanation);
+        fireEvent.pointerUp(trigger, { pointerType: 'mouse' });
+        fireEvent.click(trigger, { detail: 1 });
+        expect(screen.getByRole('tooltip')).toBe(explanation);
+
+        fireEvent.pointerDown(document.body, { pointerType: 'mouse' });
+        expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    test('toggles an explanation on repeated taps and dismisses it with Escape', () => {
+        renderTooltip(
+            <Tooltip openOnClick label="Fabric composition">
+                <button type="button">Material</button>
+            </Tooltip>,
+        );
+        const trigger = screen.getByRole('button', { name: 'Material' });
+
+        const tapTrigger = () => {
+            fireEvent.pointerDown(trigger, { pointerType: 'touch' });
+            fireEvent.pointerUp(trigger, { pointerType: 'touch' });
+            fireEvent.click(trigger, { detail: 1 });
+        };
+
+        tapTrigger();
+        expect(screen.getByRole('tooltip')).toHaveTextContent('Fabric composition');
+
+        tapTrigger();
+        expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+
+        tapTrigger();
+        expect(screen.getByRole('tooltip')).toHaveTextContent('Fabric composition');
+        fireEvent.keyDown(trigger, { key: 'Escape' });
+        expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    test('scrolls a long explanation by keyboard while keeping focus on its trigger', () => {
+        renderTooltip(
+            <Tooltip openOnClick label={'Long explanation. '.repeat(100)}>
+                <button type="button">Material</button>
+            </Tooltip>,
+        );
+        const trigger = screen.getByRole('button', { name: 'Material' });
+        act(() => trigger.focus());
+        const explanation = screen.getByRole('tooltip');
+        Object.defineProperties(explanation, {
+            clientHeight: { value: 120 },
+            scrollHeight: { value: 480 },
+        });
+
+        fireEvent.keyDown(trigger, { key: 'PageDown' });
+        expect(explanation.scrollTop).toBe(120);
+        fireEvent.scroll(explanation);
+        expect(screen.getByRole('tooltip')).toBe(explanation);
+        fireEvent.keyDown(trigger, { key: 'PageUp' });
+        expect(explanation.scrollTop).toBe(0);
+        expect(trigger).toHaveFocus();
+    });
+
     test('does not open after activation while a delayed opening is pending', () => {
         renderTooltip(
             <Tooltip label="Wishlist">
