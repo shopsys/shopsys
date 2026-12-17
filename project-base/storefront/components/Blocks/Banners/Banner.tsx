@@ -1,8 +1,14 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
+import { getButtonClassName, getButtonIconClassName } from 'components/Forms/Button/buttonUtils';
 import { TypeSliderItemFragment } from 'graphql/requests/sliderItems/fragments/SliderItemFragment.generated';
 import type { CSSProperties } from 'react';
 import { twJoin } from 'tailwind-merge';
-import { getRGBColorString, getYIQContrastTextColor, needsBannerTextBackdrop } from 'utils/colors/colors';
+import {
+    getRGBColorString,
+    getYIQContrastTextColor,
+    isInvertedButtonReadableOnBanner,
+    needsBannerTextBackdrop,
+} from 'utils/colors/colors';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getImageAlt } from 'utils/imageAltText';
 import { BannerImage } from './BannerImage';
@@ -19,6 +25,12 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
 
     const lightText = textColor === 'text-text-inverted';
     const needsBackdrop = needsBannerTextBackdrop(banner.rgbBackgroundColor, banner.opacity, lightText);
+    // the brand blue does not stand out on a dark banner color, the white outline does; where the photo shows through
+    // or the white fill of a hovered or pressed outline would lower the contrast, only the solid primary button stays
+    // readable
+    const ctaVariant = isInvertedButtonReadableOnBanner(banner.rgbBackgroundColor, banner.opacity)
+        ? 'inverted'
+        : 'primary';
 
     return (
         <div
@@ -43,12 +55,12 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
                         <div
                             className={twJoin(
                                 'max-w-full',
-                                needsBackdrop && 'rounded-lg px-4 py-3',
+                                needsBackdrop && 'rounded-xl px-4 py-3',
                                 textColor,
-                                needsBackdrop && (lightText ? 'bg-black/65' : 'bg-white/85'),
+                                needsBackdrop && (lightText ? 'bg-background-dark/65' : 'bg-background-default/85'),
                             )}
                         >
-                            <span className="wrap-anywhere line-clamp-5 select-text font-bold text-3xl vl:text-5xl leading-[1.1] lg:text-4xl">
+                            <span className="wrap-anywhere line-clamp-5 select-text font-bold font-secondary text-3xl vl:text-5xl leading-[1.1] lg:text-4xl">
                                 {banner.name}
                             </span>
                             {banner.description && (
@@ -57,11 +69,15 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
                                 </p>
                             )}
                         </div>
-                        <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold text-base-black shadow-sm">
+                        {/* the main action of the banner is a button, the whole banner is its link */}
+                        <span className={twJoin(getButtonClassName(ctaVariant, 'large', false), 'max-w-full')}>
                             <span className="wrap-anywhere min-w-0 select-text">
                                 {banner.buttonText || t('Show more')}
                             </span>
-                            <ArrowIcon aria-hidden="true" className="size-5 shrink-0 -rotate-90" />
+                            <ArrowIcon
+                                aria-hidden="true"
+                                className={twJoin(getButtonIconClassName('large'), 'shrink-0 -rotate-90')}
+                            />
                         </span>
                     </div>
                 </div>
