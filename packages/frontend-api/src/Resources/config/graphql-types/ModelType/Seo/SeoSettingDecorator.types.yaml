@@ -4,6 +4,9 @@ SeoSettingDecorator:
     config:
         description: "Represents settings of SEO"
         fields:
+            alternativeDomainIds:
+                type: "[Int!]!"
+                description: "IDs of the other domains in the current domain's alternative language group"
             organization:
                 type: "OrganizationSetting!"
                 description: "Organization details for structured data on the current domain"

@@ -3,22 +3,25 @@ import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { HEADER_THEME } from 'config/theme';
 import { TIDs } from 'cypress/tids';
 import { TypeNavigationQuery } from 'graphql/requests/navigation/queries/NavigationQuery.generated';
+import { TypeHreflangLink } from 'graphql/types';
 import type { RefCallback } from 'react';
 import { RemoveScroll } from 'react-remove-scroll';
 import { twJoin } from 'tailwind-merge';
 import { AutocompleteSearch } from './AutocompleteSearch/AutocompleteSearch';
 import { CartInHeader } from './Cart/CartInHeader';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo/Logo';
 import { MenuIconic } from './MenuIconic/MenuIconic';
 import { Navigation } from './Navigation/Navigation';
 
 type FixedHeaderProps = {
+    hreflangLinks?: TypeHreflangLink[];
     fixedHeaderRef: RefCallback<HTMLDivElement>;
     isVisible: boolean;
     navigation?: TypeNavigationQuery['navigation'];
 };
 
-export const FixedHeader: FC<FixedHeaderProps> = ({ fixedHeaderRef, isVisible, navigation }) => {
+export const FixedHeader: FC<FixedHeaderProps> = ({ fixedHeaderRef, hreflangLinks, isVisible, navigation }) => {
     const { canCreateOrder } = useAuthorization();
 
     return (
@@ -46,6 +49,8 @@ export const FixedHeader: FC<FixedHeaderProps> = ({ fixedHeaderRef, isVisible, n
 
                     <div className="order-2 flex items-center gap-7">
                         <MenuIconic isCompact loginFormName="fixed-header-login-form" shouldUseLocalUserMenuState />
+
+                        <LanguageSwitcher isCompact hreflangLinks={hreflangLinks} />
 
                         {canCreateOrder && <CartInHeader className="order-3 vl:order-4" isCompact />}
                     </div>

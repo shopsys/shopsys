@@ -24,6 +24,7 @@
     "Cart, {{ count }} items, {{ price }}. Show cart popup_few": "Cart, {{ count }} items, {{ price }}. Show cart popup",
     "Cart, {{ count }} items, {{ price }}. Show cart popup_many": "Cart, {{ count }} items, {{ price }}. Show cart popup",
     "Cart, {{ count }} items, {{ price }}. Show cart popup_other": "Cart, {{ count }} items, {{ price }}. Show cart popup",
+    "Change language": "Change language",
     "Checkout steps navigation": "Checkout steps navigation",
     "Choose a variant of {{ productName }}": "Choose a variant of {{ productName }}",
     "Choose a variant of {{ productName }} for wishlist": "Choose a variant of {{ productName }} for wishlist",
