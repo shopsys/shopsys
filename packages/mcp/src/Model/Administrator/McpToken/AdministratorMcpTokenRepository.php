@@ -30,11 +30,9 @@ class AdministratorMcpTokenRepository
         int $id,
         DateTimeImmutable $dateTime,
     ): ?AdministratorMcpToken {
-        return $this->createActiveTokenQueryBuilder($dateTime)
+        return $this->createActiveTokensByAdministratorQueryBuilder($administrator, $dateTime)
             ->andWhere('amt.id = :id')
-            ->andWhere('amt.administrator = :administrator')
             ->setParameter('id', $id)
-            ->setParameter('administrator', $administrator)
             ->getQuery()
             ->getOneOrNullResult();
     }
@@ -51,11 +49,24 @@ class AdministratorMcpTokenRepository
             ->getOneOrNullResult();
     }
 
-    public function createTokensByAdministratorQueryBuilder(Administrator $administrator): QueryBuilder
-    {
+    public function createActiveTokensByAdministratorQueryBuilder(
+        Administrator $administrator,
+        DateTimeImmutable $dateTime,
+    ): QueryBuilder {
+        return $this->createActiveTokenQueryBuilder($dateTime)
+            ->andWhere('amt.administrator = :administrator')
+            ->setParameter('administrator', $administrator);
+    }
+
+    public function createInactiveTokensByAdministratorQueryBuilder(
+        Administrator $administrator,
+        DateTimeImmutable $dateTime,
+    ): QueryBuilder {
         return $this->getAdministratorMcpTokenEntityRepository()->createQueryBuilder('amt')
             ->where('amt.administrator = :administrator')
-            ->setParameter('administrator', $administrator);
+            ->andWhere('amt.revokedAt IS NOT NULL OR amt.expiresAt <= :dateTime')
+            ->setParameter('administrator', $administrator)
+            ->setParameter('dateTime', $dateTime);
     }
 
     protected function createActiveTokenQueryBuilder(DateTimeImmutable $dateTime): QueryBuilder
