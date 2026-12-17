@@ -1,10 +1,12 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { removeSpaces } from 'utils/removeSpaces';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
+import { twMergeCustom } from 'utils/twMerge';
 import { useContacts } from 'utils/useContacts';
 import { FooterProps } from './Footer';
 import { FooterContainer } from './FooterContainer';
@@ -33,7 +35,10 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                                         {item.items.map((article) => (
                                             <li key={article.uuid}>
                                                 <ExtendedNextLink
-                                                    className="block font-secondary font-semibold text-footer-foreground text-sm tracking-wider no-underline hover:text-footer-foreground hover:underline"
+                                                    className={twMergeCustom(
+                                                        getLinkClassName({ variant: 'navigation' }),
+                                                        'block font-secondary font-semibold text-footer-foreground text-sm tracking-wider hover:text-footer-foreground active:text-footer-foreground',
+                                                    )}
                                                     rel={article.external ? 'nofollow noreferrer noopener' : undefined}
                                                     target={article.external ? '_blank' : undefined}
                                                     href={

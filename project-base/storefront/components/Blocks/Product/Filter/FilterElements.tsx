@@ -2,6 +2,7 @@ import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseD
 import { AnimateSlideDiv } from 'components/Basic/Animations/AnimateSlideDiv';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
+import { AnimatePresence } from 'framer-motion';
 import { ReactNode } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { twMergeCustom } from 'utils/twMerge';
@@ -25,7 +26,7 @@ export const FilterGroupTitle: FC<{
                 aria-controls={contentId}
                 aria-expanded={isOpen}
                 aria-label={ariaLabel}
-                className="h6 flex cursor-pointer items-center gap-2.5 rounded-sm text-left uppercase after:absolute after:inset-0"
+                className="h6 flex cursor-pointer items-center gap-2.5 rounded-sm text-left uppercase transition after:absolute after:inset-0 hover:text-text-accent"
                 tabIndex={0}
                 type="button"
                 onClick={onClick}
@@ -64,24 +65,25 @@ export const FilterGroupContentItem: FC<{ isDisabled: boolean }> = ({ children, 
     <div className={twJoin('w-full min-w-0', isDisabled && 'opacity-30')}>{children}</div>
 );
 
-export const FilterGroupHiddenItems: FC<{ keyName: string }> = ({ children, keyName }) => (
-    <AnimateCollapseDiv className="flex! w-full min-w-0 flex-col gap-2.5" keyName={keyName}>
-        {children}
-    </AnimateCollapseDiv>
-);
-
-export const ShowAllButton: FC<{ onClick: () => void }> = ({ children, onClick }) => (
-    <button
-        tabIndex={0}
-        className={twJoin(
-            'w-fit cursor-pointer rounded-sm border-none bg-none p-0 text-sm underline outline-hidden hover:bg-none hover:no-underline',
-            'text-link-default',
-            'hover:text-link-hovered',
-        )}
-        onClick={onClick}
-    >
-        {children}
-    </button>
+/**
+ * Options behind Show more. The wrapper stays in the DOM while they are collapsed, so the button's `aria-controls`
+ * always points at an existing element, and `contents` keeps the options in the group's own layout.
+ */
+export const FilterGroupHiddenItems: FC<{ id: string; isShown: boolean; keyName: string }> = ({
+    children,
+    id,
+    isShown,
+    keyName,
+}) => (
+    <div className="contents" id={id}>
+        <AnimatePresence initial={false}>
+            {isShown && (
+                <AnimateCollapseDiv className="flex! w-full min-w-0 flex-col gap-2.5" keyName={keyName}>
+                    {children}
+                </AnimateCollapseDiv>
+            )}
+        </AnimatePresence>
+    </div>
 );
 
 export const SelectedParametersName: FC = ({ children }) => (

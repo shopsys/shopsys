@@ -22,9 +22,18 @@ type WatchDogButtonProps = {
     product: WatchDogProductType;
     listIndex?: number;
     size?: 'small' | 'medium' | 'large' | 'xlarge';
+    // secondary next to an add to cart button, which stays the main action of a product that can be ordered
+    variant?: 'primary' | 'secondary';
 };
 
-export const WatchDogButton: FC<WatchDogButtonProps> = ({ product, listIndex, size = 'xlarge', className, label }) => {
+export const WatchDogButton: FC<WatchDogButtonProps> = ({
+    product,
+    listIndex,
+    size = 'xlarge',
+    variant = 'primary',
+    className,
+    label,
+}) => {
     const { t } = useTranslation();
     const buttonLabel = label ?? t('Notify me when available');
     const updatePortalContent = useSessionStore((s) => s.updatePortalContent);
@@ -49,7 +58,7 @@ export const WatchDogButton: FC<WatchDogButtonProps> = ({ product, listIndex, si
             tid={TIDs.blocks_product_watchdog_button}
             title={buttonLabel}
             size={size}
-            variant="primary"
+            variant={variant}
             onClick={openWatchDogPopup}
         >
             <BellIcon aria-hidden="true" className={getButtonIconClassName(size)} />

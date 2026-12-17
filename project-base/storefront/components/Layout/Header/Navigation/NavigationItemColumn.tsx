@@ -1,5 +1,6 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Image } from 'components/Basic/Image/Image';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { TypeColumnCategoriesFragment } from 'graphql/requests/navigation/fragments/ColumnCategoriesFragment.generated';
 import { PageType } from 'store/slices/createPageLoadingStateSlice';
 import { twJoin } from 'tailwind-merge';
@@ -42,12 +43,13 @@ export const NavigationItemColumn: FC<NavigationItemColumnProps> = ({
                         >
                             <ExtendedNextLink
                                 className={twJoin(
-                                    'grid min-h-10 max-w-full items-center gap-3 rounded-sm font-bold font-secondary text-text-default no-underline hover:underline',
+                                    getLinkClassName({ variant: 'navigation' }),
+                                    'grid min-h-10 max-w-full items-center gap-3 font-bold font-secondary',
                                     hasMainImage ? 'grid-cols-[40px_1fr]' : 'ml-13 w-fit',
                                 )}
                                 href={columnCategory.slug}
                                 skeletonType={skeletonType}
-                                onClick={onLinkClick}
+                                onNavigate={onLinkClick}
                             >
                                 {hasMainImage && (
                                     <div className="flex size-12 w-auto items-center justify-center" aria-hidden="true">
@@ -69,10 +71,13 @@ export const NavigationItemColumn: FC<NavigationItemColumnProps> = ({
                                     {columnCategory.children.map((columnCategoryChild) => (
                                         <li key={columnCategoryChild.name} className="group/child-category">
                                             <ExtendedNextLink
-                                                className="inline-block max-w-full self-start rounded-sm font-secondary font-semibold text-sm text-text-default no-underline hover:underline"
+                                                className={twJoin(
+                                                    getLinkClassName({ variant: 'navigation' }),
+                                                    'inline-block max-w-full self-start font-secondary font-semibold text-sm',
+                                                )}
                                                 href={columnCategoryChild.slug}
                                                 skeletonType={skeletonType}
-                                                onClick={onLinkClick}
+                                                onNavigate={onLinkClick}
                                             >
                                                 {columnCategoryChild.name}
                                             </ExtendedNextLink>
