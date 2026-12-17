@@ -107,17 +107,14 @@ On macOS, you want to synchronize folders using Mutagen as it enables faster per
 **Option B: Manual steps**
 
 ```sh
-# 1. Start sidecar containers for Mutagen (with the 'mutagen' profile)
-docker compose --profile mutagen up -d --build
+# 1. Start only the sidecar containers for Mutagen
+docker compose up -d mutagen-php-fpm mutagen-storefront
 
 # 2. Start Mutagen file synchronization
 mutagen project start
 
-# 3. Wait for initial sync to complete (check status with: mutagen sync list)
-#    Look for "Watching for changes" status
-
-# 4. Start all remaining containers
-docker compose up -d
+# 3. Build and start all remaining containers
+docker compose up -d --build
 ```
 
 !!! tip
