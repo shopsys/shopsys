@@ -47,10 +47,10 @@ export const CartStickyBar: FC<CartStickyBarProps> = ({ originalButtonRef }) => 
 
                     <div className="ml-auto flex w-full items-center justify-between gap-4 lg:justify-end">
                         {isPriceVisible(cart.totalItemsPrice.priceWithVat) && (
-                            <div className="flex flex-col font-semibold tabular-nums">
-                                <p className="text-sm">{t('Total price')}</p>
+                            <div className="flex flex-col tabular-nums">
+                                <p className="font-semibold text-sm">{t('Total price')}</p>
 
-                                <span className="whitespace-nowrap text-price-default">
+                                <span className="whitespace-nowrap font-price text-price-default">
                                     {formatPrice(cart.totalItemsPrice.priceWithVat)}
                                 </span>
                             </div>

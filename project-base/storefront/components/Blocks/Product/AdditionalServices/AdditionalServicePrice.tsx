@@ -67,7 +67,7 @@ export const AdditionalServiceCartPrice: FC<AdditionalServiceCartPriceProps> = (
                     </span>
                     <span className="text-text-less">/ {unitName}</span>
                 </span>
-                <span className="ml-auto font-semibold text-price-default text-sm md:ml-0">
+                <span className="ml-auto font-price text-price-default text-sm md:ml-0">
                     {formatPrice(displayedPrice)}
                 </span>
             </span>
