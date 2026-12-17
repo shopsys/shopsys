@@ -27,9 +27,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                         <div className="flex flex-1 flex-col gap-1.5 lg:flex-row lg:gap-6">
                             {footerArticles.map((item) => (
                                 <div key={item.title} className="hidden lg:flex lg:flex-1 lg:flex-col lg:gap-6">
-                                    <h3 className="font-default font-semibold text-xs uppercase tracking-wider">
-                                        {item.title}
-                                    </h3>
+                                    <h3 className="font-default font-semibold text-sm">{item.title}</h3>
 
                                     <ul className="space-y-2 lg:space-y-4">
                                         {item.items.map((article) => (

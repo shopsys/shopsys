@@ -19,7 +19,7 @@ export const FooterContact: FC<FooterContactProps> = ({ icon, title, subtitle, h
 
             <div className="flex flex-col">
                 <span className="text-footer-link text-lg">{title}</span>
-                <span className="text-footer-foreground text-xs uppercase tracking-wider">{subtitle}</span>
+                <span className="text-footer-foreground text-sm">{subtitle}</span>
             </div>
         </a>
     );
