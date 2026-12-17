@@ -1051,6 +1051,15 @@ msgstr "Rozšířená SEO kategorie - editace kombinace se SEO hodnotami"
 msgid "External transaction ID"
 msgstr "Externí indentifikátor transakce"
 
+msgid "FAQ question"
+msgstr "Častý dotaz"
+
+msgid "Faq item"
+msgstr "Položka FAQ"
+
+msgid "Faq items"
+msgstr "Položky FAQ"
+
 msgid "Feeds"
 msgstr "XML Feedy"
 
@@ -1908,6 +1917,12 @@ msgstr "Zakoupené dárkové poukazy budou vygenerovány a odeslány."
 
 msgid "Quantity"
 msgstr "Množství"
+
+msgid "Question"
+msgstr "Otázka"
+
+msgid "Questions and answers"
+msgstr "Otázky a odpovědi"
 
 msgid "Quick Domain Filter"
 msgstr "Rychlý filtr dle domény"

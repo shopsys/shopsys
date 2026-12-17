@@ -1221,6 +1221,15 @@ input EditCustomerUserPersonalDataInput {
   telephone: PhoneDataInput!
 }
 
+type FaqItem {
+  "Formatted answer"
+  answer: String!
+  "FAQ item identifier"
+  id: Int!
+  "Question"
+  question: String!
+}
+
 "Represents a downloadable file"
 type File {
   "Clickable text for a hyperlink"
@@ -2920,12 +2929,16 @@ type Query {
   customerUserRoleGroups: [CustomerUserRoleGroup!]!
   "Returns all customer users assigned to the current customer"
   customerUsers: [BaseCustomerUser!]!
+  "Visible questions and answers in display order for the current domain"
+  faqItems: [FaqItem!]!
   "Returns a flag by uuid or url slug"
   flag(urlSlug: String, uuid: Uuid): Flag
   "Returns a complete list of the flags"
   flags: [Flag!]
   "List of available banks for GoPay bank transfer payment"
   GoPaySwifts(currencyCode: String!): [GoPayBankSwift!]!
+  "Whether the current domain has published FAQ entries"
+  hasVisibleFaqItems: Boolean!
   "Check if email is registered"
   isCustomerUserRegistered(email: String!): Boolean!
   "Returns last order of the user or null if no order was placed yet"

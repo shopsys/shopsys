@@ -1,0 +1,7 @@
+query FaqItemsQuery {
+    faqItems {
+        id
+        question
+        answer
+    }
+}

@@ -134,11 +134,7 @@ class ArticleDataFixture extends AbstractReferenceFixture
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Frequently Asked Questions FAQ',
                 self::ATTRIBUTE_NAME_KEY => t('Frequently Asked Questions FAQ', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                self::ATTRIBUTE_TEXT_KEY => $this->createArticleText(
-                    t('Here you can find quick answers about orders, availability, delivery, payment, returns, complaints, and customer accounts.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                    $heading,
-                    t('If the answer is not listed, contact customer care with your order number so the team can help without unnecessary delay.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
-                ),
+                'url' => $this->domainRouterFactory->getRouter($domainConfig->getId())->generate('front_faq', [], UrlGeneratorInterface::ABSOLUTE_URL),
                 self::ATTRIBUTE_PLACEMENT_KEY => Article::PLACEMENT_FOOTER_3,
             ], [
                 self::ATTRIBUTE_PLAIN_NAME_KEY => 'Transport and payment',
@@ -429,7 +425,13 @@ class ArticleDataFixture extends AbstractReferenceFixture
     {
         $articleData = $this->articleDataFactory->create($domainId);
         $articleData->name = $data[self::ATTRIBUTE_NAME_KEY];
-        $articleData->text = $data[self::ATTRIBUTE_TEXT_KEY];
+        $articleData->text = $data[self::ATTRIBUTE_TEXT_KEY] ?? null;
+
+        if (isset($data['url'])) {
+            $articleData->type = Article::TYPE_LINK;
+            $articleData->url = $data['url'];
+        }
+
         $articleData->placement = $data[self::ATTRIBUTE_PLACEMENT_KEY];
         $articleData->seo->h1 = $data[self::ATTRIBUTE_SEO_H1_KEY] ?? null;
         $articleData->seo->title = $data[self::ATTRIBUTE_SEO_TITLE_KEY] ?? null;
