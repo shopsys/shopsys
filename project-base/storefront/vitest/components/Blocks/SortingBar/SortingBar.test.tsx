@@ -485,5 +485,16 @@ describe('SortingBar', () => {
             expect(screen.getByText('125 Products')).toBeInTheDocument();
             expect(screen.getByTestId('product-list-view-mode-toggle')).toBeInTheDocument();
         });
+
+        test('keep the single sort option when another sort is active, so the customer can return to it', () => {
+            mockCanSeePrices.mockReturnValue(false);
+            renderSortingBar({
+                customSortOptions: [TypeProductOrderingModeEnum.Priority, TypeProductOrderingModeEnum.PriceAsc],
+                sorting: TypeProductOrderingModeEnum.NameAsc,
+            });
+
+            expect(getSortButton()).toBeInTheDocument();
+            expect(getDesktopTabLinks().map((link) => link.textContent)).toEqual(['Priority']);
+        });
     });
 });

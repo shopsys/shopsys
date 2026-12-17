@@ -64,10 +64,11 @@ export const SortingBar: FC<SortingBarProps> = ({ sorting, totalCount, customSor
     const sortOptions = (customSortOptions || DEFAULT_SORT_OPTIONS).filter((sortOption) =>
         !canSeePrices ? !getIsPriceRelatedSortOption(sortOption) : true,
     );
-    // With a single option there is nothing to choose, the bar keeps only the product count and the view toggle.
-    const hasSortChoice = sortOptions.length > 1;
-
     const selectedSortOption = currentSort || sorting || DEFAULT_SORT;
+    // Without another option than the active one there is nothing to choose, the bar keeps only the product count
+    // and the view toggle. A sort from the URL outside the options (e.g. by price without the right to see prices)
+    // keeps the options, so the customer can return to them.
+    const hasSortChoice = sortOptions.some((sortOption) => sortOption !== selectedSortOption);
     const [portalElement, setPortalElement] = useState<HTMLElement | null>(null);
 
     useEffect(() => {
