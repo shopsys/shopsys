@@ -7,6 +7,8 @@ import { GtmPageType } from 'gtm/enums/GtmPageType';
 import { useGtmStaticPageReadyEvent } from 'gtm/factories/useGtmStaticPageReadyEvent';
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
 import { SkeletonEnum } from 'types/skeletons';
+import { getBasePathWithLocale } from 'utils/domain/domainUtils';
+import { getRedirectWithValidFilter } from 'utils/filterOptions/getRedirectWithValidFilter';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getRedirectWithOffsetPage } from 'utils/loadMore/getRedirectWithOffsetPage';
 import { getNumberFromUrlQuery } from 'utils/parsing/getNumberFromUrlQuery';
@@ -52,7 +54,10 @@ export const getServerSideProps = getServerSidePropsWrapper(({ redisClient, doma
     const page = getNumberFromUrlQuery(context.query[PAGE_QUERY_PARAMETER_NAME], 1);
     const loadMore = getNumberFromUrlQuery(context.query[LOAD_MORE_QUERY_PARAMETER_NAME], 0);
     const urlSlug = getSlugFromServerSideUrl(context.req.url ?? '', context.req.headers);
-    const redirect = getRedirectWithOffsetPage(page, loadMore, urlSlug, context.query);
+    const currentPath = getBasePathWithLocale(urlSlug, context);
+    const redirect =
+        getRedirectWithOffsetPage(page, loadMore, currentPath, context.query) ??
+        getRedirectWithValidFilter(currentPath, context.query);
 
     if (redirect) {
         return redirect;
