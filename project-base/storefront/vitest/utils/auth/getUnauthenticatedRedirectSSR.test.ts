@@ -1,9 +1,31 @@
+import { STATIC_REWRITE_PATHS } from 'config/staticRewritePaths';
 import type { GetServerSidePropsContext } from 'next';
 import { getUnauthenticatedRedirectSSR } from 'utils/auth/getUnauthenticatedRedirectSSR';
-import { describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test } from 'vitest';
 import { defaultTestConfig } from 'vitest/helpers/mockPublicConfig';
 
 describe('getUnauthenticatedRedirectSSR', () => {
+    beforeAll(() => {
+        Object.assign(STATIC_REWRITE_PATHS, {
+            [defaultTestConfig.domains[0].url]: {
+                '/login': '/login',
+                '/customer/orders': '/customer/orders',
+                '/order-withdrawal/:orderUrlHash': '/order-withdrawal/:orderUrlHash',
+            },
+            [defaultTestConfig.domains[1].url]: {
+                '/login': '/prihlaseni',
+                '/customer/orders': '/zakaznik/objednavky',
+                '/customer/order-detail': '/zakaznik/detail-objednavky',
+                '/order-withdrawal/:orderUrlHash': '/odstoupeni-od-smlouvy/:orderUrlHash',
+            },
+            [defaultTestConfig.domains[2].url]: {
+                '/login': '/prihlasenie',
+                '/customer/orders': '/zakaznik/objednavky',
+                '/order-withdrawal/:orderUrlHash': '/odstupenie-od-zmluvy/:orderUrlHash',
+            },
+        });
+    });
+
     test.each([
         [0, 'default', '/customer/orders', null, '/login?r=customer%2Forders'],
         [1, 'default', '/customer/orders', null, '/prihlaseni?r=zakaznik%2Fobjednavky'],
