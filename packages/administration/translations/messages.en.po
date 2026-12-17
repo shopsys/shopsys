@@ -1105,6 +1105,9 @@ msgstr ""
 msgid "Files"
 msgstr ""
 
+msgid "Files overview"
+msgstr ""
+
 msgid "Fill in the withdrawal data and save this form to change the order status to withdrawn. Closing the window will keep the current status."
 msgstr "Fill in the withdrawal data and save this form to change the order status to withdrawn. Closing the window will keep the current status."
 
