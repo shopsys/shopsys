@@ -45,31 +45,54 @@ class SqlExecutor
         $startedAt = microtime(true);
 
         try {
-            $rows = $this->executeQuery($singleStatementSql);
+            $data = $this->executeQuery($singleStatementSql);
         } catch (DbalException $exception) {
             return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createInvalid($this->getExecutionErrorMessage($exception, $singleStatementSql));
         }
 
-        return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createValid([
-            'columnNames' => $rows !== [] ? array_keys(reset($rows)) : [],
-            'rows' => $rows,
-            'rowCount' => count($rows),
-            'durationMs' => round((microtime(true) - $startedAt) * 1000, 3),
-        ]);
+        $data['duration_ms'] = round((microtime(true) - $startedAt) * 1000, 3);
+
+        return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createValid($data);
     }
 
     /**
-     * @return array<int, array<string, string|int|float|bool|null>>
+     * The result has the same shape as the one of the tool executeVeverkaSql, so that the AI client reads both the same way.
+     * The rows are lists of values in the order of the columns, which keeps the columns of the same name (e.g. two ids of joined tables).
+     *
+     * @return array{columns: list<string>, rows: list<list<string|int|float|bool|null>>, row_count: int, truncated: bool}
      */
     protected function executeQuery(string $sql): array
     {
         $result = $this->mcpConnection->executeQuery($sql);
 
         try {
-            return $this->queryResultMcpNormalizer->normalizeRows($this->fetchLimitedRows($result));
+            $rows = $this->fetchLimitedRows($result);
+            $truncated = count($rows) > $this->maxReturnedRows;
+            $rows = array_slice($rows, 0, $this->maxReturnedRows);
+
+            return [
+                'columns' => $this->getColumnNames($result),
+                'rows' => $this->queryResultMcpNormalizer->normalizeRows($rows),
+                'row_count' => count($rows),
+                'truncated' => $truncated,
+            ];
         } finally {
             $result->free();
         }
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function getColumnNames(Result $result): array
+    {
+        $columnNames = [];
+
+        for ($columnIndex = 0; $columnIndex < $result->columnCount(); $columnIndex++) {
+            $columnNames[] = $result->getColumnName($columnIndex);
+        }
+
+        return $columnNames;
     }
 
     /**
@@ -130,14 +153,16 @@ class SqlExecutor
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * Fetches one row more than is returned, to tell whether the result is truncated.
+     *
+     * @return list<list<mixed>>
      */
     protected function fetchLimitedRows(Result $result): array
     {
         $rows = [];
 
-        for ($fetchedRowCount = 0; $fetchedRowCount < $this->maxReturnedRows; $fetchedRowCount++) {
-            $row = $result->fetchAssociative();
+        for ($fetchedRowCount = 0; $fetchedRowCount <= $this->maxReturnedRows; $fetchedRowCount++) {
+            $row = $result->fetchNumeric();
 
             if ($row === false) {
                 break;
