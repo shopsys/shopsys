@@ -140,6 +140,74 @@ class SqlExecutorTest extends TestCase
         ];
     }
 
+    #[DataProvider('getUndefinedColumnsWrittenInQueryData')]
+    public function testExecuteNamesUndefinedColumnWrittenInQuery(
+        string $sql,
+        string $databaseErrorMessage,
+        string $expectedColumnName,
+    ): void {
+        $mcpConnection = $this->createStub(Connection::class);
+        $mcpConnection->method('executeQuery')
+            ->willThrowException($this->createDriverException(
+                SqlExecutor::POSTGRES_UNDEFINED_COLUMN_SQLSTATE,
+                $databaseErrorMessage,
+            ));
+
+        $sqlExecutionResult = $this->createSqlExecutor(
+            $mcpConnection,
+            SqlQueryValidationResult::createValid($sql),
+        )->execute($sql);
+
+        $this->assertEquals(
+            SqlExecutionResult::createInvalid(sprintf(SqlExecutor::ERROR_UNDEFINED_NAMED_COLUMN_FORMAT, $expectedColumnName)),
+            $sqlExecutionResult,
+        );
+    }
+
+    /**
+     * @return iterable<string, array{sql: string, databaseErrorMessage: string, expectedColumnName: string}>
+     */
+    public static function getUndefinedColumnsWrittenInQueryData(): iterable
+    {
+        yield 'qualified column' => [
+            'sql' => 'SELECT p.calculated_visibility FROM products p LIMIT 5',
+            'databaseErrorMessage' => "ERROR:  column p.calculated_visibility does not exist\nLINE 1: SELECT p.calculated_visibility FROM products p LIMIT 5\n               ^",
+            'expectedColumnName' => 'p.calculated_visibility',
+        ];
+
+        yield 'quoted qualified column reported without quotes' => [
+            'sql' => 'SELECT "p"."CalcX" FROM products p LIMIT 5',
+            'databaseErrorMessage' => "ERROR:  column p.CalcX does not exist\nLINE 1: SELECT \"p\".\"CalcX\" FROM products p LIMIT 5\n               ^",
+            'expectedColumnName' => 'p.CalcX',
+        ];
+
+        yield 'hint suggesting hidden column is not passed on' => [
+            'sql' => 'SELECT a.passwordx FROM administrators a LIMIT 5',
+            'databaseErrorMessage' => "ERROR:  column a.passwordx does not exist\nLINE 1: SELECT a.passwordx FROM administrators a LIMIT 5\n               ^\nHINT:  Perhaps you meant to reference the column \"a.password\".",
+            'expectedColumnName' => 'a.passwordx',
+        ];
+    }
+
+    public function testExecuteDoesNotNameUndefinedColumnMissingInQuery(): void
+    {
+        $mcpConnection = $this->createStub(Connection::class);
+        $mcpConnection->method('executeQuery')
+            ->willThrowException($this->createDriverException(
+                SqlExecutor::POSTGRES_UNDEFINED_COLUMN_SQLSTATE,
+                'ERROR:  column "password" does not exist',
+            ));
+
+        $sqlExecutionResult = $this->createSqlExecutor(
+            $mcpConnection,
+            SqlQueryValidationResult::createValid(self::SIMPLE_SELECT_SQL),
+        )->execute(self::SIMPLE_SELECT_SQL);
+
+        $this->assertEquals(
+            SqlExecutionResult::createInvalid(SqlExecutor::ERROR_UNDEFINED_COLUMN),
+            $sqlExecutionResult,
+        );
+    }
+
     public function testExecuteReturnsAtMostConfiguredNumberOfRows(): void
     {
         $queryResult = $this->createStub(Result::class);
@@ -183,10 +251,12 @@ class SqlExecutorTest extends TestCase
         );
     }
 
-    private function createDriverException(string $sqlState): DriverException
-    {
-        $pdoException = new PDOException('Database cannot be reached.');
-        $pdoException->errorInfo = [$sqlState, 0, 'Database cannot be reached.'];
+    private function createDriverException(
+        string $sqlState,
+        string $message = 'Database cannot be reached.',
+    ): DriverException {
+        $pdoException = new PDOException($message);
+        $pdoException->errorInfo = [$sqlState, 0, $message];
 
         return new DriverException(
             PdoDriverException::new($pdoException),

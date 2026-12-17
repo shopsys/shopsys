@@ -15,6 +15,7 @@ class SqlExecutor
     protected const string ERROR_EXECUTION_FAILED = 'SQL execution failed.';
     protected const string ERROR_SYSTEM_UNAVAILABLE = 'System is temporarily unavailable, try it later.';
     public const string ERROR_UNDEFINED_COLUMN = 'The SQL query references a column that does not exist or is not exposed through MCP. Use getDatabaseSchema to see the exposed columns.';
+    public const string ERROR_UNDEFINED_NAMED_COLUMN_FORMAT = 'The SQL query references the column "%s", which does not exist or is not exposed through MCP. Use getDatabaseSchema to see the exposed columns.';
     public const string ERROR_UNDEFINED_TABLE = 'The SQL query references a table that does not exist. Use getDatabaseTableNames to see the exposed tables.';
     public const string POSTGRES_TOO_MANY_CONNECTIONS_SQLSTATE = '53300';
     public const string POSTGRES_CANNOT_CONNECT_NOW_SQLSTATE = '57P03';
@@ -46,7 +47,7 @@ class SqlExecutor
         try {
             $rows = $this->executeQuery($singleStatementSql);
         } catch (DbalException $exception) {
-            return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createInvalid($this->getExecutionErrorMessage($exception));
+            return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createInvalid($this->getExecutionErrorMessage($exception, $singleStatementSql));
         }
 
         return ExtendedClassNameResolver::resolve(SqlExecutionResult::class)::createValid([
@@ -75,17 +76,34 @@ class SqlExecutor
      * The database error is never passed on, its message and hints could reveal the hidden columns.
      * Only the errors the MCP client can act upon by itself get a message of their own.
      */
-    protected function getExecutionErrorMessage(DbalException $exception): string
+    protected function getExecutionErrorMessage(DbalException $exception, string $sql): string
     {
         if ($this->isSystemUnavailableException($exception)) {
             return self::ERROR_SYSTEM_UNAVAILABLE;
         }
 
         return match ($this->findSqlState($exception)) {
-            self::POSTGRES_UNDEFINED_COLUMN_SQLSTATE => self::ERROR_UNDEFINED_COLUMN,
+            self::POSTGRES_UNDEFINED_COLUMN_SQLSTATE => $this->getUndefinedColumnErrorMessage($exception, $sql),
             self::POSTGRES_UNDEFINED_TABLE_SQLSTATE => self::ERROR_UNDEFINED_TABLE,
             default => self::ERROR_EXECUTION_FAILED,
         };
+    }
+
+    /**
+     * Only the name of the column is taken from the database error, never its hint, which can suggest a similar hidden column.
+     * The name is passed on only when the query itself contains it, so the client learns nothing it has not written.
+     * The query is searched without quotes, because PostgreSQL leaves them out of a qualified name (p."id2" is reported as p.id2).
+     */
+    protected function getUndefinedColumnErrorMessage(DbalException $exception, string $sql): string
+    {
+        if (
+            preg_match('/ERROR:\s+column "?(.+?)"? does not exist$/m', $exception->getMessage(), $matches) === 1
+            && stripos(str_replace('"', '', $sql), $matches[1]) !== false
+        ) {
+            return sprintf(self::ERROR_UNDEFINED_NAMED_COLUMN_FORMAT, $matches[1]);
+        }
+
+        return self::ERROR_UNDEFINED_COLUMN;
     }
 
     protected function isSystemUnavailableException(DbalException $exception): bool
