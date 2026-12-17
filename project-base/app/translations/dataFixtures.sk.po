@@ -1249,9 +1249,6 @@ msgstr "Hello Kitty schválené"
 msgid "Help us build ambitious e-commerce projects. Explore open roles and grow with Shopsys."
 msgstr "Pomáhajte nám tvoriť ambiciózne e-commerce projekty. Pozrite si voľné pozície a rozvíjajte s nami svoju kariéru."
 
-msgid "Here you can find quick answers about orders, availability, delivery, payment, returns, complaints, and customer accounts."
-msgstr ""
-
 msgid "Hewlett-Packard was founded in the difficult times of the Great Depression."
 msgstr "Hewlett-Packard bol založený v ťažkých časoch Veľkej hospodárskej krízy."
 

@@ -1249,9 +1249,6 @@ msgstr ""
 msgid "Help us build ambitious e-commerce projects. Explore open roles and grow with Shopsys."
 msgstr "Help us build ambitious e-commerce projects. Explore open roles and grow with Shopsys."
 
-msgid "Here you can find quick answers about orders, availability, delivery, payment, returns, complaints, and customer accounts."
-msgstr "Here you can find quick answers about orders, availability, delivery, payment, returns, complaints, and customer accounts."
-
 msgid "Hewlett-Packard was founded in the difficult times of the Great Depression."
 msgstr ""
 

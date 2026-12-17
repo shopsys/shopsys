@@ -1249,9 +1249,6 @@ msgstr "Doporučuje Hello Kitty"
 msgid "Help us build ambitious e-commerce projects. Explore open roles and grow with Shopsys."
 msgstr "Pomáhejte nám tvořit ambiciózní e-commerce projekty. Prohlédněte si volné pozice a rozvíjejte s námi svou kariéru."
 
-msgid "Here you can find quick answers about orders, availability, delivery, payment, returns, complaints, and customer accounts."
-msgstr "Zde najdete rychlé odpovědi k objednávkám, dostupnosti, dopravě, platbám, vrácení, reklamacím a zákaznickým účtům."
-
 msgid "Hewlett-Packard was founded in the difficult times of the Great Depression."
 msgstr "S touto jednoduchou a cenově dostupnou multifunkční tiskárnou HP Deskjet můžete tisknout, skenovat i kopírovat."
 
