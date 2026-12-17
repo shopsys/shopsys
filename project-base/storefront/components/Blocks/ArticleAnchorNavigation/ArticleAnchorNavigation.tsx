@@ -1,9 +1,11 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { ArticleAnchorNavigationIndicator } from 'components/Blocks/ArticleAnchorNavigation/ArticleAnchorNavigationIndicator';
 import { useActiveArticleHeading } from 'components/Blocks/ArticleAnchorNavigation/useActiveArticleHeading';
+import { Button } from 'components/Forms/Button/Button';
 import { IconButton } from 'components/Forms/Button/IconButton';
 import { TIDs } from 'cypress/tids';
-import { type MouseEvent, useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useId, useRef, useState } from 'react';
+import { twJoin } from 'tailwind-merge';
 import { type ArticleHeading } from 'types/articleHeading';
 import { ARTICLE_INTRODUCTION_ANCHOR_ID } from 'utils/articleHeadingAnchors';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -41,7 +43,10 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
     const { t } = useTranslation();
     const { activeHeadingId, activateHeading } = useActiveArticleHeading(headings.map((heading) => heading.id));
     const [isBackToTopVisible, setIsBackToTopVisible] = useState(false);
+    // below xl the navigation sits above the article, so it starts collapsed to keep the text on the first screen
+    const [isMobileListOpen, setIsMobileListOpen] = useState(false);
     const headingListRef = useRef<HTMLUListElement>(null);
+    const headingListId = useId();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -66,8 +71,10 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
         }
 
         activateHeading(headingId);
+        setIsMobileListOpen(false);
         window.history.replaceState(null, '', `#${headingId}`);
-        headingElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // the collapsed list moves the article up, so the scroll starts once the new layout is rendered
+        window.requestAnimationFrame(() => headingElement.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 
         return true;
     };
@@ -91,11 +98,28 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
                 className="flex flex-col gap-3"
                 data-tid={TIDs.blog_article_anchor_navigation}
             >
-                <p className="font-semibold">{t('Article content')}</p>
+                <p className="font-semibold max-xl:hidden">{t('Article content')}</p>
+
+                <Button
+                    aria-controls={headingListId}
+                    aria-expanded={isMobileListOpen}
+                    className="font-default text-md! w-full justify-between py-2.5 xl:hidden"
+                    variant="secondary"
+                    onClick={() => setIsMobileListOpen(!isMobileListOpen)}
+                >
+                    <span>
+                        {t('Article content')} <span className="font-normal">({headings.length + 1})</span>
+                    </span>
+                    <ArrowIcon className={twJoin('size-6 transition-transform', isMobileListOpen && 'rotate-180')} />
+                </Button>
 
                 <ul
                     ref={headingListRef}
-                    className="before:bg-border-less relative flex flex-col before:absolute before:inset-y-0 before:left-px before:w-px before:rounded-full"
+                    id={headingListId}
+                    className={twJoin(
+                        'before:bg-border-less relative flex flex-col before:absolute before:inset-y-0 before:left-px before:w-px before:rounded-full',
+                        !isMobileListOpen && 'max-xl:hidden',
+                    )}
                 >
                     <ArticleAnchorNavigationLink
                         href={`#${ARTICLE_INTRODUCTION_ANCHOR_ID}`}

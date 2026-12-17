@@ -11,11 +11,23 @@ type BlogLayoutProps = {
     activeCategoryUuid: string;
     heading?: ReactNode;
     headings?: ArticleHeading[];
+    // an article keeps the topic navigation below its text on mobile, so the article starts on the first screen
+    isSignpostBelowContentOnMobile?: boolean;
 };
 
-export const BlogLayout: FC<BlogLayoutProps> = ({ children, activeCategoryUuid, heading, headings = [] }) => {
+export const BlogLayout: FC<BlogLayoutProps> = ({
+    children,
+    activeCategoryUuid,
+    heading,
+    headings = [],
+    isSignpostBelowContentOnMobile = false,
+}) => {
     const [{ data: blogCategoriesData }] = useBlogCategories();
     const hasHeading = heading !== undefined && heading !== null;
+
+    const blogSignpost = (
+        <BlogSignpost activeItem={activeCategoryUuid} blogCategoryItems={blogCategoriesData?.blogCategories} />
+    );
 
     return (
         <Webline className="scroll-mt-5">
@@ -31,10 +43,11 @@ export const BlogLayout: FC<BlogLayoutProps> = ({ children, activeCategoryUuid, 
                 >
                     <ArticleAnchorNavigation headings={headings} />
 
-                    <BlogSignpost
-                        activeItem={activeCategoryUuid}
-                        blogCategoryItems={blogCategoriesData?.blogCategories}
-                    />
+                    {isSignpostBelowContentOnMobile ? (
+                        <div className="max-xl:hidden">{blogSignpost}</div>
+                    ) : (
+                        blogSignpost
+                    )}
                 </div>
 
                 <div
@@ -44,6 +57,8 @@ export const BlogLayout: FC<BlogLayoutProps> = ({ children, activeCategoryUuid, 
                     )}
                 >
                     {children}
+
+                    {isSignpostBelowContentOnMobile && <div className="mt-6 xl:hidden">{blogSignpost}</div>}
                 </div>
             </div>
         </Webline>
