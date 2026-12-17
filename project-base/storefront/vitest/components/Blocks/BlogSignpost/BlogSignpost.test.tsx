@@ -100,8 +100,8 @@ describe('BlogSignpost', () => {
         const user = userEvent.setup();
         render(<BlogSignpost activeItem="root" blogCategoryItems={blogCategoryItems} />);
 
-        const rootPanel = document.getElementById('blog-signpost-panel-root');
-        const buyingGuidesPanel = document.getElementById('blog-signpost-panel-buying-guides');
+        const rootPanel = document.querySelector('[id$="-panel-root"]');
+        const buyingGuidesPanel = document.querySelector('[id$="-panel-buying-guides"]');
 
         expect(buyingGuidesPanel).toHaveAttribute('aria-hidden', 'true');
         expect(buyingGuidesPanel).toHaveAttribute('inert');
@@ -125,9 +125,9 @@ describe('BlogSignpost', () => {
         const user = userEvent.setup();
         render(<BlogSignpost activeItem="root" blogCategoryItems={blogCategoryItems} />);
 
-        const rootPanel = document.getElementById('blog-signpost-panel-root');
-        const buyingGuidesPanel = document.getElementById('blog-signpost-panel-buying-guides');
-        const televisionsPanel = document.getElementById('blog-signpost-panel-televisions');
+        const rootPanel = document.querySelector('[id$="-panel-root"]');
+        const buyingGuidesPanel = document.querySelector('[id$="-panel-buying-guides"]');
+        const televisionsPanel = document.querySelector('[id$="-panel-televisions"]');
 
         await user.click(screen.getByRole('button', { name: 'Buying guides' }));
         await user.click(screen.getByRole('button', { name: 'Televisions' }));
@@ -140,7 +140,7 @@ describe('BlogSignpost', () => {
     test('hides the previous panel after its transition finishes', async () => {
         const user = userEvent.setup();
         render(<BlogSignpost activeItem="root" blogCategoryItems={blogCategoryItems} />);
-        const rootPanel = document.getElementById('blog-signpost-panel-root');
+        const rootPanel = document.querySelector('[id$="-panel-root"]');
 
         await user.click(screen.getByRole('button', { name: 'Buying guides' }));
         expect(rootPanel).not.toHaveClass('invisible');

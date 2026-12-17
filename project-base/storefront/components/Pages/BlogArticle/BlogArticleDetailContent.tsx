@@ -38,6 +38,7 @@ export const BlogArticleDetailContent: FC<BlogArticleDetailContentProps> = ({ bl
                     </div>
                 }
                 headings={headings}
+                isSignpostBelowContentOnMobile
             >
                 {blogArticle.mainImage && (
                     <div className="flex overflow-hidden rounded-xl">
