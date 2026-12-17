@@ -3,7 +3,7 @@ import { RouteAccessibilityManager } from 'components/Layout/RouteAccessibilityM
 import { RouteAnnouncer, RouteTitle } from 'components/Layout/RouteAnnouncer';
 import { useSessionStore } from 'store/useSessionStore';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { defaultTestConfig } from 'vitest/helpers/mockPublicConfig';
+import { defaultTestDomainConfig } from 'vitest/helpers/mockPublicConfig';
 
 type EventCallback = (...args: any[]) => void;
 
@@ -31,7 +31,11 @@ const routerEvents = createRouterEvents();
 const router = { events: routerEvents, asPath: '', query: {} as { urlHash?: string } };
 
 vi.mock('components/providers/DomainConfigProvider', () => ({
-    useDomainConfig: () => defaultTestConfig.domains[1],
+    useDomainConfig: () => defaultTestDomainConfig,
+}));
+
+vi.mock('config/routes', () => ({
+    routes: [{ '/order-detail/:urlHash': '/detail-objednavky/:urlHash' }],
 }));
 
 vi.mock('next/router', () => ({
