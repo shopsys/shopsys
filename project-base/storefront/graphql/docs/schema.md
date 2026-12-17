@@ -3126,6 +3126,15 @@ Estimated reading time of the blog article text in minutes (0 when the article h
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="blogarticle.relatedblogarticles">relatedBlogArticles</strong></td>
+<td valign="top">[<a href="#blogarticle">BlogArticle</a>!]!</td>
+<td>
+
+Two published blog articles with the publish date closest to this one from its main blog category, filled up from the closest parent categories (the root blog category is used only when it is the main one)
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="blogarticle.seo">seo</strong></td>
 <td valign="top"><a href="#seoattributes">SeoAttributes</a>!</td>
 <td>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch;
 
+use DateTimeInterface;
 use Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategory;
 
 class BlogArticleElasticsearchFacade
@@ -36,5 +37,23 @@ class BlogArticleElasticsearchFacade
     public function getByBlogCategoryTotalCount(BlogCategory $blogCategory, bool $onlyVisibleOnHomepage = false): int
     {
         return $this->blogArticleElasticsearchRepository->getByBlogCategoryTotalCount($blogCategory, $onlyVisibleOnHomepage);
+    }
+
+    /**
+     * @param \Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategory[] $blogCategories
+     * @return array<int, array<string, mixed>>
+     */
+    public function getPublishedClosestByPublishDate(
+        DateTimeInterface $publishDate,
+        array $blogCategories,
+        string $excludedBlogArticleUuid,
+        int $limit,
+    ): array {
+        return $this->blogArticleElasticsearchRepository->getPublishedClosestByPublishDate(
+            $publishDate,
+            $blogCategories,
+            $excludedBlogArticleUuid,
+            $limit,
+        );
     }
 }

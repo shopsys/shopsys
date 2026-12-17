@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch;
 
+use DateTimeInterface;
 use Psr\Clock\ClockInterface;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\AbstractFilterQuery;
 use Shopsys\FrameworkBundle\Model\Blog\Article\BlogArticleStatusEnum;
@@ -69,6 +70,64 @@ class FilterQuery extends AbstractFilterQuery
                     'lte' => $this->clock->now()->format('Y-m-d H:i:s'),
                 ],
             ],
+        ];
+
+        return $clone;
+    }
+
+    public function filterByPublishDateUpTo(DateTimeInterface $publishDate): static
+    {
+        $clone = clone $this;
+        $clone->filters[] = [
+            'range' => [
+                'publishDate' => [
+                    'lte' => $publishDate->format('Y-m-d H:i:s'),
+                ],
+            ],
+        ];
+
+        return $clone;
+    }
+
+    public function filterByPublishDateAfter(DateTimeInterface $publishDate): static
+    {
+        $clone = clone $this;
+        $clone->filters[] = [
+            'range' => [
+                'publishDate' => [
+                    'gt' => $publishDate->format('Y-m-d H:i:s'),
+                ],
+            ],
+        ];
+
+        return $clone;
+    }
+
+    public function excludeUuid(string $uuid): static
+    {
+        $clone = clone $this;
+        $clone->filters[] = [
+            'bool' => [
+                'must_not' => [
+                    [
+                        'term' => [
+                            'uuid' => $uuid,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        return $clone;
+    }
+
+    public function sortFromOldest(): static
+    {
+        $clone = clone $this;
+        $clone->sorting = [
+            'publishDate' => 'asc',
+            'createdAt' => 'asc',
+            'name.keyword' => 'asc',
         ];
 
         return $clone;

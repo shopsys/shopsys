@@ -76,6 +76,10 @@ BlogArticleDecorator:
                     type:
                         type: "String"
                         defaultValue: null
+            relatedBlogArticles:
+                type: "[BlogArticle!]!"
+                description: "Two published blog articles with the publish date closest to this one from its main blog category, filled up from the closest parent categories (the root blog category is used only when it is the main one)"
+                resolve: '@=query("relatedBlogArticlesQuery", value)'
             hreflangLinks:
                 type: "[HreflangLink!]!"
                 description: "Alternate links for hreflang meta tags"

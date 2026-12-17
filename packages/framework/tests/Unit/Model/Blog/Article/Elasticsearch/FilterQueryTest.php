@@ -11,6 +11,7 @@ use Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch\FilterQuery;
 use Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategory;
 use Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategoryData;
 use stdClass;
+use Symfony\Component\Clock\DatePoint;
 use Symfony\Component\Clock\MockClock;
 
 class FilterQueryTest extends TestCase
@@ -112,6 +113,59 @@ class FilterQueryTest extends TestCase
                             [
                                 'term' => [
                                     'categories' => 1,
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $this->assertEquals($expectedQuery, $actualQuery);
+    }
+
+    public function testFilterNewerThanPublishDateExcludingUuidSortedFromOldest(): void
+    {
+        $filterQuery = new FilterQuery('blog_article', new MockClock());
+        $uuid = '123e4567-e89b-12d3-a456-426614174000';
+        $actualQuery = $filterQuery
+            ->filterByPublishDateAfter(new DatePoint('2025-01-15 10:00:00'))
+            ->excludeUuid($uuid)
+            ->sortFromOldest()
+            ->getQuery();
+
+        $expectedQuery = [
+            'index' => 'blog_article',
+            'body' => [
+                'from' => 0,
+                'size' => 1000,
+                'sort' => [
+                    'publishDate' => 'asc',
+                    'createdAt' => 'asc',
+                    'name.keyword' => 'asc',
+                ],
+                'query' => [
+                    'bool' => [
+                        'must' => [
+                            'match_all' => new stdClass(),
+                        ],
+                        'filter' => [
+                            [
+                                'range' => [
+                                    'publishDate' => [
+                                        'gt' => '2025-01-15 10:00:00',
+                                    ],
+                                ],
+                            ],
+                            [
+                                'bool' => [
+                                    'must_not' => [
+                                        [
+                                            'term' => [
+                                                'uuid' => $uuid,
+                                            ],
+                                        ],
+                                    ],
                                 ],
                             ],
                         ],
