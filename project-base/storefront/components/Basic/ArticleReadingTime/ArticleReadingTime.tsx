@@ -5,9 +5,10 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 type ArticleReadingTimeProps = {
     readingTime: number;
     className?: string;
+    hasIcon?: boolean;
 };
 
-export const ArticleReadingTime: FC<ArticleReadingTimeProps> = ({ readingTime, className }) => {
+export const ArticleReadingTime: FC<ArticleReadingTimeProps> = ({ readingTime, className, hasIcon = true }) => {
     const { t } = useTranslation();
 
     if (readingTime <= 0) {
@@ -15,10 +16,8 @@ export const ArticleReadingTime: FC<ArticleReadingTimeProps> = ({ readingTime, c
     }
 
     return (
-        <span
-            className={twJoin('flex items-center gap-1 font-secondary font-semibold text-sm text-text-less', className)}
-        >
-            <ClockIcon className="size-4" />
+        <span className={twJoin('flex items-center gap-1 text-sm text-text-less', className)}>
+            {hasIcon && <ClockIcon className="size-4" />}
             {t('{{ count }} min read', { count: readingTime })}
         </span>
     );

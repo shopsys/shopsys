@@ -15,6 +15,13 @@ describe('ArticleReadingTime', () => {
         expect(screen.getByText('5 min read')).toBeInTheDocument();
     });
 
+    test('renders the reading time without the clock icon when the icon is hidden', () => {
+        const { container } = render(<ArticleReadingTime hasIcon={false} readingTime={5} />);
+
+        expect(screen.getByText('5 min read')).toBeInTheDocument();
+        expect(container.querySelector('svg')).toBeNull();
+    });
+
     test('renders nothing when the article has no reading time', () => {
         const { container } = render(<ArticleReadingTime readingTime={0} />);
 
