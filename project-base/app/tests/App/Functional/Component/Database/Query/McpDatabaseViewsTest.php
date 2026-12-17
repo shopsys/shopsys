@@ -91,27 +91,27 @@ class McpDatabaseViewsTest extends FunctionalTestCase
     {
         yield 'hidden column' => [
             'sql' => 'SELECT password FROM administrators LIMIT 10',
-            'expectedErrorMessage' => SqlExecutor::ERROR_UNDEFINED_COLUMN,
+            'expectedErrorMessage' => sprintf(SqlExecutor::ERROR_UNDEFINED_NAMED_COLUMN_FORMAT, 'password'),
         ];
 
         yield 'hidden column behind unreferenced cte decoy' => [
             'sql' => 'WITH c AS (SELECT 1 AS password) SELECT q.v FROM (SELECT password FROM administrators) q(v) LIMIT 10',
-            'expectedErrorMessage' => SqlExecutor::ERROR_UNDEFINED_COLUMN,
+            'expectedErrorMessage' => sprintf(SqlExecutor::ERROR_UNDEFINED_NAMED_COLUMN_FORMAT, 'password'),
         ];
 
         yield 'hidden column in join condition behind decoy' => [
             'sql' => "SELECT count(*) FROM (SELECT 1 AS password) d, administrators a JOIN products p ON a.username = 'superadmin' AND password < '\$2y\$12\$q' LIMIT 10",
-            'expectedErrorMessage' => SqlExecutor::ERROR_UNDEFINED_COLUMN,
+            'expectedErrorMessage' => sprintf(SqlExecutor::ERROR_UNDEFINED_NAMED_COLUMN_FORMAT, 'password'),
         ];
 
         yield 'hidden column inside order by expression behind output alias' => [
             'sql' => 'SELECT username AS password FROM administrators ORDER BY lower(password) LIMIT 10',
-            'expectedErrorMessage' => SqlExecutor::ERROR_UNDEFINED_COLUMN,
+            'expectedErrorMessage' => sprintf(SqlExecutor::ERROR_UNDEFINED_NAMED_COLUMN_FORMAT, 'password'),
         ];
 
         yield 'hidden column in union branch' => [
             'sql' => 'SELECT username FROM administrators UNION ALL SELECT password FROM administrators LIMIT 10',
-            'expectedErrorMessage' => SqlExecutor::ERROR_UNDEFINED_COLUMN,
+            'expectedErrorMessage' => sprintf(SqlExecutor::ERROR_UNDEFINED_NAMED_COLUMN_FORMAT, 'password'),
         ];
 
         yield 'not exposed table' => [

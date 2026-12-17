@@ -140,6 +140,47 @@ class SqlExecutorTest extends TestCase
         ];
     }
 
+    public function testExecuteNamesUndefinedColumnWrittenInQuery(): void
+    {
+        $sql = 'SELECT p.calculated_visibility FROM products p LIMIT 5';
+        $mcpConnection = $this->createStub(Connection::class);
+        $mcpConnection->method('executeQuery')
+            ->willThrowException($this->createDriverException(
+                SqlExecutor::POSTGRES_UNDEFINED_COLUMN_SQLSTATE,
+                "ERROR:  column p.calculated_visibility does not exist\nLINE 1: SELECT p.calculated_visibility FROM products p LIMIT 5\n               ^",
+            ));
+
+        $sqlExecutionResult = $this->createSqlExecutor(
+            $mcpConnection,
+            SqlQueryValidationResult::createValid($sql),
+        )->execute($sql);
+
+        $this->assertEquals(
+            SqlExecutionResult::createInvalid(sprintf(SqlExecutor::ERROR_UNDEFINED_NAMED_COLUMN_FORMAT, 'p.calculated_visibility')),
+            $sqlExecutionResult,
+        );
+    }
+
+    public function testExecuteDoesNotNameUndefinedColumnMissingInQuery(): void
+    {
+        $mcpConnection = $this->createStub(Connection::class);
+        $mcpConnection->method('executeQuery')
+            ->willThrowException($this->createDriverException(
+                SqlExecutor::POSTGRES_UNDEFINED_COLUMN_SQLSTATE,
+                'ERROR:  column "password" does not exist',
+            ));
+
+        $sqlExecutionResult = $this->createSqlExecutor(
+            $mcpConnection,
+            SqlQueryValidationResult::createValid(self::SIMPLE_SELECT_SQL),
+        )->execute(self::SIMPLE_SELECT_SQL);
+
+        $this->assertEquals(
+            SqlExecutionResult::createInvalid(SqlExecutor::ERROR_UNDEFINED_COLUMN),
+            $sqlExecutionResult,
+        );
+    }
+
     public function testExecuteReturnsAtMostConfiguredNumberOfRows(): void
     {
         $queryResult = $this->createStub(Result::class);
@@ -183,10 +224,12 @@ class SqlExecutorTest extends TestCase
         );
     }
 
-    private function createDriverException(string $sqlState): DriverException
-    {
-        $pdoException = new PDOException('Database cannot be reached.');
-        $pdoException->errorInfo = [$sqlState, 0, 'Database cannot be reached.'];
+    private function createDriverException(
+        string $sqlState,
+        string $message = 'Database cannot be reached.',
+    ): DriverException {
+        $pdoException = new PDOException($message);
+        $pdoException->errorInfo = [$sqlState, 0, $message];
 
         return new DriverException(
             PdoDriverException::new($pdoException),
