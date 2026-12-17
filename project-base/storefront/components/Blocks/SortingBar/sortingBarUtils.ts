@@ -17,11 +17,11 @@ const MAX_VISIBLE_SORT_TABS = 4;
  */
 export const getSortingTabClassName = ({ isActive }: { isActive: boolean }) =>
     twJoin(
-        'relative inline-flex min-h-11 cursor-pointer items-center rounded-detail px-1 font-secondary text-sm no-underline transition-colors hover:no-underline',
+        'relative inline-flex min-h-11 cursor-pointer items-center rounded-detail px-1 font-secondary font-semibold text-sm no-underline transition-colors hover:no-underline',
         // the hover line has the place and the shape of the TabIndicator (inside the px-1 padding, 3px high); it stays
         // when the hovered tab becomes the current one, so the TabIndicator slides into it and covers it
         'after:absolute after:inset-x-1 after:bottom-0 after:h-0.75 after:rounded-full after:transition-colors hover:after:bg-border-less',
-        isActive ? 'font-bold text-text-default' : 'font-semibold text-text-less hover:text-text-default',
+        isActive ? 'text-text-default' : 'text-text-less hover:text-text-default',
     );
 
 /**
