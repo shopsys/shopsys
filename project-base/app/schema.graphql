@@ -787,9 +787,9 @@ type Complaint {
   "Street name for delivery"
   deliveryStreet: String!
   "Contact telephone number for delivery"
-  deliveryTelephone: String!
+  deliveryTelephone: String
   "Structured delivery telephone data with prefix and number"
-  deliveryTelephoneData: PhoneData!
+  deliveryTelephoneData: PhoneData
   "The customer's email address"
   email: String!
   "All items in the complaint"

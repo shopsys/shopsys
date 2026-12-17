@@ -945,9 +945,9 @@ export type TypeComplaint = {
   /** Street name for delivery */
   deliveryStreet: Scalars['String']['output'];
   /** Contact telephone number for delivery */
-  deliveryTelephone: Scalars['String']['output'];
+  deliveryTelephone: Maybe<Scalars['String']['output']>;
   /** Structured delivery telephone data with prefix and number */
-  deliveryTelephoneData: TypePhoneData;
+  deliveryTelephoneData: Maybe<TypePhoneData>;
   /** The customer's email address */
   email: Scalars['String']['output'];
   /** All items in the complaint */
