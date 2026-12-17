@@ -33,6 +33,7 @@ final class FaqItemFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $settings = $builder->create('settings', GroupType::class, ['label' => 'Settings']);
+
         if ($options['faq_item'] === null) {
             $settings->add('domainId', DomainType::class, [
                 'label' => 'Domain',

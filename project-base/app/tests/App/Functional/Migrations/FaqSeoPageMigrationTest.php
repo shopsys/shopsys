@@ -104,6 +104,7 @@ final class FaqSeoPageMigrationTest extends TransactionFunctionalTestCase
             'INSERT INTO seo_pages (page_name, default_page) VALUES (?, false) RETURNING id',
             [SeoPageNameEnum::FAQ],
         );
+
         foreach ($this->domain->getAllIds() as $domainId) {
             $connection->insert('seo_page_domains', [
                 'seo_page_id' => $customPageId,

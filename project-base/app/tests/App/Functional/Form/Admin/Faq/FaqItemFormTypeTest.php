@@ -42,12 +42,16 @@ final class FaqItemFormTypeTest extends TransactionFunctionalTestCase
         $this->createRequest();
         $administrator = $this->getReference(AdministratorDataFixture::SUPERADMINISTRATOR, Administrator::class);
         $this->tokenStorage->setToken(new UsernamePasswordToken($administrator, 'administration', $administrator->getRoles()));
-        $options = ['faq_item' => null, 'csrf_protection' => false];
+        $options = [
+            'faq_item' => null,
+            'csrf_protection' => false,
+        ];
 
         $this->domainTabs->setSelectedDomainId(Domain::FIRST_DOMAIN_ID);
         $form = $this->formFactory->create(FaqItemFormType::class, $this->handler->createData(), $options);
         $settings = $form->get('settings');
         $submittedSettings = [];
+
         foreach ($settings as $field) {
             $submittedSettings[$field->getName()] = $field->getViewData();
         }
