@@ -39,7 +39,8 @@ const config: CodegenConfig = {
             },
         },
         './graphql/types.ts': {
-            config: codegenTypescriptConfig,
+            // Only enums, input types and scalars, so that code uses the fragment types describing what was actually fetched
+            config: { ...codegenTypescriptConfig, onlyOperationTypes: true },
             plugins: ['typescript'],
         },
         './graphql/': {
@@ -48,7 +49,8 @@ const config: CodegenConfig = {
                 baseTypesPath: 'types',
                 extension: '.generated.tsx',
             } as NearOperationFileConfig,
-            config: codegenTypescriptConfig,
+            // The urql parser is already in the bundle, unlike the larger parser of the graphql package used by graphql-tag
+            config: { ...codegenTypescriptConfig, gqlImport: '@urql/core#gql' },
             plugins: [{ add: { content: '// @ts-nocheck' } }, 'typescript-operations', 'typescript-urql'],
         },
     },

@@ -3,7 +3,7 @@
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
-import gql from 'graphql-tag';
+import { gql } from '@urql/core';
 export type TypeBreadcrumbFragment = { __typename: 'Link', name: string, slug: string };
 
 export const BreadcrumbFragment = gql`

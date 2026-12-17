@@ -5,8 +5,8 @@ type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
-import gql from 'graphql-tag';
-import { TokenFragments } from '../../auth/fragments/TokensFragment.generated';
+import { gql } from '@urql/core';
+import { LoginResultFragment } from '../../auth/fragments/LoginResultFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
 export type TypeRegistrationByOrderInput = {
@@ -29,13 +29,10 @@ export type TypeRegistrationByOrderMutation = { RegisterByOrder: { showCartMerge
 export const RegistrationByOrderMutationDocument = gql`
     mutation RegistrationByOrderMutation($input: RegistrationByOrderInput!) {
   RegisterByOrder(input: $input) {
-    tokens {
-      ...TokenFragments
-    }
-    showCartMergeInfo
+    ...LoginResultFragment
   }
 }
-    ${TokenFragments}`;
+    ${LoginResultFragment}`;
 
 export function useRegistrationByOrderMutation() {
   return Urql.useMutation<TypeRegistrationByOrderMutation, TypeRegistrationByOrderMutationVariables>(RegistrationByOrderMutationDocument);

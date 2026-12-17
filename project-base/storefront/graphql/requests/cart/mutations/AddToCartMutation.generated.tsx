@@ -5,7 +5,7 @@ type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
-import gql from 'graphql-tag';
+import { gql } from '@urql/core';
 import { CartFragment } from '../fragments/CartFragment.generated';
 import { CartItemWithGiftsFragment } from '../fragments/CartItemWithGiftsFragment.generated';
 import * as Urql from 'urql';

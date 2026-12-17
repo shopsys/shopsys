@@ -336,6 +336,20 @@ describe('FilterGroupParameters', () => {
             expect(screen.getByText('Weight Filter (kg)')).toBeInTheDocument();
         });
 
+        test.each([
+            { props: defaultCheckboxProps, unit: 'mm', expectedTitle: 'Material Filter (mm)' },
+            { props: defaultColorProps, unit: 'RAL', expectedTitle: 'Color Filter (RAL)' },
+        ])('renders unit in title of $props.parameter.__typename', ({ props, unit, expectedTitle }) => {
+            const parameterWithUnit = {
+                ...props.parameter,
+                unit: { __typename: 'Unit', name: unit },
+            } as ParametersType;
+
+            render(<FilterGroupParameters {...props} parameter={parameterWithUnit} />);
+
+            expect(screen.getByText(expectedTitle)).toBeInTheDocument();
+        });
+
         test('renders title without unit when not available', () => {
             render(<FilterGroupParameters {...defaultCheckboxProps} />);
 

@@ -5,8 +5,8 @@ type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
-import gql from 'graphql-tag';
-import { TokenFragments } from '../fragments/TokensFragment.generated';
+import { gql } from '@urql/core';
+import { LoginResultFragment } from '../fragments/LoginResultFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
 export type TypeLoginMutationVariables = Exact<{
@@ -26,13 +26,10 @@ export const LoginMutationDocument = gql`
   Login(
     input: {email: $email, password: $password, cartUuid: $previousCartUuid, productListsUuids: $productListsUuids, shouldOverwriteCustomerUserCart: $shouldOverwriteCustomerUserCart}
   ) {
-    tokens {
-      ...TokenFragments
-    }
-    showCartMergeInfo
+    ...LoginResultFragment
   }
 }
-    ${TokenFragments}`;
+    ${LoginResultFragment}`;
 
 export function useLoginMutation() {
   return Urql.useMutation<TypeLoginMutation, TypeLoginMutationVariables>(LoginMutationDocument);

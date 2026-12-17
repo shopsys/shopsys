@@ -1,6 +1,6 @@
 import { OpeningStatus } from 'components/Blocks/OpeningHours/OpeningStatus';
 import { TIDs } from 'cypress/tids';
-import { TypeOpeningHours } from 'graphql/types';
+import { TypeOpeningHoursFragment } from 'graphql/requests/stores/fragments/OpeningHoursFragment.generated';
 import { Fragment } from 'react';
 import { formatAccessibleTime } from 'utils/accessibility/formatAccessibleTime';
 import { useFormatDate } from 'utils/formatting/useFormatDate';
@@ -10,7 +10,7 @@ import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { twMergeCustom } from 'utils/twMerge';
 
 export const OpeningHours: FC<{
-    openingHours: StoreOrPacketeryPoint['openingHours'] | TypeOpeningHours;
+    openingHours: StoreOrPacketeryPoint['openingHours'] | TypeOpeningHoursFragment;
     className?: string;
     variant?: 'default' | 'compact';
     /**

@@ -14,9 +14,6 @@ mutation LoginMutation(
             shouldOverwriteCustomerUserCart: $shouldOverwriteCustomerUserCart
         }
     ) {
-        tokens {
-            ...TokenFragments
-        }
-        showCartMergeInfo
+        ...LoginResultFragment
     }
 }
