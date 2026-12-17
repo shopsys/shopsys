@@ -12,12 +12,15 @@
  * stay for the states.
  *
  * Usage: pnpm run generate-color-palette
- * The script rewrites the --color-<family>-<step> lines of each family in place and keeps everything else.
+ * The script rewrites the --color-<family>-<step> lines of each family in the @theme block in place and keeps everything
+ * else, including overrides of these variables in other selectors.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const THEME_PATH = fileURLToPath(new URL('../styles/theme.css', import.meta.url));
+const SCRIPT_PATH = fileURLToPath(import.meta.url);
+const THEME_PATH = resolve(dirname(SCRIPT_PATH), '../styles/theme.css');
 
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
@@ -214,17 +217,45 @@ const getKeyColors = (family) => {
 
 const resolveKeyColors = (family) => ({ ...family, keyColors: getKeyColors(family) });
 
+const countBraces = (line) => (line.match(/{/g) ?? []).length - (line.match(/}/g) ?? []).length;
+
+// the first and the last line of the @theme block, where the palette is defined
+const getThemeBlockRange = (lines) => {
+    const start = lines.findIndex((line) => /^\s*@theme\b/.test(line));
+
+    if (start === -1) {
+        throw new Error('styles/theme.css has no @theme block');
+    }
+
+    let depth = 0;
+
+    for (let end = start; end < lines.length; end++) {
+        depth += countBraces(lines[end]);
+
+        if (depth === 0) {
+            return { start, end };
+        }
+    }
+
+    throw new Error('the @theme block in styles/theme.css is not closed');
+};
+
+// only the scale inside @theme is replaced: a selector such as [data-header-theme='light'] may override a palette
+// variable for its part of the page, and the override has to survive the next generation
 const replaceFamilyLines = (lines, family) => {
     const familyLinePattern = new RegExp(`^\\s*--color-${family.name}-\\d+:`);
-    const firstIndex = lines.findIndex((line) => familyLinePattern.test(line));
+    const themeBlock = getThemeBlockRange(lines);
+    const isFamilyLine = (line, index) =>
+        index > themeBlock.start && index < themeBlock.end && familyLinePattern.test(line);
+    const firstIndex = lines.findIndex(isFamilyLine);
 
     if (firstIndex === -1) {
-        throw new Error(`styles/theme.css has no --color-${family.name}-* scale to replace`);
+        throw new Error(`the @theme block in styles/theme.css has no --color-${family.name}-* scale to replace`);
     }
 
     const indentation = lines[firstIndex].match(/^\s*/)[0];
     const familyLines = generateFamily(family).map(({ step, hex }) => `${indentation}--color-${family.name}-${step}: ${hex};`);
-    const remainingLines = lines.filter((line) => !familyLinePattern.test(line));
+    const remainingLines = lines.filter((line, index) => !isFamilyLine(line, index));
 
     remainingLines.splice(firstIndex, 0, ...familyLines);
 
@@ -232,11 +263,15 @@ const replaceFamilyLines = (lines, family) => {
 };
 
 const resolvedFamilies = FAMILIES.map(resolveKeyColors);
-const themeLines = readFileSync(THEME_PATH, 'utf8').split('\n');
-const generatedThemeLines = resolvedFamilies.reduce(replaceFamilyLines, themeLines);
 
-writeFileSync(THEME_PATH, generatedThemeLines.join('\n'));
+export const generateTheme = (themeCss) => resolvedFamilies.reduce(replaceFamilyLines, themeCss.split('\n')).join('\n');
 
-for (const family of resolvedFamilies) {
-    console.log(`${family.name.padEnd(10)} ${generateFamily(family).map(({ step, hex }) => `${step}:${hex}`).join(' ')}`);
+const isRunDirectly = process.argv[1] === SCRIPT_PATH;
+
+if (isRunDirectly) {
+    writeFileSync(THEME_PATH, generateTheme(readFileSync(THEME_PATH, 'utf8')));
+
+    for (const family of resolvedFamilies) {
+        console.log(`${family.name.padEnd(10)} ${generateFamily(family).map(({ step, hex }) => `${step}:${hex}`).join(' ')}`);
+    }
 }
