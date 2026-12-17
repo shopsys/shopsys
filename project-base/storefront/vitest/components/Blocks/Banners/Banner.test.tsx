@@ -67,6 +67,9 @@ describe('Banner', () => {
         ['#000000', 1, 'bg-button-inverted-bg-default'],
         ['#ffffff', 1, 'bg-button-primary-bg-default'],
         ['#000000', 0, 'bg-button-primary-bg-default'],
+        // white text passes at rest (4.54:1) but not on the lighter fill of a hovered or pressed outline button
+        ['#767676', 1, 'bg-button-primary-bg-default'],
+        ['#555555', 1, 'bg-button-inverted-bg-default'],
     ] as const)(
         'shows the call to action for %s at opacity %s as %s',
         (rgbBackgroundColor, opacity, buttonClassName) => {

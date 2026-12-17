@@ -78,20 +78,56 @@ export const getYIQContrastTextColor = (colorString: string) => {
         : 'text-text-inverted';
 };
 
+const MIN_TEXT_CONTRAST = 4.5;
+
+// the translucent white fills of the inverted button at rest, hovered and active (--color-button-inverted-bg-*):
+// they lighten the banner under the white text of the button
+const INVERTED_BUTTON_FILL_OPACITIES = [0, 0x1f / 255, 0x29 / 255];
+
+const mixColors = (color: RgbColor, overlay: RgbColor, overlayOpacity: number): RgbColor => {
+    const mixChannel = (channel: number, overlayChannel: number) =>
+        channel * (1 - overlayOpacity) + overlayChannel * overlayOpacity;
+
+    return {
+        r: mixChannel(color.r, overlay.r),
+        g: mixChannel(color.g, overlay.g),
+        b: mixChannel(color.b, overlay.b),
+    };
+};
+
+// the banner color over the brightest possible photo under light text and over the darkest under dark text
+const getWorstCaseBannerColor = (color: RgbColor, opacity: number, lightText: boolean): RgbColor => {
+    const photoChannel = lightText ? 255 : 0;
+
+    return mixColors({ r: photoChannel, g: photoChannel, b: photoChannel }, color, opacity);
+};
+
 export const needsBannerTextBackdrop = (background: string, opacity: number, lightText: boolean) => {
     const color = getRGBFromColorString(background);
     if (!color) {
         return true;
     }
 
-    // Test the brightest possible photo under light text and the darkest under dark text.
-    const photo = lightText ? 255 : 0;
-    const composite = (channel: number) => channel * opacity + photo * (1 - opacity);
-
     return (
         getContrastRatio(
-            { r: composite(color.r), g: composite(color.g), b: composite(color.b) },
+            getWorstCaseBannerColor(color, opacity, lightText),
             lightText ? invertedTextColor : defaultTextColor,
-        ) < 4.5
+        ) < MIN_TEXT_CONTRAST
     );
+};
+
+export const isInvertedButtonReadableOnBanner = (background: string, opacity: number) => {
+    const color = getRGBFromColorString(background);
+    if (!color) {
+        return false;
+    }
+
+    const bannerColor = getWorstCaseBannerColor(color, opacity, true);
+    const isReadableWithFill = (fillOpacity: number) => {
+        const buttonColor = mixColors(bannerColor, invertedTextColor, fillOpacity);
+
+        return getContrastRatio(buttonColor, invertedTextColor) >= MIN_TEXT_CONTRAST;
+    };
+
+    return INVERTED_BUTTON_FILL_OPACITIES.every(isReadableWithFill);
 };

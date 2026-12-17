@@ -3,7 +3,12 @@ import { getButtonClassName, getButtonIconClassName } from 'components/Forms/But
 import { TypeSliderItemFragment } from 'graphql/requests/sliderItems/fragments/SliderItemFragment.generated';
 import type { CSSProperties } from 'react';
 import { twJoin } from 'tailwind-merge';
-import { getRGBColorString, getYIQContrastTextColor, needsBannerTextBackdrop } from 'utils/colors/colors';
+import {
+    getRGBColorString,
+    getYIQContrastTextColor,
+    isInvertedButtonReadableOnBanner,
+    needsBannerTextBackdrop,
+} from 'utils/colors/colors';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getImageAlt } from 'utils/imageAltText';
 import { BannerImage } from './BannerImage';
@@ -21,8 +26,11 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
     const lightText = textColor === 'text-text-inverted';
     const needsBackdrop = needsBannerTextBackdrop(banner.rgbBackgroundColor, banner.opacity, lightText);
     // the brand blue does not stand out on a dark banner color, the white outline does; where the photo shows through
-    // instead of the color (needsBackdrop), only the solid primary button stays readable
-    const ctaVariant = lightText && !needsBackdrop ? 'inverted' : 'primary';
+    // or the white fill of a hovered or pressed outline would lower the contrast, only the solid primary button stays
+    // readable
+    const ctaVariant = isInvertedButtonReadableOnBanner(banner.rgbBackgroundColor, banner.opacity)
+        ? 'inverted'
+        : 'primary';
 
     return (
         <div
