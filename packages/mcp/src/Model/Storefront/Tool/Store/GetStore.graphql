@@ -1,0 +1,28 @@
+query GetStore($uuid: Uuid!) {
+    store(uuid: $uuid) {
+        uuid
+        name
+        description
+        street
+        city
+        postcode
+        country {
+            name
+        }
+        phone
+        email
+        directions
+        specialMessage
+        openingHours {
+            status
+            openingHoursOfDays {
+                date
+                dayOfWeek
+                openingHoursRanges {
+                    openingTime
+                    closingTime
+                }
+            }
+        }
+    }
+}

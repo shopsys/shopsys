@@ -1,0 +1,81 @@
+services:
+    _defaults:
+        autoconfigure: true
+        autowire: true
+        public: false
+
+    Shopsys\McpBundle\Component\Logger\StorefrontMcpSdkLogger:
+        arguments:
+            $logger: '@monolog.logger.mcp'
+
+    Shopsys\McpBundle\Controller\Storefront\StorefrontMcpController:
+        arguments:
+            $mcpController: '@shopsys_mcp.storefront.mcp_controller'
+        tags: ['controller.service_arguments']
+
+    Shopsys\McpBundle\Model\Storefront\OAuth\StorefrontMcpOAuthTokenRateLimiter:
+        arguments:
+            $oauthTokenRateLimiter: '@limiter.mcp_oauth_token'
+
+    # not autoconfigured, the MCP bundle would add them to the administration MCP server
+    Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpCallToolHandler:
+        arguments:
+            $logger: '@monolog.logger.mcp'
+            $schemaValidator: '@shopsys_mcp.storefront.schema_validator'
+        autoconfigure: false
+
+    Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolCallRateLimiter:
+        arguments:
+            $toolCallPerMinuteRateLimiter: '@limiter.storefront_mcp_tool_call_per_minute'
+            $toolCallPerDayRateLimiter: '@limiter.storefront_mcp_tool_call_per_day'
+            $writeToolCallPerMinuteRateLimiter: '@limiter.storefront_mcp_write_tool_call_per_minute'
+
+    Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolLoader:
+        autoconfigure: false
+
+    Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolProvider:
+        arguments:
+            $storefrontMcpTools: !tagged_iterator shopsys_mcp.storefront_tool
+
+    # the second MCP server reuses the controller of symfony/mcp-bundle, which supports only one server per application
+    shopsys_mcp.storefront.mcp_controller:
+        arguments:
+            - '@shopsys_mcp.storefront.server'
+            - '@mcp.psr_http_factory'
+            - '@mcp.http_foundation_factory'
+            - '@mcp.psr17_factory'
+            - '@mcp.psr17_factory'
+            - '@mcp.middleware_factory'
+            - '@monolog.logger.mcp'
+        class: Symfony\AI\McpBundle\Controller\McpController
+
+    shopsys_mcp.storefront.schema_validator:
+        arguments:
+            $logger: '@monolog.logger.mcp'
+        class: Mcp\Capability\Discovery\SchemaValidator
+
+    shopsys_mcp.storefront.server:
+        class: Mcp\Server
+        factory: ['@shopsys_mcp.storefront.server_builder', build]
+
+    shopsys_mcp.storefront.server_builder:
+        calls:
+            -   setServerInfo: ['shopsys-storefront', '%mcp.version%']
+            -   setInstructions: ['@=service("Shopsys\\McpBundle\\Model\\Storefront\\StorefrontMcpInstructionsFactory").create()']
+            -   setEventDispatcher: ['@event_dispatcher']
+            -   setSession: ['@shopsys_mcp.storefront.session_store']
+            -   setLogger: ['@Shopsys\McpBundle\Component\Logger\StorefrontMcpSdkLogger']
+            -   addLoader: ['@Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpToolLoader']
+            -   addRequestHandler: ['@Shopsys\McpBundle\Model\Storefront\Tool\StorefrontMcpCallToolHandler']
+        class: Mcp\Server\Builder
+        factory: [Mcp\Server, builder]
+
+    shopsys_mcp.storefront.server_controller:
+        alias: Shopsys\McpBundle\Controller\Storefront\StorefrontMcpController
+        public: true
+
+    shopsys_mcp.storefront.session_store:
+        arguments:
+            $cache: '@cache.mcp.sessions'
+            $prefix: 'storefront_mcp_http_session'
+        class: Mcp\Server\Session\Psr16SessionStore

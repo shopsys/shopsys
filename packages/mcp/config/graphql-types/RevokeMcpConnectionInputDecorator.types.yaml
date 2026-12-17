@@ -1,0 +1,8 @@
+RevokeMcpConnectionInputDecorator:
+    type: input-object
+    decorator: true
+    config:
+        fields:
+            uuid:
+                type: Uuid!
+                description: "UUID of the connection of the AI agent"

@@ -28,6 +28,14 @@ context('Smoke tests', () => {
     const filteredRoutes: Record<string, RoutesForSmokeTestsType> = {
         // static routes
         ['/api/health']: { skip: true },
+        ['/customer-mcp/authorize']: { skip: true }, // requires the parameters of an authorization request of an AI agent
+        ['/customer/ai-agents']: {
+            skip: false,
+            logged: true,
+            test: () => {
+                checktHeadlineText('AI assistants');
+            },
+        },
         ['/customer/change-password']: {
             skip: false,
             logged: true,

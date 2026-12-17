@@ -14,6 +14,7 @@ import { SkeletonPageComparison } from './SkeletonPageComparison';
 import { SkeletonPageConfirmation } from './SkeletonPageConfirmation';
 import { SkeletonPageContact } from './SkeletonPageContact';
 import { SkeletonPageContactInformation } from './SkeletonPageContactInformation';
+import { SkeletonPageCustomerAiAgents } from './SkeletonPageCustomerAiAgents';
 import { SkeletonPageCustomerChangePassword } from './SkeletonPageCustomerChangePassword';
 import { SkeletonPageCustomerComplaintDetail } from './SkeletonPageCustomerComplaintDetail';
 import { SkeletonPageCustomerComplaintList } from './SkeletonPageCustomerComplaintList';
@@ -43,6 +44,7 @@ import { SkeletonPageUserConsent } from './SkeletonPageUserConsent';
 import { SkeletonPageWishlist } from './SkeletonPageWishlist';
 
 const SKELETON_COMPONENT_MAP: Record<PageType, ComponentType> = {
+    [SkeletonEnum.AiAgents]: SkeletonPageCustomerAiAgents,
     [SkeletonEnum.Article]: SkeletonPageArticle,
     [SkeletonEnum.BlogArticle]: SkeletonPageBlogArticle,
     [SkeletonEnum.BlogCategory]: SkeletonPageBlogCategory,

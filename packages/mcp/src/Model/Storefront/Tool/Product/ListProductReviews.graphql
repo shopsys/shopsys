@@ -1,0 +1,27 @@
+query ListProductReviews($uuid: Uuid!, $first: Int = 10, $after: String) {
+    product(uuid: $uuid) {
+        uuid
+        fullName
+        reviewsSummary {
+            averageRating
+            totalCount
+        }
+        reviews(first: $first, after: $after) {
+            totalCount
+            pageInfo {
+                hasNextPage
+                endCursor
+            }
+            edges {
+                node {
+                    rating
+                    text
+                    reviewerName
+                    isVerifiedPurchase
+                    createdAt
+                    responseText
+                }
+            }
+        }
+    }
+}

@@ -6,6 +6,7 @@ import { CustomerLayout } from 'components/Layout/CustomerLayout';
 import { MINIMAL_SEARCH_QUERY_LENGTH } from 'components/Layout/Header/AutocompleteSearch/constants';
 import { PageHero } from 'components/Layout/PageHero/PageHero';
 import { OrderedItemsContent } from 'components/Pages/Customer/OrderedItems/OrderedItemsContent';
+import { useOpenCreateComplaintPopupFromUrl } from 'components/Pages/Customer/OrderedItems/useOpenCreateComplaintPopupFromUrl';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { DEFAULT_ORDERED_ITEMS_FILTER, DEFAULT_PAGE_SIZE } from 'config/constants';
 import { TypeBreadcrumbFragment } from 'graphql/requests/breadcrumbs/fragments/BreadcrumbFragment.generated';
@@ -19,21 +20,31 @@ import { useSearchOrderedItemsQuery } from 'graphql/requests/complaints/queries/
 import { GtmPageType } from 'gtm/enums/GtmPageType';
 import { useGtmStaticPageReadyEvent } from 'gtm/factories/useGtmStaticPageReadyEvent';
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
+import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { useCookiesStore } from 'store/useCookiesStore';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { mapConnectionEdges } from 'utils/mappers/connection';
 import { getNumberFromUrlQuery } from 'utils/parsing/getNumberFromUrlQuery';
-import { PAGE_QUERY_PARAMETER_NAME } from 'utils/queryParamNames';
+import { getStringFromUrlQuery } from 'utils/parsing/getStringFromUrlQuery';
+import { CREATE_COMPLAINT_ORDER_QUERY_PARAMETER_NAME, PAGE_QUERY_PARAMETER_NAME } from 'utils/queryParamNames';
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { getServerSidePropsWrapper } from 'utils/serverSide/getServerSidePropsWrapper';
 import { initServerSideProps } from 'utils/serverSide/initServerSideProps';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { useDebounce } from 'utils/useDebounce';
 
+// a link to a complaint of a concrete order item, e.g. from an AI agent, lists only the items of its order
+const getOrderedItemsFilter = (orderUuid: string) =>
+    orderUuid === '' ? DEFAULT_ORDERED_ITEMS_FILTER : { ...DEFAULT_ORDERED_ITEMS_FILTER, orderUuid };
+
 const NewComplaintPage: FC = () => {
     const { t } = useTranslation();
     const currentPage = useCurrentPageQuery();
+    const router = useRouter();
+    const orderedItemsFilter = getOrderedItemsFilter(
+        getStringFromUrlQuery(router.query[CREATE_COMPLAINT_ORDER_QUERY_PARAMETER_NAME]),
+    );
     const { url } = useDomainConfig();
     const [customerComplaintsUrl, customerComplaintsNewUrl] = getInternationalizedStaticUrls(
         ['/customer/complaints', '/customer/new-complaint'],
@@ -54,7 +65,7 @@ const NewComplaintPage: FC = () => {
             variables: {
                 first: DEFAULT_PAGE_SIZE,
                 after: getEndCursor(currentPage),
-                filter: DEFAULT_ORDERED_ITEMS_FILTER,
+                filter: orderedItemsFilter,
             },
         },
     );
@@ -63,7 +74,7 @@ const NewComplaintPage: FC = () => {
         variables: {
             first: DEFAULT_PAGE_SIZE,
             after: isSearchQueryValid ? null : getEndCursor(currentPage),
-            filter: DEFAULT_ORDERED_ITEMS_FILTER,
+            filter: orderedItemsFilter,
             searchInput: {
                 parameters: [],
                 search: debouncedSearchQuery,
@@ -82,6 +93,8 @@ const NewComplaintPage: FC = () => {
     const orderedItemsTotalCount = isSearchQueryValid
         ? searchOrderedItemsData?.orderItemsSearch.totalCount
         : orderedItemsData?.orderItems.totalCount;
+
+    useOpenCreateComplaintPopupFromUrl(mapConnectionEdges(orderedItemsData?.orderItems.edges));
 
     const gtmStaticPageReadyEvent = useGtmStaticPageReadyEvent(GtmPageType.other, breadcrumbs);
     useGtmPageReadyEvent(gtmStaticPageReadyEvent);
@@ -121,6 +134,9 @@ const NewComplaintPage: FC = () => {
 
 export const getServerSideProps = getServerSidePropsWrapper(({ redisClient, domainConfig, t }) => async (context) => {
     const page = getNumberFromUrlQuery(context.query[PAGE_QUERY_PARAMETER_NAME], 1);
+    const orderedItemsFilter = getOrderedItemsFilter(
+        getStringFromUrlQuery(context.query[CREATE_COMPLAINT_ORDER_QUERY_PARAMETER_NAME]),
+    );
 
     return initServerSideProps<TypeOrderedItemsQueryVariables>({
         context,
@@ -134,7 +150,7 @@ export const getServerSideProps = getServerSidePropsWrapper(({ redisClient, doma
                 variables: {
                     after: getEndCursor(page),
                     first: DEFAULT_PAGE_SIZE,
-                    filter: DEFAULT_ORDERED_ITEMS_FILTER,
+                    filter: orderedItemsFilter,
                 },
             },
             { query: ComplaintResolutionQueryDocument },

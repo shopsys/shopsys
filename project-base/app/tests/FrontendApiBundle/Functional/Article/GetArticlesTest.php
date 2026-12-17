@@ -110,29 +110,29 @@ class GetArticlesTest extends GraphQlTestCase
             ],
             [
                 $this->getLastCountOfArticlesResponse(1),
-                array_slice($this->getExpectedArticles(), 17, 1),
+                array_slice($this->getExpectedArticles(), 18, 1),
             ],
             [
                 $this->getLastCountOfArticlesResponse(2),
-                array_slice($this->getExpectedArticles(), 16, 2),
+                array_slice($this->getExpectedArticles(), 17, 2),
             ],
             [
                 $this->getFirstArticlesCountResponse(1, [Article::PLACEMENT_FOOTER_4]),
-                array_slice($this->getExpectedArticles(), 11, 1),
+                array_slice($this->getExpectedArticles(), 12, 1),
             ],
             [
                 $this->getLastCountOfArticlesResponse(1, [Article::PLACEMENT_FOOTER_4]),
-                array_slice($this->getExpectedArticles(), 13, 1),
+                array_slice($this->getExpectedArticles(), 14, 1),
             ],
             [
                 $this->getFirstArticlesCountResponse(self::ARTICLES_TOTAL_COUNT, [Article::PLACEMENT_FOOTER_4]),
-                array_slice($this->getExpectedArticles(), 11, 3),
+                array_slice($this->getExpectedArticles(), 12, 3),
             ],
             [
                 $this->getFirstArticlesCountResponse(self::ARTICLES_TOTAL_COUNT, [Article::PLACEMENT_FOOTER_1, Article::PLACEMENT_FOOTER_4]),
                 [
                     ...array_slice($this->getExpectedArticles(), 0, 4),
-                    ...array_slice($this->getExpectedArticles(), 11, 3),
+                    ...array_slice($this->getExpectedArticles(), 12, 3),
                 ],
             ],
         ];
@@ -335,6 +335,10 @@ class GetArticlesTest extends GraphQlTestCase
                     Translator::DATA_FIXTURES_TRANSLATION_DOMAIN,
                     $firstDomainLocale,
                 ),
+            ],
+            [
+                'name' => t('Shopping with an AI assistant', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
+                'placement' => Article::PLACEMENT_FOOTER_2,
             ],
             [
                 'name' => t('Frequently Asked Questions FAQ', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),

@@ -19,6 +19,7 @@ import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { CompareFilledIcon } from 'components/Basic/Icon/CompareFilledIcon';
 import { CompareIcon } from 'components/Basic/Icon/CompareIcon';
 import { ContactInformationsIcon } from 'components/Basic/Icon/ContactInformationsIcon';
+import { CopyIcon } from 'components/Basic/Icon/CopyIcon';
 import { DeliveryAddressIcon } from 'components/Basic/Icon/DeliveryAddressIcon';
 import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
 import { DownloadIcon } from 'components/Basic/Icon/DownloadIcon';
@@ -58,6 +59,7 @@ import { RejectedIcon } from 'components/Basic/Icon/RejectedIcon';
 import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { SeznamIcon } from 'components/Basic/Icon/SeznamIcon';
 import { SortIcon } from 'components/Basic/Icon/SortIcon';
+import { SparklesIcon } from 'components/Basic/Icon/SparklesIcon';
 import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { StarIcon } from 'components/Basic/Icon/StarIcon';
 import { StoreIcon } from 'components/Basic/Icon/StoreIcon';
@@ -144,6 +146,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <ContactInformationsIcon className="size-10" />
                 <span className="text-center text-xs break-all">ContactInformationsIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <CopyIcon className="size-10" />
+                <span className="text-center text-xs break-all">CopyIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <DeliveryAddressIcon className="size-10" />
@@ -300,6 +306,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <SortIcon className="size-10" />
                 <span className="text-center text-xs break-all">SortIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <SparklesIcon className="size-10" />
+                <span className="text-center text-xs break-all">SparklesIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <SpinnerIcon className="size-10" />

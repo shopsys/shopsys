@@ -1,0 +1,6 @@
+query McpClientQuery($clientId: String!, $redirectUri: String!) {
+    mcpClient(clientId: $clientId, redirectUri: $redirectUri) {
+        name
+        redirectUri
+    }
+}

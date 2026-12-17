@@ -1,0 +1,20 @@
+StorefrontMcpQueryDecorator:
+    type: object
+    decorator: true
+    config:
+        fields:
+            mcpClient:
+                type: McpClient
+                description: "Returns the AI agent (MCP client) that asks the logged-in customer for access, or null when the client or its redirect URI is unknown"
+                args:
+                    clientId:
+                        type: String!
+                    redirectUri:
+                        type: String!
+                access: "@=isAuthenticated()"
+                resolve: "@=query('mcpClientQuery', args['clientId'], args['redirectUri'])"
+            mcpConnections:
+                type: '[McpConnection!]!'
+                description: "Returns AI agents (MCP clients) connected to the logged-in customer's account, the most recently connected first"
+                access: "@=isAuthenticated()"
+                resolve: "@=query('mcpConnectionsQuery')"

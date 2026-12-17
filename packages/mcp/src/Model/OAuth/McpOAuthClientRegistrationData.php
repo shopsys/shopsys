@@ -6,6 +6,10 @@ namespace Shopsys\McpBundle\Model\OAuth;
 
 class McpOAuthClientRegistrationData
 {
+    public const int CLIENT_NAME_MAX_LENGTH = 255;
+    public const int REDIRECT_URIS_MAX_COUNT = 10;
+    public const int REDIRECT_URI_MAX_LENGTH = 2048;
+
     public ?string $clientId = null;
 
     public ?string $clientName = null;

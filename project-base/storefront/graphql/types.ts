@@ -278,6 +278,21 @@ export type TypeArticleSiteMainImageArgs = {
   type?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type TypeAuthorizeMcpClientInput = {
+  /** The client_id parameter of the authorization request */
+  clientId: Scalars['String']['input'];
+  /** The code_challenge parameter of the authorization request */
+  codeChallenge: Scalars['String']['input'];
+  /** The code_challenge_method parameter of the authorization request */
+  codeChallengeMethod: Scalars['String']['input'];
+  /** The redirect_uri parameter of the authorization request */
+  redirectUri: Scalars['String']['input'];
+  /** The response_type parameter of the authorization request */
+  responseType: Scalars['String']['input'];
+  /** The state parameter of the authorization request */
+  state?: InputMaybe<Scalars['String']['input']>;
+};
+
 /** Autocomplete favorites data structure */
 export type TypeAutocompleteFavorites = {
   __typename?: 'AutocompleteFavorites';
@@ -1721,6 +1736,24 @@ export type TypeMainVariantReviewsArgs = {
   orderingMode?: InputMaybe<TypeProductReviewOrderingModeEnum>;
 };
 
+export type TypeMcpClient = {
+  __typename?: 'McpClient';
+  /** Name of the AI agent as it introduced itself, it is not verified */
+  name: Scalars['String']['output'];
+  /** URI the customer is redirected to after granting or denying the access */
+  redirectUri: Scalars['String']['output'];
+};
+
+export type TypeMcpConnection = {
+  __typename?: 'McpConnection';
+  /** Name of the AI agent as it introduced itself, it is not verified */
+  clientName: Scalars['String']['output'];
+  /** Date and time when the customer granted the access */
+  createdAt: Scalars['DateTime']['output'];
+  /** UUID of the connection */
+  uuid: Scalars['Uuid']['output'];
+};
+
 export type TypeMutation = {
   __typename?: 'Mutation';
   /** Add new customer user to customer */
@@ -1733,6 +1766,8 @@ export type TypeMutation = {
   AddToCart: TypeAddToCartResult;
   /** Apply a code as either a promo code or a gift voucher, whichever it matches */
   ApplyCodeToCart: TypeCart;
+  /** Grants the AI agent (MCP client) access to the logged-in customer's account and returns the URL the customer is redirected to */
+  AuthorizeMcpClient: Scalars['String']['output'];
   /** Changes customer user company data */
   ChangeCompanyData: TypeCurrentCustomerUser;
   /** Changes customer user password */
@@ -1807,6 +1842,8 @@ export type TypeMutation = {
   RequestPersonalDataAccess: TypePersonalDataPage;
   /** Restore a manually removed gift that is still available for the cart */
   RestoreCartGift: TypeCart;
+  /** Revokes the access of an AI agent (MCP client) to the logged-in customer's account */
+  RevokeMcpConnection: Scalars['Boolean']['output'];
   /** Set the chosen additional services of a cart item */
   SetCartItemAdditionalServices: TypeCart;
   /** Set default delivery address by Uuid */
@@ -1838,6 +1875,11 @@ export type TypeMutationAddToCartArgs = {
 
 export type TypeMutationApplyCodeToCartArgs = {
   input: TypeApplyCodeToCartInput;
+};
+
+
+export type TypeMutationAuthorizeMcpClientArgs = {
+  input: TypeAuthorizeMcpClientInput;
 };
 
 
@@ -2019,6 +2061,11 @@ export type TypeMutationRequestPersonalDataAccessArgs = {
 
 export type TypeMutationRestoreCartGiftArgs = {
   input: TypeRestoreCartGiftInput;
+};
+
+
+export type TypeMutationRevokeMcpConnectionArgs = {
+  input: TypeRevokeMcpConnectionInput;
 };
 
 
@@ -2400,7 +2447,7 @@ export type TypeOrderItem = {
   quantity: Scalars['Int']['output'];
   /** Order items related to this order item (e.g. additional services of a product item) */
   relatedItems: Array<TypeOrderItem>;
-  /** Quantity still available for complaint after subtracting quantities claimed by complaints that are unresolved or resolved by money return */
+  /** Quantity still available for complaint after subtracting quantities claimed by complaints that are unresolved or resolved by money return, always 0 for items that are not products */
   remainingComplaintQuantity: Scalars['Int']['output'];
   /** Total price for the quantity of order item */
   totalPrice: TypePrice;
@@ -3505,6 +3552,10 @@ export type TypeQuery = {
   isCustomerUserRegistered: Scalars['Boolean']['output'];
   /** Returns last order of the user or null if no order was placed yet */
   lastOrder: Maybe<TypeOrder>;
+  /** Returns the AI agent (MCP client) that asks the logged-in customer for access, or null when the client or its redirect URI is unknown */
+  mcpClient: Maybe<TypeMcpClient>;
+  /** Returns AI agents (MCP clients) connected to the logged-in customer's account, the most recently connected first */
+  mcpConnections: Array<TypeMcpConnection>;
   /** Returns complete navigation menu */
   navigation: Array<TypeNavigationItem>;
   /** Returns a list of notifications supposed to be displayed on all pages */
@@ -3699,6 +3750,12 @@ export type TypeQueryFlagArgs = {
 
 export type TypeQueryIsCustomerUserRegisteredArgs = {
   email: Scalars['String']['input'];
+};
+
+
+export type TypeQueryMcpClientArgs = {
+  clientId: Scalars['String']['input'];
+  redirectUri: Scalars['String']['input'];
 };
 
 
@@ -4132,6 +4189,11 @@ export type TypeRestoreCartGiftInput = {
   mainProductUuid: Scalars['Uuid']['input'];
 };
 
+export type TypeRevokeMcpConnectionInput = {
+  /** UUID of the connection of the AI agent */
+  uuid: Scalars['Uuid']['input'];
+};
+
 /** Represents sales representative */
 export type TypeSalesRepresentative = {
   __typename?: 'SalesRepresentative';
@@ -4266,6 +4328,8 @@ export type TypeSettings = {
   seo: TypeSeoSetting;
   /** Returns available social network logins */
   socialNetworkLoginConfig: Array<TypeLoginTypeEnum>;
+  /** Returns true if customers can connect AI agents (MCP clients) to their account on the current domain */
+  storefrontMcpEnabled: Scalars['Boolean']['output'];
   /** Returns Terms and Conditions article's url */
   termsAndConditionsArticleUrl: Maybe<Scalars['String']['output']>;
   /** Returns User consent policy article's url */
