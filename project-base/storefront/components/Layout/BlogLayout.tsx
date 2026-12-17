@@ -19,7 +19,7 @@ export const BlogLayout: FC<BlogLayoutProps> = ({ children, activeCategoryUuid, 
 
     return (
         <Webline className="scroll-mt-5">
-            <div className="grid justify-center gap-3 md:gap-10 xl:grid-cols-[minmax(0,52.5rem)_18.75rem] xl:gap-x-5 xl:gap-y-4">
+            <div className="grid justify-center gap-3 md:gap-10 xl:grid-cols-[minmax(0,52.5rem)_18.75rem] xl:gap-x-16 xl:gap-y-4">
                 {hasHeading && <div className="xl:col-start-1 xl:row-start-1">{heading}</div>}
 
                 <div
