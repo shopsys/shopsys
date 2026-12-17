@@ -76,30 +76,38 @@ const getTypeScaleRow = (step: TypeScaleStep, measuredStyle: MeasuredTypeStyle |
 });
 
 /**
- * The type scale with the size, line height, weight and font of every step measured in the browser, so the values
- * follow the theme and the current breakpoint.
+ * Measures every specimen in the returned ref in the browser, so the shown values follow the theme, a project's
+ * overrides and the current breakpoint.
  */
-const StyleguideTypeScale: FC = () => {
-    const scaleRef = useRef<HTMLDivElement>(null);
+const useMeasuredSpecimens = () => {
+    const specimensRef = useRef<HTMLDivElement>(null);
     const [measuredStyles, setMeasuredStyles] = useState<MeasuredTypeStyle[]>([]);
 
-    const measureScale = () => {
-        if (scaleRef.current) {
-            setMeasuredStyles(Array.from(scaleRef.current.querySelectorAll('[data-type-specimen]'), measureTypeStyle));
+    const measureSpecimens = () => {
+        if (specimensRef.current) {
+            setMeasuredStyles(
+                Array.from(specimensRef.current.querySelectorAll('[data-type-specimen]'), measureTypeStyle),
+            );
         }
     };
 
     const followWindowSize = () => {
-        measureScale();
-        window.addEventListener('resize', measureScale);
+        measureSpecimens();
+        window.addEventListener('resize', measureSpecimens);
 
-        return () => window.removeEventListener('resize', measureScale);
+        return () => window.removeEventListener('resize', measureSpecimens);
     };
 
     useEffect(followWindowSize, []);
 
+    return { specimensRef, measuredStyles };
+};
+
+const StyleguideTypeScale: FC = () => {
+    const { specimensRef, measuredStyles } = useMeasuredSpecimens();
+
     return (
-        <div ref={scaleRef}>
+        <div ref={specimensRef}>
             <StyleguideMatrix
                 columns={TYPE_SCALE_COLUMNS}
                 rows={TYPE_SCALE.map((step, index) => getTypeScaleRow(step, measuredStyles[index]))}
@@ -110,24 +118,40 @@ const StyleguideTypeScale: FC = () => {
 
 // a weight is picked by the role of the text, so a project tunes a role in styles/theme.css in one place
 const WEIGHT_ROLES = [
-    { role: 'font-heading', fontClassName: 'font-secondary', weight: '600', usage: 'Headings h1–h6' },
-    { role: 'font-action', fontClassName: 'font-secondary', weight: '600', usage: 'Buttons and the CMS button' },
-    { role: 'font-product-name', fontClassName: 'font-default', weight: '600', usage: 'Product names' },
-    { role: 'font-price', fontClassName: 'font-default', weight: '700', usage: 'Prices' },
+    { role: 'font-heading', fontClassName: 'font-secondary', usage: 'Headings h1–h6' },
+    { role: 'font-action', fontClassName: 'font-secondary', usage: 'Buttons and the CMS button' },
+    { role: 'font-product-name', fontClassName: 'font-default', usage: 'Product names' },
+    { role: 'font-price', fontClassName: 'font-default', usage: 'Prices' },
 ] as const;
 
-const getWeightRow = ({ role, fontClassName, weight, usage }: (typeof WEIGHT_ROLES)[number]) => ({
+const getWeightRow = (
+    { role, fontClassName, usage }: (typeof WEIGHT_ROLES)[number],
+    measuredStyle: MeasuredTypeStyle | undefined,
+) => ({
     label: <StyleguideMatrixLabel name={role} />,
     cells: [
         <StyleguideCode key="font">{fontClassName}</StyleguideCode>,
-        <span key="weight">{weight}</span>,
-        <span key="example" className={`${fontClassName} ${role}`}>
+        <span key="weight" className="tabular-nums">
+            {measuredStyle?.fontWeight ?? '–'}
+        </span>,
+        <span key="example" data-type-specimen className={`${fontClassName} ${role}`}>
             {usage}
         </span>,
     ],
 });
 
-const weightRows = WEIGHT_ROLES.map(getWeightRow);
+const StyleguideWeightRoles: FC = () => {
+    const { specimensRef, measuredStyles } = useMeasuredSpecimens();
+
+    return (
+        <div ref={specimensRef}>
+            <StyleguideMatrix
+                columns={['Role', 'Font', 'Weight', 'Example']}
+                rows={WEIGHT_ROLES.map((weightRole, index) => getWeightRow(weightRole, measuredStyles[index]))}
+            />
+        </div>
+    );
+};
 
 export const StyleguideTypography: FC = () => (
     <>
@@ -142,7 +166,7 @@ export const StyleguideTypography: FC = () => (
             description="Only 400 (text and values), 600 and 700 are loaded. Text without a role is 400, navigation, menus, tags and labels use font-semibold, and these roles set the rest."
             title="Weights"
         >
-            <StyleguideMatrix columns={['Role', 'Font', 'Weight', 'Example']} rows={weightRows} />
+            <StyleguideWeightRoles />
         </StyleguideSubSection>
 
         <StyleguideSubSection
