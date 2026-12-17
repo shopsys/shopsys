@@ -1,4 +1,9 @@
 @layer base {
+    /* Pages with a focusable route title announce it when their data is ready. */
+    body:has([data-route-title]) next-route-announcer {
+        display: none;
+    }
+
     /* Keep SSR content visible when JavaScript is disabled (Tailwind v4 + React streaming). */
     @media (scripting: none) {
         div[hidden][id^='S:'] {

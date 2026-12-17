@@ -9,6 +9,7 @@ use Overblog\GraphQLBundle\Event\ErrorFormattingEvent;
 use Overblog\GraphQLBundle\Event\Events;
 use Override;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Throwable;
 
 class ErrorCodeSubscriber implements EventSubscriberInterface
 {
@@ -18,11 +19,11 @@ class ErrorCodeSubscriber implements EventSubscriberInterface
         $code = null;
         $userCode = null;
 
-        $previousError = $error->getPrevious();
+        $userErrorWithCode = $this->findUserErrorWithCodeInPreviousErrors($error);
 
-        if ($previousError instanceof Exception && $previousError instanceof UserErrorWithCodeInterface) {
-            $userCode = $previousError->getUserErrorCode();
-            $code = $previousError->getCode();
+        if ($userErrorWithCode !== null) {
+            $userCode = $userErrorWithCode->getUserErrorCode();
+            $code = $userErrorWithCode->getCode();
         }
 
         if ($error instanceof UserErrorWithCodeInterface) {
@@ -50,6 +51,22 @@ class ErrorCodeSubscriber implements EventSubscriberInterface
         $extensions['userCode'] = $userCode;
         $extensions['code'] = $code;
         $formattedError->offsetSet('extensions', $extensions);
+    }
+
+    protected function findUserErrorWithCodeInPreviousErrors(
+        Throwable $error,
+    ): (Exception&UserErrorWithCodeInterface)|null {
+        $previousError = $error->getPrevious();
+
+        while ($previousError !== null) {
+            if ($previousError instanceof Exception && $previousError instanceof UserErrorWithCodeInterface) {
+                return $previousError;
+            }
+
+            $previousError = $previousError->getPrevious();
+        }
+
+        return null;
     }
 
     /**

@@ -4,9 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\FrontendApiBundle\Functional\SliderItem;
 
+use App\DataFixtures\Demo\ArticleDataFixture;
+use App\Model\Article\Article;
 use App\Model\Slider\SliderItemDataFactory;
 use App\Model\Slider\SliderItemFacade;
 use Ramsey\Uuid\Uuid;
+use Shopsys\FrameworkBundle\Component\Domain\Domain;
+use Shopsys\FrameworkBundle\Component\Router\DomainRouter;
+use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlRouteNameEnum;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
@@ -24,17 +29,17 @@ class GetSliderItemsTest extends GraphQlTestCase
             [
                 'name' => t('Shopsys Platform', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
                 'description' => t('Build scalable B2C and B2B stores on an open commerce platform designed for complex projects.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
-                'link' => 'https://www.shopsys.cz',
+                'link' => $this->getArticleLink(ArticleDataFixture::ARTICLE_ABOUT_US),
             ],
             [
                 'name' => t('Explore the documentation', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
                 'description' => t('Find practical guides, architecture concepts, and step-by-step instructions for building with Shopsys Platform.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
-                'link' => 'https://docs.shopsys.com',
+                'link' => $this->getArticleLink(ArticleDataFixture::ARTICLE_COOPERATION),
             ],
             [
                 'name' => t('Join our team', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
                 'description' => t('Help us build ambitious e-commerce projects. Explore open roles and grow with Shopsys.', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $firstDomainLocale),
-                'link' => 'https://jobs.shopsys.cz',
+                'link' => $this->getArticleLink(ArticleDataFixture::ARTICLE_JOB_AT_SHOPSYS),
             ],
         ];
 
@@ -190,5 +195,14 @@ class GetSliderItemsTest extends GraphQlTestCase
             $this->assertArrayHasKey($key, $actual);
             $this->assertSame($expected[$key], $actual[$key]);
         }
+    }
+
+    private function getArticleLink(string $articleReferenceName): string
+    {
+        return $this->getLocalizedPathOnFirstDomainByRouteName(
+            FriendlyUrlRouteNameEnum::FRONT_ARTICLE_DETAIL,
+            ['id' => $this->getReferenceForDomain($articleReferenceName, Domain::FIRST_DOMAIN_ID, Article::class)->getId()],
+            DomainRouter::SLUG,
+        );
     }
 }

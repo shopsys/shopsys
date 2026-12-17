@@ -60,10 +60,14 @@ class ProductPickerController extends AdminBaseController
         );
     }
 
-    #[Route(path: '/product-picker/pick-single/{jsInstanceId}/', defaults: ['jsInstanceId' => '__js_instance_id__'])]
+    #[Route(path: '/product-picker/pick-single/{jsInstanceId}/{allowMainVariants}/{allowVariants}')]
     #[RequireRole(SystemRole::ADMIN)]
-    public function pickSingleAction(Request $request, string $jsInstanceId): Response
-    {
+    public function pickSingleAction(
+        Request $request,
+        string $jsInstanceId,
+        bool $allowMainVariants = true,
+        bool $allowVariants = true,
+    ): Response {
         return $this->getPickerResponse(
             $request,
             [
@@ -72,8 +76,8 @@ class ProductPickerController extends AdminBaseController
             [
                 'isMultiple' => false,
                 'jsInstanceId' => $jsInstanceId,
-                'allowMainVariants' => $request->query->getBoolean('allowMainVariants', true),
-                'allowVariants' => $request->query->getBoolean('allowVariants', true),
+                'allowMainVariants' => $allowMainVariants,
+                'allowVariants' => $allowVariants,
             ],
         );
     }

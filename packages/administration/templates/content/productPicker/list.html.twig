@@ -1,8 +1,6 @@
 {% extends '@ShopsysAdministration/layout/layout_window.html.twig' %}
 
 {% block content %}
-    {{ form_start(quickSearchForm) }}
-
     <div class="card mb-3">
         <div class="card-header">
             <ul class="nav nav-tabs card-header-tabs" data-bs-toggle="tabs">
@@ -47,6 +45,4 @@
 
     {{ gridView.render() }}
     {{ gridView.renderHiddenInputs('page') }}
-
-    {{ form_end(quickSearchForm) }}
 {% endblock %}

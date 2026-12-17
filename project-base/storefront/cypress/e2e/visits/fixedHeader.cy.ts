@@ -186,10 +186,14 @@ describe('Fixed Header Tests', { retries: { runMode: 0 } }, () => {
             });
     });
 
-    it('[Blog Pagination] should restore a paginated article list below the fixed header', () => {
+    it('[Blog Pagination] should restore the list below the fixed header and keep focus when changing pages', () => {
         cy.visitAndWaitForStableAndInteractiveDOM(`${BLOG_CATEGORY_PATH}?page=2`);
 
         checkTargetIsBelowFixedHeader(TIDs.blog_article_list);
+
+        cy.getByTID([TIDs.blog_article_list]).contains('nav a[href]', /^1$/).focus().should('be.focused');
+        cy.realPress('Enter');
+        cy.getByTID([TIDs.blog_article_list]).contains('nav [aria-current="page"]', /^1$/).should('be.focused');
     });
 
     it('[Product Deep Link] should place a directly linked product section below both sticky navigations', () => {

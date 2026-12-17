@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Wishlist } from 'components/Pages/Wishlist/Wishlist';
+import { usePaginatedListRef } from 'components/providers/PaginationProvider';
 import { DEFAULT_PAGE_SIZE } from 'config/constants';
 import type { ReactNode } from 'react';
 import { getWishlistPageRange } from 'utils/productLists/wishlist/getWishlistPageRange';
@@ -56,14 +57,21 @@ vi.mock('components/Blocks/Product/ProductsList/ProductsList', () => ({
         products: { uuid: string }[];
         isLoadingMoreProducts?: boolean;
         totalCount?: number;
-    }) => (
-        <ul data-testid="products-list">
-            {products.map((product) => (
-                <li key={product.uuid}>{product.uuid}</li>
-            ))}
-            {isLoadingMoreProducts && <li>loading more of {totalCount}</li>}
-        </ul>
-    ),
+    }) => {
+        const listRef = usePaginatedListRef();
+        return (
+            <ul data-testid="products-list" ref={listRef}>
+                {products.map((product) => (
+                    <li key={product.uuid}>
+                        <a href={`/${product.uuid}`} data-pagination-item-link>
+                            {product.uuid}
+                        </a>
+                    </li>
+                ))}
+                {isLoadingMoreProducts && <li>loading more of {totalCount}</li>}
+            </ul>
+        );
+    },
 }));
 
 vi.mock('components/Blocks/Skeleton/SkeletonModuleWishlist', () => ({
@@ -199,7 +207,9 @@ describe('Wishlist', () => {
         expect(screen.queryByText('product-0')).not.toBeInTheDocument();
         expect(screen.queryByText('product-60')).not.toBeInTheDocument();
 
-        fireEvent.click(screen.getByRole('link', { name: 'Go to page 3' }));
+        const pageLink = screen.getByRole('link', { name: 'Go to page 3' });
+        pageLink.focus();
+        fireEvent.click(pageLink);
 
         expect(mocks.push).toHaveBeenCalledWith(
             { pathname: '/wishlist', query: { page: '3' } },
@@ -208,7 +218,13 @@ describe('Wishlist', () => {
         );
 
         mocks.query = { page: '3' };
+        mocks.isProductListFetching = true;
         rerender(<Wishlist />);
+        expect(pageLink).toHaveFocus();
+
+        mocks.isProductListFetching = false;
+        rerender(<Wishlist />);
+        expect(pageLink).toHaveFocus();
 
         expect(within(screen.getByTestId('products-list')).getAllByRole('listitem')).toHaveLength(5);
         expect(screen.getByText('product-60')).toBeInTheDocument();
@@ -240,6 +256,31 @@ describe('Wishlist', () => {
             { pathname: '/wishlist', query: { page: '3' } },
             { shallow: true },
         );
+    });
+
+    test.each([false, true])('restores focus after the last load unless focus moved elsewhere (%s)', (moveFocus) => {
+        mocks.productCount = 65;
+        mocks.query = { page: '2' };
+        const { rerender } = render(<Wishlist />);
+        const button = screen.getByRole('button', { name: 'Load 5 more products count' });
+        button.focus();
+        fireEvent.click(button);
+
+        mocks.query = { page: '2', lm: '1' };
+        mocks.partialProductCount = DEFAULT_PAGE_SIZE;
+        mocks.isLoadingMoreProducts = true;
+        rerender(<Wishlist />);
+        expect(button).not.toBeInTheDocument();
+        expect(screen.queryByText('product-60')).not.toBeInTheDocument();
+        const previousPage = screen.getByRole('link', { name: 'Go to page 1' });
+        if (moveFocus) {
+            previousPage.focus();
+        }
+
+        mocks.partialProductCount = undefined;
+        mocks.isLoadingMoreProducts = false;
+        rerender(<Wishlist />);
+        expect(moveFocus ? previousPage : screen.getByText('product-60')).toHaveFocus();
     });
 
     test('returns to the previous page after removing the last product on a page', () => {

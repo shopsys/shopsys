@@ -38,7 +38,12 @@ services:
             - php-fpm
             - storefront
         volumes:
-            - ./app/web:/var/www/html/web:cached
+            - type: volume
+              source: php-fpm
+              target: /var/www/html/web
+              read_only: true
+              volume:
+                  subpath: web
             - ./docker/nginx/nginx.conf:/etc/nginx/templates/default.conf.template:delegated
             - ./docker/nginx/12-set-env-variables.envsh:/docker-entrypoint.d/12-set-env-variables.envsh:delegated
         ports:

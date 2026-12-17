@@ -258,4 +258,71 @@ class ProductsFilteringTest extends ProductsGraphQlTestCase
 
         $this->assertProducts($query, 'category', $productsExpected);
     }
+
+    public function testFilterByInvalidBrandUuidInLiteralReturnsInvalidArgumentError(): void
+    {
+        $query = '
+            query {
+                products (first: 1, filter: { brands: ["not-a-uuid"] }) {
+                    totalCount
+                }
+            }
+        ';
+
+        $response = $this->getResponseContentForQuery($query);
+
+        $this->assertInvalidUuidError($response);
+    }
+
+    public function testFilterByInvalidBrandUuidInVariableReturnsInvalidArgumentError(): void
+    {
+        $query = '
+            query ($filter: ProductFilter) {
+                products (first: 1, filter: $filter) {
+                    totalCount
+                }
+            }
+        ';
+
+        $response = $this->getResponseContentForQuery($query, ['filter' => ['brands' => ['not-a-uuid']]]);
+
+        $this->assertInvalidUuidError($response);
+    }
+
+    public function testUnknownParameterInFilterIsIgnored(): void
+    {
+        $query = '
+            query ($filter: ProductFilter) {
+                products (first: 1, filter: $filter) {
+                    totalCount
+                }
+            }
+        ';
+
+        $filterWithUnknownParameter = [
+            'parameters' => [
+                ['parameter' => '11111111-1111-4111-8111-111111111111', 'values' => []],
+            ],
+        ];
+
+        $responseWithoutFilter = $this->getResponseContentForQuery($query);
+        $responseWithUnknownParameter = $this->getResponseContentForQuery($query, ['filter' => $filterWithUnknownParameter]);
+
+        $this->assertSame(
+            $this->getResponseDataForGraphQlType($responseWithoutFilter, 'products'),
+            $this->getResponseDataForGraphQlType($responseWithUnknownParameter, 'products'),
+        );
+    }
+
+    /**
+     * @param array<string, mixed> $response
+     */
+    private function assertInvalidUuidError(array $response): void
+    {
+        $this->assertUserError($response, 'invalid-argument');
+        $this->assertStringContainsString(
+            '"not-a-uuid" is not valid UUID',
+            $this->getErrorsFromResponse($response)[0]['message'],
+        );
+    }
 }

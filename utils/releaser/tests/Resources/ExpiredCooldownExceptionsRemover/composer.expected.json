@@ -1,0 +1,39 @@
+{
+    "name": "shopsys/cooldown-exceptions-test",
+    "require": {
+        "wildcard-vendor/with-prefixed-tag": "^3.0",
+        "vendor/in-cooldown": "^2.0"
+    },
+    "require-dev": {
+        "wildcard-vendor/with-plain-tag": "^3.0"
+    },
+    "extra": {},
+    "config": {
+        "policy": {
+            "cooldown": {
+                "period": "7 days",
+                "ignore": {
+                    "shopsys/*": "permanent exception",
+                    "vendor/in-cooldown": {
+                        "constraint": "2.0.0",
+                        "reason": "inherits the publication time of the newer version"
+                    },
+                    "vendor/with-range": {
+                        "constraint": "^1.0",
+                        "reason": "not an exact version"
+                    },
+                    "vendor/with-rule-list": [
+                        {
+                            "constraint": "1.0.0",
+                            "reason": "one of several rules"
+                        },
+                        {
+                            "constraint": "1.0.1",
+                            "reason": "one of several rules"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

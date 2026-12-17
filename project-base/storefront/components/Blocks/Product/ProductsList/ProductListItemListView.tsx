@@ -72,6 +72,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
 
             <div className="grid xxl:w-full min-w-0 grid-cols-[80px_minmax(0,1fr)] xxl:grid-cols-[88px_minmax(0,280px)_200px_minmax(240px,1fr)] grid-rows-[auto_auto_0_auto_auto_auto] content-center gap-x-3 rounded-md has-[.product-list-reviews]:grid-rows-[auto_auto_auto_auto_auto_auto] xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,240px)] min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content]">
                 <ExtendedNextLink
+                    data-pagination-item-link
                     preventRedirectOnTextSelection
                     className="group/product-link col-start-1 col-end-3 xxl:col-end-5 row-start-1 row-end-7 grid min-w-0 grid-cols-subgrid grid-rows-subgrid rounded-md text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden xl:col-end-4"
                     data-focus-color="preserve"

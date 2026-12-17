@@ -25,7 +25,7 @@ vi.mock('components/providers/DomainConfigProvider', () => ({
     useDomainConfig: () => ({ url: 'https://shop.example/', defaultLocale: mocks.defaultLocale }),
 }));
 vi.mock('utils/i18n/useTranslationWrapper', () => ({ default: () => ({ t: (key: string) => key }) }));
-vi.mock('utils/seo/useSeoPage', () => ({ useSeoPage: () => mocks.seoPage }));
+vi.mock('utils/seo/useSeoPage', () => ({ useSeoPage: () => ({ seoPage: mocks.seoPage, isSeoPageFetching: false }) }));
 vi.mock('graphql/requests/settings/queries/SettingsQuery.generated', () => ({
     useSettingsQuery: () => [
         {

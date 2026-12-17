@@ -12,6 +12,7 @@ sync:
             permissions:
                 defaultOwner: "id:501"
                 defaultGroup: "id:20"
+                defaultFileMode: 0644
                 defaultDirectoryMode: 0777
         ignore:
             paths:
