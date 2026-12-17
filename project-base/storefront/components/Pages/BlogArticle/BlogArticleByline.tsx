@@ -1,7 +1,6 @@
-import { ArticleDate } from 'components/Basic/ArticleDate/ArticleDate';
-import { ArticleReadingTime } from 'components/Basic/ArticleReadingTime/ArticleReadingTime';
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
 import { Image } from 'components/Basic/Image/Image';
+import { BlogArticleMeta } from 'components/Pages/BlogArticle/BlogArticleMeta';
 import { TIDs } from 'cypress/tids';
 import { TypeBlogArticleDetailFragment } from 'graphql/requests/articlesInterface/blogArticles/fragments/BlogArticleDetailFragment.generated';
 import { getImageAlt } from 'utils/imageAltText';
@@ -12,7 +11,6 @@ type BlogArticleBylineProps = {
 
 export const BlogArticleByline: FC<BlogArticleBylineProps> = ({ blogArticle }) => {
     const { author, publishDate, readingTime } = blogArticle;
-    const hasDateAndReadingTime = !!publishDate && readingTime > 0;
 
     return (
         <div className="flex items-center gap-3">
@@ -36,15 +34,7 @@ export const BlogArticleByline: FC<BlogArticleBylineProps> = ({ blogArticle }) =
                     </span>
                 )}
 
-                <div className="flex flex-wrap items-center gap-x-1.5">
-                    <ArticleDate date={publishDate} tid={TIDs.blog_article_publication_date} />
-                    {hasDateAndReadingTime && (
-                        <span aria-hidden className="text-sm text-text-less">
-                            ·
-                        </span>
-                    )}
-                    <ArticleReadingTime hasIcon={false} readingTime={readingTime} />
-                </div>
+                <BlogArticleMeta publishDate={publishDate} readingTime={readingTime} />
             </div>
         </div>
     );
