@@ -35,6 +35,7 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getOrderPaymentItem, getOrderTransportItem } from 'utils/mappers/order';
 import { mapPacketeryExtendedPoint, packeteryPick } from 'utils/packetery';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
+import { usePacketeryPickupPoint } from 'utils/packetery/usePacketeryPickupPoint';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { showErrorMessage } from 'utils/toasts/showErrorMessage';
 import { isPacketeryTransport, isPersonalPickupTransport, isPickupPlaceTransport } from 'utils/transport';
@@ -295,7 +296,7 @@ export const useLoadTransportAndPaymentFromLastOrder = (
     const [isLoadingTransportAndPaymentFromLastOrder, setIsLoadingTransportAndPaymentFromLastOrder] = useState(false);
     const hasLoadedFromLastOrderRef = useRef(false);
 
-    const packeteryPickupPoint = usePersistStore((store) => store.packeteryPickupPoint);
+    const packeteryPickupPoint = usePacketeryPickupPoint();
 
     const hasCart = !!cart;
 

@@ -1,13 +1,16 @@
 import { TypeStoreOpeningStatusEnum } from 'graphql/types';
-import { mapPacketeryExtendedPoint } from 'utils/packetery';
-import { PacketeryExceptionDay, PacketeryExtendedPoint } from 'utils/packetery/types';
+import { getPacketeryPointOpenNow, mapPacketeryExtendedPoint } from 'utils/packetery';
+import { PacketeryExceptionDay, PacketeryExtendedPoint, PacketeryRegularOpeningHours } from 'utils/packetery/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Thursday, so today is the "thursday" of the regular opening hours
 const THURSDAY_MORNING = new Date(2026, 11, 24, 10, 0);
 const THURSDAY_EVENING = new Date(2026, 11, 24, 19, 0);
+const FRIDAY_MORNING = new Date(2026, 11, 25, 10, 0);
+const NEXT_MONDAY_MORNING = new Date(2026, 11, 28, 10, 0);
+const NEXT_THURSDAY_MORNING = new Date(2026, 11, 31, 10, 0);
 
-const REGULAR_OPENING_HOURS = {
+const REGULAR_OPENING_HOURS: PacketeryRegularOpeningHours = {
     monday: '08:00–18:00',
     tuesday: '08:00–18:00',
     wednesday: '08:00–18:00',
@@ -17,18 +20,44 @@ const REGULAR_OPENING_HOURS = {
     sunday: '09:00–12:00',
 };
 
-const getPacketeryPoint = (exceptionDays: PacketeryExceptionDay[] = []) =>
-    ({
-        id: 1,
-        place: 'Pickup point',
-        city: 'Praha',
-        street: 'Main 1',
-        zip: '110 00',
-        country: 'cz',
-        directions: '',
-        openingHours: { regular: REGULAR_OPENING_HOURS },
-        exceptionDays,
-    }) as unknown as PacketeryExtendedPoint;
+const getPacketeryPoint = (exceptionDays: PacketeryExceptionDay[] = []): PacketeryExtendedPoint => ({
+    id: 1,
+    name: 'Praha, Main 1',
+    country: 'cz',
+    currency: 'CZK',
+    place: 'Pickup point',
+    special: '',
+    street: 'Main 1',
+    city: 'Praha',
+    zip: '110 00',
+    gps: { lat: 50.08, lon: 14.42 },
+    packetConsignment: false,
+    claimAssistant: false,
+    maxWeight: 10,
+    error: null,
+    warning: null,
+    recommended: null,
+    isNew: false,
+    creditCardPayment: null,
+    saturdayOpenTo: 12,
+    sundayOpenTo: 12,
+    businessDaysOpenUpTo: 18,
+    businessDaysOpenLunchtime: true,
+    directions: '',
+    directionsCar: '',
+    directionsPublic: '',
+    holidayStart: null,
+    holidayEnd: null,
+    wheelchairAccessible: false,
+    url: '',
+    photo: { thumbnail: '', normal: '' },
+    openingHours: { compactShort: '', compactLong: '', tableLong: '', regular: REGULAR_OPENING_HOURS },
+    exceptionDays,
+    pickupPointType: 'internal',
+    routingCode: '',
+    carrierId: '',
+    carrierPickupPointId: '',
+});
 
 describe('mapPacketeryExtendedPoint opening hours', () => {
     beforeEach(() => {
@@ -89,5 +118,81 @@ describe('mapPacketeryExtendedPoint opening hours', () => {
         process.env.TZ = originalTimeZone;
         expect(openingHours.openingHoursOfDays[0].dayOfWeek).toBe(5);
         expect(openingHours.openingHoursOfDays[0].openingHoursRanges).toEqual([]);
+    });
+});
+
+describe('getPacketeryPointOpenNow', () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it('closes a point chosen while it was open once its closing time has passed', () => {
+        vi.setSystemTime(THURSDAY_MORNING);
+        const chosenPacketeryPoint = mapPacketeryExtendedPoint(getPacketeryPoint());
+
+        vi.setSystemTime(THURSDAY_EVENING);
+        const { openingHours } = getPacketeryPointOpenNow(chosenPacketeryPoint);
+
+        expect(chosenPacketeryPoint.openingHours.status).toBe(TypeStoreOpeningStatusEnum.Open);
+        expect(openingHours.status).toBe(TypeStoreOpeningStatusEnum.Closed);
+    });
+
+    it('starts the days with the current day on a later day', () => {
+        vi.setSystemTime(THURSDAY_EVENING);
+        const chosenPacketeryPoint = mapPacketeryExtendedPoint(getPacketeryPoint());
+
+        vi.setSystemTime(FRIDAY_MORNING);
+        const { openingHours } = getPacketeryPointOpenNow(chosenPacketeryPoint);
+
+        expect(openingHours.openingHoursOfDays.map(({ dayOfWeek }) => dayOfWeek)).toEqual([5, 6, 7, 1, 2, 3, 4]);
+        expect(openingHours.status).toBe(TypeStoreOpeningStatusEnum.Open);
+    });
+
+    it('drops a holiday that is over and shows the regular hours again', () => {
+        vi.setSystemTime(THURSDAY_MORNING);
+        const holiday = { from: '2026-12-24', to: '2026-12-26', times: [] };
+        const chosenPacketeryPoint = mapPacketeryExtendedPoint(getPacketeryPoint([holiday]));
+
+        vi.setSystemTime(NEXT_MONDAY_MORNING);
+        const { openingHours } = getPacketeryPointOpenNow(chosenPacketeryPoint);
+
+        expect(chosenPacketeryPoint.openingHours.status).toBe(TypeStoreOpeningStatusEnum.Closed);
+        expect(openingHours.exceptionDays).toEqual([]);
+        expect(openingHours.openingHoursOfDays.find(({ dayOfWeek }) => dayOfWeek === 4)?.openingHoursRanges).toEqual([
+            { openingTime: '08:00', closingTime: '18:00' },
+        ]);
+        expect(openingHours.status).toBe(TypeStoreOpeningStatusEnum.Open);
+    });
+
+    it('applies an exception of a later week once its day comes', () => {
+        vi.setSystemTime(THURSDAY_MORNING);
+        const closedDay = { from: '2026-12-31', to: null, times: [] };
+        const chosenPacketeryPoint = mapPacketeryExtendedPoint(getPacketeryPoint([closedDay]));
+
+        vi.setSystemTime(NEXT_THURSDAY_MORNING);
+        const { openingHours } = getPacketeryPointOpenNow(chosenPacketeryPoint);
+
+        expect(chosenPacketeryPoint.openingHours.status).toBe(TypeStoreOpeningStatusEnum.Open);
+        expect(openingHours.openingHoursOfDays[0].openingHoursRanges).toEqual([]);
+        expect(openingHours.status).toBe(TypeStoreOpeningStatusEnum.Closed);
+    });
+
+    it('shows a point saved without its regular hours as it was saved', () => {
+        vi.setSystemTime(THURSDAY_MORNING);
+        const { regularOpeningHours: _, ...openingHoursWithoutRegularHours } = mapPacketeryExtendedPoint(
+            getPacketeryPoint(),
+        ).openingHours;
+        const savedPacketeryPoint = {
+            ...mapPacketeryExtendedPoint(getPacketeryPoint()),
+            openingHours: openingHoursWithoutRegularHours,
+        };
+
+        vi.setSystemTime(THURSDAY_EVENING);
+
+        expect(getPacketeryPointOpenNow(savedPacketeryPoint)).toBe(savedPacketeryPoint);
     });
 });
