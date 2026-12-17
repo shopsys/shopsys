@@ -9,8 +9,6 @@
         7: 'Sunday'|trans,
     } %}
 
-    {{ form_errors(form) }}
-
     {% for openingHours in form %}
         <div class="row py-3{{ not loop.last ? ' border-bottom' }}">
             <div class="col-12 col-sm-3">

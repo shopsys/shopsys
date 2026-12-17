@@ -164,7 +164,7 @@ msgid "Opacity must be between {{ min }} and {{ max }}"
 msgstr "Průhlednost musí být mezi {{ min }} a {{ max }}"
 
 msgid "Opening hours setting is not valid"
-msgstr "Neplaté nastavení otevírací doby"
+msgstr "Neplatné nastavení otevírací doby"
 
 msgid "Parameter explanation cannot be longer than {{ limit }} characters"
 msgstr "Vysvětlivka parametru nesmí být delší než {{ limit }} znaků"
