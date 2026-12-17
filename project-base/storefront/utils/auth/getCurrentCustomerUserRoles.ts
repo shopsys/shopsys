@@ -9,17 +9,26 @@ import {
 import { TypeCustomerUserRoleEnum } from 'graphql/types';
 import { Client } from 'urql';
 
+/**
+ * @param customerUser null for a guest, undefined when the customer user is not loaded yet
+ */
+export const getCustomerUserRoles = (
+    customerUser: { roles: TypeCustomerUserRoleEnum[] } | null | undefined,
+): TypeCustomerUserRoleEnum[] => {
+    if (customerUser === null) {
+        return Object.values(TypeCustomerUserRoleEnum);
+    }
+
+    return customerUser?.roles ?? [];
+};
+
 export const getCurrentCustomerUserRoles = (currentClient: Client): TypeCustomerUserRoleEnum[] => {
     const authCustomerQueryResult = currentClient.readQuery<TypeCurrentCustomerUserAuthQuery>(
         CurrentCustomerUserAuthQueryDocument,
         {},
     );
     if (authCustomerQueryResult?.data?.currentCustomerUser !== undefined) {
-        if (authCustomerQueryResult.data.currentCustomerUser === null) {
-            return Object.values(TypeCustomerUserRoleEnum);
-        }
-
-        return authCustomerQueryResult.data.currentCustomerUser.roles;
+        return getCustomerUserRoles(authCustomerQueryResult.data.currentCustomerUser);
     }
 
     const fullCustomerQueryResult = currentClient.readQuery<TypeCurrentCustomerUserQuery>(
@@ -27,9 +36,5 @@ export const getCurrentCustomerUserRoles = (currentClient: Client): TypeCustomer
         {},
     );
 
-    if (fullCustomerQueryResult?.data?.currentCustomerUser === null) {
-        return Object.values(TypeCustomerUserRoleEnum);
-    }
-
-    return fullCustomerQueryResult?.data?.currentCustomerUser?.roles ?? [];
+    return getCustomerUserRoles(fullCustomerQueryResult?.data?.currentCustomerUser);
 };
