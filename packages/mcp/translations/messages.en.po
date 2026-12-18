@@ -19,7 +19,7 @@ msgstr ""
 msgid "7 days"
 msgstr ""
 
-msgid "Active"
+msgid "Active MCP tokens"
 msgstr ""
 
 msgid "Add the server once, then authenticate it in Claude Code when prompted."
@@ -100,6 +100,9 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
+msgid "Expired and revoked tokens"
+msgstr ""
+
 msgid "Expires at"
 msgstr ""
 
@@ -145,16 +148,13 @@ msgstr ""
 msgid "My MCP server"
 msgstr ""
 
-msgid "My MCP tokens"
-msgstr ""
-
 msgid "Name (%locale%)"
 msgstr ""
 
 msgid "Never used"
 msgstr ""
 
-msgid "No MCP token is currently configured for your administrator account."
+msgid "No active MCP token is currently configured for your administrator account."
 msgstr ""
 
 msgid "OAuth client"
@@ -262,7 +262,7 @@ msgstr ""
 msgid "View Codex CLI instructions"
 msgstr ""
 
-msgid "You can generate a new token manually or connect an MCP client using the instructions below."
+msgid "You can generate a new token manually or connect an MCP client using the instructions above."
 msgstr ""
 
 msgid "from"
