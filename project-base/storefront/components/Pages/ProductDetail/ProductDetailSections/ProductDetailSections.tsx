@@ -3,9 +3,10 @@ import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { TypeFileFragment } from 'graphql/requests/files/fragments/FileFragment.generated';
 import { TypeProductReviewConnectionFragment } from 'graphql/requests/productReviews/fragments/ProductReviewConnectionFragment.generated';
 import { TypeListedProductFragment } from 'graphql/requests/products/fragments/ListedProductFragment.generated';
+import { TypeMainVariantDetailFragment } from 'graphql/requests/products/fragments/MainVariantDetailFragment.generated';
 import { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
 import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
-import { useRef } from 'react';
+import { type RefObject, useRef } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { useHashNavigation } from 'utils/ui/useHashNavigation';
 import { ProductDetailFilesSection } from './ProductDetailFilesSection';
@@ -21,7 +22,8 @@ type ProductDetailSectionsProps = {
     parameters: TypeProductDetailFragment['parameters'];
     relatedProducts: TypeListedProductFragment[];
     files: TypeFileFragment[];
-    product?: TypeProductDetailFragment;
+    product?: TypeProductDetailFragment | TypeMainVariantDetailFragment;
+    purchaseActionRef?: RefObject<HTMLElement | null>;
     initialProductReviews?: TypeProductReviewConnectionFragment | null;
     productUuid: string;
     productFullName: string;
@@ -35,6 +37,7 @@ export const ProductDetailSections: FC<ProductDetailSectionsProps> = ({
     relatedProducts,
     files,
     product,
+    purchaseActionRef,
     initialProductReviews,
     productUuid,
     productFullName,
@@ -48,7 +51,7 @@ export const ProductDetailSections: FC<ProductDetailSectionsProps> = ({
 
     const overviewRef = useRef<HTMLDivElement>(null);
     const parametersRef = useRef<HTMLDivElement>(null);
-    const stickyActionBoundaryRef = useRef<HTMLDivElement>(null);
+    const sectionsEndRef = useRef<HTMLDivElement>(null);
     const reviewsRef = useRef<HTMLDivElement>(null);
     const filesRef = useRef<HTMLDivElement>(null);
     const relatedProductsRef = useRef<HTMLDivElement>(null);
@@ -84,7 +87,8 @@ export const ProductDetailSections: FC<ProductDetailSectionsProps> = ({
 
     const { scrollToSection, activeSection } = useHashNavigation(sections);
 
-    if (sections.length === 0) {
+    // The navigation also hosts the product's floating purchase action, so it stays even without any section.
+    if (sections.length === 0 && !product) {
         return null;
     }
 
@@ -94,7 +98,8 @@ export const ProductDetailSections: FC<ProductDetailSectionsProps> = ({
                 activeSection={activeSection}
                 product={product}
                 sections={sections}
-                stickyActionBoundaryRef={stickyActionBoundaryRef}
+                purchaseActionRef={purchaseActionRef}
+                stickyActionBoundaryRef={sectionsEndRef}
                 onSectionClick={scrollToSection}
             />
 
@@ -127,7 +132,7 @@ export const ProductDetailSections: FC<ProductDetailSectionsProps> = ({
                 )}
             </VerticalStack>
 
-            <div aria-hidden="true" className="h-px" ref={stickyActionBoundaryRef} />
+            <div aria-hidden="true" className="h-px" ref={sectionsEndRef} />
         </div>
     );
 };
