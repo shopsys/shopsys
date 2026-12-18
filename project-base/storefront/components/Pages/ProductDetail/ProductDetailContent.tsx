@@ -17,6 +17,7 @@ import { useGtmFriendlyPageReadyEvent } from 'gtm/factories/useGtmFriendlyPageRe
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
 import { useGtmProductDetailViewEvent } from 'gtm/utils/pageReadyEvents/useGtmProductDetailViewEvent';
 import { useRouter } from 'next/router';
+import { useRef } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getUrlWithoutGetParameters } from 'utils/parsing/getUrlWithoutGetParameters';
 import { isProductSellable } from 'utils/product/isProductSellable';
@@ -42,6 +43,7 @@ type ProductDetailContentProps = {
 export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, isProductDetailFetching }) => {
     const { t } = useTranslation();
     const router = useRouter();
+    const addToCartRef = useRef<HTMLDivElement>(null);
 
     const { isLuigisBoxActive } = useDomainConfig();
 
@@ -110,7 +112,9 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
                                     )}
 
                                     {isPurchaseActionVisible && (
-                                        <DeferredProductDetailAddToCart isFullWidth product={product} />
+                                        <div ref={addToCartRef}>
+                                            <DeferredProductDetailAddToCart isFullWidth product={product} />
+                                        </div>
                                     )}
                                 </div>
                             )}
@@ -150,6 +154,7 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
                     product={product}
                     productFullName={product.fullName}
                     productUuid={product.uuid}
+                    purchaseActionRef={addToCartRef}
                     relatedProducts={product.relatedProducts}
                     reviewsTotalCount={product.reviewsSummary?.totalCount}
                 />
