@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\FrameworkBundle\Unit\Model\SearchSynonym;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymPhraseHelper;
@@ -49,5 +50,25 @@ class SearchSynonymPhraseHelperTest extends TestCase
     public function testNormalizePhrases(array $phrases, array $expectedPhrases): void
     {
         $this->assertSame($expectedPhrases, SearchSynonymPhraseHelper::normalizePhrases($phrases));
+    }
+
+    /**
+     * @return iterable<string, array{phrase: string}>
+     */
+    public static function getBlankPhraseData(): iterable
+    {
+        yield 'empty string' => ['phrase' => ''];
+
+        yield 'whitespace only' => ['phrase' => " \t "];
+
+        yield 'semicolons only' => ['phrase' => ' ;; '];
+    }
+
+    #[DataProvider('getBlankPhraseData')]
+    public function testNormalizePhraseThrowsExceptionForBlankPhrase(string $phrase): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        SearchSynonymPhraseHelper::normalizePhrase($phrase);
     }
 }
