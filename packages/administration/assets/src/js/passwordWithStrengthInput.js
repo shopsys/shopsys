@@ -15,7 +15,22 @@ export default class PasswordWithStrengthInput {
         </div>`;
         $input.after(progressBarHtml);
 
-        $input.on('keyup', event => {
+        const $confirmation = $input.closest('form').find('[data-js-password-confirmation]');
+        const $mismatch = $confirmation.siblings('.invalid-feedback');
+
+        if ($mismatch.length) {
+            const errorDescription = $confirmation.attr('aria-describedby');
+            $input.add($confirmation).on('input', () => {
+                const passwordsMatch = $input.val() === $confirmation.val();
+                $confirmation
+                    .toggleClass('is-invalid', !passwordsMatch)
+                    .attr('aria-invalid', String(!passwordsMatch))
+                    .attr('aria-describedby', passwordsMatch ? null : errorDescription);
+                $mismatch.toggleClass('d-block', !passwordsMatch).toggleClass('d-none', passwordsMatch);
+            });
+        }
+
+        $input.on('input', event => {
             const $input = $(event.currentTarget);
             const value = $input.val();
 

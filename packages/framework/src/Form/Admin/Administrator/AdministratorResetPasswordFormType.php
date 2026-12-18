@@ -48,7 +48,12 @@ final class AdministratorResetPasswordFormType extends AbstractType
                 ],
                 'second_options' => [
                     'label' => 'Password again',
+                    'attr' => [
+                        'autocomplete' => 'new-password',
+                        'data-js-password-confirmation' => null,
+                    ],
                 ],
+                'error_mapping' => ['.' => 'second'],
                 'invalid_message' => 'Passwords do not match',
                 'label' => 'Password',
             ])

@@ -561,10 +561,6 @@ class AdministratorController extends AdminBaseController
             return $this->redirectToRoute('admin_default_dashboard');
         }
 
-        if ($form->isSubmitted() && !$form->isValid()) {
-            $this->addErrorFlash(t('Please check the correctness of all data filled.'));
-        }
-
         return $this->render('@ShopsysAdministration/content/administrator/resetPassword.html.twig', [
             'form' => $form,
         ]);
