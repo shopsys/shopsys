@@ -1,13 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { CountryFragment } from '../../countries/fragments/CountryFragment.generated';
-import { DeliveryAddressFragment } from './DeliveryAddressFragment.generated';
-import { CustomerUserRoleGroupFragment } from './CustomerUserRoleGroupGragment.generated';
-import { SalesRepresentativeFragment } from './SalesRepresentativeFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Available customer user roles */
 export type TypeCustomerUserRoleEnum =
   | 'ROLE_API_ALL'
@@ -77,7 +73,4 @@ export const BaseCustomerUserFragment = gql`
     ...SalesRepresentativeFragment
   }
 }
-    ${CountryFragment}
-${DeliveryAddressFragment}
-${CustomerUserRoleGroupFragment}
-${SalesRepresentativeFragment}`;
+    `;

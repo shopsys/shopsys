@@ -1,11 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { PriceFragment } from '../../prices/fragments/PriceFragment.generated';
-import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** One of the possible methods of the payment type */
 export type TypePaymentTypeEnum =
   | 'bankTransfer'
@@ -36,5 +34,4 @@ export const SimplePaymentFragment = gql`
     paymentGroup
   }
 }
-    ${PriceFragment}
-${ImageFragment}`;
+    `;

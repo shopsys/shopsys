@@ -1,13 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { BreadcrumbFragment } from '../../breadcrumbs/fragments/BreadcrumbFragment.generated';
-import { SeoAttributesFragment } from '../../seo/fragments/SeoAttributesFragment.generated';
-import { ListedProductConnectionPreviewFragment } from '../../products/fragments/ListedProductConnectionPreviewFragment.generated';
-import { HreflangLinksFragment } from '../../hreflangLinks/fragments/HreflangLinksFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** One of possible ordering modes for product */
 export type TypeProductOrderingModeEnum =
   /** Order by name ascending */
@@ -50,7 +46,4 @@ export const FlagDetailFragment = gql`
     ...HreflangLinksFragment
   }
 }
-    ${BreadcrumbFragment}
-${SeoAttributesFragment}
-${ListedProductConnectionPreviewFragment}
-${HreflangLinksFragment}`;
+    `;

@@ -1,14 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { CartItemModificationsFragment } from './CartItemModificationsFragment.generated';
-import { CartTransportModificationsFragment } from './CartTransportModificationsFragment.generated';
-import { CartPaymentModificationsFragment } from './CartPaymentModificationsFragment.generated';
-import { CartPromoCodeModificationsFragment } from './CartPromoCodeModificationsFragment.generated';
-import { CartGiftVoucherModificationsFragment } from './CartGiftVoucherModificationsFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 export type TypeCartModificationsFragment = { __typename: 'CartModificationsResult', someProductWasRemovedFromEshop: boolean, itemModifications: { __typename: 'CartItemModificationsResult', noLongerListableCartItems: Array<{ __typename: 'CartItem', uuid: string, product:
         | { __typename: 'MainVariant', uuid: string, fullName: string }
         | { __typename: 'RegularProduct', uuid: string, fullName: string }
@@ -54,8 +49,4 @@ export const CartModificationsFragment = gql`
     notAddedProductNames
   }
 }
-    ${CartItemModificationsFragment}
-${CartTransportModificationsFragment}
-${CartPaymentModificationsFragment}
-${CartPromoCodeModificationsFragment}
-${CartGiftVoucherModificationsFragment}`;
+    `;

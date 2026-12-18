@@ -1,11 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
-import { PriceFragment } from '../../prices/fragments/PriceFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** One of the possible methods of the transport type */
 export type TypeTransportTypeEnum =
   | 'common'
@@ -33,5 +31,4 @@ export const ProductDeliveryOptionFragment = gql`
   }
   expectedDeliveryDate
 }
-    ${ImageFragment}
-${PriceFragment}`;
+    `;

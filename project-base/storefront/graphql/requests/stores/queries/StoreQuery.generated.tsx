@@ -1,14 +1,16 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { ListedStoreFragment } from '../fragments/ListedStoreFragment.generated';
+import { OpeningHoursFragment } from '../fragments/OpeningHoursFragment.generated';
+import { CountryFragment } from '../../countries/fragments/CountryFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Status of store opening */
 export type TypeStoreOpeningStatusEnum =
   /** Store is currently closed */
@@ -34,7 +36,9 @@ export const StoreQueryDocument = gql`
     ...ListedStoreFragment
   }
 }
-    ${ListedStoreFragment}`;
+    ${ListedStoreFragment}
+${OpeningHoursFragment}
+${CountryFragment}`;
 
 export function useStoreQuery(options?: Omit<Urql.UseQueryArgs<TypeStoreQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeStoreQuery, TypeStoreQueryVariables>({ query: StoreQueryDocument, ...options });

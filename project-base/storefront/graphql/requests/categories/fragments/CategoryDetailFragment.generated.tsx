@@ -1,16 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
-import { SeoAttributesFragment } from '../../seo/fragments/SeoAttributesFragment.generated';
-import { HreflangLinksFragment } from '../../hreflangLinks/fragments/HreflangLinksFragment.generated';
-import { BreadcrumbFragment } from '../../breadcrumbs/fragments/BreadcrumbFragment.generated';
-import { ListedCategoryFragment } from './ListedCategoryFragment.generated';
-import { ListedProductConnectionPreviewFragment } from '../../products/fragments/ListedProductConnectionPreviewFragment.generated';
-import { CategoryBestsellerFragment } from './CategoryBestsellerFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Product Availability statuses */
 export type TypeAvailabilityStatusEnum =
   /** Product availability status for electronically delivered products */
@@ -108,10 +101,4 @@ export const CategoryDetailFragment = gql`
   }
   automatedFilters
 }
-    ${ImageFragment}
-${SeoAttributesFragment}
-${HreflangLinksFragment}
-${BreadcrumbFragment}
-${ListedCategoryFragment}
-${ListedProductConnectionPreviewFragment}
-${CategoryBestsellerFragment}`;
+    `;

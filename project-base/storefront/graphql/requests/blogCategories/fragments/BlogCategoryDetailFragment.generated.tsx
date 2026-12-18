@@ -1,13 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { BreadcrumbFragment } from '../../breadcrumbs/fragments/BreadcrumbFragment.generated';
-import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
-import { SeoAttributesFragment } from '../../seo/fragments/SeoAttributesFragment.generated';
-import { HreflangLinksFragment } from '../../hreflangLinks/fragments/HreflangLinksFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 export type TypeBlogCategoryDetailFragment = { __typename: 'BlogCategory', uuid: string, name: string, description: string | null, articlesTotalCount: number, breadcrumb: Array<{ __typename: 'Link', name: string, slug: string }>, mainImage: { __typename: 'Image', name: string | null, url: string } | null, seo: { __typename: 'SeoAttributes', title: string | null, metaDescription: string | null, h1: string | null, metaRobots: string | null, canonicalUrl: string | null }, hreflangLinks: Array<{ hreflang: string, href: string }> };
 
 export const BlogCategoryDetailFragment = gql`
@@ -30,7 +26,4 @@ export const BlogCategoryDetailFragment = gql`
   }
   articlesTotalCount
 }
-    ${BreadcrumbFragment}
-${ImageFragment}
-${SeoAttributesFragment}
-${HreflangLinksFragment}`;
+    `;

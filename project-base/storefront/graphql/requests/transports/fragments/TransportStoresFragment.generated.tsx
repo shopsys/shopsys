@@ -1,10 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { ListedStoreConnectionFragment } from '../../stores/fragments/ListedStoreConnectionFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Status of store opening */
 export type TypeStoreOpeningStatusEnum =
   /** Store is currently closed */
@@ -36,4 +35,4 @@ export const TransportStoresFragment = gql`
     }
   }
 }
-    ${ListedStoreConnectionFragment}`;
+    `;

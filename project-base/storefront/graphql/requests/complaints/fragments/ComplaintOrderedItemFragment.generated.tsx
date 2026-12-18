@@ -1,11 +1,9 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { OrderItemAdditionalServiceFragment } from '../../orders/fragments/OrderItemAdditionalServiceFragment.generated';
-import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** One of possible types of the order item */
 export type TypeOrderItemTypeEnum =
   | 'additionalService'
@@ -28,11 +26,7 @@ export type TypeProductTypeEnum =
   /** Gift voucher delivered printed as a regular product */
   | 'PRINTED_GIFT_VOUCHER';
 
-export type TypeComplaintOrderedItemFragment = { uuid: string, name: string, quantity: number, remainingComplaintQuantity: number, unit: string | null, totalPrice: { priceWithVat: string }, relatedItems: Array<{ __typename: 'OrderItem', uuid: string, name: string, catnum: string | null, quantity: number, unit: string | null, type: Types.TypeOrderItemTypeEnum, mainImage: { __typename: 'Image', name: string | null, url: string } | null, unitPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, totalPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string } }>, order: { uuid: string, number: string, creationDate: string }, product:
-    | { fullName: string, isVisible: boolean, slug: string, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null }
-    | { fullName: string, isVisible: boolean, slug: string, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null }
-    | { fullName: string, isVisible: boolean, slug: string, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null }
-   | null };
+export type TypeComplaintOrderedItemFragment = { uuid: string, name: string, quantity: number, remainingComplaintQuantity: number, unit: string | null, totalPrice: { priceWithVat: string }, relatedItems: Array<{ __typename: 'OrderItem', uuid: string, name: string, catnum: string | null, quantity: number, unit: string | null, type: Types.TypeOrderItemTypeEnum, mainImage: { __typename: 'Image', name: string | null, url: string } | null, unitPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, totalPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string } }>, order: { uuid: string, number: string, creationDate: string }, product: { fullName: string, isVisible: boolean, slug: string, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null } | null };
 
 export const ComplaintOrderedItemFragment = gql`
     fragment ComplaintOrderedItemFragment on OrderItem {
@@ -65,5 +59,4 @@ export const ComplaintOrderedItemFragment = gql`
     }
   }
 }
-    ${OrderItemAdditionalServiceFragment}
-${ImageFragment}`;
+    `;

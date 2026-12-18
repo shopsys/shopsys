@@ -1,14 +1,19 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { ListedProductFragment } from '../fragments/ListedProductFragment.generated';
+import { CompactProductFragment } from '../fragments/CompactProductFragment.generated';
+import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';
+import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+import { ListedProductPriceFragment } from '../fragments/ListedProductPriceFragment.generated';
+import { AvailabilityFragment } from '../../availabilities/fragments/AvailabilityFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Product Availability statuses */
 export type TypeAvailabilityStatusEnum =
   /** Product availability status for electronically delivered products */
@@ -47,7 +52,12 @@ export const PromotedProductsQueryDocument = gql`
     ...ListedProductFragment
   }
 }
-    ${ListedProductFragment}`;
+    ${ListedProductFragment}
+${CompactProductFragment}
+${SimpleFlagFragment}
+${ImageFragment}
+${ListedProductPriceFragment}
+${AvailabilityFragment}`;
 
 export function usePromotedProductsQuery(options?: Omit<Urql.UseQueryArgs<TypePromotedProductsQueryVariables>, 'query'>) {
   return Urql.useQuery<TypePromotedProductsQuery, TypePromotedProductsQueryVariables>({ query: PromotedProductsQueryDocument, ...options });

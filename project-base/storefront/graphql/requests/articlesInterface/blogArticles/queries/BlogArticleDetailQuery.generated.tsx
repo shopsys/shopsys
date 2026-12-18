@@ -1,14 +1,20 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../../types';
 
 import gql from 'graphql-tag';
 import { BlogArticleDetailFragment } from '../fragments/BlogArticleDetailFragment.generated';
+import { ImageFragment } from '../../../images/fragments/ImageFragment.generated';
+import { BreadcrumbFragment } from '../../../breadcrumbs/fragments/BreadcrumbFragment.generated';
+import { SeoAttributesFragment } from '../../../seo/fragments/SeoAttributesFragment.generated';
+import { HreflangLinksFragment } from '../../../hreflangLinks/fragments/HreflangLinksFragment.generated';
+import { SimpleBlogCategoryFragment } from '../../../blogCategories/fragments/SimpleBlogCategoryFragment.generated';
+import { BlogArticleAuthorFragment } from '../fragments/BlogArticleAuthorFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 export type TypeBlogArticleDetailQueryVariables = Exact<{
   urlSlug?: string | null | undefined;
 }>;
@@ -23,7 +29,13 @@ export const BlogArticleDetailQueryDocument = gql`
     ...BlogArticleDetailFragment
   }
 }
-    ${BlogArticleDetailFragment}`;
+    ${BlogArticleDetailFragment}
+${ImageFragment}
+${BreadcrumbFragment}
+${SeoAttributesFragment}
+${HreflangLinksFragment}
+${SimpleBlogCategoryFragment}
+${BlogArticleAuthorFragment}`;
 
 export function useBlogArticleDetailQuery(options?: Omit<Urql.UseQueryArgs<TypeBlogArticleDetailQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeBlogArticleDetailQuery, TypeBlogArticleDetailQueryVariables>({ query: BlogArticleDetailQueryDocument, ...options });

@@ -1,16 +1,20 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
 import { SimpleBrandFragment } from '../../brands/fragments/SimpleBrandFragment.generated';
 import { SimpleCategoryFragment } from '../../categories/fragments/SimpleCategoryFragment.generated';
 import { CompactProductFragment } from '../../products/fragments/CompactProductFragment.generated';
+import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';
+import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+import { ListedProductPriceFragment } from '../../products/fragments/ListedProductPriceFragment.generated';
+import { AvailabilityFragment } from '../../availabilities/fragments/AvailabilityFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Product Availability statuses */
 export type TypeAvailabilityStatusEnum =
   /** Product availability status for electronically delivered products */
@@ -56,7 +60,11 @@ export type TypeAutocompleteSearchQuery = { articlesSearch: Array<
 export const AutocompleteSearchQueryDocument = gql`
     query AutocompleteSearchQuery($search: String!, $maxProductCount: Int, $maxCategoryCount: Int, $isAutocomplete: Boolean!, $userIdentifier: Uuid!, $sessionId: String) {
   articlesSearch(
-    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier}
+    searchInput: {
+      search: $search
+      isAutocomplete: $isAutocomplete
+      userIdentifier: $userIdentifier
+    }
   ) {
     __typename
     ... on ArticleSite {
@@ -70,12 +78,20 @@ export const AutocompleteSearchQueryDocument = gql`
     }
   }
   brandSearch(
-    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier}
+    searchInput: {
+      search: $search
+      isAutocomplete: $isAutocomplete
+      userIdentifier: $userIdentifier
+    }
   ) {
     ...SimpleBrandFragment
   }
   categoriesSearch(
-    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier}
+    searchInput: {
+      search: $search
+      isAutocomplete: $isAutocomplete
+      userIdentifier: $userIdentifier
+    }
     first: $maxCategoryCount
   ) {
     __typename
@@ -88,7 +104,12 @@ export const AutocompleteSearchQueryDocument = gql`
     }
   }
   productsSearch: productsSearch(
-    searchInput: {search: $search, isAutocomplete: $isAutocomplete, userIdentifier: $userIdentifier, sessionId: $sessionId}
+    searchInput: {
+      search: $search
+      isAutocomplete: $isAutocomplete
+      userIdentifier: $userIdentifier
+      sessionId: $sessionId
+    }
     first: $maxProductCount
   ) {
     __typename
@@ -103,7 +124,11 @@ export const AutocompleteSearchQueryDocument = gql`
 }
     ${SimpleBrandFragment}
 ${SimpleCategoryFragment}
-${CompactProductFragment}`;
+${CompactProductFragment}
+${SimpleFlagFragment}
+${ImageFragment}
+${ListedProductPriceFragment}
+${AvailabilityFragment}`;
 
 export function useAutocompleteSearchQuery(options: Omit<Urql.UseQueryArgs<TypeAutocompleteSearchQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeAutocompleteSearchQuery, TypeAutocompleteSearchQueryVariables>({ query: AutocompleteSearchQueryDocument, ...options });

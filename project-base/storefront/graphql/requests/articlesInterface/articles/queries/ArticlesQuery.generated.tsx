@@ -1,14 +1,15 @@
 // @ts-nocheck
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-/** Internal type. DO NOT USE DIRECTLY. */
-export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../../../../types';
 
 import gql from 'graphql-tag';
 import { SimpleNotBlogArticleFragment } from '../fragments/SimpleNotBlogArticleFragment.generated';
+import { SimpleArticleSiteFragment } from '../fragments/SimpleArticleSiteFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 /** Possible placements of an article (used as an input for 'articles' query) */
 export type TypeArticlePlacementTypeEnum =
   /** Articles in 1st footer column */
@@ -45,7 +46,8 @@ export const ArticlesQueryDocument = gql`
     }
   }
 }
-    ${SimpleNotBlogArticleFragment}`;
+    ${SimpleNotBlogArticleFragment}
+${SimpleArticleSiteFragment}`;
 
 export function useArticlesQuery(options?: Omit<Urql.UseQueryArgs<TypeArticlesQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeArticlesQuery, TypeArticlesQueryVariables>({ query: ArticlesQueryDocument, ...options });
