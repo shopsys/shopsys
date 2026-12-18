@@ -1,20 +1,18 @@
 import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
 import { Button } from 'components/Forms/Button/Button';
-import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { m } from 'framer-motion';
 import { TypeAutocompleteFavoritesQuery } from 'graphql/requests/autocomplete/queries/AutocompleteFavoritesQuery.generated';
 import { TypeAutocompleteSearchQuery } from 'graphql/requests/search/queries/AutocompleteSearchQuery.generated';
-import { useRouter } from 'next/router';
 import { forwardRef } from 'react';
 import { RemoveScroll } from 'react-remove-scroll';
 import { FriendlyPagesTypesKey } from 'types/friendlyUrl';
 import { fadeAnimation } from 'utils/animations/animationVariants';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { twMergeCustom } from 'utils/twMerge';
 import { useKeypress } from 'utils/useKeyPress';
 import { AutocompleteFavoritesResult } from './AutocompleteFavoritesResult';
+import { AutocompleteRecentSearchesResult } from './AutocompleteRecentSearchesResult';
 import { AutocompleteSearchArticlesResult } from './AutocompleteSearchArticlesResult';
 import { AutocompleteSearchBrandsResult } from './AutocompleteSearchBrandsResult';
 import { AutocompleteSearchCategoriesResult } from './AutocompleteSearchCategoriesResult';
@@ -28,8 +26,10 @@ type AutocompleteProps = {
     areAutocompleteSearchDataFetching: boolean;
     favoritesData: TypeAutocompleteFavoritesQuery | undefined;
     popupClassName?: string;
+    recentSearches: string[];
     showFavorites: boolean;
-    onSearchSubmit?: () => void;
+    onSearch: (query: string) => void;
+    onRecentSearchesRemoved: () => void;
 };
 
 export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
@@ -39,13 +39,12 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
     onClosePopupCallback,
     favoritesData,
     popupClassName,
+    recentSearches,
     showFavorites,
-    onSearchSubmit,
+    onSearch,
+    onRecentSearchesRemoved,
 }) => {
-    const router = useRouter();
     const { t } = useTranslation();
-    const { url } = useDomainConfig();
-    const [searchUrl] = getInternationalizedStaticUrls(['/search'], url);
     const { articlesSearch, brandSearch, categoriesSearch, productsSearch } = autocompleteSearchResults || {};
 
     const isWithResults = !!(
@@ -55,7 +54,8 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
         productsSearch?.edges?.length
     );
 
-    const showSearchResults = !showFavorites;
+    const showRecentSearches = recentSearches.length > 0;
+    const showSearchResults = !showFavorites && !showRecentSearches;
 
     useKeypress('Escape', () => onClosePopupCallback());
 
@@ -67,12 +67,20 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
                 initial="hidden"
                 variants={fadeAnimation}
                 className={twMergeCustom(
-                    'absolute -bottom-3 left-0 z-aboveOverlay flex origin-top translate-y-full flex-col gap-5 vl:gap-6 overflow-auto rounded-xl bg-background-default p-5',
+                    'absolute -bottom-3 left-0 z-aboveOverlay flex origin-top translate-y-full flex-col gap-4 overflow-auto rounded-xl bg-background-default p-5',
                     'vl:w-3xl w-full',
                     'max-h-[calc(85vh-100px)] vl:max-h-[calc(98vh-120px)] md:max-h-[calc(98vh-169px)] lg:max-h-[calc(98vh-180px)]',
                     popupClassName,
                 )}
             >
+                {showRecentSearches && (
+                    <AutocompleteRecentSearchesResult
+                        recentSearches={recentSearches}
+                        onRecentSearchesRemoved={onRecentSearchesRemoved}
+                        onSearch={onSearch}
+                    />
+                )}
+
                 {showFavorites && !favoritesData && <AutocompleteSkeleton />}
 
                 {showFavorites && favoritesData && (
@@ -133,14 +141,7 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
                             <Button
                                 className="w-full md:w-fit"
                                 variant="secondary"
-                                onClick={() => {
-                                    onClosePopupCallback();
-                                    onSearchSubmit?.();
-                                    router.push({
-                                        pathname: searchUrl,
-                                        query: { q: autocompleteSearchQueryValue },
-                                    });
-                                }}
+                                onClick={() => onSearch(autocompleteSearchQueryValue)}
                             >
                                 {t('View all results')}
                             </Button>

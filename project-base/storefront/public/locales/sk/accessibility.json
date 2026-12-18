@@ -152,6 +152,7 @@
     "Rated {{ rating }} out of 5 stars": "Hodnotené {{ rating }} z 5 hviezdičiek",
     "Rating 1 to 5 stars": "Hodnotenie 1 až 5 hviezdičiek",
     "Remove": "Odstrániť",
+    "Remove {{ query }} from recent searches": "Odstrániť {{ query }} z nedávnych vyhľadávaní",
     "Remove all product from wishlist": "Odstrániť všetky produkty z obľúbených produktov",
     "Remove all products from comparison": "Odstrániť všetky produkty z porovnania",
     "Remove filter Availability only goods in stock": "Odstrániť filter Dostupnosť iba tovar na sklade",

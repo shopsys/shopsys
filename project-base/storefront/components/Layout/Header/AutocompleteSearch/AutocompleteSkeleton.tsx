@@ -5,7 +5,7 @@ import { SearchResultSectionGroup } from './AutocompleteSearchPopup';
 
 export const AutocompleteSkeleton: FC = () => {
     return (
-        <div className="flex flex-col gap-5 vl:gap-6">
+        <div className="flex flex-col gap-4">
             <div>
                 <Skeleton className="mb-2 h-7 w-24" />
 
