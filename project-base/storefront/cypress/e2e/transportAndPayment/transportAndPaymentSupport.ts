@@ -137,8 +137,15 @@ const checkSectionHasEnabledRadios = (sectionTid: TIDs) => {
     cy.getByTID([sectionTid], { timeout: 10000 }).find('input[type="radio"]:enabled').its('length').should('be.gte', 1);
 };
 
-const checkTransportSectionIsInteractive = () => {
+const checkTransportSectionIsInteractive = (transportState: 'unselected' | 'selected') => {
     cy.getByTID([TIDs.pages_order_transport], { timeout: 10000 }).should(($transportSection) => {
+        if (transportState === 'unselected') {
+            expect(
+                $transportSection.find('input[type="radio"]:checked').length,
+                'outgoing selected transport removed',
+            ).to.equal(0);
+        }
+
         const enabledTransportRadiosCount = $transportSection.find('input[type="radio"]:enabled').length;
         const enabledTransportGroupButtonsCount = $transportSection.find(
             `[data-tid="${TIDs.transport_group_button}"]:enabled`,
@@ -150,7 +157,7 @@ const checkTransportSectionIsInteractive = () => {
 
 export const waitForTransportAndPaymentToBeInteractive = (paymentState: 'absent' | 'available') => {
     cy.getByTID([TIDs.loader_overlay], { timeout: 10000 }).should('not.exist');
-    checkTransportSectionIsInteractive();
+    checkTransportSectionIsInteractive(paymentState === 'absent' ? 'unselected' : 'selected');
 
     if (paymentState === 'absent') {
         cy.getByTID([TIDs.pages_order_payment]).should('not.exist');

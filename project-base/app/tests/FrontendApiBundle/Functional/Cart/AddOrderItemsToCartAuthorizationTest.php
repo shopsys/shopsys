@@ -87,7 +87,7 @@ class AddOrderItemsToCartAuthorizationTest extends GraphQlTestCase
             __DIR__ . '/graphql/GetCart.graphql',
             ['cartUuid' => $cartUuid],
         );
-        $cartData = $this->getResponseDataForGraphQlType($cartResponse, 'cart');
+        $cartData = $this->getResponseDataForGraphQlType($cartResponse, 'GetCart');
 
         $this->assertSame(
             [

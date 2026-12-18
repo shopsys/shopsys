@@ -6,6 +6,7 @@ namespace Tests\FrontendApiBundle\Functional\HttpFoundation;
 
 use App\DataFixtures\Demo\ProductDataFixture;
 use App\Model\Product\Product;
+use Nette\Utils\Json;
 use Ramsey\Uuid\Uuid;
 use Shopsys\FrameworkBundle\Model\Product\List\ProductListTypeEnum;
 use Tests\FrontendApiBundle\Functional\Product\ProductList\ProductListProductIdsTrait;
@@ -18,6 +19,11 @@ class GraphqlMutationTransactionRollbackTest extends GraphQlTestCase
     public function testMutationWithGraphqlErrorRollsBackPreviousWrite(): void
     {
         $this->runWithIsolatedProductList([$this, 'doTestMutationWithGraphqlErrorRollsBackPreviousWrite']);
+    }
+
+    public function testMutationInUrlQueryStringWithGraphqlErrorRollsBackPreviousWrite(): void
+    {
+        $this->runWithIsolatedProductList([$this, 'doTestMutationInUrlQueryStringWithGraphqlErrorRollsBackPreviousWrite']);
     }
 
     public function testSuccessfulMutationCommitsChanges(): void
@@ -41,6 +47,34 @@ class GraphqlMutationTransactionRollbackTest extends GraphQlTestCase
                 'type' => ProductListTypeEnum::WISHLIST,
             ],
         );
+
+        $this->assertUserError($response, 'product-not-found');
+        $this->assertSame([69], $this->getProductIds($response['data']['AddProductToList']));
+        $this->assertNull($this->findProductListByUuid($productListUuid));
+    }
+
+    private function doTestMutationInUrlQueryStringWithGraphqlErrorRollsBackPreviousWrite(
+        string $productListUuid,
+    ): void {
+        $path = $this->getLocalizedPathOnFirstDomainByRouteName('overblog_graphql_endpoint');
+        $urlQueryString = http_build_query([
+            'query' => file_get_contents(__DIR__ . '/graphql/AddProductToListAndFailMutation.graphql'),
+        ]);
+
+        self::$client->request(
+            'POST',
+            $path . '?' . $urlQueryString,
+            content: Json::encode([
+                'query' => file_get_contents(__DIR__ . '/graphql/TypenameQuery.graphql'),
+                'variables' => [
+                    'productUuid' => $this->getProductUuid(69),
+                    'notExistingProductUuid' => Uuid::uuid4()->toString(),
+                    'productListUuid' => $productListUuid,
+                    'type' => ProductListTypeEnum::WISHLIST,
+                ],
+            ]),
+        );
+        $response = Json::decode((string)self::$client->getResponse()->getContent(), true);
 
         $this->assertUserError($response, 'product-not-found');
         $this->assertSame([69], $this->getProductIds($response['data']['AddProductToList']));

@@ -35,7 +35,7 @@ export const useRemoveFromCart = (gtmProductListName: GtmProductListNameType) =>
             });
 
             if (removeItemFromCartActionResult.error) {
-                fetchCart({ requestPolicy: 'network-only' });
+                fetchCart();
             }
 
             const updatedCart = removeItemFromCartActionResult.data?.RemoveFromCart;

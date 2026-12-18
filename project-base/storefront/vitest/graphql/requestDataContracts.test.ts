@@ -3,7 +3,7 @@ import { AdvertsQueryDocument } from 'graphql/requests/adverts/queries/AdvertsQu
 import { BlogArticlesQueryDocument } from 'graphql/requests/articlesInterface/blogArticles/queries/BlogArticlesQuery.generated';
 import { AutocompleteFavoritesQueryDocument } from 'graphql/requests/autocomplete/queries/AutocompleteFavoritesQuery.generated';
 import { BlogCategoryArticlesDocument } from 'graphql/requests/blogCategories/queries/BlogCategoryArticlesQuery.generated';
-import { CartQueryDocument } from 'graphql/requests/cart/queries/CartQuery.generated';
+import { GetCartMutationDocument } from 'graphql/requests/cart/mutations/GetCartMutation.generated';
 import { CatalogCategoriesQueryDocument } from 'graphql/requests/categories/queries/CatalogCategoriesQuery.generated';
 import { CreateComplaintDocument } from 'graphql/requests/complaints/mutations/CreateComplaintMutation.generated';
 import { ComplaintQueryDocument } from 'graphql/requests/complaints/queries/ComplaintQuery.generated';
@@ -30,10 +30,10 @@ describe('operation-owned data contracts', () => {
         'cartItemsWithRemovedAdditionalServices',
         'cartItemsWithModifiedAdditionalServicePrices',
     ])('%s only fetches message identity/name while live cart items retain complete data', (message) => {
-        const path = ['cart', 'modifications', 'itemModifications', message];
-        expect(fieldsAt(CartQueryDocument, path)).toEqual(['__typename', 'product', 'uuid']);
-        expect(fieldsAt(CartQueryDocument, [...path, 'product'])).toEqual(['__typename', 'fullName', 'uuid']);
-        expect(fieldsAt(CartQueryDocument, ['cart', 'items'])).toEqual(
+        const path = ['GetCart', 'modifications', 'itemModifications', message];
+        expect(fieldsAt(GetCartMutationDocument, path)).toEqual(['__typename', 'product', 'uuid']);
+        expect(fieldsAt(GetCartMutationDocument, [...path, 'product'])).toEqual(['__typename', 'fullName', 'uuid']);
+        expect(fieldsAt(GetCartMutationDocument, ['GetCart', 'items'])).toEqual(
             expect.arrayContaining(['quantity', 'additionalServices', 'product']),
         );
     });

@@ -4,11 +4,13 @@ import { useChangeTransportInCartMutation } from 'graphql/requests/cart/mutation
 import { TypeTransportWithAvailablePaymentsFragment } from 'graphql/requests/transports/fragments/TransportWithAvailablePaymentsFragment.generated';
 import { useGtmCartInfo } from 'gtm/utils/useGtmCartInfo';
 import { usePersistStore } from 'store/usePersistStore';
+import { useSessionStore } from 'store/useSessionStore';
 import { useDisplayTimezone } from 'utils/formatting/useDisplayTimezone';
 import { getPickupPlaceClosedDates } from 'utils/packetery/getPickupPlaceClosedDates';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { isPacketeryTransport } from 'utils/transport';
 import { useLatest } from 'utils/ui/useLatest';
+import { useLoadCart } from './useLoadCart';
 
 export type ChangeTransportInCart = (
     newTransport: Pick<TypeTransportWithAvailablePaymentsFragment, 'uuid' | 'transportTypeCode'> | null,
@@ -21,11 +23,14 @@ export const useChangeTransportInCart = () => {
     const cartUuid = usePersistStore((store) => store.cartUuid);
     const { gtmCartInfo } = useGtmCartInfo();
     const { canSeePrices } = useAuthorization();
+    const loadCart = useLoadCart();
     const displayTimezone = useDisplayTimezone();
 
     const gtmCart = useLatest(gtmCartInfo);
 
     const changeTransportInCart: ChangeTransportInCart = async (newTransport, newPickupPlace, options) => {
+        const cartBeforeChange = useSessionStore.getState().cart;
+
         // only the opening hours of a carrier's pickup place are unknown to the API, the stores' ones are not
         const isPacketeryPickupPlace = !!newPickupPlace && isPacketeryTransport(newTransport?.transportTypeCode);
         const pickupPlaceClosedDates = isPacketeryPickupPlace
@@ -47,6 +52,12 @@ export const useChangeTransportInCart = () => {
         // EXTEND TRANSPORT MODIFICATIONS HERE
 
         if (changeTransportResult.error !== undefined) {
+            if (cartBeforeChange !== undefined) {
+                useSessionStore.getState().setCart(cartBeforeChange, cartUuid);
+            }
+
+            loadCart();
+
             return null;
         }
 

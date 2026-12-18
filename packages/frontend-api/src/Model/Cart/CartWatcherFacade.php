@@ -50,6 +50,8 @@ class CartWatcherFacade
 
     public function getCheckedCartWithModifications(Cart $cart): CartWithModificationsResult
     {
+        $cart->updateLastActivityDate();
+
         // creating the order input batch-loads the data of the products in the cart, which avoids the N+1 problem when the cart is checked
         $this->orderInputFactory->createFromCart($cart, $this->domain->getCurrentDomainConfig());
         $this->cartWithModificationsResult = $this->cartWithModificationsResultFactory->create($cart);

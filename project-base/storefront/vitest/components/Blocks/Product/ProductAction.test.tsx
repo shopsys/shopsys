@@ -276,7 +276,7 @@ describe('ProductAction', () => {
 
     test('adds to cart against the current cart when one is passed', () => {
         renderProductAction(inStockProduct, {
-            currentCart: { cart: null, isCartFetchingOrUnavailable: false },
+            currentCart: { cart: null, isCartUnavailable: false },
         });
 
         expect(screen.getByTestId('add-to-cart-with-cart')).toBeInTheDocument();

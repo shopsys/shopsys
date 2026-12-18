@@ -519,20 +519,6 @@ Returns list of searched brands
 <td></td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong id="query.cart">cart</strong></td>
-<td valign="top"><a href="#cart">Cart</a></td>
-<td>
-
-Return cart of logged customer or cart by UUID for anonymous user
-
-</td>
-</tr>
-<tr>
-<td colspan="2" align="right" valign="top">cartInput</td>
-<td valign="top"><a href="#cartinput">CartInput</a></td>
-<td></td>
-</tr>
-<tr>
 <td colspan="2" valign="top"><strong id="query.categories">categories</strong></td>
 <td valign="top">[<a href="#category">Category</a>!]!</td>
 <td>
@@ -1856,6 +1842,20 @@ Edit delivery address by Uuid
 <tr>
 <td colspan="2" align="right" valign="top">input</td>
 <td valign="top"><a href="#deliveryaddressinput">DeliveryAddressInput</a>!</td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="mutation.getcart">GetCart</strong></td>
+<td valign="top"><a href="#cart">Cart</a></td>
+<td>
+
+Check the cart of the logged customer or the cart with the given UUID, save the changes found and return the cart
+
+</td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">input</td>
+<td valign="top"><a href="#cartinput">CartInput</a></td>
 <td></td>
 </tr>
 <tr>

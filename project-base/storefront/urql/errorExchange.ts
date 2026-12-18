@@ -1,5 +1,4 @@
 import { DocumentNode, Kind, OperationDefinitionNode } from 'graphql';
-import { CartQueryDocument } from 'graphql/requests/cart/queries/CartQuery.generated';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GetServerSidePropsContext, NextPageContext } from 'next';
 import { Translate } from 'next-translate';
@@ -71,6 +70,8 @@ const MUTATION_ERROR_CONFIG: Partial<Record<string, MutationErrorConfig>> = {
     },
 };
 
+const CART_LOADING_MUTATION_NAME = 'GetCartMutation';
+
 export const getErrorExchange =
     (t: Translate, domainConfig: DomainConfigType, context?: GetServerSidePropsContext | NextPageContext): Exchange =>
     ({ forward }) => {
@@ -114,7 +115,7 @@ export const getErrorExchange =
                         return;
                     }
 
-                    if (operation.kind === 'mutation') {
+                    if (operation.kind === 'mutation' && !isCartLoadingMutation(operation)) {
                         handleErrorMessagesForMutation(error, t, operation);
 
                         return;
@@ -169,6 +170,9 @@ const getMutationName = (operation: Operation): string => {
 
     return operationDefinition?.name?.value ?? 'UnknownMutation';
 };
+
+const isCartLoadingMutation = (operation: Operation): boolean =>
+    operation.kind === 'mutation' && getMutationName(operation) === CART_LOADING_MUTATION_NAME;
 
 const handleErrorMessagesForMutation = (error: CombinedError, t: Translate, operation: Operation) => {
     const parsedErrors = getUserFriendlyErrors(error, t);
@@ -243,7 +247,7 @@ const handleErrorMessagesForMutation = (error: CombinedError, t: Translate, oper
 
 const handleErrorMessagesForUsers = (error: CombinedError, t: Translate, operation: Operation) => {
     const parsedErrors = getUserFriendlyErrors(error, t);
-    const isCartError = operation.query === CartQueryDocument;
+    const isCartError = isCartLoadingMutation(operation);
 
     if (isCartError) {
         handleCartErrorMessages(parsedErrors);

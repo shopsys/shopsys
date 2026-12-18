@@ -57,7 +57,7 @@ const deferComparisonAdd = () => {
 };
 
 vi.mock('utils/cart/useCurrentCart', () => ({
-    useCurrentCart: () => ({ cart: testState.cart, isCartFetchingOrUnavailable: false }),
+    useCurrentCart: () => ({ cart: testState.cart, isCartUnavailable: false }),
 }));
 vi.mock('utils/cart/useSetCartItemAdditionalServices', () => ({
     useSetCartItemAdditionalServices: () => ({

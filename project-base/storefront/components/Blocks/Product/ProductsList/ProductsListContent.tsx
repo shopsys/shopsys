@@ -88,8 +88,8 @@ export const ProductsListContent: FC<ProductsListProps> = ({
 }) => {
     const { toggleProductInComparison, isProductInComparison, isProductOrItsVariantInComparison } = useComparison();
     const { toggleProductInWishlist, isProductInWishlist, isProductOrItsVariantInWishlist } = useWishlist();
-    const { cart, isCartFetchingOrUnavailable } = useCurrentCart();
-    const currentCart = { cart, isCartFetchingOrUnavailable };
+    const { cart, isCartUnavailable } = useCurrentCart();
+    const currentCart = { cart, isCartUnavailable };
 
     const renderProductListItem = (item: ItemPresentationProps<ProductsListProps['products'][number]>) => {
         const isMainVariant = item.product.__typename === 'MainVariant';

@@ -24,6 +24,21 @@ class CartMutation extends AbstractMutation
     ) {
     }
 
+    public function getCartMutation(Argument $argument): ?CartWithModificationsResult
+    {
+        $input = $argument['input'] ?? ['cartUuid' => null];
+
+        $customerUser = $this->currentCustomerUser->findCurrentCustomerUser();
+
+        $cart = $this->cartApiFacade->findCart($customerUser, $input['cartUuid']);
+
+        if ($cart === null) {
+            return null;
+        }
+
+        return $this->cartWatcherFacade->getCheckedCartWithModifications($cart);
+    }
+
     public function addToCartMutation(Argument $argument, InputValidator $validator): AddToCartResult
     {
         $validator->validate();

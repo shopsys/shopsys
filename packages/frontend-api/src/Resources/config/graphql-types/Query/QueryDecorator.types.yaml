@@ -328,15 +328,6 @@ QueryDecorator:
                 args:
                     currencyCode:
                         type: "String!"
-            cart:
-                type: 'Cart'
-                args:
-                    cartInput:
-                        type: CartInput
-                        validation: cascade
-                resolve: "@=query('cartQuery', args)"
-                access: "@=(isGranted('ROLE_API_CART_AND_ORDER_CREATION') || not isAuthenticated())"
-                description: "Return cart of logged customer or cart by UUID for anonymous user"
             navigation:
                 type: '[NavigationItem!]!'
                 resolve: "@=query('navigationQuery')"

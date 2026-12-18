@@ -14,7 +14,7 @@ vi.mock('utils/i18n/useTranslationWrapper', () => ({
         t: (key: string, options?: { products: string }) => key.replace('{{ products }}', options?.products ?? ''),
     }),
 }));
-vi.mock('utils/cart/useCurrentCart', () => ({ useCurrentCart: () => ({ cart, isCartFetchingOrUnavailable: false }) }));
+vi.mock('utils/cart/useCurrentCart', () => ({ useCurrentCart: () => ({ cart, isCartUnavailable: false }) }));
 
 const price = { priceWithVat: '2', basicPrice: { priceWithVat: '2' }, percentageDiscount: null };
 const item = (

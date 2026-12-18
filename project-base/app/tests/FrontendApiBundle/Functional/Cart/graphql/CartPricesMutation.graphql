@@ -1,8 +1,8 @@
-query CartPricesQuery(
+mutation CartPrices(
     $cartUuid: Uuid,
 ) {
-    cart(
-        cartInput: {
+    GetCart(
+        input: {
             cartUuid: $cartUuid
         }) {
         uuid

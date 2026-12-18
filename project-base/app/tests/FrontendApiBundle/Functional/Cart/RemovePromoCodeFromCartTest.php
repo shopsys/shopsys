@@ -37,7 +37,7 @@ class RemovePromoCodeFromCartTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => CartDataFixture::CART_UUID,
         ]);
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         self::assertCount(0, $data['promoCodes']);
 

@@ -1,0 +1,17 @@
+mutation CartTransportAndPayment(
+    $cartUuid: Uuid,
+) {
+    GetCart(
+        input: {
+            cartUuid: $cartUuid
+        }) {
+        transport {
+            uuid
+        }
+        selectedPickupPlaceIdentifier
+        payment {
+            uuid
+        }
+        paymentGoPayBankSwift
+    }
+}

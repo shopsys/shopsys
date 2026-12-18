@@ -51,7 +51,7 @@ export const ProductListItemButtons: FC<ProductListItemButtonsProps> = ({
 type ProductListItemAddToCartProps = {
     allowKeyboardFocus: boolean;
     buttonSize?: 'small' | 'medium' | 'large' | 'xlarge';
-    currentCart: Pick<CurrentCartType, 'cart' | 'isCartFetchingOrUnavailable'>;
+    currentCart: Pick<CurrentCartType, 'cart' | 'isCartUnavailable'>;
     gtmMessageOrigin: GtmMessageOriginType;
     gtmProductListName: GtmProductListNameType;
     listIndex: number;
@@ -91,7 +91,7 @@ export const ProductListItemAddToCart: FC<ProductListItemAddToCartProps> = ({
 
 export type ProductListItemActionProps = {
     allowKeyboardFocus: boolean;
-    currentCart: Pick<CurrentCartType, 'cart' | 'isCartFetchingOrUnavailable'>;
+    currentCart: Pick<CurrentCartType, 'cart' | 'isCartUnavailable'>;
     gtmMessageOrigin: GtmMessageOriginType;
     gtmProductListName: GtmProductListNameType;
     isProductInComparison: boolean;

@@ -163,7 +163,7 @@ class AuthenticatedApplyPromoCodeToCartTest extends GraphQlWithLoginTestCase
 
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql');
 
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
         $itemModifications = $data['modifications']['itemModifications'];
         $promoCodeModifications = $data['modifications']['promoCodeModifications'];
 
@@ -194,7 +194,7 @@ class AuthenticatedApplyPromoCodeToCartTest extends GraphQlWithLoginTestCase
         $this->promoCodeFacade->edit($validPromoCode->getId(), $promoCodeData);
 
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql');
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         $promoCodeModifications = $data['modifications']['promoCodeModifications'];
 

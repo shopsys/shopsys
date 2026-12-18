@@ -6,11 +6,20 @@ namespace Tests\FrontendApiBundle\Functional\PersonalData;
 
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\PersonalData\PersonalDataAccessRequest;
+use Shopsys\FrameworkBundle\Model\PersonalData\PersonalDataAccessRequestFacade;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
 class PersonalDataMutationTest extends GraphQlTestCase
 {
+    private const string EMAIL = 'no-reply@shopsys.com';
+    private const string EMAIL_WITHOUT_EXPORT_REQUEST = 'without-export-request@shopsys.com';
+
+    /**
+     * @inject
+     */
+    private PersonalDataAccessRequestFacade $personalDataAccessRequestFacade;
+
     public function testPersonalDataAccessRequestForExport(): void
     {
         $query = $this->getQuery(PersonalDataAccessRequest::TYPE_EXPORT);
@@ -25,12 +34,32 @@ class PersonalDataMutationTest extends GraphQlTestCase
         $this->assertQueryWithExpectedJson($query, $this->getExpectedResponseJson());
     }
 
+    public function testPersonalDataAccessRequestForDisplayPreparesExportOfTheSameData(): void
+    {
+        $this->assertNull($this->findNewestExportRequest());
+
+        $response = $this->getResponseContentForQuery(
+            $this->getQuery(PersonalDataAccessRequest::TYPE_DISPLAY, self::EMAIL_WITHOUT_EXPORT_REQUEST),
+        );
+
+        $this->assertArrayNotHasKey('errors', $response);
+        $this->assertNotNull($this->findNewestExportRequest());
+    }
+
     public function testPersonalDataAccessRequestForNonExistingType(): void
     {
         $query = $this->getQuery('wrongType');
         $response = $this->getResponseContentForQuery($query);
 
         $this->assertArrayHasKey('errors', $response);
+    }
+
+    private function findNewestExportRequest(): ?PersonalDataAccessRequest
+    {
+        return $this->personalDataAccessRequestFacade->findNewestExportRequestByEmailAndDomainId(
+            self::EMAIL_WITHOUT_EXPORT_REQUEST,
+            $this->domain->getId(),
+        );
     }
 
     private function getLink(string $routeName): string
@@ -52,11 +81,11 @@ class PersonalDataMutationTest extends GraphQlTestCase
         }';
     }
 
-    private function getQuery(string $type): string
+    private function getQuery(string $type, string $email = self::EMAIL): string
     {
         return '
             mutation {
-                RequestPersonalDataAccess(input: { email:"no-reply@shopsys.com", type: ' . $type . ' }) {
+                RequestPersonalDataAccess(input: { email:"' . $email . '", type: ' . $type . ' }) {
                     displaySiteContent
                     displaySiteSlug
                     exportSiteContent
