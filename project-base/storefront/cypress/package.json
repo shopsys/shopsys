@@ -22,10 +22,10 @@
         "cypress": "16.6.0",
         "cypress-real-events": "1.15.1",
         "cypress-visual-regression": "6.0.1",
-        "glob": "^13.0.7",
-        "inquirer": "^14.3.2",
-        "pixelmatch": "7.2.0",
-        "typescript": "~5.9.3",
+        "glob": "^15.0.5",
+        "inquirer": "^16.0.0",
+        "pixelmatch": "8.0.0",
+        "typescript": "~7.0.2",
         "uuid": "^14.0.3"
     }
 }
