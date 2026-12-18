@@ -65,4 +65,5 @@ The filter has to be in the definition of each domain where the synonyms should 
 ### Domains with Luigi's Box
 
 Luigi's Box has its own synonyms management, so the section is not available on the domains where Luigi's Box is enabled.
-The domains are excluded by the `SearchSynonymEnabledChecker` service, which the Luigi's Box bundle replaces with its own implementation.
+The domains are excluded by the `SearchSynonymEnabledChecker` service, which collects the disabled domains from all services implementing `SearchSynonymDisabledDomainIdsProviderInterface` (they are tagged automatically).
+The Luigi's Box bundle provides `LuigisBoxSearchSynonymDisabledDomainIdsProvider` that returns its domains.
