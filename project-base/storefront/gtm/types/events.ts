@@ -228,7 +228,8 @@ export type GtmAutocompleteResultsViewEventType = GtmEventInterface<
         autocompleteResults: {
             keyword: string;
             results: number;
-            sections: { [key in GtmSectionType]: number };
+            // Recent searches are the customer's own queries, not results of the current one, so they are not counted.
+            sections: { [key in Exclude<GtmSectionType, GtmSectionType.recentSearch>]: number };
         };
     }
 >;

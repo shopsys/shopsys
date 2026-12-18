@@ -3,4 +3,5 @@ export enum GtmSectionType {
     product = 'product',
     brand = 'brand',
     article = 'article',
+    recentSearch = 'recentSearch',
 }

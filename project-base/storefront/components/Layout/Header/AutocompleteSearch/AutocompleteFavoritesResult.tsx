@@ -26,9 +26,9 @@ export const AutocompleteFavoritesResult: FC<AutocompleteFavoritesResultProps> =
     }
 
     return (
-        <div data-tid={TIDs.layout_header_search_autocomplete_popup_favorites}>
+        <div className="flex flex-col gap-4" data-tid={TIDs.layout_header_search_autocomplete_popup_favorites}>
             {products && products.length > 0 && (
-                <div className="mb-4">
+                <div>
                     <SearchResultSectionTitle>{t('Products')}</SearchResultSectionTitle>
 
                     <ProductsSlider
@@ -54,7 +54,7 @@ export const AutocompleteFavoritesResult: FC<AutocompleteFavoritesResultProps> =
             )}
 
             {categories && categories.length > 0 && (
-                <div className="mb-4">
+                <div>
                     <SearchResultSectionTitle>{t('Categories')}</SearchResultSectionTitle>
 
                     <SearchResultSectionGroup>

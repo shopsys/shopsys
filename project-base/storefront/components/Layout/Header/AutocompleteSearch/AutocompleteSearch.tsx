@@ -8,6 +8,7 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { RefObject, useEffect, useRef, useState } from 'react';
 import { useCookiesStore } from 'store/useCookiesStore';
+import { usePersistStore } from 'store/usePersistStore';
 import { useSessionStore } from 'store/useSessionStore';
 import { twJoin } from 'tailwind-merge';
 import { SkeletonEnum } from 'types/skeletons';
@@ -61,6 +62,8 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
 
     const userIdentifier = useCookiesStore((store) => store.userIdentifier);
     const updatePageLoadingState = useSessionStore((s) => s.updatePageLoadingState);
+    const recentSearches = usePersistStore((store) => store.recentSearches);
+    const addRecentSearch = usePersistStore((store) => store.addRecentSearch);
 
     const debouncedSearchQuery = useDebounce(searchQueryValue, 200);
     const isWithValidSearchQuery = searchQueryValue.length >= MINIMAL_SEARCH_QUERY_LENGTH;
@@ -88,28 +91,39 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
         favoritesData?.autocompleteFavorites.brands.length
     );
 
-    const shouldShowPopup = isWithFavorites || isWithValidSearchQuery;
+    const visibleRecentSearches = searchQueryValue ? [] : recentSearches;
+
+    const shouldShowPopup = isWithFavorites || isWithValidSearchQuery || visibleRecentSearches.length > 0;
     const isSearchResultsPopupVisible = isSearchResultsPopupOpen && shouldShowPopup;
 
     const showFavorites = !isWithValidSearchQuery && isWithFavorites;
 
+    const navigateToSearchResults = (query: string) => {
+        addRecentSearch(query);
+        setIsSearchResultsPopupOpen(false);
+        searchInputRef.current?.blur();
+        updatePageLoadingState({ redirectPageType: SkeletonEnum.Category });
+        router.push({
+            pathname: searchUrl,
+            query: { q: query },
+        });
+        setSearchQueryValue('');
+        onSearchSubmit?.();
+    };
+
     const handleSearch = () => {
         if (isWithValidSearchQuery) {
-            setIsSearchResultsPopupOpen(false);
-            searchInputRef.current?.blur();
-            updatePageLoadingState({ redirectPageType: SkeletonEnum.Category });
-            router.push({
-                pathname: searchUrl,
-                query: { q: searchQueryValue },
-            });
-            setSearchQueryValue('');
-            onSearchSubmit?.();
+            navigateToSearchResults(searchQueryValue);
         }
+    };
+
+    const focusSearchInput = () => {
+        searchInputRef.current?.focus();
     };
 
     const handleClosePopup = () => {
         setIsSearchResultsPopupOpen(false);
-        searchInputRef.current?.focus();
+        focusSearchInput();
     };
 
     const handleOpenPopup = () => {
@@ -168,9 +182,11 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                             autocompleteSearchResults={searchData}
                             favoritesData={favoritesData}
                             popupClassName={popupClassName}
+                            recentSearches={visibleRecentSearches}
                             showFavorites={showFavorites}
                             onClosePopupCallback={handleClosePopup}
-                            onSearchSubmit={onSearchSubmit}
+                            onRecentSearchesRemoved={focusSearchInput}
+                            onSearch={navigateToSearchResults}
                         />
                     )}
                 </AnimatePresence>

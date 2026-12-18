@@ -6,8 +6,17 @@ import {
     type TypeAutocompleteFavoritesQuery,
     useAutocompleteFavoritesQuery,
 } from 'graphql/requests/autocomplete/queries/AutocompleteFavoritesQuery.generated';
+import { createRecentSearchesSlice, type RecentSearchesSlice } from 'store/slices/createRecentSearchesSlice';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { createProduct } from 'vitest/helpers/productFixture';
+import { create, useStore } from 'zustand';
+
+const mockRouterPush = vi.fn();
+const recentSearchesStore = create<RecentSearchesSlice>()(createRecentSearchesSlice);
+
+vi.mock('store/usePersistStore', () => ({
+    usePersistStore: (selector: (state: RecentSearchesSlice) => unknown) => useStore(recentSearchesStore, selector),
+}));
 
 vi.mock('graphql/requests/autocomplete/queries/AutocompleteFavoritesQuery.generated', () => ({
     useAutocompleteFavoritesQuery: vi.fn(),
@@ -20,13 +29,17 @@ vi.mock('graphql/requests/search/queries/AutocompleteSearchQuery.generated', () 
 vi.mock('next/dynamic', () => ({
     default:
         () =>
-        ({ showFavorites }: { showFavorites: boolean }) => (
-            <div data-testid="autocomplete-popup">{showFavorites ? 'Favorites' : 'Search results'}</div>
+        ({ showFavorites, recentSearches }: { showFavorites: boolean; recentSearches: string[] }) => (
+            <div data-testid="autocomplete-popup">
+                {recentSearches.length > 0 && `Recent searches: ${recentSearches.join(', ')}`}
+                {showFavorites && 'Favorites'}
+                {!showFavorites && recentSearches.length === 0 && 'Search results'}
+            </div>
         ),
 }));
 
 vi.mock('next/router', () => ({
-    useRouter: () => ({ push: vi.fn() }),
+    useRouter: () => ({ push: mockRouterPush }),
 }));
 
 vi.mock('components/providers/DomainConfigProvider', () => ({
@@ -61,6 +74,8 @@ const mockFavorites = (autocompleteFavorites: TypeAutocompleteFavoritesQuery['au
 describe('AutocompleteSearch popup visibility', () => {
     beforeEach(() => {
         mockFavorites(emptyFavorites);
+        mockRouterPush.mockClear();
+        recentSearchesStore.setState({ recentSearches: [] });
     });
 
     test('does not open an empty recommendations panel on mobile mount or input click', async () => {
@@ -115,5 +130,32 @@ describe('AutocompleteSearch popup visibility', () => {
 
         expect(input).toHaveValue('');
         expect(screen.queryByTestId('autocomplete-popup')).not.toBeInTheDocument();
+    });
+
+    test('opens recent searches without recommendations and hides them as soon as the user types', async () => {
+        const user = userEvent.setup();
+        recentSearchesStore.setState({ recentSearches: ['phone'] });
+        render(<AutocompleteSearch shouldRenderResultsOverlay={false} />, { wrapper: CookiesStoreProvider });
+
+        await user.click(screen.getByRole('searchbox'));
+
+        expect(await screen.findByTestId('autocomplete-popup')).toHaveTextContent('Recent searches: phone');
+
+        await user.type(screen.getByRole('searchbox'), 'a');
+
+        expect(screen.getByTestId('autocomplete-popup')).toHaveTextContent('Search results');
+        expect(screen.getByTestId('autocomplete-popup')).not.toHaveTextContent('Recent searches');
+    });
+
+    test('remembers a submitted query and opens its search results', async () => {
+        const user = userEvent.setup();
+        recentSearchesStore.setState({ recentSearches: ['phone'] });
+        render(<AutocompleteSearch shouldRenderResultsOverlay={false} />, { wrapper: CookiesStoreProvider });
+
+        await user.type(screen.getByRole('searchbox'), 'apple{Enter}');
+
+        expect(mockRouterPush).toHaveBeenCalledExactlyOnceWith({ pathname: '/search', query: { q: 'apple' } });
+        expect(recentSearchesStore.getState().recentSearches).toEqual(['apple', 'phone']);
+        expect(screen.getByRole('searchbox')).toHaveValue('');
     });
 });
