@@ -47,8 +47,8 @@ export const Tag: FC<TagProps> = ({
     htmlRole,
 }) => {
     const TagTwClassName = twMergeCustom(
-        'flex cursor-pointer select-none items-center justify-center gap-1 rounded-2xl px-3.5 py-1.5 font-secondary font-semibold text-sm no-underline transition-all',
-        'focus-visible:bg-orange-500 focus-visible:text-text-default focus-visible:outline-hidden',
+        'font-secondary flex cursor-pointer items-center justify-center gap-1 rounded-2xl px-3.5 py-1.5 text-sm font-semibold no-underline transition-all select-none',
+        'focus-visible:text-text-default focus-visible:bg-orange-500 focus-visible:outline-hidden',
         isActive
             ? 'bg-background-brand-less text-text-inverted'
             : 'bg-background-more text-text-default hover:bg-background-most hover:no-underline',

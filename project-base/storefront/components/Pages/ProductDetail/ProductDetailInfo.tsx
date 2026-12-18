@@ -30,7 +30,7 @@ export const ProductDetailInfo: FC<ProductDetailInfoProps> = ({
                         <span className="text-text-less">{t('Brand')}: </span>
 
                         <ExtendedNextLink
-                            className="font-semibold text-sm text-text-less no-underline hover:underline"
+                            className="text-text-less text-sm font-semibold no-underline hover:underline"
                             href={brand.slug}
                             title={t('Go to brand page')}
                             type="brand"

@@ -85,7 +85,7 @@ export const MobileBottomNavigation: FC = () => {
             <nav
                 aria-label={t('Mobile bottom navigation', { ns: 'accessibility' })}
                 data-header-theme={HEADER_THEME}
-                className="pointer-events-auto relative z-10 vl:hidden bg-header-background p-1 pb-[calc(0.25rem+env(safe-area-inset-bottom)+1px)] shadow-[0_-8px_24px_rgba(0,0,0,0.35)]"
+                className="vl:hidden bg-header-background pointer-events-auto relative z-10 p-1 pb-[calc(0.25rem+env(safe-area-inset-bottom)+1px)] shadow-[0_-8px_24px_rgba(0,0,0,0.35)]"
             >
                 <ul className="grid grid-cols-5">
                     <MobileBottomNavigationLink href={homeUrl} icon={HomeIcon} label={t('Home')} />

@@ -36,7 +36,7 @@ export const SearchProducts: FC<SearchProductsProps> = ({ searchProductsDataFrom
     return (
         <div>
             <Webline>
-                <p className="h5 mb-2 scroll-mt-fixed-header" id={PRODUCT_LIST_HEADING_ELEMENT_ID}>
+                <p className="h5 scroll-mt-fixed-header mb-2" id={PRODUCT_LIST_HEADING_ELEMENT_ID}>
                     {t('Found products')}
                 </p>
             </Webline>
@@ -52,13 +52,13 @@ export const SearchProducts: FC<SearchProductsProps> = ({ searchProductsDataFrom
                 />
 
                 <div
-                    className="flex flex-1 scroll-mt-fixed-header flex-col gap-5 focus-visible:outline-hidden"
+                    className="scroll-mt-fixed-header flex flex-1 flex-col gap-5 focus-visible:outline-hidden"
                     data-tid={TIDs.product_list}
                     id="product-list"
                     ref={paginationScrollTargetRef}
                     tabIndex={-1}
                 >
-                    <div className="flex vl:flex-col flex-col-reverse">
+                    <div className="vl:flex-col flex flex-col-reverse">
                         <DeferredFilterSelectedParameters filterOptions={searchProductsData.productFilterOptions} />
 
                         <DeferredFilterAndSortingBar

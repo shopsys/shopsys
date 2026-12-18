@@ -77,12 +77,7 @@
                 "useHookAtTopLevel": "error"
             },
             "nursery": {
-                "useSortedClasses": {
-                    "level": "error",
-                    "options": {
-                        "functions": ["twJoin", "twMergeCustom"]
-                    }
-                }
+                "useTailwindSortedClasses": "error"
             },
             "performance": {
                 "noAccumulatingSpread": "off"
@@ -133,5 +128,20 @@
                 "useIterableCallbackReturn": "off"
             }
         }
+    },
+    "overrides": [
+        {
+            "includes": ["vitest/**"],
+            "linter": {
+                "rules": {
+                    "correctness": {
+                        "noComponentHookFactories": "off"
+                    }
+                }
+            }
+        }
+    ],
+    "tailwind": {
+        "mergeFunctions": ["twJoin", "twMergeCustom"]
     }
 }

@@ -13,7 +13,7 @@ export const BlogArticleAuthorBox: FC<BlogArticleAuthorBoxProps> = ({ author }) 
     const { t } = useTranslation();
 
     return (
-        <div className="flex flex-col gap-4 rounded bg-background-more p-5" data-tid={TIDs.blog_article_author_box}>
+        <div className="bg-background-more flex flex-col gap-4 rounded p-5" data-tid={TIDs.blog_article_author_box}>
             <span className="h5">{t('Author of the article')}</span>
 
             <div className="flex items-start gap-4">
@@ -26,13 +26,13 @@ export const BlogArticleAuthorBox: FC<BlogArticleAuthorBoxProps> = ({ author }) 
                         width={64}
                     />
                 ) : (
-                    <UserIcon className="size-16 shrink-0 rounded-full bg-background p-3 text-text-less" />
+                    <UserIcon className="bg-background text-text-less size-16 shrink-0 rounded-full p-3" />
                 )}
 
                 <div className="flex flex-col gap-1">
                     <span className="font-bold">{author.name}</span>
-                    {!!author.jobTitle && <span className="text-sm text-text-less">{author.jobTitle}</span>}
-                    {!!author.description && <p className="mt-1 whitespace-pre-line text-sm">{author.description}</p>}
+                    {!!author.jobTitle && <span className="text-text-less text-sm">{author.jobTitle}</span>}
+                    {!!author.description && <p className="mt-1 text-sm whitespace-pre-line">{author.description}</p>}
                 </div>
             </div>
         </div>

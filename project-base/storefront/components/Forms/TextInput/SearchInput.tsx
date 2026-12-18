@@ -73,8 +73,8 @@ export const SearchInput: FC<SearchInputProps> = ({
                 value={value}
                 className={twMergeCustom(
                     // class "peer" is used for styling in LabelWrapper
-                    'peer mb-0 h-12 w-full rounded-input border-2 border-input-border-default bg-input-bg-default pr-20 pl-11 text-input-text-default placeholder:text-input-placeholder-default',
-                    '[&:-internal-autofill-selected]:bg-input-bg-default! [&:-internal-autofill-selected]:shadow-inner! [&:-webkit-autofill]:bg-input-bg-default! [&:-webkit-autofill]:shadow-inner!',
+                    'peer rounded-input border-input-border-default bg-input-bg-default text-input-text-default placeholder:text-input-placeholder-default mb-0 h-12 w-full border-2 pr-20 pl-11',
+                    '[&:-internal-autofill-selected]:bg-input-bg-default! [&:-webkit-autofill]:bg-input-bg-default! [&:-internal-autofill-selected]:shadow-inner! [&:-webkit-autofill]:shadow-inner!',
                     '[&:-webkit-autofill]:hover:bg-input-bg-hovered! [&:-webkit-autofill]:hover:shadow-inner!',
                     '[&:-webkit-autofill]:focus:bg-input-fill! [&:-webkit-autofill]:focus:shadow-inner!',
                     '[&::-webkit-cancel-button]:appearance-none [&::-webkit-results-button]:appearance-none [&::-webkit-results-decoration]:appearance-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none',
@@ -112,7 +112,7 @@ export const SearchInput: FC<SearchInputProps> = ({
             {shouldShowSpinnerInInput && (
                 <SpinnerIcon
                     aria-label={t('Loading search results', { ns: 'accessibility' })}
-                    className="absolute top-1/2 right-3 size-5 -translate-y-1/2 text-icon-less"
+                    className="text-icon-less absolute top-1/2 right-3 size-5 -translate-y-1/2"
                 />
             )}
         </div>

@@ -6,7 +6,7 @@ type StoreListErrorProps = {
 
 export const StoreListError: FC<StoreListErrorProps> = ({ message }) => (
     <div
-        className="mt-2.5 rounded-md border border-toast-border-error bg-toast-bg-error px-4 py-3 text-sm text-toast-text-error"
+        className="border-toast-border-error bg-toast-bg-error text-toast-text-error mt-2.5 rounded-md border px-4 py-3 text-sm"
         data-tid={TIDs.store_list_error}
         role="alert"
     >

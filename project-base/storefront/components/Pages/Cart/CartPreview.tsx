@@ -60,7 +60,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
     return (
         <div
             className={twJoin(
-                'relative flex w-full vl:max-w-123.75 flex-col gap-4 rounded-xl bg-background-more px-4 py-6 font-secondary font-semibold sm:p-8',
+                'vl:max-w-123.75 bg-background-more font-secondary relative flex w-full flex-col gap-4 rounded-xl px-4 py-6 font-semibold sm:p-8',
                 !isFirstStep && 'text-sm',
             )}
         >
@@ -123,7 +123,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
                         <div className="flex items-center justify-between">
                             <span>{t('Amount of discount on products on sale')}</span>
 
-                            <span className="whitespace-nowrap text-price-discounted">
+                            <span className="text-price-discounted whitespace-nowrap">
                                 {`-${formatPrice(cart.totalProductPriceAdjustmentsDiscount.priceWithVat)}`}
                             </span>
                         </div>
@@ -142,7 +142,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
 
                             {isFirstStep && (
                                 <button
-                                    className="cursor-pointer text-link-default text-xs underline hover:text-link-hovered hover:no-underline"
+                                    className="text-link-default hover:text-link-hovered cursor-pointer text-xs underline hover:no-underline"
                                     data-tid={TIDs.blocks_promocode_remove_button}
                                     tabIndex={0}
                                     aria-label={t('Remove promo code {{ promoCode }}', {
@@ -156,7 +156,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
                             )}
 
                             {hasPromoCodeDiscount && (
-                                <span className="ml-auto text-price-discounted">
+                                <span className="text-price-discounted ml-auto">
                                     {`-${formatPrice(promoCodes[0].discountPrice.priceWithVat)}`}
                                 </span>
                             )}
@@ -164,10 +164,10 @@ export const CartPreview: FC<CartPreviewProps> = ({
                     )}
 
                     {hasTotalDiscounts && (
-                        <div className="flex items-center justify-between border-border-less border-t pt-4">
+                        <div className="border-border-less flex items-center justify-between border-t pt-4">
                             <span className="text-price-discounted">{t('Save in total')}</span>
 
-                            <span className="whitespace-nowrap text-price-discounted">
+                            <span className="text-price-discounted whitespace-nowrap">
                                 {formatPrice(cart.totalDiscountPrice.priceWithVat)}
                             </span>
                         </div>
@@ -189,14 +189,14 @@ export const CartPreview: FC<CartPreviewProps> = ({
                     <div className="flex flex-col gap-2">
                         <span
                             className={twJoin(
-                                'whitespace-nowrap text-price-default',
+                                'text-price-default whitespace-nowrap',
                                 isFirstStep ? 'text-lg sm:text-2xl' : 'text-lg',
                             )}
                         >
                             {totalPrice}
                         </span>
 
-                        <span className="whitespace-nowrap text-right text-price-before text-sm">
+                        <span className="text-price-before text-right text-sm whitespace-nowrap">
                             {totalPriceWithoutVat} {t('without VAT')}
                         </span>
                     </div>
@@ -204,7 +204,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
             )}
 
             {cart.giftVouchers.length > 0 && (
-                <div className="flex flex-col gap-4 border-border-less border-t-1 pt-4">
+                <div className="border-border-less flex flex-col gap-4 border-t-1 pt-4">
                     {cart.giftVouchers.map((giftVoucher) => (
                         <div
                             key={giftVoucher.code}
@@ -219,7 +219,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
 
                             {isFirstStep && (
                                 <button
-                                    className="col-start-1 row-start-2 cursor-pointer justify-self-start text-link-default text-xs underline hover:text-link-hovered hover:no-underline"
+                                    className="text-link-default hover:text-link-hovered col-start-1 row-start-2 cursor-pointer justify-self-start text-xs underline hover:no-underline"
                                     data-tid={TIDs.blocks_promocode_giftvoucher_remove_button}
                                     tabIndex={0}
                                     aria-label={t('Remove gift voucher {{ giftVoucherCode }}', {
@@ -233,7 +233,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
                             )}
 
                             {isPriceVisible(giftVoucher.valueWithVat) && (
-                                <span className="col-start-2 row-start-2 justify-self-end whitespace-nowrap text-price-discounted sm:ml-auto">
+                                <span className="text-price-discounted col-start-2 row-start-2 justify-self-end whitespace-nowrap sm:ml-auto">
                                     {`-${formatPrice(giftVoucher.valueWithVat)}`}
                                 </span>
                             )}
@@ -242,7 +242,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
 
                     {isPriceVisible(remainingAmountToPay) && (
                         <div
-                            className="flex items-baseline justify-between gap-2 border-border-less border-t-[3px] pt-4"
+                            className="border-border-less flex items-baseline justify-between gap-2 border-t-[3px] pt-4"
                             data-tid={TIDs.cart_preview_remaining_amount_to_pay}
                         >
                             <span className={twJoin(isFirstStep ? 'text-lg sm:text-2xl' : 'text-lg')}>
@@ -251,7 +251,7 @@ export const CartPreview: FC<CartPreviewProps> = ({
 
                             <span
                                 className={twJoin(
-                                    'whitespace-nowrap text-price-default',
+                                    'text-price-default whitespace-nowrap',
                                     isFirstStep ? 'text-lg sm:text-2xl' : 'text-lg',
                                 )}
                             >

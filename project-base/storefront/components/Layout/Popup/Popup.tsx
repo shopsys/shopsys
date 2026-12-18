@@ -133,7 +133,7 @@ export const Popup: React.FC<PopupProps> = ({
     useFocusTrap(popupRef);
 
     return (
-        <div className="fixed inset-0 z-aboveOverlay" key={key}>
+        <div className="z-aboveOverlay fixed inset-0" key={key}>
             <RemoveScroll>
                 <Overlay className="z-modalOverlay" isActive onClick={handleClosePopup} />
 
@@ -152,7 +152,7 @@ export const Popup: React.FC<PopupProps> = ({
                             tabIndex={-1}
                             transition={{ duration: 0.2 }}
                             className={twMergeCustom(
-                                'fixed z-maximum mx-5 flex max-h-[80vh] cursor-auto flex-col rounded-md bg-background-default p-5 shadow-2xl focus-visible:outline-hidden',
+                                'z-maximum bg-background-default fixed mx-5 flex max-h-[80vh] cursor-auto flex-col rounded-md p-5 shadow-2xl focus-visible:outline-hidden',
                                 popupWidthClassNameBySize[size],
                                 isDrawer && 'mx-0 h-dvh max-h-none rounded-none',
                                 isDrawer && DRAWER_WIDTH_CLASS_NAME,

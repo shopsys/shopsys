@@ -16,8 +16,7 @@ type ProductFlagsProps = {
 };
 
 type ProductFlagItem =
-    | { type: 'flag'; flag: TypeSimpleFlagFragment }
-    | { type: 'discount'; percentageDiscount: number };
+    { type: 'flag'; flag: TypeSimpleFlagFragment } | { type: 'discount'; percentageDiscount: number };
 
 export const ProductFlags: FC<ProductFlagsProps> = ({
     className,
@@ -74,7 +73,7 @@ export const ProductFlags: FC<ProductFlagsProps> = ({
                 if (item.type === 'discount') {
                     return (
                         <Flag key="discount" className="max-w-full" type="discount">
-                            <span className="wrap-break-word min-w-0">
+                            <span className="min-w-0 wrap-break-word">
                                 -{item.percentageDiscount}% {t('disount')}
                             </span>
                         </Flag>
@@ -86,9 +85,9 @@ export const ProductFlags: FC<ProductFlagsProps> = ({
                 return (
                     <Flag key={uuid} className="max-w-full" rgbBgColor={rgbColor}>
                         {variant === 'gridHeader' || variant === 'comparison' ? (
-                            <span className="wrap-break-word line-clamp-2">{name}</span>
+                            <span className="line-clamp-2 wrap-break-word">{name}</span>
                         ) : (
-                            <span className="wrap-break-word min-w-0">{name}</span>
+                            <span className="min-w-0 wrap-break-word">{name}</span>
                         )}
                     </Flag>
                 );

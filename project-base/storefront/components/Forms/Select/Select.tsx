@@ -123,10 +123,10 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
             <div className={twMergeCustom('relative w-full', className)} ref={wrapperRef}>
                 <div
                     className={twMergeCustom(
-                        'group flex h-14 rounded-md border-2 border-input-border-default bg-input-bg-default pr-1 text-input-text-default hover:border-input-border-hovered',
-                        isOpen && 'rounded-b-none border-input-border-active',
+                        'group border-input-border-default bg-input-bg-default text-input-text-default hover:border-input-border-hovered flex h-14 rounded-md border-2 pr-1',
+                        isOpen && 'border-input-border-active rounded-b-none',
                         (isDisabled || isLoading) &&
-                            'pointer-events-none cursor-no-drop border-input-border-disabled bg-input-bg-disabled text-input-text-disabled',
+                            'border-input-border-disabled bg-input-bg-disabled text-input-text-disabled pointer-events-none cursor-no-drop',
                         selectClassName,
                     )}
                 >
@@ -158,7 +158,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                 role="combobox"
                                 value={comboBoxConfig.searchValue}
                                 className={twMergeCustom(
-                                    'h-full w-full min-w-0 bg-transparent px-3 font-secondary font-semibold text-md! outline-hidden',
+                                    'font-secondary text-md! h-full w-full min-w-0 bg-transparent px-3 font-semibold outline-hidden',
                                     label && 'pt-5',
                                     'placeholder:text-input-placeholder-default placeholder:hover:text-input-placeholder-hovered placeholder:focus:text-input-placeholder-active placeholder:disabled:text-input-placeholder-disabled',
                                     comboBoxConfig.searchInputClassName,
@@ -170,20 +170,20 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                             {label && (
                                 <span
                                     className={twJoin(
-                                        'pointer-events-none absolute font-secondary text-input-placeholder-default transition-all group-hover:text-input-placeholder-hovered',
+                                        'font-secondary text-input-placeholder-default group-hover:text-input-placeholder-hovered pointer-events-none absolute transition-all',
                                         isOpen || comboBoxConfig.searchValue || activeOption || placeholder
                                             ? 'top-2.25 left-3 text-sm'
-                                            : 'top-1/2 left-3 -translate-y-1/2 font-semibold text-md',
+                                            : 'text-md top-1/2 left-3 -translate-y-1/2 font-semibold',
                                     )}
                                 >
                                     {label}
 
-                                    {isRequired && <span className="ml-1 text-text-error">*</span>}
+                                    {isRequired && <span className="text-text-error ml-1">*</span>}
                                 </span>
                             )}
 
                             {activeOption?.count !== undefined && (
-                                <span className="flex items-center whitespace-nowrap font-normal">
+                                <span className="flex items-center font-normal whitespace-nowrap">
                                     ({activeOption.count})
                                 </span>
                             )}
@@ -217,21 +217,21 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                 <>
                                     <span
                                         className={twJoin(
-                                            'absolute font-secondary text-input-placeholder-default transition-all group-hover:text-input-placeholder-hovered',
+                                            'font-secondary text-input-placeholder-default group-hover:text-input-placeholder-hovered absolute transition-all',
                                             isOpen || activeOption
                                                 ? 'top-2.25 text-sm'
-                                                : 'top-1/2 -translate-y-1/2 font-semibold text-md',
+                                                : 'text-md top-1/2 -translate-y-1/2 font-semibold',
                                         )}
                                     >
                                         {label}
 
-                                        {isRequired && <span className="ml-1 text-text-error">*</span>}
+                                        {isRequired && <span className="text-text-error ml-1">*</span>}
                                     </span>
 
                                     {activeOption?.label && (
                                         <span
                                             className={twJoin(
-                                                'block truncate font-secondary font-semibold',
+                                                'font-secondary block truncate font-semibold',
                                                 isDisabled ? 'text-input-text-disabled' : 'text-input-text-default',
                                             )}
                                         >

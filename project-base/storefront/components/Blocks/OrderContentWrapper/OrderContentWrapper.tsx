@@ -18,7 +18,7 @@ export const OrderContentWrapper: FC<OrderContentWrapperProps> = ({
         <>
             <CartSteps activeStep={activeStep} domainUrl={url} />
 
-            <section className="grid vl:grid-cols-3 vl:gap-10">
+            <section className="vl:grid-cols-3 vl:gap-10 grid">
                 <div className="vl:col-span-2">{children}</div>
 
                 <OrderSummary activeStep={activeStep} isTransportOrPaymentLoading={isTransportOrPaymentLoading} />

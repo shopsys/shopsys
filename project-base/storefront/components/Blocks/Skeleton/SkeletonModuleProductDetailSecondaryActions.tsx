@@ -12,7 +12,7 @@ export const SkeletonModuleProductDetailSecondaryActions: FC = () => (
         </div>
         <div className="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:gap-2">
             <Skeleton className="size-6 shrink-0 rounded-full" />
-            <Skeleton className="h-5 w-16 xs:w-24 max-w-full" />
+            <Skeleton className="xs:w-24 h-5 w-16 max-w-full" />
         </div>
     </div>
 );

@@ -88,8 +88,8 @@ export const ConfirmationPageContent: FC<ConfirmationPageContentProps> = ({
             )}
 
             {isContentExpiredError && (
-                <div className="mt-4 flex items-center gap-2 rounded-xl border-1 border-toast-border-warning bg-toast-bg-warning p-5">
-                    <InfoIcon className="size-5 text-icon-warning" />
+                <div className="border-toast-border-warning bg-toast-bg-warning mt-4 flex items-center gap-2 rounded-xl border-1 p-5">
+                    <InfoIcon className="text-icon-warning size-5" />
 
                     <p className="text-sm">
                         {isLoggedIn && orderDetailUrl ? (
@@ -113,8 +113,8 @@ export const ConfirmationPageContent: FC<ConfirmationPageContentProps> = ({
             )}
 
             {applicationError && !isContentExpiredError && (
-                <div className="mt-4 flex items-center gap-2 rounded-xl border-1 border-toast-border-error bg-toast-bg-error p-5">
-                    <WarningIcon className="size-5 text-icon-error" />
+                <div className="border-toast-border-error bg-toast-bg-error mt-4 flex items-center gap-2 rounded-xl border-1 p-5">
+                    <WarningIcon className="text-icon-error size-5" />
 
                     <p className="text-sm">{applicationError.message}</p>
                 </div>

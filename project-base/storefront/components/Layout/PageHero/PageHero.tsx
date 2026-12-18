@@ -67,7 +67,7 @@ export const PageHero: FC<PageHeroProps> = ({
 
             {description && (
                 <p
-                    className="mx-auto max-w-130 text-balance text-center"
+                    className="mx-auto max-w-130 text-center text-balance"
                     data-tid={descriptionTid}
                     role={descriptionRole}
                 >

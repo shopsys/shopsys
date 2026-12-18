@@ -61,7 +61,7 @@ export const ProductDetailGalleryThumbnails: FC<ProductDetailGalleryThumbnailsPr
                             })}
                             data-focus-style="ring"
                             className={twJoin(
-                                'relative flex size-12 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 border-transparent bg-background-more outline-hidden transition-colors hover:border-border-default focus-visible:outline-2 focus-visible:outline-border-default focus-visible:-outline-offset-2 sm:size-16',
+                                'bg-background-more hover:border-border-default focus-visible:outline-border-default relative flex size-12 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 border-transparent outline-hidden transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:size-16',
                                 isSelected && 'border-border-accent',
                             )}
                             ref={(element) => {
@@ -94,7 +94,7 @@ export const ProductDetailGalleryThumbnails: FC<ProductDetailGalleryThumbnailsPr
                                         width={64}
                                     />
                                     <span className="absolute inset-0 flex items-center justify-center">
-                                        <PlayIcon className="size-4 rounded-full bg-background-accent text-text-inverted sm:size-8" />
+                                        <PlayIcon className="bg-background-accent text-text-inverted size-4 rounded-full sm:size-8" />
                                     </span>
                                 </>
                             )}
@@ -111,7 +111,7 @@ export const ProductDetailGalleryThumbnails: FC<ProductDetailGalleryThumbnailsPr
                             count: hiddenGalleryItemsCount,
                         })}
                         data-focus-style="ring"
-                        className="flex size-12 cursor-pointer items-center justify-center rounded-lg bg-background-more px-1 font-semibold text-link-default outline-hidden transition-colors hover:text-link-hovered focus-visible:outline-2 focus-visible:outline-border-default focus-visible:-outline-offset-2 sm:size-16"
+                        className="bg-background-more text-link-default hover:text-link-hovered focus-visible:outline-border-default flex size-12 cursor-pointer items-center justify-center rounded-lg px-1 font-semibold outline-hidden transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:size-16"
                         title={t('More')}
                         type="button"
                         onClick={() => onOpenGallery(VISIBLE_THUMBNAIL_COUNT)}

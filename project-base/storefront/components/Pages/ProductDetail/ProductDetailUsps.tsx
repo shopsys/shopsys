@@ -9,7 +9,7 @@ export const ProductDetailUsps: FC<ProductDetailUspsProps> = ({ usps }) => {
         <ul className="flex flex-col gap-3">
             {usps.map((usp) => (
                 <li key={usp} className="flex items-center gap-3 text-sm">
-                    <CheckmarkBadgeIcon className="w-5 text-text-success" />
+                    <CheckmarkBadgeIcon className="text-text-success w-5" />
                     <span>{usp}</span>
                 </li>
             ))}

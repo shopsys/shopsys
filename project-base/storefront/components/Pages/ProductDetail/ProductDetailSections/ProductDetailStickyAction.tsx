@@ -17,24 +17,24 @@ export const ProductDetailStickyAction = ({ isVisible, placement, product }: Pro
     return (
         <div
             className={twMergeCustom(
-                'flex min-w-0 items-center gap-1.5 vl:gap-3 xs:gap-2',
+                'vl:gap-3 xs:gap-2 flex min-w-0 items-center gap-1.5',
                 placement === 'inline' && 'w-auto shrink-0',
                 placement === 'floating' &&
-                    'fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 z-floatingAction mx-auto max-w-120 rounded-xl border border-border-less bg-background-default p-2 shadow-[0_8px_24px_rgba(0,0,0,0.24)]',
+                    'z-floatingAction border-border-less bg-background-default fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 mx-auto max-w-120 rounded-xl border p-2 shadow-[0_8px_24px_rgba(0,0,0,0.24)]',
                 !isVisible && 'hidden',
             )}
             data-tid={TIDs.product_detail_sticky_action}
         >
             <Image
                 alt={generateProductImageAlt(product.fullName, product.mainCategory?.name, product.images[0]?.name)}
-                className="size-9 xs:size-10 shrink-0 object-contain"
+                className="xs:size-10 size-9 shrink-0 object-contain"
                 height={40}
                 src={product.images[0]?.url}
                 width={40}
             />
 
-            <div className="min-w-0 vl:max-w-44 flex-1 vl:flex-none">
-                <p className="truncate font-secondary font-semibold text-sm">{product.fullName}</p>
+            <div className="vl:max-w-44 vl:flex-none min-w-0 flex-1">
+                <p className="font-secondary truncate text-sm font-semibold">{product.fullName}</p>
 
                 <div className="vl:block hidden">
                     <ProductAvailability
@@ -46,7 +46,7 @@ export const ProductDetailStickyAction = ({ isVisible, placement, product }: Pro
                     />
                 </div>
 
-                <div className="flex vl:hidden min-w-0 items-center gap-1.5">
+                <div className="vl:hidden flex min-w-0 items-center gap-1.5">
                     <ProductPrice
                         className="shrink-0 [&>*:not(:last-child)]:hidden"
                         productPrice={product.price}

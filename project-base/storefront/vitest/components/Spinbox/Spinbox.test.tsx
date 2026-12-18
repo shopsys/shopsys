@@ -288,7 +288,7 @@ describe('Spinbox Component', () => {
             expect(onChangeCallback).toHaveBeenCalledWith(25);
         });
 
-        test('handles legitimate value change from multi-digit to different multi-digit number', async () => {
+        test('handles legitimate value change from a three-digit to a two-digit number', async () => {
             const user = userEvent.setup();
             const onChangeCallback = vi.fn();
             const { container } = render(<Spinbox {...defaultProps} onChangeValueCallback={onChangeCallback} />);
@@ -312,7 +312,7 @@ describe('Spinbox Component', () => {
             expect(onChangeCallback).toHaveBeenCalledWith(10);
         });
 
-        test('handles legitimate value change from multi-digit to different multi-digit number', async () => {
+        test('handles legitimate value change from a four-digit to a three-digit number', async () => {
             const user = userEvent.setup();
             const onChangeCallback = vi.fn();
             const { container } = render(<Spinbox {...defaultProps} onChangeValueCallback={onChangeCallback} />);

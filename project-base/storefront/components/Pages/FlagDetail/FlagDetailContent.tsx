@@ -40,7 +40,7 @@ export const FlagDetailContent: FC<FlagDetailContentProps> = ({ flag }) => {
                 />
 
                 <div
-                    className="flex flex-1 scroll-mt-fixed-header flex-col gap-5 focus-visible:outline-hidden"
+                    className="scroll-mt-fixed-header flex flex-1 flex-col gap-5 focus-visible:outline-hidden"
                     data-tid={TIDs.product_list}
                     id="product-list"
                     ref={paginationScrollTargetRef}

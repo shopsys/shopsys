@@ -44,7 +44,7 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
         mapPriceForCalculations(totalDiscountPrice.priceWithVat) > 0;
 
     return (
-        <div className="flex flex-col gap-4 rounded-xl bg-background-more p-8 font-secondary font-semibold text-sm">
+        <div className="bg-background-more font-secondary flex flex-col gap-4 rounded-xl p-8 text-sm font-semibold">
             <div className="flex items-center justify-between gap-4">
                 {t('Transport')}
                 {transport.name ? (
@@ -84,7 +84,7 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
             {hasTotalDiscounts && (
                 <div className="flex flex-col gap-4">
                     {totalItemsPriceBeforeDiscount && isPriceVisible(totalItemsPriceBeforeDiscount.priceWithVat) && (
-                        <div className="flex items-center justify-between gap-4 border-border-less border-t pt-4">
+                        <div className="border-border-less flex items-center justify-between gap-4 border-t pt-4">
                             <span>{t('Price before discount')}</span>
 
                             <span className="whitespace-nowrap">
@@ -93,10 +93,10 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
                         </div>
                     )}
 
-                    <div className="flex items-center justify-between gap-4 border-border-less">
+                    <div className="border-border-less flex items-center justify-between gap-4">
                         <span className="text-price-discounted">{t('Save in total')}</span>
 
-                        <span className="whitespace-nowrap text-price-discounted">
+                        <span className="text-price-discounted whitespace-nowrap">
                             {formatPrice(totalDiscountPrice.priceWithVat)}
                         </span>
                     </div>
@@ -104,13 +104,13 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
             )}
 
             {isPriceVisible(totalPrice.priceWithVat) && isPriceVisible(totalPrice.priceWithoutVat) && (
-                <div className="flex items-center justify-between gap-4 border-border-less border-t-3 pt-4">
+                <div className="border-border-less flex items-center justify-between gap-4 border-t-3 pt-4">
                     <span>{t('Total')}</span>
                     <div className="flex flex-col gap-2">
-                        <span className="font-bold text-lg text-price-default">
+                        <span className="text-price-default text-lg font-bold">
                             {formatPrice(totalPrice.priceWithVat)}
                         </span>
-                        <span className="whitespace-nowrap font-semibold text-sm text-text-less tracking-wide">
+                        <span className="text-text-less text-sm font-semibold tracking-wide whitespace-nowrap">
                             {formatPrice(totalPrice.priceWithoutVat)} {t('without VAT')}
                         </span>
                     </div>
@@ -131,7 +131,7 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
                             </Flag>
 
                             {isPriceVisible(giftVoucher.valueWithVat) && (
-                                <span className="col-start-2 row-start-2 justify-self-end whitespace-nowrap text-price-discounted sm:ml-auto">
+                                <span className="text-price-discounted col-start-2 row-start-2 justify-self-end whitespace-nowrap sm:ml-auto">
                                     {`-${formatPrice(giftVoucher.valueWithVat)}`}
                                 </span>
                             )}
@@ -139,10 +139,10 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
                     ))}
 
                     {remainingAmountToPay !== undefined && isPriceVisible(remainingAmountToPay) && (
-                        <div className="flex items-baseline justify-between gap-4 border-border-less border-t-[3px] pt-4">
+                        <div className="border-border-less flex items-baseline justify-between gap-4 border-t-[3px] pt-4">
                             <span className="text-lg">{t('Remaining to pay')}</span>
 
-                            <span className="whitespace-nowrap font-bold text-lg text-price-default">
+                            <span className="text-price-default text-lg font-bold whitespace-nowrap">
                                 {formatPrice(remainingAmountToPay, { explicitZero: true })}
                             </span>
                         </div>

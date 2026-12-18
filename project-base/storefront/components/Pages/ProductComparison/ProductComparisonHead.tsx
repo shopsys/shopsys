@@ -64,7 +64,7 @@ export const ProductComparisonHead: FC<ProductComparisonHeadProps> = ({
                         id="js-table-compare-head"
                         style={{ '--comparison-products': comparedProducts.length } as CSSProperties}
                     >
-                        <div className="row-span-8 hidden w-48 bg-table-bg-default md:sticky md:left-0 md:z-above md:block" />
+                        <div className="bg-table-bg-default md:z-above row-span-8 hidden w-48 md:sticky md:left-0 md:block" />
                         {comparedProducts.map((product, index) => (
                             <ProductComparisonHeadItem
                                 key={product.uuid}

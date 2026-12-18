@@ -56,7 +56,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
     const additionalServicesToggle = hasAdditionalServices ? (
         <button
             aria-expanded={areAdditionalServicesShown}
-            className="w-fit cursor-pointer text-left font-secondary text-link-default text-xs outline-hidden hover:text-link-hovered hover:underline"
+            className="font-secondary text-link-default hover:text-link-hovered w-fit cursor-pointer text-left text-xs outline-hidden hover:underline"
             type="button"
             onClick={() => setAreAdditionalServicesShown((isShown) => !isShown)}
         >
@@ -72,7 +72,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
             className={
                 isNested
                     ? undefined
-                    : 'rounded-none border-border-less border-b bg-transparent px-0 py-4 first:pt-0 last:border-b-0'
+                    : 'border-border-less rounded-none border-b bg-transparent px-0 py-4 first:pt-0 last:border-b-0'
             }
             fullName={gift.product.fullName}
             categoryName={gift.product.mainCategory?.name}
@@ -99,13 +99,13 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
         <li
             key={uuid}
             data-tid={TIDs.header_cart_list_item_ + product.catalogNumber}
-            className="relative flex h-auto w-full flex-col items-center gap-x-6 gap-y-2 border-border-less border-b py-4 first:pt-0 last:border-b-0"
+            className="border-border-less relative flex h-auto w-full flex-col items-center gap-x-6 gap-y-2 border-b py-4 first:pt-0 last:border-b-0"
         >
             <div className="relative flex min-h-20 w-full flex-row items-center gap-x-6">
                 {hasProductDetailLink ? (
                     <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
                         <ExtendedNextLink
-                            className="group/product-link flex w-full min-w-0 cursor-pointer items-center gap-x-6 text-text-default no-underline outline-hidden hover:text-text-default hover:no-underline"
+                            className="group/product-link text-text-default hover:text-text-default flex w-full min-w-0 cursor-pointer items-center gap-x-6 no-underline outline-hidden hover:no-underline"
                             href={productSlug}
                             type="product"
                             aria-label={t('Go to product page of {{ productName }}', {
@@ -130,7 +130,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                                 />
                             </div>
 
-                            <span className="min-w-0 flex-1 font-secondary font-semibold text-sm group-hover/product-link:underline group-focus-visible/product-link:underline">
+                            <span className="font-secondary min-w-0 flex-1 text-sm font-semibold group-hover/product-link:underline group-focus-visible/product-link:underline">
                                 {product.fullName}
                             </span>
                         </ExtendedNextLink>
@@ -154,7 +154,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                         </div>
 
                         <div className="flex flex-1 flex-col items-start gap-1">
-                            <span className="font-secondary font-semibold text-sm text-text-default">
+                            <span className="font-secondary text-text-default text-sm font-semibold">
                                 {product.fullName}
                             </span>
 
@@ -169,7 +169,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                             ns: 'accessibility',
                             productName: product.fullName,
                         })}
-                        className="cursor-pointer text-icon-less hover:text-icon-default"
+                        className="text-icon-less hover:text-icon-default cursor-pointer"
                         disabled={isRemovingFromCart}
                         title={t('Remove from cart')}
                         onRemoveFromCart={onRemoveFromCart}
@@ -179,7 +179,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
 
             {hasAdditionalServices && areAdditionalServicesShown && (
                 <div className="flex w-full flex-col gap-2">
-                    <div className="flex items-center justify-between gap-2 text-sm text-text-less">
+                    <div className="text-text-less flex items-center justify-between gap-2 text-sm">
                         <span>{t('Product')}</span>
                         {isPriceVisible(product.price.priceWithVat) && (
                             <span className="whitespace-nowrap">
@@ -212,17 +212,17 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                         />
                     </div>
                 ) : (
-                    <div className="font-secondary font-semibold text-sm">{`${quantity} ${product.unit.name}`}</div>
+                    <div className="font-secondary text-sm font-semibold">{`${quantity} ${product.unit.name}`}</div>
                 )}
 
                 {isProduct && isPriceVisible(product.price.priceWithVat) && (
-                    <div className="wrap-break-word w-28 text-right font-bold font-secondary text-price-default">
+                    <div className="font-secondary text-price-default w-28 text-right font-bold wrap-break-word">
                         {formatPrice(productLinePrice)}
                     </div>
                 )}
             </div>
             {gifts.length > 0 && (
-                <ul className="mt-3 flex w-full flex-col gap-4 border-border-less border-t pt-3">
+                <ul className="border-border-less mt-3 flex w-full flex-col gap-4 border-t pt-3">
                     {gifts.map(
                         (gift) =>
                             gift.state === 'added' &&

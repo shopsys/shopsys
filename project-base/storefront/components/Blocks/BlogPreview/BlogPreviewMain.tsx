@@ -25,7 +25,7 @@ export const BlogPreviewMain: FC<MainProps> = ({ articles, isPlaceholder = false
                         ns: 'accessibility',
                         articleName: article.name,
                     })}
-                    className="group flex max-w-80 select-text snap-start flex-col gap-5 xl:min-w-0 xl:flex-1"
+                    className="group flex max-w-80 snap-start flex-col gap-5 select-text xl:min-w-0 xl:flex-1"
                     draggable={false}
                     href={article.link}
                     key={article.uuid}
@@ -52,7 +52,7 @@ export const BlogPreviewMain: FC<MainProps> = ({ articles, isPlaceholder = false
                             ) : (
                                 <>
                                     <ArticleDate
-                                        className="mr-3.5 text-secondary-300!"
+                                        className="text-secondary-300! mr-3.5"
                                         date={article.publishDate}
                                         tid={TIDs.blog_article_publication_date}
                                     />
@@ -73,12 +73,12 @@ export const BlogPreviewMain: FC<MainProps> = ({ articles, isPlaceholder = false
                         </div>
 
                         <h3 className="h4 text-text-inverted group-hover:underline">
-                            <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible:bg-orange-500 group-focus-visible:text-text-default!">
+                            <span className="group-focus-visible:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible:bg-orange-500">
                                 {article.name}
                             </span>
                         </h3>
 
-                        <p className="font-normal text-text-inverted">{article.perex}</p>
+                        <p className="text-text-inverted font-normal">{article.perex}</p>
                     </div>
                 </ArticleLink>
             ))}

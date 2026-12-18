@@ -75,11 +75,11 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
             whileDrag={{
                 boxShadow: '0 4px 16px rgba(0, 0, 0, 0.12)',
             }}
-            className="group/comparison-product relative isolate row-span-8 grid min-w-0 grid-rows-subgrid gap-y-2 border-border-less border-l bg-background-default px-3 pt-4 pb-5 text-left font-normal max-md:nth-2:border-l-0 md:px-5"
+            className="group/comparison-product border-border-less bg-background-default relative isolate row-span-8 grid min-w-0 grid-rows-subgrid gap-y-2 border-l px-3 pt-4 pb-5 text-left font-normal max-md:nth-2:border-l-0 md:px-5"
             data-tid={TIDs.comparison_product_ + product.catalogNumber}
             data-comparison-product={columnIndex}
         >
-            <div className="relative z-above col-start-1 row-start-1 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
+            <div className="z-above relative col-start-1 row-start-1 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
                 <div className="relative min-h-11 min-w-0">
                     <ProductFlags
                         flags={product.flags}
@@ -91,7 +91,7 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
                     {canReorder && (
                         <IconButton
                             Icon={DragHandleIcon}
-                            className="cursor-grab touch-none opacity-100 pointer-fine:opacity-0 focus-visible:opacity-100 active:cursor-grabbing active:opacity-100 group-hover/comparison-product:opacity-100"
+                            className="cursor-grab touch-none opacity-100 group-hover/comparison-product:opacity-100 focus-visible:opacity-100 active:cursor-grabbing active:opacity-100 pointer-fine:opacity-0"
                             shape="rounded"
                             size="small"
                             tid={TIDs.comparison_reorder_button}
@@ -141,7 +141,7 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
             <ExtendedNextLink
                 preventRedirectOnTextSelection
                 data-focus-color="preserve"
-                className="group/product-link col-start-1 row-start-2 row-end-7 -mx-3 grid grid-rows-subgrid px-3 text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden md:-mx-5 md:px-5"
+                className="group/product-link text-text-default hover:text-text-default col-start-1 row-start-2 row-end-7 -mx-3 grid grid-rows-subgrid px-3 no-underline hover:no-underline focus-visible:outline-hidden md:-mx-5 md:px-5"
                 draggable={false}
                 href={product.slug}
                 type={product.isMainVariant ? 'productMainVariant' : 'product'}
@@ -168,10 +168,10 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
                     />
                 </div>
                 <span
-                    className="row-start-3 mb-3 line-clamp-3 font-secondary font-semibold text-sm leading-6 group-hover/product-link:underline md:line-clamp-2"
+                    className="font-secondary row-start-3 mb-3 line-clamp-3 text-sm leading-6 font-semibold group-hover/product-link:underline md:line-clamp-2"
                     id={stickyTriggerId}
                 >
-                    <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500 group-focus-visible/product-link:text-text-default!">
+                    <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                         {product.fullName}
                     </span>
                 </span>
@@ -192,7 +192,7 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
                 )}
             </ExtendedNextLink>
             <ProductListReviewsSummaryLink
-                className="relative z-above col-start-1 row-start-3 min-w-0"
+                className="z-above relative col-start-1 row-start-3 min-w-0"
                 isReviewCountWrappedOnMobile
                 product={product}
             />
@@ -206,7 +206,7 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
                 />
             </div>
             <SelectableCode
-                className="col-start-1 row-start-8 truncate text-text-less text-xs"
+                className="text-text-less col-start-1 row-start-8 truncate text-xs"
                 label={t('Code')}
                 value={product.catalogNumber}
             />

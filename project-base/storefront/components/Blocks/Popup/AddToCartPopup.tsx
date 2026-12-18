@@ -73,19 +73,19 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
             size="large"
             hideCloseButton={!onChooseAnotherVariant}
             ariaDescription={ariaDescription}
-            className="max-h-[calc(100dvh-2rem)] vl:max-h-[85vh] overflow-hidden"
+            className="vl:max-h-[85vh] max-h-[calc(100dvh-2rem)] overflow-hidden"
             contentClassName="-mx-5 -mb-5 min-h-0 overflow-y-auto px-5 vl:m-0 vl:px-0 vl:pb-2"
             title={t('Great choice! We have added your item to the cart')}
         >
             <VerticalStack gap={'xs'}>
                 <section
                     aria-labelledby={`added-product-${product.uuid}-name`}
-                    className="relative rounded-xl bg-background-more p-4 vl:p-5"
+                    className="bg-background-more vl:p-5 relative rounded-xl p-4"
                 >
                     <div className="flex flex-row flex-wrap items-center gap-4 lg:flex-nowrap">
-                        <div className="grid min-w-0 vl:flex-1 basis-full vl:basis-auto grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto] gap-x-2.5 gap-y-2">
+                        <div className="vl:flex-1 vl:basis-auto grid min-w-0 basis-full grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto] gap-x-2.5 gap-y-2">
                             <ExtendedNextLink
-                                className="group/product-link col-span-2 col-start-1 row-span-2 row-start-1 grid grid-cols-subgrid grid-rows-subgrid text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden"
+                                className="group/product-link text-text-default hover:text-text-default col-span-2 col-start-1 row-span-2 row-start-1 grid grid-cols-subgrid grid-rows-subgrid no-underline hover:no-underline focus-visible:outline-hidden"
                                 data-focus-color="preserve"
                                 href={productUrl}
                                 type={product.__typename === 'RegularProduct' ? 'product' : 'productMainVariant'}
@@ -95,7 +95,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                                 })}
                             >
                                 <div
-                                    className="col-start-1 row-span-2 row-start-1 flex size-20 vl:self-center"
+                                    className="vl:self-center col-start-1 row-span-2 row-start-1 flex size-20"
                                     data-tid={TIDs.add_to_cart_popup_image}
                                 >
                                     <Image
@@ -112,36 +112,36 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                                 </div>
 
                                 <h3
-                                    className="col-start-2 row-start-1 self-end font-secondary font-semibold text-sm tracking-wide group-hover/product-link:underline lg:text-sm"
+                                    className="font-secondary col-start-2 row-start-1 self-end text-sm font-semibold tracking-wide group-hover/product-link:underline lg:text-sm"
                                     data-tid={TIDs.blocks_product_addtocartpopup_product_name}
                                     id={`added-product-${product.uuid}-name`}
                                 >
-                                    <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500 group-focus-visible/product-link:text-text-default!">
+                                    <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                                         {product.fullName}
                                     </span>
                                 </h3>
                             </ExtendedNextLink>
 
                             <SelectableCode
-                                className="relative z-above col-start-2 row-start-2 w-fit self-start text-sm text-text-less tracking-wide"
+                                className="z-above text-text-less relative col-start-2 row-start-2 w-fit self-start text-sm tracking-wide"
                                 label={t('Code')}
                                 value={product.catalogNumber}
                             />
                         </div>
 
-                        <div className="flex flex-1 items-center justify-between gap-4 vl:gap-6 md:justify-end">
+                        <div className="vl:gap-6 flex flex-1 items-center justify-between gap-4 md:justify-end">
                             <div className="font-secondary">
                                 <span className="font-semibold" data-tid={TIDs.add_to_cart_popup_quantity}>
                                     {quantity}
                                 </span>
-                                <span className="text-sm text-text-less">&nbsp;{product.unit.name}</span>
+                                <span className="text-text-less text-sm">&nbsp;{product.unit.name}</span>
                             </div>
 
                             {isPriceVisible(product.price.priceWithVat) && (
-                                <div className="flex flex-col items-end vl:gap-6 gap-y-1 sm:flex-row sm:items-center sm:gap-4">
-                                    <div className="whitespace-nowrap font-secondary">
+                                <div className="vl:gap-6 flex flex-col items-end gap-y-1 sm:flex-row sm:items-center sm:gap-4">
+                                    <div className="font-secondary whitespace-nowrap">
                                         <span className="font-semibold">{formatPrice(product.price.priceWithVat)}</span>
-                                        <span className="text-sm text-text-less">&nbsp;/&nbsp;{product.unit.name}</span>
+                                        <span className="text-text-less text-sm">&nbsp;/&nbsp;{product.unit.name}</span>
                                     </div>
 
                                     <CartItemPrice
@@ -156,7 +156,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                     </div>
 
                     {addedGifts.length > 0 && (
-                        <ul className="mt-4 flex flex-col gap-4 border-border-less border-t pt-4 vl:pl-22.5">
+                        <ul className="border-border-less vl:pl-22.5 mt-4 flex flex-col gap-4 border-t pt-4">
                             {addedGifts.map(({ cartItem: gift, relatedProductNames }) => (
                                 <OrderItemGiftCard
                                     key={gift.uuid}
@@ -183,7 +183,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                     )}
                     <AdditionalServices
                         additionalServices={product.additionalServices}
-                        className="mt-2 w-full vl:max-w-lg vl:pl-22.5"
+                        className="vl:max-w-lg vl:pl-22.5 mt-2 w-full"
                         isDisabled={isSettingAdditionalServices}
                         quantity={cartItemQuantity}
                         selectedServiceUuids={selectedServiceUuids}
@@ -194,7 +194,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                     />
                 </section>
 
-                <div className="vl:static sticky bottom-0 z-10 order-last vl:order-0 -mx-5 vl:mx-0 flex items-center justify-between gap-4 bg-background-default px-5 vl:px-0 vl:py-0 pt-3 pb-5 shadow-[0_-4px_16px_rgba(0,0,0,0.1)] vl:shadow-none">
+                <div className="vl:static vl:order-0 vl:mx-0 bg-background-default vl:px-0 vl:py-0 vl:shadow-none sticky bottom-0 z-10 order-last -mx-5 flex items-center justify-between gap-4 px-5 pt-3 pb-5 shadow-[0_-4px_16px_rgba(0,0,0,0.1)]">
                     {onChooseAnotherVariant ? (
                         <Button variant="tertiary" onClick={onChooseAnotherVariant}>
                             {t('Choose another variant')}

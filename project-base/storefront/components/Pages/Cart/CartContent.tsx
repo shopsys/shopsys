@@ -29,7 +29,7 @@ export const CartContent: FC<CartContentProps> = ({ cart, cartPreviewRef }) => {
 
                 <CartList items={cart.items} removedProductGifts={cart.removedProductGifts} />
 
-                <Adverts className="mt-5 vl:mt-8" positionName="cartPreview" />
+                <Adverts className="vl:mt-8 mt-5" positionName="cartPreview" />
 
                 <CartSummary cartPreviewRef={cartPreviewRef} />
             </Webline>

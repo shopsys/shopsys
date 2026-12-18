@@ -279,7 +279,7 @@ export const Navigation: FC<NavigationProps> = ({ navigation, id = 'main-navigat
                         <m.div
                             aria-hidden="true"
                             animate={{ opacity: 1 }}
-                            className="pointer-events-none fixed right-0 bottom-0 left-0 z-overlay bg-overlay-default"
+                            className="z-overlay bg-overlay-default pointer-events-none fixed right-0 bottom-0 left-0"
                             exit={{ opacity: 0 }}
                             initial={{ opacity: 0 }}
                             style={{ top: navigationOverlayTop }}
@@ -293,7 +293,7 @@ export const Navigation: FC<NavigationProps> = ({ navigation, id = 'main-navigat
                     <AnimateNavigationMenu
                         id={isMoreMenuOpenedDelayed ? undefined : activeNavigationItemMenuId}
                         className={twJoin(
-                            'absolute right-0 left-0 z-aboveOverlay bg-background-default shadow-md',
+                            'z-aboveOverlay bg-background-default absolute right-0 left-0 shadow-md',
                             isMoreMenuOpenedDelayed && 'grid! grid-cols-4 gap-11 px-10',
                         )}
                         disableAnimation={isAnimationDisabled || !!shouldReduceMotion}
@@ -312,7 +312,7 @@ export const Navigation: FC<NavigationProps> = ({ navigation, id = 'main-navigat
                             isNavigationItemWithCategories(activeNavigationItem) && (
                                 <div
                                     ref={navigationMenuRef}
-                                    className="vl:mx-auto grid w-full vl:max-w-default-max-width gap-8 p-8"
+                                    className="vl:mx-auto vl:max-w-default-max-width grid w-full gap-8 p-8"
                                 >
                                     <NavigationItemColumn
                                         ariaLabel={activeNavigationItem.name}

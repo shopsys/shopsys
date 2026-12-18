@@ -57,7 +57,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
             data-tid={TIDs.blocks_product_list_listeditem_ + product.catalogNumber}
             ref={forwardedRef}
             className={twMergeCustom(
-                'group relative grid select-text gap-2 rounded-xl border border-background-more bg-background-more p-3 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)]',
+                'group border-background-more bg-background-more relative grid gap-2 rounded-xl border p-3 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out select-text pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)]',
                 'hover:border-border-less hover:bg-background-default',
                 'sm:p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center',
                 highlightBadgeText && 'bg-primary-500/20 hover:border-primary-500',
@@ -65,16 +65,16 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
             )}
         >
             {highlightBadgeText && (
-                <div className="absolute top-3 right-3 z-above items-end">
+                <div className="z-above absolute top-3 right-3 items-end">
                     <Flag type="highlight">{highlightBadgeText}</Flag>
                 </div>
             )}
 
-            <div className="grid xxl:w-full min-w-0 grid-cols-[80px_minmax(0,1fr)] xxl:grid-cols-[88px_minmax(0,280px)_200px_minmax(240px,1fr)] grid-rows-[auto_auto_0_auto_auto_auto] content-center gap-x-3 rounded-md has-[.product-list-reviews]:grid-rows-[auto_auto_auto_auto_auto_auto] xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,240px)] min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content]">
+            <div className="xxl:w-full xxl:grid-cols-[88px_minmax(0,280px)_200px_minmax(240px,1fr)] grid min-w-0 grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto_0_auto_auto_auto] content-center gap-x-3 rounded-md has-[.product-list-reviews]:grid-rows-[auto_auto_auto_auto_auto_auto] min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content] xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,240px)]">
                 <ExtendedNextLink
                     data-pagination-item-link
                     preventRedirectOnTextSelection
-                    className="group/product-link col-start-1 col-end-3 xxl:col-end-5 row-start-1 row-end-7 grid min-w-0 grid-cols-subgrid grid-rows-subgrid rounded-md text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden xl:col-end-4"
+                    className="group/product-link xxl:col-end-5 text-text-default hover:text-text-default col-start-1 col-end-3 row-start-1 row-end-7 grid min-w-0 grid-cols-subgrid grid-rows-subgrid rounded-md no-underline hover:no-underline focus-visible:outline-hidden xl:col-end-4"
                     data-focus-color="preserve"
                     draggable={false}
                     href={product.slug}
@@ -107,15 +107,15 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                         />
                     </div>
 
-                    <h3 className="wrap-break-word col-start-2 row-start-2 mt-1.5 overflow-hidden font-secondary font-semibold text-sm group-hover:text-text-default group-hover:underline xl:max-w-70">
-                        <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500 group-focus-visible/product-link:text-text-default!">
+                    <h3 className="font-secondary group-hover:text-text-default col-start-2 row-start-2 mt-1.5 overflow-hidden text-sm font-semibold wrap-break-word group-hover:underline xl:max-w-70">
+                        <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                             {product.fullName}
                         </span>
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="col-start-2 row-start-5 mt-1 flex w-fit items-center gap-1.5 whitespace-nowrap rounded-md bg-background-default px-2.5 py-1.5 font-secondary text-xs group-hover:text-text-default">
-                            <VariantIcon className="size-3 text-text-accent" />
+                        <div className="bg-background-default font-secondary group-hover:text-text-default col-start-2 row-start-5 mt-1 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap">
+                            <VariantIcon className="text-text-accent size-3" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>
                     )}
@@ -126,14 +126,14 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                             availability={product.availability}
                             availableStoresCount={product.availableStoresCount}
                             isPersonalPickupOnly={product.isPersonalPickupOnly}
-                            className="col-span-2 xxl:col-start-4 row-start-6 mt-2 min-h-0 text-sm leading-5 xl:col-span-1 xl:col-start-3 xl:row-start-1 xl:row-end-6 xl:mt-0 xl:max-w-70 xl:self-center xl:justify-self-start min-[1380px]:max-w-none min-[1380px]:whitespace-nowrap"
+                            className="xxl:col-start-4 col-span-2 row-start-6 mt-2 min-h-0 text-sm leading-5 min-[1380px]:max-w-none min-[1380px]:whitespace-nowrap xl:col-span-1 xl:col-start-3 xl:row-start-1 xl:row-end-6 xl:mt-0 xl:max-w-70 xl:self-center xl:justify-self-start"
                             isInquiryType={product.isInquiryType}
                         />
                     )}
                 </ExtendedNextLink>
 
                 <SelectableCode
-                    className="relative z-above col-start-2 row-start-4 mt-1.5 w-fit text-xs"
+                    className="z-above relative col-start-2 row-start-4 mt-1.5 w-fit text-xs"
                     label={t('Code')}
                     value={product.catalogNumber}
                     tabIndex={allowKeyboardFocus ? 0 : -1}
@@ -142,7 +142,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                 {visibleItemsConfig.reviews && (
                     <ProductListReviewsSummaryLink
                         allowKeyboardFocus={allowKeyboardFocus}
-                        className="product-list-reviews relative z-above col-start-2 xxl:col-start-3 row-start-3 xxl:row-start-1 xxl:row-end-6 mt-1.5 xxl:mt-0 min-w-0 xxl:self-center"
+                        className="product-list-reviews z-above xxl:col-start-3 xxl:row-start-1 xxl:row-end-6 xxl:mt-0 xxl:self-center relative col-start-2 row-start-3 mt-1.5 min-w-0"
                         product={product}
                     />
                 )}

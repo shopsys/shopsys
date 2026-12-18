@@ -60,7 +60,7 @@ type TransportGroupIconProps = {
 
 const TransportGroupIcon: FC<TransportGroupIconProps> = ({ group, isOnGreyBackground }) => {
     const wrapperClassName = twJoin(
-        'flex h-10 w-14 min-w-14 items-center justify-center rounded-xl text-icon-accent',
+        'text-icon-accent flex h-10 w-14 min-w-14 items-center justify-center rounded-xl',
         isOnGreyBackground ? 'bg-background-default' : 'bg-background-more',
     );
 
@@ -103,13 +103,13 @@ export const TransportGroupListItem: FC<TransportGroupListItemProps> = ({
                 'group mb-4 overflow-hidden rounded-xl border transition last:mb-0',
                 isSelected
                     ? 'border-border-less bg-background-default'
-                    : 'border-transparent bg-background-more hover:border-border-less hover:bg-background-default',
+                    : 'bg-background-more hover:border-border-less hover:bg-background-default border-transparent',
             )}
         >
             <button
                 aria-controls={transportGroupPanelId}
                 aria-expanded={isSelected}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 px-4 vl:px-5 py-4 transition disabled:pointer-events-none disabled:opacity-50"
+                className="vl:px-5 flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-4 transition disabled:pointer-events-none disabled:opacity-50"
                 data-tid={TIDs.transport_group_button}
                 disabled={isTransportSelectionLoading}
                 id={transportGroupButtonId}
@@ -120,10 +120,10 @@ export const TransportGroupListItem: FC<TransportGroupListItemProps> = ({
                     <TransportGroupIcon group={group} isOnGreyBackground={!isSelected} />
 
                     <span className="flex min-w-0 flex-col text-left">
-                        <span className="font-secondary font-semibold text-base text-text-default">{group.name}</span>
+                        <span className="font-secondary text-text-default text-base font-semibold">{group.name}</span>
 
                         {groupPrice !== null && (
-                            <span className="font-secondary font-semibold text-sm text-text-less">
+                            <span className="font-secondary text-text-less text-sm font-semibold">
                                 {groupPrice.shouldDisplayFromPrefix && `${t('from')} `}
                                 {formatPrice(groupPrice.price, { explicitZero: groupPrice.shouldDisplayFromPrefix })}
                             </span>
@@ -134,7 +134,7 @@ export const TransportGroupListItem: FC<TransportGroupListItemProps> = ({
                 <span
                     aria-hidden="true"
                     className={twJoin(
-                        'flex size-5 min-w-5 items-center justify-center text-icon-accent transition',
+                        'text-icon-accent flex size-5 min-w-5 items-center justify-center transition',
                         isSelected && 'rotate-180',
                     )}
                 >
@@ -146,12 +146,12 @@ export const TransportGroupListItem: FC<TransportGroupListItemProps> = ({
                 {isSelected && (
                     <AnimateCollapseDiv
                         aria-labelledby={transportGroupButtonId}
-                        className="block! relative"
+                        className="relative block!"
                         id={transportGroupPanelId}
                         keyName={transportGroupPanelId}
                         tid={TIDs.transport_group_panel}
                     >
-                        <ul className="px-4 vl:px-5 pb-4 vl:pb-5">
+                        <ul className="vl:px-5 vl:pb-5 px-4 pb-4">
                             {transports.map((transportItem) => (
                                 <TransportListItem
                                     hasGreyBackground

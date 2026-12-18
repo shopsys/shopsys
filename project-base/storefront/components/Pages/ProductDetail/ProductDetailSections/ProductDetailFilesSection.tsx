@@ -68,7 +68,7 @@ export const ProductDetailFilesSection = ({ files, sectionRef }: ProductDetailFi
                         return (
                             <li
                                 key={file.url}
-                                className="flex items-center justify-between gap-5 rounded-xl bg-background-more px-5 py-2.5"
+                                className="bg-background-more flex items-center justify-between gap-5 rounded-xl px-5 py-2.5"
                             >
                                 <div>
                                     {file.viewUrl ? (
@@ -83,7 +83,7 @@ export const ProductDetailFilesSection = ({ files, sectionRef }: ProductDetailFi
                                                 {file.anchorText}
 
                                                 <ExternalLinkIcon
-                                                    className="ml-1.5 size-4 -align-1"
+                                                    className="-align-1 ml-1.5 size-4"
                                                     strokeWidth="2.5"
                                                 />
                                             </a>

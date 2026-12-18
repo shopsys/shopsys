@@ -67,7 +67,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
             data-tid={TIDs.blocks_product_list_listeditem_ + product.catalogNumber}
             ref={forwardedRef}
             className={twMergeCustom(
-                'group relative flex select-text flex-col rounded-xl border border-background-more bg-background-more px-2.5 pt-4 pb-2.5 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)] sm:px-5 sm:pb-5',
+                'group border-background-more bg-background-more relative flex flex-col rounded-xl border px-2.5 pt-4 pb-2.5 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out select-text sm:px-5 sm:pb-5 pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)]',
                 size === 'small' && 'pb-4 sm:pb-4',
                 'hover:border-border-less hover:bg-background-default',
                 highlightBadgeText && 'bg-primary-500/20 hover:border-primary-500',
@@ -75,12 +75,12 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
             )}
         >
             {(highlightBadgeText || productListButtons || visibleItemsConfig.flags || visibleItemsConfig.discount) && (
-                <div className="relative z-above grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
+                <div className="z-above relative grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
                     <div className="relative min-w-0">
                         <div className="flex min-h-11 flex-col items-start gap-1">
                             {highlightBadgeText && (
                                 <Flag className="max-w-full" type="highlight">
-                                    <span className="wrap-break-word line-clamp-2">{highlightBadgeText}</span>
+                                    <span className="line-clamp-2 wrap-break-word">{highlightBadgeText}</span>
                                 </Flag>
                             )}
 
@@ -103,7 +103,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                 <ExtendedNextLink
                     data-pagination-item-link
                     preventRedirectOnTextSelection
-                    className="group/product-link col-start-1 row-start-1 row-end-7 -mx-2.5 grid select-text grid-cols-1 grid-rows-subgrid rounded-xl px-2.5 text-text-default no-underline hover:text-text-default hover:no-underline focus-visible:outline-hidden sm:-mx-5 sm:px-5"
+                    className="group/product-link text-text-default hover:text-text-default col-start-1 row-start-1 row-end-7 -mx-2.5 grid grid-cols-1 grid-rows-subgrid rounded-xl px-2.5 no-underline select-text hover:no-underline focus-visible:outline-hidden sm:-mx-5 sm:px-5"
                     data-focus-color="preserve"
                     draggable={false}
                     href={product.slug}
@@ -130,18 +130,18 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
 
                     <h3
                         className={twJoin(
-                            'wrap-break-word row-start-3 mt-2.5 overflow-hidden font-secondary font-semibold group-hover:text-text-default group-hover:underline',
+                            'font-secondary group-hover:text-text-default row-start-3 mt-2.5 overflow-hidden font-semibold wrap-break-word group-hover:underline',
                             textSize === 'xs' ? 'text-xs lg:text-xs' : 'text-sm lg:text-sm',
                         )}
                     >
-                        <span className="-mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500 group-focus-visible/product-link:text-text-default!">
+                        <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                             {product.fullName}
                         </span>
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="row-start-4 mt-2.5 flex w-fit items-center gap-1.5 whitespace-nowrap rounded-md bg-background-default px-2.5 py-1.5 font-secondary text-xs group-hover:text-text-default">
-                            <VariantIcon className="size-4 text-text-accent" fill="currentColor" />
+                        <div className="bg-background-default font-secondary group-hover:text-text-default row-start-4 mt-2.5 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap">
+                            <VariantIcon className="text-text-accent size-4" fill="currentColor" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>
                     )}
@@ -159,7 +159,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                     {availability && (
                         <div
                             id={availabilityDescriptionId}
-                            className="row-start-6 mt-2.5 min-h-10 xs:min-h-15 sm:min-h-10"
+                            className="xs:min-h-15 row-start-6 mt-2.5 min-h-10 sm:min-h-10"
                         >
                             {availability}
                         </div>
@@ -169,7 +169,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                 {visibleItemsConfig.reviews && (
                     <ProductListReviewsSummaryLink
                         allowKeyboardFocus={allowKeyboardFocus}
-                        className="relative z-above col-start-1 row-start-2 mt-2.5 min-w-0"
+                        className="z-above relative col-start-1 row-start-2 mt-2.5 min-w-0"
                         isReviewCountWrappedOnMobile
                         product={product}
                     />

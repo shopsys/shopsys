@@ -48,7 +48,7 @@ export const NavigationMoreMenu: FC<NavigationMoreMenuProps> = ({
                     <li key={getNavigationItemKey(navigationItem)}>
                         {isLink && link !== null ? (
                             <ExtendedNextLink
-                                className="mb-2 flex items-center font-bold text-text-default no-underline hover:underline"
+                                className="text-text-default mb-2 flex items-center font-bold no-underline hover:underline"
                                 href={link}
                                 rel={isExternalLink ? 'nofollow noreferrer noopener' : undefined}
                                 skeletonType={getNavigationItemSkeletonType(navigationItem, catalogUrl)}
@@ -66,7 +66,7 @@ export const NavigationMoreMenu: FC<NavigationMoreMenuProps> = ({
                                 }
                                 aria-expanded={false}
                                 aria-haspopup={isDropdownTrigger ? 'true' : undefined}
-                                className="mb-2 flex cursor-pointer items-center border-0 bg-transparent p-0 font-bold text-text-default hover:underline disabled:cursor-default"
+                                className="text-text-default mb-2 flex cursor-pointer items-center border-0 bg-transparent p-0 font-bold hover:underline disabled:cursor-default"
                                 disabled={!isDropdownTrigger}
                                 type="button"
                                 onClick={() => onNavigationItemOpen(navigationItem)}

@@ -46,13 +46,13 @@ export const SkeletonModuleProductDetailSections: FC = () => (
             <Webline width="vl">
                 <SkeletonSectionHeading />
 
-                <div className="overflow-hidden rounded-xl border border-border-less bg-skeleton-less">
+                <div className="border-border-less bg-skeleton-less overflow-hidden rounded-xl border">
                     {createEmptyArray(4).map((_, index) => (
                         <div
                             key={index}
-                            className="flex flex-col border-border-less border-b last:border-b-0 md:grid md:grid-cols-[42%_58%]"
+                            className="border-border-less flex flex-col border-b last:border-b-0 md:grid md:grid-cols-[42%_58%]"
                         >
-                            <div className="px-4 pt-4 pb-1 md:border-border-less md:border-r md:px-6 md:py-4">
+                            <div className="md:border-border-less px-4 pt-4 pb-1 md:border-r md:px-6 md:py-4">
                                 <Skeleton className="h-5 w-1/2" />
                             </div>
 
@@ -71,7 +71,7 @@ export const SkeletonModuleProductDetailSections: FC = () => (
                     {createEmptyArray(4).map((_, index) => (
                         <div
                             key={index}
-                            className="flex items-center justify-between gap-5 rounded-xl bg-skeleton-less px-5 py-2.5"
+                            className="bg-skeleton-less flex items-center justify-between gap-5 rounded-xl px-5 py-2.5"
                         >
                             <div className="flex w-2/3 flex-col gap-2">
                                 <Skeleton className="h-5 w-3/4" />

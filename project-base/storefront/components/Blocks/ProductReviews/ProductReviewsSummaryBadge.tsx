@@ -23,7 +23,7 @@ export const ProductReviewsSummaryBadge: FC<ProductReviewsSummaryBadgeProps> = (
         <div className="flex items-center gap-2 self-start text-sm">
             <ReviewStars rating={reviewsSummary.averageRating} />
 
-            <span aria-hidden="true" className="font-semibold text-text-default">
+            <span aria-hidden="true" className="text-text-default font-semibold">
                 {formattedAverageRating}
             </span>
 
@@ -33,7 +33,7 @@ export const ProductReviewsSummaryBadge: FC<ProductReviewsSummaryBadgeProps> = (
                     averageRating: formattedAverageRating,
                     count: reviewsSummary.totalCount,
                 })}
-                className="text-link-default text-sm no-underline hover:text-link-hovered hover:underline"
+                className="text-link-default hover:text-link-hovered text-sm no-underline hover:underline"
                 href={`#${PRODUCT_DETAIL_SECTIONS_IDS.reviews}`}
             >
                 {t('{{ count }} reviews', { count: reviewsSummary.totalCount })}

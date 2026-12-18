@@ -18,7 +18,7 @@ export const ParameterExplanation = ({ name, explanation }: ParameterExplanation
         <Tooltip openOnClick label={explanation}>
             <button
                 aria-label={t('Explanation for {{ parameterName }}', { ns: 'accessibility', parameterName: name })}
-                className="relative inline-flex pointer-coarse:size-11 size-8 shrink-0 cursor-help items-center justify-center rounded-full text-link-default hover:bg-background-accent-less focus-visible:outline-2 focus-visible:outline-link-default focus-visible:outline-offset-2 active:text-link-hovered data-[state=delayed-open]:bg-background-accent-less data-[state=instant-open]:bg-background-accent-less motion-safe:transition-colors"
+                className="text-link-default hover:bg-background-accent-less focus-visible:outline-link-default active:text-link-hovered data-[state=delayed-open]:bg-background-accent-less data-[state=instant-open]:bg-background-accent-less relative inline-flex size-8 shrink-0 cursor-help items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors pointer-coarse:size-11"
                 type="button"
             >
                 <InfoIcon aria-hidden="true" className="size-5" />

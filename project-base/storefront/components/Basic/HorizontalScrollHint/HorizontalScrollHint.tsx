@@ -47,9 +47,9 @@ export const HorizontalScrollHint: FC<HorizontalScrollHintProps> = ({ render }) 
             className={twJoin(
                 'relative min-w-0',
                 showLeftHint &&
-                    'before:pointer-events-none before:absolute before:top-0 before:bottom-0 before:left-0 before:z-above before:w-8 before:bg-linear-to-r before:from-background-default before:to-transparent before:content-[""]',
+                    'before:z-above before:from-background-default before:pointer-events-none before:absolute before:top-0 before:bottom-0 before:left-0 before:w-8 before:bg-linear-to-r before:to-transparent before:content-[""]',
                 showRightHint &&
-                    'after:pointer-events-none after:absolute after:top-0 after:right-0 after:bottom-0 after:z-above after:w-8 after:bg-linear-to-l after:from-background-default after:to-transparent after:content-[""]',
+                    'after:z-above after:from-background-default after:pointer-events-none after:absolute after:top-0 after:right-0 after:bottom-0 after:w-8 after:bg-linear-to-l after:to-transparent after:content-[""]',
             )}
         >
             {render(scrollContainerRef)}

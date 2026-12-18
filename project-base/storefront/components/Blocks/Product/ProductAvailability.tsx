@@ -87,8 +87,8 @@ export const ProductAvailability: FC<ProductAvailabilityProps> = ({
                             <span
                                 className={twMergeCustom(
                                     // indented under the name, past the icon
-                                    'pl-5 font-secondary text-text-less',
-                                    isDetailDisplay ? 'underline hover:text-link-default' : 'text-xs',
+                                    'font-secondary text-text-less pl-5',
+                                    isDetailDisplay ? 'hover:text-link-default underline' : 'text-xs',
                                     isInlineDisplay && 'relative pl-0',
                                     detailsClassName,
                                 )}

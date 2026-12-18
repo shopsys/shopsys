@@ -86,7 +86,7 @@ describe('getPreviouslyQueriedProductsFromCache tests', () => {
         ).toStrictEqual(['mock product', 'mock product 2']);
     });
 
-    test('previous products should return one slice if loadMore is 1', () => {
+    test('previous products should return two slices if loadMore is 2', () => {
         expect(
             getPreviousProductsFromCache(
                 CategoryProductsQueryDocument,

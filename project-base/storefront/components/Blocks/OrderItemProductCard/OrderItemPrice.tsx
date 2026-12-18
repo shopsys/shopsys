@@ -24,11 +24,11 @@ export const OrderItemPrice: FC<OrderItemPriceProps> = ({
                 (showUnitPrice && (
                     <div className="whitespace-nowrap">
                         <span className="font-semibold">{formatPrice(unitPrice)}</span>
-                        {unit && <span className="text-sm text-text-less"> / {unit}</span>}
+                        {unit && <span className="text-text-less text-sm"> / {unit}</span>}
                     </div>
                 ))}
             {isPriceVisible(totalPrice) && (
-                <span className="ml-auto whitespace-nowrap font-bold font-secondary text-price-default">
+                <span className="font-secondary text-price-default ml-auto font-bold whitespace-nowrap">
                     {formatPrice(totalPrice)}
                 </span>
             )}

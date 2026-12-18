@@ -40,7 +40,7 @@ export const NotificationBars: FC = () => {
                     <Webline>
                         <div
                             className={twJoin(
-                                'flex items-center justify-center text-center font-semibold text-sm',
+                                'flex items-center justify-center text-center text-sm font-semibold',
                                 getYIQContrastTextColor(item.rgbColor),
                             )}
                         >
@@ -68,7 +68,7 @@ export const NotificationBars: FC = () => {
             {loggedAsUserEmail && (
                 <section className="bg-background-error py-2">
                     <Webline>
-                        <div className="flex items-center justify-center text-center font-semibold text-sm text-text-default">
+                        <div className="text-text-default flex items-center justify-center text-center text-sm font-semibold">
                             <Trans
                                 defaultTrans="Warning! You are logged in as a customer with the email {{ email }} <button>Log out</button>"
                                 i18nKey="adminLoggedInAsCustomerWarning"

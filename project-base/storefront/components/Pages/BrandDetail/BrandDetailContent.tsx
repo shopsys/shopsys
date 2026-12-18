@@ -40,13 +40,13 @@ export const BrandDetailContent: FC<BrandDetailContentProps> = ({ brand }) => {
                 />
 
                 <div
-                    className="flex flex-1 scroll-mt-fixed-header flex-col gap-5 focus-visible:outline-hidden"
+                    className="scroll-mt-fixed-header flex flex-1 flex-col gap-5 focus-visible:outline-hidden"
                     data-tid={TIDs.product_list}
                     id="product-list"
                     ref={paginationScrollTargetRef}
                     tabIndex={-1}
                 >
-                    <div className="flex vl:flex-col flex-col-reverse">
+                    <div className="vl:flex-col flex flex-col-reverse">
                         <DeferredFilterSelectedParameters filterOptions={productFilterOptions} />
 
                         <DeferredFilterAndSortingBar

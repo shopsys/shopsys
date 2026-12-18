@@ -117,7 +117,7 @@ export const Drawer: FC<DrawerProps> = ({
                         tabIndex={-1}
                         transition={{ duration: 0.2 }}
                         className={twMergeCustom(
-                            'pointer-events-auto fixed top-0 right-0 z-maximum h-dvh overflow-y-auto rounded-none bg-background-default p-5 focus-visible:outline-hidden',
+                            'z-maximum bg-background-default pointer-events-auto fixed top-0 right-0 h-dvh overflow-y-auto rounded-none p-5 focus-visible:outline-hidden',
                             DRAWER_WIDTH_CLASS_NAME,
                             className,
                         )}
@@ -126,7 +126,7 @@ export const Drawer: FC<DrawerProps> = ({
                             (headerContent ?? (
                                 <div className="mb-5 grid grid-cols-[2.25rem_1fr_2.25rem] items-center">
                                     <span aria-hidden="true" />
-                                    <span className="min-w-0 truncate text-center font-secondary font-semibold">
+                                    <span className="font-secondary min-w-0 truncate text-center font-semibold">
                                         {title}
                                     </span>
 

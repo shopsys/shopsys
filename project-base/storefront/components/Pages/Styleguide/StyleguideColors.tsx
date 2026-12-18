@@ -44,7 +44,7 @@ const getYIQContrastTextColorFromValue = (colorValue: string, tailwindColors: Re
 type StyleguideColorsProps = { tailwindColors: Record<string, any> };
 export const StyleguideColors: FC<StyleguideColorsProps> = ({ tailwindColors }) => {
     return (
-        <StyleguideSection className="grid grid-cols-2 vl:grid-cols-4 gap-2 md:grid-cols-3" title="Colors">
+        <StyleguideSection className="vl:grid-cols-4 grid grid-cols-2 gap-2 md:grid-cols-3" title="Colors">
             {Object.keys(tailwindColors).map((color, index) => (
                 <div
                     key={index}

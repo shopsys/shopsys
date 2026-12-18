@@ -139,21 +139,21 @@ export const DropzoneControlled = <TFieldValues extends FieldValues, TTransforme
     };
 
     const wrapperTwClass = twMergeCustom(
-        'group flex cursor-pointer flex-col items-center justify-center gap-3 rounded-md border-2 border-dashed p-10 text-center outline-hidden transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-input-border-active focus-visible:outline-offset-2 motion-reduce:transition-none',
+        'group focus-visible:outline-input-border-active flex cursor-pointer flex-col items-center justify-center gap-3 rounded-md border-2 border-dashed p-10 text-center outline-hidden transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none',
         !isDragActive &&
             'border-input-border-default bg-input-bg-default hover:border-input-border-hovered hover:bg-background-accent-less',
         error && 'border-input-border-error',
         isDragActive && 'border-white-alpha-100 bg-input-fill text-text-inverted',
         disabled &&
-            'cursor-not-allowed border-input-border-disabled bg-input-bg-disabled text-input-text-disabled hover:border-input-border-disabled hover:bg-input-bg-disabled',
+            'border-input-border-disabled bg-input-bg-disabled text-input-text-disabled hover:border-input-border-disabled hover:bg-input-bg-disabled cursor-not-allowed',
     );
     const labelTwClass = twMergeCustom(
-        'text-input-placeholder-default transition-colors duration-200 group-hover:text-input-placeholder-hovered motion-reduce:transition-none',
+        'text-input-placeholder-default group-hover:text-input-placeholder-hovered transition-colors duration-200 motion-reduce:transition-none',
         isDragActive && 'text-text-inverted group-hover:text-text-inverted',
         disabled && 'text-input-placeholder-disabled group-hover:text-input-placeholder-disabled',
     );
     const iconTwClass = twMergeCustom(
-        'size-7 text-icon-less transition-colors duration-200 group-hover:text-icon-accent motion-reduce:transition-none',
+        'text-icon-less group-hover:text-icon-accent size-7 transition-colors duration-200 motion-reduce:transition-none',
         isDragActive && 'text-icon-inverted group-hover:text-icon-inverted',
         disabled && 'text-icon-disabled group-hover:text-icon-disabled',
     );
@@ -183,7 +183,7 @@ export const DropzoneControlled = <TFieldValues extends FieldValues, TTransforme
                             <UploadIcon aria-hidden className={iconTwClass} />
                             <p className={labelTwClass}>
                                 {isDragActive ? t('Drop files here') : label}
-                                {required && !isDragActive && <span className="ml-1 text-text-error">*</span>}
+                                {required && !isDragActive && <span className="text-text-error ml-1">*</span>}
                             </p>
                         </div>
                         {legendText && <p className={legendTwClass}>{legendText}</p>}

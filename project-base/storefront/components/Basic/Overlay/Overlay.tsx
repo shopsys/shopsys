@@ -30,7 +30,7 @@ export const Overlay: FC<OverlayProps> = ({
                     initial="hidden"
                     variants={fadeAnimation}
                     className={twMergeCustom(
-                        'fixed inset-0 z-overlay flex cursor-pointer items-center justify-center bg-overlay-default',
+                        'z-overlay bg-overlay-default fixed inset-0 flex cursor-pointer items-center justify-center',
                         isHiddenOnDesktop && 'vl:hidden',
                         className,
                     )}

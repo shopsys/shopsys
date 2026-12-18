@@ -25,7 +25,7 @@ export const ProductsSliderPlaceholder: FC<ProductsSliderPlaceholderProps> = ({
     return (
         <div className="relative">
             {products.length > visibleSliderItems && (
-                <div className="absolute -top-10 right-0 vl:flex hidden items-center justify-center gap-2">
+                <div className="vl:flex absolute -top-10 right-0 hidden items-center justify-center gap-2">
                     <SliderButtonPlaceholder type="prev" />
                     <SliderButtonPlaceholder type="next" />
                 </div>
@@ -63,7 +63,7 @@ export const ProductsSliderPlaceholder: FC<ProductsSliderPlaceholderProps> = ({
 type SliderButtonPlaceholderProps = { type: 'prev' | 'next' };
 
 const SliderButtonPlaceholder: FC<SliderButtonPlaceholderProps> = ({ type }) => (
-    <span aria-hidden="true" className="inline-flex size-8 items-center justify-center text-icon-less">
+    <span aria-hidden="true" className="text-icon-less inline-flex size-8 items-center justify-center">
         <ArrowSecondaryIcon className={twJoin('size-6', type === 'prev' ? 'rotate-90' : '-rotate-90')} />
     </span>
 );

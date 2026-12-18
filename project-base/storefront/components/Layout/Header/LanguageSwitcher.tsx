@@ -58,7 +58,7 @@ export const LanguageSwitcher: FC<LanguageSwitcherProps> = ({ hreflangLinks, isC
                 <Popover.Content
                     align="end"
                     aria-label={t('Change language', { ns: 'accessibility' })}
-                    className="z-maximum grid w-52 gap-1 rounded-xl border border-border-less bg-background-default p-2 font-secondary shadow-xl"
+                    className="z-maximum border-border-less bg-background-default font-secondary grid w-52 gap-1 rounded-xl border p-2 shadow-xl"
                     sideOffset={8}
                 >
                     {[currentDomain, ...alternatives].map((domain) => (

@@ -22,7 +22,7 @@ export const TransportUnavailabilityInfo: FC<TransportUnavailabilityInfoProps> =
 
     return (
         <div
-            className="flex w-full flex-col gap-2 p-5 pt-0 text-sm text-text-less"
+            className="text-text-less flex w-full flex-col gap-2 p-5 pt-0 text-sm"
             data-tid={TIDs.transport_unavailability_info}
         >
             <div className="flex items-center gap-2">
@@ -58,7 +58,7 @@ export const TransportUnavailabilityInfo: FC<TransportUnavailabilityInfoProps> =
 
             {hiddenProductsCount > 0 && (
                 <button
-                    className="ml-6 w-fit cursor-pointer rounded-sm text-text-less hover:underline"
+                    className="text-text-less ml-6 w-fit cursor-pointer rounded-sm hover:underline"
                     type="button"
                     onClick={() => setAreAllProductsShown((previousValue) => !previousValue)}
                 >

@@ -200,15 +200,15 @@ const DashboardSection: FC<DashboardSectionProps> = ({
     const isEmpty = !hasError && !isLoading && !hasRecords;
 
     return (
-        <section className="flex min-w-0 flex-col gap-5 rounded-xl bg-background-more p-5">
+        <section className="bg-background-more flex min-w-0 flex-col gap-5 rounded-xl p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-background-default text-icon-accent">
+                    <span className="bg-background-default text-icon-accent flex size-12 shrink-0 items-center justify-center rounded-xl">
                         <Icon aria-hidden="true" className="size-6" />
                     </span>
                     <div>
                         <h2 className="h4">{title}</h2>
-                        <p className="mt-1 flex items-center gap-2 font-secondary font-semibold text-sm text-text-less">
+                        <p className="font-secondary text-text-less mt-1 flex items-center gap-2 text-sm font-semibold">
                             {openLabel}{' '}
                             <CountBadge className="bg-background-accent-less text-icon-accent">
                                 {hasError || openCount === undefined ? '—' : openCount}

@@ -45,7 +45,7 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
         <AnimatePresence initial={false}>
             {!currentFilter && !getHasDefaultFilters(defaultProductFiltersMap) ? null : (
                 <AnimateCollapseDiv className="block!" keyName="selected-parameters">
-                    <div className="mt-5 vl:mt-0 vl:mb-5" data-tid={TIDs.selected_filters}>
+                    <div className="vl:mt-0 vl:mb-5 mt-5" data-tid={TIDs.selected_filters}>
                         <p className="h6 mb-2">{t('Selected filters')}</p>
 
                         <div className="flex flex-wrap items-center gap-y-2">
@@ -264,7 +264,7 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
 
                             <button
                                 aria-label={t('Clear all active filters', { ns: 'accessibility' })}
-                                className="cursor-pointer rounded-sm font-secondary font-semibold text-link-default text-sm underline hover:text-link-hovered"
+                                className="font-secondary text-link-default hover:text-link-hovered cursor-pointer rounded-sm text-sm font-semibold underline"
                                 data-tid={TIDs.clear_all_filters_button}
                                 tabIndex={0}
                                 type="button"
@@ -281,7 +281,7 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
 };
 
 const SelectedParametersIcon: FC = () => (
-    <CloseIcon className="size-5 cursor-pointer text-icon-less group-hover:text-icon-error" />
+    <CloseIcon className="text-icon-less group-hover:text-icon-error size-5 cursor-pointer" />
 );
 
 const getCheckedFlags = (

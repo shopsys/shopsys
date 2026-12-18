@@ -45,18 +45,18 @@ export const ProductComparisonHeadSticky: FC<ProductComparisonHeadStickyProps> =
             aria-hidden={!active}
             inert={!active}
             className={twJoin(
-                'fixed top-(--sticky-navigation-offset,0px) left-0 z-menu flex w-full border-border-less border-b bg-table-bg-default shadow-sm transition-[transform,opacity,visibility] duration-300 motion-reduce:transition-none',
+                'z-menu border-border-less bg-table-bg-default fixed top-(--sticky-navigation-offset,0px) left-0 flex w-full border-b shadow-sm transition-[transform,opacity,visibility] duration-300 motion-reduce:transition-none',
                 active
                     ? 'visible translate-y-0 opacity-100'
                     : 'pointer-events-none invisible -translate-y-full opacity-0',
             )}
         >
             <div
-                className="box-content flex min-w-0 shrink-0 border-border-less border-x"
+                className="border-border-less box-content flex min-w-0 shrink-0 border-x"
                 style={{ marginLeft: viewportLeft === undefined ? undefined : viewportLeft - 1, width: viewportWidth }}
             >
                 <div className="hidden shrink-0 items-center px-5 md:flex" style={{ width: tableFirstColumnWidth }}>
-                    {navigation ?? <span className="font-semibold text-sm">{t('Product comparison')}</span>}
+                    {navigation ?? <span className="text-sm font-semibold">{t('Product comparison')}</span>}
                 </div>
                 <div className="min-w-0 flex-1 overflow-clip">
                     <div
@@ -66,11 +66,11 @@ export const ProductComparisonHeadSticky: FC<ProductComparisonHeadStickyProps> =
                         {comparedProducts.map((product, index) => (
                             <div
                                 key={product.uuid}
-                                className="min-w-0 shrink-0 border-border-less border-l p-3 max-md:first:border-l-0 md:w-(--product-column-width) md:px-5"
+                                className="border-border-less min-w-0 shrink-0 border-l p-3 max-md:first:border-l-0 md:w-(--product-column-width) md:px-5"
                                 style={{ '--product-column-width': `${productColumnWidth}px` } as React.CSSProperties}
                             >
                                 <ExtendedNextLink
-                                    className="flex items-center gap-2 text-text-default no-underline hover:underline"
+                                    className="text-text-default flex items-center gap-2 no-underline hover:underline"
                                     onFocus={() => onProductFocus?.(index)}
                                     href={product.slug}
                                     type="product"
@@ -90,7 +90,7 @@ export const ProductComparisonHeadSticky: FC<ProductComparisonHeadStickyProps> =
                                         src={product.mainImage?.url}
                                         width={40}
                                     />
-                                    <span className="line-clamp-2 font-semibold text-xs">{product.fullName}</span>
+                                    <span className="line-clamp-2 text-xs font-semibold">{product.fullName}</span>
                                 </ExtendedNextLink>
                                 <ProductPrice
                                     className="mt-1"

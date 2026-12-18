@@ -119,7 +119,7 @@ export const AdditionalServiceItem: FC<AdditionalServiceItemProps> = ({
         >
             <div
                 className={twMergeCustom(
-                    'contents md:col-span-1 md:col-start-1 md:flex md:min-w-0 md:gap-2 [&>div]:w-fit [&>div]:min-w-0 [&>div]:max-w-full [&>div]:self-stretch md:[&>div]:self-auto',
+                    'contents md:col-span-1 md:col-start-1 md:flex md:min-w-0 md:gap-2 [&>div]:w-fit [&>div]:max-w-full [&>div]:min-w-0 [&>div]:self-stretch md:[&>div]:self-auto',
                     isSelectedInCart &&
                         '[&>div]:row-span-2 md:[&>div]:row-span-1 [&>label]:row-span-2 md:[&>label]:row-span-1',
                     isInCartList && 'vl:col-start-1 vl:pl-22.5',

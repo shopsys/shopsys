@@ -23,7 +23,7 @@ export const ExpectedDeliveryDateSummary: FC<ExpectedDeliveryDateSummaryProps> =
     return (
         <div
             className={twMergeCustom(
-                'flex items-center justify-between gap-3 rounded-xl bg-background-more p-4 font-secondary text-sm',
+                'bg-background-more font-secondary flex items-center justify-between gap-3 rounded-xl p-4 text-sm',
                 className,
             )}
             data-tid={TIDs.expected_delivery_date_summary}

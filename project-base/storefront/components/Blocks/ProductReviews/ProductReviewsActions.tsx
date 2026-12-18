@@ -29,7 +29,7 @@ export const ProductReviewsActions: FC<ProductReviewsActionsProps> = ({
         <>
             {policyArticleUrl && (
                 <Link
-                    className="mx-auto gap-1 text-text-less text-xs no-underline hover:underline"
+                    className="text-text-less mx-auto gap-1 text-xs no-underline hover:underline"
                     href={policyArticleUrl}
                     target="_blank"
                 >
@@ -37,7 +37,7 @@ export const ProductReviewsActions: FC<ProductReviewsActionsProps> = ({
                 </Link>
             )}
 
-            {isLoading && <Skeleton className="h-10 w-full rounded-button sm:w-48" />}
+            {isLoading && <Skeleton className="rounded-button h-10 w-full sm:w-48" />}
 
             {!isLoading && canWriteReview && (
                 <Button aria-haspopup="dialog" className="w-full lg:w-auto" size="medium" onClick={onWriteReview}>
@@ -47,7 +47,7 @@ export const ProductReviewsActions: FC<ProductReviewsActionsProps> = ({
             )}
 
             {!isLoading && hasAlreadyReviewed && (
-                <p className="text-center text-sm text-text-less lg:text-left">
+                <p className="text-text-less text-center text-sm lg:text-left">
                     {reviewedProductReviewUrl ? (
                         <ExtendedNextLink
                             className={`${linkPlaceholderTwClass} text-sm`}

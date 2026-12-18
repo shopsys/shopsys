@@ -17,7 +17,7 @@ export const DeliveryOptionsPickupPanel: FC<DeliveryOptionsPickupPanelProps> = (
     const { t } = useTranslation();
 
     if (pickupDeliveryOptions.length === 0) {
-        return <p className="text-sm text-text-less">{t('Pickup at a store is not available for this product.')}</p>;
+        return <p className="text-text-less text-sm">{t('Pickup at a store is not available for this product.')}</p>;
     }
 
     return (

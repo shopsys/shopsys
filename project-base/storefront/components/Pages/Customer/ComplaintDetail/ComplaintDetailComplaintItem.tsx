@@ -41,7 +41,7 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
     const complaintItemTotalPrice = complaintItem.orderItem?.totalPrice;
     const productLink = complaintItem.product?.isVisible ? (
         <ExtendedNextLink
-            className="wrap-break-word vl:w-fit w-full text-sm text-text-default no-underline hover:text-text-hovered hover:underline"
+            className="vl:w-fit text-text-default hover:text-text-hovered w-full text-sm wrap-break-word no-underline hover:underline"
             href={complaintItem.product.slug}
             skeletonType="product"
             type="product"
@@ -72,9 +72,9 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
     };
 
     return (
-        <div className="flex flex-col gap-4 border-b border-b-border-default pb-5 last:border-none last:pb-0">
-            <div className="flex vl:grid w-full vl:grid-cols-[minmax(0,3fr)_minmax(8rem,2fr)_1fr_2fr] flex-wrap items-center justify-between gap-3 vl:gap-5">
-                <div className="flex vl:w-auto w-full min-w-0 items-center gap-5">
+        <div className="border-b-border-default flex flex-col gap-4 border-b pb-5 last:border-none last:pb-0">
+            <div className="vl:grid vl:grid-cols-[minmax(0,3fr)_minmax(8rem,2fr)_1fr_2fr] vl:gap-5 flex w-full flex-wrap items-center justify-between gap-3">
+                <div className="vl:w-auto flex w-full min-w-0 items-center gap-5">
                     <div className="flex size-20 shrink-0">
                         <Image
                             alt={generateProductImageAlt(
@@ -89,24 +89,24 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
                         />
                     </div>
 
-                    <div className="wrap-break-word min-w-0 font-secondary font-semibold text-sm">{productLink}</div>
+                    <div className="font-secondary min-w-0 text-sm font-semibold wrap-break-word">{productLink}</div>
                 </div>
 
                 {complaintItem.catnum && (
                     <SelectableCode
-                        className="vl:w-auto w-full font-secondary font-semibold text-sm text-text-less"
+                        className="vl:w-auto font-secondary text-text-less w-full text-sm font-semibold"
                         label={t('Code')}
                         value={complaintItem.catnum}
                     />
                 )}
 
-                <span className="vl:text-left text-right font-secondary font-semibold">
+                <span className="vl:text-left font-secondary text-right font-semibold">
                     {complaintItem.quantity}
                     {complaintItemUnit && ` ${complaintItemUnit}`}
                 </span>
 
                 {complaintItemTotalPrice && isPriceVisible(complaintItemTotalPrice.priceWithVat) && (
-                    <span className="text-right font-bold font-secondary">
+                    <span className="font-secondary text-right font-bold">
                         {formatPrice(complaintItemTotalPrice.priceWithVat)}
                     </span>
                 )}
@@ -136,7 +136,7 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
                                         aria-label={t('View complaint images in gallery', { ns: 'accessibility' })}
                                         title={t('Open gallery')}
                                         className={twJoin(
-                                            'flex size-16 cursor-pointer items-center justify-center rounded-xl border border-transparent bg-base-white p-2 transition-all hover:border-border-less',
+                                            'bg-base-white hover:border-border-less flex size-16 cursor-pointer items-center justify-center rounded-xl border border-transparent p-2 transition-all',
                                             isWithAdditionalImages && 'relative',
                                         )}
                                         type="button"
@@ -152,7 +152,7 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
                                         />
 
                                         {isWithAdditionalImages && (
-                                            <span className="absolute top-0 left-0 flex size-full items-center justify-center rounded-xl bg-image-overlay font-bold text-lg">
+                                            <span className="bg-image-overlay absolute top-0 left-0 flex size-full items-center justify-center rounded-xl text-lg font-bold">
                                                 +{galleryAdditionalItemsCount}
                                             </span>
                                         )}

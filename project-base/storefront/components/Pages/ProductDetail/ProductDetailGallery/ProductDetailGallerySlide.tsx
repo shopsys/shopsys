@@ -78,7 +78,7 @@ export const ProductDetailGallerySlide: FC<ProductDetailGallerySlideProps> = ({
             {!isLoaded && (
                 <span
                     aria-hidden="true"
-                    className="vl:size-125 h-80 w-full rounded-lg bg-skeleton-default motion-safe:animate-pulse lg:h-125"
+                    className="vl:size-125 bg-skeleton-default h-80 w-full rounded-lg motion-safe:animate-pulse lg:h-125"
                 />
             )}
 
@@ -107,7 +107,7 @@ export const ProductDetailGallerySlide: FC<ProductDetailGallerySlideProps> = ({
                         width={500}
                     />
                     <span className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="size-14 rounded-full bg-background-accent text-text-inverted" />
+                        <PlayIcon className="bg-background-accent text-text-inverted size-14 rounded-full" />
                     </span>
                 </>
             )}

@@ -10,7 +10,7 @@ export const ProductReviewsEmptyState: FC<ProductReviewsEmptyStateProps> = ({ ca
 
     return (
         <div className="flex flex-col items-center gap-3 py-3 text-center">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-background-most text-icon-default">
+            <div className="bg-background-most text-icon-default flex size-12 shrink-0 items-center justify-center rounded-full">
                 <StarIcon aria-hidden className="size-6" />
             </div>
 
@@ -18,7 +18,7 @@ export const ProductReviewsEmptyState: FC<ProductReviewsEmptyStateProps> = ({ ca
                 <h3 className="h5">{t('No reviews yet')}</h3>
 
                 {canWriteReview && (
-                    <p className="text-sm text-text-less">
+                    <p className="text-text-less text-sm">
                         {t('Share your experience and help other customers decide.')}
                     </p>
                 )}

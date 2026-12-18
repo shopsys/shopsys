@@ -137,7 +137,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
 
             <div
                 className={twMergeCustom(
-                    'flex vl:flex-row flex-col gap-5',
+                    'vl:flex-row flex flex-col gap-5',
                     !isPickupSelectionVariant && 'min-h-0 flex-1',
                 )}
             >
@@ -169,9 +169,9 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                 >
                     <div
                         className={twMergeCustom(
-                            'vl:sticky flex rounded-xl bg-background-more p-5',
+                            'vl:sticky bg-background-more flex rounded-xl p-5',
                             isPickupSelectionVariant
-                                ? 'vl:top-0 h-72 vl:h-[min(520px,calc(80dvh-180px))]'
+                                ? 'vl:top-0 vl:h-[min(520px,calc(80dvh-180px))] h-72'
                                 : 'vl:top-[calc(var(--sticky-navigation-offset,0px)+var(--spacing-5))] aspect-square',
                         )}
                     >
@@ -188,7 +188,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                                 userCoordinates={resolvedUserCoordinates}
                             />
                         ) : (
-                            <Skeleton className="size-full rounded-lg bg-skeleton-less" />
+                            <Skeleton className="bg-skeleton-less size-full rounded-lg" />
                         )}
                     </div>
                 </div>

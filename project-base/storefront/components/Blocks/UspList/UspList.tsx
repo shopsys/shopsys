@@ -20,9 +20,9 @@ export const UspList: FC = () => {
             ])}
         >
             <UspListItem>
-                <UspFirstIcon className="size-14 text-icon-accent" />
+                <UspFirstIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-secondary font-semibold text-sm leading-5">
+                    <span className="font-secondary text-sm leading-5 font-semibold">
                         {t('Trusted Czech retailer')}
                     </span>
                     <span className="font-secondary text-text-less text-xs leading-4">
@@ -31,36 +31,36 @@ export const UspList: FC = () => {
                 </div>
             </UspListItem>
             <UspListItem>
-                <UspSecondIcon className="size-14 text-icon-accent" />
+                <UspSecondIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-secondary font-semibold text-sm leading-5">{t('Fast delivery')}</span>
+                    <span className="font-secondary text-sm leading-5 font-semibold">{t('Fast delivery')}</span>
                     <span className="font-secondary text-text-less text-xs leading-4">
                         {t('In-stock orders dispatched today')}
                     </span>
                 </div>
             </UspListItem>
             <UspListItem>
-                <UspThirdIcon className="size-14 text-icon-accent" />
+                <UspThirdIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-secondary font-semibold text-sm leading-5">{t('Customer support')}</span>
+                    <span className="font-secondary text-sm leading-5 font-semibold">{t('Customer support')}</span>
                     <span className="font-secondary text-text-less text-xs leading-4">
                         {t('Here when you need us')}
                     </span>
                 </div>
             </UspListItem>
             <UspListItem>
-                <UspFourthIcon className="size-14 text-icon-accent" />
+                <UspFourthIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-secondary font-semibold text-sm leading-5">{t('98% in stock')}</span>
+                    <span className="font-secondary text-sm leading-5 font-semibold">{t('98% in stock')}</span>
                     <span className="font-secondary text-text-less text-xs leading-4">
                         {t('Thousands of products ready to ship')}
                     </span>
                 </div>
             </UspListItem>
             <UspListItem>
-                <UspFifthIcon className="size-14 text-icon-accent" />
+                <UspFifthIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
-                    <span className="font-secondary font-semibold text-sm leading-5">{t('Pickup across Czechia')}</span>
+                    <span className="font-secondary text-sm leading-5 font-semibold">{t('Pickup across Czechia')}</span>
                     <span className="font-secondary text-text-less text-xs leading-4">
                         {t('Stores and collection points nationwide')}
                     </span>

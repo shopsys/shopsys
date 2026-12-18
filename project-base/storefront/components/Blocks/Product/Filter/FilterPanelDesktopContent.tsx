@@ -71,11 +71,11 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
     };
 
     return (
-        <div className="grid min-h-0 flex-1 grid-cols-[13rem_minmax(0,1fr)] border-border-less border-t">
+        <div className="border-border-less grid min-h-0 flex-1 grid-cols-[13rem_minmax(0,1fr)] border-t">
             <div
                 aria-label={t('Product filters', { ns: 'accessibility' })}
                 aria-orientation="vertical"
-                className="thin-scrollbar flex min-h-0 flex-col gap-1 overflow-y-auto border-border-less border-r py-3 pr-3"
+                className="thin-scrollbar border-border-less flex min-h-0 flex-col gap-1 overflow-y-auto border-r py-3 pr-3"
                 role="tablist"
             >
                 {groups.map((group, index) => {
@@ -93,10 +93,10 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
                             tabIndex={isSelected ? 0 : -1}
                             type="button"
                             className={twMergeCustom(
-                                'flex min-h-10 shrink-0 items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left font-secondary font-semibold text-sm transition-colors',
+                                'font-secondary flex min-h-10 shrink-0 items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm font-semibold transition-colors',
                                 isAvailable
                                     ? 'hover:bg-background-more'
-                                    : 'cursor-not-allowed text-input-text-disabled opacity-50',
+                                    : 'text-input-text-disabled cursor-not-allowed opacity-50',
                                 isSelected && 'bg-background-accent-less',
                                 isSelected && isAvailable && 'text-link-default hover:bg-background-accent-less',
                             )}
@@ -107,7 +107,7 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
                             {group.isActive && (
                                 <span
                                     aria-label={t('Active filters')}
-                                    className="size-2 shrink-0 rounded-full bg-link-default"
+                                    className="bg-link-default size-2 shrink-0 rounded-full"
                                 />
                             )}
                         </button>
@@ -131,7 +131,7 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
                     }}
                 >
                     <div className="mb-6 flex items-center gap-1">
-                        <h3 className="font-secondary font-semibold text-xl">{selectedGroup.title}</h3>
+                        <h3 className="font-secondary text-xl font-semibold">{selectedGroup.title}</h3>
                         <ParameterExplanation explanation={selectedGroup.explanation} name={selectedGroup.title} />
                     </div>
                     {isSelectedGroupAvailable ? (

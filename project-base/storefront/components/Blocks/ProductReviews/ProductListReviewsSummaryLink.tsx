@@ -50,16 +50,16 @@ export const ProductListReviewsSummaryLink: FC<ProductListReviewsSummaryLinkProp
             <span className="flex items-center gap-1.5">
                 <ReviewStars starClassName="size-4" rating={reviewsSummary.averageRating} />
 
-                <span className="font-semibold text-text-default">{formattedAverageRating}</span>
+                <span className="text-text-default font-semibold">{formattedAverageRating}</span>
             </span>
 
-            <span className="rounded-sm text-text-link hover:text-text-link hover:underline group-focus-visible/reviews-link:bg-orange-500 group-focus-visible/reviews-link:text-text-default">
+            <span className="text-text-link hover:text-text-link group-focus-visible/reviews-link:text-text-default rounded-sm group-focus-visible/reviews-link:bg-orange-500 hover:underline">
                 {t('{{ count }} reviews', { count: reviewsSummary.totalCount })}
             </span>
         </>
     );
     const rootClassName = twMergeCustom(
-        'group/reviews-link flex w-fit items-center gap-1.5 whitespace-nowrap text-xs no-underline hover:no-underline focus-visible:outline-hidden',
+        'group/reviews-link flex w-fit items-center gap-1.5 text-xs whitespace-nowrap no-underline hover:no-underline focus-visible:outline-hidden',
         isReviewCountWrappedOnMobile && 'flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-1.5',
         className,
     );

@@ -32,7 +32,7 @@ export const PromotedCategories: FC = () => {
                 <h2 className="h3">{t('Shop by category')}</h2>
 
                 <ExtendedNextLink
-                    className="group vl:flex hidden shrink-0 items-center gap-2 font-secondary font-semibold text-link-default text-sm no-underline hover:text-link-hovered"
+                    className="group vl:flex font-secondary text-link-default hover:text-link-hovered hidden shrink-0 items-center gap-2 text-sm font-semibold no-underline"
                     href={catalogUrl}
                     type="catalog"
                 >

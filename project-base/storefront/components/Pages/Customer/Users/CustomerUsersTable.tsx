@@ -104,22 +104,22 @@ export const CustomerUsersTable: FC = () => {
                     className="w-full"
                     tableClassName="table-fixed"
                     head={
-                        <Row className="hidden border-border-less/50 border-b bg-background-default odd:bg-background-default sm:table-row">
+                        <Row className="border-border-less/50 bg-background-default odd:bg-background-default hidden border-b sm:table-row">
                             <Cell
                                 isHead
                                 scope="col"
-                                className="w-1/2 py-3 text-left font-medium text-text-less text-xs"
+                                className="text-text-less w-1/2 py-3 text-left text-xs font-medium"
                             >
                                 {t('User')}
                             </Cell>
-                            <Cell isHead scope="col" className="py-3 text-left font-medium text-text-less text-xs">
+                            <Cell isHead scope="col" className="text-text-less py-3 text-left text-xs font-medium">
                                 {t('Role group')}
                             </Cell>
                             <Cell
                                 isHead
                                 scope="col"
                                 align="right"
-                                className="w-28 py-3 font-medium text-text-less text-xs"
+                                className="text-text-less w-28 py-3 text-xs font-medium"
                             >
                                 {t('Actions')}
                             </Cell>
@@ -129,7 +129,7 @@ export const CustomerUsersTable: FC = () => {
                     {customerUsers.map((user) => (
                         <Row
                             key={user.uuid}
-                            className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-border-less/50 border-b bg-background-default py-3 transition-colors odd:bg-background-default hover:bg-background-more sm:table-row sm:py-0"
+                            className="border-border-less/50 bg-background-default odd:bg-background-default hover:bg-background-more grid grid-cols-[minmax(0,1fr)_auto] items-center border-b py-3 transition-colors sm:table-row sm:py-0"
                         >
                             <Cell className="col-span-2 py-2 sm:py-4">
                                 <div className="flex flex-wrap items-center gap-2 font-semibold">
@@ -141,7 +141,7 @@ export const CustomerUsersTable: FC = () => {
                                     )}
                                 </div>
                                 <a
-                                    className="wrap-anywhere mt-1 inline-block text-text-less text-xs no-underline hover:text-link-hovered hover:underline focus-visible:outline-2 focus-visible:outline-border-active"
+                                    className="text-text-less hover:text-link-hovered focus-visible:outline-border-active mt-1 inline-block text-xs wrap-anywhere no-underline hover:underline focus-visible:outline-2"
                                     href={`mailto:${user.email}`}
                                 >
                                     {user.email}

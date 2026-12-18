@@ -46,7 +46,7 @@ export const MobileSortingActions: FC<MobileSortingActionsProps> = ({
         <>
             <div
                 className={twJoin(
-                    'relative vl:hidden w-full flex-1 sm:w-auto sm:max-w-80',
+                    'vl:hidden relative w-full flex-1 sm:w-auto sm:max-w-80',
                     isSortMenuOpen && 'z-aboveOverlay',
                 )}
             >
@@ -88,7 +88,7 @@ export const MobileSortingActions: FC<MobileSortingActionsProps> = ({
                     id="sort-dropdown"
                     role="menu"
                     className={twJoin(
-                        'absolute top-full left-0 mt-2 w-full flex-col divide-y divide-border-less overflow-hidden rounded-md border border-border-less bg-background-default shadow-lg',
+                        'divide-border-less border-border-less bg-background-default absolute top-full left-0 mt-2 w-full flex-col divide-y overflow-hidden rounded-md border shadow-lg',
                         isSortMenuOpen ? 'flex' : 'hidden',
                     )}
                 >
@@ -125,19 +125,19 @@ export const MobileFilterAction: FC<MobileFilterActionProps> = ({
             aria-controls="filter-panel"
             aria-expanded={isFilterPanelOpen}
             aria-label={t('Open product filters', { ns: 'accessibility' })}
-            className="fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-floatingAction flex vl:hidden h-12 items-center gap-1 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.24)]"
+            className="z-floatingAction vl:hidden fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] flex h-12 items-center gap-1 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.24)]"
             title={t('Filter')}
             variant="secondary"
             onClick={onFilterPanelOpen}
         >
             <FilterIcon aria-hidden="true" className="size-5 shrink-0" />
 
-            <span className="font-secondary font-semibold text-sm">{t('Filter')}</span>
+            <span className="font-secondary text-sm font-semibold">{t('Filter')}</span>
 
             {activeFilterCount > 0 && (
                 <CountBadge
                     aria-hidden="true"
-                    className="absolute -top-0.5 -right-0.5 bg-background-warning text-text-default"
+                    className="bg-background-warning text-text-default absolute -top-0.5 -right-0.5"
                 >
                     {activeFilterCount}
                 </CountBadge>

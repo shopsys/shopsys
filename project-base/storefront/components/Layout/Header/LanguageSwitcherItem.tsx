@@ -15,12 +15,12 @@ export const LanguageSwitcherItem: FC<LanguageSwitcherItemProps> = ({ domain, is
         return (
             <div
                 aria-current="true"
-                className="flex items-center gap-2 rounded-md bg-secondary-50 px-3 py-2.5 font-semibold text-sm"
+                className="bg-secondary-50 flex items-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold"
             >
                 <span lang={domain.defaultLocale} className="capitalize">
                     {language}
                 </span>
-                <CheckmarkIcon aria-hidden="true" className="size-4 text-text-accent" />
+                <CheckmarkIcon aria-hidden="true" className="text-text-accent size-4" />
             </div>
         );
     }
@@ -32,7 +32,7 @@ export const LanguageSwitcherItem: FC<LanguageSwitcherItemProps> = ({ domain, is
 
     return (
         <a
-            className="block rounded-md px-3 py-2.5 font-semibold text-sm text-text-default capitalize no-underline transition-colors hover:bg-secondary-50 hover:text-text-accent focus-visible:bg-secondary-50 focus-visible:outline-2 focus-visible:outline-current active:bg-secondary-100"
+            className="text-text-default hover:bg-secondary-50 hover:text-text-accent focus-visible:bg-secondary-50 active:bg-secondary-100 block rounded-md px-3 py-2.5 text-sm font-semibold capitalize no-underline transition-colors focus-visible:outline-2 focus-visible:outline-current"
             href={translation?.href ?? domain.url}
             hrefLang={domain.defaultLocale}
             lang={domain.defaultLocale}

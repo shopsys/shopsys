@@ -17,7 +17,7 @@ type StoreDetailContentProps = {
 };
 
 const GoogleMapPlaceholder: FC = () => (
-    <div aria-hidden="true" className="h-full w-full rounded-lg bg-background-default" />
+    <div aria-hidden="true" className="bg-background-default h-full w-full rounded-lg" />
 );
 
 const GoogleMap = dynamic(
@@ -101,7 +101,7 @@ export const StoreDetailContent: FC<StoreDetailContentProps> = ({ store }) => {
                     </div>
                     <div className="w-full lg:basis-1/2">
                         <div
-                            className="flex aspect-square w-full rounded-xl bg-background-more p-5"
+                            className="bg-background-more flex aspect-square w-full rounded-xl p-5"
                             data-tid={TIDs.stores_map}
                         >
                             <GoogleMap
@@ -126,7 +126,7 @@ export const StoreDetailContent: FC<StoreDetailContentProps> = ({ store }) => {
             {store.storeImages.length > 0 && (
                 <Webline>
                     <div
-                        className="grid snap-x snap-mandatory gap-4 vl:gap-8 overflow-y-hidden overscroll-x-contain max-lg:overflow-x-auto max-vl:grid-flow-col lg:flex lg:flex-wrap"
+                        className="vl:gap-8 max-vl:grid-flow-col grid snap-x snap-mandatory gap-4 overflow-y-hidden overscroll-x-contain max-lg:overflow-x-auto lg:flex lg:flex-wrap"
                         data-tid={TIDs.store_gallery_images}
                     >
                         {store.storeImages.map((image, index) => (

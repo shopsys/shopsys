@@ -77,7 +77,7 @@ export const FilterGroupGeneric: FC<FilterGroupGenericProps> = ({
 
         const optionLabel =
             filterField === 'flags' ? (
-                <Flag className="flex h-5 w-fit min-w-0 max-w-full items-center" rgbBgColor={option.rgbColor}>
+                <Flag className="flex h-5 w-fit max-w-full min-w-0 items-center" rgbBgColor={option.rgbColor}>
                     <span className="block min-w-0 truncate" title={option.name}>
                         {option.name}
                     </span>

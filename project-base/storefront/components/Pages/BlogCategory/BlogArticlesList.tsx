@@ -27,7 +27,7 @@ export const BlogArticlesList: FC<BlogArticlesListProps> = ({ blogArticles, isLo
                         href={blogArticle.link}
                         type="blogArticle"
                         className={twJoin(
-                            'group flex w-full flex-col gap-y-6 rounded-xl border border-background-more p-5 transition-colors md:flex-row md:gap-x-6 md:gap-y-0',
+                            'group border-background-more flex w-full flex-col gap-y-6 rounded-xl border p-5 transition-colors md:flex-row md:gap-x-6 md:gap-y-0',
                             'bg-background-more no-underline',
                             'hover:border-border-less hover:bg-background-default hover:no-underline',
                         )}
@@ -63,12 +63,12 @@ export const BlogArticlesList: FC<BlogArticlesListProps> = ({ blogArticles, isLo
                                 </div>
                             </div>
 
-                            <h2 className="h5 mb-0 font-bold! text-text-default group-hover:underline max-md:text-md">
+                            <h2 className="h5 text-text-default max-md:text-md mb-0 font-bold! group-hover:underline">
                                 {blogArticle.name}
                             </h2>
 
                             {!!blogArticle.perex && (
-                                <p className="mb-0 font-secondary text-md max-md:text-sm">{blogArticle.perex}</p>
+                                <p className="font-secondary text-md mb-0 max-md:text-sm">{blogArticle.perex}</p>
                             )}
                         </div>
                     </ExtendedNextLink>

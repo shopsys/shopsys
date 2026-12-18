@@ -19,7 +19,7 @@ export const DropdownMenuListItem: FC<DropdownMenuListProps> = ({ isHidden, navi
         return (
             <button
                 aria-expanded="false"
-                className="flex min-h-12 w-full cursor-pointer items-center justify-between rounded-md bg-background-more px-3 py-3 text-left font-secondary font-semibold text-base text-text-default transition-colors hover:bg-background-most active:bg-background-most"
+                className="bg-background-more font-secondary text-text-default hover:bg-background-most active:bg-background-most flex min-h-12 w-full cursor-pointer items-center justify-between rounded-md px-3 py-3 text-left text-base font-semibold transition-colors"
                 tabIndex={isHidden ? -1 : 0}
                 title={t('Open submenu')}
                 type="button"
@@ -38,7 +38,7 @@ export const DropdownMenuListItem: FC<DropdownMenuListProps> = ({ isHidden, navi
     if (navigationItem.isViewAllLink) {
         return (
             <ExtendedNextLink
-                className="mt-2 inline-flex w-full items-center gap-1.5 rounded-none border-border-less border-t px-2 pt-4 font-secondary font-semibold text-link-default text-sm no-underline hover:underline"
+                className="border-border-less font-secondary text-link-default mt-2 inline-flex w-full items-center gap-1.5 rounded-none border-t px-2 pt-4 text-sm font-semibold no-underline hover:underline"
                 href={navigationItem.link}
                 skeletonType={DEFAULT_SKELETON_TYPE}
                 tabIndex={isHidden ? -1 : undefined}
@@ -52,7 +52,7 @@ export const DropdownMenuListItem: FC<DropdownMenuListProps> = ({ isHidden, navi
 
     return (
         <ExtendedNextLink
-            className="flex min-h-12 w-full items-center rounded-md bg-background-more px-3 py-3 font-secondary font-semibold text-base text-text-default no-underline transition-colors hover:bg-background-most hover:text-text-default hover:no-underline active:bg-background-most"
+            className="bg-background-more font-secondary text-text-default hover:bg-background-most hover:text-text-default active:bg-background-most flex min-h-12 w-full items-center rounded-md px-3 py-3 text-base font-semibold no-underline transition-colors hover:no-underline"
             href={navigationItem.link}
             skeletonType={DEFAULT_SKELETON_TYPE}
             tabIndex={isHidden ? -1 : undefined}

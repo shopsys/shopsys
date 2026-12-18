@@ -113,7 +113,7 @@ export const PaymentsInOrderSelect: FC<PaymentsInOrderSelectProps> = ({
                         ))}
                     </ul>
                 </div>
-                <div className="flex w-full flex-col vl:items-end items-center gap-2">
+                <div className="vl:items-end flex w-full flex-col items-center gap-2">
                     {isSelectedPaymentEqualsToOrderPayment ? (
                         <GoPayGateway
                             requiresAction

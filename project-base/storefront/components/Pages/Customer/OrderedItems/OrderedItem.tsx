@@ -44,8 +44,8 @@ export const OrderedItem: FC<OrderedItemProps> = ({ orderedItem }) => {
     };
 
     return (
-        <div className="flex flex-col gap-5 rounded-md bg-background-more p-4 vl:p-6">
-            <div className="flex vl:flex-row flex-col vl:items-start gap-4">
+        <div className="bg-background-more vl:p-6 flex flex-col gap-5 rounded-md p-4">
+            <div className="vl:flex-row vl:items-start flex flex-col gap-4">
                 <Image
                     priority
                     alt={generateProductImageAlt(
@@ -76,7 +76,7 @@ export const OrderedItem: FC<OrderedItemProps> = ({ orderedItem }) => {
                             value={
                                 <ExtendedNextLink
                                     type="orderDetail"
-                                    className="font-semibold text-sm"
+                                    className="text-sm font-semibold"
                                     href={{
                                         pathname: customerOrderDetailUrl,
                                         query: { orderNumber: orderedItem.order.number },

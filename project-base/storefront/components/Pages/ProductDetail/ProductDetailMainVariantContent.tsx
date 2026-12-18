@@ -78,8 +78,8 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
             <ProductMetadata product={product} />
 
             <VerticalStack gap="md">
-                <Webline className="flex vl:grid vl:grid-cols-[3fr_2fr] vl:grid-rows-[auto_1fr] flex-col gap-6 vl:gap-y-2">
-                    <div className="order-1 vl:col-start-2 vl:row-start-1 flex flex-col">
+                <Webline className="vl:grid vl:grid-cols-[3fr_2fr] vl:grid-rows-[auto_1fr] vl:gap-y-2 flex flex-col gap-6">
+                    <div className="vl:col-start-2 vl:row-start-1 order-1 flex flex-col">
                         <ProductDetailHeading
                             heading={product.seo.h1}
                             name={product.name}
@@ -88,7 +88,7 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
                         />
                     </div>
 
-                    <div className="order-2 vl:col-start-1 vl:row-span-2 vl:row-start-1 min-w-0">
+                    <div className="vl:col-start-1 vl:row-span-2 vl:row-start-1 order-2 min-w-0">
                         <ProductDetailGallery
                             categoryName={product.mainCategory?.name}
                             flags={product.flags}
@@ -99,7 +99,7 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
                         />
                     </div>
 
-                    <div className="order-3 vl:col-start-2 vl:row-start-2 flex w-full flex-1 flex-col gap-5">
+                    <div className="vl:col-start-2 vl:row-start-2 order-3 flex w-full flex-1 flex-col gap-5">
                         <ProductDetailInfo
                             brand={product.brand}
                             catalogNumber={product.catalogNumber}
@@ -108,7 +108,7 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
                         />
 
                         {product.variants.length > 0 && (
-                            <div className="flex flex-col gap-4 rounded-xl bg-background-more p-4 sm:p-5">
+                            <div className="bg-background-more flex flex-col gap-4 rounded-xl p-4 sm:p-5">
                                 <a
                                     href={`#${PRODUCT_VARIANTS_ID}`}
                                     className={twMergeCustom(

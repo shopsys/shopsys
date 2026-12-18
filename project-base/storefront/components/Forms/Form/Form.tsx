@@ -82,7 +82,7 @@ export const FormBlockWrapper: FC = ({ children, className }) => {
     return (
         <fieldset
             className={twMergeCustom(
-                'flex min-w-0 flex-col gap-5 rounded-xl bg-background-more p-5 vl:px-20 py-8',
+                'bg-background-more vl:px-20 flex min-w-0 flex-col gap-5 rounded-xl p-5 py-8',
                 className,
             )}
         >
@@ -93,7 +93,7 @@ export const FormBlockWrapper: FC = ({ children, className }) => {
 
 export const FormBlockAgreements: FC = ({ children, className }) => {
     return (
-        <fieldset className={twMergeCustom('flex flex-col gap-4 px-5 vl:px-20 py-6', className)}>{children}</fieldset>
+        <fieldset className={twMergeCustom('vl:px-20 flex flex-col gap-4 px-5 py-6', className)}>{children}</fieldset>
     );
 };
 

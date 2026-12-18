@@ -229,14 +229,14 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
                         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                             <h2 className="h4 flex items-center gap-2">
                                 {isTransportSelected && (
-                                    <CheckmarkIcon aria-hidden="true" className="size-5 shrink-0 text-text-success" />
+                                    <CheckmarkIcon aria-hidden="true" className="text-text-success size-5 shrink-0" />
                                 )}
                                 {transportHeading}
                             </h2>
 
                             <AnimatePresence initial={false}>
                                 {!!transport && transports.length > 1 && (
-                                    <AnimateCollapseDiv className="flex! relative flex-col" keyName="transport-reset">
+                                    <AnimateCollapseDiv className="relative flex! flex-col" keyName="transport-reset">
                                         <ResetButton
                                             disabled={isTransportSelectionLoading}
                                             text={t('Change transport type')}
@@ -255,7 +255,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
                                 <AnimatePresence initial={false}>
                                     {shouldShowSelectedTransport && (
                                         <AnimateCollapseDiv
-                                            className="block! relative"
+                                            className="relative block!"
                                             disableAnimation={transports.length === 1}
                                             keyName="transport-selected"
                                         >
@@ -274,7 +274,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
                                 <AnimatePresence initial={false}>
                                     {shouldShowTransportList && (
                                         <AnimateCollapseDiv
-                                            className="block! relative"
+                                            className="relative block!"
                                             disableAnimation={transports.length === 1}
                                             keyName="transport-list"
                                         >
@@ -320,7 +320,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
 
             <AnimatePresence initial={false}>
                 {(shouldShowGiftVoucherWarning || shouldShowPaidByGiftVoucherInfo) && (
-                    <AnimateCollapseDiv className="flex! relative flex-col" keyName="gift-voucher-payment-info">
+                    <AnimateCollapseDiv className="relative flex! flex-col" keyName="gift-voucher-payment-info">
                         <div className="mt-12">
                             {shouldShowGiftVoucherWarning ? (
                                 <GiftVouchersExceedPayableAmountWarning
@@ -337,7 +337,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
             <AnimatePresence initial={false}>
                 {transport !== null && !isNothingLeftToPay && (
                     <AnimateCollapseDiv
-                        className="flex! relative mt-12 flex-col"
+                        className="relative mt-12 flex! flex-col"
                         keyName="payments-list"
                         tid={TIDs.pages_order_payment}
                     >
@@ -354,7 +354,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
                                         {isPaymentSelected && (
                                             <CheckmarkIcon
                                                 aria-hidden="true"
-                                                className="size-5 shrink-0 text-text-success"
+                                                className="text-text-success size-5 shrink-0"
                                             />
                                         )}
                                         {paymentHeading}
@@ -363,7 +363,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
                                     <AnimatePresence initial={false}>
                                         {payment !== null && selectablePayments.length > 1 && (
                                             <AnimateCollapseDiv
-                                                className="flex! relative flex-col"
+                                                className="relative flex! flex-col"
                                                 keyName="payment-reset"
                                             >
                                                 <ResetButton
@@ -384,7 +384,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
                                         <AnimatePresence initial={false}>
                                             {shouldShowSelectedPayment && (
                                                 <AnimateCollapseDiv
-                                                    className="block! relative"
+                                                    className="relative block!"
                                                     disableAnimation={selectablePayments.length === 1}
                                                     keyName="payment-selected"
                                                 >
@@ -402,7 +402,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
                                         <AnimatePresence initial={false}>
                                             {shouldShowPaymentList && (
                                                 <AnimateCollapseDiv
-                                                    className="block! relative"
+                                                    className="relative block!"
                                                     disableAnimation={selectablePayments.length === 1}
                                                     keyName="payment-list"
                                                 >
@@ -432,7 +432,7 @@ type ResetButtonProps = { text: string; onClick: () => void; tid: string; disabl
 
 const ResetButton: FC<ResetButtonProps> = ({ text, onClick, tid, disabled }) => (
     <button
-        className="cursor-pointer font-secondary font-semibold text-sm underline hover:no-underline"
+        className="font-secondary cursor-pointer text-sm font-semibold underline hover:no-underline"
         data-tid={tid}
         disabled={disabled}
         tabIndex={0}

@@ -115,14 +115,14 @@ export const ProductDetailAddToCart: FC<ProductDetailAddToCartProps> = ({
     return (
         <div className={twJoin('relative flex w-full', !isFullWidth && 'sm:max-w-60')}>
             {isAddToCartPending && (
-                <Loader className="absolute inset-0 z-overlay flex h-full w-full items-center justify-center rounded-sm bg-background-more py-2 opacity-50" />
+                <Loader className="z-overlay bg-background-more absolute inset-0 flex h-full w-full items-center justify-center rounded-sm py-2 opacity-50" />
             )}
 
             <Button
                 aria-haspopup="dialog"
                 aria-label={addToCartAriaLabel}
                 className={twJoin(
-                    'h-auto w-full whitespace-normal text-balance',
+                    'h-auto w-full text-balance whitespace-normal',
                     buttonSize !== 'xlarge' && 'min-h-9',
                     buttonSize === 'large' && 'sm:min-h-10',
                     buttonSize === 'xlarge' && 'min-h-14',

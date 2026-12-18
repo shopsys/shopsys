@@ -18,7 +18,7 @@ export const ProductListItemGalleryControls: FC<ProductListItemGalleryControlsPr
 
     return (
         <div
-            className="pointer-events-none absolute top-10 right-2.5 left-2.5 z-above vl:flex hidden items-center justify-between opacity-0 transition-opacity duration-200 vl:group-focus-within:opacity-100 vl:group-hover:opacity-100 motion-reduce:transition-none"
+            className="z-above vl:flex vl:group-focus-within:opacity-100 vl:group-hover:opacity-100 pointer-events-none absolute top-10 right-2.5 left-2.5 hidden items-center justify-between opacity-0 transition-opacity duration-200 motion-reduce:transition-none"
             style={{ height: imageHeight }}
         >
             <MediaCarouselNavigationButton

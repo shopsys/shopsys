@@ -19,7 +19,7 @@ export const HeaderContact: FC = () => {
                             phone,
                             openingHours,
                         })}
-                        className="rounded-md font-bold text-header-foreground no-underline hover:text-header-foreground focus-visible:ring-1"
+                        className="text-header-foreground hover:text-header-foreground rounded-md font-bold no-underline focus-visible:ring-1"
                         href={`tel:${cleanPhone}`}
                         tid={TIDs.simple_header_contact}
                     >
@@ -27,7 +27,7 @@ export const HeaderContact: FC = () => {
                         {phone}
                     </a>
 
-                    <p className="hidden text-header-foreground text-sm lg:block"> {openingHours}</p>
+                    <p className="text-header-foreground hidden text-sm lg:block"> {openingHours}</p>
                 </div>
             </div>
         </div>

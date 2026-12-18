@@ -34,7 +34,7 @@ export const ColorPreview: FC<ColorPreviewProps> = ({
             style={{ backgroundColor: hasImage ? undefined : (rgbHex ?? undefined) }}
             className={twMergeCustom(
                 'relative flex size-4 shrink-0 justify-center overflow-hidden rounded-sm',
-                !hasImage && 'border border-icon-default',
+                !hasImage && 'border-icon-default border',
                 className,
             )}
         >

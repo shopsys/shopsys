@@ -14,7 +14,7 @@ export const OrderConfirmationStep: FC<OrderConfirmationStepProps> = ({ step: { 
                         'flex size-8 items-center justify-center rounded-full sm:size-11',
                         state === FlowTypeStateEnum.Active && 'bg-text-accent text-text-inverted',
                         state === FlowTypeStateEnum.Inactive &&
-                            'border border-border-default bg-background-default text-text-accent',
+                            'border-border-default bg-background-default text-text-accent border',
                         state === FlowTypeStateEnum.Error && 'bg-background-error text-text-inverted',
                     )}
                 >
@@ -23,7 +23,7 @@ export const OrderConfirmationStep: FC<OrderConfirmationStepProps> = ({ step: { 
 
                 <span
                     className={twJoin(
-                        'h5 text-center text-xs sm:text-sm lg:text-md',
+                        'h5 lg:text-md text-center text-xs sm:text-sm',
                         state === FlowTypeStateEnum.Error && 'text-text-error',
                     )}
                 >

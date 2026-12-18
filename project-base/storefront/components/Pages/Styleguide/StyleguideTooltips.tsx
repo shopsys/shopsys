@@ -27,6 +27,6 @@ const TooltipBox: FC<{ label: string; placement?: 'top' | 'bottom' | 'left' | 'r
     children,
 }) => (
     <Tooltip label={label} placement={placement}>
-        <div className="rounded-full bg-background-brand-less px-2 py-1 text-text-inverted">{children}</div>
+        <div className="bg-background-brand-less text-text-inverted rounded-full px-2 py-1">{children}</div>
     </Tooltip>
 );

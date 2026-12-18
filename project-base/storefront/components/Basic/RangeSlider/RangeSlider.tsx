@@ -205,9 +205,9 @@ export const RangeSlider: FC<RangeSliderProps> = ({
                     onTouchEnd={handleMaxValueThumbCallback}
                 />
                 <div className="relative w-full">
-                    <div className="absolute z-1 h-0.5 w-full rounded-sm bg-border-less" />
+                    <div className="bg-border-less absolute z-1 h-0.5 w-full rounded-sm" />
                     <div className="relative mx-auto flex w-[calc(100%-32px)]">
-                        <div className="absolute z-2 h-0.5 bg-input-fill" ref={range} />
+                        <div className="bg-input-fill absolute z-2 h-0.5" ref={range} />
                     </div>
                 </div>
             </div>

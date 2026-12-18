@@ -35,13 +35,13 @@ export const MobileBottomSearchWithOverlay: FC<MobileBottomSearchWithOverlayProp
         <>
             <button
                 aria-label={t('Close search overlay', { ns: 'accessibility' })}
-                className="fixed inset-0 z-aboveOverlay cursor-pointer border-0 bg-overlay-default p-0"
+                className="z-aboveOverlay bg-overlay-default fixed inset-0 cursor-pointer border-0 p-0"
                 type="button"
                 onClick={onClose}
             />
 
             <div
-                className="pointer-events-none fixed inset-x-0 top-5 z-aboveOverlay flex justify-center px-5"
+                className="z-aboveOverlay pointer-events-none fixed inset-x-0 top-5 flex justify-center px-5"
                 data-header-theme={HEADER_THEME}
                 style={{ transform: `translateY(${visualViewportOffsetTop}px)` }}
             >

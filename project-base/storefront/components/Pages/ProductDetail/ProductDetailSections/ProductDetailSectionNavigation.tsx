@@ -110,7 +110,7 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
             <div aria-hidden="true" className="h-0" ref={sentinelRef} />
             <div
                 className={twMergeCustom(
-                    'sticky top-(--sticky-navigation-offset,0px) z-menu bg-background-default transition-[top,box-shadow] duration-200',
+                    'z-menu bg-background-default sticky top-(--sticky-navigation-offset,0px) transition-[top,box-shadow] duration-200',
                     isNavigationSticky && 'shadow-md',
                     !isSectionNavigationVisible && 'h-0',
                 )}
@@ -120,7 +120,7 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                     className={twMergeCustom(
                         'flex items-center gap-6 py-4',
                         !isSectionNavigationVisible &&
-                            'absolute inset-x-0 top-0 justify-end bg-background-default shadow-md',
+                            'bg-background-default absolute inset-x-0 top-0 justify-end shadow-md',
                         !isSectionNavigationVisible && (!product || !isDesktop || !isNavigationSticky) && 'hidden',
                     )}
                 >

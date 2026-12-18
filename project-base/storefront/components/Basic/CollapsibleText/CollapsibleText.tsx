@@ -119,7 +119,7 @@ export const CollapsibleText: FC<CollapsibleTextProps> = ({ text, textClassName 
                     'relative max-w-2xl overflow-hidden',
                     !showFullDescription &&
                         shouldShowButton &&
-                        "after:pointer-events-none after:absolute after:bottom-0 after:left-0 after:h-6 after:w-full after:bg-linear-to-t/srgb after:from-background-default after:to-transparent after:content-['']",
+                        "after:bg-linear-to-t/srgb after:from-background-default after:pointer-events-none after:absolute after:bottom-0 after:left-0 after:h-6 after:w-full after:to-transparent after:content-['']",
                     textClassName,
                 )}
             >
@@ -137,7 +137,7 @@ export const CollapsibleText: FC<CollapsibleTextProps> = ({ text, textClassName 
                 aria-expanded={showFullDescription}
                 type="button"
                 className={twJoin(
-                    'group flex cursor-pointer items-center gap-2 font-secondary font-semibold text-link-default text-sm no-underline hover:text-link-hovered',
+                    'group font-secondary text-link-default hover:text-link-hovered flex cursor-pointer items-center gap-2 text-sm font-semibold no-underline',
                     !shouldShowButton && 'invisible',
                 )}
                 onClick={handleButtonClick}

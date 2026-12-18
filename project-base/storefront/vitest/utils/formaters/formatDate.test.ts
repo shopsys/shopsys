@@ -217,7 +217,7 @@ describe('formatDate', () => {
             expect(result).toBe('30. 3. 2024 11:30');
         });
 
-        test('handles Europe/Prague timezone', () => {
+        test('handles Europe/Prague switch from winter to summer time', () => {
             initIntlDateTimeFormatterLocale('cs');
             // Prague is UTC+1 in winter, UTC+2 in summer
             // March 31, 2024 before 2am is in winter time (CET, UTC+1)

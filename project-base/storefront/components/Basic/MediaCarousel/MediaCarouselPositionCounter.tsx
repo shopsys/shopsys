@@ -28,7 +28,7 @@ export const MediaCarouselPositionCounter: FC<MediaCarouselPositionCounterProps>
             aria-label={positionLabel}
             aria-live="polite"
             className={twMergeCustom(
-                'pointer-events-none rounded-full bg-background-dark/40 px-2 py-1 text-text-inverted text-xs backdrop-blur-xs transition-opacity duration-200 motion-reduce:transition-none',
+                'bg-background-dark/40 text-text-inverted pointer-events-none rounded-full px-2 py-1 text-xs backdrop-blur-xs transition-opacity duration-200 motion-reduce:transition-none',
                 isVisible ? 'opacity-100' : 'opacity-0',
                 className,
             )}

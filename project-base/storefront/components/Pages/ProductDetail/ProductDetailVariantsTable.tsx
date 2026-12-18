@@ -39,7 +39,7 @@ export const ProductVariantsTable: FC<ProductVariantsTableProps> = ({ deliveryOp
     return (
         <Webline>
             <ul
-                className="grid scroll-mt-fixed-header grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-1"
+                className="scroll-mt-fixed-header grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-1"
                 id={PRODUCT_VARIANTS_ID}
                 tabIndex={-1}
             >
@@ -99,7 +99,7 @@ const ProductVariantRow: FC<ProductVariantRowProps> = ({ variant, index, onAvail
 
     return (
         <li
-            className="mx-auto flex w-full max-w-sm flex-col gap-2 rounded-xl bg-background-more p-4 vl:p-5 md:max-w-none"
+            className="bg-background-more vl:p-5 mx-auto flex w-full max-w-sm flex-col gap-2 rounded-xl p-4 md:max-w-none"
             data-tid={TIDs.pages_productdetail_variant_ + variant.catalogNumber}
         >
             <div className="flex w-full flex-col items-center gap-2 lg:grid lg:grid-cols-[4rem_minmax(0,1fr)_minmax(10rem,1fr)_auto] lg:gap-4">
@@ -121,7 +121,7 @@ const ProductVariantRow: FC<ProductVariantRowProps> = ({ variant, index, onAvail
                     />
                 </div>
 
-                <div className="wrap-break-word line-clamp-2 min-h-10 min-w-0 text-center font-secondary font-semibold text-sm lg:line-clamp-none lg:min-h-fit lg:text-left">
+                <div className="font-secondary line-clamp-2 min-h-10 min-w-0 text-center text-sm font-semibold wrap-break-word lg:line-clamp-none lg:min-h-fit lg:text-left">
                     {variant.fullName}
                 </div>
 

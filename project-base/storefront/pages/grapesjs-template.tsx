@@ -32,7 +32,7 @@ const Index: FC = () => {
                     <div className="flex flex-wrap items-center gap-x-1 gap-y-3 py-3 lg:gap-x-7 lg:pt-6 lg:pb-5">
                         <Logo />
 
-                        <div className="order-6 vl:order-2 h-12 w-full vl:flex-1 transition lg:relative lg:order-4 lg:w-full">
+                        <div className="vl:order-2 vl:flex-1 order-6 h-12 w-full transition lg:relative lg:order-4 lg:w-full">
                             <AutocompleteSearch />
                         </div>
 
@@ -40,7 +40,7 @@ const Index: FC = () => {
                             <MenuIconic />
                         </div>
 
-                        <CartInHeader className="order-3 vl:order-4" />
+                        <CartInHeader className="vl:order-4 order-3" />
                     </div>
 
                     {navigationData?.navigation && <Navigation navigation={navigationData.navigation} />}
@@ -65,7 +65,7 @@ const Index: FC = () => {
 
             <footer
                 data-footer-theme={FOOTER_THEME}
-                className="mt-auto h-fit bg-footer-background-accent-less text-footer-foreground"
+                className="bg-footer-background-accent-less text-footer-foreground mt-auto h-fit"
             >
                 <NewsletterForm />
                 <Footer footerArticles={footerArticles} />

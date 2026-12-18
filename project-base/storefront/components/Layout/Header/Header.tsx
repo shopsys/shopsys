@@ -29,16 +29,16 @@ export const Header: FC<HeaderProps> = ({ hreflangLinks, simpleHeader }) => {
                 </div>
             ) : (
                 <div
-                    className="group/header flex flex-wrap items-center vl:gap-x-7 gap-y-3 pt-3 vl:pt-6 pb-3 vl:pb-1"
+                    className="group/header vl:gap-x-7 vl:pt-6 vl:pb-1 flex flex-wrap items-center gap-y-3 pt-3 pb-3"
                     data-tid={TIDs.header}
                 >
                     <Logo />
 
-                    <div className="vl:relative order-6 vl:order-2 vl:block hidden h-12 w-full vl:max-w-100 vl:flex-1 transition xl:ml-12">
+                    <div className="vl:relative vl:order-2 vl:block vl:max-w-100 vl:flex-1 order-6 hidden h-12 w-full transition xl:ml-12">
                         <DeferredAutocompleteSearch isDesktop={isDesktop} />
                     </div>
 
-                    <div className="order-2 ml-auto vl:flex hidden">
+                    <div className="vl:flex order-2 ml-auto hidden">
                         <DeferredMenuIconic isDesktop={isDesktop} />
                     </div>
 

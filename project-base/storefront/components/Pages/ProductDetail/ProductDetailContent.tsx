@@ -63,8 +63,8 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
             <ProductMetadata product={product} />
 
             <VerticalStack gap="md">
-                <Webline className="flex vl:grid vl:grid-cols-[3fr_2fr] vl:grid-rows-[auto_1fr] flex-col gap-6 vl:gap-y-2">
-                    <div className="order-1 vl:col-start-2 vl:row-start-1 flex flex-col">
+                <Webline className="vl:grid vl:grid-cols-[3fr_2fr] vl:grid-rows-[auto_1fr] vl:gap-y-2 flex flex-col gap-6">
+                    <div className="vl:col-start-2 vl:row-start-1 order-1 flex flex-col">
                         <ProductDetailHeading
                             heading={product.seo.h1}
                             name={product.name}
@@ -73,7 +73,7 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
                         />
                     </div>
 
-                    <div className="order-2 vl:col-start-1 vl:row-span-2 vl:row-start-1 min-w-0">
+                    <div className="vl:col-start-1 vl:row-span-2 vl:row-start-1 order-2 min-w-0">
                         <ProductDetailGallery
                             categoryName={product.mainCategory?.name}
                             flags={product.flags}
@@ -84,7 +84,7 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
                         />
                     </div>
 
-                    <div className="order-3 vl:col-start-2 vl:row-start-2 flex w-full flex-1 flex-col gap-5">
+                    <div className="vl:col-start-2 vl:row-start-2 order-3 flex w-full flex-1 flex-col gap-5">
                         <ProductDetailInfo
                             brand={product.brand}
                             catalogNumber={product.catalogNumber}
@@ -94,14 +94,14 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
 
                         {product.usps.length > 0 && <ProductDetailUsps usps={product.usps} />}
 
-                        <div className="flex min-w-0 flex-col gap-6 rounded-xl bg-background-more p-4 sm:p-5">
+                        <div className="bg-background-more flex min-w-0 flex-col gap-6 rounded-xl p-4 sm:p-5">
                             <div className="flex flex-col gap-2">
                                 <ProductDetailPrice productPrice={product.price} />
                                 <ProductDetailAvailability product={product} />
                             </div>
 
                             {(isWatchdogButtonVisible || isPurchaseActionVisible) && (
-                                <div className="flex w-full min-w-0 max-w-80 flex-col gap-3">
+                                <div className="flex w-full max-w-80 min-w-0 flex-col gap-3">
                                     {isWatchdogButtonVisible && (
                                         <WatchDogButton
                                             className="h-auto min-h-14 w-full text-balance"
@@ -127,8 +127,8 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
                         </div>
 
                         {product.promotionBuyQuantity !== null && product.promotionFreeQuantity !== null && (
-                            <div className="flex flex-col gap-4 rounded-xl bg-background-more p-3 sm:p-6">
-                                <div className="font-semibold text-sm text-text-accent">
+                            <div className="bg-background-more flex flex-col gap-4 rounded-xl p-3 sm:p-6">
+                                <div className="text-text-accent text-sm font-semibold">
                                     {t('Buy {{ count }} pieces', { count: product.promotionBuyQuantity })}{' '}
                                     {t('and receive {{ count }} pieces for free.', {
                                         count: product.promotionFreeQuantity,

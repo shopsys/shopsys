@@ -29,7 +29,7 @@ export const ProductDetailAvailability: FC<ProductDetailAvailabilityProps> = ({ 
         <ProductAvailability
             availability={product.availability}
             availableStoresCount={product.availableStoresCount}
-            className={isInteractive ? 'transition-colors group-hover/availability:text-link-hovered' : undefined}
+            className={isInteractive ? 'group-hover/availability:text-link-hovered transition-colors' : undefined}
             isPersonalPickupOnly={product.isPersonalPickupOnly}
             displayMode="detail"
             isInquiryType={product.isInquiryType}
@@ -57,7 +57,7 @@ export const ProductDetailAvailability: FC<ProductDetailAvailabilityProps> = ({ 
                 productAvailability
             )}
             {canOrderUnavailableProduct && (
-                <p className="font-secondary text-sm text-text-less">
+                <p className="font-secondary text-text-less text-sm">
                     {product.availability.status === TypeAvailabilityStatusEnum.ExpectedRestock
                         ? t("You can order this item now. We'll ship it once it's back in stock.")
                         : t('You can order this item now. The restock date is not yet known.')}
