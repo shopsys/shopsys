@@ -8,6 +8,7 @@ import { useEffect, useEffectEvent, useState } from 'react';
 import { DefaultProductFiltersMapType } from 'store/slices/createSeoCategorySlice';
 import { useSessionStore } from 'store/useSessionStore';
 import { FilterOptionsUrlQueryType } from 'types/productFilter';
+import { throwOnInternalServerError } from 'utils/errors/internalServerError';
 import { buildNewQueryAfterFilterChange } from 'utils/filterOptions/buildNewQueryAfterFilterChange';
 import { getFilterWithoutEmpty } from 'utils/filterOptions/getFilterWithoutEmpty';
 import { mapParametersFilter } from 'utils/filterOptions/mapParametersFilter';
@@ -37,14 +38,16 @@ export const useCategoryDetailData = (
     const setWasRedirectedToSeoCategory = useSessionStore((s) => s.setWasRedirectedToSeoCategory);
     const isInSeoRedirectedCategory = lastSeoCategoryRedirect === urlSlug;
 
-    const [{ data: categoryDetailData, fetching: isCategoryFetching }] = useCategoryDetailQuery({
-        variables: {
-            urlSlug,
-            orderingMode: currentSort,
-            filter: mappedProductFilter,
-        },
-        pause: isInSeoRedirectedCategory,
-    });
+    const [{ data: categoryDetailData, fetching: isCategoryFetching, error: categoryDetailError }] =
+        useCategoryDetailQuery({
+            variables: {
+                urlSlug,
+                orderingMode: currentSort,
+                filter: mappedProductFilter,
+            },
+            pause: isInSeoRedirectedCategory,
+        });
+    throwOnInternalServerError(categoryDetailError);
 
     const hasFetchedWithCurrentUrl = lastUsedUrl === urlSlug;
     const isFetchingVisible =
