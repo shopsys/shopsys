@@ -379,8 +379,12 @@ export type TypeBlogArticle = TypeArticleInterface & TypeBreadcrumb & TypeHrefla
   modifiedAt: Maybe<Scalars['DateTime']['output']>;
   /** The blog article title */
   name: Scalars['String']['output'];
+  /** The published blog article with the same main blog category right after this one by publish date (the newer one) */
+  nextBlogArticle: Maybe<TypeBlogArticle>;
   /** The blog article perex */
   perex: Maybe<Scalars['String']['output']>;
+  /** The published blog article with the same main blog category right before this one by publish date (the older one) */
+  previousBlogArticle: Maybe<TypeBlogArticle>;
   /** Date and time of the blog article publishing */
   publishDate: Maybe<Scalars['DateTime']['output']>;
   /** Estimated reading time of the blog article text in minutes (0 when the article has no text) */

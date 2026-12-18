@@ -3099,11 +3099,29 @@ The blog article title
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="blogarticle.nextblogarticle">nextBlogArticle</strong></td>
+<td valign="top"><a href="#blogarticle">BlogArticle</a></td>
+<td>
+
+The published blog article with the same main blog category right after this one by publish date (the newer one)
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="blogarticle.perex">perex</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td>
 
 The blog article perex
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="blogarticle.previousblogarticle">previousBlogArticle</strong></td>
+<td valign="top"><a href="#blogarticle">BlogArticle</a></td>
+<td>
+
+The published blog article with the same main blog category right before this one by publish date (the older one)
 
 </td>
 </tr>
