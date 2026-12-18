@@ -320,9 +320,10 @@ jobs:
                     JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
                     JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
                     CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+                    AGENT_SKILLS_TOKEN: ${{ secrets.AGENT_SKILLS_TOKEN }}
                 run: |
                     MISSING=""
-                    for SECRET in JIRA_URL JIRA_EMAIL JIRA_TOKEN CLAUDE_CODE_OAUTH_TOKEN; do
+                    for SECRET in JIRA_URL JIRA_EMAIL JIRA_TOKEN CLAUDE_CODE_OAUTH_TOKEN AGENT_SKILLS_TOKEN; do
                         [[ -z "${!SECRET}" ]] && MISSING="${MISSING} ${SECRET}"
                     done
                     if [[ -n "$MISSING" ]]; then
@@ -336,6 +337,11 @@ jobs:
                 uses: actions/download-artifact@v8
                 with:
                     name: nightly-report
+            -   name: Fetch agent skills
+                uses: ./.github/actions/fetch-agent-skills
+                with:
+                    token: ${{ secrets.AGENT_SKILLS_TOKEN }}
+                    skill: nightly-triage
             -   name: Run Claude nightly triage
                 uses: anthropics/claude-code-action@v1
                 env:

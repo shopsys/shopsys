@@ -32,6 +32,12 @@ jobs:
                 env:
                     BASE_REF: ${{ github.event.pull_request.base.ref }}
 
+            -   name: Fetch agent skills
+                uses: ./.github/actions/fetch-agent-skills
+                with:
+                    token: ${{ secrets.AGENT_SKILLS_TOKEN }}
+                    skill: security-audit
+
             -   name: Run Claude security audit
                 uses: anthropics/claude-code-action@v1
                 env:

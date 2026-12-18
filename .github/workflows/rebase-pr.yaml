@@ -93,6 +93,13 @@ jobs:
                     git config user.name "github-actions[bot]"
                     git config user.email "41898024+github-actions[bot]@users.noreply.github.com"
 
+            -   name: Fetch agent skills as plain files
+                uses: ./.github/actions/fetch-agent-skills
+                with:
+                    token: ${{ secrets.AGENT_SKILLS_TOKEN }}
+                    skill: rebase-autosquash
+                    as-plain-files: true
+
             -   name: Run Claude rebase
                 uses: anthropics/claude-code-action@v1
                 env:

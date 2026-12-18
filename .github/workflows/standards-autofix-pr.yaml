@@ -149,6 +149,24 @@ jobs:
                     fi
                     echo "SKILL_ARGS=${SKILL_ARGS}" >> $GITHUB_OUTPUT
 
+            -   name: Check out the agent skills action of this workflow
+                uses: actions/checkout@v7
+                with:
+                    ref: ${{ github.sha }}
+                    path: .workflow-actions
+                    sparse-checkout: .github/actions/fetch-agent-skills
+                    sparse-checkout-cone-mode: false
+                    persist-credentials: false
+
+            -   name: Fetch agent skills
+                uses: ./.workflow-actions/.github/actions/fetch-agent-skills
+                with:
+                    token: ${{ secrets.AGENT_SKILLS_TOKEN }}
+                    skill: standards-autofix
+
+            -   name: Remove the agent skills action of this workflow
+                run: rm -r .workflow-actions
+
             -   name: Run Claude standards autofix
                 uses: anthropics/claude-code-action@v1
                 with:
@@ -189,7 +207,7 @@ jobs:
                         exit 1
                     fi
 
-                    if ! git diff --quiet "${HEAD_SHA}..HEAD" -- .github .agents .claude AGENTS.md CLAUDE.md project-base/.agents project-base/.claude project-base/AGENTS.md project-base/CLAUDE.md; then
+                    if ! git diff --quiet "${HEAD_SHA}..HEAD" -- .github .agents .claude .cursor .gitmodules AGENTS.md CLAUDE.md project-base/.agent-skills project-base/.agents project-base/.claude project-base/.gitmodules project-base/AGENTS.md project-base/CLAUDE.md; then
                         echo "::error::Refusing to push - the autofixer modified CI or agent-instruction files."
                         exit 1
                     fi
