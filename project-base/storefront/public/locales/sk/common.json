@@ -624,6 +624,7 @@
     "products count_many": "produktov",
     "products count_other": "produktov",
     "Products from the order were added to your cart": "Produkty z objednávky sme pridali do košíka",
+    "Products you have saved for later.": "Produkty, ktoré ste si uložili na neskôr.",
     "ProductsNoResults": "Pre vaše presné vyhľadávanie momentálne nemáme žiadne výsledky. <0/> Skúste byť viac špecifický, alebo sa pozrite, či ste nevyfiltrovali neexistujúce údaje.",
     "Promo price expires in": "Akčná cena vyprší za",
     "Promotion {{ x }} + {{ y }} free": "Akcia {{ x }} + {{ y }} zadarmo",

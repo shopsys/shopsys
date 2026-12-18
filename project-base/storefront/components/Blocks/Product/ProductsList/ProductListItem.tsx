@@ -50,6 +50,8 @@ export type ProductItemProps = {
     productListViewMode?: ProductListViewModeType;
     imageCount?: number;
     isWithImageGallery?: boolean;
+    // The list is next to a side navigation, so the list view keeps its compact layout on wide screens
+    isInNarrowList?: boolean;
 } & FunctionComponentProps;
 
 export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
@@ -77,6 +79,7 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
             productListViewMode = 'grid',
             imageCount,
             isWithImageGallery = false,
+            isInNarrowList = false,
         },
         ref,
     ) => {
@@ -103,6 +106,7 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
                     gtmProductListName={gtmProductListName}
                     highlightBadgeText={highlightBadgeText}
                     isComparisonVariantSelection={isComparisonVariantSelection}
+                    isInNarrowList={isInNarrowList}
                     isProductInComparison={isProductInComparison}
                     isProductInWishlist={isProductInWishlist}
                     isWishlistVariantSelection={isWishlistVariantSelection}
