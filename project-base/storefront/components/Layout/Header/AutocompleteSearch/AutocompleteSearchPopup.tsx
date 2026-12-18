@@ -1,6 +1,7 @@
 import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
 import { Button } from 'components/Forms/Button/Button';
+import { TIDs } from 'cypress/tids';
 import { m } from 'framer-motion';
 import { TypeAutocompleteFavoritesQuery } from 'graphql/requests/autocomplete/queries/AutocompleteFavoritesQuery.generated';
 import { TypeAutocompleteSearchQuery } from 'graphql/requests/search/queries/AutocompleteSearchQuery.generated';
@@ -99,12 +100,23 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
                     !areAutocompleteSearchDataFetching &&
                     autocompleteSearchResults &&
                     !isWithResults && (
-                        <div className="flex items-center">
-                            <WarningIcon className="text-icon-error mr-2 size-5" />
+                        <div
+                            className="vl:gap-6 flex flex-col gap-5"
+                            data-tid={TIDs.layout_header_search_autocomplete_popup_no_results}
+                        >
+                            <div className="flex items-center">
+                                <WarningIcon className="text-icon-error mr-2 size-5" />
 
-                            <span className="flex-1 text-sm">
-                                {t('Could not find any results for the given query.')}
-                            </span>
+                                <span className="flex-1 text-sm">
+                                    {t('Could not find any results for the given query.')}
+                                </span>
+                            </div>
+
+                            {/* The favorites of the empty field give the customer somewhere to continue. */}
+                            <AutocompleteFavoritesResult
+                                favoritesData={favoritesData}
+                                onClosePopupCallback={onClosePopupCallback}
+                            />
                         </div>
                     )}
 
