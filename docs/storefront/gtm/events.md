@@ -295,7 +295,7 @@ export type GtmAutocompleteResultsViewEventType = GtmEventInterface<
     autocompleteResults: {
       keyword: string; // the search keyword entered by the user
       results: number; // the number of search results found for the user
-      sections: { [key in GtmSectionType]: number }; // an object that maps each section of search results to the number of found results in that particular section
+      sections: { [key in Exclude<GtmSectionType, GtmSectionType.recentSearch>]: number }; // an object that maps each section of search results to the number of found results in that particular section
     };
   }
 >;
@@ -310,9 +310,26 @@ export type GtmAutocompleteResultClickEventType = GtmEventInterface<
   GtmEventType.autocomplete_result_click, // the type of the event
   {
     autocompleteResultClick: {
-      section: GtmSectionType; // the section of the autocomplete results where the result was clicked
+      section: GtmSectionType; // the section of the autocomplete results where the result was clicked, `recentSearch` for a recent search query of the customer
       itemName: string; // the name of the item clicked on
-      keyword: string; // the search keyword used to generate the autocomplete results
+      keyword: string; // the search keyword used to generate the autocomplete results, the recent search query itself for a click on a recent search
+    };
+  }
+>;
+```
+
+## GtmDeleteKeywordEventType
+
+This type is used for tracking when the user deletes a keyword from their recent searches.
+Clearing all recent searches sends one event for each deleted keyword.
+
+```ts
+export type GtmDeleteKeywordEventType = GtmEventInterface<
+  GtmEventType.delete_keyword, // the type of the event
+  {
+    eventParameters: {
+      type: GtmDeleteKeywordType; // where the keyword was deleted, `autocomplete` for recent searches in the autocomplete
+      keyword: string; // the deleted keyword
     };
   }
 >;

@@ -16,6 +16,7 @@ export enum GtmEventType {
     payment_and_transport_view = 'ec.payment_and_transport_view',
     autocomplete_results_view = 'ec.autocomplete_results_view',
     autocomplete_result_click = 'ec.autocomplete_result_click',
+    delete_keyword = 'ec.delete_keyword',
     transport_change = 'ec.transport_change',
     contact_information_view = 'ec.contact_information_view',
     payment = 'ec.payment',
