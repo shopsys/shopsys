@@ -64,7 +64,8 @@ export const SearchNoResults: FC<SearchNoResultsProps> = ({ searchString }) => {
                     <ul className="flex flex-wrap justify-center gap-2" data-tid={TIDs.search_no_results_categories}>
                         {mainNavigationCategories.map((category) => (
                             <li key={category.uuid}>
-                                <Tag href={category.slug} type="category">
+                                {/* The card has the grey of a tag, so the tags take the page background to stay visible. */}
+                                <Tag className="bg-background-default" href={category.slug} type="category">
                                     {category.name}
                                 </Tag>
                             </li>
