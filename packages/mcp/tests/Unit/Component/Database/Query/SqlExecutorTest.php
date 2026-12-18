@@ -140,32 +140,100 @@ class SqlExecutorTest extends TestCase
         ];
     }
 
-    public function testExecuteReturnsAtMostConfiguredNumberOfRows(): void
+    public function testExecuteNamesUndefinedColumnWrittenInQuery(): void
     {
-        $queryResult = $this->createStub(Result::class);
-        $queryResult->method('fetchAssociative')
-            ->willReturnOnConsecutiveCalls(
-                ['id' => 1],
-                ['id' => 2],
-                ['id' => 3],
-                false,
-            );
-
+        $sql = 'SELECT p.calculated_visibility FROM products p LIMIT 5';
         $mcpConnection = $this->createStub(Connection::class);
         $mcpConnection->method('executeQuery')
-            ->willReturn($queryResult);
+            ->willThrowException($this->createDriverException(
+                SqlExecutor::POSTGRES_UNDEFINED_COLUMN_SQLSTATE,
+                "ERROR:  column p.calculated_visibility does not exist\nLINE 1: SELECT p.calculated_visibility FROM products p LIMIT 5\n               ^",
+            ));
+
+        $sqlExecutionResult = $this->createSqlExecutor(
+            $mcpConnection,
+            SqlQueryValidationResult::createValid($sql),
+        )->execute($sql);
+
+        $this->assertEquals(
+            SqlExecutionResult::createInvalid(sprintf(SqlExecutor::ERROR_UNDEFINED_NAMED_COLUMN_FORMAT, 'p.calculated_visibility')),
+            $sqlExecutionResult,
+        );
+    }
+
+    public function testExecuteDoesNotNameUndefinedColumnMissingInQuery(): void
+    {
+        $mcpConnection = $this->createStub(Connection::class);
+        $mcpConnection->method('executeQuery')
+            ->willThrowException($this->createDriverException(
+                SqlExecutor::POSTGRES_UNDEFINED_COLUMN_SQLSTATE,
+                'ERROR:  column "password" does not exist',
+            ));
 
         $sqlExecutionResult = $this->createSqlExecutor(
             $mcpConnection,
             SqlQueryValidationResult::createValid(self::SIMPLE_SELECT_SQL),
         )->execute(self::SIMPLE_SELECT_SQL);
 
+        $this->assertEquals(
+            SqlExecutionResult::createInvalid(SqlExecutor::ERROR_UNDEFINED_COLUMN),
+            $sqlExecutionResult,
+        );
+    }
+
+    public function testExecuteReturnsRowsAsListsOfValuesInOrderOfColumns(): void
+    {
+        $sqlExecutionResult = $this->executeWithQueryResult(
+            ['id', 'id'],
+            [[1, 10]],
+        );
+
         $this->assertTrue($sqlExecutionResult->isValid);
-        $this->assertSame(2, $sqlExecutionResult->data['rowCount'] ?? null);
-        $this->assertSame([
-            ['id' => 1],
-            ['id' => 2],
-        ], $sqlExecutionResult->data['rows'] ?? null);
+        $this->assertSame(['id', 'id'], $sqlExecutionResult->data['columns'] ?? null);
+        $this->assertSame([[1, 10]], $sqlExecutionResult->data['rows'] ?? null);
+        $this->assertSame(1, $sqlExecutionResult->data['row_count'] ?? null);
+        $this->assertFalse($sqlExecutionResult->data['truncated'] ?? null);
+    }
+
+    public function testExecuteReturnsColumnsOfEmptyResult(): void
+    {
+        $sqlExecutionResult = $this->executeWithQueryResult(['id'], []);
+
+        $this->assertSame(['id'], $sqlExecutionResult->data['columns'] ?? null);
+        $this->assertSame([], $sqlExecutionResult->data['rows'] ?? null);
+    }
+
+    public function testExecuteReturnsAtMostConfiguredNumberOfRowsAndMarksResultTruncated(): void
+    {
+        $sqlExecutionResult = $this->executeWithQueryResult(
+            ['id'],
+            [[1], [2], [3]],
+        );
+
+        $this->assertSame(2, $sqlExecutionResult->data['row_count'] ?? null);
+        $this->assertSame([[1], [2]], $sqlExecutionResult->data['rows'] ?? null);
+        $this->assertTrue($sqlExecutionResult->data['truncated'] ?? null);
+    }
+
+    /**
+     * @param list<string> $columnNames
+     * @param list<list<mixed>> $rows
+     */
+    private function executeWithQueryResult(array $columnNames, array $rows): SqlExecutionResult
+    {
+        $queryResult = $this->createStub(Result::class);
+        $queryResult->method('columnCount')->willReturn(count($columnNames));
+        $queryResult->method('getColumnName')->willReturnCallback(fn (int $index): string => $columnNames[$index]);
+        $queryResult->method('fetchNumeric')->willReturnOnConsecutiveCalls(...[...$rows, false]);
+
+        $mcpConnection = $this->createStub(Connection::class);
+        $mcpConnection->method('executeQuery')
+            ->willReturn($queryResult);
+
+        return $this->createSqlExecutor(
+            $mcpConnection,
+            SqlQueryValidationResult::createValid(self::SIMPLE_SELECT_SQL),
+        )->execute(self::SIMPLE_SELECT_SQL);
     }
 
     private function createSqlExecutor(
@@ -183,10 +251,12 @@ class SqlExecutorTest extends TestCase
         );
     }
 
-    private function createDriverException(string $sqlState): DriverException
-    {
-        $pdoException = new PDOException('Database cannot be reached.');
-        $pdoException->errorInfo = [$sqlState, 0, 'Database cannot be reached.'];
+    private function createDriverException(
+        string $sqlState,
+        string $message = 'Database cannot be reached.',
+    ): DriverException {
+        $pdoException = new PDOException($message);
+        $pdoException->errorInfo = [$sqlState, 0, $message];
 
         return new DriverException(
             PdoDriverException::new($pdoException),
