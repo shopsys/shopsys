@@ -60,6 +60,24 @@ class FilterQueryFactory
             ->onlyVisibleOnHomepage($onlyVisibleOnHomepage);
     }
 
+    /**
+     * The published blog article with the same main blog category right before the given one ("desc" sort direction,
+     * the older one) or right after it ("asc" sort direction, the newer one) in the order of the blog category listing
+     */
+    public function createPublishedAdjacentWithSameMainBlogCategory(
+        string $mainBlogCategoryUuid,
+        string $publishDate,
+        string $createdAt,
+        string $uuid,
+        string $sortDirection,
+    ): FilterQuery {
+        return $this->create(0, 1)
+            ->filterByMainCategoryUuid($mainBlogCategoryUuid)
+            ->filterByStatus(BlogArticleStatusEnum::STATUS_PUBLISHED)
+            ->filterByPublishDateUpToNow()
+            ->searchAfterBlogArticle($publishDate, $createdAt, $uuid, $sortDirection);
+    }
+
     public function createFilteredBySlug(string $urlSlug): FilterQuery
     {
         return $this->create()->filterBySlug($urlSlug);

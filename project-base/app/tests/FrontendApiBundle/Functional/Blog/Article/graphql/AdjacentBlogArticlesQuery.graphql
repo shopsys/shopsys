@@ -1,0 +1,10 @@
+query AdjacentBlogArticlesQuery($uuid: Uuid!) {
+    blogArticle(uuid: $uuid) {
+        previousBlogArticle {
+            uuid
+        }
+        nextBlogArticle {
+            uuid
+        }
+    }
+}

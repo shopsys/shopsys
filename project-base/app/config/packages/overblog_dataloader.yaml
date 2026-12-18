@@ -5,6 +5,9 @@ overblog_dataloader:
         additionalServicesByIdsBatchLoader:
             alias: "additional_services_by_ids_batch_loader"
             batch_load_fn: "@Shopsys\\FrontendApiBundle\\Model\\AdditionalService\\AdditionalServicesBatchLoader:loadByProductIdAndAdditionalServiceIds"
+        adjacentBlogArticleBatchLoader:
+            alias: "adjacent_blog_article_batch_loader"
+            batch_load_fn: "@Shopsys\\FrontendApiBundle\\Model\\Blog\\Article\\BlogArticlesBatchLoader:loadAdjacentWithSameMainBlogCategory"
         blogArticlesByBlogCategoryBatchLoader:
             alias: "blog_articles_by_blog_category_batch_loader"
             batch_load_fn: "@Shopsys\\FrontendApiBundle\\Model\\Blog\\Article\\BlogArticlesBatchLoader:loadByBlogCategoriesBatchLoadData"
