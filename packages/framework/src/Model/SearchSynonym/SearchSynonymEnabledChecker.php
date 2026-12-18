@@ -6,11 +6,17 @@ namespace Shopsys\FrameworkBundle\Model\SearchSynonym;
 
 use Shopsys\FrameworkBundle\Component\Domain\Config\DomainConfig;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
+use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
 class SearchSynonymEnabledChecker
 {
+    /**
+     * @param iterable<\Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymDisabledDomainIdsProviderInterface> $disabledDomainIdsProviders
+     */
     public function __construct(
         protected readonly Domain $domain,
+        #[AutowireIterator(SearchSynonymDisabledDomainIdsProviderInterface::TAG)]
+        protected readonly iterable $disabledDomainIdsProviders,
     ) {
     }
 
@@ -41,12 +47,13 @@ class SearchSynonymEnabledChecker
     }
 
     /**
-     * Domains whose search is not served by the native Elasticsearch search, so the synonyms would have no effect there
-     *
      * @return int[]
      */
     protected function getDisabledDomainIds(): array
     {
-        return [];
+        return array_merge(...array_map(
+            static fn (SearchSynonymDisabledDomainIdsProviderInterface $provider) => $provider->getDisabledDomainIds(),
+            [...$this->disabledDomainIdsProviders],
+        ));
     }
 }

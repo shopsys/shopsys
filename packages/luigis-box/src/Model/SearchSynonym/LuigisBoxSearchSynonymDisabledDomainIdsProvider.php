@@ -5,16 +5,13 @@ declare(strict_types=1);
 namespace Shopsys\LuigisBoxBundle\Model\SearchSynonym;
 
 use Override;
-use Shopsys\FrameworkBundle\Component\Domain\Domain;
-use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymEnabledChecker;
+use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymDisabledDomainIdsProviderInterface;
 
-class LuigisBoxSearchSynonymEnabledChecker extends SearchSynonymEnabledChecker
+class LuigisBoxSearchSynonymDisabledDomainIdsProvider implements SearchSynonymDisabledDomainIdsProviderInterface
 {
     public function __construct(
-        Domain $domain,
         protected readonly string $luigisBoxEnabledDomainIds,
     ) {
-        parent::__construct($domain);
     }
 
     /**
@@ -23,7 +20,7 @@ class LuigisBoxSearchSynonymEnabledChecker extends SearchSynonymEnabledChecker
      * {@inheritdoc}
      */
     #[Override]
-    protected function getDisabledDomainIds(): array
+    public function getDisabledDomainIds(): array
     {
         return $this->luigisBoxEnabledDomainIds
             |> (static fn (string $value) => explode(',', $value))
