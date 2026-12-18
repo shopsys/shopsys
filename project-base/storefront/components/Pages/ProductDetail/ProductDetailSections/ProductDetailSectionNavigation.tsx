@@ -2,6 +2,7 @@ import { HorizontalScrollHint } from 'components/Basic/HorizontalScrollHint/Hori
 import { Tag } from 'components/Basic/Tag/Tag';
 import { Webline } from 'components/Layout/Webline/Webline';
 import { TIDs } from 'cypress/tids';
+import { TypeMainVariantDetailFragment } from 'graphql/requests/products/fragments/MainVariantDetailFragment.generated';
 import { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import { twMergeCustom } from 'utils/twMerge';
@@ -20,8 +21,28 @@ type ProductDetailSectionNavigationProps = {
     sections: SectionButton[];
     onSectionClick: (sectionId: string) => void;
     activeSection: string | null;
-    product?: TypeProductDetailFragment;
-    stickyActionBoundaryRef: RefObject<HTMLDivElement | null>;
+    product?: TypeProductDetailFragment | TypeMainVariantDetailFragment;
+    purchaseActionRef: RefObject<HTMLElement | null>;
+    stickyActionBoundaryRef: RefObject<HTMLElement | null>;
+};
+
+/**
+ * The floating action rests above the mobile bottom navigation, so content below its bottom edge is covered.
+ */
+const getFloatingActionBottomOffset = (floatingActionElement: HTMLElement | null) =>
+    floatingActionElement ? Number.parseFloat(window.getComputedStyle(floatingActionElement).bottom) || 0 : 0;
+
+/**
+ * Once the boundary was passed, it must move further away before the floating action returns, so it does not flicker.
+ */
+const getIsBeforeStickyActionBoundary = (
+    stickyActionBoundaryTop: number,
+    visibleAreaBottom: number,
+    wasBeforeStickyActionBoundary: boolean,
+) => {
+    const boundaryHysteresis = wasBeforeStickyActionBoundary ? 0 : STICKY_ACTION_BOUNDARY_HYSTERESIS;
+
+    return stickyActionBoundaryTop > visibleAreaBottom + boundaryHysteresis;
 };
 
 export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationProps> = ({
@@ -29,15 +50,20 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
     onSectionClick,
     activeSection,
     product,
+    purchaseActionRef,
     stickyActionBoundaryRef,
 }) => {
     const buttonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
     const navigationRef = useRef<HTMLDivElement>(null);
     const sentinelRef = useRef<HTMLDivElement>(null);
+    const floatingActionRef = useRef<HTMLDivElement>(null);
     const [isNavigationSticky, setIsNavigationSticky] = useState(false);
+    const [isPurchaseActionOutOfView, setIsPurchaseActionOutOfView] = useState(false);
     const [isBeforeStickyActionBoundary, setIsBeforeStickyActionBoundary] = useState(true);
     const isDesktop = useMediaMin('vl');
     const isSectionNavigationVisible = sections.length > 1;
+    // The desktop sticky action belongs to the section navigation, so a product without sections has none.
+    const hasDesktopStickyAction = product?.__typename === 'RegularProduct' && sections.length > 0;
 
     useEffect(() => {
         let animationFrameId: number | null = null;
@@ -50,7 +76,10 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
             animationFrameId = window.requestAnimationFrame(() => {
                 const navigationElement = navigationRef.current;
                 const sentinelElement = sentinelRef.current;
+                const purchaseActionElement = purchaseActionRef.current;
                 const stickyActionBoundaryElement = stickyActionBoundaryRef.current;
+                const visibleAreaBottom = window.innerHeight - getFloatingActionBottomOffset(floatingActionRef.current);
+                let isSticky = false;
 
                 if (navigationElement && sentinelElement) {
                     const stickyOffset =
@@ -59,19 +88,31 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                                 .getComputedStyle(navigationElement)
                                 .getPropertyValue(STICKY_NAVIGATION_OFFSET_PROPERTY),
                         ) || 0;
-                    setIsNavigationSticky(sentinelElement.getBoundingClientRect().top <= stickyOffset);
+                    isSticky = sentinelElement.getBoundingClientRect().top <= stickyOffset;
+                    setIsNavigationSticky(isSticky);
+                }
+
+                if (purchaseActionElement) {
+                    const purchaseActionRect = purchaseActionElement.getBoundingClientRect();
+
+                    setIsPurchaseActionOutOfView(
+                        purchaseActionRect.top < 0 || purchaseActionRect.bottom > visibleAreaBottom,
+                    );
+                } else {
+                    // Without a purchase action in the buy box, keep offering the floating one once the navigation sticks.
+                    setIsPurchaseActionOutOfView(isSticky);
                 }
 
                 if (stickyActionBoundaryElement) {
                     const stickyActionBoundaryTop = stickyActionBoundaryElement.getBoundingClientRect().top;
 
-                    setIsBeforeStickyActionBoundary((wasBeforeStickyActionBoundary) => {
-                        const boundaryHysteresis = wasBeforeStickyActionBoundary
-                            ? 0
-                            : STICKY_ACTION_BOUNDARY_HYSTERESIS;
-
-                        return stickyActionBoundaryTop > window.innerHeight + boundaryHysteresis;
-                    });
+                    setIsBeforeStickyActionBoundary((wasBeforeStickyActionBoundary) =>
+                        getIsBeforeStickyActionBoundary(
+                            stickyActionBoundaryTop,
+                            visibleAreaBottom,
+                            wasBeforeStickyActionBoundary,
+                        ),
+                    );
                 }
 
                 animationFrameId = null;
@@ -93,7 +134,7 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                 window.cancelAnimationFrame(animationFrameId);
             }
         };
-    }, [stickyActionBoundaryRef]);
+    }, [isDesktop, purchaseActionRef, stickyActionBoundaryRef]);
 
     useEffect(() => {
         const button = activeSection ? buttonRefs.current.get(activeSection) : null;
@@ -121,7 +162,9 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                         'flex items-center gap-6 py-4',
                         !isSectionNavigationVisible &&
                             'absolute inset-x-0 top-0 justify-end bg-background-default shadow-md',
-                        !isSectionNavigationVisible && (!product || !isDesktop || !isNavigationSticky) && 'hidden',
+                        !isSectionNavigationVisible &&
+                            (!hasDesktopStickyAction || !isDesktop || !isNavigationSticky) &&
+                            'hidden',
                     )}
                 >
                     {isSectionNavigationVisible && (
@@ -152,7 +195,7 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                         </nav>
                     )}
 
-                    {product && isDesktop && (
+                    {hasDesktopStickyAction && isDesktop && (
                         <ProductDetailStickyAction
                             isVisible={isNavigationSticky}
                             placement="inline"
@@ -164,9 +207,10 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
 
             {product && isDesktop === false && (
                 <ProductDetailStickyAction
-                    isVisible={isNavigationSticky && isBeforeStickyActionBoundary}
+                    isVisible={isPurchaseActionOutOfView && isBeforeStickyActionBoundary}
                     placement="floating"
                     product={product}
+                    ref={floatingActionRef}
                 />
             )}
         </>
