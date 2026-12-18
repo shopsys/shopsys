@@ -6,6 +6,11 @@ import {
     defaultContactInformationState,
 } from 'store/slices/createContactInformationSlice';
 import { createPacketerySlice, defaultPacketeryState, PacketerySlice } from 'store/slices/createPacketerySlice';
+import {
+    createRecentSearchesSlice,
+    defaultRecentSearchesState,
+    RecentSearchesSlice,
+} from 'store/slices/createRecentSearchesSlice';
 import { createUserSlice, defaultUserState, UserSlice } from 'store/slices/createUserSlice';
 import { logException } from 'utils/errors/logException';
 import { isClient } from 'utils/isClient';
@@ -13,7 +18,7 @@ import { create, StoreApi } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { useDomainConfig } from './DomainConfigProvider';
 
-export type PersistStore = UserSlice & ContactInformationSlice & PacketerySlice;
+export type PersistStore = UserSlice & ContactInformationSlice & PacketerySlice & RecentSearchesSlice;
 
 export const PersistStoreContext = createContext<StoreApi<PersistStore> | null>(null);
 
@@ -22,7 +27,7 @@ type PersistStoreProviderProps = {
 };
 
 const PERSIST_STORE_NAME = 'shopsys-platform-persist-store';
-const PERSIST_STORE_VERSION = 5;
+const PERSIST_STORE_VERSION = 6;
 
 const createPersistStore = (domainId: number) => {
     const storeName = `${PERSIST_STORE_NAME}-${domainId}`;
@@ -39,6 +44,7 @@ const createPersistStore = (domainId: number) => {
                 ...defaultUserState,
                 ...defaultContactInformationState,
                 ...defaultPacketeryState,
+                ...defaultRecentSearchesState,
                 ...removeLegacyAuthState(legacyData),
             };
 
@@ -64,6 +70,7 @@ const createPersistStore = (domainId: number) => {
                     ...createUserSlice(...store),
                     ...createContactInformationSlice(...store),
                     ...createPacketerySlice(...store),
+                    ...createRecentSearchesSlice(...store),
                 }),
                 storeName,
                 domainId,
@@ -80,6 +87,7 @@ const createPersistStore = (domainId: number) => {
                             ...defaultUserState,
                             ...defaultContactInformationState,
                             ...defaultPacketeryState,
+                            ...defaultRecentSearchesState,
                         };
                     }
 
@@ -105,6 +113,14 @@ const createPersistStore = (domainId: number) => {
                         migratedPersistedState = {
                             ...migratedPersistedState,
                             lastLoginType: defaultUserState.lastLoginType,
+                        };
+                    }
+
+                    // Version 6 adds the recent search queries of the autocomplete.
+                    if (version < 6) {
+                        migratedPersistedState = {
+                            ...migratedPersistedState,
+                            ...defaultRecentSearchesState,
                         };
                     }
 

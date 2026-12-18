@@ -5,9 +5,15 @@ import { type TypeAutocompleteSearchQuery } from 'graphql/requests/search/querie
 import { GtmSectionType } from 'gtm/enums/GtmSectionType';
 import { onGtmAutocompleteResultClickEventHandler } from 'gtm/handlers/onGtmAutocompleteResultClickEventHandler';
 import type { ReactNode } from 'react';
-import { describe, expect, test, vi } from 'vitest';
+import { createRecentSearchesSlice, type RecentSearchesSlice } from 'store/slices/createRecentSearchesSlice';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { create, useStore } from 'zustand';
 
-const mockRouterPush = vi.fn();
+const recentSearchesStore = create<RecentSearchesSlice>()(createRecentSearchesSlice);
+
+vi.mock('store/usePersistStore', () => ({
+    usePersistStore: (selector: (state: RecentSearchesSlice) => unknown) => useStore(recentSearchesStore, selector),
+}));
 
 vi.mock('gtm/handlers/onGtmAutocompleteResultClickEventHandler', () => ({
     onGtmAutocompleteResultClickEventHandler: vi.fn(),
@@ -36,10 +42,6 @@ vi.mock('components/Basic/ExtendedNextLink/ExtendedNextLink', () => ({
             {children}
         </a>
     ),
-}));
-
-vi.mock('next/router', () => ({
-    useRouter: () => ({ push: mockRouterPush }),
 }));
 
 vi.mock('next-translate/useTranslation', () => ({
@@ -73,6 +75,11 @@ const autocompleteSearchResults = {
 } satisfies TypeAutocompleteSearchQuery;
 
 describe('AutocompleteSearchPopup', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        recentSearchesStore.setState({ recentSearches: [] });
+    });
+
     test('keeps article and blog links and analytics working with only link data', async () => {
         const user = userEvent.setup();
         const onClosePopupCallback = vi.fn();
@@ -87,8 +94,11 @@ describe('AutocompleteSearchPopup', () => {
                 autocompleteSearchQueryValue="shopping"
                 autocompleteSearchResults={{ ...autocompleteSearchResults, articlesSearch }}
                 favoritesData={undefined}
+                recentSearches={[]}
                 showFavorites={false}
                 onClosePopupCallback={onClosePopupCallback}
+                onRecentSearchesRemoved={vi.fn()}
+                onSearch={vi.fn()}
             />,
         );
 
@@ -118,10 +128,9 @@ describe('AutocompleteSearchPopup', () => {
         );
     });
 
-    test('closes the mobile search overlay when navigating to all results', async () => {
+    test('navigates to all results through the shared search action', async () => {
         const user = userEvent.setup();
-        const onClosePopupCallback = vi.fn();
-        const onSearchSubmit = vi.fn();
+        const onSearch = vi.fn();
 
         render(
             <AutocompleteSearchPopup
@@ -129,16 +138,57 @@ describe('AutocompleteSearchPopup', () => {
                 autocompleteSearchQueryValue="apple"
                 autocompleteSearchResults={autocompleteSearchResults}
                 favoritesData={undefined}
+                recentSearches={[]}
                 showFavorites={false}
-                onClosePopupCallback={onClosePopupCallback}
-                onSearchSubmit={onSearchSubmit}
+                onClosePopupCallback={vi.fn()}
+                onRecentSearchesRemoved={vi.fn()}
+                onSearch={onSearch}
             />,
         );
 
         await user.click(screen.getByRole('button', { name: 'View all results' }));
 
-        expect(onClosePopupCallback).toHaveBeenCalledOnce();
-        expect(onSearchSubmit).toHaveBeenCalledOnce();
-        expect(mockRouterPush).toHaveBeenCalledWith({ pathname: '/search', query: { q: 'apple' } });
+        expect(onSearch).toHaveBeenCalledExactlyOnceWith('apple');
+    });
+
+    test('searches a recent query again, removes one query and clears all of them', async () => {
+        const user = userEvent.setup();
+        const onSearch = vi.fn();
+        const onRecentSearchesRemoved = vi.fn();
+        recentSearchesStore.setState({ recentSearches: ['phone', 'laptop'] });
+
+        render(
+            <AutocompleteSearchPopup
+                areAutocompleteSearchDataFetching={false}
+                autocompleteSearchQueryValue=""
+                autocompleteSearchResults={undefined}
+                favoritesData={undefined}
+                recentSearches={['phone', 'laptop']}
+                showFavorites={false}
+                onClosePopupCallback={vi.fn()}
+                onRecentSearchesRemoved={onRecentSearchesRemoved}
+                onSearch={onSearch}
+            />,
+        );
+
+        expect(screen.getByText('Recent searches')).toBeInTheDocument();
+        expect(screen.queryByText('Could not find any results for the given query.')).not.toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: 'phone' }));
+
+        expect(onSearch).toHaveBeenCalledExactlyOnceWith('phone');
+        expect(onGtmAutocompleteResultClickEventHandler).toHaveBeenCalledExactlyOnceWith(
+            'phone',
+            GtmSectionType.recentSearch,
+            'phone',
+        );
+
+        const [removePhoneButton] = screen.getAllByRole('button', { name: 'Remove {{ query }} from recent searches' });
+        await user.click(removePhoneButton);
+        expect(recentSearchesStore.getState().recentSearches).toEqual(['laptop']);
+
+        await user.click(screen.getByRole('button', { name: 'Clear all' }));
+        expect(recentSearchesStore.getState().recentSearches).toEqual([]);
+        expect(onRecentSearchesRemoved).toHaveBeenCalledTimes(2);
     });
 });
