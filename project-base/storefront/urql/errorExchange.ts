@@ -230,6 +230,17 @@ const handleErrorMessagesForMutation = (error: CombinedError, t: Translate, oper
         }
     }
 
+    if (mutationName === 'AddToCartMutation' && parsedErrors.applicationError?.type === 'cart-item-invalid') {
+        showErrorMessage(
+            t('Sorry, this product is no longer available and cannot be added to your cart.'),
+            config.gtmOrigin,
+            {
+                errorType: config.errorType,
+            },
+        );
+        return;
+    }
+
     const codeApplicationRateLimitError =
         parsedErrors.applicationError?.type === 'too-many-code-application-attempts'
             ? parsedErrors.applicationError
