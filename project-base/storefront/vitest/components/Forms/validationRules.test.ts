@@ -1,5 +1,5 @@
 import { VALIDATION_CONSTANTS } from 'components/Forms/validationConstants';
-import { validateImageFile, validateOptionalImageFiles } from 'components/Forms/validationRules';
+import { validateEmail, validateImageFile, validateOptionalImageFiles } from 'components/Forms/validationRules';
 import { Translate } from 'next-translate';
 import { describe, expect, test, vi } from 'vitest';
 
@@ -28,5 +28,18 @@ describe('image file validation', () => {
         ];
 
         await expect(schema.isValid(files)).resolves.toBe(true);
+    });
+});
+
+describe('email validation', () => {
+    const validEmails = ['test@example.com', 'first.last+tag@sub.example.co.uk'];
+    const invalidEmails = ['a@a.cz~~', 'a@a.c z', 'a@a~a.cz', 'a@a.cz ', 'a@example'];
+
+    test.each(validEmails)('accepts valid email %j', async (email) => {
+        await expect(validateEmail(createMockT()).isValid(email)).resolves.toBe(true);
+    });
+
+    test.each(invalidEmails)('rejects invalid email %j', async (email) => {
+        await expect(validateEmail(createMockT()).isValid(email)).resolves.toBe(false);
     });
 });
