@@ -691,9 +691,6 @@ msgstr ""
 msgid "Same title complement is used on another domain"
 msgstr ""
 
-msgid "Search synonyms are not available on this domain"
-msgstr ""
-
 msgid "Seo page with slug {{ pageSlug }} already exists"
 msgstr ""
 
@@ -725,6 +722,9 @@ msgid "The amount of money should be {{ limit }} or more."
 msgstr ""
 
 msgid "The email is already registered on given domain."
+msgstr ""
+
+msgid "This domain is not available"
 msgstr ""
 
 msgid "This field must be empty"
