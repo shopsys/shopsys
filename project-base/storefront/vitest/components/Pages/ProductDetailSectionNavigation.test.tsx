@@ -1,11 +1,29 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ProductDetailSectionNavigation } from 'components/Pages/ProductDetail/ProductDetailSections/ProductDetailSectionNavigation';
+import type { TypeMainVariantDetailFragment } from 'graphql/requests/products/fragments/MainVariantDetailFragment.generated';
 import type { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
 import { createRef, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 let boundaryTop = 1_000;
+let purchaseActionTop = 0;
 let isDesktop = false;
+
+const PURCHASE_ACTION_HEIGHT = 56;
+const regularProduct = { __typename: 'RegularProduct' } as TypeProductDetailFragment;
+const mainVariant = { __typename: 'MainVariant' } as TypeMainVariantDetailFragment;
+
+const getTestElementTop = (element: HTMLElement) => {
+    if (element.dataset.testid === 'sticky-boundary') {
+        return boundaryTop;
+    }
+
+    if (element.dataset.testid === 'purchase-action') {
+        return purchaseActionTop;
+    }
+
+    return -1;
+};
 
 vi.mock('components/Basic/HorizontalScrollHint/HorizontalScrollHint', () => ({
     HorizontalScrollHint: ({
@@ -40,6 +58,7 @@ vi.mock('components/Pages/ProductDetail/ProductDetailSections/ProductDetailStick
 describe('ProductDetailSectionNavigation', () => {
     beforeEach(() => {
         boundaryTop = 1_000;
+        purchaseActionTop = 0;
         isDesktop = false;
         vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) =>
             window.setTimeout(() => callback(0), 0),
@@ -48,9 +67,20 @@ describe('ProductDetailSectionNavigation', () => {
             window.clearTimeout(animationFrameId),
         );
         vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
-            const top = this.dataset.testid === 'sticky-boundary' ? boundaryTop : -1;
+            const top = getTestElementTop(this);
+            const height = this.dataset.testid === 'purchase-action' ? PURCHASE_ACTION_HEIGHT : 0;
 
-            return { bottom: top, height: 0, left: 0, right: 0, top, width: 0, x: 0, y: top, toJSON: vi.fn() };
+            return {
+                bottom: top + height,
+                height,
+                left: 0,
+                right: 0,
+                top,
+                width: 0,
+                x: 0,
+                y: top,
+                toJSON: vi.fn(),
+            };
         });
     });
 
@@ -66,9 +96,10 @@ describe('ProductDetailSectionNavigation', () => {
             render(
                 <ProductDetailSectionNavigation
                     activeSection={null}
-                    product={{} as TypeProductDetailFragment}
+                    product={regularProduct}
+                    purchaseActionRef={createRef<HTMLElement>()}
                     sections={[{ id: 'reviews', label: 'Reviews' }]}
-                    stickyActionBoundaryRef={createRef<HTMLDivElement>()}
+                    stickyActionBoundaryRef={createRef<HTMLElement>()}
                     onSectionClick={vi.fn()}
                 />,
             );
@@ -85,11 +116,12 @@ describe('ProductDetailSectionNavigation', () => {
         render(
             <ProductDetailSectionNavigation
                 activeSection={null}
+                purchaseActionRef={createRef<HTMLElement>()}
                 sections={[
                     { id: 'overview', label: 'Overview' },
                     { id: 'reviews', label: 'Reviews' },
                 ]}
-                stickyActionBoundaryRef={createRef<HTMLDivElement>()}
+                stickyActionBoundaryRef={createRef<HTMLElement>()}
                 onSectionClick={onSectionClick}
             />,
         );
@@ -106,7 +138,8 @@ describe('ProductDetailSectionNavigation', () => {
             <>
                 <ProductDetailSectionNavigation
                     activeSection={null}
-                    product={{} as TypeProductDetailFragment}
+                    product={regularProduct}
+                    purchaseActionRef={createRef<HTMLElement>()}
                     sections={[{ id: 'overview', label: 'Overview' }]}
                     stickyActionBoundaryRef={stickyActionBoundaryRef}
                     onSectionClick={vi.fn()}
@@ -131,5 +164,77 @@ describe('ProductDetailSectionNavigation', () => {
         fireEvent.scroll(window);
 
         await waitFor(() => expect(screen.getByTestId('sticky-action')).toHaveAttribute('data-visible', 'true'));
+    });
+
+    test('shows the mobile floating action exactly while the buy box action is not fully visible', async () => {
+        const purchaseActionRef = createRef<HTMLDivElement>();
+        purchaseActionTop = window.innerHeight - 20;
+
+        render(
+            <>
+                <div data-testid="purchase-action" ref={purchaseActionRef} />
+                <ProductDetailSectionNavigation
+                    activeSection={null}
+                    product={regularProduct}
+                    purchaseActionRef={purchaseActionRef}
+                    sections={[{ id: 'overview', label: 'Overview' }]}
+                    stickyActionBoundaryRef={createRef<HTMLElement>()}
+                    onSectionClick={vi.fn()}
+                />
+            </>,
+        );
+
+        await waitFor(() => expect(screen.getByTestId('sticky-action')).toHaveAttribute('data-visible', 'true'));
+
+        purchaseActionTop = window.innerHeight - PURCHASE_ACTION_HEIGHT;
+        fireEvent.scroll(window);
+
+        await waitFor(() => expect(screen.getByTestId('sticky-action')).toHaveAttribute('data-visible', 'false'));
+
+        purchaseActionTop = -1;
+        fireEvent.scroll(window);
+
+        await waitFor(() => expect(screen.getByTestId('sticky-action')).toHaveAttribute('data-visible', 'true'));
+    });
+
+    test('offers the variant choice in the mobile floating action of a main variant', async () => {
+        const purchaseActionRef = createRef<HTMLDivElement>();
+        purchaseActionTop = window.innerHeight;
+
+        render(
+            <>
+                <div data-testid="purchase-action" ref={purchaseActionRef} />
+                <ProductDetailSectionNavigation
+                    activeSection={null}
+                    product={mainVariant}
+                    purchaseActionRef={purchaseActionRef}
+                    sections={[{ id: 'overview', label: 'Overview' }]}
+                    stickyActionBoundaryRef={createRef<HTMLElement>()}
+                    onSectionClick={vi.fn()}
+                />
+            </>,
+        );
+
+        await waitFor(() => expect(screen.getByTestId('sticky-action')).toHaveAttribute('data-visible', 'true'));
+    });
+
+    test.each([
+        { product: mainVariant, sections: [{ id: 'overview', label: 'Overview' }] },
+        { product: regularProduct, sections: [] },
+    ])('keeps the desktop navigation without a sticky action (%#)', ({ product, sections }) => {
+        isDesktop = true;
+
+        render(
+            <ProductDetailSectionNavigation
+                activeSection={null}
+                product={product}
+                purchaseActionRef={createRef<HTMLElement>()}
+                sections={sections}
+                stickyActionBoundaryRef={createRef<HTMLElement>()}
+                onSectionClick={vi.fn()}
+            />,
+        );
+
+        expect(screen.queryByTestId('sticky-action')).not.toBeInTheDocument();
     });
 });

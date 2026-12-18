@@ -1,8 +1,11 @@
 import { Image } from 'components/Basic/Image/Image';
 import { ProductAvailability } from 'components/Blocks/Product/ProductAvailability';
 import { ProductPrice } from 'components/Blocks/Product/ProductPrice';
+import { ProductDetailChooseVariantLink } from 'components/Pages/ProductDetail/ProductDetailChooseVariantLink';
 import { TIDs } from 'cypress/tids';
+import { TypeMainVariantDetailFragment } from 'graphql/requests/products/fragments/MainVariantDetailFragment.generated';
 import { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
+import { type Ref } from 'react';
 import { generateProductImageAlt } from 'utils/productAltText';
 import { twMergeCustom } from 'utils/twMerge';
 import { DeferredProductDetailAddToCart } from '../ProductDetailAddToCart/DeferredProductDetailAddToCart';
@@ -10,12 +13,14 @@ import { DeferredProductDetailAddToCart } from '../ProductDetailAddToCart/Deferr
 type ProductDetailStickyActionProps = {
     isVisible: boolean;
     placement: 'floating' | 'inline';
-    product: TypeProductDetailFragment;
+    product: TypeProductDetailFragment | TypeMainVariantDetailFragment;
+    ref?: Ref<HTMLDivElement>;
 };
 
-export const ProductDetailStickyAction = ({ isVisible, placement, product }: ProductDetailStickyActionProps) => {
+export const ProductDetailStickyAction = ({ isVisible, placement, product, ref }: ProductDetailStickyActionProps) => {
     return (
         <div
+            ref={ref}
             className={twMergeCustom(
                 'flex min-w-0 items-center gap-1.5 vl:gap-3 xs:gap-2',
                 placement === 'inline' && 'w-auto shrink-0',
@@ -68,12 +73,16 @@ export const ProductDetailStickyAction = ({ isVisible, placement, product }: Pro
             <ProductPrice className="vl:flex hidden shrink-0" productPrice={product.price} textPriceSize="base" />
 
             <div className="vl:w-40 w-36 shrink-0">
-                <DeferredProductDetailAddToCart
-                    buttonSize="large"
-                    buttonTid={TIDs.product_detail_sticky_addtocart_button}
-                    product={product}
-                    spinboxId={`${product.uuid}-sticky-action`}
-                />
+                {product.__typename === 'MainVariant' ? (
+                    <ProductDetailChooseVariantLink />
+                ) : (
+                    <DeferredProductDetailAddToCart
+                        buttonSize="large"
+                        buttonTid={TIDs.product_detail_sticky_addtocart_button}
+                        product={product}
+                        spinboxId={`${product.uuid}-sticky-action`}
+                    />
+                )}
             </div>
         </div>
     );

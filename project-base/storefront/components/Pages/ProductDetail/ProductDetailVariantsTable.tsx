@@ -11,7 +11,7 @@ import { TIDs } from 'cypress/tids';
 import { TypeMainVariantDetailFragment } from 'graphql/requests/products/fragments/MainVariantDetailFragment.generated';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
-import { ReactNode } from 'react';
+import { type ReactNode, type Ref } from 'react';
 import { useProductAdditionalServices } from 'utils/cart/useProductAdditionalServices';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { showProductDeliveryOptionsPopup } from 'utils/product/showProductDeliveryOptionsPopup';
@@ -23,10 +23,11 @@ type ProductVariant = TypeMainVariantDetailFragment['variants'][number];
 
 type ProductVariantsTableProps = {
     deliveryOptionsProducts: TypeMainVariantDetailFragment['variants'];
+    listRef?: Ref<HTMLUListElement>;
     variants: TypeMainVariantDetailFragment['variants'];
 };
 
-export const ProductVariantsTable: FC<ProductVariantsTableProps> = ({ deliveryOptionsProducts, variants }) => {
+export const ProductVariantsTable: FC<ProductVariantsTableProps> = ({ deliveryOptionsProducts, listRef, variants }) => {
     const { t } = useTranslation();
     const openDeliveryOptionsPopup = useOpenDeliveryOptionsPopup();
     const { isProductInComparison, toggleProductInComparison } = useComparison();
@@ -41,6 +42,7 @@ export const ProductVariantsTable: FC<ProductVariantsTableProps> = ({ deliveryOp
             <ul
                 className="grid scroll-mt-fixed-header grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-1"
                 id={PRODUCT_VARIANTS_ID}
+                ref={listRef}
                 tabIndex={-1}
             >
                 {variants.map((variant, index) => (
