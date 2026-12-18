@@ -93,6 +93,13 @@ jobs:
                     git config user.name "github-actions[bot]"
                     git config user.email "41898024+github-actions[bot]@users.noreply.github.com"
 
+            -   name: Fetch agent skills as plain files
+                uses: ./.github/actions/fetch-agent-skills
+                with:
+                    token: ${{ secrets.AGENT_SKILLS_TOKEN }}
+                    skill: rebase-autosquash
+                    as-plain-files: true
+
             -   name: Run Claude rebase
                 uses: anthropics/claude-code-action@v1
                 env:
@@ -109,6 +116,8 @@ jobs:
                     claude_args: |
                         --model claude-opus-4-8
                         --max-turns 100
+                        --strict-mcp-config
+                        --settings '{"disableAllHooks": true}'
                         --allowedTools "Read,Grep,Glob,Edit,Write,Bash(git fetch:*),Bash(git checkout:*),Bash(git rebase -i --autosquash --empty=drop origin/${{ steps.pr.outputs.base_ref }}),Bash(git rebase --continue),Bash(git rebase --abort),Bash(git rebase --skip),Bash(git rebase --show-current-patch),Bash(git add:*),Bash(git rm:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git range-diff:*),Bash(git merge-base:*),Bash(git rev-parse:*),Bash(gh pr view:*)"
 
             -   name: Force-push the rebased branch
@@ -152,10 +161,25 @@ jobs:
                 env:
                     GH_TOKEN: ${{ github.token }}
                     RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+                    SECRET_CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+                    SECRET_AGENT_SKILLS_TOKEN: ${{ secrets.AGENT_SKILLS_TOKEN }}
+                    SECRET_ACTIONS_GIT_PUSH_TOKEN: ${{ secrets.ACTIONS_GIT_PUSH_TOKEN }}
+                    SECRET_GITHUB_TOKEN: ${{ github.token }}
                 run: |
                     if ! [[ "${PR_NUMBER}" =~ ^[0-9]+$ ]]; then
                         echo "No valid PR number — skipping the comment."
                         exit 0
+                    fi
+                    if [ -f "${RUNNER_TEMP}/rebase-report.md" ]; then
+                        for NAME in $(compgen -e | grep '^SECRET_'); do
+                            SECRET="${!NAME}"
+
+                            if [ ${#SECRET} -gt 8 ] && grep -qF -- "${SECRET}" "${RUNNER_TEMP}/rebase-report.md"; then
+                                gh pr comment "${PR_NUMBER}" --repo "${{ github.repository }}" --body "The rebase report was withheld because it repeats a secret value — see the run: ${RUN_URL}"
+                                echo "::error::The report repeats a secret value verbatim, refusing to post it."
+                                exit 1
+                            fi
+                        done
                     fi
                     if [ -f "${RUNNER_TEMP}/rebase-report.md" ]; then
                         gh pr comment "${PR_NUMBER}" --repo "${{ github.repository }}" --body-file "${RUNNER_TEMP}/rebase-report.md"

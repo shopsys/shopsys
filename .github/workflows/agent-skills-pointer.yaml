@@ -1,0 +1,36 @@
+on:
+    pull_request:
+        branches:
+            - '**'
+concurrency:
+    group: agent-skills-pointer-${{ github.ref }}
+    cancel-in-progress: true
+name: Agent skills pointer
+permissions:
+    contents: read
+jobs:
+    agent-skills-pointer:
+        name: Check the agent skills pointer
+        runs-on: ubuntu-22.04
+        steps:
+            -   name: GIT checkout branch - ${{ github.ref }}
+                uses: actions/checkout@v7
+                with:
+                    ref: ${{ github.ref }}
+                    fetch-depth: 2
+                    persist-credentials: false
+            -   name: Check the agent skills pointer
+                env:
+                    AGENT_SKILLS_TOKEN: ${{ secrets.AGENT_SKILLS_TOKEN }}
+                    BASE_REF: ${{ github.event.pull_request.base.ref }}
+                    FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+                shell: bash
+                run: |
+                    CHECK_SCRIPT=utils/agent-skills/pointer-check.sh
+
+                    if git cat-file -e "HEAD^1:$CHECK_SCRIPT" 2> /dev/null; then
+                        git show "HEAD^1:$CHECK_SCRIPT" > "$RUNNER_TEMP/pointer-check.sh"
+                        CHECK_SCRIPT="$RUNNER_TEMP/pointer-check.sh"
+                    fi
+
+                    bash "$CHECK_SCRIPT"

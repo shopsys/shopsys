@@ -1,0 +1,33 @@
+on:
+    pull_request:
+        branches:
+            - '**'
+        paths:
+            - project-base/scripts/agent-skills.sh
+            - utils/agent-skills/**
+            - .claude/settings.json
+            - project-base/.claude/settings.json
+            - .github/workflows/agent-skills-script.yaml
+            - .github/workflows/agent-skills-pointer.yaml
+concurrency:
+    group: agent-skills-script-${{ github.ref }}
+    cancel-in-progress: true
+name: Agent skills script
+permissions:
+    contents: read
+jobs:
+    agent-skills-script:
+        name: Test the agent skills script
+        runs-on: ubuntu-22.04
+        steps:
+            -   name: GIT checkout branch - ${{ github.ref }}
+                uses: actions/checkout@v7
+                with:
+                    ref: ${{ github.ref }}
+                    persist-credentials: false
+            -   name: Test the agent skills script
+                shell: bash
+                run: bash utils/agent-skills/test.sh
+            -   name: Test the agent skills pointer check
+                shell: bash
+                run: bash utils/agent-skills/pointer-check-test.sh

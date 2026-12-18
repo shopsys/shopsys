@@ -1,0 +1,4 @@
+[submodule ".agent-skills"]
+	path = .agent-skills
+	url = https://github.com/shopsys/agent-skills.git
+	branch = 21.0

@@ -1,0 +1,45 @@
+name: 'Fetch agent skills'
+description: 'Fetches the agent skills submodule from shopsys/agent-skills and fails when the skill of the job is missing'
+inputs:
+    token:
+        description: 'Token with read access to shopsys/agent-skills'
+        required: true
+    skill:
+        description: 'Name of the skill the job runs'
+        required: true
+    as-plain-files:
+        description: 'Leaves the skills as plain files ignored by git, so the agent cannot stage a different submodule commit'
+        required: false
+        default: 'false'
+runs:
+    using: 'composite'
+    steps:
+        -   name: Fetch agent skills
+            shell: bash
+            env:
+                AGENT_SKILLS_TOKEN: ${{ inputs.token }}
+                SKILL: ${{ inputs.skill }}
+                AS_PLAIN_FILES: ${{ inputs.as-plain-files }}
+            run: |
+                if [[ -f .gitmodules ]]; then
+                    if [[ "$(git config -f .gitmodules --get-regexp '^submodule\..*\.url$' | cut -d ' ' -f 2-)" != "https://github.com/shopsys/agent-skills.git" ]]; then
+                        echo "::error::.gitmodules has to declare one submodule and it has to point to https://github.com/shopsys/agent-skills.git."
+                        exit 1
+                    fi
+
+                    git \
+                        -c credential.helper= \
+                        -c http.https://github.com/.extraheader= \
+                        -c credential.https://github.com/shopsys/agent-skills.git.helper='!f() { echo username=oauth2; echo "password=${AGENT_SKILLS_TOKEN}"; }; f' \
+                        submodule update --init --checkout project-base/.agent-skills
+
+                    if [[ "${AS_PLAIN_FILES}" == true ]]; then
+                        rm project-base/.agent-skills/.git
+                        echo "/project-base/.agent-skills" >> .git/info/exclude
+                    fi
+                fi
+
+                if [[ ! -f ".claude/skills/${SKILL}/SKILL.md" ]]; then
+                    echo "::error::The ${SKILL} skill is missing. The job takes it from the agent skills submodule in project-base/.agent-skills."
+                    exit 1
+                fi

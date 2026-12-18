@@ -245,3 +245,9 @@ To find the desired version, you need to switch to the proper branch, see [What 
 We limit the number of aggregation results using `Shopsys\FrameworkBundle\Model\Product\Search\FilterQuery::MAXIMUM_REASONABLE_AGGREGATION_BUCKET_COUNT` constant.
 You can override this constant in your project to increase the limit.
 Refer to the [Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-terms-aggregation.html#search-aggregations-bucket-terms-aggregation-size) for more information about the setting.
+
+## Why does the repository contain the `.agent-skills` submodule that I cannot fetch?
+
+The submodule holds skills and instructions for AI coding agents and lives in a private repository.
+It is optional, the application and all its tools work without it and the symbolic links that point into it (for example `.agents`) can stay dangling.
+Clone the repository without the `--recurse-submodules` option, otherwise the clone asks for credentials to the private repository.

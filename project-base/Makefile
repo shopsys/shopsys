@@ -26,7 +26,7 @@ help: ## Displays list of available commands
 	run-specific-test-regression run-specific-test-base \
 	open-acceptance-tests-base open-acceptance-tests-regression run-smoke-tests \
 	prepare-data-for-acceptance-tests cypress-prepare cypress-cleanup \
-	check-licenses environment-prod environment-dev
+	check-licenses environment-prod environment-dev agent-skills agent-skills-update
 
 # ------------------------------------------------------------------------------
 # 🐳 Docker Compose (macOS with Mutagen)
@@ -46,6 +46,16 @@ mutagen-stop: ## Stops Docker environment and Mutagen sync, keeps containers (ma
 
 mutagen-down: ## Removes Docker containers and stops Mutagen sync (macOS)
 	./scripts/mutagen-down.sh
+
+# ------------------------------------------------------------------------------
+# 🤖 AI agent skills
+# ------------------------------------------------------------------------------
+
+agent-skills: ## Installs the internal AI agent skills (requires access to the private repository)
+	./scripts/agent-skills.sh setup
+
+agent-skills-update: ## Moves the AI agent skills to the newest commit of the version branch
+	./scripts/agent-skills.sh update
 
 # ------------------------------------------------------------------------------
 # 🔧 Generating GraphQL schema and types

@@ -1,0 +1,14 @@
+{
+    "hooks": {
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "SCRIPT=\"$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/agent-skills.sh\"; [ -x \"$SCRIPT\" ] && \"$SCRIPT\" sync; exit 0"
+                    }
+                ]
+            }
+        ]
+    }
+}
