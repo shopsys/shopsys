@@ -13,6 +13,7 @@ import { ErrorOrchestrator } from 'utils/errors/ErrorOrchestrator';
 import { getErrorMessage } from 'utils/errors/errorMessageMapper';
 import { isExpectedPriceFilterError } from 'utils/errors/expectedErrors';
 import { getUserFriendlyErrors } from 'utils/errors/friendlyErrorMessageParser';
+import { hasInternalServerError } from 'utils/errors/internalServerError';
 import { isAuthError } from 'utils/errors/isAuthError';
 import { isWithErrorDebugging, isWithToastAndConsoleErrorDebugging } from 'utils/errors/isWithErrorDebugging';
 import { logException } from 'utils/errors/logException';
@@ -321,7 +322,7 @@ const handleCartErrorMessages = ({ userError, applicationError }: ParsedErrors) 
 };
 
 const hasFriendlyUrlQueryFailedWith500 = (operation: Operation, error: CombinedError) =>
-    error.graphQLErrors.some(({ extensions }) => extensions.code === 500) &&
+    hasInternalServerError(error) &&
     (operation.query as DocumentNode).definitions.some(
         (definition) =>
             definition.kind === Kind.OPERATION_DEFINITION &&
