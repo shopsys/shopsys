@@ -40,7 +40,7 @@ Administrators manage groups of equivalent phrases per domain in _CMS > Search s
 Searching for any phrase of a group finds the products of all phrases of the group, so the groups are useful for synonyms, abbreviations and common misspellings (e.g. `philips, phillips`).
 The groups can be exported to CSV and imported back, either as a smart update (missing phrases are added to the existing groups, the other rows create new groups) or by replacing all groups of the domain.
 
-The synonyms are applied at search time by the `search_synonyms` filter of type [`synonym_graph`](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-synonym-graph-tokenfilter.html) in the product index definitions (`app/src/Resources/definition/product/*.json`).
+The synonyms are applied at search time by the `search_synonyms` filter of type [`synonym_graph`](https://www.elastic.co/guide/en/elasticsearch/reference/7.17/analysis-synonym-graph-tokenfilter.html) in the product index definitions (`app/src/Resources/definition/product/*.json`).
 The filter is used only by the search analyzers (`*_synonyms`) of the searched fields, so the indexed data stay the same.
 The [`IndexDefinitionModifier`]({{github.link}}/packages/framework/src/Component/Elasticsearch/IndexDefinitionModifier.php) fills the filter with the synonyms of the domain whenever the definition is loaded, and since the synonyms are part of the index settings, they change the hash of the index definition.
 
