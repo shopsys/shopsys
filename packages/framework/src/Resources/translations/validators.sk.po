@@ -607,9 +607,6 @@ msgstr "Prosím, vyberte typ navigačnej položky"
 msgid "Please select service type for Zboží.cz."
 msgstr "Vyberte prosím typ služby pre Zboží.cz."
 
-msgid "Please select valid import mode"
-msgstr "Vyberte prosím platný režim importu"
-
 msgid "Please select valid navigation item type"
 msgstr "Prosím, vyberte platný typ navigačnej položky"
 

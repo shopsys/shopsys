@@ -607,9 +607,6 @@ msgstr ""
 msgid "Please select service type for Zboží.cz."
 msgstr ""
 
-msgid "Please select valid import mode"
-msgstr ""
-
 msgid "Please select valid navigation item type"
 msgstr ""
 
