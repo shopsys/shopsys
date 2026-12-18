@@ -94,14 +94,14 @@ describe('handleServerSideErrorResponseForFriendlyUrls', () => {
         });
     });
 
-    test('throws on 500 server error (debugging off)', () => {
+    test('throws a generic error caused by the GraphQL error on 500 server error (debugging off)', () => {
         const error = createCombinedError({
-            graphQLErrors: [{ extensions: { code: 500 } }],
+            graphQLErrors: [{ extensions: { code: 500 }, message: 'Undefined array key "review_summary"' }],
         });
 
         expect(() =>
             handleServerSideErrorResponseForFriendlyUrls(error, undefined, createMockContext(), 'https://example.com'),
-        ).toThrow('Internal Server Error');
+        ).toThrow(expect.objectContaining({ message: 'Internal Server Error', cause: error }));
     });
 
     test('returns notFound when data is missing (404)', () => {
