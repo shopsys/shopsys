@@ -1,8 +1,9 @@
-FROM node:24.24.0-alpine3.24 AS development
+FROM node:26.15.1-alpine3.24 AS development
 
 ENV COREPACK_HOME=/usr/local/share/corepack
 RUN apk add --no-cache icu-data-full libc6-compat
-RUN corepack enable && corepack prepare pnpm@10.34.10 --activate
+# Node.js 25+ no longer bundles Corepack, so it is installed from npm before it activates the pinned pnpm
+RUN npm install --global --no-audit --no-fund --ignore-scripts corepack@0.37.0 && corepack enable && corepack prepare pnpm@10.34.10 --activate
 
 ARG HOME_DIR=/home/node
 ARG APP_DIR=$HOME_DIR/app
