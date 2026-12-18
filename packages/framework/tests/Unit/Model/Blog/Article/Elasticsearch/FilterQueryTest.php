@@ -123,6 +123,41 @@ class FilterQueryTest extends TestCase
         $this->assertEquals($expectedQuery, $actualQuery);
     }
 
+    public function testSearchAfterBlogArticle(): void
+    {
+        $filterQuery = new FilterQuery('blog_article', new MockClock());
+        $actualQuery = $filterQuery->searchAfterBlogArticle(
+            '2025-01-15 00:00:00',
+            '2025-01-10 08:30:00',
+            '123e4567-e89b-12d3-a456-426614174000',
+            'asc',
+        )->getQuery();
+
+        $expectedQuery = [
+            'index' => 'blog_article',
+            'body' => [
+                'from' => 0,
+                'size' => 1000,
+                'sort' => [
+                    'publishDate' => 'asc',
+                    'createdAt' => 'asc',
+                    'uuid' => 'asc',
+                ],
+                'query' => [
+                    'bool' => [
+                        'must' => [
+                            'match_all' => new stdClass(),
+                        ],
+                        'filter' => [],
+                    ],
+                ],
+                'search_after' => ['2025-01-15 00:00:00', '2025-01-10 08:30:00', '123e4567-e89b-12d3-a456-426614174000'],
+            ],
+        ];
+
+        $this->assertEquals($expectedQuery, $actualQuery);
+    }
+
     #[DataProvider('offsetAndLimitDataProvider')]
     public function testFilterWithOffsetAndLimit(?int $limit, ?int $offset, int $expectedSize, int $expectedFrom): void
     {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrontendApiBundle\Model\Blog\Article;
 
+use GraphQL\Executor\Promise\Promise;
 use Overblog\DataLoader\DataLoaderInterface;
 use Overblog\GraphQLBundle\Resolver\ResolverMap;
 use Override;
@@ -24,6 +25,7 @@ class BlogArticleResolverMap extends ResolverMap
         protected readonly FriendlyUrlFacade $friendlyUrlFacade,
         protected readonly DataLoaderInterface $blogCategoriesVisibleBatchLoader,
         protected readonly BlogArticleReadingTimeCalculation $blogArticleReadingTimeCalculation,
+        protected readonly DataLoaderInterface $adjacentBlogArticleBatchLoader,
     ) {
     }
 
@@ -64,6 +66,12 @@ class BlogArticleResolverMap extends ResolverMap
                 'mainBlogCategoryUuid' => function (array $blogArticleData) {
                     return $blogArticleData['mainBlogCategoryUuid'];
                 },
+                'previousBlogArticle' => function (array $blogArticleData) {
+                    return $this->loadAdjacentBlogArticle($blogArticleData, 'desc');
+                },
+                'nextBlogArticle' => function (array $blogArticleData) {
+                    return $this->loadAdjacentBlogArticle($blogArticleData, 'asc');
+                },
                 'seo' => function (array $blogArticleData) {
                     return $this->seoAttributesQueryDtoFactory->create(
                         $blogArticleData['seoTitle'],
@@ -75,6 +83,26 @@ class BlogArticleResolverMap extends ResolverMap
                 },
             ],
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $blogArticleData
+     */
+    protected function loadAdjacentBlogArticle(array $blogArticleData, string $sortDirection): ?Promise
+    {
+        if ($blogArticleData['publishDate'] === null) {
+            return null;
+        }
+
+        return $this->adjacentBlogArticleBatchLoader->load(
+            new AdjacentBlogArticleBatchLoadData(
+                $blogArticleData['uuid'],
+                $blogArticleData['publishDate'],
+                $blogArticleData['createdAt'],
+                $blogArticleData['mainBlogCategoryUuid'],
+                $sortDirection,
+            ),
+        );
     }
 
     /**
