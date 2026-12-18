@@ -15,6 +15,7 @@ import { useRouter } from 'next/router';
 import { OgTypeEnum } from 'types/seo';
 import { createClient } from 'urql/createClient';
 import { handleServerSideErrorResponseForFriendlyUrls } from 'utils/errors/handleServerSideErrorResponseForFriendlyUrls';
+import { throwOnInternalServerError } from 'utils/errors/internalServerError';
 import { getSlugFromServerSideUrl } from 'utils/parsing/getSlugFromServerSideUrl';
 import { getSlugFromUrl } from 'utils/parsing/getSlugFromUrl';
 import { parseCatnums } from 'utils/parsing/grapesJsParser';
@@ -29,9 +30,11 @@ const Error404Content = dynamic(
 
 const BlogArticleDetailPage: NextPage<ServerSidePropsType> = () => {
     const router = useRouter();
-    const [{ data: blogArticleData, fetching: isBlogArticleFetching }] = useBlogArticleDetailQuery({
-        variables: { urlSlug: getSlugFromUrl(router.asPath) },
-    });
+    const [{ data: blogArticleData, fetching: isBlogArticleFetching, error: blogArticleError }] =
+        useBlogArticleDetailQuery({
+            variables: { urlSlug: getSlugFromUrl(router.asPath) },
+        });
+    throwOnInternalServerError(blogArticleError);
 
     const pageReadyEvent = useGtmFriendlyPageReadyEvent(blogArticleData?.blogArticle);
     useGtmPageReadyEvent(pageReadyEvent, isBlogArticleFetching);
