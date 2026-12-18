@@ -25,6 +25,9 @@ msgstr ""
 msgid "Administrator with user name \"{{ value }}\" is already registered"
 msgstr ""
 
+msgid "Already used in another synonym group on this domain: {{ phrases }}"
+msgstr ""
+
 msgid "Amount of money should be greater than or equal to zero."
 msgstr ""
 
@@ -296,6 +299,9 @@ msgid "Please enter at least one discount limit"
 msgstr ""
 
 msgid "Please enter at least one price"
+msgstr ""
+
+msgid "Please enter at least two different phrases"
 msgstr ""
 
 msgid "Please enter bank account number"
@@ -601,6 +607,9 @@ msgstr ""
 msgid "Please select service type for Zboží.cz."
 msgstr ""
 
+msgid "Please select valid import mode"
+msgstr ""
+
 msgid "Please select valid navigation item type"
 msgstr ""
 
@@ -680,6 +689,9 @@ msgid "Redirect target must be relative path (with leading slash) or absolute pa
 msgstr ""
 
 msgid "Same title complement is used on another domain"
+msgstr ""
+
+msgid "Search synonyms are not available on this domain"
 msgstr ""
 
 msgid "Seo page with slug {{ pageSlug }} already exists"

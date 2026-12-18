@@ -1,0 +1,11 @@
+{# a phrase used in another synonym group has the ID of the group as the cause of the violation, see UniqueSearchSynonymPhrasesValidator #}
+{%- block search_synonym_phrases_errors -%}
+    {%- for error in errors -%}
+        <div class="invalid-feedback d-block" id="{{ id ~ '_error' ~ loop.index }}">
+            {{ error.message }}
+            {% if error.cause.cause is defined and error.cause.cause is not null %}
+                <a href="{{ path('admin_crud_search_synonym_group_edit', { id: error.cause.cause }) }}">{{ 'Edit the group'|trans }}</a>
+            {% endif %}
+        </div>
+    {%- endfor -%}
+{%- endblock search_synonym_phrases_errors -%}

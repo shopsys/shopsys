@@ -44,6 +44,8 @@ use Symfony\Component\Routing\Attribute\Route;
 #[ForRole(AdminRoleConstant::ROLE_PRICE_LIST)]
 class PriceListController extends AbstractCrudController
 {
+    protected const string IMPORT_RESULT_SESSION_KEY = 'priceListImportResult';
+
     public function __construct(
         protected readonly PriceListFacade $priceListFacade,
         protected readonly PriceListDataFactory $priceListDataFactory,
@@ -198,47 +200,41 @@ class PriceListController extends AbstractCrudController
             $importResult = $this->priceListFacade->importPriceList($priceListData, $data['csvFile']);
 
             if ($importResult->hasErrors()) {
-                $this->addErrorFlash(t('Error while importing CSV file.'));
-
-                foreach ($importResult->getErrors() as $error) {
-                    $this->addErrorFlash($error);
-                }
-
                 return $this->render('@ShopsysAdministration/content/priceList/import.html.twig', [
                     'form' => $form->createView(),
+                    'importResult' => $importResult,
+                    'successMessage' => null,
+                    'isNewPriceList' => false,
                 ]);
             }
 
-            $this->addSuccessFlash(t(
+            $successMessage = t(
                 '%count% item from CSV file was imported successfully.|%count% items from CSV file were imported successfully.',
                 ['%count%' => $importResult->getImportedCount()],
-            ));
-
-            if ($data['selectPriceList'] === null) {
-                $this->addSuccessFlashTwig(
-                    t('New price list <strong><a href="{{ url }}">{{ name }}</a></strong> was created.'),
-                    [
-                        'name' => $importResult->getPriceListName(),
-                        'url' => $this->generateUrl('admin_crud_price_list_edit', ['id' => $importResult->getPriceListId()]),
-                    ],
-                );
-            } else {
-                $this->addSuccessFlashTwig(
-                    t('Price list <strong><a href="{{ url }}">{{ name }}</a></strong> was replaced.'),
-                    [
-                        'name' => $importResult->getPriceListName(),
-                        'url' => $this->generateUrl('admin_crud_price_list_edit', ['id' => $importResult->getPriceListId()]),
-                    ],
-                );
-            }
+            );
 
             if ($importResult->hasWarnings()) {
-                $this->addWarningFlash(t('Some items cannot be imported due to errors:'));
+                // the price list is saved, the result is displayed after a redirect, so reloading the page cannot import the file again
+                $request->getSession()->set(static::IMPORT_RESULT_SESSION_KEY, [
+                    'importResult' => $importResult,
+                    'successMessage' => $successMessage,
+                    'isNewPriceList' => $data['selectPriceList'] === null,
+                ]);
 
-                foreach ($importResult->getWarnings() as $warning) {
-                    $this->addWarningFlash($warning);
-                }
+                return $this->redirectToRoute('admin_crud_price_list_import');
             }
+
+            $this->addSuccessFlash($successMessage);
+
+            $this->addSuccessFlashTwig(
+                $data['selectPriceList'] === null
+                    ? t('New price list <strong><a href="{{ url }}">{{ name }}</a></strong> was created.')
+                    : t('Price list <strong><a href="{{ url }}">{{ name }}</a></strong> was replaced.'),
+                [
+                    'name' => $importResult->getPriceListName(),
+                    'url' => $this->generateUrl('admin_crud_price_list_edit', ['id' => $importResult->getPriceListId()]),
+                ],
+            );
 
             return $this->redirectToRoute('admin_crud_price_list_list');
         }
@@ -249,6 +245,7 @@ class PriceListController extends AbstractCrudController
 
         return $this->render('@ShopsysAdministration/content/priceList/import.html.twig', [
             'form' => $form->createView(),
+            ...$request->getSession()->remove(static::IMPORT_RESULT_SESSION_KEY) ?? ['importResult' => null],
         ]);
     }
 

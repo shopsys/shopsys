@@ -244,6 +244,8 @@ services:
             $environment: '%kernel.environment%'
             $forceElasticLimit: '%env(bool:FORCE_ELASTIC_LIMITS)%'
 
+    Shopsys\FrameworkBundle\Component\Elasticsearch\IndexMigrationChecker: ~
+
     Shopsys\FrameworkBundle\Component\Elasticsearch\IndexRegistry:
         arguments:
             $indexes: !tagged_iterator elasticsearch.index
@@ -847,6 +849,10 @@ services:
             $logger: '@monolog.logger.queue'
 
     Shopsys\FrameworkBundle\Model\Product\Search\ProductElasticsearchConverter: ~
+
+    Shopsys\FrameworkBundle\Model\SearchSynonym\Import\SearchSynonymGroupCsvImporter: ~
+
+    Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymEnabledChecker: ~
 
     Shopsys\FrameworkBundle\Model\Security\AdministratorChecker:
         arguments:

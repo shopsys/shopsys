@@ -136,6 +136,9 @@ msgstr "Všetky ceny musia byť spracované manuálne ak je zaškrtnuté, inak b
 msgid "All statuses"
 msgstr "Všetky stavy"
 
+msgid "All synonym groups of the domain were replaced. Created synonym groups: {{ createdCount }}."
+msgstr "Všetky skupiny synoným domény boli nahradené. Založené skupiny synoným: {{ createdCount }}."
+
 msgid "Alternate language"
 msgstr "Alternatívny jazyk"
 
@@ -348,6 +351,9 @@ msgstr "Zmeniť za"
 
 msgid "Change log"
 msgstr "Log zmien"
+
+msgid "Changes of search synonyms are being applied. The search uses the previous synonyms until then."
+msgstr "Zmeny synoným pre vyhľadávanie sa práve aplikujú. Dovtedy vyhľadávanie používa predchádzajúce synonymá."
 
 msgid "Choose"
 msgstr "Vybrať"
@@ -862,6 +868,9 @@ msgstr "Upraviť osobné údaje"
 msgid "Edit the combination with SEO values"
 msgstr "Úprava kombinácie s SEO hodnotami"
 
+msgid "Edit the group"
+msgstr "Upraviť skupinu"
+
 msgid "Edit tracking"
 msgstr "Upraviť sledovanie zásielky"
 
@@ -1186,11 +1195,17 @@ msgstr "Obrázky"
 msgid "Import CSV"
 msgstr "Importovať CSV"
 
+msgid "Import finished. Created synonym groups: {{ createdCount }}, extended synonym groups: {{ extendedCount }}."
+msgstr "Import dokončený. Založené skupiny synoným: {{ createdCount }}, doplnené skupiny synoným: {{ extendedCount }}."
+
 msgid "Import holidays"
 msgstr "Import sviatkov"
 
 msgid "Import price list"
 msgstr "Importovať cenník"
+
+msgid "Import search synonyms"
+msgstr "Import synoným pre vyhľadávanie"
 
 msgid "Imported <strong>%count%</strong> holiday.|Imported <strong>%count%</strong> holidays."
 msgstr "Importovaný <strong>%count%</strong> sviatok.|Importované <strong>%count%</strong> sviatky.|Importovaných <strong>%count%</strong> sviatkov."
@@ -1603,6 +1618,12 @@ msgstr "Poznámka"
 msgid "Note saved."
 msgstr "Poznámka uložená."
 
+msgid "Nothing was imported, fix the CSV file and import it again."
+msgstr "Nič nebolo naimportované, opravte CSV súbor a naimportujte ho znova."
+
+msgid "Nothing was replaced, fix the CSV file and import it again."
+msgstr "Nič nebolo nahradené, opravte CSV súbor a naimportujte ho znova."
+
 msgid "Notification bar"
 msgstr "Panel s upozorneniami"
 
@@ -1785,6 +1806,12 @@ msgstr "Telefónne predvoľby"
 
 msgid "Phone prefixes settings"
 msgstr "Nastavenia telefónnych predvolieb"
+
+msgid "Phrases"
+msgstr "Frázy"
+
+msgid "Phrases in a group are equivalent: searching for any of them finds the products of all phrases in the group. Use it for synonyms, abbreviations and common misspellings. Changes are applied to the search in the background within a few minutes."
+msgstr "Frázy v skupine sú rovnocenné: hľadanie ktorejkoľvek z nich nájde produkty všetkých fráz v skupine. Použite ich pre synonymá, skratky a časté preklepy. Zmeny sa do vyhľadávania premietnu na pozadí v priebehu niekoľkých minút."
 
 msgid "Pin"
 msgstr "Pripnúť"
@@ -2128,6 +2155,9 @@ msgstr "Hľadať podľa mena, e-mailu, telefónu alebo UUID..."
 msgid "Search by order number, email, name, or UUID..."
 msgstr "Hľadať podľa čísla objednávky, e-mailu, mena alebo UUID..."
 
+msgid "Search by phrase..."
+msgstr "Hľadať podľa frázy..."
+
 msgid "Search by section name…"
 msgstr "Hľadať podľa názvu sekcie…"
 
@@ -2145,6 +2175,15 @@ msgstr "Hľadať v nahraných súboroch podľa názvu súboru, prípony alebo pr
 
 msgid "Search navigation"
 msgstr "Vyhľadať v navigácii"
+
+msgid "Search synonym group"
+msgstr "Skupina synoným pre vyhľadávanie"
+
+msgid "Search synonym groups"
+msgstr "Skupiny synoným pre vyhľadávanie"
+
+msgid "Search synonyms are not available on this domain because its search does not use them."
+msgstr "Synonymá pre vyhľadávanie nie sú na tejto doméne dostupné, pretože ich jej vyhľadávanie nepoužíva."
 
 msgid "Searching in all currencies"
 msgstr "Hľadanie vo všetkých menách"
@@ -2169,6 +2208,9 @@ msgstr "Vyhledávání hledá v klíči, pôvodním prekladu a uživatelském pr
 
 msgid "Searching searches in email. It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v e-maile. Je možné použiť zástupné znaky * a ?."
+
+msgid "Searching searches in phrases. It is possible to use wildcards * and ?."
+msgstr "Vyhľadáva sa vo frázach. Je možné použiť zástupné znaky * a ?."
 
 msgid "Searching searches in product name and product catalog number. It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v názve produktu a katalógovom čísle produktu. Je možné použiť zástupné znaky * a ?."
@@ -2289,6 +2331,9 @@ msgstr "Niektoré údaje nemusia byť lokalizované alebo slúžia technickým a
 
 msgid "Some items cannot be imported due to errors:"
 msgstr "Niečé položky nemôžu byť importované kvôli chybám:"
+
+msgid "Some lines were not imported, fix them in the CSV file and import it again."
+msgstr "Niektoré riadky neboli naimportované, opravte ich v CSV súbore a naimportujte ho znova."
 
 msgid "Special price"
 msgstr "Špeciálna cena"
