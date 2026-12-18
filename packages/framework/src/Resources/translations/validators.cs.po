@@ -691,9 +691,6 @@ msgstr "Cíl přesměrování musí být relativní cesta (začínající lomít
 msgid "Same title complement is used on another domain"
 msgstr "Stejný doplněk titulku už je používán na jiné doméně"
 
-msgid "Search synonyms are not available on this domain"
-msgstr "Synonyma pro vyhledávání nejsou na této doméně dostupná"
-
 msgid "Seo page with slug {{ pageSlug }} already exists"
 msgstr "Seo stránka se slugem {{ pageSlug }} již existuje"
 
@@ -726,6 +723,9 @@ msgstr "Tato částka musí být {{ limit }} nebo více."
 
 msgid "The email is already registered on given domain."
 msgstr "Tento email je na dané doméně již registrován."
+
+msgid "This domain is not available"
+msgstr "Tato doména není dostupná"
 
 msgid "This field must be empty"
 msgstr "Toto pole musí zůstat prázdné"

@@ -36,9 +36,6 @@ final class SearchSynonymGroupFormType extends AbstractType
                 'label' => 'Domain',
                 'limit_domains_by_ids' => $enabledDomainIds,
                 'disabled' => $options['searchSynonymGroup'] !== null,
-                'constraints' => [
-                    new Constraints\Choice(choices: $enabledDomainIds, message: 'Search synonyms are not available on this domain'),
-                ],
             ])
             ->add('phrases', SearchSynonymPhrasesType::class, [
                 'required' => true,
