@@ -57,7 +57,8 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
                                 </p>
                             )}
                         </div>
-                        <span className="text-base-black inline-flex max-w-full items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold shadow-sm">
+                        {/* Below lg, the rotation button lies next to the call to action, so a long label must not reach under it. */}
+                        <span className="text-base-black inline-flex max-w-[calc(100%-2.75rem)] items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold shadow-sm lg:max-w-full">
                             <span className="min-w-0 wrap-anywhere select-text">
                                 {banner.buttonText || t('Show more')}
                             </span>
