@@ -386,6 +386,17 @@ ai:acceptance-criteria:
         - |
             { git config --local --name-only --get-regexp '^http\..*\.extraheader$' || true; } \
                 | xargs -r -n1 git config --local --unset-all
+        - |
+            SCANNED_AGENT_SKILLS_TOKEN="${AGENT_SKILLS_TOKEN:-}"
+            if [ -n "${AGENT_SKILLS_TOKEN:-}" ] && [ -f .gitmodules ]; then
+                bash ./scripts/agent-skills.sh ci-fetch
+            fi
+            unset AGENT_SKILLS_TOKEN
+        - |
+            if [ ! -f .claude/skills/acceptance-criteria-check/SKILL.md ]; then
+                echo "The acceptance-criteria-check skill is not installed. Set the CI/CD variable AGENT_SKILLS_TOKEN to a token that can read the skills repository (and AGENT_SKILLS_URL_PREFIX if the project has its own skills repository)."
+                exit 1
+            fi
         # The MCP configuration is written to a private file rather than passed on the command line, so the Jira
         # credentials are not visible in "ps" output - the "${...}" placeholders below are expanded by the agent
         # from its own environment, so no secret is written to disk either. The browser is confined to the review
@@ -472,7 +483,7 @@ ai:acceptance-criteria:
         # verbatim copy, not an encoded one - one line of defence, not the only one. TEST_CANARY is a tripwire
         # for testing this refusal; unset, the length check skips it.
         - |
-            for SECRET in "${JIRA_TOKEN:-}" "${JIRA_SITE_URL:-}" "${JIRA_ACCOUNT:-}" "${API_TOKEN:-}" "${CLAUDE_CODE_OAUTH_TOKEN:-}" "${TEST_CANARY:-}"; do
+            for SECRET in "${JIRA_TOKEN:-}" "${JIRA_SITE_URL:-}" "${JIRA_ACCOUNT:-}" "${API_TOKEN:-}" "${CLAUDE_CODE_OAUTH_TOKEN:-}" "${SCANNED_AGENT_SKILLS_TOKEN:-}" "${TEST_CANARY:-}"; do
                 if [ ${#SECRET} -gt 8 ] && grep -rqF -- "${SECRET}" "${PLAYWRIGHT_OUTPUT_DIR}" "${REPORT_FILE}" 2>/dev/null; then
                     rm -rf "${PLAYWRIGHT_OUTPUT_DIR}" "${REPORT_FILE}"
                     echo "The evidence repeats a secret value verbatim, refusing to upload it."
@@ -485,6 +496,8 @@ ai:acceptance-criteria:
     # GitLab ignores after_script exit codes, so anything that must be able to fail the job lives in the script.
     after_script:
         - docker volume rm -f "${EVIDENCE_VOLUME}" > /dev/null 2>&1 || true
+        - git submodule deinit --force .agent-skills > /dev/null 2>&1 || true
+        - rm -rf .git/modules/.agent-skills > /dev/null 2>&1 || true
     artifacts:
         # Only the report and the screenshots - any other file the agent could be talked into leaving in the output
         # directory never ships.
@@ -546,6 +559,17 @@ ai:security-review:
         - |
             { git config --local --name-only --get-regexp '^http\..*\.extraheader$' || true; } \
                 | xargs -r -n1 git config --local --unset-all
+        - |
+            SCANNED_AGENT_SKILLS_TOKEN="${AGENT_SKILLS_TOKEN:-}"
+            if [ -n "${AGENT_SKILLS_TOKEN:-}" ] && [ -f .gitmodules ]; then
+                bash ./scripts/agent-skills.sh ci-fetch
+            fi
+            unset AGENT_SKILLS_TOKEN
+        - |
+            if [ ! -f .claude/skills/security-audit/SKILL.md ]; then
+                echo "The security-audit skill is not installed. Set the CI/CD variable AGENT_SKILLS_TOKEN to a token that can read the skills repository (and AGENT_SKILLS_URL_PREFIX if the project has its own skills repository)."
+                exit 1
+            fi
         # Sonnet and a modest turn budget on purpose - the shared account's limits, not the model's ability, set the
         # size of this job; a clean run takes about a dozen turns. The agent's exit code is captured instead of
         # aborting the job right here, so the report is always scanned below before it is uploaded.
@@ -583,7 +607,7 @@ ai:security-review:
         # here and deletes the report before anything ships. TEST_CANARY is a tripwire for testing this refusal;
         # unset, the length check skips it.
         - |
-            for SECRET in "${API_TOKEN:-}" "${CLAUDE_CODE_OAUTH_TOKEN:-}" "${TEST_CANARY:-}"; do
+            for SECRET in "${API_TOKEN:-}" "${CLAUDE_CODE_OAUTH_TOKEN:-}" "${SCANNED_AGENT_SKILLS_TOKEN:-}" "${TEST_CANARY:-}"; do
                 if [ ${#SECRET} -gt 8 ] && [ -f "${REPORT_FILE}" ] && grep -qF -- "${SECRET}" "${REPORT_FILE}"; then
                     rm -f "${REPORT_FILE}"
                     echo "The report repeats a secret value verbatim, refusing to upload it."
@@ -591,6 +615,9 @@ ai:security-review:
                 fi
             done
         - exit "${CLAUDE_EXIT_CODE}"
+    after_script:
+        - git submodule deinit --force .agent-skills > /dev/null 2>&1 || true
+        - rm -rf .git/modules/.agent-skills > /dev/null 2>&1 || true
     artifacts:
         # Only the report - any other file the agent could be talked into leaving in the checkout never ships.
         paths:
