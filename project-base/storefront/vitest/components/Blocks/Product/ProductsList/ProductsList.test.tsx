@@ -6,6 +6,7 @@ import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const query = vi.hoisted(() => ({ page: 1, loadMore: 0 }));
+const renderedContent = vi.hoisted(() => ({ productItemProps: undefined as Record<string, unknown> | undefined }));
 
 vi.mock('utils/queryParams/useCurrentPageQuery', () => ({ useCurrentPageQuery: () => query.page }));
 vi.mock('utils/queryParams/useCurrentLoadMoreQuery', () => ({ useCurrentLoadMoreQuery: () => query.loadMore }));
@@ -15,7 +16,11 @@ vi.mock('store/useCookiesStore', () => ({
 }));
 vi.mock('utils/i18n/useTranslationWrapper', () => ({ default: () => ({ t: (key: string) => key }) }));
 vi.mock('components/Blocks/Product/ProductsList/ProductsListContent', () => ({
-    ProductsListContent: () => null,
+    ProductsListContent: ({ productItemProps }: { productItemProps?: Record<string, unknown> }) => {
+        renderedContent.productItemProps = productItemProps;
+
+        return null;
+    },
 }));
 vi.mock('components/Blocks/Skeleton/SkeletonModuleProductListItem', () => ({
     SkeletonModuleProductListItem: () => <div data-testid="skeleton" />,
@@ -35,10 +40,34 @@ const renderLoadingMore = (productCount: number, totalCount?: number) =>
         />,
     );
 
+const renderLoadedList = (gridVariant?: 'default' | 'narrow') =>
+    render(
+        <ProductsList
+            gridVariant={gridVariant}
+            gtmMessageOrigin={GtmMessageOriginType.other}
+            gtmProductListName={GtmProductListNameType.wishlist}
+            products={products(3)}
+            totalCount={3}
+        />,
+    );
+
 describe('ProductsList', () => {
     beforeEach(() => {
         query.page = 1;
         query.loadMore = 0;
+        renderedContent.productItemProps = undefined;
+    });
+
+    test('tells the products of a narrow list to keep the compact list layout', () => {
+        renderLoadedList('narrow');
+
+        expect(renderedContent.productItemProps).toMatchObject({ isInNarrowList: true });
+    });
+
+    test('lets the products of a default list use the wide screen list layout', () => {
+        renderLoadedList();
+
+        expect(renderedContent.productItemProps).toMatchObject({ isInNarrowList: false });
     });
 
     test('shows a full page of skeletons while loading more when the total count is unknown', () => {
