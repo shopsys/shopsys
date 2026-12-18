@@ -13,6 +13,7 @@ import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { hasValidationErrors } from 'utils/errors/hasValidationErrors';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { isEmailTransport } from 'utils/packetery';
+import { NoAvailableTransportInfo } from './NoAvailableTransportInfo';
 import { TransportAndPaymentSelect } from './TransportAndPaymentSelect/TransportAndPaymentSelect';
 import {
     useLoadTransportAndPaymentFromLastOrder,
@@ -79,7 +80,13 @@ export const TransportAndPaymentContent: FC = () => {
     const { goToPreviousStepFromTransportAndPaymentPage, goToNextStepFromTransportAndPaymentPage } =
         useTransportAndPaymentPageNavigation(validationMessages);
 
-    const isDisabled = hasValidationErrors(validationMessages) || isChangingTransportInCart || isChangingPaymentInCart;
+    const hasNoAvailableTransport = transportsData?.transports.length === 0;
+
+    const isDisabled =
+        hasNoAvailableTransport ||
+        hasValidationErrors(validationMessages) ||
+        isChangingTransportInCart ||
+        isChangingPaymentInCart;
 
     return (
         <OrderLayout
@@ -92,6 +99,8 @@ export const TransportAndPaymentContent: FC = () => {
                 activeStep={2}
                 isTransportOrPaymentLoading={isChangingTransportInCart || isChangingPaymentInCart}
             >
+                {hasNoAvailableTransport && <NoAvailableTransportInfo />}
+
                 {!!transportsData?.transports.length && (
                     <TransportAndPaymentSelect
                         changePaymentInCart={changePaymentInCart}
