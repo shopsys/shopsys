@@ -14,7 +14,8 @@ const focusCartModifications = () => document.getElementById(CART_MODIFICATIONS_
 /**
  * Shown next to the submit button after the API refused the order because the cart changed.
  * The details are in the cart modifications box at the top of the page, which can be far away on mobile.
- * The alert outlives a dismissed box, because the order still has to be submitted again.
+ * The alert outlives a dismissed box, because the order still has to be submitted again. It then no longer asks
+ * the customer to check the changes, because they cannot be shown again.
  */
 export const OrderNotSubmittedAlert: FC = () => {
     const { t } = useTranslation();
@@ -32,15 +33,16 @@ export const OrderNotSubmittedAlert: FC = () => {
                 variant="error"
             >
                 <span className="text-text-less">
-                    {t('Your cart changed in the meantime. Check the changes and submit the order again.')}
-                    {hasCartModifications && (
+                    {hasCartModifications ? (
                         <>
-                            {' '}
+                            {t('Your cart changed in the meantime. Check the changes and submit the order again.')}{' '}
                             {/* A button, because the contact form blocks Enter on everything except buttons */}
                             <TextButton variant="text" onClick={focusCartModifications}>
                                 {t('Show changes')}
                             </TextButton>
                         </>
+                    ) : (
+                        t('Your cart changed in the meantime. Submit the order again.')
                     )}
                 </span>
             </Alert>

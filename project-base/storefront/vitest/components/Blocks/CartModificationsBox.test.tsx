@@ -99,7 +99,7 @@ describe('OrderNotSubmittedAlert', () => {
         expect(screen.getByRole('status')).toHaveFocus();
     });
 
-    test('stays without the link to the changes after the customer dismisses them', async () => {
+    test('stays and asks only to submit the order again after the customer dismisses the changes', async () => {
         const user = userEvent.setup();
         receive(priceChange);
         renderInPage(
@@ -112,6 +112,8 @@ describe('OrderNotSubmittedAlert', () => {
         await user.click(screen.getByRole('button', { name: 'Close' }));
 
         expect(screen.getByText('The order was not submitted')).toBeInTheDocument();
+        expect(screen.getByText('Your cart changed in the meantime. Submit the order again.')).toBeInTheDocument();
+        expect(screen.queryByText(/Check the changes and submit the order again/)).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Show changes' })).not.toBeInTheDocument();
     });
 });
