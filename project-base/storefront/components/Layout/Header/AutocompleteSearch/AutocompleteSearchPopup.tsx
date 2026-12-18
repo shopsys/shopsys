@@ -2,6 +2,7 @@ import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
 import { Button } from 'components/Forms/Button/Button';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
+import { TIDs } from 'cypress/tids';
 import { m } from 'framer-motion';
 import { TypeAutocompleteFavoritesQuery } from 'graphql/requests/autocomplete/queries/AutocompleteFavoritesQuery.generated';
 import { TypeAutocompleteSearchQuery } from 'graphql/requests/search/queries/AutocompleteSearchQuery.generated';
@@ -89,12 +90,23 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
                     !areAutocompleteSearchDataFetching &&
                     autocompleteSearchResults &&
                     !isWithResults && (
-                        <div className="flex items-center">
-                            <WarningIcon className="mr-2 size-5 text-icon-error" />
+                        <div
+                            className="flex flex-col gap-5 vl:gap-6"
+                            data-tid={TIDs.layout_header_search_autocomplete_popup_no_results}
+                        >
+                            <div className="flex items-center">
+                                <WarningIcon className="mr-2 size-5 text-icon-error" />
 
-                            <span className="flex-1 text-sm">
-                                {t('Could not find any results for the given query.')}
-                            </span>
+                                <span className="flex-1 text-sm">
+                                    {t('Could not find any results for the given query.')}
+                                </span>
+                            </div>
+
+                            {/* The favorites of the empty field give the customer somewhere to continue. */}
+                            <AutocompleteFavoritesResult
+                                favoritesData={favoritesData}
+                                onClosePopupCallback={onClosePopupCallback}
+                            />
                         </div>
                     )}
 

@@ -1,6 +1,8 @@
 import { staticData, url } from 'fixtures/demodata';
-import { initializePersistStoreInLocalStorageToDefaultValues } from 'support';
+import { getHeaderElementByTID, initializePersistStoreInLocalStorageToDefaultValues } from 'support';
 import { TIDs } from 'tids';
+
+const SEARCH_STRING_WITHOUT_RESULTS = 'xyzqwe';
 
 describe('Search Without Results Tests (SSP-4759)', () => {
     beforeEach(() => {
@@ -21,5 +23,16 @@ describe('Search Without Results Tests (SSP-4759)', () => {
         cy.getByTID([[TIDs.blocks_product_list_listeditem_, staticData.products.helloKitty.catnum]]).should(
             'be.visible',
         );
+    });
+
+    it('[Autocomplete No Results] should offer the favorites under the message', () => {
+        cy.visitAndWaitForStableAndInteractiveDOM('/');
+
+        getHeaderElementByTID(TIDs.layout_header_search_autocomplete_input).type(SEARCH_STRING_WITHOUT_RESULTS);
+
+        cy.getByTID([
+            TIDs.layout_header_search_autocomplete_popup_no_results,
+            TIDs.layout_header_search_autocomplete_popup_favorites,
+        ]).should('be.visible');
     });
 });
