@@ -121,12 +121,9 @@ export const getErrorExchange =
                         return;
                     }
 
+                    // The page throws this error during render, so its error boundary shows the 500 page and reports it.
                     if (isClient && hasFriendlyUrlQueryFailedWith500(operation, error)) {
-                        if (isWithErrorDebugging) {
-                            throw new Error(JSON.stringify(mapGraphqlErrorForDevelopment(error.graphQLErrors[0])));
-                        }
-
-                        throw new Error('Internal Server Error');
+                        return;
                     }
 
                     if (isWithErrorDebugging) {

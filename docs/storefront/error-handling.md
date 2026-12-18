@@ -396,7 +396,18 @@ const ErrorPage: NextPage<ErrorPageProps> = ({ hasGetInitialPropsRun, err, statu
 
 ## Handling friendly URL page errors
 
-If a 'core' GraphQL request for a friendly URL page (e.g. product detail query for the product detail page) fails with a 500 code, an error is directly thrown on Storefront. Both on the client and on the server. On the server, this is handled using `handleServerSideErrorResponseForFriendlyUrls`, which can be used because we have a direct access to the failed query. On the client, this is done globally in the `errorExchange`. Here, each operation is checked for a special directive `@friendlyUrl`. If an operation with such directive fails with a 500 code on the client, an error is thrown. This means that for this mechanism to work, you have to add this directive to your queries, which are considered 'core' queries for your friendly URL pages.
+If a 'core' GraphQL request for a friendly URL page (e.g. product detail query for the product detail page) fails with a 500 code, Storefront throws an error, which shows the 500 error page. Both on the client and on the server, this is done by `throwOnInternalServerError`. Without error debugging, the thrown error only says `Internal Server Error`, and the GraphQL error is attached as its `cause`, so Sentry reports both of them in one event.
+
+On the server, `handleServerSideErrorResponseForFriendlyUrls` calls it with the error of the failed query. On the client, the page calls it with the `error` returned by its core query hook, right after the hook:
+
+```tsx
+const [{ data: productData, fetching: isProductFetching, error: productError }] = useProductDetailQuery({
+    variables: { urlSlug: getSlugFromUrl(router.asPath) },
+});
+throwOnInternalServerError(productError);
+```
+
+The error is thrown during render, so the error boundary in `_app.tsx` shows the 500 error page and reports the error. It cannot be thrown from the `errorExchange`, because an error thrown there never reaches React and the page would keep loading. The `errorExchange` therefore only recognizes such operations by the special directive `@friendlyUrl` and leaves them to the page without showing a toast. Add this directive to your queries, which are considered 'core' queries for your friendly URL pages.
 
 ## Current customer SSR prefetch mode
 

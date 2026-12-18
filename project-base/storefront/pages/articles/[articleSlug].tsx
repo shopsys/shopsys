@@ -16,6 +16,7 @@ import { useRouter } from 'next/router';
 import { OgTypeEnum } from 'types/seo';
 import { createClient } from 'urql/createClient';
 import { handleServerSideErrorResponseForFriendlyUrls } from 'utils/errors/handleServerSideErrorResponseForFriendlyUrls';
+import { throwOnInternalServerError } from 'utils/errors/internalServerError';
 import { getSlugFromServerSideUrl } from 'utils/parsing/getSlugFromServerSideUrl';
 import { getSlugFromUrl } from 'utils/parsing/getSlugFromUrl';
 import { parseCatnums } from 'utils/parsing/grapesJsParser';
@@ -33,9 +34,11 @@ const isArticleSite = (article: TypeArticleDetailQuery['article']): article is T
 
 const ArticleDetailPage: NextPage = () => {
     const router = useRouter();
-    const [{ data: articleDetailData, fetching: isArticleDetailFetching }] = useArticleDetailQuery({
-        variables: { urlSlug: getSlugFromUrl(router.asPath) },
-    });
+    const [{ data: articleDetailData, fetching: isArticleDetailFetching, error: articleDetailError }] =
+        useArticleDetailQuery({
+            variables: { urlSlug: getSlugFromUrl(router.asPath) },
+        });
+    throwOnInternalServerError(articleDetailError);
 
     const articleResult = articleDetailData?.article ?? null;
     const article = isArticleSite(articleResult) ? articleResult : null;

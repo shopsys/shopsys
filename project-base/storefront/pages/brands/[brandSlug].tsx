@@ -20,6 +20,7 @@ import { useRouter } from 'next/router';
 import { createClient } from 'urql/createClient';
 import { getBasePathWithLocale } from 'utils/domain/domainUtils';
 import { handleServerSideErrorResponseForFriendlyUrls } from 'utils/errors/handleServerSideErrorResponseForFriendlyUrls';
+import { throwOnInternalServerError } from 'utils/errors/internalServerError';
 import { getMappedProductFilter } from 'utils/filterOptions/getMappedProductFilter';
 import { getRedirectWithValidFilter } from 'utils/filterOptions/getRedirectWithValidFilter';
 import { mapParametersFilter } from 'utils/filterOptions/mapParametersFilter';
@@ -49,13 +50,14 @@ const BrandDetailPage: NextPage = () => {
     const currentSort = useCurrentSortQuery();
     useResetSessionFilters();
 
-    const [{ data: brandDetailData, fetching: isBrandFetching }] = useBrandDetailQuery({
+    const [{ data: brandDetailData, fetching: isBrandFetching, error: brandDetailError }] = useBrandDetailQuery({
         variables: {
             urlSlug: getSlugFromUrl(router.asPath),
             orderingMode: currentSort,
             filter: mapParametersFilter(currentFilter),
         },
     });
+    throwOnInternalServerError(brandDetailError);
 
     const pageReadyEvent = useGtmFriendlyPageReadyEvent(brandDetailData?.brand);
     useGtmPageReadyEvent(pageReadyEvent, isBrandFetching);

@@ -394,4 +394,31 @@ describe('getErrorExchange', () => {
             location: expect.stringContaining('getErrorExchange.handleErrorMessagesForMutation.'),
         });
     });
+
+    test.each([false, true])(
+        'returns a failed friendly URL query to the page without reporting it (debugging: %s)',
+        async (isDebugging) => {
+            errorDebugging.enabled = isDebugging;
+            const operation = {
+                key: 1,
+                kind: 'query',
+                query: parse('query ProductDetailQuery @friendlyUrl { __typename }'),
+                variables: {},
+                context: {},
+            } as Operation;
+            const error = new CombinedError({
+                graphQLErrors: [{ message: 'Internal Server Error', extensions: { code: 500 } }],
+            });
+            const exchange = getErrorExchange(
+                ((value: string) => value) as never,
+                { url: 'http://example.com' } as never,
+            )({ forward: () => fromValue({ operation, error } as never) } as never);
+
+            const result = await toPromise(exchange(fromValue(operation)));
+
+            expect(result.error).toBe(error);
+            expect(logExceptionMock).not.toHaveBeenCalled();
+            expect(showErrorMessageMock).not.toHaveBeenCalled();
+        },
+    );
 });
