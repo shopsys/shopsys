@@ -44,3 +44,4 @@ In the production environment, logging in with the default password is refused u
 ## Additional instructions
 
 If the file `.agents/AGENTS.md` exists, read it before performing any task. It extends this file and its rules take precedence.
+If it is missing in a git worktree, run `SCRIPT="$(git rev-parse --git-common-dir)/agent-skills.sh"; if [ -x "$SCRIPT" ]; then "$SCRIPT" sync; fi` once and look again.
