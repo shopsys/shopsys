@@ -4117,6 +4117,46 @@ class ProductDataFixture extends AbstractReferenceFixture implements DependentFi
         $this->createGiftVoucherProducts();
 
         $this->createVariants();
+        $this->createUsbCables();
+    }
+
+    private function createUsbCables(): void
+    {
+        $connectorsNamesByCode = [];
+
+        foreach ($this->domainsForDataFixtureProvider->getAllowedDemoDataDomains() as $domain) {
+            $locale = $domain->getLocale();
+            $connectorsNamesByCode['A-C'][$locale] = t('A and C', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+            $connectorsNamesByCode['C-C'][$locale] = t('C and C', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+            $connectorsNamesByCode['A-B'][$locale] = t('A and B', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+            $connectorsNamesByCode['A-MicroB'][$locale] = t('A and micro B', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale);
+        }
+
+        foreach ($connectorsNamesByCode as $connectors => $connectorsNamesByLocale) {
+            foreach ([25, 50, 75, 100, 150, 200, 250, 300] as $lengthInCentimeters) {
+                $catnum = sprintf('USB-%s-%d', $connectors, $lengthInCentimeters);
+                $productData = $this->productDemoDataFactory->createDefaultData($catnum);
+                $this->productDemoDataSetter->setCategoriesForAllDomains($productData, [CategoryDataFixture::CATEGORY_PC, CategoryDataFixture::CATEGORY_COMPUTER_ACCESSORIES]);
+                $this->productDemoDataSetter->setStocksQuantity($productData, 50);
+                $this->productDemoDataSetter->setPriceForAllPricingGroups($productData, (string)(50 + $lengthInCentimeters));
+
+                $parameterValues = [];
+
+                foreach ($this->domainsForDataFixtureProvider->getAllowedDemoDataDomains() as $domain) {
+                    $locale = $domain->getLocale();
+                    $productData->name[$locale] = sprintf('USB %s %d cm', $connectors, $lengthInCentimeters);
+                    $this->addParameterValues($parameterValues, $locale, [
+                        ParameterDataFixture::PARAM_INTERFACE => 'USB 2.0',
+                        ParameterDataFixture::PARAM_COLOR => t('black', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                        ParameterDataFixture::PARAM_MATERIAL => t('plastic', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+                        ParameterDataFixture::PARAM_CONNECTORS => $connectorsNamesByLocale[$locale],
+                    ]);
+                }
+
+                $this->productDemoDataSetter->setProductParameterValues($productData, $parameterValues);
+                $this->createProduct($productData);
+            }
+        }
     }
 
     private function createGiftVoucherProducts(): void
