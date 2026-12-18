@@ -1,4 +1,7 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
+import { PauseIcon } from 'components/Basic/Icon/PauseIcon';
+import { PlayIcon } from 'components/Basic/Icon/PlayIcon';
+import { IconButton } from 'components/Forms/Button/IconButton';
 import { TIDs } from 'cypress/tids';
 import { TypeSliderItemFragment } from 'graphql/requests/sliderItems/fragments/SliderItemFragment.generated';
 import { onGtmPromotionClickEventHandler } from 'gtm/handlers/onGtmPromotionClickEventHandler';
@@ -12,6 +15,7 @@ import { clamp } from 'utils/numbers/clamp';
 import { getPageTypeKey } from 'utils/page/getPageTypeKey';
 import { getSkeletonTypeFromLink } from 'utils/skeleton/getSkeletonTypeFromLink';
 import { isTextSelected } from 'utils/ui/isTextSelected';
+import { usePrefersReducedMotion } from 'utils/usePrefersReducedMotion';
 import { Banner } from './Banner';
 import { BannersDot } from './BannersDot';
 
@@ -25,10 +29,14 @@ type BannersSliderProps = {
 export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
     const { t } = useTranslation();
     const numItems = sliderItems.length;
+    const prefersReducedMotion = usePrefersReducedMotion();
     const [activeIndex, setActiveIndex] = useState(0);
+    const [rotationChoice, setRotationChoice] = useState<boolean | null>(null);
     const [focused, setFocused] = useState(false);
     const [hovered, setHovered] = useState(false);
     const [touching, setTouching] = useState(false);
+    // The customer's explicit choice wins; until then the slider rotates only when the system allows motion.
+    const isRotationOn = rotationChoice ?? !prefersReducedMotion;
     const paused = focused || hovered || touching;
     const focusAfterMove = useRef(false);
     const suppressDragClick = useRef(false);
@@ -65,7 +73,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
             slideAnimations.current.forEach((animation) => animation.cancel());
             track.scrollLeft = index * track.clientWidth;
 
-            if (!interrupted && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (!interrupted && !prefersReducedMotion) {
                 // Animate the banner content while its link stays at its native scroll snap position.
                 const outgoing = track.children[activeIndex].firstElementChild!;
                 const incoming = track.children[index].firstElementChild!;
@@ -84,11 +92,11 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
             }
             setActiveIndex(index);
         },
-        [activeIndex],
+        [activeIndex, prefersReducedMotion],
     );
 
     useEffect(() => {
-        if (paused || numItems < 2) {
+        if (!isRotationOn || paused || numItems < 2) {
             return;
         }
 
@@ -98,7 +106,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
         );
 
         return () => clearTimeout(timeout);
-    }, [activeIndex, moveToSlide, numItems, paused]);
+    }, [activeIndex, isRotationOn, moveToSlide, numItems, paused]);
 
     const handleTouchChange = (event: TouchEvent<HTMLDivElement>) => {
         setTouching(
@@ -106,6 +114,13 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                 (touch) => touch.target instanceof Node && event.currentTarget.contains(touch.target),
             ),
         );
+    };
+
+    const toggleRotation = () => {
+        // The button is focused or hovered when activated, so its own temporary pause must not hold back the rotation.
+        setFocused(false);
+        setHovered(false);
+        setRotationChoice(!isRotationOn);
     };
 
     const handleSwipe = (direction: 1 | -1, eventType: string) => {
@@ -143,7 +158,8 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                     setFocused(false);
                 }
             }}
-            onPointerEnter={(event) => {
+            // Unlike pointerenter, pointerover fires again on the next element, so hover pauses a started rotation.
+            onPointerOver={(event) => {
                 if (event.pointerType === 'mouse') {
                     setHovered(true);
                 }
@@ -208,16 +224,27 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                 </div>
             </div>
             {numItems > 1 && (
-                <div className="mt-1 flex flex-wrap items-center justify-center lg:gap-x-5">
-                    {sliderItems.map((sliderItem, index) => (
-                        <BannersDot
-                            key={sliderItem.uuid}
-                            index={index}
-                            isActive={index === activeIndex}
-                            moveToSlide={moveToSlide}
-                            sliderItem={sliderItem}
-                        />
-                    ))}
+                <div className="mt-1 grid grid-cols-[2.75rem_1fr_2.75rem] items-center">
+                    <IconButton
+                        Icon={isRotationOn ? PauseIcon : PlayIcon}
+                        className="size-11"
+                        iconClassName="pointer-events-none"
+                        shape="rounded"
+                        title={isRotationOn ? t('Pause banner rotation') : t('Start banner rotation')}
+                        variant="ghost"
+                        onClick={toggleRotation}
+                    />
+                    <div className="flex flex-wrap items-center justify-center lg:gap-x-5">
+                        {sliderItems.map((sliderItem, index) => (
+                            <BannersDot
+                                key={sliderItem.uuid}
+                                index={index}
+                                isActive={index === activeIndex}
+                                moveToSlide={moveToSlide}
+                                sliderItem={sliderItem}
+                            />
+                        ))}
+                    </div>
                 </div>
             )}
         </div>
