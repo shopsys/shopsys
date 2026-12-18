@@ -4,6 +4,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+msgid "\"%name%\" already exists."
+msgstr "\"%name%\" už existuje."
+
+msgid "\"%path%\" does not exist."
+msgstr "\"%path%\" neexistuje."
+
 msgid "\"Valid to\" must be greater than \"Valid from\""
 msgstr "\"Platnost do\" musí být větší než \"Platnost od\""
 
@@ -1645,6 +1651,12 @@ msgstr "Feed \"{{ feedName }}\" na doméně s ID {{ domainId }} byl úspěšně 
 msgid "Feed \"{{ feedName }}\" successfully generated."
 msgstr "Feed \"{{ feedName }}\" byl úspěšně vygenerován."
 
+msgid "File \"%name%\" could not be uploaded."
+msgstr "Soubor \"%name%\" se nepodařilo nahrát."
+
+msgid "File \"%name%\" is too big."
+msgstr "Soubor \"%name%\" je příliš velký."
+
 msgid "File <strong>{{ fileName }}</strong> deleted"
 msgstr "Soubor <strong>{{ fileName }}</strong> byl smazán"
 
@@ -1659,6 +1671,9 @@ msgstr "Soubor je příliš velký"
 
 msgid "File type not supported."
 msgstr "Typ souboru není podporován."
+
+msgid "File type of \"%name%\" is not allowed."
+msgstr "Typ souboru \"%name%\" není povolen."
 
 msgid "File upload failed"
 msgstr "Nahrání souboru se nezdařilo."
@@ -1725,6 +1740,12 @@ msgstr "Příznak <strong>{{ name }}</strong> byl smazán"
 
 msgid "Flags"
 msgstr "Příznaky"
+
+msgid "Folder \"%name%\" already exists."
+msgstr "Složka \"%name%\" už existuje."
+
+msgid "Folder \"%name%\" cannot be moved into itself."
+msgstr "Složku \"%name%\" nelze přesunout do sebe sama."
 
 msgid "Footer"
 msgstr "Patička"
@@ -2215,6 +2236,9 @@ msgstr "Vrácení peněz"
 msgid "Name"
 msgstr "Název"
 
+msgid "Name \"%name%\" is not valid. It must not be empty, start with a dot, contain a slash, a backslash or a control character, or be too long."
+msgstr "Název \"%name%\" není platný. Nesmí být prázdný, začínat tečkou, obsahovat lomítko, zpětné lomítko ani řídicí znak a nesmí být příliš dlouhý."
+
 msgid "Name %locale%"
 msgstr "Název %locale%"
 
@@ -2568,6 +2592,9 @@ msgstr "Heslo bylo úspěšně nastaveno."
 
 msgid "Password has to include <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"upper\">uppercase letters</span>, <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"lower\">lowercase letters</span>, <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"number\">numbers</span> and must be <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"length\">longer than 10 characters</span>."
 msgstr "Heslo musí obsahovat <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"upper\">velká písmena</span>, <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"lower\">malá písmena</span>, <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"number\">číslice</span> a musí být <span class=\"text-incorrect\" data-js-password-help-text-requirement=\"length\">delší než 10 znaků</span>."
+
+msgid "Path \"%path%\" is not valid."
+msgstr "Cesta \"%path%\" není platná."
 
 msgid "Payment <strong><a href=\"{{ url }}\">{{ name }}</a></strong> created"
 msgstr "Byla vytvořena platba <strong><a href=\"{{ url }}\">{{ name }}</a></strong>"

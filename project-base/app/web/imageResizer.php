@@ -24,7 +24,8 @@ $CDN_RESIZE_DISABLE = isEnvTruthy($_ENV['CDN_RESIZE_DISABLE'] ?? false);
 $stripImageMetadata = true;
 
 $imagePath = $_SERVER['DOCUMENT_URI'] ?? '';
-$IMAGE_URL = $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $imagePath;
+$encodedImagePath = implode('/', array_map('rawurlencode', explode('/', $imagePath)));
+$IMAGE_URL = $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $encodedImagePath;
 
 // the original image is served as-is here, so the "og" preset does not guarantee the 1200x630 px box nor JPG/PNG
 if ($CDN_RESIZE_DISABLE === true) {
@@ -64,7 +65,7 @@ if ($CDN_DOMAIN === '' || $CDN_API_KEY === '' || $CDN_API_SALT === '') {
     # see https://docs.imgproxy.net/usage/processing
     $imgProxyInternalUrl = $_ENV['IMG_PROXY_INTERNAL_URL'] ?? 'http://img-proxy:8080';
     $webserverInternalUrl = $_ENV['WEBSERVER_INTERNAL_URL'] ?? 'http://webserver:8080';
-    $imageUrl = sprintf('%s/unsafe_signature/rs:%s:%s:%s:%s/g:%s/sm:%d/plain/%s/%s', $imgProxyInternalUrl, $resize, $width, $height, $enlarge, $gravity, (int)$stripImageMetadata, $webserverInternalUrl, $imagePath);
+    $imageUrl = sprintf('%s/unsafe_signature/rs:%s:%s:%s:%s/g:%s/sm:%d/plain/%s', $imgProxyInternalUrl, $resize, $width, $height, $enlarge, $gravity, (int)$stripImageMetadata, rawurlencode($webserverInternalUrl . '/' . $encodedImagePath));
 } else {
     # see https://support.vshosting.cz/en/CDN/manipulating-images-in-cdn/ and https://support.vshosting.cz/en/CDN/preserving-image-metadata-on-cdn/
     $ttl = 1209600;
@@ -167,7 +168,7 @@ function getImageFromUrl(string $url, string $acceptHeader): void
 
 function getExtension(string $url): string
 {
-    $extension = pathinfo($url, PATHINFO_EXTENSION);
+    $extension = strtolower(pathinfo($url, PATHINFO_EXTENSION));
 
     if ($extension !== 'jpg') {
         return $extension;

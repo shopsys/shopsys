@@ -108,6 +108,47 @@ class ConfigurationTest extends TestCase
         ]);
     }
 
+    public function testMediaDefaultsAllowTheSameFileTypesAndSizeAsBefore(): void
+    {
+        $config = $this->processConfiguration([]);
+
+        $this->assertSame(
+            [
+                'image/png',
+                'image/jpg',
+                'image/jpeg',
+                'image/gif',
+                'image/webp',
+                'text/csv',
+                'text/plain',
+                'application/pdf',
+                'application/msword',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'application/vnd.ms-excel',
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                'application/vnd.ms-powerpoint',
+                'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                'application/zip',
+                'video/quicktime',
+            ],
+            $config['media']['allowed_mime_types'],
+        );
+        $this->assertSame('30M', $config['media']['max_upload_size']);
+    }
+
+    public function testMediaAllowedMimeTypesFromProjectReplaceTheDefaults(): void
+    {
+        $config = $this->processConfiguration([
+            [
+                'media' => [
+                    'allowed_mime_types' => ['image/png'],
+                ],
+            ],
+        ]);
+
+        $this->assertSame(['image/png'], $config['media']['allowed_mime_types']);
+    }
+
     /**
      * @param array<int, array<string, mixed>> $configs
      * @return array<string, mixed>

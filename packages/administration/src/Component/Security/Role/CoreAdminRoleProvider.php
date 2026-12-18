@@ -150,7 +150,7 @@ class CoreAdminRoleProvider implements CoreRoleProviderInterface
             new Role(AdminRoleConstant::ROLE_CONTACT_FORM, t('Contact form'), [Permission::VIEW, Permission::EDIT]),
             new Role(AdminRoleConstant::ROLE_LANGUAGE_CONSTANTS, t('Language constants'), [Permission::EDIT, Permission::DELETE]),
             new Role(AdminRoleConstant::ROLE_CLOSED_DAYS, t('Closed days'), [Permission::FULL]),
-            new Role(AdminRoleConstant::ROLE_FILES, t('Files'), [Permission::FULL]),
+            new Role(AdminRoleConstant::ROLE_FILES, t('Files overview'), [Permission::FULL]),
         ];
     }
 

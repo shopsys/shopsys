@@ -2,9 +2,6 @@
     "arvenil/ninja-mutex": {
         "version": "0.4.1"
     },
-    "barryvdh/elfinder-flysystem-driver": {
-        "version": "v0.2.1"
-    },
     "brick/math": {
         "version": "0.9.3"
     },
@@ -179,19 +176,6 @@
     },
     "guzzlehttp/psr7": {
         "version": "1.6.1"
-    },
-    "helios-ag/fm-elfinder-bundle": {
-        "version": "7.0",
-        "recipe": {
-            "repo": "github.com/symfony/recipes-contrib",
-            "branch": "master",
-            "version": "7.0",
-            "ref": "fb9152ee3538f968d9e0f2c763ecbe4ab63eff26"
-        },
-        "files": [
-            "project-base/config/packages/fm_elfinder.yaml",
-            "project-base/config/routes/fm_elfinder.yaml"
-        ]
     },
     "heureka/overeno-zakazniky": {
         "version": "v2.0.6"
@@ -545,9 +529,6 @@
         "files": [
             "project-base/config/packages/stof_doctrine_extensions.yaml"
         ]
-    },
-    "studio-42/elfinder": {
-        "version": "2.1.50"
     },
     "symfony-cmf/routing": {
         "version": "2.1.0"

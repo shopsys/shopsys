@@ -110,13 +110,6 @@
             <arg value="${path.root}/web/"/>
             <arg value="--verbose"/>
         </exec>
-        <exec executable="${path.php.executable}" passthru="true" checkreturn="true">
-            <arg value="${path.bin-console}"/>
-            <arg value="elfinder:install"/>
-            <arg value="--docroot"/>
-            <arg value="web"/>
-            <arg value="--verbose"/>
-        </exec>
     </target>
 
     <target name="build" depends="build-deploy-part-1-db-independent,build-deploy-part-2-db-dependent" description="Builds application for production preserving your DB."/>

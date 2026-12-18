@@ -13,9 +13,6 @@ security:
         # Prevent anonymous access to the default live component action
         - { path: ^/%admin_url%/_components, roles: ROLE_ADMIN }
 
-        # File manager access
-        - { path: ^/efconnect, roles: ROLE_ADMIN }
-        - { path: ^/elfinder, roles: ROLE_ADMIN }
     password_hashers:
         Symfony\Component\Security\Core\User\UserInterface:
             algorithm: bcrypt
@@ -43,7 +40,7 @@ security:
 
         # see Shopsys\FrameworkBundle\Model\Administrator\Security\AdministratorFrontSecurityFacade
         administration:
-            pattern: ^/(%admin_url%/|efconnect|elfinder)
+            pattern: ^/%admin_url%/
             user_checker: Shopsys\FrameworkBundle\Model\Security\AdministratorChecker
             provider: administrators
             access_denied_handler: Shopsys\AdministrationBundle\Component\Security\AccessDeniedHandler

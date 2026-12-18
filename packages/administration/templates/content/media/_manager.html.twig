@@ -1,0 +1,148 @@
+{% set mode = mode ?? 'page' %}
+<div
+    class="media-manager"
+    data-controller="media-manager"
+    data-media-manager-items-url-value="{{ url('admin_media_items') }}"
+    data-media-manager-upload-url-value="{{ protectedUrl('admin_media_upload') }}"
+    data-media-manager-create-directory-url-value="{{ protectedUrl('admin_media_create_directory') }}"
+    data-media-manager-rename-url-value="{{ protectedUrl('admin_media_rename') }}"
+    data-media-manager-move-url-value="{{ protectedUrl('admin_media_move') }}"
+    data-media-manager-delete-url-value="{{ protectedUrl('admin_media_delete') }}"
+    data-media-manager-download-url-value="{{ url('admin_media_download') }}"
+    data-media-manager-allowed-extensions-value="{{ allowedExtensions|json_encode }}"
+    data-media-manager-max-upload-size-value="{{ maxUploadSizeInBytes }}"
+    data-media-manager-mode-value="{{ mode }}"
+    data-action="dragstart->media-manager#startDrag dragend->media-manager#endDrag dragover->media-manager#dragOver dragleave->media-manager#dragLeave drop->media-manager#drop"
+>
+    <div class="btn-toolbar gap-2 mb-3" role="toolbar" aria-label="{{ 'Content media'|trans }}">
+        {% if mode == 'picker' %}
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-primary" data-media-manager-target="selectButton" data-action="media-manager#selectFile" disabled>
+                    {{ 'Choose'|trans }}
+                </button>
+            </div>
+        {% endif %}
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Reload'|trans }}" aria-label="{{ 'Reload'|trans }}" data-action="media-manager#reload">
+                {{ ux_icon('refresh') }}
+            </button>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn" data-media-manager-target="createDirectoryButton" data-action="media-manager#createDirectory">
+                {{ ux_icon('plus') }}
+                {{ 'New folder'|trans }}
+            </button>
+            <button type="button" class="btn" data-action="media-manager#openFileDialog">
+                {{ ux_icon('upload') }}
+                {{ 'Upload files'|trans }}
+            </button>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Select all'|trans }}" aria-label="{{ 'Select all'|trans }}" data-action="media-manager#selectAll">
+                {{ ux_icon('select-all') }}
+            </button>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Select none'|trans }}" aria-label="{{ 'Select none'|trans }}" data-action="media-manager#selectNone">
+                {{ ux_icon('unselect-all') }}
+            </button>
+        </div>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Copy URL'|trans }}" aria-label="{{ 'Copy URL'|trans }}" data-media-manager-target="copyUrlButton" data-action="media-manager#copyUrl" disabled>
+                {{ ux_icon('duplicate') }}
+            </button>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Download'|trans }}" aria-label="{{ 'Download'|trans }}" data-media-manager-target="downloadButton" data-action="media-manager#download" disabled>
+                {{ ux_icon('download') }}
+            </button>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Rename'|trans }}" aria-label="{{ 'Rename'|trans }}" data-media-manager-target="renameButton" data-action="media-manager#rename" disabled>
+                {{ ux_icon('pencil') }}
+            </button>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Move'|trans }}" aria-label="{{ 'Move'|trans }}" data-media-manager-target="moveButton" data-action="media-manager#move" disabled>
+                {{ ux_icon('folder-move') }}
+            </button>
+            <button type="button" class="btn btn-icon" data-bs-toggle="tooltip" title="{{ 'Delete'|trans }}" aria-label="{{ 'Delete'|trans }}" data-media-manager-target="deleteButton" data-action="media-manager#delete" disabled>
+                {{ ux_icon('trash', { class: 'icon text-danger' }) }}
+            </button>
+        </div>
+        <select class="form-select w-auto" aria-label="{{ 'Sort'|trans }}" data-media-manager-target="sort" data-action="media-manager#changeSort">
+            <option value="name-asc" selected>{{ 'Name A–Z'|trans }}</option>
+            <option value="name-desc">{{ 'Name Z–A'|trans }}</option>
+            <option value="modified-desc">{{ 'Last modified first'|trans }}</option>
+            <option value="modified-asc">{{ 'First modified first'|trans }}</option>
+            <option value="size-asc">{{ 'Smallest first'|trans }}</option>
+            <option value="size-desc">{{ 'Largest first'|trans }}</option>
+        </select>
+        <div class="btn-group" role="group">
+            <input type="radio" class="btn-check" name="media-view" id="media-view-tiles" value="tiles" autocomplete="off" checked data-media-manager-target="viewInput" data-action="media-manager#changeView">
+            <label class="btn btn-icon" for="media-view-tiles" data-bs-toggle="tooltip" title="{{ 'Tiles'|trans }}" aria-label="{{ 'Tiles'|trans }}">
+                {{ ux_icon('layout-grid') }}
+            </label>
+            <input type="radio" class="btn-check" name="media-view" id="media-view-list" value="list" autocomplete="off" data-media-manager-target="viewInput" data-action="media-manager#changeView">
+            <label class="btn btn-icon" for="media-view-list" data-bs-toggle="tooltip" title="{{ 'List'|trans }}" aria-label="{{ 'List'|trans }}">
+                {{ ux_icon('list') }}
+            </label>
+        </div>
+        <div class="input-icon ms-auto">
+            <span class="input-icon-addon">{{ ux_icon('search') }}</span>
+            <input
+                type="search"
+                class="form-control"
+                placeholder="{{ 'Filter by name'|trans }}"
+                aria-label="{{ 'Filter by name'|trans }}"
+                data-media-manager-target="filter"
+                data-action="input->media-manager#changeFilter"
+            >
+        </div>
+    </div>
+
+    <input
+        type="file"
+        class="d-none"
+        multiple
+        accept="{{ allowedExtensions|map(extension => '.' ~ extension)|join(',') }}"
+        data-media-manager-target="fileInput"
+        data-action="change->media-manager#uploadSelectedFiles"
+    >
+
+    <ol class="breadcrumb breadcrumb-arrows mb-3" data-media-manager-target="breadcrumb" data-action="click->media-manager#clickBreadcrumb"></ol>
+
+    <div class="alert alert-danger d-none" role="alert" data-media-manager-target="errors"></div>
+    <div class="alert alert-info d-none" role="status" data-media-manager-target="status"></div>
+
+    <div class="card media-drop-zone" data-media-manager-target="dropZone">
+        <div class="card-body">
+            <div
+                class="media-grid"
+                data-media-manager-target="grid"
+                data-action="click->media-manager#clickTile dblclick->media-manager#openTile change->media-manager#toggleTile"
+            ></div>
+            <div data-media-manager-target="sentinel"></div>
+            <div class="empty d-none" data-media-manager-target="emptyFolder">
+                <div class="empty-icon">
+                    {{ ux_icon('folder', { class: 'text-secondary' }) }}
+                </div>
+                <p class="empty-title">{{ 'This folder is empty.'|trans }}</p>
+                <p class="empty-subtitle text-secondary">{{ 'Drop files here or upload them.'|trans }}</p>
+                <div class="empty-action">
+                    <button type="button" class="btn btn-primary" data-action="media-manager#openFileDialog">
+                        {{ ux_icon('upload') }}
+                        {{ 'Upload files'|trans }}
+                    </button>
+                </div>
+            </div>
+            <div class="empty d-none" data-media-manager-target="emptyFilter">
+                <div class="empty-icon">
+                    {{ ux_icon('search', { class: 'text-secondary' }) }}
+                </div>
+                <p class="empty-title">{{ 'No items match the filter.'|trans }}</p>
+            </div>
+        </div>
+        <div class="card-footer small text-secondary">
+            {{ 'You can also drop files and folders here. Drag items onto a folder to move them.'|trans }}
+        </div>
+    </div>
+
+    <template data-media-manager-target="icon" data-icon="folder">{{ ux_icon('folder', { class: 'icon icon-lg text-yellow' }) }}</template>
+    <template data-media-manager-target="icon" data-icon="folder-up">{{ ux_icon('folder-up', { class: 'icon icon-lg text-secondary' }) }}</template>
+    {% for iconType in ['all', 'pdf', 'word', 'excel', 'xml'] %}
+        <template data-media-manager-target="icon" data-icon="file-{{ iconType }}">{{ ux_icon('file-' ~ iconType, { class: 'icon icon-lg file-icon-' ~ iconType }) }}</template>
+    {% endfor %}
+</div>

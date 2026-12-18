@@ -169,7 +169,7 @@ final class RouteAccessControlDataProvider implements AccessControlDataProviderI
     {
         $adminRoutes = [];
         $adminPathPrefix = sprintf('/%s/', $this->adminUrl);
-        $adminRouteNamePrefixes = ['admin_', 'elfinder', 'ef_'];
+        $adminRouteNamePrefixes = ['admin_'];
 
         foreach ($routes as $routeName => $route) {
             if (str_starts_with($route->getPath(), $adminPathPrefix)) {

@@ -1,7 +1,4 @@
 shopsys_framework:
-    admin_context_additional_path_prefixes:
-        - '/efconnect'
-        - '/elfinder'
     order:
         processing_middlewares:
             - 'Shopsys\FrameworkBundle\Model\Order\Processing\OrderProcessorMiddleware\PreloadOrderInputDataMiddleware'
