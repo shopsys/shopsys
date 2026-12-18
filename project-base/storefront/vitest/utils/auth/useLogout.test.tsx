@@ -20,6 +20,7 @@ const {
     performAuthHardNavigationMock: vi.fn(),
     persistStoreState: {
         resetContactInformation: vi.fn(),
+        clearRecentSearches: vi.fn(),
         updateProductListUuids: vi.fn(),
     },
     showErrorMessageMock: vi.fn(),
@@ -99,6 +100,19 @@ describe('useLogout', () => {
         );
     });
 
+    test('clears the recent searches so the next customer on a shared device does not see them', async () => {
+        const { result } = renderHook(() => useLogout());
+
+        await act(async () => {
+            await result.current();
+        });
+
+        expect(persistStoreState.clearRecentSearches).toHaveBeenCalledOnce();
+        expect(persistStoreState.clearRecentSearches.mock.invocationCallOrder[0]).toBeLessThan(
+            performAuthHardNavigationMock.mock.invocationCallOrder[0],
+        );
+    });
+
     test.each([
         ['network failure', { error: new CombinedError({ networkError: new TypeError('Failed to fetch') }) }],
         ['rejected logout', { data: { Logout: false } }],
@@ -118,6 +132,7 @@ describe('useLogout', () => {
         expect(toast.dismiss).toHaveBeenCalledWith(expect.stringMatching(/^logout-1-/));
         expect(useLogoutStore.getState().logoutDeadlineByDomain[1]).toBeUndefined();
         expect(persistStoreState.resetContactInformation).not.toHaveBeenCalled();
+        expect(persistStoreState.clearRecentSearches).not.toHaveBeenCalled();
         expect(persistStoreState.updateProductListUuids).not.toHaveBeenCalled();
         expect(storeAuthNotificationMock).not.toHaveBeenCalled();
         expect(dispatchBroadcastChannelMock).not.toHaveBeenCalled();

@@ -7,6 +7,7 @@ export enum GtmProductListNameType {
     product_detail_accessories = 'product detail accessories',
     product_detail_variants_table = 'product detail variant table',
     search_results = 'search results',
+    search_results_recent_search = 'search results - recentSearch',
     homepage_recommended_products = 'Homepage - recommended products',
     cart = 'cart',
     repeat_order = 'repeat order',

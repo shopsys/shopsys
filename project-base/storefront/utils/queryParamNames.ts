@@ -1,4 +1,5 @@
 export const SEARCH_QUERY_PARAMETER_NAME = 'q' as const;
+export const SEARCH_SOURCE_QUERY_PARAMETER_NAME = 'source' as const;
 export const PAGE_QUERY_PARAMETER_NAME = 'page' as const;
 export const LOAD_MORE_QUERY_PARAMETER_NAME = 'lm' as const;
 export const FILTER_QUERY_PARAMETER_NAME = 'filter' as const;
