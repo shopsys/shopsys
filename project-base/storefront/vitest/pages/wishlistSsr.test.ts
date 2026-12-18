@@ -42,7 +42,7 @@ describe('wishlist SSR', () => {
                 const { operationName, variables, query: document } = JSON.parse(init?.body as string);
                 requestedOperations.push(operationName);
 
-                if (operationName === 'CurrentCustomerUserAuthQuery') {
+                if (operationName === 'CurrentCustomerUserQuery') {
                     if (currentCustomerUser === undefined) {
                         return Response.json({ errors: [{ message: 'Authentication failed' }] });
                     }
@@ -125,8 +125,17 @@ describe('wishlist SSR', () => {
             const result = await runSsr(isFullPageRequest);
 
             expect(result).toHaveProperty('props.isMaintenance', false);
-            expect(requestedOperations).toContain('CurrentCustomerUserAuthQuery');
+            expect(requestedOperations).toContain('CurrentCustomerUserQuery');
             expect(requestedOperations).not.toContain('WishlistPageQuery');
+        });
+
+        test('prefetches the full customer user so a logged-in user gets the account layout from the server', async () => {
+            currentCustomerUser = { uuid: 'customer', roles: [] };
+
+            await runSsr(isFullPageRequest);
+
+            expect(requestedOperations).toContain('CurrentCustomerUserQuery');
+            expect(requestedOperations).not.toContain('CurrentCustomerUserAuthQuery');
         });
 
         test('includes the authenticated customer wishlist in the hydration data', async () => {
@@ -204,6 +213,6 @@ describe('wishlist SSR', () => {
 
         await runSsr();
 
-        expect(requestedOperations).toEqual(['CurrentCustomerUserAuthQuery']);
+        expect(requestedOperations).toEqual(['CurrentCustomerUserQuery']);
     });
 });

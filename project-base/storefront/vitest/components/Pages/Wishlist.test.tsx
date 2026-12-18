@@ -40,10 +40,6 @@ vi.mock('components/Basic/Icon/TrashCanIcon', () => ({
     TrashCanIcon: () => null,
 }));
 
-vi.mock('components/Blocks/Product/LastVisitedProducts/DeferredLastVisitedProducts', () => ({
-    DeferredLastVisitedProducts: () => null,
-}));
-
 vi.mock('components/Blocks/Product/ProductsList/ProductListViewModeToggle', () => ({
     ProductListViewModeToggle: () => <div data-testid="product-list-view-mode-toggle" />,
 }));
@@ -53,14 +49,16 @@ vi.mock('components/Blocks/Product/ProductsList/ProductsList', () => ({
         products,
         isLoadingMoreProducts,
         totalCount,
+        gridVariant,
     }: {
         products: { uuid: string }[];
         isLoadingMoreProducts?: boolean;
         totalCount?: number;
+        gridVariant?: string;
     }) => {
         const listRef = usePaginatedListRef();
         return (
-            <ul data-testid="products-list" ref={listRef}>
+            <ul data-grid-variant={gridVariant} data-testid="products-list" ref={listRef}>
                 {products.map((product) => (
                     <li key={product.uuid}>
                         <a href={`/${product.uuid}`} data-pagination-item-link>
@@ -97,15 +95,16 @@ vi.mock('components/Forms/Button/Button', () => ({
 }));
 
 vi.mock('components/Layout/PageHero/PageHero', () => ({
-    PageHero: ({ description }: { description: string }) => <p>{description}</p>,
+    PageHero: ({ title, description }: { title: string; description: string }) => (
+        <>
+            <h1>{title}</h1>
+            <p>{description}</p>
+        </>
+    ),
 }));
 
 vi.mock('components/Layout/VerticalStack/VerticalStack', () => ({
     VerticalStack: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-}));
-
-vi.mock('components/Layout/Webline/Webline', () => ({
-    Webline: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 
 vi.mock('next/dynamic', () => ({
@@ -183,6 +182,32 @@ describe('Wishlist', () => {
         const viewModeToggle = screen.getByTestId('product-list-view-mode-toggle');
 
         expect(viewModeToggle.parentElement).toBe(productCount.parentElement);
+    });
+
+    test('introduces the wishlist in the customer account like the other account pages', () => {
+        render(<Wishlist isInCustomerAccount />);
+
+        expect(screen.getByRole('heading', { name: 'Wishlist' })).toBeInTheDocument();
+        expect(screen.getByText('Products you have saved for later.')).toBeInTheDocument();
+    });
+
+    test('renders the product count, view toggle and remove button in one row in the customer account', () => {
+        render(<Wishlist isInCustomerAccount />);
+
+        const controlsRow = screen.getByTestId('product-list-view-mode-toggle').parentElement;
+
+        expect(controlsRow).toContainElement(screen.getByText('12 products count'));
+        expect(controlsRow).toContainElement(screen.getByRole('button', { name: 'Remove all product from wishlist' }));
+    });
+
+    test('lays the products out in the narrow grid in the customer account', () => {
+        const { rerender } = render(<Wishlist />);
+
+        expect(screen.getByTestId('products-list')).toHaveAttribute('data-grid-variant', 'default');
+
+        rerender(<Wishlist isInCustomerAccount />);
+
+        expect(screen.getByTestId('products-list')).toHaveAttribute('data-grid-variant', 'narrow');
     });
 
     test('renders only the first 30 products and keeps the full wishlist count', () => {
