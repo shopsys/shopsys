@@ -1,11 +1,11 @@
 import { type RefObject, useEffect, useRef } from 'react';
-import { Slide, ToastContainer, type ToastItem, toast } from 'react-toastify';
+import { type CloseButtonProps, Slide, ToastContainer, type ToastItem, toast } from 'react-toastify';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastCloseButton } from './ToastCloseButton';
 
 /**
- * A message does not time out while it has the focus (see the :focus-within rule in base.css),
+ * A message does not time out while it has the pointer or the focus (see the :hover and :focus-within rule in base.css),
  * so it disappears only when it is closed or dismissed. The focus then returns to where the user was.
  */
 const bindNotificationFocusEvents = (
@@ -61,6 +61,10 @@ const bindNotificationFocusEvents = (
     };
 };
 
+// react-toastify calls a function passed as closeButton directly, so it gets a render function and the button
+// renders as its own component with its own state and effects
+const renderCloseButton = (props: CloseButtonProps) => <ToastCloseButton {...props} />;
+
 export const ToastContainerWrapper = () => {
     const { t } = useTranslation();
     const notificationsRef = useRef<HTMLDivElement>(null);
@@ -76,7 +80,7 @@ export const ToastContainerWrapper = () => {
             <ToastContainer
                 aria-label={notificationsLabel}
                 autoClose={6000}
-                closeButton={ToastCloseButton}
+                closeButton={renderCloseButton}
                 hideProgressBar
                 position="top-center"
                 role={undefined}

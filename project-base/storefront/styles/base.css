@@ -270,9 +270,9 @@
         }
     }
 
-    /* The timer animation closes the message, so it must not run while the focus is inside the message,
-       whatever resumes the library timer (Escape, pointer leave, window focus, end of the enter animation). */
-    .Toastify__toast:focus-within :is(.Toastify__progress-bar, .toast-timer-ring) {
+    /* The timer animation closes the message, so it must not run while the pointer or the focus is inside the message,
+       whatever resumes the library timer (Escape, focus leaving, pointer leave, window focus, end of the enter animation). */
+    .Toastify__toast:is(:hover, :focus-within) :is(.Toastify__progress-bar, .toast-timer-ring) {
         animation-play-state: paused !important;
     }
 

@@ -11,8 +11,7 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
  * of react-toastify stays the timer: it closes the message and pauses while the pointer or the focus is in it and while
  * the window is in the background. The ring takes its duration and its pauses and starts again with an updated message.
  */
-// a plain function, react-toastify takes a render function for its close button
-export const ToastCloseButton = ({ closeToast }: CloseButtonProps) => {
+export const ToastCloseButton: FC<CloseButtonProps> = ({ closeToast }) => {
     const { t } = useTranslation();
     const wrapperRef = useRef<HTMLSpanElement>(null);
     const ringRef = useRef<SVGCircleElement>(null);
