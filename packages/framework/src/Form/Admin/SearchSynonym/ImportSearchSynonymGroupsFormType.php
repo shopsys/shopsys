@@ -35,9 +35,6 @@ final class ImportSearchSynonymGroupsFormType extends AbstractType
                 'required' => true,
                 'label' => 'Domain',
                 'limit_domains_by_ids' => $enabledDomainIds,
-                'constraints' => [
-                    new Constraints\Choice(choices: $enabledDomainIds, message: 'Search synonyms are not available on this domain'),
-                ],
             ])
             ->add('csvFile', BasicFileUploadType::class, [
                 'required' => true,
@@ -61,9 +58,6 @@ final class ImportSearchSynonymGroupsFormType extends AbstractType
                 'expanded' => true,
                 'choices' => $this->searchSynonymGroupImportModeEnum->getAllIndexedByTranslations(),
                 'help' => t('Smart update adds the missing phrases to the existing groups and creates the other groups, nothing is deleted and invalid rows are skipped. Replace all deletes all synonym groups of the domain and creates the groups of the file, nothing is replaced when any row is invalid. Export the groups first to have a backup.'),
-                'constraints' => [
-                    new Constraints\Choice(choices: $this->searchSynonymGroupImportModeEnum->getAllCases(), message: 'Please select valid import mode'),
-                ],
             ])
             ->add('actionBar', ActionBarType::class, [
                 'back_route' => 'admin_crud_search_synonym_group_list',
