@@ -1,7 +1,5 @@
-import { TypeLastOrderFragment } from 'graphql/requests/orders/fragments/LastOrderFragment.generated';
 import { TypeTransportWithAvailablePaymentsAndStoresFragment } from 'graphql/requests/transports/fragments/TransportWithAvailablePaymentsAndStoresFragment.generated';
 import { Maybe } from 'graphql/types';
-import { getGtmPickupPlaceFromLastOrder } from 'gtm/mappers/getGtmPickupPlaceFromLastOrder';
 import { getGtmPickupPlaceFromStore } from 'gtm/mappers/getGtmPickupPlaceFromStore';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { isPacketeryTransport } from 'utils/transport';
@@ -9,11 +7,10 @@ import { isPacketeryTransport } from 'utils/transport';
 export const PICKUP_POINT_NOT_SET_ERROR_MESSAGE = 'Packetery pickup point is not set';
 
 export const getLastOrderPickupPlace = (
-    lastOrder: TypeLastOrderFragment,
     lastOrderPickupPlaceIdentifier: string,
     lastOrderPickupPlaceFromApi: StoreOrPacketeryPoint | undefined | null,
     packeteryPickupPoint: StoreOrPacketeryPoint | null,
-): StoreOrPacketeryPoint | null => {
+): StoreOrPacketeryPoint => {
     if (packeteryPickupPoint?.identifier === lastOrderPickupPlaceIdentifier) {
         return packeteryPickupPoint;
     }
@@ -22,11 +19,7 @@ export const getLastOrderPickupPlace = (
         return getGtmPickupPlaceFromStore(lastOrderPickupPlaceFromApi);
     }
 
-    if (!packeteryPickupPoint) {
-        throw new Error(PICKUP_POINT_NOT_SET_ERROR_MESSAGE);
-    }
-
-    return getGtmPickupPlaceFromLastOrder(lastOrderPickupPlaceIdentifier, lastOrder);
+    throw new Error(PICKUP_POINT_NOT_SET_ERROR_MESSAGE);
 };
 
 export const getSelectedPickupPlace = (
