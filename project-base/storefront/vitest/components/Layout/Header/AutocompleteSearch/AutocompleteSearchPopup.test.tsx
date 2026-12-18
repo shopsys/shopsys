@@ -69,6 +69,10 @@ vi.mock('components/Layout/Header/AutocompleteSearch/AutocompleteSearchBrandsRes
     AutocompleteSearchBrandsResult: () => <div>Brand results</div>,
 }));
 
+vi.mock('components/Layout/Header/AutocompleteSearch/AutocompleteFavoritesResult', () => ({
+    AutocompleteFavoritesResult: () => <div>Favorites</div>,
+}));
+
 const autocompleteSearchResults = {
     articlesSearch: [],
     brandSearch: [{ __typename: 'Brand', name: 'Apple', slug: '/apple' }],
@@ -224,5 +228,45 @@ describe('AutocompleteSearchPopup', () => {
         expect(onGtmDeleteKeywordEventHandler).toHaveBeenNthCalledWith(1, GtmDeleteKeywordType.autocomplete, 'phone');
         expect(onGtmDeleteKeywordEventHandler).toHaveBeenNthCalledWith(2, GtmDeleteKeywordType.autocomplete, 'laptop');
         expect(onRecentSearchesRemoved).toHaveBeenCalledOnce();
+    });
+
+    test('offers the favorites of the empty field when the query found nothing', () => {
+        render(
+            <AutocompleteSearchPopup
+                areAutocompleteSearchDataFetching={false}
+                autocompleteSearchQueryValue="xyzqwe"
+                autocompleteSearchResults={{ ...autocompleteSearchResults, brandSearch: [] }}
+                favoritesData={undefined}
+                recentSearches={[]}
+                showFavorites={false}
+                onClosePopupCallback={vi.fn()}
+                onRecentSearch={vi.fn()}
+                onRecentSearchesRemoved={vi.fn()}
+                onSearch={vi.fn()}
+            />,
+        );
+
+        expect(screen.getByText('Could not find any results for the given query.')).toBeInTheDocument();
+        expect(screen.getByText('Favorites')).toBeInTheDocument();
+    });
+
+    test('shows the results without the favorites when the query found something', () => {
+        render(
+            <AutocompleteSearchPopup
+                areAutocompleteSearchDataFetching={false}
+                autocompleteSearchQueryValue="apple"
+                autocompleteSearchResults={autocompleteSearchResults}
+                favoritesData={undefined}
+                recentSearches={[]}
+                showFavorites={false}
+                onClosePopupCallback={vi.fn()}
+                onRecentSearch={vi.fn()}
+                onRecentSearchesRemoved={vi.fn()}
+                onSearch={vi.fn()}
+            />,
+        );
+
+        expect(screen.getByText('Brand results')).toBeInTheDocument();
+        expect(screen.queryByText('Favorites')).not.toBeInTheDocument();
     });
 });
