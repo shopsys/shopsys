@@ -12,7 +12,9 @@ import { TypeSearchResultsConnectionFragment } from 'graphql/requests/search/fra
 import { TypeProductOrderingModeEnum } from 'graphql/types';
 import { useRef } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { useCurrentSearchStringQuery } from 'utils/queryParams/useCurrentSearchStringQuery';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
+import { SearchNoResults } from './SearchNoResults';
 import { SearchProductsContent } from './SearchProductsContent';
 import { useSearchProductsData } from './searchUtils';
 
@@ -25,6 +27,7 @@ export const SearchProducts: FC<SearchProductsProps> = ({ searchProductsDataFrom
     const paginationScrollTargetRef = useRef<HTMLDivElement>(null);
     const { url } = useDomainConfig();
     const [searchUrl] = getInternationalizedStaticUrls(['/search'], url);
+    const searchString = useCurrentSearchStringQuery();
 
     const { searchProductsData, areSearchProductsFetching, isLoadingMoreSearchProducts } = useSearchProductsData({
         searchProductsDataFromMainQuery,
@@ -32,6 +35,19 @@ export const SearchProducts: FC<SearchProductsProps> = ({ searchProductsDataFrom
 
     if (!searchProductsData) {
         return null;
+    }
+
+    // The price range covers all products of the search regardless of the filter, so a zero maximum means that
+    // the search itself found nothing and the filter and sorting have nothing to work with.
+    const isWithoutAnyProducts =
+        !searchProductsData.totalCount && parseFloat(searchProductsData.productFilterOptions.maximalPrice) === 0;
+
+    if (isWithoutAnyProducts) {
+        return (
+            <Webline>
+                <SearchNoResults searchString={searchString ?? ''} />
+            </Webline>
+        );
     }
 
     return (

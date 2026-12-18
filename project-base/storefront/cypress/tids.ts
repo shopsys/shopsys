@@ -52,7 +52,10 @@ export enum TIDs {
     layout_header_search_autocomplete_input = 'layout_header_search_autocomplete_input',
     layout_header_search_autocomplete_popup_products = 'layout_header_search_autocomplete_popup_products',
     layout_header_search_autocomplete_popup_favorites = 'layout_header_search_autocomplete_popup_favorites',
+    layout_header_search_autocomplete_popup_no_results = 'layout_header_search_autocomplete_popup_no_results',
     search_results_heading = 'search_results_heading',
+    search_no_results = 'search_no_results',
+    search_no_results_categories = 'search_no_results_categories',
 
     // Login & Registration
     layout_header_menuiconic_login_link_popup = 'layout_header_menuiconic_login_link_popup',
@@ -287,6 +290,7 @@ export enum TIDs {
     filter_price_input_min = 'filter_price_input_min',
     filter_price_input_max = 'filter_price_input_max',
     clear_all_filters_button = 'clear_all_filters_button',
+    filtered_products_clear_filters_button = 'filtered_products_clear_filters_button',
 
     // Order Withdrawal
     order_withdrawal_confirmation_button = 'order_withdrawal_confirmation_button',
