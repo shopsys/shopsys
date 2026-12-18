@@ -9,10 +9,10 @@
             <span class="quick-filter-row">
                 {% if selectedDomainId is null %}
                     <span class="quick-filter-icon">{{ ux_icon('world') }}</span>
-                    {{ 'All domains'|trans }}
+                    <span class="text-truncate">{{ 'All domains'|trans }}</span>
                 {% else %}
                     {{ domain_icon(selectedDomainId) }}
-                    {{ getDomainName(selectedDomainId) }}
+                    <span class="text-truncate">{{ getDomainName(selectedDomainId) }}</span>
                 {% endif %}
             </span>
         </a>

@@ -22,6 +22,13 @@ function initSelect($container) {
             settings.plugins.remove_button = { title: Translator.trans('Remove') };
         }
 
+        // a select of a few choices is picked from without searching, so its dropdown has no search box
+        // and the control itself takes the focus
+        if (el.hasAttribute('data-no-select-search')) {
+            delete settings.plugins.dropdown_input;
+            settings.controlInput = null;
+        }
+
         const ts = new TomSelect(el, settings);
 
         if (modalContent) {

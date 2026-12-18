@@ -33,6 +33,7 @@ public function configureDatagrid(Datagrid $datagrid): void
 ## 2. Modify Datagrid query
 
 In some cases, you may want to modify the query that is used to fetch the records. You can do that by using the `configureQuery` method. The method receives a query builder as an argument, so you can use all the methods provided by the Doctrine Query Builder.
+What belongs there is described in the [`configureQuery()`](../reference/crud-controller.md#configurequeryquerybuilder-querybuilder-void) reference.
 
 ```php
 
@@ -71,7 +72,15 @@ public function configureDatagrid(Datagrid $datagrid): void
 }
 ```
 
-## 3. Configure list actions
+## 3. Enable quick search
+
+Mark the fields the administrator searches in by `'searchable' => true`, for example `->add('number', ['label' => t('Order Nr.'), 'searchable' => true])`, see [Quick search](../../datagrid/narrowing.md#quick-search).
+
+## 4. Declare filters
+
+Let the administrator compose rules over the records: mark a field `'filterable' => true` to get a filter picked by the value of the field, or declare any other filter by `$datagrid->filters()->add()`, see [Filters](../../datagrid/filters.md).
+
+## 5. Configure list actions
 
 Sometimes you may want to add some actions on the list page. You can do that by using the `configureActions` method. This method is also used for configuring actions on other pages, so you can use the `ActionsConfig` object to define the actions that will be displayed on the list page.
 

@@ -7,6 +7,7 @@ namespace Tests\AdministrationBundle\Unit\Component\Datagrid\Field;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Shopsys\AdministrationBundle\Component\Datagrid\Field\FieldDescriptor;
+use Shopsys\AdministrationBundle\Component\Datagrid\Search\Searchable;
 use Shopsys\FrameworkBundle\Component\Security\Role\Permission;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 
@@ -97,5 +98,70 @@ class FieldDescriptorTest extends TestCase
         $this->expectException(InvalidOptionsException::class);
 
         new FieldDescriptor('name', ['property' => []]);
+    }
+
+    /**
+     * @param mixed[] $options
+     */
+    #[DataProvider('searchableDataProvider')]
+    public function testSearchableOptionSaysWhereTheFieldIsSearchedIn(
+        array $options,
+        ?Searchable $expectedSearchable,
+    ): void {
+        $this->assertEquals($expectedSearchable, new FieldDescriptor('reviewer', $options)->getSearchable());
+    }
+
+    /**
+     * @return iterable<string, array{mixed[], \Shopsys\AdministrationBundle\Component\Datagrid\Search\Searchable|null}>
+     */
+    public static function searchableDataProvider(): iterable
+    {
+        yield 'not searched in by default' => [[], null];
+
+        yield 'not searched in when switched off' => [['searchable' => false], null];
+
+        yield 'true searches in every property under the label of the field' => [['searchable' => true], new Searchable()];
+
+        yield 'searchable picks the properties and the label' => [
+            ['property' => ['lastName', 'firstName', 'customerUser.id'], 'searchable' => new Searchable(paths: ['lastName', 'firstName'], label: 'Reviewer name')],
+            new Searchable(paths: ['lastName', 'firstName'], label: 'Reviewer name'),
+        ];
+    }
+
+    public function testSearchableCanBeSwitchedOnByUpdate(): void
+    {
+        $field = new FieldDescriptor('name');
+
+        $field->update(['searchable' => true]);
+
+        $this->assertEquals(new Searchable(), $field->getSearchable());
+    }
+
+    public function testSearchableIsRefusedWhenNeitherBooleanNorSearchable(): void
+    {
+        $this->expectException(InvalidOptionsException::class);
+
+        /** @phpstan-ignore argument.type */
+        new FieldDescriptor('name', ['searchable' => 'yes']);
+    }
+
+    public function testFieldIsNotFilterableByDefault(): void
+    {
+        $this->assertFalse((new FieldDescriptor('name'))->isFilterable());
+    }
+
+    public function testFilterableCanBeSwitchedOnByUpdate(): void
+    {
+        $field = new FieldDescriptor('name');
+
+        $field->update(['filterable' => true]);
+
+        $this->assertTrue($field->isFilterable());
+    }
+
+    public function testFilterNameIsTheFieldNameWithoutDots(): void
+    {
+        $this->assertSame('status', (new FieldDescriptor('status'))->getFilterName());
+        $this->assertSame('customerUser_email', (new FieldDescriptor('customerUser.email'))->getFilterName());
     }
 }

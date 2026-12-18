@@ -12,6 +12,11 @@ In case you are using `OrmAdapter`, you can use dot notation to access nested pr
 - `$datagrid->add('currency.code')` - This will join the `currency` relation and fetch the `code` property of the `Currency` entity.
 - `$datagrid->add('status.name')` - This will join the `status` relation and look for the `name` property of the `Status` entity. In this case `Status` is a translatable entity and the `name` property is a translatable field. The datagrid will automatically fetch the correct translation based on the current locale.
 - `$datagrid->add('currency')` - This will fetch the `Currency` entity. In this case you need to define `template`, `transform` or `visible` to `false` option to tell datagrid how to display this object.
+- `$datagrid->add('translations.name')` - This will fetch the translated `name` property explicitly. A translated field is found even without naming the `translations` relation, so this is only needed when the entity itself has a field of the same name — then the field of the entity wins and the translated one has to be addressed this way.
+
+!!! note "A field of a to-many relation cannot be fetched"
+
+    Joining a to-many relation would list an entity once per related row, which would break paging and the total count. Fetch such values with a `virtual` field and a `transform` instead. The only exception is `translations`, which is joined with the current locale and therefore leads to a single row.
 
 ### Options
 
@@ -28,9 +33,12 @@ The following options are available for fields:
   It can also be an array of properties - then all of them are fetched and the value of the field is an array of their values indexed by the property (e.g. `['lastName' => 'Doe', 'firstName' => 'John']`).
   Such a field is sorted by all the properties in the given order, `transform` receives the whole array and without `template` (or `transform`) the values are simply joined with a space.
   See [Template of a field combining multiple properties](#template-of-a-field-combining-multiple-properties) for how to render the values.
-- `role` - Role constant (e.g. `ROLE_PRODUCT`) the administrator needs to see the field. The field is then neither fetched nor displayed for other administrators. If not set, the role of the datagrid (the CRUD controller) is used.
+- `role` - Role constant (e.g. `ROLE_PRODUCT`) the administrator needs to see the field. The field is then neither fetched nor displayed for other administrators, the quick search does not search in it and no filter over its properties is offered to them. If not set, the role of the datagrid (the CRUD controller) is used.
+  A filter reaching the same column by another path (through an association leading back to the listed entity, such as `items.order.<property>`) is not recognized — do not declare such a filter.
 - `permission` - Permission (`Shopsys\FrameworkBundle\Component\Security\Role\Permission`) on the role the administrator needs to see the field. If not set, `Permission::VIEW` is used. The field is restricted only when `role` or `permission` is set.
 - `class` - CSS class added to the header and the cells of the column, e.g. `text-end` for numeric columns.
+- `searchable` - `true` adds every property of the field to the quick search of the datagrid, `new Searchable(paths: [...], label: ...)` only some of them. Only text and UUID can be searched, see [Quick search](./narrowing.md#quick-search).
+- `filterable` - If set to `true`, the filter of the datagrid offers a rule over this field, picked by the value its path leads to. See [Filters of the fields](./filters.md#filters-of-the-fields).
 
 ```php
 $datagrid->add('name', [

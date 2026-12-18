@@ -4,47 +4,89 @@ declare(strict_types=1);
 
 namespace Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm;
 
+use Closure;
+use DateTime;
+use DateTimeImmutable;
+use DateTimeInterface;
+use DateTimeZone;
+use Doctrine\DBAL\Types\DateImmutableType;
+use Doctrine\DBAL\Types\DateTimeImmutableType;
+use Doctrine\DBAL\Types\DateTimeType;
+use Doctrine\DBAL\Types\DateTimeTzImmutableType;
+use Doctrine\DBAL\Types\DateTimeTzType;
+use Doctrine\DBAL\Types\DateTimeUtcImmutableType;
+use Doctrine\DBAL\Types\DateTimeUtcType;
+use Doctrine\DBAL\Types\DateType;
+use Doctrine\DBAL\Types\TimeImmutableType;
+use Doctrine\DBAL\Types\TimeType;
+use Doctrine\DBAL\Types\Type;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Mapping\ClassMetadata;
-use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
-use InvalidArgumentException;
-use RuntimeException;
+use Shopsys\AdministrationBundle\Component\Datagrid\Exception\UnsupportedConditionException;
+use Stringable;
 
+/**
+ * Owns the query of a datagrid and adds the selects, the parameters and the `EXISTS` subqueries its paths need.
+ */
 final class ProxyQuery
 {
     public const DEFAULT_ALIAS = 'o';
 
+    private const string SUBQUERY_ALIAS_PREFIX = 'dgsub_';
+
+    private const string PARAMETER_NAME_PREFIX = 'dgexpr_';
+
+    private const array MUTABLE_DATE_TYPES = [
+        DateType::class,
+        DateTimeType::class,
+        DateTimeTzType::class,
+        DateTimeUtcType::class,
+        TimeType::class,
+    ];
+
+    private const array IMMUTABLE_DATE_TYPES = [
+        DateImmutableType::class,
+        DateTimeImmutableType::class,
+        DateTimeTzImmutableType::class,
+        DateTimeUtcImmutableType::class,
+        TimeImmutableType::class,
+    ];
+
+    private const array ZONELESS_DATETIME_TYPES = [
+        DateTimeType::class,
+        DateTimeImmutableType::class,
+    ];
+
     private QueryBuilder $queryBuilder;
 
-    private string $rootAlias;
+    private PathJoiner $pathJoiner;
 
     /**
      * @var array<string, string>
      */
     private array $selects = [];
 
-    /**
-     * @var array<string, string>
-     */
-    private array $joins = [];
+    private int $parameterCounter = 0;
 
+    private int $subqueryCounter = 0;
+
+    /**
+     * @param class-string $entityClass
+     */
     public function __construct(
         private readonly string $entityClass,
         private readonly EntityManagerInterface $entityManager,
+        private readonly PathWalkerInterface $pathWalker,
         private readonly string $locale,
     ) {
-        /** @var \Doctrine\ORM\EntityRepository $repository */
-        $repository = $entityManager->getRepository($entityClass);
-
-        $this->queryBuilder = $repository->createQueryBuilder(self::DEFAULT_ALIAS);
-        $this->rootAlias = current($this->queryBuilder->getRootAliases());
-        $this->queryBuilder->resetDQLPart('select');
+        $this->queryBuilder = $this->createQueryBuilder(self::DEFAULT_ALIAS);
+        $this->pathJoiner = new PathJoiner($this->queryBuilder, self::DEFAULT_ALIAS, $locale, correlated: false);
     }
 
     public function __clone()
     {
         $this->queryBuilder = clone $this->queryBuilder;
+        $this->pathJoiner = $this->pathJoiner->withQueryBuilder($this->queryBuilder);
     }
 
     public function addSelect(string $select): void
@@ -53,156 +95,121 @@ final class ProxyQuery
             return;
         }
 
-        $alias = $this->processDotNotation($select);
-        $this->selects[$select] = $alias;
+        $pathResolution = $this->resolvePath($select);
+
+        if ($pathResolution->isToMany()) {
+            throw UnsupportedConditionException::toManySelectNotSupported($select);
+        }
+
+        $this->selects[$select] = $pathResolution->selectAlias;
+        $this->queryBuilder->addSelect($pathResolution->dqlExpression . ' AS ' . $pathResolution->selectAlias);
     }
 
     /**
-     * @return string Returns alias of the select
+     * Resolves a dot notation path against the query, joining every association on the way —
+     * `currency.code` → `LEFT JOIN App\Currency currency_join WITH o.currency = currency_join`, `currency_join.code`.
+     *
+     * A path through a to-many association is returned without a DQL expression, match it by `exists()`.
      */
-    private function processDotNotation(string $string): string
+    public function resolvePath(string $path): PathResolution
     {
-        $alias = $this->rootAlias;
-        $parts = explode('.', $string);
-
-        $currentClassMetadata = $this->entityManager->getClassMetadata($this->entityClass);
-
-        // dot notation is processed from left to right and each part is joined
-        foreach ($parts as $index => $field) {
-            $path = implode('.', array_slice($parts, 0, $index + 1));
-            $joinAlias = $field . '_join';
-
-            if ($this->isLastPart($parts, $index)) {
-                switch ($this->getPartType($currentClassMetadata, $field)) {
-                    case PartType::FIELD:
-                        $this->queryBuilder->addSelect("{$alias}.{$field} AS {$this->getAlias($path)}");
-
-                        break;
-                    case PartType::ASSOCIATION:
-                        $this->joinAssociation($currentClassMetadata, $path, $field, $alias, $joinAlias);
-                        $this->queryBuilder->addSelect("{$joinAlias} AS {$this->getAlias($path)}");
-
-                        break;
-                    case PartType::TRANSLATION:
-                        $this->joinAssociation($currentClassMetadata, $path . '_tr', 'translations', $alias, $alias . '_tr');
-                        $this->queryBuilder->addSelect("{$alias}_tr.{$field} AS {$this->getAlias($path)}");
-
-                        break;
-                }
-
-                return $this->getAlias($path);
-            }
-
-            // If next part is last and is primary key, select it as identity without join
-            if ($this->isNextPartLastAndIdentity($parts, $index, $currentClassMetadata)) {
-                $path = implode('.', $parts);
-
-                $this->queryBuilder->addSelect("IDENTITY({$alias}.{$field}) AS {$this->getAlias($path)}");
-
-                return $this->getAlias($path);
-            }
-
-            $this->joinAssociation($currentClassMetadata, $path, $field, $alias, $joinAlias);
-
-            $currentClassMetadata = $this->getClassMetadataForTarget($field, $currentClassMetadata);
-            $alias = $joinAlias;
-        }
-
-        throw new RuntimeException(
-            "Error processing dot notation for string '{$string}' in entity '{$this->entityClass}'. Ensure the field or association exists in the mapping.",
-        );
-    }
-
-    private function getAlias(mixed $part): string
-    {
-        return strtr($part, ['.' => '__']);
-    }
-
-    private function getPartType(ClassMetadata $classMetadata, string $field): PartType
-    {
-        if ($classMetadata->hasField($field)) {
-            return PartType::FIELD;
-        }
-
-        if ($classMetadata->hasAssociation($field)) {
-            return PartType::ASSOCIATION;
-        }
-
-        if ($classMetadata->hasAssociation('translations')) {
-            $translationClassMetadata = $this->getClassMetadataForTarget('translations', $classMetadata);
-
-            if ($translationClassMetadata->hasField($field)) {
-                return PartType::TRANSLATION;
-            }
-        }
-
-        throw new InvalidArgumentException('Field "' . $field . '" not found in entity ' . $classMetadata->getName());
+        return $this->pathJoiner->resolve($this->pathWalker->walk($this->entityClass, $path));
     }
 
     /**
-     * @param string[] $parts
+     * @param string|null $type Doctrine type the value is converted by, typically the type of the compared field
+     * @return string Name of the parameter, to be used as `:name` in the expression
      */
-    private function isLastPart(array $parts, int $currentIndex): bool
+    public function addParameter(mixed $value, ?string $type = null): string
     {
-        return $currentIndex >= count($parts) - 1;
+        $name = self::PARAMETER_NAME_PREFIX . $this->parameterCounter++;
+        $this->queryBuilder->setParameter($name, $this->normalizeDate($value, $type), $type);
+
+        return $name;
     }
 
     /**
-     * @param string[] $parts
+     * Builds an `EXISTS` subquery matching a record with a related row on the path:
+     * `EXISTS(SELECT 1 FROM App\Product dgsub_0 INNER JOIN dgsub_0.domains dgsub_0_domains_join WHERE dgsub_0.id = o.id AND dgsub_0_domains_join.domainId = :dgexpr_0)`.
+     *
+     * @param \Closure(\Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\PathResolution): string $buildPredicate Builds the predicate the related row has to match, from the path resolved in the subquery
      */
-    private function isNextPartLastAndIdentity(array $parts, int $currentIndex, ClassMetadata $classMetadata): bool
+    public function exists(string $path, Closure $buildPredicate): string
     {
-        // check if next iteration will be last part of dot notation
-        if ($this->isLastPart($parts, $currentIndex + 1) === false) {
-            return false;
+        $subqueryAlias = self::SUBQUERY_ALIAS_PREFIX . $this->subqueryCounter++;
+        $identifierField = $this->entityManager->getClassMetadata($this->entityClass)->getSingleIdentifierFieldName();
+        $subqueryBuilder = $this->createQueryBuilder($subqueryAlias)
+            ->select('1')
+            ->where(sprintf('%s.%s = %s.%s', $subqueryAlias, $identifierField, self::DEFAULT_ALIAS, $identifierField));
+
+        // the joins may narrow the related rows by conditions of their own, added after the correlation
+        $subqueryPathJoiner = new PathJoiner($subqueryBuilder, $subqueryAlias, $this->locale, correlated: true);
+        $pathResolution = $subqueryPathJoiner->resolve($this->pathWalker->walk($this->entityClass, $path));
+        $subqueryBuilder->andWhere($buildPredicate($pathResolution));
+
+        // the subquery is embedded as plain DQL, so the parameters of its own joins have to be carried
+        // over to the query that is actually executed
+        foreach ($subqueryBuilder->getParameters() as $parameter) {
+            $this->queryBuilder->setParameter($parameter->getName(), $parameter->getValue(), $parameter->getType());
         }
 
-        // check if next part is primary key
-        $nextPart = $parts[$currentIndex + 1];
-        $associationClassMetadata = $this->getClassMetadataForTarget($parts[$currentIndex], $classMetadata);
-
-        return in_array($nextPart, $associationClassMetadata->getIdentifier(), true) !== false;
+        return sprintf('EXISTS(%s)', $subqueryBuilder->getDQL());
     }
 
-    private function getClassMetadataForTarget(string $part, ClassMetadata $currentClassMetadata): ClassMetadata
+    public function applyExpression(Stringable|string $expression): void
     {
-        return $this->entityManager->getClassMetadata($currentClassMetadata->getAssociationTargetClass($part));
-    }
-
-    private function joinAssociation(
-        ClassMetadata $classMetadata,
-        string $pathToJoin,
-        string $fieldName,
-        string $currentAlias,
-        string $joinAlias,
-    ): void {
-        if (array_key_exists($pathToJoin, $this->joins)) {
-            return;
-        }
-
-        if ($classMetadata->hasAssociation($fieldName) === false) {
-            throw new InvalidArgumentException('Association "' . $fieldName . '" not found in entity ' . $classMetadata->getName());
-        }
-
-        if ($classMetadata->getAssociationMapping($fieldName)->type() !== ClassMetadata::MANY_TO_ONE && $fieldName !== 'translations') {
-            throw new InvalidArgumentException('Association "' . $fieldName . '" is not MANY_TO_ONE in entity ' . $classMetadata->getName());
-        }
-
-        $this->joins[$pathToJoin] = $joinAlias;
-
-        if ($fieldName === 'translations') {
-            $this->queryBuilder->leftJoin("{$currentAlias}.{$fieldName}", $joinAlias, Join::WITH, "{$joinAlias}.locale = :{$joinAlias}_locale");
-            $this->queryBuilder->setParameter("{$joinAlias}_locale", $this->locale);
-
-            return;
-        }
-
-        $associationMapping = $classMetadata->getAssociationMapping($fieldName);
-        $this->queryBuilder->leftJoin($associationMapping->targetEntity, $joinAlias, Join::WITH, "{$currentAlias}.{$fieldName} = {$joinAlias}.id");
+        $this->queryBuilder->andWhere($expression);
     }
 
     public function getQueryBuilder(): QueryBuilder
     {
         return $this->queryBuilder;
+    }
+
+    /**
+     * Converts a date of a condition, which may be of either class and in any time zone, to what the Doctrine type
+     * of the field takes:
+     *
+     * - to the class the type declares, Doctrine converts no other one;
+     * - for `datetime` and `datetime_immutable`, to the default time zone, as the type writes the time without its
+     *   zone and reads it in the default one — with UTC as default, `2024-05-12 00:00 +02:00` → `2024-05-11 22:00`.
+     */
+    private function normalizeDate(mixed $value, ?string $type): mixed
+    {
+        if ($value instanceof DateTimeInterface === false || $type === null || Type::hasType($type) === false) {
+            return $value;
+        }
+
+        $doctrineType = Type::getType($type);
+
+        if ($this->isOfAny($doctrineType, self::ZONELESS_DATETIME_TYPES)) {
+            $value = DateTimeImmutable::createFromInterface($value)->setTimezone(new DateTimeZone(date_default_timezone_get()));
+        }
+
+        if ($this->isOfAny($doctrineType, self::MUTABLE_DATE_TYPES)) {
+            return DateTime::createFromInterface($value);
+        }
+
+        if ($this->isOfAny($doctrineType, self::IMMUTABLE_DATE_TYPES)) {
+            return DateTimeImmutable::createFromInterface($value);
+        }
+
+        return $value;
+    }
+
+    /**
+     * @param class-string[] $classes
+     */
+    private function isOfAny(object $object, array $classes): bool
+    {
+        return array_any($classes, static fn (string $class): bool => $object instanceof $class);
+    }
+
+    private function createQueryBuilder(string $alias): QueryBuilder
+    {
+        /** @var \Doctrine\ORM\EntityRepository $repository */
+        $repository = $this->entityManager->getRepository($this->entityClass);
+
+        return $repository->createQueryBuilder($alias)->resetDQLPart('select');
     }
 }
