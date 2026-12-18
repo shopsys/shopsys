@@ -1,8 +1,8 @@
-FROM node:24.22.3-alpine3.23 AS base
+FROM node:24.24.0-alpine3.24 AS base
 
 ENV COREPACK_HOME=/usr/local/share/corepack
 RUN apk add --no-cache icu-data-full libc6-compat
-RUN corepack enable && corepack prepare pnpm@10.30.3 --activate
+RUN corepack enable && corepack prepare pnpm@10.34.10 --activate
 
 FROM base AS dependencies
 

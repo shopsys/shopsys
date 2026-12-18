@@ -18,7 +18,10 @@ const nextConfig = {
     experimental: {
         scrollRestoration: true,
         proxyPrefetch: 'strict',
+        agentUpgrade: false,
     },
+    // Agent instructions are maintained in the repository's own AGENTS.md files, so `next dev` must not generate another one in the storefront.
+    agentRules: false,
     reactCompiler: true,
     reactStrictMode: true,
     assetPrefix: process.env.CDN_DOMAIN ?? undefined,
@@ -92,10 +95,9 @@ const sentryConfig = {
         // biome-ignore lint/suspicious/noConsole: Sentry build integration intentionally reports plugin issues to the terminal.
         console.warn(`Sentry CLI Plugin: ${err.message}`);
     },
-    sourcemaps: {
-        disable: process.env.APP_ENV === 'development',
-        deleteSourcemapsAfterUpload: true,
-    },
+    // Development builds get no debug IDs, so the plugin uploads no source maps either (the successor of `disable: true`).
+    // Other builds upload the source maps and remove them from the build output.
+    sourcemaps: process.env.APP_ENV === 'development' ? { injectDebugIds: false } : { delete: true },
 
     widenClientFileUpload: true,
     reactComponentAnnotation: {
