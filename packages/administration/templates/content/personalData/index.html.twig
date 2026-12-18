@@ -1,9 +1,9 @@
 {% extends '@ShopsysAdministration/layout/layout_with_panel.html.twig' %}
 
-{% block title %} - {{ 'Display personal information settings'|trans }}{% endblock %}
+{% block title %}- {{ 'Personal data access'|trans }}{% endblock %}
 
 {% block pre_title %}{{ 'Settings'|trans }}{% endblock %}
-{% block h1 %}{{ 'Display personal information'|trans }}{% endblock %}
+{% block h1 %}{{ 'Personal data access'|trans }}{% endblock %}
 
 {% block main_content %}
     {{ render(controller('Shopsys\\FrameworkBundle\\Controller\\Admin\\DomainController::domainTabsAction')) }}

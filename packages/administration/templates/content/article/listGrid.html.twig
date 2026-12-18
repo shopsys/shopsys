@@ -3,9 +3,9 @@
 {% block grid_value_cell_id_name %}
     {% if row.a.type == constant('Shopsys\\FrameworkBundle\\Model\\Article\\Article::TYPE_SITE') %}
         <span class="badge bg-teal text-teal-fg me-2 cursor-help"
-              title="{{ 'Site'|trans }}"
+              title="{{ 'Page'|trans }}"
               data-bs-toggle="tooltip"
-        >{{ 'Site [abbreviation]'|trans }}</span>
+        >{{ 'Page [abbreviation]'|trans }}</span>
     {% else %}
         <span class="badge bg-purple text-purple-fg me-2 cursor-help"
               title="{{ 'Link'|trans }}"
@@ -16,10 +16,10 @@
 {% endblock %}
 
 {% block grid_multiple_drag_and_drop_row_holder %}
-    {{ 'You can drag articles here.'|trans }}
+    {{ 'You can drag pages here.'|trans }}
 {% endblock %}
 
 {% block grid_pager_totalcount %}
-    {% set entityName = 'articles'|trans %}
+    {% set entityName = 'pages'|trans %}
     {{ parent() }}
 {% endblock %}

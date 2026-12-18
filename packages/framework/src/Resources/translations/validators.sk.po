@@ -205,9 +205,6 @@ msgstr "Prosím, vyberte reklamný priestor"
 msgid "Please choose advertisement type"
 msgstr "Prosím, vyberte typ reklamy"
 
-msgid "Please choose article placement"
-msgstr "Prosím, vyberte umiestnenie článku"
-
 msgid "Please choose at least one day"
 msgstr "Vyberte prosím aspoň jeden deň"
 
@@ -228,6 +225,9 @@ msgstr "Prosím, vyberte darčekový produkt"
 
 msgid "Please choose image"
 msgstr "Prosím, vyberte obrázok"
+
+msgid "Please choose page placement"
+msgstr "Prosím, vyberte umiestnenie stránky"
 
 msgid "Please choose parameter"
 msgstr "Prosím, vyberte parameter"
@@ -285,12 +285,6 @@ msgstr "Vyplňte prosím doplnkový popis pre Zboží.cz."
 
 msgid "Please enter an ID"
 msgstr "Prosím, zadajte ID"
-
-msgid "Please enter article content"
-msgstr "Prosím, zadajte obsah článku"
-
-msgid "Please enter article name"
-msgstr "Prosím, zadajte názov článku"
 
 msgid "Please enter at least one discount limit"
 msgstr "Prosím, zadajte aspoň jeden limit zľavy"
@@ -442,6 +436,9 @@ msgstr "Prosím, zadajte názov stavu objednávky vo všetkých jazykoch"
 msgid "Please enter page URL"
 msgstr "Prosím, zadajte URL stránky"
 
+msgid "Please enter page content"
+msgstr "Prosím, zadajte obsah stránky"
+
 msgid "Please enter page name"
 msgstr "Prosím, zadajte názov stránky"
 
@@ -479,7 +476,7 @@ msgid "Please enter product list name"
 msgstr "Prosím, zadajte názov zoznamu produktov"
 
 msgid "Please enter promo code"
-msgstr "Prosím, zadajte promo kód"
+msgstr "Prosím, zadajte zľavový kupón"
 
 msgid "Please enter quantity"
 msgstr "Prosím, zadajte množstvo"
@@ -501,6 +498,9 @@ msgstr "Prosím, zadajte názov roly"
 
 msgid "Please enter selling price type"
 msgstr "Prosím, zadajte typ predajnej ceny"
+
+msgid "Please enter shipping group name"
+msgstr "Prosím, zadajte názov skupiny dopráv"
 
 msgid "Please enter street"
 msgstr "Prosím, zadajte ulicu"
@@ -540,9 +540,6 @@ msgstr "Prosím, zadajte celkovú cenu s DPH"
 
 msgid "Please enter total price without VAT"
 msgstr "Prosím, zadajte celkovú cenu bez DPH"
-
-msgid "Please enter transport group name"
-msgstr "Prosím, zadajte názov skupiny dopravy"
 
 msgid "Please enter unit name in all languages"
 msgstr "Prosím, zadajte názov jednotky vo všetkých jazykoch"
@@ -644,28 +641,28 @@ msgid "Product with entered catalog number already exists"
 msgstr "Produkt so zadaným katalógovým číslom už existuje"
 
 msgid "Promo code \"%invalidPromoCode%\" is not available for pricing group ID \"%pricingGroupId%\"."
-msgstr "Promo kód \"%invalidPromoCode%\" nie je dostupný pre cenovú skupinu s ID \"%pricingGroupId%\"."
+msgstr "Zľavový kupón \"%invalidPromoCode%\" nie je dostupný pre cenovú skupinu s ID \"%pricingGroupId%\"."
 
 msgid "Promo code \"%promoCode%\" is already applied."
-msgstr "Promo kód \"%promoCode%\" je už použitý."
+msgstr "Zľavový kupón \"%promoCode%\" je už použitý."
 
 msgid "Promo code \"%promoCode%\" is available for registered customer user only."
-msgstr "Promo kód \"%promoCode%\" je dostupný len pre registrovaných zákazníkov."
+msgstr "Zľavový kupón \"%promoCode%\" je dostupný len pre registrovaných zákazníkov."
 
 msgid "Promo code \"%promoCode%\" is no longer valid."
-msgstr "Promo kód \"%promoCode%\" už nie je platný."
+msgstr "Zľavový kupón \"%promoCode%\" už nie je platný."
 
 msgid "Promo code \"%promoCode%\" is not applicable with current cart total price."
-msgstr "Promo kód \"%promoCode%\" nie je použiteľný s aktuálnou celkovou cenou košíka."
+msgstr "Zľavový kupón \"%promoCode%\" nie je použiteľný s aktuálnou celkovou cenou košíka."
 
 msgid "Promo code \"%promoCode%\" is not needed because electronic gift vouchers in cart are delivered by email for free."
-msgstr "Promo kód \"%promoCode%\" nie je potrebný, elektronické darčekové poukazy v košíku sú doručované e-mailom zadarmo."
+msgstr "Zľavový kupón \"%promoCode%\" nie je potrebný, elektronické darčekové poukazy v košíku sú doručované e-mailom zadarmo."
 
 msgid "Promo code \"%promoCode%\" is not valid for any product in cart."
-msgstr "Promo kód \"%promoCode%\" nie je platný pre žiadny produkt v košíku."
+msgstr "Zľavový kupón \"%promoCode%\" nie je platný pre žiadny produkt v košíku."
 
 msgid "Promo code \"%promoCode%\" is not yet valid."
-msgstr "Promo kód \"%promoCode%\" ešte nie je platný."
+msgstr "Zľavový kupón \"%promoCode%\" ešte nie je platný."
 
 msgid "Quantity must be an integer"
 msgstr "Množstvo musí byť celé číslo"
@@ -685,6 +682,9 @@ msgstr "Rovnaký doplnok titulku je použitý na inej doméne"
 msgid "Seo page with slug {{ pageSlug }} already exists"
 msgstr "SEO stránka so slugom {{ pageSlug }} už existuje"
 
+msgid "Shipping group name cannot be longer than {{ limit }} characters"
+msgstr "Názov skupiny dopráv nemôže byť dlhší ako {{ limit }} znakov"
+
 msgid "Slug can contain only letters, numbers, hyphens, underscores and slashes"
 msgstr "Slug môže obsahovať len písmená, čísla, pomlčky, podčiarkovníky a lomítka"
 
@@ -695,7 +695,7 @@ msgid "Status name cannot be longer than {{ limit }} characters"
 msgstr "Názov stavu nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Store with this external ID already exists"
-msgstr "Obchod s týmto externým ID už existuje"
+msgstr "Predajňa s týmto externým ID už existuje"
 
 msgid "Street name cannot be longer than {{ limit }} characters"
 msgstr "Názov ulice nemôže byť dlhší ako {{ limit }} znakov"
@@ -720,9 +720,6 @@ msgstr "Toto pole musí byť prázdne"
 
 msgid "This value is not a valid email address."
 msgstr "Táto hodnota nie je platná e-mailová adresa."
-
-msgid "Transport group name cannot be longer than {{ limit }} characters"
-msgstr "Názov skupiny dopravy nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Unit name cannot be longer than {{ limit }} characters"
 msgstr "Názov jednotky nemôže byť dlhší ako {{ limit }} znakov"
@@ -764,7 +761,7 @@ msgid "Withdrawal deadline must be a positive number."
 msgstr "Lehota na odstúpenie od zmluvy musí byť kladné číslo."
 
 msgid "You entered same product twice. In list of bestsellers can be product only once. Please correct it and then save form again."
-msgstr "Zadali ste rovnaký produkt dvakrát. V zozname bestsellerov môže byť produkt len raz. Prosím, opravte to a potom znovu uložte formulár."
+msgstr "Zadali ste rovnaký produkt dvakrát. V zozname najpredávanejších produktov môže byť produkt len raz. Prosím, opravte to a potom znovu uložte formulár."
 
 msgid "You have to select any domain."
 msgstr "Musíte vybrať nejakú doménu."

@@ -26,9 +26,9 @@ class AdditionalServiceController extends AbstractCrudController
     {
         $config
             ->setMenuSection(
-                SideMenuBuilder::ROOT_PRODUCT,
+                SideMenuBuilder::ROOT_CATALOG,
                 null,
-                ['after' => SideMenuBuilder::LIST_CATEGORY],
+                ['after' => SideMenuBuilder::LIST_FLAG],
             )
             ->registerHandler(AdditionalServiceCrudHandler::class);
     }

@@ -40,7 +40,7 @@ public function configure(CrudConfig $config): void
 {
     $config
         ->setEntityNamePlural(t('Orders')) // Override the auto-derived plural entity name (used in the list title and menu)
-        ->setMenuSection('customers') // Set the menu section where the controller will be placed
+        ->setMenuSection('sales') // Set the menu section where the controller will be placed
     ;
 }
 ```

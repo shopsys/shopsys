@@ -32,7 +32,7 @@ class SliderController extends AbstractCrudController
         $config
             ->setEntityNameSingular(t('Banner'))
             ->setEntityNamePlural(t('Banners'))
-            ->setMenuSection(SideMenuBuilder::ROOT_CMS, SideMenuBuilder::SECTION_HOMEPAGE, 'first')
+            ->setMenuSection(SideMenuBuilder::ROOT_CONTENT, SideMenuBuilder::SECTION_HOMEPAGE, 'first')
             ->setListDomainControl(CrudListDomainControl::SWITCHER)
             ->registerHandler(SliderItemCrudHandler::class);
     }
