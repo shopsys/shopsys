@@ -1,3 +1,4 @@
+import type { FallbackProps } from 'components/Basic/ErrorBoundary';
 import { LogoMetadata } from 'components/Basic/Head/LogoMetadata';
 import { TooltipProvider } from 'components/Basic/Tooltip/Tooltip';
 import { RouteAccessibilityManager } from 'components/Layout/RouteAccessibilityManager';
@@ -60,6 +61,14 @@ const MinimalErrorContent = dynamic(() =>
     import('components/Pages/ErrorPage/MinimalErrorContent').then((component) => component.MinimalErrorContent),
 );
 
+// The outermost boundary also catches errors thrown by the providers, so its fallback cannot rely on any of them.
+const renderMinimalErrorContent = ({ error }: FallbackProps) => (
+    <MinimalErrorContent err={error.message} showDebugInfo={isWithErrorDebugging} statusCode={500} />
+);
+
+// The full error page renders the header and footer, which need the domain config and the GraphQL client.
+const renderError500Content = (fallbackProps: FallbackProps) => <Error500ContentWithBoundary {...fallbackProps} />;
+
 function MyApp({ Component, pageProps }: AppProps): ReactElement | null {
     const domainConfig = pageProps.domainConfig;
     const defaultLocale = domainConfig?.defaultLocale ?? 'en';
@@ -77,16 +86,7 @@ function MyApp({ Component, pageProps }: AppProps): ReactElement | null {
         return (
             <TooltipProvider>
                 <CachedI18nProvider pageProps={pageProps}>
-                    <ErrorBoundary
-                        fallbackRender={({ error }) => (
-                            <MinimalErrorContent
-                                err={error.message}
-                                showDebugInfo={isWithErrorDebugging}
-                                statusCode={500}
-                            />
-                        )}
-                        onError={logErrorBoundary}
-                    >
+                    <ErrorBoundary fallbackRender={renderMinimalErrorContent} onError={logErrorBoundary}>
                         <Component {...pageProps} />
                     </ErrorBoundary>
                 </CachedI18nProvider>
@@ -97,12 +97,7 @@ function MyApp({ Component, pageProps }: AppProps): ReactElement | null {
     return (
         <TooltipProvider>
             <CachedI18nProvider pageProps={pageProps}>
-                <ErrorBoundary
-                    fallbackRender={({ error, resetErrorBoundary }) => (
-                        <Error500ContentWithBoundary error={error} resetErrorBoundary={resetErrorBoundary} />
-                    )}
-                    onError={logErrorBoundary}
-                >
+                <ErrorBoundary fallbackRender={renderMinimalErrorContent} onError={logErrorBoundary}>
                     <UrqlWrapper pageProps={pageProps}>
                         <CookiesStoreProvider cookieStoreStateFromServer={pageProps.cookiesStore}>
                             <DomainConfigProvider domainConfig={domainConfig}>
@@ -117,10 +112,15 @@ function MyApp({ Component, pageProps }: AppProps): ReactElement | null {
                                                         <LazyMotion features={framerMotionPlugins}>
                                                             <RouteAccessibilityManager>
                                                                 <RouteAnnouncer />
-                                                                <AppPageContent
-                                                                    Component={Component}
-                                                                    pageProps={pageProps}
-                                                                />
+                                                                <ErrorBoundary
+                                                                    fallbackRender={renderError500Content}
+                                                                    onError={logErrorBoundary}
+                                                                >
+                                                                    <AppPageContent
+                                                                        Component={Component}
+                                                                        pageProps={pageProps}
+                                                                    />
+                                                                </ErrorBoundary>
                                                             </RouteAccessibilityManager>
                                                         </LazyMotion>
                                                     </MotionConfig>
