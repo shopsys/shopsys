@@ -80,7 +80,11 @@ class WithdrawalConfirmationMail implements MessageFactoryInterface
 
         return $router->generate(
             'front_order_withdrawal_confirmation',
-            ['hash' => $hash],
+            [
+                'hash' => $hash,
+                // analytics keep the original traffic source of the visit when the customer opens the link from the email
+                'utm_nooverride' => 'true',
+            ],
             UrlGeneratorInterface::ABSOLUTE_URL,
         );
     }
