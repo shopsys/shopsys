@@ -11,7 +11,7 @@ export type CartModificationsBatch = {
 /**
  * The API reports a cart modification only in the one response that detected it, so the storefront keeps it
  * for the current document until the customer dismisses it. Modifications of a different cart replace the kept
- * ones and a created order clears them (see cartModificationsExchange).
+ * ones, and a created order or a cart replaced by a repeated order clears them (see cartModificationsExchange).
  */
 export type CartModificationsSlice = {
     cartModificationsBatches: CartModificationsBatch[];

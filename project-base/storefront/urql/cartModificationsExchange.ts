@@ -22,6 +22,13 @@ const isCartWithModifications = (value: unknown): value is CartWithModifications
     'modifications' in value &&
     isObject(value.modifications);
 
+// Repeating an order without merging replaces the cart, so modifications of the replaced cart no longer apply
+const isReplacedCart = (operation: Operation, responseData: unknown): boolean =>
+    isObject(responseData) &&
+    'AddOrderItemsToCart' in responseData &&
+    isObject(responseData.AddOrderItemsToCart) &&
+    operation.variables?.input?.shouldMerge !== true;
+
 const isCreatedOrder = (responseData: unknown): boolean =>
     isObject(responseData) &&
     'CreateOrder' in responseData &&
@@ -88,6 +95,10 @@ export const cartModificationsExchange: Exchange = ({ forward }) => {
             lastRequestNumberBeforeOrder = lastRequestNumber;
             useSessionStore.getState().clearCartModifications();
         } else if (!isResponseOfOrderedCart) {
+            if (isReplacedCart(operation, responseData)) {
+                useSessionStore.getState().clearCartModifications();
+            }
+
             receiveCartModifications(responseData);
         }
     };

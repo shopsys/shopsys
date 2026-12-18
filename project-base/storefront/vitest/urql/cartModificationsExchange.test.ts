@@ -70,8 +70,11 @@ const createExchangeDriver = () => {
     return { request, respond };
 };
 
-const createOperation = (kind: 'query' | 'mutation', query: DocumentInput) =>
-    makeOperation(kind, createRequest(query, {}), { url: 'http://localhost/graphql', requestPolicy: 'network-only' });
+const createOperation = (kind: 'query' | 'mutation', query: DocumentInput, variables: object = {}) =>
+    makeOperation(kind, createRequest(query, variables), {
+        url: 'http://localhost/graphql',
+        requestPolicy: 'network-only',
+    });
 
 const createdOrderResponse = { CreateOrder: { orderCreated: true, order: {}, cart: null } };
 
@@ -93,6 +96,12 @@ const AnyCartMutation = gql`
 const SlowCartQuery = gql`
     query SlowCartQuery {
         slowCart
+    }
+`;
+
+const RepeatOrderMutation = gql`
+    mutation RepeatOrderMutation($input: AddOrderItemsToCartInput!) {
+        repeatOrder(input: $input)
     }
 `;
 
@@ -237,6 +246,42 @@ describe('cartModificationsExchange', () => {
         expect(getReceivedBatches()).toEqual([
             { cartUuid: 'new-cart', transportPriceChanged: true, hasPayment: false },
         ]);
+    });
+
+    test.each([
+        ['without modifications', getCartModifications(), []],
+        ['with modifications', priceChange, [{ cartUuid: null, transportPriceChanged: true, hasPayment: false }]],
+    ])(
+        'replaces modifications of the previous cart when an order is repeated without merging into a new cart %s',
+        (_, modifications, expectedBatches) => {
+            const { request, respond } = createExchangeDriver();
+            respond(request(createOperation('query', SlowCartQuery)), {
+                cart: getCartResponse(priceChange, { uuid: null }),
+            });
+
+            const repeatOrderRequest = request(
+                createOperation('mutation', RepeatOrderMutation, {
+                    input: { orderUuid: 'order-1', shouldMerge: false },
+                }),
+            );
+            respond(repeatOrderRequest, { AddOrderItemsToCart: getCartResponse(modifications, { uuid: null }) });
+
+            expect(getReceivedBatches()).toEqual(expectedBatches);
+        },
+    );
+
+    test('keeps modifications of the current cart when an order is repeated with merging', () => {
+        const { request, respond } = createExchangeDriver();
+        respond(request(createOperation('query', SlowCartQuery)), getCartQueryResponse('cart-1'));
+
+        const repeatOrderRequest = request(
+            createOperation('mutation', RepeatOrderMutation, { input: { orderUuid: 'order-1', shouldMerge: true } }),
+        );
+        respond(repeatOrderRequest, {
+            AddOrderItemsToCart: getCartResponse(getCartModifications(), { uuid: 'cart-1' }),
+        });
+
+        expect(getReceivedBatches()).toEqual([{ cartUuid: 'cart-1', transportPriceChanged: true, hasPayment: false }]);
     });
 
     test('ignores the response to a request sent while the order was being created', () => {
