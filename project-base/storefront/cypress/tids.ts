@@ -54,6 +54,8 @@ export enum TIDs {
     layout_header_search_autocomplete_popup_favorites = 'layout_header_search_autocomplete_popup_favorites',
     layout_header_search_autocomplete_popup_no_results = 'layout_header_search_autocomplete_popup_no_results',
     search_results_heading = 'search_results_heading',
+    search_no_results = 'search_no_results',
+    search_no_results_categories = 'search_no_results_categories',
 
     // Login & Registration
     layout_header_menuiconic_login_link_popup = 'layout_header_menuiconic_login_link_popup',

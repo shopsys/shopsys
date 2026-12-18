@@ -1,5 +1,3 @@
-import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
-import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { FilteredProductsEmptyState } from 'components/Blocks/Product/FilteredProductsEmptyState/FilteredProductsEmptyState';
 import { ProductsList } from 'components/Blocks/Product/ProductsList/ProductsList';
@@ -11,7 +9,6 @@ import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { useGtmPaginatedProductListViewEvent } from 'gtm/utils/pageReadyEvents/productList/useGtmPaginatedProductListViewEvent';
 import { createEmptyArray } from 'utils/arrays/createEmptyArray';
-import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getMappedProducts } from 'utils/mappers/products';
 
 type SearchProductsContentProps = {
@@ -25,13 +22,11 @@ export const SearchProductsContent: FC<SearchProductsContentProps> = ({
     isLoadingMoreSearchProducts,
     searchProductsData,
 }) => {
-    const { t } = useTranslation();
     const searchResultProducts = getMappedProducts(searchProductsData.edges);
 
     useGtmPaginatedProductListViewEvent(searchResultProducts, GtmProductListNameType.search_results);
 
     const isWithProductsShown = !!searchProductsData.totalCount;
-    const noProductsFound = parseFloat(searchProductsData.productFilterOptions.maximalPrice) === 0;
 
     if (areSearchProductsFetching) {
         return (
@@ -58,15 +53,7 @@ export const SearchProductsContent: FC<SearchProductsContentProps> = ({
                         />
                     )}
 
-                    {!isWithProductsShown && !noProductsFound && <FilteredProductsEmptyState />}
-
-                    {noProductsFound && (
-                        <EmptyState
-                            description={t('Check the spelling or try a more general word.')}
-                            icon={SearchIcon}
-                            title={t('No products matched your search')}
-                        />
-                    )}
+                    {!isWithProductsShown && <FilteredProductsEmptyState />}
                 </>
             )}
 

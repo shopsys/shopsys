@@ -24,6 +24,7 @@ export const EmptyState: FC<EmptyStateProps> = ({
     size = 'default',
     children,
     className,
+    tid,
 }) => {
     const isCompact = size === 'compact';
 
@@ -34,6 +35,7 @@ export const EmptyState: FC<EmptyStateProps> = ({
                 isCompact ? 'items-center gap-4 p-4' : 'flex-col items-center gap-3 px-6 py-10 text-center',
                 className,
             )}
+            data-tid={tid}
         >
             <span
                 className={twJoin(
