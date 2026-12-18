@@ -38,8 +38,9 @@ ErrorPage.getInitialProps = async (context: NextPageContext): Promise<ErrorPageP
         ...(context.req?.method && { requestMethod: context.req.method }),
     };
 
+    // Page props are serialized into the HTML, so the server error and its stack trace reach visitors only when debugging.
     let errorMessage: string | undefined;
-    if (context.err) {
+    if (context.err && isWithErrorDebugging) {
         errorMessage =
             context.err instanceof Error
                 ? JSON.stringify({ name: context.err.name, message: context.err.message, stack: context.err.stack })

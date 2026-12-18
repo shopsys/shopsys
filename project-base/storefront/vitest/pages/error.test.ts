@@ -2,7 +2,9 @@ import { NextPageContext } from 'next';
 import ErrorPage from 'pages/_error';
 import { getDomainConfig } from 'utils/domain/domainConfig';
 import { logException } from 'utils/errors/logException';
-import { describe, expect, test, vi } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
+
+const errorDebugging = vi.hoisted(() => ({ enabled: false }));
 
 vi.mock('components/Pages/ErrorPage/Error404Content', () => ({ Error404Content: () => null }));
 vi.mock('components/Pages/ErrorPage/Error500Content', () => ({ Error500Content: () => null }));
@@ -16,9 +18,18 @@ vi.mock('utils/domain/getClientDomainConfig', () => ({
     },
 }));
 vi.mock('utils/errors/logException', () => ({ logException: vi.fn() }));
+vi.mock('utils/errors/isWithErrorDebugging', () => ({
+    get isWithErrorDebugging() {
+        return errorDebugging.enabled;
+    },
+}));
 
 describe('ErrorPage.getInitialProps', () => {
-    test('reports the original runtime exception while keeping serializable page props', async () => {
+    beforeEach(() => {
+        errorDebugging.enabled = false;
+    });
+
+    test('reports the original runtime exception without passing it to the page props', async () => {
         const error = new TypeError('Page rendering failed');
         const context = { err: error } as NextPageContext;
 
@@ -29,6 +40,16 @@ describe('ErrorPage.getInitialProps', () => {
             location: 'ErrorPage.getInitialProps',
             statusCode: 500,
         });
+        expect(props).toEqual({ statusCode: 500, err: undefined });
+    });
+
+    test('passes the runtime exception to the page props only when debugging', async () => {
+        errorDebugging.enabled = true;
+        const error = new TypeError('Page rendering failed');
+        const context = { err: error } as NextPageContext;
+
+        const props = await ErrorPage.getInitialProps!(context);
+
         expect(props).toEqual({
             statusCode: 500,
             err: JSON.stringify({ name: error.name, message: error.message, stack: error.stack }),
