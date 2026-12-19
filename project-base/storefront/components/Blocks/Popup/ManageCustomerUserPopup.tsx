@@ -28,15 +28,11 @@ import { useCustomerUserGroupsAsRadiobuttonOptions } from 'utils/user/useCustome
 
 type ManageCustomerUserPopupProps = {
     customerUser?: TypeSimpleCustomerUserFragment;
-    mode?: 'edit' | 'add';
     onSuccess?: () => void;
 };
 
-export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({
-    customerUser,
-    mode = 'edit',
-    onSuccess,
-}) => {
+export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({ customerUser, onSuccess }) => {
+    const mode = customerUser ? 'edit' : 'add';
     const { t } = useTranslation();
     const [, customerEditUser] = useEditCustomerUserPersonalDataMutation();
     const [, customerAddUser] = useAddNewCustomerUserMutation();
@@ -45,7 +41,8 @@ export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({
     const customerUserData = getCustomerUser(customerUser);
     const isRoleGroupDisabled =
         !canManageUsers ||
-        (mode === 'edit' && (customerUser?.uuid === uuid || !customerUser?.canRoleGroupBeChangedByCurrentCustomerUser));
+        (customerUser !== undefined &&
+            (customerUser.uuid === uuid || !customerUser.canRoleGroupBeChangedByCurrentCustomerUser));
     const { customerUserRoleGroupsOptions, isFetching: isRoleGroupsFetching } =
         useCustomerUserGroupsAsRadiobuttonOptions(isRoleGroupDisabled, customerUser?.roleGroup);
 
@@ -71,10 +68,10 @@ export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({
     };
 
     const onChangeProfileHandler = async (customerUserManageProfileFormData: CustomerUserManageProfileFormType) => {
-        if (mode === 'edit') {
+        if (customerUser) {
             const editUserResult = await customerEditUser({
                 input: {
-                    customerUserUuid: customerUser?.uuid ?? null,
+                    customerUserUuid: customerUser.uuid,
                     firstName: customerUserManageProfileFormData.firstName,
                     lastName: customerUserManageProfileFormData.lastName,
                     telephone: {

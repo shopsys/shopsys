@@ -1386,7 +1386,7 @@ export type TypeDeliveryAddressInput = {
 
 export type TypeEditCustomerUserPersonalDataInput = {
   /** UUID */
-  customerUserUuid?: InputMaybe<Scalars['Uuid']['input']>;
+  customerUserUuid: Scalars['Uuid']['input'];
   /** Customer user first name */
   firstName: Scalars['String']['input'];
   /** Customer user last name */

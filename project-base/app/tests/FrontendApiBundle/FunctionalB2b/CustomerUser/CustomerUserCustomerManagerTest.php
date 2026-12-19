@@ -91,6 +91,18 @@ final class CustomerUserCustomerManagerTest extends GraphQlB2bDomainWithLoginTes
         $this->assertRoleGroupOfCustomerUser(CustomerUserRoleGroupDataFixture::ROLE_GROUP_CUSTOMER_MANAGER, $currentCustomerUser);
     }
 
+    public function testEditCustomerUserWithoutUuidReturnsRequiredFieldError(): void
+    {
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/EditCustomerUserWithoutUuid.graphql', [
+            'roleGroupUuid' => $this->getRoleGroup(CustomerUserRoleGroupDataFixture::ROLE_GROUP_USER)->getUuid(),
+        ]);
+
+        $this->assertSame(
+            ['Field EditCustomerUserPersonalDataInput.customerUserUuid of required type Uuid! was not provided.'],
+            array_column($this->getErrorsFromResponse($response), 'message'),
+        );
+    }
+
     public function testEditOwnerPersonalDataKeepingOwnerRoleGroup(): void
     {
         $owner = $this->getCustomerUser(CompanyDataFixture::B2B_COMPANY_OWNER_EMAIL);
