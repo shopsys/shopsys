@@ -40,6 +40,7 @@ final class Version20180603135347 extends AbstractMigration implements DomainAwa
                     <br/>
                     Order number: <a href="{order_detail_url}" tabindex="0">{number}</a><br/>
                     Date and time of creation: {date}<br/>
+                    Expected delivery date: {expected_delivery_date}<br/>
                     {note}<br/>
                     {transport_info}<br/>
                     {transport_instructions}<br/>
