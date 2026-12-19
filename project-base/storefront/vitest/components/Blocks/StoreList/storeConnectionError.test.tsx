@@ -1,33 +1,19 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { PickupPlacePopup } from 'components/Blocks/Popup/PickupPlacePopup';
-import { StoresQueryDocument } from 'graphql/requests/stores/queries/StoresQuery.generated';
-import { TransportStoresQueryDocument } from 'graphql/requests/transports/queries/TransportStoresQuery.generated';
+import { type TypeListedStoreConnectionFragment } from 'graphql/requests/stores/fragments/ListedStoreConnectionFragment.generated';
 import StoresPage from 'pages/stores';
 import { type ReactNode } from 'react';
-import { CombinedError } from 'urql';
+import { Client, cacheExchange, fetchExchange, Provider } from 'urql';
 import { type ServerSidePropsType } from 'utils/serverSide/initServerSideProps';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { defaultTestDomainConfig } from 'vitest/helpers/mockPublicConfig';
 
-const { queryResultMock, sessionStoreState, updatePortalContentMock } = vi.hoisted(() => ({
-    queryResultMock: vi.fn(),
+const { sessionStoreState, updatePortalContentMock } = vi.hoisted(() => ({
     sessionStoreState: {
         coordinates: null,
     },
     updatePortalContentMock: vi.fn(),
 }));
-
-vi.mock('urql', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('urql')>();
-
-    return {
-        ...actual,
-        useClient: () => ({
-            query: vi.fn(),
-        }),
-        useQuery: (args: unknown) => [queryResultMock(args)],
-    };
-});
 
 vi.mock('utils/i18n/useTranslationWrapper', () => ({
     default: () => ({
@@ -72,8 +58,22 @@ vi.mock('components/Blocks/StoreList/StoresWrapper', () => ({
 vi.mock('next/dynamic', () => ({
     default:
         () =>
-        ({ storeConnectionErrorMessage }: { storeConnectionErrorMessage?: string }) => (
+        ({
+            storeConnectionErrorMessage,
+            stores,
+            isFetchingStores,
+            onLoadMoreStoresCallback,
+        }: {
+            storeConnectionErrorMessage?: string;
+            isFetchingStores: boolean;
+            onLoadMoreStoresCallback: () => void;
+            stores: TypeListedStoreConnectionFragment | null;
+        }) => (
             <div data-testid="stores-wrapper">
+                <span aria-busy={isFetchingStores}>{stores?.edges?.map((edge) => edge?.node?.name).join(', ')}</span>
+                <button type="button" onClick={onLoadMoreStoresCallback}>
+                    Load more
+                </button>
                 {storeConnectionErrorMessage !== undefined && <div role="alert">{storeConnectionErrorMessage}</div>}
             </div>
         ),
@@ -108,36 +108,89 @@ const storesPageProps: ServerSidePropsType = {
     },
 };
 
-describe('store connection error handling', () => {
-    beforeEach(() => {
-        queryResultMock.mockReturnValue({
-            data: undefined,
-            fetching: false,
-            error: new CombinedError({
-                graphQLErrors: [{ message: 'Store connection failed' }],
-            }),
-        });
+const createClientWithResponse = (getResponse: (operation: string) => object) =>
+    new Client({
+        url: 'https://example.com/graphql',
+        exchanges: [cacheExchange, fetchExchange],
+        preferGetMethod: false,
+        fetch: async (_url, init) => Response.json(await getResponse(JSON.parse(String(init?.body)).operationName)),
     });
 
-    test('shows an error state when the stores query fails', () => {
-        render(<StoresPage {...storesPageProps} />);
+const queryError = () => ({ errors: [{ message: 'Store connection failed' }] });
 
-        expect(queryResultMock).toHaveBeenCalledWith(expect.objectContaining({ query: StoresQueryDocument }));
-        expect(screen.getByRole('alert')).toHaveTextContent(storeConnectionErrorMessage);
-        expect(screen.getByTestId('stores-wrapper')).toBeInTheDocument();
-    });
-
-    test('shows an error state when the transport stores query fails', () => {
+describe('store connections', () => {
+    test('shows an error state when the stores query fails', async () => {
+        const respond = vi.fn(queryError);
         render(
-            <PickupPlacePopup
-                lastOrderPickupPlace={null}
-                transportUuid="transport-uuid"
-                onChangePickupPlaceCallback={vi.fn()}
-            />,
+            <Provider value={createClientWithResponse(respond)}>
+                <StoresPage {...storesPageProps} />
+            </Provider>,
         );
 
-        expect(queryResultMock).toHaveBeenCalledWith(expect.objectContaining({ query: TransportStoresQueryDocument }));
-        expect(screen.getByRole('alert')).toHaveTextContent(storeConnectionErrorMessage);
+        expect(await screen.findByRole('alert')).toHaveTextContent(storeConnectionErrorMessage);
+        expect(respond).toHaveBeenCalledWith('StoresQuery');
         expect(screen.getByTestId('stores-wrapper')).toBeInTheDocument();
+    });
+
+    test('shows an error state when the transport stores query fails', async () => {
+        const respond = vi.fn(queryError);
+        render(
+            <Provider value={createClientWithResponse(respond)}>
+                <PickupPlacePopup
+                    lastOrderPickupPlace={null}
+                    transportUuid="transport-uuid"
+                    onChangePickupPlaceCallback={vi.fn()}
+                />
+            </Provider>,
+        );
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(storeConnectionErrorMessage);
+        expect(respond).toHaveBeenCalledWith('TransportStoresQuery');
+        expect(screen.getByTestId('stores-wrapper')).toBeInTheDocument();
+    });
+
+    test('waits for the refreshed store order before loading more stores on a return visit without coordinates', async () => {
+        let names: string[] | Promise<string[]> = ['Prague', 'Ostrava'];
+        const client = createClientWithResponse(async () => ({
+            data: {
+                stores: {
+                    __typename: 'StoreConnection',
+                    edges: (await names).map((name) => ({ node: { __typename: 'Store', name } })),
+                    pageInfo: { hasNextPage: true, endCursor: 'cursor' },
+                    searchCoordinates: null,
+                },
+            },
+        }));
+        const page = (
+            <Provider value={client}>
+                <StoresPage {...storesPageProps} />
+            </Provider>
+        );
+
+        const firstVisit = render(page);
+        expect(await screen.findByText('Prague, Ostrava')).toBeInTheDocument();
+        firstVisit.unmount();
+
+        const query = vi.spyOn(client, 'query');
+        const refresh = Promise.withResolvers<string[]>();
+        names = refresh.promise;
+        render(page);
+        expect(screen.getByText('Prague, Ostrava')).toHaveAttribute('aria-busy', 'true');
+
+        const loadMore = screen.getByRole('button', { name: 'Load more' });
+        fireEvent.click(loadMore);
+        expect(query).not.toHaveBeenCalled();
+
+        refresh.resolve(['Ostrava', 'Prague']);
+        expect(await screen.findByText('Ostrava, Prague')).toHaveAttribute('aria-busy', 'false');
+
+        names = ['Brno'];
+        fireEvent.click(loadMore);
+        expect(query).toHaveBeenCalledWith(
+            expect.anything(),
+            expect.objectContaining({ after: 'cursor' }),
+            expect.anything(),
+        );
+        expect(await screen.findByText('Ostrava, Prague, Brno')).toBeInTheDocument();
     });
 });
