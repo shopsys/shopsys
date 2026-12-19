@@ -35,6 +35,7 @@ const StoresPage: FC<ServerSidePropsType> = () => {
         userCoordinates,
     } = usePaginatedStoreConnection<TypeStoresQuery>({
         queryDocument: StoresQueryDocument,
+        requestPolicy: 'cache-and-network',
         getStoreConnectionFromData,
     });
     const breadcrumbs: TypeBreadcrumbFragment[] = [{ __typename: 'Link', name: t('Department stores'), slug: '' }];

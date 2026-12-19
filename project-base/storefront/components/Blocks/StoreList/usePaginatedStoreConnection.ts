@@ -58,14 +58,12 @@ export const usePaginatedStoreConnection = <
     );
     const queryKey = JSON.stringify(queryVariables);
     const queryKeyRef = useRef(queryKey);
-    const [{ data, fetching: isStoreConnectionFetching, error: storeConnectionQueryError }] = useQuery<
-        TData,
-        QueryVariables
-    >({
+    const [{ data, fetching, stale, error: storeConnectionQueryError }] = useQuery<TData, QueryVariables>({
         query: queryDocument,
         variables: queryVariables,
         requestPolicy,
     });
+    const isStoreConnectionFetching = fetching || stale;
     const initialStoreConnection = getStoreConnectionFromData(data);
     const [stores, setStores] = useState<TypeListedStoreConnectionFragment | null>(initialStoreConnection ?? null);
 
