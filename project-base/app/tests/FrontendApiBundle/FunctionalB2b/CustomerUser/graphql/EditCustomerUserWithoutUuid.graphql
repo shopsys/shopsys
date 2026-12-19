@@ -1,0 +1,11 @@
+mutation EditCustomerUserWithoutUuid($roleGroupUuid: Uuid!) {
+    EditCustomerUserPersonalData(input: {
+        firstName: "First name"
+        lastName: "Last name"
+        telephone: { countryCode: "CZ", prefix: "+420", number: "123456789" }
+        newsletterSubscription: false
+        roleGroupUuid: $roleGroupUuid
+    }) {
+        uuid
+    }
+}
