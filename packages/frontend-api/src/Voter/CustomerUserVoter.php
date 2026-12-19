@@ -59,6 +59,10 @@ class CustomerUserVoter extends AbstractB2bVoter
 
     protected function isEditedCustomerUserFromSameCompany(array $inputData, TokenInterface $token): bool
     {
+        if (!isset($inputData['customerUserUuid'])) {
+            return false;
+        }
+
         /** @var \Shopsys\FrontendApiBundle\Model\User\FrontendApiUser $loggedUser */
         $loggedUser = $token->getUser();
 

@@ -9,11 +9,8 @@ EditCustomerUserPersonalDataInputDecorator:
             -   Shopsys\FrontendApiBundle\Component\Constraints\CustomerUserRoleGroupChangeAllowed:
         fields:
             customerUserUuid:
-                type: "Uuid"
+                type: "Uuid!"
                 description: "UUID"
-                validation:
-                    -   NotBlank:
-                            message: "Please enter uuid"
 
             roleGroupUuid:
                 type: "Uuid!"

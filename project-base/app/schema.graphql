@@ -1212,7 +1212,7 @@ input DeliveryAddressInput {
 
 input EditCustomerUserPersonalDataInput {
   "UUID"
-  customerUserUuid: Uuid
+  customerUserUuid: Uuid!
   "Customer user first name"
   firstName: String!
   "Customer user last name"
