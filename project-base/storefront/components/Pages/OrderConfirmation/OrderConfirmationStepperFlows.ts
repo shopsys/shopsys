@@ -9,6 +9,7 @@ export enum FlowTypesEnum {
     PaymentSuccess = 'paymentSuccess',
     PaymentFailed = 'paymentFailed',
     PaymentInProcess = 'paymentInProcess',
+    WithoutPaymentStep = 'withoutPaymentStep',
 }
 
 export enum FlowTypeStateEnum {
@@ -118,10 +119,29 @@ export const useOrderConfirmationStepperFlow = () => {
         },
     ];
 
+    const withoutPaymentStep: FlowType[] = [
+        {
+            Icon: CheckmarkDoneIcon,
+            label: t('Order received'),
+            state: FlowTypeStateEnum.Active,
+        },
+        {
+            Icon: TruckClockIcon,
+            label: t('Order is on the way'),
+            state: FlowTypeStateEnum.Inactive,
+        },
+        {
+            Icon: PackageDeliveredIcon,
+            label: t('Delivered to you'),
+            state: FlowTypeStateEnum.Inactive,
+        },
+    ];
+
     return {
         paymentAwaiting,
         paymentSuccess,
         paymentFailed,
         paymentInProcess,
+        withoutPaymentStep,
     };
 };

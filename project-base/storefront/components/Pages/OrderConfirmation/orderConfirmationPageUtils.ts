@@ -4,7 +4,7 @@ import type { TypeUpdatePaymentStatusMutation } from 'graphql/requests/orders/mu
 import type { TypeOrderDetailByHashQuery } from 'graphql/requests/orders/queries/OrderDetailByHashQuery.generated';
 import { useOrderDetailByHashQuery } from 'graphql/requests/orders/queries/OrderDetailByHashQuery.generated';
 import { useOrderUrlHashByReturnHashQuery } from 'graphql/requests/orders/queries/OrderUrlHashByReturnHashQuery.generated';
-import { TypeOrderConfirmationPageContentStatusEnum, TypeOrderItemTypeEnum } from 'graphql/types';
+import { TypeOrderConfirmationPageContentStatusEnum, TypeOrderItemTypeEnum, TypePaymentTypeEnum } from 'graphql/types';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import {
@@ -209,29 +209,42 @@ export const getOrderConfirmationPaymentView = (
         orderConfirmationPageContext.type === 'ready' && orderConfirmationPageContext.shouldUpdatePaymentStatus;
 
     const shouldShowPaymentGateway = !isPaymentReturn && order.isAwaitingPayment;
+    const { orderPayment } = getOrderConfirmationSummaryItems(order);
+    const hasBasicPayment = orderPayment?.payment?.type === TypePaymentTypeEnum.Basic;
 
     return {
         isPaymentFailed,
         isPaymentInProcess,
         isPaymentSuccessful,
         shouldShowPaymentGateway,
-        stepperFlow: getOrderConfirmationStepperFlow(
+        stepperFlow: getOrderConfirmationStepperFlow({
             shouldShowPaymentGateway,
-            order.hasPaymentInProcess,
+            hasPaymentInProcess: order.hasPaymentInProcess,
             isPaymentSuccessful,
-            order.isPaid,
+            isPaid: order.isPaid,
             isPaymentFailed,
-        ),
+            hasBasicPayment,
+        }),
     };
 };
 
-const getOrderConfirmationStepperFlow = (
-    shouldShowPaymentGateway: boolean,
-    hasPaymentInProcess: boolean,
-    isPaymentSuccessful: boolean,
-    isPaid: boolean,
-    isPaymentFailed: boolean,
-) => {
+type OrderConfirmationStepperFlowInput = {
+    shouldShowPaymentGateway: boolean;
+    hasPaymentInProcess: boolean;
+    isPaymentSuccessful: boolean;
+    isPaid: boolean;
+    isPaymentFailed: boolean;
+    hasBasicPayment: boolean;
+};
+
+const getOrderConfirmationStepperFlow = ({
+    shouldShowPaymentGateway,
+    hasPaymentInProcess,
+    isPaymentSuccessful,
+    isPaid,
+    isPaymentFailed,
+    hasBasicPayment,
+}: OrderConfirmationStepperFlowInput) => {
     if (shouldShowPaymentGateway) {
         return FlowTypesEnum.PaymentAwaiting;
     }
@@ -246,6 +259,11 @@ const getOrderConfirmationStepperFlow = (
 
     if (isPaymentFailed) {
         return FlowTypesEnum.PaymentFailed;
+    }
+
+    // the shop does not track basic payments (cash on delivery, cash, pay later...), so there is no payment step to wait for
+    if (hasBasicPayment) {
+        return FlowTypesEnum.WithoutPaymentStep;
     }
 
     return FlowTypesEnum.PaymentAwaiting;
