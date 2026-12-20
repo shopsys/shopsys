@@ -2296,9 +2296,6 @@ msgstr "Hľadať podľa mena, e-mailu, telefónu alebo UUID..."
 msgid "Search by order number, email, name, or UUID..."
 msgstr "Hľadať podľa čísla objednávky, e-mailu, mena alebo UUID..."
 
-msgid "Search by phrase..."
-msgstr "Hľadať podľa frázy..."
-
 msgid "Search by section name…"
 msgstr "Hľadať podľa názvu sekcie…"
 
@@ -2352,9 +2349,6 @@ msgstr "Vyhledávání hledá v klíči, pôvodním prekladu a uživatelském pr
 
 msgid "Searching searches in email. It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v e-maile. Je možné použiť zástupné znaky * a ?."
-
-msgid "Searching searches in phrases. It is possible to use wildcards * and ?."
-msgstr "Vyhľadáva sa vo frázach. Je možné použiť zástupné znaky * a ?."
 
 msgid "Searching searches in product name and product catalog number. It is possible to use wildcards * and ?."
 msgstr "Vyhľadávanie vyhľadáva v názve produktu a katalógovom čísle produktu. Je možné použiť zástupné znaky * a ?."

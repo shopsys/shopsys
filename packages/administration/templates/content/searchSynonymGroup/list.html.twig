@@ -15,16 +15,6 @@
         <p>
             {{ 'Phrases in a group are equivalent: searching for any of them finds the products of all phrases in the group. Use it for synonyms, abbreviations and common misspellings. Changes are applied to the search in the background within a few minutes.'|trans }}
         </p>
-
-        {{ form_start(quickSearchForm) }}
-        {% include '@ShopsysAdministration/partial/_quick_search_form.html.twig' with {
-            title: 'Quick search'|trans,
-            form_input: quickSearchForm.text,
-            form_submit: quickSearchForm.submit,
-            info_message: 'Searching searches in phrases. It is possible to use wildcards * and ?.'|trans,
-            placeholder: 'Search by phrase...'|trans
-        } %}
-        {{ form_end(quickSearchForm) }}
     {% endif %}
 {% endblock %}
 

@@ -2296,9 +2296,6 @@ msgstr ""
 msgid "Search by order number, email, name, or UUID..."
 msgstr ""
 
-msgid "Search by phrase..."
-msgstr ""
-
 msgid "Search by section name…"
 msgstr ""
 
@@ -2351,9 +2348,6 @@ msgid "Searching searches in Key, Original translation and User translation."
 msgstr ""
 
 msgid "Searching searches in email. It is possible to use wildcards * and ?."
-msgstr ""
-
-msgid "Searching searches in phrases. It is possible to use wildcards * and ?."
 msgstr ""
 
 msgid "Searching searches in product name and product catalog number. It is possible to use wildcards * and ?."

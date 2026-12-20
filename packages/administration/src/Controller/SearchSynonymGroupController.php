@@ -11,22 +11,20 @@ use Shopsys\AdministrationBundle\Component\Attributes\CrudController;
 use Shopsys\AdministrationBundle\Component\Config\ActionsConfig;
 use Shopsys\AdministrationBundle\Component\Config\ActionType;
 use Shopsys\AdministrationBundle\Component\Config\CrudConfig;
-use Shopsys\AdministrationBundle\Component\Config\CrudListDomainControl;
 use Shopsys\AdministrationBundle\Component\Crud\Form\CrudFormConfigurator;
 use Shopsys\AdministrationBundle\Component\Crud\Template\CrudTemplateParameters;
 use Shopsys\AdministrationBundle\Component\Datagrid\Datagrid;
+use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlType;
 use Shopsys\AdministrationBundle\Model\SearchSynonym\SearchSynonymGroupCrudHandler;
 use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
+use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\IndexMigrationChecker;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\CsvResponse;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanCreate;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanDelete;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanEdit;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanView;
-use Shopsys\FrameworkBundle\Component\String\DatabaseSearchingHelper;
 use Shopsys\FrameworkBundle\Component\Utils\Presentable;
-use Shopsys\FrameworkBundle\Form\Admin\QuickSearch\QuickSearchFormData;
-use Shopsys\FrameworkBundle\Form\Admin\QuickSearch\QuickSearchFormType;
 use Shopsys\FrameworkBundle\Form\Admin\SearchSynonym\ImportSearchSynonymGroupsFormType;
 use Shopsys\FrameworkBundle\Form\Admin\SearchSynonym\SearchSynonymGroupFormType;
 use Shopsys\FrameworkBundle\Model\AdminNavigation\SideMenuBuilder;
@@ -36,11 +34,8 @@ use Shopsys\FrameworkBundle\Model\SearchSynonym\Import\SearchSynonymGroupImportM
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymEnabledChecker;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroup;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupFacade;
-use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymPhrase;
 use SortDirection;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -49,14 +44,11 @@ class SearchSynonymGroupController extends AbstractCrudController
 {
     protected const string IMPORT_RESULT_SESSION_KEY = 'searchSynonymGroupImportResult';
 
-    protected ?FormInterface $quickSearchForm = null;
-
     public function __construct(
         protected readonly SearchSynonymEnabledChecker $searchSynonymEnabledChecker,
         protected readonly IndexMigrationChecker $indexMigrationChecker,
         protected readonly SearchSynonymGroupFacade $searchSynonymGroupFacade,
-        protected readonly DatabaseSearchingHelper $databaseSearchingHelper,
-        protected readonly RequestStack $requestStack,
+        protected readonly AdminDomainTabsFacade $adminDomainTabsFacade,
         protected readonly SearchSynonymGroupCsvImporter $searchSynonymGroupCsvImporter,
     ) {
     }
@@ -66,7 +58,7 @@ class SearchSynonymGroupController extends AbstractCrudController
     {
         $config
             ->setMenuSection(SideMenuBuilder::ROOT_CMS, null, ['after' => SideMenuBuilder::AUTOCOMPLETE_SETTING])
-            ->setListDomainControl(CrudListDomainControl::SWITCHER)
+            ->setListDomainControl(DomainControlType::SWITCHER)
             ->registerHandler(SearchSynonymGroupCrudHandler::class)
             ->setTemplate(ActionType::LIST, '@ShopsysAdministration/content/searchSynonymGroup/list.html.twig')
             ->disable(!$this->searchSynonymEnabledChecker->isEnabledOnAnyDomain());
@@ -100,19 +92,6 @@ class SearchSynonymGroupController extends AbstractCrudController
     protected function configureQuery(QueryBuilder $queryBuilder): void
     {
         $queryBuilder->addOrderBy('o.id', SortDirection::Descending);
-
-        $searchText = $this->getQuickSearchForm()->getData()->text;
-
-        if ($searchText === null || $searchText === '') {
-            return;
-        }
-
-        $queryBuilder
-            ->andWhere(sprintf(
-                'EXISTS (SELECT 1 FROM %s ssp WHERE ssp.searchSynonymGroup = o AND NORMALIZED(ssp.phrase) LIKE NORMALIZED(:quickSearchText))',
-                SearchSynonymPhrase::class,
-            ))
-            ->setParameter('quickSearchText', $this->databaseSearchingHelper->getFullTextLikeSearchString($searchText));
     }
 
     #[Override]
@@ -153,7 +132,6 @@ class SearchSynonymGroupController extends AbstractCrudController
             return;
         }
 
-        $templateParameters->set('quickSearchForm', $this->getQuickSearchForm()->createView());
         // synonyms are applied by a background migration of the product index, until then the search uses the previous ones
         $productIndexName = ExtendedClassNameResolver::resolve(ProductIndex::class)::getName();
         $templateParameters->set('isMigrationPending', $this->indexMigrationChecker->isMigrationPending($productIndexName, $selectedDomainId));
@@ -239,15 +217,5 @@ class SearchSynonymGroupController extends AbstractCrudController
             'successMessage' => $importResultParameters['successMessage'],
             'isReplaceAll' => $data['mode'] === SearchSynonymGroupImportModeEnum::REPLACE_ALL,
         ]);
-    }
-
-    protected function getQuickSearchForm(): FormInterface
-    {
-        if ($this->quickSearchForm === null) {
-            $this->quickSearchForm = $this->formFactory->create(QuickSearchFormType::class, new QuickSearchFormData());
-            $this->quickSearchForm->handleRequest($this->requestStack->getCurrentRequest());
-        }
-
-        return $this->quickSearchForm;
     }
 }
