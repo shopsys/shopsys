@@ -45,3 +45,6 @@ framework:
             frontend_api_order_withdrawal_request_rate_limiter_cache:
                 adapter: cache.adapter.redis
                 provider: snc_redis.frontend_api_order_withdrawal_request_rate_limiter
+            login_throttling_rate_limiter_cache:
+                adapter: cache.adapter.redis
+                provider: snc_redis.login_throttling_rate_limiter

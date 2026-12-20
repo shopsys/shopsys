@@ -48,6 +48,7 @@ security:
             login_throttling:
                 max_attempts: 5
                 interval: '1 minute'
+                cache_pool: login_throttling_rate_limiter_cache
             form_login:
                 check_path: admin_login_check
                 login_path: admin_login
@@ -72,5 +73,6 @@ security:
             login_throttling:
                 max_attempts: 5
                 interval: '1 minute'
+                cache_pool: login_throttling_rate_limiter_cache
             custom_authenticators:
                 - App\FrontendApi\Model\Token\TokenAuthenticator

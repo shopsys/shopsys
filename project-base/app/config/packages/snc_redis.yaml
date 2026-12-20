@@ -102,6 +102,15 @@ snc_redis:
                 prefix: '%env(REDIS_PREFIX)%:%build-version%:cache:image:'
                 connection_timeout: 2
                 read_write_timeout: 5
+        login_throttling_rate_limiter:
+            type: 'phpredis'
+            alias: 'login_throttling_rate_limiter'
+            dsn: 'redis://%env(REDIS_HOST)%'
+            logging: false
+            options:
+                prefix: '%env(REDIS_PREFIX)%:rate_limiter:login_throttling:'
+                connection_timeout: 2
+                read_write_timeout: 5
         main_friendly_url_slugs:
             type: 'phpredis'
             alias: 'main_friendly_url_slugs'

@@ -37,3 +37,6 @@ framework:
             frontend_api_order_withdrawal_request_rate_limiter_cache:
                 adapter: cache.adapter.filesystem
                 provider: ~
+            login_throttling_rate_limiter_cache:
+                adapter: cache.adapter.filesystem
+                provider: ~
