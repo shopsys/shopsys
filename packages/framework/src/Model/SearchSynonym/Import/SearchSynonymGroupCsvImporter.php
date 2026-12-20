@@ -12,6 +12,7 @@ use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupDataFactory;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymGroupFacade;
 use Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymPhraseHelper;
 use Throwable;
+use UConverter;
 
 /**
  * Imports the CSV of the export: one row per group with its phrases in columns, no header row
@@ -149,8 +150,10 @@ class SearchSynonymGroupCsvImporter
         string $fileContent,
         SearchSynonymGroupImportResult $importResult,
     ): array {
-        if (!mb_check_encoding($fileContent, 'UTF-8')) {
-            $importResult->addError(1, t('The file is not in the UTF-8 encoding, save it as CSV UTF-8.'));
+        $fileContent = $this->convertToUtf8($fileContent);
+
+        if ($fileContent === false) {
+            $importResult->addError(1, t('The file is not in the UTF-8 or Windows-1250 encoding, save it as CSV UTF-8.'));
 
             return [];
         }
@@ -179,6 +182,27 @@ class SearchSynonymGroupCsvImporter
         }
 
         return $phrasesIndexedByLineNumber;
+    }
+
+    /**
+     * Spreadsheet software saves the "CSV" format in Windows-1250 in the Czech and Slovak locale, only "CSV UTF-8" is in UTF-8.
+     * Other single-byte encodings cannot be told from Windows-1250, but UTF-16, UTF-32 and binary files can be rejected.
+     */
+    protected function convertToUtf8(string $fileContent): string|false
+    {
+        if (str_contains($fileContent, "\0")) {
+            return false;
+        }
+
+        if (mb_check_encoding($fileContent, 'UTF-8')) {
+            return $fileContent;
+        }
+
+        if (preg_match('/[\x81\x83\x88\x90\x98]/', $fileContent) === 1) {
+            return false;
+        }
+
+        return UConverter::transcode($fileContent, 'UTF-8', 'windows-1250');
     }
 
     /**

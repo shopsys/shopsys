@@ -42,7 +42,7 @@ final class ImportSearchSynonymGroupsFormType extends AbstractType
                 'constraints' => [
                     new MustUploadFile(message: 'Please upload a CSV file'),
                 ],
-                'info_text' => t('CSV file in UTF-8 encoding without a header, the format of the export: one synonym group per line with its phrases in columns.'),
+                'info_text' => t('CSV file in UTF-8 or Windows-1250 encoding without a header, the format of the export: one synonym group per line with its phrases in columns.'),
                 'file_constraints' => [
                     new Constraints\File(
                         maxSize: '2M',

@@ -191,16 +191,49 @@ class SearchSynonymGroupCsvImporterTest extends TransactionFunctionalTestCase
         $this->assertSame($phrasesBeforeImport, $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID));
     }
 
-    public function testFileInWindows1250IsRejected(): void
+    public function testFileInWindows1250IsImported(): void
     {
         $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(
             Domain::FIRST_DOMAIN_ID,
-            "ledni\xE8ka;chladni\xE8ka\n",
+            "ledni\xE8ka;chladni\xE8ka\n\x9E\xE1ba;\xF8e\xF8icha\n",
             SearchSynonymGroupImportModeEnum::SMART_UPDATE,
         );
 
+        $this->assertSame([], $importResult->getErrors());
+        $this->assertSame(2, $importResult->getCreatedCount());
+
+        $phrasesIndexedByGroupId = $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID);
+        $this->assertContains(['lednička', 'chladnička'], $phrasesIndexedByGroupId);
+        $this->assertContains(['žába', 'řeřicha'], $phrasesIndexedByGroupId);
+    }
+
+    #[DataProvider('unsupportedEncodingCsvContentDataProvider')]
+    public function testFileInUnsupportedEncodingIsRejected(string $csvContent): void
+    {
+        $phrasesBeforeImport = $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID);
+
+        $importResult = $this->searchSynonymGroupCsvImporter->importCsvContent(Domain::FIRST_DOMAIN_ID, $csvContent, SearchSynonymGroupImportModeEnum::SMART_UPDATE);
+
         $this->assertCount(1, $importResult->getErrors());
-        $this->assertNotContains(['lednička', 'chladnička'], $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID));
+        $this->assertSame($phrasesBeforeImport, $this->searchSynonymGroupFacade->getPhrasesIndexedByGroupIdForDomain(Domain::FIRST_DOMAIN_ID));
+    }
+
+    /**
+     * @return iterable<string, array{csvContent: string}>
+     */
+    public static function unsupportedEncodingCsvContentDataProvider(): iterable
+    {
+        yield 'UTF-16 with BOM' => [
+            'csvContent' => "\xFF\xFE" . mb_convert_encoding("lednička;chladnička\n", 'UTF-16LE', 'UTF-8'),
+        ];
+
+        yield 'UTF-16 without BOM and with ASCII characters only' => [
+            'csvContent' => mb_convert_encoding("ledni;chladni\n", 'UTF-16LE', 'UTF-8'),
+        ];
+
+        yield 'byte that is not defined in Windows-1250' => [
+            'csvContent' => "ledni\x81ka;chladni\x81ka\n",
+        ];
     }
 
     public function testExportedGroupsCanBeImportedBack(): void
