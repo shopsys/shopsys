@@ -39,6 +39,7 @@ Shopsys\FrameworkBundle\Model\Product\Search\FilterQuery:
 Administrators manage groups of equivalent phrases per domain in _CMS > Search synonym groups_.
 Searching for any phrase of a group finds the products of all phrases of the group, so the groups are useful for synonyms, abbreviations and common misspellings (e.g. `philips, phillips`).
 The groups can be exported to CSV and imported back, either as a smart update (missing phrases are added to the existing groups, the other rows create new groups) or by replacing all groups of the domain.
+The imported file can be in UTF-8 or in Windows-1250, which spreadsheet software uses for the CSV format in the Czech and Slovak locale.
 
 The synonyms are applied at search time by the `search_synonyms` filter of type [`synonym_graph`](https://www.elastic.co/guide/en/elasticsearch/reference/7.17/analysis-synonym-graph-tokenfilter.html) in the product index definitions (`app/src/Resources/definition/product/*.json`).
 The filter is used only by the search analyzers (`*_synonyms`) of the searched fields, so the indexed data stay the same.

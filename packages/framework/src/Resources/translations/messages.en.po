@@ -580,7 +580,7 @@ msgstr ""
 msgid "CSV file"
 msgstr ""
 
-msgid "CSV file in UTF-8 encoding without a header, the format of the export: one synonym group per line with its phrases in columns."
+msgid "CSV file in UTF-8 or Windows-1250 encoding without a header, the format of the export: one synonym group per line with its phrases in columns."
 msgstr ""
 
 msgid "CSV file must be in UTF-8 encoding with columns \"{{ columns }}\". A comma is recommended as a column delimiter and a dot (.) as a decimal separator."
@@ -3553,7 +3553,7 @@ msgstr ""
 msgid "The file contains no synonym groups."
 msgstr ""
 
-msgid "The file is not in the UTF-8 encoding, save it as CSV UTF-8."
+msgid "The file is not in the UTF-8 or Windows-1250 encoding, save it as CSV UTF-8."
 msgstr ""
 
 msgid "The first parameters in the category order are shown. Enter 0 to show parameters only in the All filters popup."

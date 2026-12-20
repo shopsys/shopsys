@@ -580,8 +580,8 @@ msgstr "CMS"
 msgid "CSV file"
 msgstr "CSV súbor"
 
-msgid "CSV file in UTF-8 encoding without a header, the format of the export: one synonym group per line with its phrases in columns."
-msgstr "CSV súbor v kódovaní UTF-8 bez hlavičky vo formáte exportu: jedna skupina synoným na riadok, frázy v stĺpcoch."
+msgid "CSV file in UTF-8 or Windows-1250 encoding without a header, the format of the export: one synonym group per line with its phrases in columns."
+msgstr "CSV súbor v kódovaní UTF-8 alebo Windows-1250 bez hlavičky vo formáte exportu: jedna skupina synoným na riadok, frázy v stĺpcoch."
 
 msgid "CSV file must be in UTF-8 encoding with columns \"{{ columns }}\". A comma is recommended as a column delimiter and a dot (.) as a decimal separator."
 msgstr "CSV súbor musí byť v UTF-8 kódovaní so stĺpcami \"{{ columns }}\". Čiarka sa odporúča ako oddeľovač stĺpcov a bodka (.) ako desatinný oddeľovač."
@@ -3553,8 +3553,8 @@ msgstr "Textová recenzia"
 msgid "The file contains no synonym groups."
 msgstr "Súbor neobsahuje žiadne skupiny synoným."
 
-msgid "The file is not in the UTF-8 encoding, save it as CSV UTF-8."
-msgstr "Súbor nie je v kódovaní UTF-8, uložte ho ako CSV UTF-8."
+msgid "The file is not in the UTF-8 or Windows-1250 encoding, save it as CSV UTF-8."
+msgstr "Súbor nie je v kódovaní UTF-8 ani Windows-1250, uložte ho ako CSV UTF-8."
 
 msgid "The first parameters in the category order are shown. Enter 0 to show parameters only in the All filters popup."
 msgstr "Zobrazia sa prvé parametre podľa poradia v kategórii. Zadaním 0 zobrazíte parametre iba v okne Všetky filtre."
