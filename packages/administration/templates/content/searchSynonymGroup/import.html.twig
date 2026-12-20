@@ -4,14 +4,5 @@
 {% block h1 %}{{ 'Import search synonyms'|trans }}{% endblock %}
 
 {% block main_content %}
-    {% if importResult is not null %}
-        {% include '@ShopsysAdministration/partial/_csv_import_result.html.twig' with {
-            importResult: importResult,
-            successMessage: successMessage,
-            errorsMessage: isReplaceAll ? 'Nothing was replaced, fix the CSV file and import it again.'|trans : 'Nothing was imported, fix the CSV file and import it again.'|trans,
-            warningsMessage: 'Some lines were not imported, fix them in the CSV file and import it again.'|trans,
-        } only %}
-    {% endif %}
-
     {{ form(form) }}
 {% endblock %}
