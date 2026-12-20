@@ -6,18 +6,12 @@
          data-flash-messages-target="stack"
          data-live-ignore>
         {% include '@ShopsysAdministration/partial/flash_message/_toasts.html.twig' with {
-            errorMessages: this.errorMessages,
-            infoMessages: this.infoMessages,
-            successMessages: this.successMessages,
-            warningMessages: this.warningMessages,
+            messages: this.messages,
             showOnRender: true,
         } only %}
         <template data-flash-messages-target="gridRowSavedToast">
             {% include '@ShopsysAdministration/partial/flash_message/_toasts.html.twig' with {
-                errorMessages: [],
-                infoMessages: [],
-                successMessages: ['Changes saved.'|trans],
-                warningMessages: [],
+                messages: [{ type: 'success', message: 'Changes saved.'|trans, persistent: false }],
             } only %}
         </template>
     </div>

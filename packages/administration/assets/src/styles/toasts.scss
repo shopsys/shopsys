@@ -18,6 +18,11 @@
     font-weight: 600;
 }
 
+.toast-message {
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
 .toast-message a {
     text-decoration: underline;
 }

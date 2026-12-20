@@ -1,25 +1,12 @@
-{% set allToasts = [] %}
-{% set toastTypes = {
-    danger: { bg: 'bg-danger', messages: errorMessages },
-    info: { bg: 'bg-info', messages: infoMessages },
-    success: { bg: 'bg-success', messages: successMessages },
-    warning: { bg: 'bg-warning', messages: warningMessages },
-} %}
-
-{% for type, config in toastTypes %}
-    {% for message in config.messages %}
-        {% set allToasts = allToasts|merge([{ bg: config.bg, message: message }]) %}
-    {% endfor %}
-{% endfor %}
-
+{% set backgrounds = { error: 'bg-danger', info: 'bg-info', success: 'bg-success', warning: 'bg-warning' } %}
 {% set showOnRender = showOnRender|default(false) %}
 
-{% for toast in allToasts %}
-    <div class="toast {{ toast.bg }} text-white border-0{% if showOnRender %} show{% endif %}"
+{% for toast in messages %}
+    <div class="toast {{ backgrounds[toast.type] }} text-white border-0{% if showOnRender %} show{% endif %}"
          role="alert"
          aria-live="assertive"
          aria-atomic="true"
-         data-bs-autohide="{{ toast.bg != 'bg-danger' ? 'true' : 'false' }}"
+         data-bs-autohide="{{ toast.type != 'error' and not toast.persistent ? 'true' : 'false' }}"
          data-bs-delay="8000"
          data-bs-toggle="toast"
     >
