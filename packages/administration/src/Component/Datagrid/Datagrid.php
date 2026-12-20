@@ -14,7 +14,9 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\AdapterInterface;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\DatasourceRequest;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\EntityClassAwareAdapterInterface;
 use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\DatagridDataSource;
+use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\PathDescribingAdapterInterface;
 use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlConfig;
+use Shopsys\AdministrationBundle\Component\Datagrid\Exception\InvalidDatagridDeclarationException;
 use Shopsys\AdministrationBundle\Component\Datagrid\Field\FieldDescriptor;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\FilterCollection;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\GuessedFilter;
@@ -407,6 +409,12 @@ final class Datagrid
         }
 
         if ($this->dragAndDropEntityClass === null && $this->defaultOrder !== null) {
+            foreach ($visibleFields as $field) {
+                if ($field->getName() === $this->defaultOrder['field'] && $this->hasValuesOfCollection($field)) {
+                    throw InvalidDatagridDeclarationException::defaultOrderByCollection($field->getName());
+                }
+            }
+
             $grid->setDefaultOrder(
                 $this->defaultOrder['field'],
                 match ($this->defaultOrder['order']) {
@@ -433,7 +441,7 @@ final class Datagrid
     private function addColumns(Grid $grid, array $fields): void
     {
         foreach ($fields as $field) {
-            $column = $grid->addColumn($field->getName(), $field->getMappingProperty() ?? $this->identificationName, $field->getLabel(), $this->dragAndDropEntityClass !== null ? false : $field->isSortable(), [
+            $column = $grid->addColumn($field->getName(), $field->getMappingProperty() ?? $this->identificationName, $field->getLabel(), $this->isSortable($field), [
                 'template' => $field->getTemplate(),
                 'help' => $field->getHelp(),
             ]);
@@ -447,6 +455,22 @@ final class Datagrid
                 $column->setOrderSourceColumnName(implode(DatagridDataSource::ORDER_PROPERTIES_SEPARATOR, $field->getProperties()));
             }
         }
+    }
+
+    /**
+     * A field with a value on a to-many path is not sortable, a record has several values on it.
+     */
+    private function isSortable(FieldDescriptor $field): bool
+    {
+        return $this->dragAndDropEntityClass === null && $field->isSortable() && $this->hasValuesOfCollection($field) === false;
+    }
+
+    private function hasValuesOfCollection(FieldDescriptor $field): bool
+    {
+        $adapter = $this->adapter;
+
+        return $adapter instanceof PathDescribingAdapterInterface
+            && array_any($field->getSelectProperties(), static fn (string $property): bool => $adapter->describePath($property)->isToMany());
     }
 
     private function isAccessible(FieldDescriptor $field): bool

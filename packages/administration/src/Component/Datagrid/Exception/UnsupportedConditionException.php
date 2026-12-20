@@ -83,7 +83,16 @@ final class UnsupportedConditionException extends LogicException
     public static function toManySelectNotSupported(string $path): self
     {
         return new self(sprintf(
-            'Path "%s" leads through a to-many association and cannot be selected, because joining it would list an entity once per related row. Use a virtual field with a transform instead.',
+            'Path "%s" leads through a to-many association and cannot be selected, because joining it would list an entity once per related row. Fetch its values by a collection query instead.',
+            $path,
+        ));
+    }
+
+    public static function compositeIdentifierEntitiesNotSupported(string $path): self
+    {
+        return new self(sprintf(
+            'Path "%s" leads to the entities of a to-many association with a composite identifier, they cannot be listed. Select a value of them instead, e.g. "%s.<field>".',
+            $path,
             $path,
         ));
     }

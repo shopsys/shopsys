@@ -21,18 +21,25 @@ use Doctrine\DBAL\Types\TimeImmutableType;
 use Doctrine\DBAL\Types\TimeType;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 use Shopsys\AdministrationBundle\Component\Datagrid\Exception\UnsupportedConditionException;
+use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathValueTypeEnum;
 use Stringable;
 
 /**
  * Owns the query of a datagrid and adds the selects, the parameters and the `EXISTS` subqueries its paths need.
+ * Builds the queries of the values of the selected collections as well.
  */
 final class ProxyQuery
 {
     public const DEFAULT_ALIAS = 'o';
 
     private const string SUBQUERY_ALIAS_PREFIX = 'dgsub_';
+
+    private const string COLLECTION_ALIAS = 'dgcol';
+
+    private const string COLLECTION_ENTITY_ALIAS = 'dgcol_entity';
 
     private const string PARAMETER_NAME_PREFIX = 'dgexpr_';
 
@@ -80,7 +87,7 @@ final class ProxyQuery
         private readonly string $locale,
     ) {
         $this->queryBuilder = $this->createQueryBuilder(self::DEFAULT_ALIAS);
-        $this->pathJoiner = new PathJoiner($this->queryBuilder, self::DEFAULT_ALIAS, $locale, correlated: false);
+        $this->pathJoiner = new PathJoiner($this->queryBuilder, self::DEFAULT_ALIAS, $locale, joinsThroughAssociations: false);
     }
 
     public function __clone()
@@ -103,6 +110,60 @@ final class ProxyQuery
 
         $this->selects[$select] = $pathResolution->selectAlias;
         $this->queryBuilder->addSelect($pathResolution->dqlExpression . ' AS ' . $pathResolution->selectAlias);
+    }
+
+    /**
+     * Builds the query of the values on a to-many path, each value with the identification of its record — `items.name`:
+     * `SELECT dgcol.id AS record, dgcol_items_join.name AS value FROM App\Order dgcol
+     * INNER JOIN dgcol.items dgcol_items_join
+     * WHERE dgcol.id IN (:records) AND dgcol_items_join.name IS NOT NULL ORDER BY dgcol_items_join.name`.
+     *
+     * A query gives one value per related row, so a value repeats when the path reaches it through several rows,
+     * and leaves a missing one out, such as of an order item without a product. A path ending with the entities
+     * themselves (`items`) gives the entities, ordered by their identifier.
+     *
+     * @param string $identificationPath The path the listed records are identified by — `id`
+     */
+    public function createCollectionQuery(string $path, string $identificationPath): CollectionQuery
+    {
+        $queryBuilder = $this->createQueryBuilder(self::COLLECTION_ALIAS);
+        $pathJoiner = new PathJoiner($queryBuilder, self::COLLECTION_ALIAS, $this->locale, joinsThroughAssociations: true);
+        $identificationExpression = $pathJoiner->resolve($this->pathWalker->walk($this->entityClass, $identificationPath))->dqlExpression;
+        $valueResolution = $pathJoiner->resolve($this->pathWalker->walk($this->entityClass, $path));
+
+        $queryBuilder
+            ->select(sprintf('%s AS %s', $identificationExpression, CollectionQuery::RECORD_ALIAS))
+            ->andWhere(sprintf('%s IN (:%s)', $identificationExpression, CollectionQuery::RECORDS_PARAMETER));
+
+        if ($valueResolution->description->valueType === PathValueTypeEnum::ASSOCIATION) {
+            $entityClass = $valueResolution->description->targetEntityClass;
+            $entityMetadata = $this->entityManager->getClassMetadata($entityClass);
+
+            if ($entityMetadata->isIdentifierComposite) {
+                throw UnsupportedConditionException::compositeIdentifierEntitiesNotSupported($path);
+            }
+
+            // Doctrine selects no entity joined through an association unless its root is selected too,
+            // so the entities are joined once more by themselves
+            $queryBuilder
+                ->addSelect(sprintf('%s AS %s', self::COLLECTION_ENTITY_ALIAS, CollectionQuery::VALUE_ALIAS))
+                ->innerJoin($entityClass, self::COLLECTION_ENTITY_ALIAS, Join::WITH, sprintf('%s = %s', self::COLLECTION_ENTITY_ALIAS, $valueResolution->dqlExpression))
+                ->orderBy(self::COLLECTION_ENTITY_ALIAS . '.' . $entityMetadata->getSingleIdentifierFieldName());
+
+            return new CollectionQuery($path, $queryBuilder);
+        }
+
+        $queryBuilder
+            ->addSelect(sprintf('%s AS %s', $valueResolution->dqlExpression, CollectionQuery::VALUE_ALIAS))
+            ->andWhere(sprintf('%s IS NOT NULL', $valueResolution->dqlExpression));
+
+        // ordered by the expression, the hints collate only a result variable of a `string` column, not of a `text` one;
+        // a value PostgreSQL cannot order, such as of a `json` column, is left in the order of the database
+        if ($valueResolution->description->valueType !== PathValueTypeEnum::UNKNOWN) {
+            $queryBuilder->orderBy($valueResolution->dqlExpression);
+        }
+
+        return new CollectionQuery($path, $queryBuilder);
     }
 
     /**
@@ -143,7 +204,7 @@ final class ProxyQuery
             ->where(sprintf('%s.%s = %s.%s', $subqueryAlias, $identifierField, self::DEFAULT_ALIAS, $identifierField));
 
         // the joins may narrow the related rows by conditions of their own, added after the correlation
-        $subqueryPathJoiner = new PathJoiner($subqueryBuilder, $subqueryAlias, $this->locale, correlated: true);
+        $subqueryPathJoiner = new PathJoiner($subqueryBuilder, $subqueryAlias, $this->locale, joinsThroughAssociations: true);
         $pathResolution = $subqueryPathJoiner->resolve($this->pathWalker->walk($this->entityClass, $path));
         $subqueryBuilder->andWhere($buildPredicate($pathResolution));
 

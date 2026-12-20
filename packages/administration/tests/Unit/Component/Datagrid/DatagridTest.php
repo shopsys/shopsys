@@ -14,9 +14,13 @@ use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlC
 use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlScopeFactory;
 use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlStateSubscriber;
 use Shopsys\AdministrationBundle\Component\Datagrid\DomainControl\DomainControlType;
+use Shopsys\AdministrationBundle\Component\Datagrid\Exception\InvalidDatagridDeclarationException;
 use Shopsys\AdministrationBundle\Component\Datagrid\Field\FieldDescriptor;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\GuessedFilter;
 use Shopsys\AdministrationBundle\Component\Datagrid\Filter\TextFilter;
+use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathCardinalityEnum;
+use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathDescription;
+use Shopsys\AdministrationBundle\Component\Datagrid\Path\PathValueTypeEnum;
 use Shopsys\AdministrationBundle\Component\Datagrid\State\DatagridState;
 use Shopsys\AdministrationBundle\Component\Datagrid\State\DatagridStateFactory;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainFilterTabsFacade;
@@ -30,6 +34,7 @@ use Shopsys\FrameworkBundle\Component\Grid\GridView;
 use Shopsys\FrameworkBundle\Component\Security\AccessControl\AccessCheckerInterface;
 use Shopsys\FrameworkBundle\Component\Security\Role\Permission;
 use Shopsys\FrameworkBundle\Model\Administrator\AdministratorGridFacade;
+use SortDirection;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -167,6 +172,38 @@ class DatagridTest extends TestCase
 
         $this->assertSame('customer', $this->columnsById['customer']->getSourceColumnName());
         $this->assertSame('lastName,firstName', $this->columnsById['customer']->getOrderSourceColumnName());
+    }
+
+    public function testFieldWithValuesOfCollectionIsNotSortable(): void
+    {
+        $this->adapter = new CapturingAdapter($this->createStub(DataSourceInterface::class), [
+            'phrases.phrase' => new PathDescription('phrases.phrase', PathCardinalityEnum::TO_MANY, PathValueTypeEnum::STRING),
+        ]);
+        $datagrid = $this->createDatagrid();
+        $datagrid
+            ->add('name')
+            ->add('phrases.phrase');
+
+        $datagrid->createView(DatagridStateFactoryFixture::createState($datagrid));
+
+        $this->assertTrue($this->columnsById['name']->isSortable());
+        $this->assertFalse($this->columnsById['phrases.phrase']->isSortable());
+    }
+
+    public function testFieldWithValuesOfCollectionCannotBeTheDefaultOrder(): void
+    {
+        $this->adapter = new CapturingAdapter($this->createStub(DataSourceInterface::class), [
+            'phrases.phrase' => new PathDescription('phrases.phrase', PathCardinalityEnum::TO_MANY, PathValueTypeEnum::STRING),
+        ]);
+        $datagrid = $this->createDatagrid();
+        $datagrid
+            ->add('phrases.phrase')
+            ->setDefaultOrder('phrases.phrase', SortDirection::Ascending);
+
+        $this->expectException(InvalidDatagridDeclarationException::class);
+        $this->expectExceptionMessage('Field "phrases.phrase" cannot be the default order');
+
+        $datagrid->createView(DatagridStateFactoryFixture::createState($datagrid));
     }
 
     /**

@@ -77,7 +77,7 @@
 {% endblock %}
 
 {% block grid_value_cell %}
-    {{ value }}
+    {{ value is iterable ? value|join(', ') : value }}
 {% endblock %}
 
 {% block grid_value_cell_edit %}

@@ -25,6 +25,7 @@ use Tests\AdministrationBundle\Unit\Component\Datagrid\Adapter\Orm\Fixture\Dummy
 use Tests\AdministrationBundle\Unit\Component\Datagrid\Adapter\Orm\Fixture\DummyProduct;
 use Tests\AdministrationBundle\Unit\Component\Datagrid\Adapter\Orm\Fixture\DummyProductDetail;
 use Tests\AdministrationBundle\Unit\Component\Datagrid\Adapter\Orm\Fixture\DummyShadowedArticle;
+use Tests\AdministrationBundle\Unit\Component\Datagrid\Adapter\Orm\Fixture\DummyTag;
 use Tests\AdministrationBundle\Unit\Component\Datagrid\Adapter\Orm\Fixture\DummyWarehouse;
 
 final class ProxyQueryTest extends TestCase
@@ -229,6 +230,38 @@ final class ProxyQueryTest extends TestCase
         $this->expectExceptionMessage('Path "domains.domainId" leads through a to-many association and cannot be selected');
 
         $proxyQuery->addSelect('domains.domainId');
+    }
+
+    public function testTranslatedValuesOfToManyPathAreFetchedByQueryOfTheirOwn(): void
+    {
+        $collectionQuery = $this->createProxyQuery(DummyProduct::class)->createCollectionQuery('labels.name', 'id');
+
+        $this->assertSame('labels.name', $collectionQuery->path);
+        $this->assertQuery(
+            'SELECT dgcol.id AS record, dgcol_labels_join_tr.name AS value FROM ' . DummyProduct::class . ' dgcol'
+            . ' INNER JOIN dgcol.labels dgcol_labels_join'
+            . ' LEFT JOIN dgcol_labels_join.translations dgcol_labels_join_tr WITH dgcol_labels_join_tr.locale = :dgcol_labels_join_tr_locale'
+            . ' WHERE dgcol.id IN (:records) AND dgcol_labels_join_tr.name IS NOT NULL'
+            . ' ORDER BY dgcol_labels_join_tr.name ASC',
+            $collectionQuery->queryBuilder,
+        );
+        $this->assertSame(self::LOCALE, $collectionQuery->queryBuilder->getParameter('dgcol_labels_join_tr_locale')?->getValue());
+    }
+
+    public function testEntitiesOfToManyAssociationAreFetchedByQueryOfTheirOwn(): void
+    {
+        $collectionQuery = $this->createProxyQuery(DummyProduct::class)->createCollectionQuery('tags', 'id');
+
+        $this->assertQuery(
+            'SELECT dgcol.id AS record, dgcol_entity AS value FROM ' . DummyProduct::class . ' dgcol'
+            . ' INNER JOIN dgcol.tags dgcol_tags_join'
+            . ' INNER JOIN ' . DummyTag::class . ' dgcol_entity WITH dgcol_entity = dgcol_tags_join'
+            . ' WHERE dgcol.id IN (:records)'
+            . ' ORDER BY dgcol_entity.id ASC',
+            $collectionQuery->queryBuilder,
+        );
+        // Doctrine compiles no query selecting an entity joined through an association without its root
+        $this->assertNotEmpty($collectionQuery->queryBuilder->getQuery()->getSQL());
     }
 
     public function testUnknownFieldIsNotSupported(): void
