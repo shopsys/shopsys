@@ -126,7 +126,7 @@ class IndexRepository
     public function deleteNotPresent(IndexDefinition $indexDefinition, array $keepIds): void
     {
         $this->elasticsearchClient->deleteByQuery([
-            'index' => $indexDefinition->getVersionedIndexName(),
+            'index' => $indexDefinition->getIndexAlias(),
             'body' => [
                 'query' => [
                     'bool' => [
@@ -204,7 +204,11 @@ class IndexRepository
 
     public function reindex(string $sourceIndexName, string $destinationIndexName): void
     {
+        // the reindex copies only the documents visible to a search, the latest ones are not until the refresh
+        $this->elasticsearchClient->indices()->refresh(['index' => $sourceIndexName]);
         $this->elasticsearchClient->reindex([
+            // the copied documents have to be visible to the delete by query of an export waiting for the migration
+            'refresh' => true,
             'body' => [
                 'source' => [
                     'index' => $sourceIndexName,

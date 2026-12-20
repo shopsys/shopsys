@@ -45,13 +45,14 @@ The filter is used only by the search analyzers (`*_synonyms`) of the searched f
 The [`IndexDefinitionModifier`]({{github.link}}/packages/framework/src/Component/Elasticsearch/IndexDefinitionModifier.php) fills the filter with the synonyms of the domain whenever the definition is loaded, and since the synonyms are part of the index settings, they change the hash of the index definition.
 
 Each change of the groups dispatches the `SearchSynonymsChangedMessage`, and its handler migrates the product index of the domain to a new version with the current synonyms.
-The message is routed to the `product_recalculation_priority_high` transport, so no product export runs during the migration when there is a single consumer of the product recalculations.
 Until the migration is finished, the administration shows that the changes are being applied, see [`IndexMigrationChecker`]({{github.link}}/packages/framework/src/Component/Elasticsearch/IndexMigrationChecker.php).
 
 !!! note
 
-    With more consumers of the product recalculation transports, a product export processed during the migration can be lost, because the reindex copies the data of the previous index from the moment it started.
-    The alias of the index is moved atomically, so concurrent migrations do not break the index, a failed migration is retried by the messenger.
+    The migration copies the documents to the new index and then moves the alias to it, so a document exported meanwhile would stay only in the previous index.
+    [`IndexFacade`]({{github.link}}/packages/framework/src/Component/Elasticsearch/IndexFacade.php) therefore takes the exclusive lock of the index alias for the migration, and the shared lock for each batch of an export, from reading its data from the database to writing it to Elasticsearch.
+    The migration waits for the batches being exported and no further batch is exported until the migration is done, the product recalculations and the exports of the cron modules and commands just wait in the meantime, as well as an export done by a web request.
+    The locks are PostgreSQL advisory locks of the default database connection, so they are shared by all the servers and released when a process dies.
 
 ### Use synonyms in your own fields
 

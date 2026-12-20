@@ -179,6 +179,7 @@
         "symfony/http-client": "^7.4",
         "symfony/http-kernel": "^7.4",
         "symfony/intl": "^7.4",
+        "symfony/lock": "^7.4",
         "symfony/mailer": "^7.4",
         "symfony/mcp-bundle": "^0.12",
         "symfony/messenger": "^7.4",
