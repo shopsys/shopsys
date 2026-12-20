@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManager;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Shopsys\FrameworkBundle\Component\Console\ProgressBarFactory;
 use Shopsys\FrameworkBundle\Component\Doctrine\SqlLoggerFacade;
@@ -16,17 +17,23 @@ use Shopsys\FrameworkBundle\Component\Elasticsearch\IndexDefinition;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\IndexFacade;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\IndexRepository;
 use Shopsys\FrameworkBundle\Model\Product\Elasticsearch\ProductIndex;
+use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\NullOutput;
+use Symfony\Component\Lock\LockFactory;
+use Symfony\Component\Lock\SharedLockInterface;
+use Symfony\Component\Lock\Store\InMemoryStore;
 
 class IndexFacadeTest extends TestCase
 {
     private IndexRepository|MockObject $indexRepositoryMock;
 
-    private ProgressBarFactory $progressBarFactoryStub;
+    private ProgressBarFactory|Stub $progressBarFactoryStub;
 
     private SqlLoggerFacade $sqlLoggerFacadeStub;
 
     private EntityManager $entityManagerStub;
+
+    private InMemoryStore $lockStore;
 
     #[Override]
     protected function setUp(): void
@@ -35,8 +42,10 @@ class IndexFacadeTest extends TestCase
 
         $this->indexRepositoryMock = $this->createMock(IndexRepository::class);
         $this->progressBarFactoryStub = $this->createStub(ProgressBarFactory::class);
+        $this->progressBarFactoryStub->method('create')->willReturn(new ProgressBar(new NullOutput()));
         $this->sqlLoggerFacadeStub = $this->createStub(SqlLoggerFacade::class);
         $this->entityManagerStub = $this->createStub(EntityManager::class);
+        $this->lockStore = new InMemoryStore();
     }
 
     private function getIndexDefinitionStubReturningDomainId(): IndexDefinition
@@ -55,7 +64,16 @@ class IndexFacadeTest extends TestCase
             $this->progressBarFactoryStub,
             $this->sqlLoggerFacadeStub,
             $this->entityManagerStub,
+            new LockFactory($this->lockStore),
         );
+    }
+
+    /**
+     * The lock of another process working with the same index
+     */
+    private function createCompetingLock(string $indexAlias): SharedLockInterface
+    {
+        return (new LockFactory($this->lockStore))->createLock(IndexFacade::LOCK_RESOURCE_PREFIX . $indexAlias, null);
     }
 
     public function testMigrateWhenMigrationIsNecessary(): void
@@ -95,6 +113,96 @@ class IndexFacadeTest extends TestCase
 
         $indexFacade = $this->createIndexFacadeInstance();
         $indexFacade->migrate($indexDefinitionStub, new NullOutput());
+    }
+
+    public function testMigrateHoldsExclusiveLockOfTheIndex(): void
+    {
+        $competingLock = $this->createCompetingLock('index_alias');
+
+        $this->indexRepositoryMock->method('findCurrentIndexNameForAlias')->willReturn('index_old');
+        $this->indexRepositoryMock->expects($this->once())->method('reindex')->willReturnCallback(
+            function () use ($competingLock): void {
+                $this->assertFalse($competingLock->acquireRead(false), 'No export may start while the index is migrated.');
+                $this->assertFalse($competingLock->acquire(false), 'No other migration may start while the index is migrated.');
+            },
+        );
+
+        /** @var \Shopsys\FrameworkBundle\Component\Elasticsearch\IndexDefinition|\PHPUnit\Framework\MockObject\Stub $indexDefinitionStub */
+        $indexDefinitionStub = $this->getIndexDefinitionStubReturningDomainId();
+        $indexDefinitionStub->method('getIndexAlias')->willReturn('index_alias');
+        $indexDefinitionStub->method('getVersionedIndexName')->willReturn('index_new');
+
+        $this->createIndexFacadeInstance()->migrate($indexDefinitionStub, new NullOutput());
+
+        $this->assertTrue($competingLock->acquire(false), 'The lock has to be released when the migration is done.');
+    }
+
+    public function testExportIdsReadsAndWritesUnderSharedLockOfTheIndex(): void
+    {
+        $competingLock = $this->createCompetingLock('index_alias');
+        $assertSharedLockHeld = function () use ($competingLock): void {
+            $this->assertFalse($competingLock->acquire(false), 'The index must not be migrated meanwhile.');
+            $this->assertTrue($competingLock->acquireRead(false), 'Other exports may go on meanwhile.');
+            $competingLock->release();
+        };
+
+        /** @var \Shopsys\FrameworkBundle\Model\Product\Elasticsearch\ProductIndex|\PHPUnit\Framework\MockObject\MockObject $indexMock */
+        $indexMock = $this->createMock(ProductIndex::class);
+        $indexMock->method('getExportBatchSize')->willReturn(100);
+        $indexMock->expects($this->once())->method('getExportDataForIds')->willReturnCallback(
+            function () use ($assertSharedLockHeld): array {
+                $assertSharedLockHeld();
+
+                return [
+                    1 => [
+                        'foo' => 'bar',
+                    ],
+                ];
+            },
+        );
+        $this->indexRepositoryMock->expects($this->once())->method('bulkUpdate')->willReturnCallback($assertSharedLockHeld);
+        $this->indexRepositoryMock->expects($this->once())->method('deleteIds')->willReturnCallback($assertSharedLockHeld);
+
+        /** @var \Shopsys\FrameworkBundle\Component\Elasticsearch\IndexDefinition|\PHPUnit\Framework\MockObject\Stub $indexDefinitionStub */
+        $indexDefinitionStub = $this->getIndexDefinitionStubReturningDomainId();
+        $indexDefinitionStub->method('getIndexAlias')->willReturn('index_alias');
+
+        $this->createIndexFacadeInstance()->exportIds($indexMock, $indexDefinitionStub, [1, 2]);
+
+        $this->assertTrue($competingLock->acquire(false), 'The lock has to be released when the export is done.');
+    }
+
+    public function testExportReadsAndWritesBatchesUnderSharedLockOfTheIndex(): void
+    {
+        $competingLock = $this->createCompetingLock('index_alias');
+        $assertSharedLockHeld = function () use ($competingLock): void {
+            $this->assertFalse($competingLock->acquire(false), 'The index must not be migrated meanwhile.');
+            $this->assertTrue($competingLock->acquireRead(false), 'Other exports may go on meanwhile.');
+            $competingLock->release();
+        };
+
+        /** @var \Shopsys\FrameworkBundle\Model\Product\Elasticsearch\ProductIndex|\PHPUnit\Framework\MockObject\MockObject $indexMock */
+        $indexMock = $this->createMock(ProductIndex::class);
+        $indexMock->method('getExportBatchSize')->willReturn(100);
+        $indexMock->expects($this->once())->method('getExportDataForBatch')->willReturnCallback(
+            function () use ($assertSharedLockHeld): array {
+                $assertSharedLockHeld();
+
+                return [1 => ['foo' => 'bar']];
+            },
+        );
+        $this->indexRepositoryMock->method('findCurrentIndexNameForAlias')->willReturn('index_current');
+        $this->indexRepositoryMock->expects($this->once())->method('bulkUpdate')->willReturnCallback($assertSharedLockHeld);
+        $this->indexRepositoryMock->expects($this->once())->method('deleteNotPresent')->willReturnCallback($assertSharedLockHeld);
+
+        /** @var \Shopsys\FrameworkBundle\Component\Elasticsearch\IndexDefinition|\PHPUnit\Framework\MockObject\Stub $indexDefinitionStub */
+        $indexDefinitionStub = $this->getIndexDefinitionStubReturningDomainId();
+        $indexDefinitionStub->method('getIndexAlias')->willReturn('index_alias');
+        $indexDefinitionStub->method('getVersionedIndexName')->willReturn('index_current');
+
+        $this->createIndexFacadeInstance()->export($indexMock, $indexDefinitionStub, new NullOutput());
+
+        $this->assertTrue($competingLock->acquire(false), 'The lock has to be released when the export is done.');
     }
 
     #[DataProvider('exportIdsDataProvider')]

@@ -10,14 +10,19 @@ use Shopsys\FrameworkBundle\Component\Doctrine\SqlLoggerFacade;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\Exception\ElasticsearchIndexAliasAlreadyExistsException;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\Exception\ElasticsearchIndexAliasNotFoundException;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Lock\LockFactory;
+use Symfony\Component\Lock\SharedLockInterface;
 
 class IndexFacade
 {
+    public const string LOCK_RESOURCE_PREFIX = 'elasticsearch_index_';
+
     public function __construct(
         protected readonly IndexRepository $indexRepository,
         protected readonly ProgressBarFactory $progressBarFactory,
         protected readonly SqlLoggerFacade $sqlLoggerFacade,
         protected readonly EntityManagerInterface $entityManager,
+        protected readonly LockFactory $lockFactory,
     ) {
     }
 
@@ -83,27 +88,37 @@ class IndexFacade
             $lastProcessedId = 0;
 
             do {
-                // detach objects from manager to prevent memory leaks
-                $this->entityManager->clear();
-                $currentBatchData = $index->getExportDataForBatch(
-                    $domainId,
-                    $lastProcessedId,
-                    $index->getExportBatchSize(),
+                $currentBatchSize = $this->runWithSharedLock(
+                    $indexDefinition,
+                    function () use ($index, $indexDefinition, $domainId, $progressBar, &$exportedIds, &$lastProcessedId): int {
+                        // detach objects from manager to prevent memory leaks
+                        $this->entityManager->clear();
+                        $currentBatchData = $index->getExportDataForBatch(
+                            $domainId,
+                            $lastProcessedId,
+                            $index->getExportBatchSize(),
+                        );
+                        $currentBatchSize = count($currentBatchData);
+
+                        if ($currentBatchSize === 0) {
+                            return 0;
+                        }
+
+                        $this->indexRepository->bulkUpdate($indexDefinition->getIndexAlias(), $currentBatchData);
+                        $progressBar->advance($currentBatchSize);
+
+                        $exportedIds = array_merge($exportedIds, array_keys($currentBatchData));
+                        $lastProcessedId = array_key_last($currentBatchData);
+
+                        return $currentBatchSize;
+                    },
                 );
-                $currentBatchSize = count($currentBatchData);
-
-                if ($currentBatchSize === 0) {
-                    break;
-                }
-
-                $this->indexRepository->bulkUpdate($indexDefinition->getIndexAlias(), $currentBatchData);
-                $progressBar->advance($currentBatchSize);
-
-                $exportedIds = array_merge($exportedIds, array_keys($currentBatchData));
-                $lastProcessedId = array_key_last($currentBatchData);
             } while ($currentBatchSize >= $index->getExportBatchSize());
 
-            $this->indexRepository->deleteNotPresent($indexDefinition, $exportedIds);
+            $this->runWithSharedLock(
+                $indexDefinition,
+                fn () => $this->indexRepository->deleteNotPresent($indexDefinition, $exportedIds),
+            );
 
             $progressBar->finish();
             $output->writeln('');
@@ -168,6 +183,11 @@ class IndexFacade
 
     public function migrate(IndexDefinition $indexDefinition, OutputInterface $output): void
     {
+        $this->runWithExclusiveLock($indexDefinition, fn () => $this->doMigrate($indexDefinition, $output));
+    }
+
+    protected function doMigrate(IndexDefinition $indexDefinition, OutputInterface $output): void
+    {
         $indexName = $indexDefinition->getIndexName();
         $domainId = $indexDefinition->getDomainId();
 
@@ -214,26 +234,76 @@ class IndexFacade
             $chunkedIdsToExport = array_chunk($restrictToIds, $index->getExportBatchSize());
 
             foreach ($chunkedIdsToExport as $idsToExport) {
-                // detach objects from manager to prevent memory leaks
-                $this->entityManager->clear();
-                $currentBatchData = $index->getExportDataForIds($domainId, $idsToExport, $fields);
+                $this->runWithSharedLock(
+                    $indexDefinition,
+                    function () use ($index, $indexAlias, $domainId, $idsToExport, $fields): void {
+                        // detach objects from manager to prevent memory leaks
+                        $this->entityManager->clear();
+                        $currentBatchData = $index->getExportDataForIds($domainId, $idsToExport, $fields);
 
-                if (count($currentBatchData) > 0) {
-                    $this->indexRepository->bulkUpdate($indexAlias, $currentBatchData);
-                }
+                        if (count($currentBatchData) > 0) {
+                            $this->indexRepository->bulkUpdate($indexAlias, $currentBatchData);
+                        }
 
-                $idsToDelete = $currentBatchData
-                    |> array_keys(...)
-                    |> (fn ($v) => array_diff($idsToExport, $v))
-                    |> array_values(...);
+                        $idsToDelete = $currentBatchData
+                            |> array_keys(...)
+                            |> (fn ($v) => array_diff($idsToExport, $v))
+                            |> array_values(...);
 
-                if (count($idsToDelete) > 0) {
-                    $this->indexRepository->deleteIds($indexAlias, $idsToDelete);
-                }
+                        if (count($idsToDelete) > 0) {
+                            $this->indexRepository->deleteIds($indexAlias, $idsToDelete);
+                        }
+                    },
+                );
             }
         } finally {
             $this->sqlLoggerFacade->reenableLogging();
         }
+    }
+
+    /**
+     * Documents are written (and read from the database to be written) under the shared lock of the index, so any number
+     * of exports go on at once, but none of them while the index is migrated.
+     *
+     * @template T
+     * @param callable(): T $callback
+     * @return T
+     */
+    protected function runWithSharedLock(IndexDefinition $indexDefinition, callable $callback): mixed
+    {
+        $lock = $this->createLock($indexDefinition);
+        $lock->acquireRead(true);
+
+        try {
+            return $callback();
+        } finally {
+            $lock->release();
+        }
+    }
+
+    /**
+     * The migration copies the documents to a new index and moves the alias to it, so it waits for the running exports
+     * and no export starts until it is done. Otherwise a change exported meanwhile would stay only in the old index.
+     *
+     * @template T
+     * @param callable(): T $callback
+     * @return T
+     */
+    protected function runWithExclusiveLock(IndexDefinition $indexDefinition, callable $callback): mixed
+    {
+        $lock = $this->createLock($indexDefinition);
+        $lock->acquire(true);
+
+        try {
+            return $callback();
+        } finally {
+            $lock->release();
+        }
+    }
+
+    protected function createLock(IndexDefinition $indexDefinition): SharedLockInterface
+    {
+        return $this->lockFactory->createLock(static::LOCK_RESOURCE_PREFIX . $indexDefinition->getIndexAlias(), null);
     }
 
     protected function createIndexWhenNoAliasFound(IndexDefinition $indexDefinition, OutputInterface $output): void
