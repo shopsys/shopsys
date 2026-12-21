@@ -22,10 +22,10 @@ use Doctrine\ORM\QueryBuilder;
  *   joined through an association.
  * - Comparing with the association takes the identifier from the mapping, whatever its name.
  * - A to-many association is never joined, it would multiply the listed record. Its path is matched by an `EXISTS`
- *   subquery instead.
+ *   subquery instead, and its values are fetched by a query of their own.
  *
- * The correlated `EXISTS` subquery matching the related rows of a to-many association joins them through
- * the associations:
+ * The correlated `EXISTS` subquery matching the related rows of a to-many association and the query fetching
+ * the values of a to-many path join them through the associations:
  *
  * - A collection of the root entity is an `INNER JOIN`, so a record with an empty collection is never matched:
  *   `INNER JOIN dgsub_0.items dgsub_0_items_join`
@@ -52,7 +52,7 @@ final class PathJoiner
         private QueryBuilder $queryBuilder,
         private readonly string $rootAlias,
         private readonly string $locale,
-        private readonly bool $correlated,
+        private readonly bool $joinsThroughAssociations,
     ) {
     }
 
@@ -72,7 +72,7 @@ final class PathJoiner
         $description = $walkedPath->description;
         $selectAlias = $this->getAlias($description->path);
 
-        if ($description->isToMany() && $this->correlated === false) {
+        if ($description->isToMany() && $this->joinsThroughAssociations === false) {
             return new PathResolution(null, $selectAlias, null, $description);
         }
 
@@ -107,15 +107,15 @@ final class PathJoiner
     {
         $joinAlias = $this->getAlias($step->partPath) . '_join';
 
-        if ($this->correlated) {
+        if ($this->joinsThroughAssociations) {
             $joinAlias = $this->rootAlias . '_' . $joinAlias;
         }
 
         if (array_key_exists($joinAlias, $this->joins) === false) {
             $this->joins[$joinAlias] = $joinAlias;
 
-            if ($this->correlated) {
-                $this->joinCorrelated($currentAlias, $step, $joinAlias);
+            if ($this->joinsThroughAssociations) {
+                $this->joinThroughAssociation($currentAlias, $step, $joinAlias);
             } else {
                 $this->queryBuilder->leftJoin($step->targetEntityClass, $joinAlias, Join::WITH, $this->createRangeJoinCondition($currentAlias, $step, $joinAlias));
             }
@@ -124,7 +124,7 @@ final class PathJoiner
         return $joinAlias;
     }
 
-    private function joinCorrelated(string $currentAlias, PathStep $step, string $joinAlias): void
+    private function joinThroughAssociation(string $currentAlias, PathStep $step, string $joinAlias): void
     {
         $association = sprintf('%s.%s', $currentAlias, $step->field);
 

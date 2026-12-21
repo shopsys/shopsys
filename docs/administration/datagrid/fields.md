@@ -13,10 +13,33 @@ In case you are using `OrmAdapter`, you can use dot notation to access nested pr
 - `$datagrid->add('status.name')` - This will join the `status` relation and look for the `name` property of the `Status` entity. In this case `Status` is a translatable entity and the `name` property is a translatable field. The datagrid will automatically fetch the correct translation based on the current locale.
 - `$datagrid->add('currency')` - This will fetch the `Currency` entity. In this case you need to define `template`, `transform` or `visible` to `false` option to tell datagrid how to display this object.
 - `$datagrid->add('translations.name')` - This will fetch the translated `name` property explicitly. A translated field is found even without naming the `translations` relation, so this is only needed when the entity itself has a field of the same name — then the field of the entity wins and the translated one has to be addressed this way.
+- `$datagrid->add('items.name')` - This will fetch the `name` property of every entity in the `items` to-many relation, see [Values of a to-many relation](#values-of-a-to-many-relation).
+- `$datagrid->add('items')` - This will fetch the entities of the `items` to-many relation. As with the `Currency` entity, you need to define `template`, `transform` or `visible` to `false` option to tell datagrid how to display them.
 
-!!! note "A field of a to-many relation cannot be fetched"
+### Values of a to-many relation
 
-    Joining a to-many relation would list an entity once per related row, which would break paging and the total count. Fetch such values with a `virtual` field and a `transform` instead. The only exception is `translations`, which is joined with the current locale and therefore leads to a single row.
+A path through a to-many relation lists all the values of a record, while the record itself is still listed once:
+
+```php
+$datagrid->add('items.name', [
+    'label' => t('Items'),
+    'searchable' => true,
+]);
+```
+
+- The value of the field is a list with one value per related row, e.g. `['Book', 'Pen']`, empty for a record without any value. A value repeats when the rows share it — `items.quantity` of an order with two single pieces is `[1, 1]`, `items.order` lists the order once per item. Remove the repetitions by a `transform` when you do not want them.
+- The values are in ascending order, text alphabetically in the language of the administration, entities (`items`) by their identifier. Values PostgreSQL cannot order, such as of a `json` column, stay unordered. A missing value, such as the catalog number of an order item without a product in `items.product.catnum`, is left out.
+- Without a `template` or a `transform`, a list of texts or numbers is displayed separated by commas. Display other values, such as dates or money, by a `template` or a `transform`.
+- The field cannot be sorted by, and setting it by `setDefaultOrder()` fails.
+- The quick search and the filter match a record when some of its values match, see [Paths and collections](./narrowing.md#paths-and-collections).
+
+The values are fetched for the displayed page by one query per path. Entities with a composite identifier cannot be listed this way.
+
+!!! note
+
+    All the values of the displayed records are fetched, their number is not limited. Use such a path for a relation with a few rows per record, such as the items of an order. For a relation with many rows, such as the products of a category, fetch what you display (their count, the first few of them) by a `virtual` field with a `transform` instead.
+
+Prefer a path to the value you display over the entities. A template reading an association of the listed entities, such as `item.product.name` of `items`, loads it by one query per entity, while `$datagrid->add('items.product.name')` fetches all the names by a single query.
 
 ### Options
 

@@ -23,6 +23,11 @@ final class InvalidDatagridDeclarationException extends LogicException
         return new self(sprintf('Field "%s" cannot be filterable: %s', $fieldName, $reason), 0, $previous);
     }
 
+    public static function defaultOrderByCollection(string $fieldName): self
+    {
+        return new self(sprintf('Field "%s" cannot be the default order: it leads through a to-many association, so a record has several values to order by.', $fieldName));
+    }
+
     public static function filterNotApplicable(string $filterName, string $reason, ?Throwable $previous = null): self
     {
         return new self(sprintf('Filter "%s" cannot be applied: %s', $filterName, $reason), 0, $previous);

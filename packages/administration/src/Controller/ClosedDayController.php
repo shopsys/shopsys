@@ -25,7 +25,6 @@ use Shopsys\FrameworkBundle\Model\AdminNavigation\SideMenuBuilder;
 use Shopsys\FrameworkBundle\Model\Holiday\HolidaysImportDataFactory;
 use Shopsys\FrameworkBundle\Model\Holiday\HolidaysImportFacade;
 use Shopsys\FrameworkBundle\Model\Store\ClosedDay\ClosedDay;
-use Shopsys\FrameworkBundle\Model\Store\ClosedDay\ClosedDayFacade;
 use SortDirection;
 use Spatie\Holidays\Exceptions\InvalidCountry;
 use Symfony\Component\HttpFoundation\Request;
@@ -37,7 +36,6 @@ use Symfony\Component\Routing\Attribute\Route;
 class ClosedDayController extends AbstractCrudController
 {
     public function __construct(
-        protected readonly ClosedDayFacade $closedDayFacade,
         protected readonly HolidaysImportDataFactory $holidaysImportDataFactory,
         protected readonly HolidaysImportFacade $holidaysImportFacade,
     ) {
@@ -75,8 +73,6 @@ class ClosedDayController extends AbstractCrudController
     #[Override]
     protected function configureDatagrid(Datagrid $datagrid): void
     {
-        $excludedStoresIndexedByClosedDayId = null;
-
         $datagrid
             ->add('name', [
                 'label' => t('Name'),
@@ -90,19 +86,6 @@ class ClosedDayController extends AbstractCrudController
             ])
             ->add('excludedStores', [
                 'label' => t('Excluded stores'),
-                'virtual' => true,
-                'transform' => function (mixed $value, array $row, array $results) use (&$excludedStoresIndexedByClosedDayId): array {
-                    if ($excludedStoresIndexedByClosedDayId === null) {
-                        $excludedStoresIndexedByClosedDayId = [];
-                        $closedDays = $this->closedDayFacade->getByIdsWithEagerLoadedExcludedStores(array_column($results, 'id'));
-
-                        foreach ($closedDays as $closedDay) {
-                            $excludedStoresIndexedByClosedDayId[$closedDay->getId()] = $closedDay->getExcludedStores();
-                        }
-                    }
-
-                    return $excludedStoresIndexedByClosedDayId[$row['id']] ?? [];
-                },
                 'template' => '@ShopsysAdministration/content/closedDay/grid/excludedStores.html.twig',
             ]);
 

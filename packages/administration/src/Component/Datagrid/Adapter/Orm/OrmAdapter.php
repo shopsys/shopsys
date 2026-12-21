@@ -73,10 +73,16 @@ final class OrmAdapter implements EntityClassAwareAdapterInterface, PathDescribi
     {
         $proxyQuery = clone $this->proxyQuery;
         $proxyQuery->addSelect($request->identificationName);
+        $collectionQueries = [];
 
         foreach ($request->fields as $field) {
             foreach ($field->getSelectProperties() as $selectProperty) {
-                $proxyQuery->addSelect($selectProperty);
+                if ($this->describePath($selectProperty)->isToMany()) {
+                    // joined, the path would list the record once per related row, so its values are fetched for the listed page
+                    $collectionQueries[$selectProperty] ??= $proxyQuery->createCollectionQuery($selectProperty, $request->identificationName);
+                } else {
+                    $proxyQuery->addSelect($selectProperty);
+                }
             }
         }
 
@@ -102,6 +108,7 @@ final class OrmAdapter implements EntityClassAwareAdapterInterface, PathDescribi
                 return $row;
             },
             $this->hintsHelper->getDefaultHints(),
+            array_values($collectionQueries),
         );
     }
 
@@ -124,8 +131,11 @@ final class OrmAdapter implements EntityClassAwareAdapterInterface, PathDescribi
         }
 
         if (is_array($value) && $field->getTemplate() === null) {
-            // without a template there is nothing to render the combined values with, so they are joined into one string
-            return implode(' ', array_filter($value, static fn (mixed $propertyValue) => $propertyValue !== null && $propertyValue !== ''));
+            // without a template there is nothing to render the combined values with, so they are joined into one string,
+            // the values of a to-many path by commas — ['number' => '2024001', 'items.catnum' => ['A1', 'B2']] → '2024001 A1, B2'
+            $propertyValues = array_map(static fn (mixed $propertyValue): mixed => is_array($propertyValue) ? implode(', ', $propertyValue) : $propertyValue, $value);
+
+            return implode(' ', array_filter($propertyValues, static fn (mixed $propertyValue) => $propertyValue !== null && $propertyValue !== ''));
         }
 
         return $value;
