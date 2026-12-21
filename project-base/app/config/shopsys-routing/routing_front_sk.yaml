@@ -29,6 +29,9 @@ front_registration_set_new_password:
 front_customer_activation:
     path: /potvrdenie-registracie
 
+front_faq:
+    path: /otazky-a-odpovede
+
 front_brand_list:
     path: /prehlad-znaciek
 

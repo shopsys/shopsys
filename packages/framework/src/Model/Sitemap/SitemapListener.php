@@ -129,6 +129,7 @@ class SitemapListener implements EventSubscriberInterface
         $this->addStaticPageByRoute($generator, $domainConfig, 'stores', 'front_stores');
         $this->addStaticPageByRoute($generator, $domainConfig, 'brands', 'front_brand_list');
         $this->addStaticPageByRoute($generator, $domainConfig, 'contact', 'front_contact_form');
+        $this->addStaticPageByRoute($generator, $domainConfig, 'faq', 'front_faq');
     }
 
     /**
