@@ -13,6 +13,8 @@ import { useSessionStore } from 'store/useSessionStore';
 import { twJoin } from 'tailwind-merge';
 import { SkeletonEnum } from 'types/skeletons';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { SEARCH_QUERY_PARAMETER_NAME, SEARCH_SOURCE_QUERY_PARAMETER_NAME } from 'utils/queryParamNames';
+import { RECENT_SEARCH_SOURCE } from 'utils/search/recentSearches';
 import { searchSessionId } from 'utils/search/searchSessionId';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { twMergeCustom } from 'utils/twMerge';
@@ -98,17 +100,24 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
 
     const showFavorites = !isWithValidSearchQuery && isWithFavorites;
 
-    const navigateToSearchResults = (query: string) => {
+    const navigateToSearchResults = (query: string, source?: typeof RECENT_SEARCH_SOURCE) => {
         addRecentSearch(query);
         setIsSearchResultsPopupOpen(false);
         searchInputRef.current?.blur();
         updatePageLoadingState({ redirectPageType: SkeletonEnum.Category });
         router.push({
             pathname: searchUrl,
-            query: { q: query },
+            query: {
+                [SEARCH_QUERY_PARAMETER_NAME]: query,
+                ...(source ? { [SEARCH_SOURCE_QUERY_PARAMETER_NAME]: source } : {}),
+            },
         });
         setSearchQueryValue('');
         onSearchSubmit?.();
+    };
+
+    const searchRecentQueryAgain = (query: string) => {
+        navigateToSearchResults(query, RECENT_SEARCH_SOURCE);
     };
 
     const handleSearch = () => {
@@ -185,6 +194,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                             recentSearches={visibleRecentSearches}
                             showFavorites={showFavorites}
                             onClosePopupCallback={handleClosePopup}
+                            onRecentSearch={searchRecentQueryAgain}
                             onRecentSearchesRemoved={focusSearchInput}
                             onSearch={navigateToSearchResults}
                         />

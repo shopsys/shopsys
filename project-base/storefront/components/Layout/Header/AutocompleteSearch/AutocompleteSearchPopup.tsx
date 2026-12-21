@@ -29,6 +29,7 @@ type AutocompleteProps = {
     recentSearches: string[];
     showFavorites: boolean;
     onSearch: (query: string) => void;
+    onRecentSearch: (query: string) => void;
     onRecentSearchesRemoved: () => void;
 };
 
@@ -42,6 +43,7 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
     recentSearches,
     showFavorites,
     onSearch,
+    onRecentSearch,
     onRecentSearchesRemoved,
 }) => {
     const { t } = useTranslation();
@@ -77,7 +79,7 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
                     <AutocompleteRecentSearchesResult
                         recentSearches={recentSearches}
                         onRecentSearchesRemoved={onRecentSearchesRemoved}
-                        onSearch={onSearch}
+                        onSearch={onRecentSearch}
                     />
                 )}
 

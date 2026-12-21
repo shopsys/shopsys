@@ -318,6 +318,23 @@ export type GtmAutocompleteResultClickEventType = GtmEventInterface<
 >;
 ```
 
+## GtmDeleteKeywordEventType
+
+This type is used for tracking when the user deletes a keyword from their recent searches.
+Clearing all recent searches sends one event for each deleted keyword.
+
+```ts
+export type GtmDeleteKeywordEventType = GtmEventInterface<
+  GtmEventType.delete_keyword, // the type of the event
+  {
+    eventParameters: {
+      type: GtmDeleteKeywordType; // where the keyword was deleted, `autocomplete` for recent searches in the autocomplete
+      keyword: string; // the deleted keyword
+    };
+  }
+>;
+```
+
 ## GtmTransportChangeEventType
 
 This type is used for tracking changes to the transport option during checkout.

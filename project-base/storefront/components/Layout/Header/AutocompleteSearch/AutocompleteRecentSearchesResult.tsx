@@ -1,8 +1,10 @@
 import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
 import { TIDs } from 'cypress/tids';
+import { GtmDeleteKeywordType } from 'gtm/enums/GtmDeleteKeywordType';
 import { GtmSectionType } from 'gtm/enums/GtmSectionType';
 import { onGtmAutocompleteResultClickEventHandler } from 'gtm/handlers/onGtmAutocompleteResultClickEventHandler';
+import { onGtmDeleteKeywordEventHandler } from 'gtm/handlers/onGtmDeleteKeywordEventHandler';
 import { usePersistStore } from 'store/usePersistStore';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { SearchResultSectionGroup, SearchResultSectionTitle } from './AutocompleteSearchPopup';
@@ -30,11 +32,15 @@ export const AutocompleteRecentSearchesResult: FC<AutocompleteRecentSearchesResu
     // The removed button disappears with its focus, so the focus returns to the search input.
     const removeFromRecentSearches = (query: string) => {
         removeRecentSearch(query);
+        onGtmDeleteKeywordEventHandler(GtmDeleteKeywordType.autocomplete, query);
         onRecentSearchesRemoved();
     };
 
     const clearAllRecentSearches = () => {
         clearRecentSearches();
+        recentSearches.forEach((recentSearch) =>
+            onGtmDeleteKeywordEventHandler(GtmDeleteKeywordType.autocomplete, recentSearch),
+        );
         onRecentSearchesRemoved();
     };
 
@@ -44,7 +50,7 @@ export const AutocompleteRecentSearchesResult: FC<AutocompleteRecentSearchesResu
                 <SearchResultSectionTitle>{t('Recent searches')}</SearchResultSectionTitle>
 
                 <button
-                    className="cursor-pointer rounded-sm font-secondary font-semibold text-link-default text-sm underline hover:text-link-hovered"
+                    className="font-secondary text-link-default hover:text-link-hovered cursor-pointer rounded-sm text-sm font-semibold underline"
                     type="button"
                     onClick={clearAllRecentSearches}
                 >
@@ -64,7 +70,7 @@ export const AutocompleteRecentSearchesResult: FC<AutocompleteRecentSearchesResu
                                 ns: 'accessibility',
                                 query: recentSearch,
                             })}
-                            className="rounded-l-none pl-1.5 text-text-less hover:text-text-error"
+                            className="text-text-less hover:text-text-error rounded-l-none pl-1.5"
                             onClick={() => removeFromRecentSearches(recentSearch)}
                         >
                             <CloseIcon className="size-3.5" />

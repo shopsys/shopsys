@@ -142,6 +142,17 @@ export const getGtmAutocompleteResultClickEvent = (
 };
 ```
 
+## getGtmDeleteKeywordEvent
+
+```ts
+export const getGtmDeleteKeywordEvent = (
+  type: GtmDeleteKeywordType, // where the keyword was deleted
+  keyword: string // the deleted keyword
+): GtmDeleteKeywordEventType => {
+  // function body not included in this code block
+};
+```
+
 ## useGtmStaticPageReadyEvent
 
 ```ts

@@ -26,12 +26,24 @@ vi.mock('graphql/requests/search/queries/AutocompleteSearchQuery.generated', () 
     useAutocompleteSearchQuery: () => [{ fetching: false }],
 }));
 
+type AutocompleteSearchPopupMockProps = {
+    showFavorites: boolean;
+    recentSearches: string[];
+    onRecentSearch: (query: string) => void;
+};
+
+// The popup stub is created inside the hoisted mock factory, because the component module calls dynamic() on import.
 vi.mock('next/dynamic', () => ({
     default:
         () =>
-        ({ showFavorites, recentSearches }: { showFavorites: boolean; recentSearches: string[] }) => (
+        ({ showFavorites, recentSearches, onRecentSearch }: AutocompleteSearchPopupMockProps) => (
             <div data-testid="autocomplete-popup">
                 {recentSearches.length > 0 && `Recent searches: ${recentSearches.join(', ')}`}
+                {recentSearches.map((recentSearch) => (
+                    <button key={recentSearch} type="button" onClick={() => onRecentSearch(recentSearch)}>
+                        {recentSearch}
+                    </button>
+                ))}
                 {showFavorites && 'Favorites'}
                 {!showFavorites && recentSearches.length === 0 && 'Search results'}
             </div>
@@ -157,5 +169,20 @@ describe('AutocompleteSearch popup visibility', () => {
         expect(mockRouterPush).toHaveBeenCalledExactlyOnceWith({ pathname: '/search', query: { q: 'apple' } });
         expect(recentSearchesStore.getState().recentSearches).toEqual(['apple', 'phone']);
         expect(screen.getByRole('searchbox')).toHaveValue('');
+    });
+
+    test('opens search results of a recent query marked as a recent search', async () => {
+        const user = userEvent.setup();
+        recentSearchesStore.setState({ recentSearches: ['phone', 'laptop'] });
+        render(<AutocompleteSearch shouldRenderResultsOverlay={false} />, { wrapper: CookiesStoreProvider });
+
+        await user.click(screen.getByRole('searchbox'));
+        await user.click(await screen.findByRole('button', { name: 'laptop' }));
+
+        expect(mockRouterPush).toHaveBeenCalledExactlyOnceWith({
+            pathname: '/search',
+            query: { q: 'laptop', source: 'recentSearch' },
+        });
+        expect(recentSearchesStore.getState().recentSearches).toEqual(['laptop', 'phone']);
     });
 });

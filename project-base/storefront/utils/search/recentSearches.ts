@@ -1,5 +1,7 @@
 const RECENT_SEARCHES_LIMIT = 5;
 
+export const RECENT_SEARCH_SOURCE = 'recentSearch' as const;
+
 const isSameSearch = (firstQuery: string, secondQuery: string): boolean =>
     firstQuery.toLocaleLowerCase() === secondQuery.toLocaleLowerCase();
 

@@ -1,3 +1,4 @@
+import { GtmDeleteKeywordType } from 'gtm/enums/GtmDeleteKeywordType';
 import { GtmDeviceTypes } from 'gtm/enums/GtmDeviceTypes';
 import { GtmEventType } from 'gtm/enums/GtmEventType';
 import { GtmFormType } from 'gtm/enums/GtmFormType';
@@ -240,6 +241,16 @@ export type GtmAutocompleteResultClickEventType = GtmEventInterface<
         autocompleteResultClick: {
             section: GtmSectionType;
             itemName: string;
+            keyword: string;
+        };
+    }
+>;
+
+export type GtmDeleteKeywordEventType = GtmEventInterface<
+    GtmEventType.delete_keyword,
+    {
+        eventParameters: {
+            type: GtmDeleteKeywordType;
             keyword: string;
         };
     }

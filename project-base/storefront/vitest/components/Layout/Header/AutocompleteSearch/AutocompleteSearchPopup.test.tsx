@@ -2,8 +2,10 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AutocompleteSearchPopup } from 'components/Layout/Header/AutocompleteSearch/AutocompleteSearchPopup';
 import { type TypeAutocompleteSearchQuery } from 'graphql/requests/search/queries/AutocompleteSearchQuery.generated';
+import { GtmDeleteKeywordType } from 'gtm/enums/GtmDeleteKeywordType';
 import { GtmSectionType } from 'gtm/enums/GtmSectionType';
 import { onGtmAutocompleteResultClickEventHandler } from 'gtm/handlers/onGtmAutocompleteResultClickEventHandler';
+import { onGtmDeleteKeywordEventHandler } from 'gtm/handlers/onGtmDeleteKeywordEventHandler';
 import type { ReactNode } from 'react';
 import { createRecentSearchesSlice, type RecentSearchesSlice } from 'store/slices/createRecentSearchesSlice';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
@@ -17,6 +19,10 @@ vi.mock('store/usePersistStore', () => ({
 
 vi.mock('gtm/handlers/onGtmAutocompleteResultClickEventHandler', () => ({
     onGtmAutocompleteResultClickEventHandler: vi.fn(),
+}));
+
+vi.mock('gtm/handlers/onGtmDeleteKeywordEventHandler', () => ({
+    onGtmDeleteKeywordEventHandler: vi.fn(),
 }));
 
 vi.mock('components/Basic/ExtendedNextLink/ExtendedNextLink', () => ({
@@ -97,6 +103,7 @@ describe('AutocompleteSearchPopup', () => {
                 recentSearches={[]}
                 showFavorites={false}
                 onClosePopupCallback={onClosePopupCallback}
+                onRecentSearch={vi.fn()}
                 onRecentSearchesRemoved={vi.fn()}
                 onSearch={vi.fn()}
             />,
@@ -141,6 +148,7 @@ describe('AutocompleteSearchPopup', () => {
                 recentSearches={[]}
                 showFavorites={false}
                 onClosePopupCallback={vi.fn()}
+                onRecentSearch={vi.fn()}
                 onRecentSearchesRemoved={vi.fn()}
                 onSearch={onSearch}
             />,
@@ -151,10 +159,7 @@ describe('AutocompleteSearchPopup', () => {
         expect(onSearch).toHaveBeenCalledExactlyOnceWith('apple');
     });
 
-    test('searches a recent query again, removes one query and clears all of them', async () => {
-        const user = userEvent.setup();
-        const onSearch = vi.fn();
-        const onRecentSearchesRemoved = vi.fn();
+    const renderRecentSearches = (onRecentSearch = vi.fn(), onRecentSearchesRemoved = vi.fn()) => {
         recentSearchesStore.setState({ recentSearches: ['phone', 'laptop'] });
 
         render(
@@ -166,29 +171,58 @@ describe('AutocompleteSearchPopup', () => {
                 recentSearches={['phone', 'laptop']}
                 showFavorites={false}
                 onClosePopupCallback={vi.fn()}
+                onRecentSearch={onRecentSearch}
                 onRecentSearchesRemoved={onRecentSearchesRemoved}
-                onSearch={onSearch}
+                onSearch={vi.fn()}
             />,
         );
+    };
+
+    test('searches a recent query again through the recent search action', async () => {
+        const user = userEvent.setup();
+        const onRecentSearch = vi.fn();
+        renderRecentSearches(onRecentSearch);
 
         expect(screen.getByText('Recent searches')).toBeInTheDocument();
         expect(screen.queryByText('Could not find any results for the given query.')).not.toBeInTheDocument();
 
         await user.click(screen.getByRole('button', { name: 'phone' }));
 
-        expect(onSearch).toHaveBeenCalledExactlyOnceWith('phone');
+        expect(onRecentSearch).toHaveBeenCalledExactlyOnceWith('phone');
         expect(onGtmAutocompleteResultClickEventHandler).toHaveBeenCalledExactlyOnceWith(
             'phone',
             GtmSectionType.recentSearch,
             'phone',
         );
+    });
+
+    test('removes one recent query and reports it as a deleted keyword', async () => {
+        const user = userEvent.setup();
+        const onRecentSearchesRemoved = vi.fn();
+        renderRecentSearches(vi.fn(), onRecentSearchesRemoved);
 
         const [removePhoneButton] = screen.getAllByRole('button', { name: 'Remove {{ query }} from recent searches' });
         await user.click(removePhoneButton);
+
         expect(recentSearchesStore.getState().recentSearches).toEqual(['laptop']);
+        expect(onGtmDeleteKeywordEventHandler).toHaveBeenCalledExactlyOnceWith(
+            GtmDeleteKeywordType.autocomplete,
+            'phone',
+        );
+        expect(onRecentSearchesRemoved).toHaveBeenCalledOnce();
+    });
+
+    test('clears all recent queries and reports each of them as a deleted keyword', async () => {
+        const user = userEvent.setup();
+        const onRecentSearchesRemoved = vi.fn();
+        renderRecentSearches(vi.fn(), onRecentSearchesRemoved);
 
         await user.click(screen.getByRole('button', { name: 'Clear all' }));
+
         expect(recentSearchesStore.getState().recentSearches).toEqual([]);
-        expect(onRecentSearchesRemoved).toHaveBeenCalledTimes(2);
+        expect(onGtmDeleteKeywordEventHandler).toHaveBeenCalledTimes(2);
+        expect(onGtmDeleteKeywordEventHandler).toHaveBeenNthCalledWith(1, GtmDeleteKeywordType.autocomplete, 'phone');
+        expect(onGtmDeleteKeywordEventHandler).toHaveBeenNthCalledWith(2, GtmDeleteKeywordType.autocomplete, 'laptop');
+        expect(onRecentSearchesRemoved).toHaveBeenCalledOnce();
     });
 });
