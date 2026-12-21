@@ -141,6 +141,7 @@ export const useTransportChangeInSelect = (
     changePaymentHandler: ChangePaymentInCart,
 ) => {
     const { defaultLocale, packeteryCountry } = useDomainConfig();
+    const displayTimezone = useDisplayTimezone();
     const { t } = useTranslation();
     const isPacketeryScriptLoadingRef = useRef(false);
     const [preSelectedPickupPlace, setPreSelectedPickupPlace] = useState(lastOrderPickupPlace);
@@ -211,7 +212,7 @@ export const useTransportChangeInSelect = (
                 packeteryApiKey,
                 (packeteryPoint) => {
                     if (packeteryPoint) {
-                        const mappedPacketeryPoint = mapPacketeryExtendedPoint(packeteryPoint);
+                        const mappedPacketeryPoint = mapPacketeryExtendedPoint(packeteryPoint, displayTimezone);
                         setPacketeryPickupPoint(mappedPacketeryPoint);
                         changeTransportHandler(newTransport, mappedPacketeryPoint);
                     }
