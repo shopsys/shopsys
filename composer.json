@@ -319,6 +319,10 @@
                         "constraint": "3.9.1",
                         "reason": "required by symfony/ux-live-component 3.9.1 fixing PKSA-pftt-tv87-jfwt, removable after 2026-12-22"
                     },
+                    "twig/twig": {
+                        "constraint": "3.32.1",
+                        "reason": "security release fixing PKSA-f86z-x44d-xqqr, PKSA-hw1r-dr9r-zdcm, PKSA-z3tt-2wwq-j9dq and PKSA-rgff-47cp-r7qy, removable after 2026-12-28"
+                    },
                     "webonyx/graphql-php": {
                         "constraint": "15.53.2",
                         "reason": "security release fixing PKSA-y19g-qzpp-y38g, removable after 2026-12-24"
