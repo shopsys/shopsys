@@ -164,7 +164,7 @@ class CartApiFacade
     }
 
     /**
-     * @param array<int, array{productUuid: string, quantity: int, isAbsoluteQuantity: bool}> $productsToAdd
+     * @param array<int, array{productUuid: string, quantity: int, isAbsoluteQuantity: bool|null}> $productsToAdd
      * @return string[] names of the visible products that could not be added
      */
     public function addProductsToCart(array $productsToAdd, Cart $cart): array
@@ -176,7 +176,7 @@ class CartApiFacade
                 $this->addProductByUuidToCart(
                     $productToAdd['productUuid'],
                     $productToAdd['quantity'],
-                    $productToAdd['isAbsoluteQuantity'],
+                    $productToAdd['isAbsoluteQuantity'] ?? false,
                     $cart,
                 );
             } catch (InvalidCartItemUserError) {

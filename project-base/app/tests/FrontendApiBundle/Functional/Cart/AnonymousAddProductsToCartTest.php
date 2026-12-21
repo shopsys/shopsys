@@ -62,6 +62,23 @@ class AnonymousAddProductsToCartTest extends GraphQlTestCase
         ], $data['items']);
     }
 
+    public function testExplicitNullAbsoluteQuantityAddsQuantity(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+
+        $cartUuid = $this->addProductsToCart([
+            ['productUuid' => $product->getUuid(), 'quantity' => 2],
+        ])['uuid'];
+
+        $data = $this->addProductsToCart([
+            ['productUuid' => $product->getUuid(), 'quantity' => 3, 'isAbsoluteQuantity' => null],
+        ], $cartUuid);
+
+        $this->assertSame([
+            ['quantity' => 5, 'product' => ['uuid' => $product->getUuid()]],
+        ], $data['items']);
+    }
+
     public function testSellingDeniedProductIsSkippedAndReportedByName(): void
     {
         $availableProduct = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
@@ -131,8 +148,21 @@ class AnonymousAddProductsToCartTest extends GraphQlTestCase
         $this->assertSame('At most 100 products can be added to the cart at once.', $response['errors'][0]['message']);
     }
 
+    public function testItemsCountTowardsQueryComplexity(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/AddProductsToCartTwice.graphql', [
+            'items' => array_fill(0, 100, ['productUuid' => $product->getUuid(), 'quantity' => 1]),
+        ]);
+
+        $this->assertArrayHasKey('errors', $response);
+        $this->assertStringStartsWith('Max query complexity should be', $response['errors'][0]['message']);
+        $this->assertArrayNotHasKey('data', $response);
+    }
+
     /**
-     * @param array<int, array{productUuid: string, quantity: int, isAbsoluteQuantity?: bool}> $items
+     * @param array<int, array{productUuid: string, quantity: int, isAbsoluteQuantity?: bool|null}> $items
      * @return array<string, mixed>
      */
     private function addProductsToCart(array $items, ?string $cartUuid = null): array
