@@ -4,9 +4,13 @@ import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { IconButton } from 'components/Forms/Button/IconButton';
 import { TIDs } from 'cypress/tids';
 import { InputHTMLAttributes, KeyboardEventHandler, RefObject } from 'react';
+import { twJoin } from 'tailwind-merge';
 import { ExtractNativePropsFromDefault } from 'types/ExtractNativePropsFromDefault';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
+
+// The corner of a button follows the corner of the field: the radius of the field minus the 4px gap, at least its half.
+const BUTTON_RADIUS_TW_CLASS = 'rounded-[max(calc(var(--radius-input)-0.25rem),calc(var(--radius-input)/2))]';
 
 type NativeProps = ExtractNativePropsFromDefault<InputHTMLAttributes<HTMLInputElement>, 'onChange', never>;
 
@@ -22,6 +26,10 @@ type SearchInputProps = NativeProps & {
     onSearch?: () => void;
     onOpenPopup?: () => void;
     ariaLabelForSearchButton: string;
+    /**
+     * What Enter does now, shown in the field next to the clear button from the desktop up
+     */
+    enterHintLabel?: string;
 };
 
 export const SearchInput: FC<SearchInputProps> = ({
@@ -37,6 +45,7 @@ export const SearchInput: FC<SearchInputProps> = ({
     onSearch,
     onOpenPopup,
     ariaLabelForSearchButton,
+    enterHintLabel,
 }) => {
     const { t } = useTranslation();
     const shouldShowClearButton = (!!value || !!onClearEmpty) && !shouldShowSpinnerInInput;
@@ -79,7 +88,8 @@ export const SearchInput: FC<SearchInputProps> = ({
                     '[&:-webkit-autofill]:focus:bg-input-fill! [&:-webkit-autofill]:focus:shadow-inner!',
                     '[&::-webkit-cancel-button]:appearance-none [&::-webkit-results-button]:appearance-none [&::-webkit-results-decoration]:appearance-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none',
                     'focus:outline-hidden',
-                    shouldShowClearButton ? 'pr-10' : 'pr-4',
+                    shouldShowClearButton ? 'pr-12' : 'pr-4',
+                    enterHintLabel && 'vl:pr-36',
                     className,
                 )}
                 onChange={onChange}
@@ -90,7 +100,10 @@ export const SearchInput: FC<SearchInputProps> = ({
             <IconButton
                 Icon={SearchIcon}
                 ariaLabel={ariaLabelForSearchButton}
-                className="gjs-template-header-search-button absolute top-1/2 left-1 -translate-y-1/2"
+                className={twJoin(
+                    'gjs-template-header-search-button absolute top-1/2 left-1 aspect-square h-[calc(100%-0.5rem)] w-auto -translate-y-1/2',
+                    BUTTON_RADIUS_TW_CLASS,
+                )}
                 shape="rounded"
                 title={t('Search')}
                 type="submit"
@@ -98,23 +111,35 @@ export const SearchInput: FC<SearchInputProps> = ({
                 onClick={onSearch}
             />
 
-            {shouldShowClearButton && (
-                <IconButton
-                    Icon={CloseIcon}
-                    aria-label={value ? t('Clear search input', { ns: 'accessibility' }) : t('Close')}
-                    className="absolute top-1/2 right-2 -translate-y-1/2"
-                    shape="rounded"
-                    title={value ? t('Clear search') : t('Close')}
-                    variant="ghost"
-                    onClick={handleClear}
-                />
-            )}
-            {shouldShowSpinnerInInput && (
-                <SpinnerIcon
-                    aria-label={t('Loading search results', { ns: 'accessibility' })}
-                    className="text-icon-less absolute top-1/2 right-3 size-5 -translate-y-1/2"
-                />
-            )}
+            {/* the same 4px gap around and between the hint and the button, whatever the height of the field is */}
+            <div className="pointer-events-none absolute inset-y-1 right-1 flex items-center gap-1">
+                {enterHintLabel && (
+                    <kbd className="font-secondary bg-background-more border-border-less text-text-less vl:flex hidden items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-semibold">
+                        ↵ {enterHintLabel}
+                    </kbd>
+                )}
+
+                {shouldShowClearButton && (
+                    <IconButton
+                        Icon={CloseIcon}
+                        aria-label={value ? t('Clear search input', { ns: 'accessibility' }) : t('Close')}
+                        className={twJoin('pointer-events-auto aspect-square h-full w-auto', BUTTON_RADIUS_TW_CLASS)}
+                        shape="rounded"
+                        title={value ? t('Clear search') : t('Close')}
+                        variant="ghost"
+                        onClick={handleClear}
+                    />
+                )}
+
+                {shouldShowSpinnerInInput && (
+                    <span className="flex aspect-square h-full items-center justify-center">
+                        <SpinnerIcon
+                            aria-label={t('Loading search results', { ns: 'accessibility' })}
+                            className="text-icon-less size-5"
+                        />
+                    </span>
+                )}
+            </div>
         </div>
     );
 };

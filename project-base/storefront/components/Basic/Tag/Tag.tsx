@@ -12,6 +12,7 @@ type TagProps = {
     buttonRef?: Ref<HTMLButtonElement>;
     htmlRole?: AriaRole;
     onClick?: () => void;
+    [dataAttribute: `data-${string}`]: string | boolean | undefined;
 } & (
     | {
           href: string;
@@ -45,6 +46,7 @@ export const Tag: FC<TagProps> = ({
     ariaSelected,
     buttonRef,
     htmlRole,
+    ...dataAttributes
 }) => {
     const TagTwClassName = twMergeCustom(
         'font-secondary flex cursor-pointer items-center justify-center gap-1 rounded-2xl px-3.5 py-1.5 text-sm font-semibold no-underline transition-all select-none',
@@ -58,7 +60,7 @@ export const Tag: FC<TagProps> = ({
 
     if (href) {
         return (
-            <ExtendedNextLink className={TagTwClassName} href={href} type={type} onClick={onClick}>
+            <ExtendedNextLink {...dataAttributes} className={TagTwClassName} href={href} type={type} onClick={onClick}>
                 {children}
             </ExtendedNextLink>
         );
@@ -66,6 +68,7 @@ export const Tag: FC<TagProps> = ({
 
     const content = (
         <button
+            {...dataAttributes}
             ref={buttonRef}
             aria-label={ariaLabel}
             aria-pressed={ariaPressed}

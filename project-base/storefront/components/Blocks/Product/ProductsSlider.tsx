@@ -20,7 +20,7 @@ import { CompactProductsListContent, ProductsListContent } from './ProductsList/
 import { VISIBLE_SLIDER_ITEMS } from './productsSliderConstants';
 import { getProductsSliderTwClass } from './productsSliderUtils';
 
-export type ProductsSliderVariant = 'default' | 'article' | 'lastVisited' | 'autocomplete' | 'basketPopup';
+export type ProductsSliderVariant = 'default' | 'article' | 'lastVisited' | 'basketPopup';
 
 type CurrentVisibleSliderItemsParams = {
     visibleSliderItems: number;

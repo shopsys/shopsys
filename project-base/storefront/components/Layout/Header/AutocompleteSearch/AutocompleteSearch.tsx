@@ -6,7 +6,7 @@ import { useAutocompleteSearchQuery } from 'graphql/requests/search/queries/Auto
 import { useGtmAutocompleteResultsViewEvent } from 'gtm/utils/pageReadyEvents/useGtmAutocompleteResultsViewEvent';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import { RefObject, useEffect, useRef, useState } from 'react';
+import { FocusEvent, KeyboardEvent, RefObject, useEffect, useRef, useState } from 'react';
 import { useCookiesStore } from 'store/useCookiesStore';
 import { usePersistStore } from 'store/usePersistStore';
 import { useSessionStore } from 'store/useSessionStore';
@@ -18,9 +18,15 @@ import { RECENT_SEARCH_SOURCE } from 'utils/search/recentSearches';
 import { searchSessionId } from 'utils/search/searchSessionId';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { twMergeCustom } from 'utils/twMerge';
+import { useMediaMin } from 'utils/ui/useMediaMin';
 import { useDebounce } from 'utils/useDebounce';
 import { useFocusTrap } from 'utils/useFocusTrap';
-import { AUTOCOMPLETE_CATEGORY_LIMIT, AUTOCOMPLETE_PRODUCT_LIMIT, MINIMAL_SEARCH_QUERY_LENGTH } from './constants';
+import {
+    AUTOCOMPLETE_CATEGORY_LIMIT,
+    AUTOCOMPLETE_ITEM_SELECTOR,
+    AUTOCOMPLETE_PRODUCT_LIMIT,
+    MINIMAL_SEARCH_QUERY_LENGTH,
+} from './constants';
 
 const AutocompleteSearchPopup = dynamic(() =>
     import('./AutocompleteSearchPopup').then((component) => component.AutocompleteSearchPopup),
@@ -61,6 +67,9 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
 
     const [isSearchResultsPopupOpen, setIsSearchResultsPopupOpen] = useState(!!shouldOpenPopupOnMount);
     const [searchQueryValue, setSearchQueryValue] = useState('');
+    const [isResultFocused, setIsResultFocused] = useState(false);
+    // read here, where it is known before the popup opens, so the popup does not change right after it shows
+    const isDesktop = useMediaMin('vl') === true;
 
     const userIdentifier = useCookiesStore((store) => store.userIdentifier);
     const updatePageLoadingState = useSessionStore((s) => s.updatePageLoadingState);
@@ -83,6 +92,9 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
         requestPolicy: 'network-only',
     });
 
+    // the results belong to the debounced query, so they are not shown under a query that was not searched yet
+    const isWaitingForSearchResults = areAutocompleteSearchDataFetching || searchQueryValue !== debouncedSearchQuery;
+
     const [{ data: favoritesData }] = useAutocompleteFavoritesQuery();
 
     const searchData = isWithValidSearchQuery ? autocompleteSearchData : undefined;
@@ -99,6 +111,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
     const isSearchResultsPopupVisible = isSearchResultsPopupOpen && shouldShowPopup;
 
     const showFavorites = !isWithValidSearchQuery && isWithFavorites;
+    const enterHintLabel = isResultFocused ? t('Enter key: open') : t('Enter key: search');
 
     const navigateToSearchResults = (query: string, source?: typeof RECENT_SEARCH_SOURCE) => {
         addRecentSearch(query);
@@ -141,6 +154,43 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
         }
     };
 
+    const trackFocusedResult = (event: FocusEvent<HTMLElement>) => {
+        setIsResultFocused(event.target.matches(AUTOCOMPLETE_ITEM_SELECTOR));
+    };
+
+    /**
+     * The arrow keys move through the results in the order of the document, the recent searches first, then the left
+     * column and the products; up from the first result returns to the field.
+     */
+    const moveFocusBetweenResults = (event: KeyboardEvent<HTMLElement>) => {
+        const isArrowKey = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+        const visibleResults = Array.from(
+            searchSectionRef.current?.querySelectorAll<HTMLElement>(AUTOCOMPLETE_ITEM_SELECTOR) ?? [],
+        ).filter((result) => result.offsetParent !== null);
+
+        if (!isArrowKey || !isSearchResultsPopupVisible || !visibleResults.length) {
+            return;
+        }
+
+        event.preventDefault();
+        const focusedResultIndex = visibleResults.indexOf(document.activeElement as HTMLElement);
+        const nextResultIndex =
+            event.key === 'ArrowDown'
+                ? Math.min(focusedResultIndex + 1, visibleResults.length - 1)
+                : focusedResultIndex - 1;
+
+        if (nextResultIndex < 0) {
+            searchInputRef.current?.focus();
+
+            return;
+        }
+
+        const nextResult = visibleResults[nextResultIndex];
+        nextResult.focus({ preventScroll: true });
+        // unlike the focus, this keeps the result above the link that stays at the bottom of the popup
+        nextResult.scrollIntoView({ block: 'nearest' });
+    };
+
     useGtmAutocompleteResultsViewEvent(searchData, debouncedSearchQuery);
 
     useFocusTrap(isSearchResultsPopupVisible ? searchSectionRef : undefined);
@@ -159,6 +209,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
 
     return (
         <>
+            {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: The search landmark delegates the arrow keys from the field to the results inside it, like a combobox. */}
             <search
                 aria-label={t('Site search section', { ns: 'accessibility' })}
                 ref={searchSectionRef}
@@ -166,11 +217,14 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                     'relative flex w-full transition-all',
                     isSearchResultsPopupVisible && 'z-aboveOverlay',
                 )}
+                onFocus={trackFocusedResult}
+                onKeyDown={moveFocusBetweenResults}
             >
                 <SearchInput
                     aria-haspopup="listbox"
                     ariaLabelForSearchButton={t('Go to search page', { ns: 'accessibility' })}
                     className={twMergeCustom('border-header-search w-full', inputClassName)}
+                    enterHintLabel={isWithValidSearchQuery ? enterHintLabel : undefined}
                     inputId={inputId}
                     inputRef={searchInputRef}
                     label={t('Write what you are looking for...')}
@@ -186,10 +240,11 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                 <AnimatePresence>
                     {isSearchResultsPopupVisible && (
                         <AutocompleteSearchPopup
-                            areAutocompleteSearchDataFetching={areAutocompleteSearchDataFetching}
+                            areAutocompleteSearchDataFetching={isWaitingForSearchResults}
                             autocompleteSearchQueryValue={searchQueryValue}
                             autocompleteSearchResults={searchData}
                             favoritesData={favoritesData}
+                            isDesktop={isDesktop}
                             popupClassName={popupClassName}
                             recentSearches={visibleRecentSearches}
                             showFavorites={showFavorites}

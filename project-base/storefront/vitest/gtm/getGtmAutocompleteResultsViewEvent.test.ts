@@ -12,7 +12,15 @@ const autocompleteSearchResult = {
             slug: '/smart-article',
         },
     ],
-    brandSearch: [{ __typename: 'Brand', name: 'Smart brand', slug: '/smart-brand' }],
+    brandSearch: [
+        {
+            __typename: 'Brand',
+            uuid: '5b2f4a52-0e1e-4c55-9a0f-6c2a6f0a7d21',
+            name: 'Smart brand',
+            slug: '/smart-brand',
+            mainImage: null,
+        },
+    ],
     categoriesSearch: {
         __typename: 'CategoryConnection',
         totalCount: 7,
@@ -24,6 +32,7 @@ const autocompleteSearchResult = {
                     uuid: 'd6034ed4-0c54-4f7f-ab98-0f0bff5e4af1',
                     name: 'Smart category',
                     slug: '/smart-category',
+                    mainImage: null,
                 },
             },
         ],

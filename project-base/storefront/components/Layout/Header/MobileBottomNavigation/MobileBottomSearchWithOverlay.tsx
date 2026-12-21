@@ -45,10 +45,11 @@ export const MobileBottomSearchWithOverlay: FC<MobileBottomSearchWithOverlayProp
                 data-header-theme={HEADER_THEME}
                 style={{ transform: `translateY(${visualViewportOffsetTop}px)` }}
             >
-                <div className="pointer-events-auto w-full max-w-xl">
+                {/* the floating field is rounder than a field in a form, its buttons follow its radius */}
+                <div className="pointer-events-auto w-full max-w-xl [--radius-input:var(--radius-xl)]">
                     <AutocompleteSearch
                         inputRef={searchInputRef}
-                        inputClassName="h-14 rounded-xl border-2 pl-12 text-base shadow-[0_12px_32px_rgba(0,0,0,0.24)]"
+                        inputClassName="h-14 border-2 pl-13 text-base shadow-[0_12px_32px_rgba(0,0,0,0.24)]"
                         popupClassName="left-1/2 w-[calc(100vw-40px)] max-w-214 -translate-x-1/2"
                         shouldOpenPopupOnMount
                         shouldRenderResultsOverlay={false}

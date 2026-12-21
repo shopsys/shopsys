@@ -13,9 +13,7 @@ describe('Autocomplete Without Results Tests', () => {
 
         getHeaderElementByTID(TIDs.layout_header_search_autocomplete_input).type(SEARCH_STRING_WITHOUT_RESULTS);
 
-        cy.getByTID([
-            TIDs.layout_header_search_autocomplete_popup_no_results,
-            TIDs.layout_header_search_autocomplete_popup_favorites,
-        ]).should('be.visible');
+        cy.getByTID([TIDs.layout_header_search_autocomplete_popup_no_results]).should('be.visible');
+        cy.getByTID([TIDs.layout_header_search_autocomplete_popup_favorites]).should('be.visible');
     });
 });
