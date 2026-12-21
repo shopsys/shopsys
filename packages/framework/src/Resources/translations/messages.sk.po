@@ -286,6 +286,9 @@ msgstr "E-mail so 6-cif. kódom bol odoslaný na vašu e-mailovú adresu."
 msgid "Ancestor category"
 msgstr "Rodičovská kategória"
 
+msgid "Answer"
+msgstr "Odpoveď"
+
 msgid "Applies to Heureka, Google, Zboží.cz and Mergado feeds together."
 msgstr "Platí spoločne pre feedy Heureka, Google, Zboží.cz a Mergado."
 
@@ -2979,6 +2982,9 @@ msgstr "Zakúpený v objednávke"
 
 msgid "QR code"
 msgstr "QR kód"
+
+msgid "Question"
+msgstr "Otázka"
 
 msgid "RGB Hex"
 msgstr "RGB Hex"

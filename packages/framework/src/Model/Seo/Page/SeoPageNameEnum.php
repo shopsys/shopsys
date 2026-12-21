@@ -17,6 +17,7 @@ class SeoPageNameEnum extends AbstractEnum
     public const string RESET_PASSWORD = 'Zapomenuté heslo';
     public const string REGISTRATION = 'Registrace';
     public const string STORES = 'Prodejny';
+    public const string FAQ = 'Otázky a odpovědi';
     public const string BRANDS = 'Značky';
     public const string LOGIN = 'Přihlášení';
     public const string USER_CONSENT = 'Souhlas se soubory cookies';
