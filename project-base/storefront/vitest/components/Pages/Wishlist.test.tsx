@@ -16,6 +16,8 @@ const mocks = vi.hoisted(() => ({
     isLoadingMoreProducts: false,
     hasProductListError: false,
     partialProductCount: undefined as number | undefined,
+    canCreateOrder: true,
+    addProductsToCart: vi.fn(),
 }));
 
 vi.mock('next/router', () => ({
@@ -38,6 +40,28 @@ vi.mock('components/Basic/Icon/HeartIcon', () => ({
 
 vi.mock('components/Basic/Icon/TrashCanIcon', () => ({
     TrashCanIcon: () => null,
+}));
+
+vi.mock('components/Basic/Icon/CartIcon', () => ({
+    CartIcon: () => null,
+}));
+
+vi.mock('components/providers/AuthorizationProvider', () => ({
+    useAuthorization: () => ({ canCreateOrder: mocks.canCreateOrder }),
+}));
+
+vi.mock('components/providers/ProductListsProvider', () => ({
+    useProductLists: () => ({
+        lists: {
+            WISHLIST: {
+                summary: { productUuids: Array.from({ length: mocks.productCount }, (_, i) => `product-${i}`) },
+            },
+        },
+    }),
+}));
+
+vi.mock('utils/cart/useAddProductsToCart', () => ({
+    useAddProductsToCart: () => ({ addProductsToCart: mocks.addProductsToCart, isAddingProductsToCart: false }),
 }));
 
 vi.mock('components/Blocks/Product/ProductsList/ProductListViewModeToggle', () => ({
@@ -156,6 +180,8 @@ describe('Wishlist', () => {
         mocks.isLoadingMoreProducts = false;
         mocks.hasProductListError = false;
         mocks.partialProductCount = undefined;
+        mocks.canCreateOrder = true;
+        mocks.addProductsToCart.mockReset();
     });
 
     test('renders the product list view mode toggle for a non-empty wishlist', () => {
@@ -171,8 +197,27 @@ describe('Wishlist', () => {
         const title = screen.getByRole('heading', { name: 'Wishlist' });
         const removeButton = screen.getByRole('button', { name: 'Remove all product from wishlist' });
 
-        expect(removeButton.parentElement).toBe(title.parentElement);
+        expect(title.parentElement).toContainElement(removeButton);
         expect(removeButton).toHaveTextContent('Remove all');
+    });
+
+    test('adds every product of the wishlist to the cart, not only the shown page', () => {
+        mocks.productCount = 65;
+
+        render(<Wishlist />);
+        fireEvent.click(screen.getByRole('button', { name: 'Add all to cart' }));
+
+        expect(mocks.addProductsToCart).toHaveBeenCalledExactlyOnceWith(
+            Array.from({ length: 65 }, (_, i) => `product-${i}`),
+        );
+    });
+
+    test('offers adding all products to the cart only to a customer who can create an order', () => {
+        mocks.canCreateOrder = false;
+
+        render(<Wishlist isInCustomerAccount />);
+
+        expect(screen.queryByRole('button', { name: 'Add all to cart' })).not.toBeInTheDocument();
     });
 
     test('renders the product count and view toggle in the controls row', () => {
@@ -191,13 +236,14 @@ describe('Wishlist', () => {
         expect(screen.getByText('Products you have saved for later.')).toBeInTheDocument();
     });
 
-    test('renders the product count, view toggle and remove button in one row in the customer account', () => {
+    test('renders the product count, view toggle and both list actions in one row in the customer account', () => {
         render(<Wishlist isInCustomerAccount />);
 
         const controlsRow = screen.getByTestId('product-list-view-mode-toggle').parentElement;
 
         expect(controlsRow).toContainElement(screen.getByText('12 products count'));
         expect(controlsRow).toContainElement(screen.getByRole('button', { name: 'Remove all product from wishlist' }));
+        expect(controlsRow).toContainElement(screen.getByRole('button', { name: 'Add all to cart' }));
     });
 
     test('lays the products out in the narrow grid in the customer account', () => {
