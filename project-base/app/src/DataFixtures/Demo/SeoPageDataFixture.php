@@ -141,6 +141,7 @@ class SeoPageDataFixture extends AbstractReferenceFixture
             SeoPageNameEnum::RESET_PASSWORD => t('Forgotten password', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             SeoPageNameEnum::REGISTRATION => t('Registration', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             SeoPageNameEnum::STORES => t('Stores', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
+            SeoPageNameEnum::FAQ => t('Frequently Asked Questions FAQ', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             SeoPageNameEnum::BRANDS => t('Brands', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             SeoPageNameEnum::LOGIN => t('Login', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
             SeoPageNameEnum::USER_CONSENT => t('Cookie consent', [], Translator::DATA_FIXTURES_TRANSLATION_DOMAIN, $locale),
