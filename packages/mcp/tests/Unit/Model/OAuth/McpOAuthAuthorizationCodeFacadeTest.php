@@ -28,4 +28,11 @@ class McpOAuthAuthorizationCodeFacadeTest extends TestCase
         $this->assertSame(McpOAuthAuthorizationCodeFacade::AUDIENCE_ADMINISTRATION, $authorizationCodeData['audience']);
         $this->assertNull($authorizationCodeFacade->consumeAuthorizationCode($authorizationCode));
     }
+
+    public function testMalformedAuthorizationCodeIsNotFound(): void
+    {
+        $authorizationCodeFacade = new McpOAuthAuthorizationCodeFacade(new ArrayAdapter());
+
+        $this->assertNull($authorizationCodeFacade->consumeAuthorizationCode('a:b'));
+    }
 }

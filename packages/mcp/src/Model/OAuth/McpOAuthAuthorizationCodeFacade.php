@@ -47,6 +47,10 @@ class McpOAuthAuthorizationCodeFacade
      */
     public function consumeAuthorizationCode(string $authorizationCode): ?array
     {
+        if (preg_match('/^[a-f0-9]{64}$/', $authorizationCode) !== 1) {
+            return null;
+        }
+
         $cacheItem = $this->cacheItemPool->getItem($this->getCacheKey($authorizationCode));
 
         if (!$cacheItem->isHit()) {

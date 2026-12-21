@@ -14,6 +14,8 @@ use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 class McpOAuthClientRegistrationFacadeTest extends TestCase
 {
+    protected const string STORED_CLIENT_ID = '0123456789abcdef0123456789abcdef';
+
     public function testRegisterClientPersistsClaudeRegistration(): void
     {
         $registrationFacade = $this->createRegistrationFacade();
@@ -29,6 +31,11 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
             $registration->toArray(),
             $registrationFacade->findClientRegistrationDataByClientId($registration->clientId)?->toArray(),
         );
+    }
+
+    public function testMalformedClientIdIsNotFound(): void
+    {
+        $this->assertNull($this->createRegistrationFacade()->findClientRegistrationByClientIdAndRedirectUri('a:b', 'http://localhost:8765/callback'));
     }
 
     /**
@@ -233,13 +240,13 @@ class McpOAuthClientRegistrationFacadeTest extends TestCase
         $redirectUri = 'https://evil.example\\@127.0.0.1/callback';
         $registrationStorage = new McpOAuthClientRegistrationStorage(new ArrayAdapter());
         $registrationStorage->save(McpOAuthClientRegistrationData::createFromArray([
-            'client_id' => 'stored-client',
+            'client_id' => self::STORED_CLIENT_ID,
             'client_name' => 'Claude Code',
             'redirect_uris' => [$redirectUri],
         ]));
         $registrationFacade = new McpOAuthClientRegistrationFacade($registrationStorage);
 
-        $registration = $registrationFacade->findClientRegistrationByClientIdAndRedirectUri('stored-client', $redirectUri);
+        $registration = $registrationFacade->findClientRegistrationByClientIdAndRedirectUri(self::STORED_CLIENT_ID, $redirectUri);
 
         $this->assertNull($registration);
     }
