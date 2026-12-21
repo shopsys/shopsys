@@ -118,6 +118,19 @@ class AnonymousAddProductsToCartTest extends GraphQlTestCase
         $this->assertSame(GreaterThan::TOO_LOW_ERROR, $violations['input.items[0].quantity'][0]['code']);
     }
 
+    public function testTooManyItemsAreRejected(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '1', Product::class);
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/AddProductsToCart.graphql', [
+            'items' => array_fill(0, 101, ['productUuid' => $product->getUuid(), 'quantity' => 1]),
+        ]);
+
+        $this->assertArrayHasKey('errors', $response);
+        $this->assertSame('invalid-argument', $response['errors'][0]['extensions']['userCode']);
+        $this->assertSame('At most 100 products can be added to the cart at once.', $response['errors'][0]['message']);
+    }
+
     /**
      * @param array<int, array{productUuid: string, quantity: int, isAbsoluteQuantity?: bool}> $items
      * @return array<string, mixed>

@@ -7,5 +7,5 @@ AddProductsToCartInputDecorator:
         fields:
             items:
                 type: "[AddProductsToCartItemInput!]!"
-                description: "Products to add to the cart"
+                description: "Products to add to the cart, at most 100"
                 validation: cascade

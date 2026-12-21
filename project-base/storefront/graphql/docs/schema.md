@@ -13352,7 +13352,7 @@ Cart identifier, new cart will be created if not provided and customer is not lo
 <td valign="top">[<a href="#addproductstocartiteminput">AddProductsToCartItemInput</a>!]!</td>
 <td>
 
-Products to add to the cart
+Products to add to the cart, at most 100
 
 </td>
 </tr>

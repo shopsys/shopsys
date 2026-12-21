@@ -54,7 +54,7 @@ type AddProductResult {
 input AddProductsToCartInput {
   "Cart identifier, new cart will be created if not provided and customer is not logged in"
   cartUuid: Uuid = null
-  "Products to add to the cart"
+  "Products to add to the cart, at most 100"
   items: [AddProductsToCartItemInput!]!
 }
 
