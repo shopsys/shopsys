@@ -23,11 +23,13 @@ type PageHeroProps = BasePageHeroProps &
               actionHref: string;
               actionTitle: string;
               actionSkeletonType: PageType;
+              actions?: never;
           }
         | {
               actionHref?: never;
               actionTitle?: never;
               actionSkeletonType?: never;
+              actions?: ReactNode;
           }
     );
 
@@ -41,6 +43,7 @@ export const PageHero: FC<PageHeroProps> = ({
     actionHref,
     actionTitle,
     actionSkeletonType,
+    actions,
     variant = 'default',
 }) => {
     const variantClasses: Record<PageHeroVariant, string> = {
@@ -79,6 +82,12 @@ export const PageHero: FC<PageHeroProps> = ({
                 <LinkButton className="self-center" href={actionHref} skeletonType={actionSkeletonType}>
                     {actionTitle}
                 </LinkButton>
+            )}
+
+            {actions && (
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+                    {actions}
+                </div>
             )}
         </VerticalStack>
     );

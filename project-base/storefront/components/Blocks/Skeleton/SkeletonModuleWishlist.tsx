@@ -14,11 +14,18 @@ export const SkeletonModuleWishlist: FC<SkeletonModuleWishlistProps> = ({ isInCu
             <>
                 <SkeletonModulePageHero />
 
-                <div className="mt-5 mb-4 flex items-center gap-2">
-                    <Skeleton className="mr-auto h-3 w-20 rounded-sm" />
-                    <Skeleton className="size-8" />
-                    <Skeleton className="size-8" />
-                    <Skeleton className="xs:w-30 h-9 w-10 shrink-0" />
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center">
+                    <Skeleton className="h-9 sm:w-48" />
+                    <Skeleton className="h-9 sm:w-32" />
+                </div>
+
+                <div className="mt-5 mb-4 flex items-center justify-between gap-2">
+                    <Skeleton className="h-3 w-20 rounded-sm" />
+
+                    <div className="flex items-center gap-1">
+                        <Skeleton className="size-8" />
+                        <Skeleton className="size-8" />
+                    </div>
                 </div>
             </>
         ) : (

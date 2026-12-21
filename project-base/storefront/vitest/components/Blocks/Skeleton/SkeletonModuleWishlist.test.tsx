@@ -33,10 +33,10 @@ describe('SkeletonModuleWishlist', () => {
         expect(container.querySelectorAll('.custom-loading-skeleton')).toHaveLength(5);
     });
 
-    test('renders placeholders for the page hero and the controls in the customer account', () => {
+    test('renders placeholders for the page hero with its actions and the controls in the customer account', () => {
         const { container } = render(<SkeletonModuleWishlist isInCustomerAccount />);
 
-        // Page hero: icon, title and two description lines; controls: count, two view toggles and remove button
-        expect(container.querySelectorAll('.custom-loading-skeleton')).toHaveLength(8);
+        // Page hero: icon, title, two description lines and two actions; controls: count and two view toggles
+        expect(container.querySelectorAll('.custom-loading-skeleton')).toHaveLength(9);
     });
 });

@@ -1,4 +1,5 @@
 import { Alert } from 'components/Basic/Alert/Alert';
+import { CartIcon } from 'components/Basic/Icon/CartIcon';
 import { HeartIcon } from 'components/Basic/Icon/HeartIcon';
 import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
@@ -7,13 +8,16 @@ import { ProductsList } from 'components/Blocks/Product/ProductsList/ProductsLis
 import { SkeletonModuleWishlist } from 'components/Blocks/Skeleton/SkeletonModuleWishlist';
 import { Button } from 'components/Forms/Button/Button';
 import { PageHero } from 'components/Layout/PageHero/PageHero';
+import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { PaginationProvider } from 'components/providers/PaginationProvider';
+import { useProductLists } from 'components/providers/ProductListsProvider';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { useEffect, useRef } from 'react';
 import { useSessionStore } from 'store/useSessionStore';
+import { useAddProductsToCart } from 'utils/cart/useAddProductsToCart';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getWishlistPageRange } from 'utils/productLists/wishlist/getWishlistPageRange';
 import { useWishlist, useWishlistPage } from 'utils/productLists/wishlist/useWishlist';
@@ -37,6 +41,9 @@ type WishlistProps = {
 export const Wishlist: FC<WishlistProps> = ({ isInCustomerAccount = false }) => {
     const { t } = useTranslation();
     const { removeWishlist } = useWishlist();
+    const { canCreateOrder } = useAuthorization();
+    const { lists } = useProductLists();
+    const { addProductsToCart, isAddingProductsToCart } = useAddProductsToCart(GtmProductListNameType.wishlist);
     const updatePortalContent = useSessionStore((s) => s.updatePortalContent);
     const paginationScrollTargetRef = useRef<HTMLDivElement>(null);
     const currentPage = useCurrentPageQuery();
@@ -46,6 +53,7 @@ export const Wishlist: FC<WishlistProps> = ({ isInCustomerAccount = false }) => 
         useWishlistPage(currentPage, currentLoadMore);
     const offset = getWishlistPageRange(page, loadMore).offset;
     const gridVariant = isInCustomerAccount ? 'narrow' : 'default';
+    const actionButtonSize = isInCustomerAccount ? 'medium' : 'small';
 
     const isSkeletonVisible = isProductListFetching && totalCount === 0;
     const isWishlistEmpty = totalCount === 0 && !isProductListFetching && !hasProductListError;
@@ -76,6 +84,8 @@ export const Wishlist: FC<WishlistProps> = ({ isInCustomerAccount = false }) => 
         );
     };
 
+    const handleAddAllToCartClick = () => addProductsToCart(lists.WISHLIST.summary?.productUuids ?? []);
+
     if (isSkeletonVisible) {
         return <SkeletonModuleWishlist isInCustomerAccount={isInCustomerAccount} />;
     }
@@ -104,7 +114,7 @@ export const Wishlist: FC<WishlistProps> = ({ isInCustomerAccount = false }) => 
     const removeAllButton = (
         <Button
             aria-label={t('Remove all product from wishlist', { ns: 'accessibility' })}
-            size="small"
+            size={actionButtonSize}
             title={t('Remove all from wishlist')}
             variant="tertiary"
             onClick={handleRemoveAllClick}
@@ -114,24 +124,43 @@ export const Wishlist: FC<WishlistProps> = ({ isInCustomerAccount = false }) => 
         </Button>
     );
 
-    // In the customer account, the wishlist is introduced like the other account pages
+    const addAllToCartButton = canCreateOrder && (
+        <Button disabled={isAddingProductsToCart} size={actionButtonSize} onClick={handleAddAllToCartClick}>
+            <CartIcon className="size-4" />
+            {t('Add all to cart')}
+        </Button>
+    );
+
+    // In the customer account, the page hero introduces the wishlist and carries its actions
     const customerAccountHeader = (
         <>
-            <PageHero description={t('Products you have saved for later.')} icon={HeartIcon} title={t('Wishlist')} />
+            <PageHero
+                description={t('Products you have saved for later.')}
+                icon={HeartIcon}
+                title={t('Wishlist')}
+                actions={
+                    <>
+                        {addAllToCartButton}
+                        {removeAllButton}
+                    </>
+                }
+            />
 
-            <div className="mt-5 mb-4 flex items-center gap-2">
-                <div className="mr-auto">{productCount}</div>
+            <div className="mt-5 mb-4 flex items-center justify-between gap-2">
+                {productCount}
                 <ProductListViewModeToggle />
-                {removeAllButton}
             </div>
         </>
     );
 
     const standaloneHeader = (
         <div className="mb-4 flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
                 <h1>{t('Wishlist')}</h1>
-                {removeAllButton}
+                <div className="flex items-center gap-2">
+                    {removeAllButton}
+                    {addAllToCartButton}
+                </div>
             </div>
 
             <div className="flex items-center justify-between gap-2 sm:justify-end">
