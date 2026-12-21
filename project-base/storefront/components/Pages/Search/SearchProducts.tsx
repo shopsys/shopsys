@@ -1,3 +1,5 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { FilteredProductsWrapper } from 'components/Blocks/FilteredProductsWrapper/FilteredProductsWrapper';
 import { DeferredFilterPanel } from 'components/Blocks/Product/Filter/DeferredFilterPanel';
 import { DeferredFilterSelectedParameters } from 'components/Blocks/Product/Filter/DeferredFilterSelectedParameters';
@@ -12,9 +14,10 @@ import { TypeSearchResultsConnectionFragment } from 'graphql/requests/search/fra
 import { TypeProductOrderingModeEnum } from 'graphql/types';
 import { useRef } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { useCurrentSearchStringQuery } from 'utils/queryParams/useCurrentSearchStringQuery';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { SearchProductsContent } from './SearchProductsContent';
-import { useSearchProductsData } from './searchUtils';
+import { isSearchWithoutAnyProducts, useSearchProductsData } from './searchUtils';
 
 type SearchProductsProps = {
     searchProductsDataFromMainQuery?: TypeSearchResultsConnectionFragment;
@@ -25,6 +28,7 @@ export const SearchProducts: FC<SearchProductsProps> = ({ searchProductsDataFrom
     const paginationScrollTargetRef = useRef<HTMLDivElement>(null);
     const { url } = useDomainConfig();
     const [searchUrl] = getInternationalizedStaticUrls(['/search'], url);
+    const searchString = useCurrentSearchStringQuery();
 
     const { searchProductsData, areSearchProductsFetching, isLoadingMoreSearchProducts } = useSearchProductsData({
         searchProductsDataFromMainQuery,
@@ -32,6 +36,20 @@ export const SearchProducts: FC<SearchProductsProps> = ({ searchProductsDataFrom
 
     if (!searchProductsData) {
         return null;
+    }
+
+    // other results (articles, brands, categories) were found above, so the filter and sorting would be noise here
+    if (isSearchWithoutAnyProducts(searchProductsData)) {
+        return (
+            <Webline>
+                <EmptyState
+                    description={t('Continue with the results above.')}
+                    icon={SearchIcon}
+                    tid={TIDs.search_no_products}
+                    title={t('No products matched "{{searchString}}"', { searchString })}
+                />
+            </Webline>
+        );
     }
 
     return (
