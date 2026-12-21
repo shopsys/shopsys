@@ -51,8 +51,23 @@ class PersonalDataMutation extends AbstractMutation
             $this->domain->getId(),
         );
 
+        if ($type === PersonalDataAccessRequest::TYPE_DISPLAY) {
+            $this->createPersonalDataExportRequest($input['email']);
+        }
+
         $this->personalDataAccessMailFacade->sendMail($personalData);
 
         return $this->personalDataPageResolver->personalDataPageQuery();
+    }
+
+    protected function createPersonalDataExportRequest(string $email): void
+    {
+        $personalDataExportRequestData = $this->personalDataAccessRequestDataFactory->createForExport();
+        $personalDataExportRequestData->email = $email;
+
+        $this->personalDataAccessRequestFacade->createPersonalDataAccessRequest(
+            $personalDataExportRequestData,
+            $this->domain->getId(),
+        );
     }
 }

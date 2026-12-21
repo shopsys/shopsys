@@ -23,9 +23,9 @@ vi.mock('utils/auth/useIsUserLoggedIn', () => ({
     useIsUserLoggedIn: () => true,
 }));
 
-// the cart query of a logged-in customer is paused or still loading, so no cart is available yet
+// the cart of a logged-in customer is not loaded yet, so no cart is available
 vi.mock('utils/cart/useCurrentCart', () => ({
-    useCurrentCart: () => ({ cart: undefined, promoCodes: [], isCartFetchingOrUnavailable: true, pickupPlace: null }),
+    useCurrentCart: () => ({ cart: undefined, promoCodes: [], isCartUnavailable: true, pickupPlace: null }),
 }));
 
 describe('useGtmCartInfo', () => {

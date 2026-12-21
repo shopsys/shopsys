@@ -39,7 +39,7 @@ export type CartInHeaderProps = {
 export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) => {
     const { t } = useTranslation();
     const formatPrice = useFormatPrice();
-    const { cart, isCartFetchingOrUnavailable } = useCurrentCart();
+    const { cart, isCartUnavailable } = useCurrentCart();
     const { url } = useDomainConfig();
     const [cartUrl] = getInternationalizedStaticUrls(['/cart'], url);
 
@@ -93,7 +93,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                     }
                 }}
             >
-                {isCartFetchingOrUnavailable && (
+                {isCartUnavailable && (
                     <Loader
                         className={twJoin(
                             'z-overlay absolute inset-0 flex h-full w-full items-center',

@@ -42,6 +42,13 @@ class PersonalDataAccessRequestFacade
         return $this->personalDataAccessRequestRepository->findByHashAndDomainId($hash, $domainId);
     }
 
+    public function findNewestExportRequestByEmailAndDomainId(
+        string $email,
+        int $domainId,
+    ): ?PersonalDataAccessRequest {
+        return $this->personalDataAccessRequestRepository->findNewestExportRequestByEmailAndDomainId($email, $domainId);
+    }
+
     protected function getUniqueHash(): string
     {
         do {

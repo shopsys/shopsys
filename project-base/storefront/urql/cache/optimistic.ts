@@ -1,4 +1,5 @@
 import { OptimisticMutationConfig } from '@urql/exchange-graphcache';
+import { TypeCartFragment } from 'graphql/requests/cart/fragments/CartFragment.generated';
 import {
     TypeChangePaymentInCartMutation,
     TypeChangePaymentInCartMutationVariables,
@@ -7,11 +8,6 @@ import {
     TypeChangeTransportInCartMutation,
     TypeChangeTransportInCartMutationVariables,
 } from 'graphql/requests/cart/mutations/ChangeTransportInCartMutation.generated';
-import {
-    CartQueryDocument,
-    TypeCartQuery,
-    TypeCartQueryVariables,
-} from 'graphql/requests/cart/queries/CartQuery.generated';
 import { TypeTransportWithAvailablePaymentsAndStoresFragment } from 'graphql/requests/transports/fragments/TransportWithAvailablePaymentsAndStoresFragment.generated';
 import {
     TransportsQueryDocument,
@@ -19,15 +15,11 @@ import {
     TypeTransportsQueryVariables,
 } from 'graphql/requests/transports/queries/TransportsQuery.generated';
 import { TypeChangePaymentInCartInput, TypeChangeTransportInCartInput } from 'graphql/types';
+import { useSessionStore } from 'store/useSessionStore';
 
 export const optimisticUpdates: OptimisticMutationConfig = {
     ChangeTransportInCart: ({ input }: TypeChangeTransportInCartMutationVariables, cache) => {
-        const cartQueryResult: TypeCartQuery | null = cache.readQuery<TypeCartQuery, TypeCartQueryVariables>({
-            query: CartQueryDocument,
-            variables: {
-                cartUuid: input.cartUuid ?? null,
-            },
-        });
+        const cart = useSessionStore.getState().cart;
 
         const transportsQueryResult = cache.readQuery<TypeTransportsQuery, TypeTransportsQueryVariables>({
             query: TransportsQueryDocument,
@@ -36,25 +28,20 @@ export const optimisticUpdates: OptimisticMutationConfig = {
             },
         });
 
-        if (cartQueryResult === null) {
+        if (!cart) {
             return null;
         }
 
-        return getOptimisticChangeTransportInCartResult(cartQueryResult, transportsQueryResult, input);
+        return getOptimisticChangeTransportInCartResult(cart, transportsQueryResult, input);
     },
-    ChangePaymentInCart: ({ input }: TypeChangePaymentInCartMutationVariables, cache) => {
-        const cartQueryResult: TypeCartQuery | null = cache.readQuery<TypeCartQuery, TypeCartQueryVariables>({
-            query: CartQueryDocument,
-            variables: {
-                cartUuid: input.cartUuid ?? null,
-            },
-        });
+    ChangePaymentInCart: ({ input }: TypeChangePaymentInCartMutationVariables) => {
+        const cart = useSessionStore.getState().cart;
 
-        if (cartQueryResult === null) {
+        if (!cart) {
             return null;
         }
 
-        return getOptimisticChangePaymentInCartResult(cartQueryResult, input);
+        return getOptimisticChangePaymentInCartResult(cart, input);
     },
     RemoveProductList: () => {
         return {
@@ -65,48 +52,24 @@ export const optimisticUpdates: OptimisticMutationConfig = {
 };
 
 const getOptimisticChangeTransportInCartResult = (
-    cartQueryResult: TypeCartQuery,
+    cart: TypeCartFragment,
     transportsQueryResult: TypeTransportsQuery | null,
     input: TypeChangeTransportInCartInput,
 ) =>
     ({
-        __typename: 'Cart',
-        items: cartQueryResult.cart?.items ?? null,
-        modifications: cartQueryResult.cart?.modifications ?? null,
-        payment: cartQueryResult.cart?.payment ?? null,
-        paymentGoPayBankSwift: cartQueryResult.cart?.paymentGoPayBankSwift ?? null,
-        promoCodes: cartQueryResult.cart?.promoCodes ?? [],
-        remainingAmountForFreeTransport: cartQueryResult.cart?.remainingAmountForFreeTransport ?? null,
+        ...cart,
         selectedPickupPlaceIdentifier: input.pickupPlaceIdentifier ?? null,
-        totalDiscountPrice: cartQueryResult.cart?.totalDiscountPrice ?? null,
-        totalItemsPrice: cartQueryResult.cart?.totalItemsPrice ?? null,
-        totalPrice: cartQueryResult.cart?.totalPrice ?? null,
-        uuid: cartQueryResult.cart?.uuid ?? null,
         transport:
             transportsQueryResult?.transports.find((transport) => transport.uuid === input.transportUuid) ?? null,
     }) as TypeChangeTransportInCartMutation['ChangeTransportInCart'];
 
-const getOptimisticChangePaymentInCartResult = (
-    cartQueryResult: TypeCartQuery,
-    input: TypeChangePaymentInCartInput,
-) => {
-    const optimisticPayment = getPaymentFromTransport(cartQueryResult.cart?.transport, input.paymentUuid ?? null);
+const getOptimisticChangePaymentInCartResult = (cart: TypeCartFragment, input: TypeChangePaymentInCartInput) => {
+    const optimisticPayment = getPaymentFromTransport(cart.transport, input.paymentUuid ?? null);
 
     return {
-        __typename: 'Cart',
-        items: cartQueryResult.cart?.items ?? null,
-        modifications: cartQueryResult.cart?.modifications ?? null,
+        ...cart,
         payment: optimisticPayment,
-        paymentGoPayBankSwift:
-            optimisticPayment === null ? null : (cartQueryResult.cart?.paymentGoPayBankSwift ?? null),
-        promoCodes: cartQueryResult.cart?.promoCodes ?? [],
-        remainingAmountForFreeTransport: cartQueryResult.cart?.remainingAmountForFreeTransport ?? null,
-        selectedPickupPlaceIdentifier: cartQueryResult.cart?.selectedPickupPlaceIdentifier ?? null,
-        totalDiscountPrice: cartQueryResult.cart?.totalDiscountPrice ?? null,
-        totalItemsPrice: cartQueryResult.cart?.totalItemsPrice ?? null,
-        totalPrice: cartQueryResult.cart?.totalPrice ?? null,
-        uuid: cartQueryResult.cart?.uuid ?? null,
-        transport: cartQueryResult.cart?.transport,
+        paymentGoPayBankSwift: optimisticPayment === null ? null : cart.paymentGoPayBankSwift,
     } as TypeChangePaymentInCartMutation['ChangePaymentInCart'];
 };
 

@@ -65,7 +65,7 @@ class RoundingPriceInCartTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $cartUuid,
         ]);
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         $this->assertNull($data['roundingPrice'], 'Rounding price has to be null for first domain');
 
@@ -83,7 +83,7 @@ class RoundingPriceInCartTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $cartUuid,
         ]);
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         $this->assertNotNull($data['roundingPrice'], 'Rounding price has to be set for cash payment in CZK');
 

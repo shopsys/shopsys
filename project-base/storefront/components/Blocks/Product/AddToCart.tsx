@@ -35,12 +35,12 @@ type AddToCartProps = {
     onChooseAnotherVariant?: () => void;
 };
 
-type AddToCartContentProps = AddToCartProps & Pick<CurrentCartType, 'cart' | 'isCartFetchingOrUnavailable'>;
+type AddToCartContentProps = AddToCartProps & Pick<CurrentCartType, 'cart' | 'isCartUnavailable'>;
 
 export const AddToCartContent: FC<AddToCartContentProps> = ({
     cart,
     productUuid,
-    isCartFetchingOrUnavailable,
+    isCartUnavailable,
     gtmMessageOrigin,
     gtmProductListName,
     listIndex,
@@ -87,7 +87,7 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
         unit: ariaUnit,
     });
 
-    if (isCartFetchingOrUnavailable) {
+    if (isCartUnavailable) {
         return <Skeleton className={twMergeCustom('h-9 w-1/2', className)} />;
     }
 
@@ -132,7 +132,7 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
 };
 
 export const AddToCart: FC<AddToCartProps> = (props) => {
-    const { cart, isCartFetchingOrUnavailable } = useCurrentCart();
+    const { cart, isCartUnavailable } = useCurrentCart();
 
-    return <AddToCartContent {...props} cart={cart} isCartFetchingOrUnavailable={isCartFetchingOrUnavailable} />;
+    return <AddToCartContent {...props} cart={cart} isCartUnavailable={isCartUnavailable} />;
 };

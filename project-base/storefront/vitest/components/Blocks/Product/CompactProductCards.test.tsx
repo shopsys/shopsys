@@ -16,7 +16,7 @@ import { ReactNode } from 'react';
 import { describe, expect, expectTypeOf, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
-    cart: vi.fn(() => ({ cart: undefined, isCartFetchingOrUnavailable: false })),
+    cart: vi.fn(() => ({ cart: undefined, isCartUnavailable: false })),
     wishlist: vi.fn(() => ({
         isProductInWishlist: () => false,
         isProductOrItsVariantInWishlist: () => false,

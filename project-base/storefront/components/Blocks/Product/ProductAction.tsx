@@ -46,7 +46,7 @@ type ProductActionProps = {
     buttonSize?: 'small' | 'medium' | 'large' | 'xlarge';
     isWatchdogButtonShownWithPurchaseAction?: boolean;
     skipKeyboardNavigation?: boolean;
-    currentCart?: Pick<CurrentCartType, 'cart' | 'isCartFetchingOrUnavailable'>;
+    currentCart?: Pick<CurrentCartType, 'cart' | 'isCartUnavailable'>;
     onProductAddedToCart?: OnProductAddedToCart;
     onAddToCartFlowStateChange?: (isPending: boolean) => void;
     onChooseAnotherVariant?: () => void;

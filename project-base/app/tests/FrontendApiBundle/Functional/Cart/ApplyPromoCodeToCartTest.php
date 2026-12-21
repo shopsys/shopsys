@@ -176,7 +176,7 @@ class ApplyPromoCodeToCartTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => $cartUuid,
         ]);
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
         $itemModifications = $data['modifications']['itemModifications'];
         $promoCodeModifications = $data['modifications']['promoCodeModifications'];
 
@@ -204,7 +204,7 @@ class ApplyPromoCodeToCartTest extends GraphQlTestCase
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetCart.graphql', [
             'cartUuid' => CartDataFixture::CART_UUID,
         ]);
-        $data = $this->getResponseDataForGraphQlType($response, 'cart');
+        $data = $this->getResponseDataForGraphQlType($response, 'GetCart');
 
         $promoCodeModifications = $data['modifications']['promoCodeModifications'];
 

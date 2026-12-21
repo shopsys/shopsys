@@ -36,7 +36,7 @@ export const ProductDetailAddToCart: FC<ProductDetailAddToCartProps> = ({
     const spinboxRef = useRef<HTMLInputElement | null>(null);
     const { t } = useTranslation();
     const { canCreateOrder } = useAuthorization();
-    const { isCartFetchingOrUnavailable } = useCurrentCart();
+    const { isCartUnavailable } = useCurrentCart();
 
     const { cartItem, isAddToCartFlowPending, updateIsAddToCartFlowPending, persistPendingServicesAfterAddToCart } =
         useProductAdditionalServices({
@@ -89,7 +89,7 @@ export const ProductDetailAddToCart: FC<ProductDetailAddToCartProps> = ({
         return null;
     }
 
-    if (isCartFetchingOrUnavailable) {
+    if (isCartUnavailable) {
         return <SkeletonModuleProductDetailAddToCart isFullWidth={isFullWidth} size={buttonSize} />;
     }
 

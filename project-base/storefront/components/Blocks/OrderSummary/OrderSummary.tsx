@@ -20,9 +20,9 @@ type OrderSummaryProps = {
 export const OrderSummary: FC<OrderSummaryProps> = ({ activeStep, isTransportOrPaymentLoading }) => {
     const { t } = useTranslation();
     const formatPrice = useFormatPrice();
-    const { cart, isCartFetchingOrUnavailable } = useCurrentCart();
+    const { cart, isCartUnavailable } = useCurrentCart();
 
-    if (isCartFetchingOrUnavailable) {
+    if (isCartUnavailable) {
         return <CartLoading />;
     }
 

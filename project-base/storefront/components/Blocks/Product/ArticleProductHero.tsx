@@ -39,7 +39,7 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
     const { url } = useDomainConfig();
     const { t } = useTranslation();
     const { canCreateOrder, canSeePrices } = useAuthorization();
-    const { cart, isCartFetchingOrUnavailable } = useCurrentCart();
+    const { cart, isCartUnavailable } = useCurrentCart();
     const { isProductInComparison, isProductOrItsVariantInComparison, toggleProductInComparison } = useComparison();
     const { isProductInWishlist, isProductOrItsVariantInWishlist, toggleProductInWishlist } = useWishlist();
     const isMainVariant = product.__typename === 'MainVariant';
@@ -48,7 +48,7 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
     useGtmSliderProductListViewEvent(products, GtmProductListNameType.other);
 
     const isProductActionDependentOnCart = canCreateOrder && isProductSellable(product);
-    const shouldShowProductActionSkeleton = isProductActionDependentOnCart && isCartFetchingOrUnavailable;
+    const shouldShowProductActionSkeleton = isProductActionDependentOnCart && isCartUnavailable;
     const handleProductClick = () => {
         if (isTextSelected()) {
             return;
@@ -174,7 +174,7 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
                     <ProductActionSkeleton className="w-full" isWithAddToCart isWithProductListButtons={false} />
                 ) : (
                     <ProductAction
-                        currentCart={{ cart, isCartFetchingOrUnavailable }}
+                        currentCart={{ cart, isCartUnavailable }}
                         gtmMessageOrigin={GtmMessageOriginType.other}
                         gtmProductListName={GtmProductListNameType.other}
                         listIndex={HERO_LIST_INDEX}

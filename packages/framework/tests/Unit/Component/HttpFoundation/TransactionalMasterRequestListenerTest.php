@@ -36,8 +36,13 @@ class TransactionalMasterRequestListenerTest extends TestCase
             $entityManagerMock,
         );
 
+        $this->assertFalse($listener->isInTransaction());
+
         $listener->onKernelRequest($this->createMainRequestEvent());
+        $this->assertTrue($listener->isInTransaction());
+
         $listener->onKernelResponse($this->createMainResponseEvent());
+        $this->assertFalse($listener->isInTransaction());
     }
 
     public function testSilencedExceptionRollbackDoesNotLeakToFollowingRequest(): void
@@ -57,6 +62,7 @@ class TransactionalMasterRequestListenerTest extends TestCase
 
         $listener->onKernelRequest($this->createMainRequestEvent());
         $listener->onSilencedException(new SilencedExceptionEvent());
+        $this->assertFalse($listener->isInTransaction());
 
         $listener->onKernelRequest($this->createMainRequestEvent());
         $listener->onKernelResponse($this->createMainResponseEvent());

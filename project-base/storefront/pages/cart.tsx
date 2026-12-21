@@ -15,7 +15,7 @@ import { initServerSideProps, ServerSidePropsType } from 'utils/serverSide/initS
 
 const CartPage: FC<ServerSidePropsType> = () => {
     const { t } = useTranslation();
-    const { cart, isCartFetchingOrUnavailable } = useCurrentCart();
+    const { cart, isCartUnavailable } = useCurrentCart();
     const cartPreviewRef = useRef<HTMLDivElement>(null);
 
     const gtmStaticPageReadyEvent = useGtmStaticPageReadyEvent(GtmPageType.cart);
@@ -26,7 +26,7 @@ const CartPage: FC<ServerSidePropsType> = () => {
         <CommonLayout
             bottomContent={cart?.items.length ? <CartStickyBar originalButtonRef={cartPreviewRef} /> : undefined}
             defaultMetaRobots="noindex"
-            isFetchingData={isCartFetchingOrUnavailable}
+            isFetchingData={isCartUnavailable}
             pageTypeOverride="cart"
             defaultTitle={t('Shopping cart')}
         >

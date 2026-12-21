@@ -13,7 +13,7 @@ type ProductDetailAdditionalServicesProps = {
 
 export const ProductDetailAdditionalServices: FC<ProductDetailAdditionalServicesProps> = ({ product }) => {
     const { canCreateOrder } = useAuthorization();
-    const { isCartFetchingOrUnavailable } = useCurrentCart();
+    const { isCartUnavailable } = useCurrentCart();
     const { cartItem, isAddToCartFlowPending, isSettingAdditionalServices, selectedServiceUuids, onToggleService } =
         useProductAdditionalServices({
             productUuid: product.uuid,
@@ -26,7 +26,7 @@ export const ProductDetailAdditionalServices: FC<ProductDetailAdditionalServices
 
     return (
         <>
-            {isCartFetchingOrUnavailable ? (
+            {isCartUnavailable ? (
                 <SkeletonModuleProductDetailAdditionalServices additionalServices={product.additionalServices} />
             ) : (
                 <AdditionalServices

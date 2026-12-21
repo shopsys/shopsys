@@ -4,19 +4,20 @@ declare(strict_types=1);
 
 namespace Shopsys\FrontendApiBundle\Component\HttpFoundation;
 
+use Overblog\GraphQLBundle\Request\ParserInterface;
 use Override;
-use Shopsys\FrameworkBundle\Component\Context\ContextResolverInterface;
-use Shopsys\FrameworkBundle\Component\Context\FrontendApiContext;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\TransactionalMasterRequestConditionProviderInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 class TransactionalMasterRequestConditionProvider implements TransactionalMasterRequestConditionProviderInterface
 {
     protected const QUERY_TYPE = 'query';
+    protected const string GRAPHQL_ENDPOINT_ROUTE = 'overblog_graphql_endpoint';
 
     public function __construct(
-        protected readonly ContextResolverInterface $contextResolver,
         protected readonly GraphqlOperationTypeResolver $graphqlOperationTypeResolver,
+        protected readonly ParserInterface $requestParser,
     ) {
     }
 
@@ -28,24 +29,19 @@ class TransactionalMasterRequestConditionProvider implements TransactionalMaster
 
     protected function isRequestGraphQlQuery(RequestEvent $requestEvent): bool
     {
-        if (!$this->contextResolver->isCurrentContext(FrontendApiContext::class)) {
+        $request = $requestEvent->getRequest();
+
+        if ($request->attributes->get('_route') !== static::GRAPHQL_ENDPOINT_ROUTE) {
             return false;
         }
 
-        $requestContent = $requestEvent->getRequest()->getContent();
-
-        if ($requestContent === null || $requestContent === '') {
+        try {
+            $payload = $this->requestParser->parse($request);
+        } catch (BadRequestHttpException) {
             return false;
         }
 
-        $source = json_decode($requestContent, true);
-
-        if (!is_array($source)) {
-            // The body can still carry a mutation (application/graphql or form content type), so keep the transaction
-            return false;
-        }
-
-        $operationType = $this->graphqlOperationTypeResolver->resolveOperationTypeFromPayload($source);
+        $operationType = $this->graphqlOperationTypeResolver->resolveOperationTypeFromPayload($payload);
 
         return $operationType === static::QUERY_TYPE;
     }
