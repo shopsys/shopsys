@@ -196,6 +196,10 @@
                         "constraint": "7.19.1",
                         "reason": "security release fixing PKSA-m2sm-vwsc-j9wy, removable after 2026-12-24"
                     },
+                    "giggsey/libphonenumber-for-php": {
+                        "constraint": "9.0.46",
+                        "reason": "security release fixing PKSA-bwjr-ntkx-rszd, removable after 2026-12-22"
+                    },
                     "guzzlehttp/psr7": {
                         "constraint": "2.13.8",
                         "reason": "required by guzzlehttp/guzzle 7.19.1 fixing PKSA-m2sm-vwsc-j9wy, removable after 2026-12-22"
