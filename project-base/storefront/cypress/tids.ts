@@ -289,6 +289,7 @@ export enum TIDs {
     filter_price_input_min = 'filter_price_input_min',
     filter_price_input_max = 'filter_price_input_max',
     clear_all_filters_button = 'clear_all_filters_button',
+    filtered_products_clear_filters_button = 'filtered_products_clear_filters_button',
 
     // Order Withdrawal
     order_withdrawal_confirmation_button = 'order_withdrawal_confirmation_button',
