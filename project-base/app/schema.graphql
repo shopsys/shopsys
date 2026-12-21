@@ -51,6 +51,22 @@ type AddProductResult {
   notOnStockQuantity: Int!
 }
 
+input AddProductsToCartInput {
+  "Cart identifier, new cart will be created if not provided and customer is not logged in"
+  cartUuid: Uuid = null
+  "Products to add to the cart"
+  items: [AddProductsToCartItemInput!]!
+}
+
+input AddProductsToCartItemInput {
+  "True if quantity should be set no matter the current state of the cart. False if quantity should be added to the already existing same item in the cart"
+  isAbsoluteQuantity: Boolean = false
+  "Product UUID"
+  productUuid: Uuid!
+  "Item quantity"
+  quantity: Int!
+}
+
 input AddToCartInput {
   "Cart identifier, new cart will be created if not provided and customer is not logged in"
   cartUuid: Uuid = null
@@ -544,7 +560,7 @@ type CartModificationsResult {
 }
 
 type CartMultipleAddedProductModificationsResult {
-  "Names of all order items that could not be added to the cart, including the items whose product is no longer available"
+  "Names of all products that could not be added to the cart by AddOrderItemsToCart or AddProductsToCart, including the order items whose product is no longer available"
   notAddedProductNames: [String!]!
 }
 
@@ -1500,6 +1516,8 @@ type Mutation {
   AddNewCustomerUser(input: AddNewCustomerUserDataInput!): BaseCustomerUser!
   "Fills cart based on a given order, possibly merging it with the current cart"
   AddOrderItemsToCart(input: AddOrderItemsToCartInput!): Cart!
+  "Add several products to cart at once, products that cannot be added are skipped and the ones visible on the domain are reported in modifications"
+  AddProductsToCart(input: AddProductsToCartInput!): Cart!
   "Adds a product to a product list"
   AddProductToList(input: ProductListUpdateInput!): ProductList!
   "Add product to cart for future checkout"
