@@ -6,15 +6,16 @@ import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationa
 
 type NotAddedProductsPopupProps = {
     notAddedProductNames: string[];
+    title: string;
 };
 
-export const NotAddedProductsPopup: FC<NotAddedProductsPopupProps> = ({ notAddedProductNames }) => {
+export const NotAddedProductsPopup: FC<NotAddedProductsPopupProps> = ({ notAddedProductNames, title }) => {
     const { t } = useTranslation();
     const { url } = useDomainConfig();
     const [cartUrl] = getInternationalizedStaticUrls(['/cart'], url);
 
     return (
-        <Popup size="small" title={t('Products from the order were added to your cart')}>
+        <Popup size="small" title={title}>
             <p className="mb-2">{t('These products cannot currently be purchased and were not added:')}</p>
             <ul>
                 {notAddedProductNames.map((productName) => (

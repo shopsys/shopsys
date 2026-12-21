@@ -8,6 +8,7 @@ import { usePersistStore } from 'store/usePersistStore';
 import { useSessionStore } from 'store/useSessionStore';
 import { SkeletonEnum } from 'types/skeletons';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
+import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { dispatchBroadcastChannel } from 'utils/useBroadcastChannel';
 import { useCurrentCart } from './useCurrentCart';
@@ -20,6 +21,7 @@ const MergeCartsPopup = dynamic(() =>
 );
 
 export const useAddOrderItemsToCart = () => {
+    const { t } = useTranslation();
     const { cart } = useCurrentCart();
     const router = useRouter();
     const domainConfig = useDomainConfig();
@@ -63,7 +65,12 @@ export const useAddOrderItemsToCart = () => {
                 updatePageLoadingState({ isPageLoading: true, redirectPageType: SkeletonEnum.Cart });
                 router.push(cartUrl);
             } else {
-                updatePortalContent(<NotAddedProductsPopup notAddedProductNames={notAddedProductNames} />);
+                updatePortalContent(
+                    <NotAddedProductsPopup
+                        notAddedProductNames={notAddedProductNames}
+                        title={t('Products from the order were added to your cart')}
+                    />,
+                );
             }
         }
     };
