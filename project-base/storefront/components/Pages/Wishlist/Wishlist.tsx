@@ -1,6 +1,7 @@
 import { Alert } from 'components/Basic/Alert/Alert';
 import { HeartIcon } from 'components/Basic/Icon/HeartIcon';
 import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
+import { EmptyPageSuggestions } from 'components/Blocks/EmptyPageSuggestions/EmptyPageSuggestions';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { DeferredLastVisitedProducts } from 'components/Blocks/Product/LastVisitedProducts/DeferredLastVisitedProducts';
 import { ProductListViewModeToggle } from 'components/Blocks/Product/ProductsList/ProductListViewModeToggle';
@@ -44,6 +45,7 @@ export const Wishlist: FC = () => {
     const { wishlist, totalCount, page, loadMore, isProductListFetching, isLoadingMoreProducts, hasProductListError } =
         useWishlistPage(currentPage, currentLoadMore);
     const offset = getWishlistPageRange(page, loadMore).offset;
+    const isWishlistEmpty = totalCount === 0 && !isProductListFetching && !hasProductListError;
 
     // The URL asks for a range that does not exist (anymore), e.g. after the last products were removed
     const isUrlRangeOutdated = currentPage !== page || currentLoadMore !== loadMore;
@@ -130,7 +132,7 @@ export const Wishlist: FC = () => {
                     </Alert>
                 )}
 
-                {totalCount === 0 && !isProductListFetching && !hasProductListError && (
+                {isWishlistEmpty && (
                     <PageHero
                         actionHref="/"
                         actionSkeletonType="homepage"
@@ -144,7 +146,7 @@ export const Wishlist: FC = () => {
                 )}
             </Webline>
 
-            <DeferredLastVisitedProducts />
+            {isWishlistEmpty ? <EmptyPageSuggestions /> : <DeferredLastVisitedProducts />}
         </VerticalStack>
     );
 };

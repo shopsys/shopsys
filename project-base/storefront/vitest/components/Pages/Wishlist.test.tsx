@@ -41,7 +41,11 @@ vi.mock('components/Basic/Icon/TrashCanIcon', () => ({
 }));
 
 vi.mock('components/Blocks/Product/LastVisitedProducts/DeferredLastVisitedProducts', () => ({
-    DeferredLastVisitedProducts: () => null,
+    DeferredLastVisitedProducts: () => <div data-testid="last-visited-products" />,
+}));
+
+vi.mock('components/Blocks/EmptyPageSuggestions/EmptyPageSuggestions', () => ({
+    EmptyPageSuggestions: () => <div data-testid="empty-page-suggestions" />,
 }));
 
 vi.mock('components/Blocks/Product/ProductsList/ProductListViewModeToggle', () => ({
@@ -164,6 +168,8 @@ describe('Wishlist', () => {
 
         expect(screen.getByTestId('product-list-view-mode-toggle')).toBeInTheDocument();
         expect(screen.getByTestId('products-list')).toBeInTheDocument();
+        expect(screen.getByTestId('last-visited-products')).toBeInTheDocument();
+        expect(screen.queryByTestId('empty-page-suggestions')).not.toBeInTheDocument();
     });
 
     test('keeps the title and compact remove button in the same row', () => {
@@ -413,6 +419,8 @@ describe('Wishlist', () => {
         rerender(<Wishlist />);
 
         expect(screen.getByText(/Your wishlist is feeling empty/)).toBeInTheDocument();
+        expect(screen.getByTestId('empty-page-suggestions')).toBeInTheDocument();
+        expect(screen.queryByTestId('last-visited-products')).not.toBeInTheDocument();
         expect(screen.queryByTestId('products-list')).not.toBeInTheDocument();
         expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
         expect(mocks.replace).toHaveBeenCalledWith(
