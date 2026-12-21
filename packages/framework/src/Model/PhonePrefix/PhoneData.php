@@ -17,8 +17,7 @@ final class PhoneData
 
     public function toPhoneNumber(
         libphonenumber\PhoneNumberFormat $phoneNumberFormat = libphonenumber\PhoneNumberFormat::INTERNATIONAL,
-    ): ?string
-    {
+    ): ?string {
         if ($this->prefix === null && $this->number === null) {
             return null;
         }
