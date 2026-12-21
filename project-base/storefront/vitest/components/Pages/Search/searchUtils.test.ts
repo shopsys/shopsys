@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { useSearchProductsData, useSearchQuery } from 'components/Pages/Search/searchUtils';
+import { isSearchWithoutAnyProducts, useSearchProductsData, useSearchQuery } from 'components/Pages/Search/searchUtils';
+import { TypeSearchResultsConnectionFragment } from 'graphql/requests/search/fragments/SearchResultsConnectionFragment.generated';
 import { TypeSearchProductsQuery } from 'graphql/requests/search/queries/SearchProductsQuery.generated';
 import { TypeSearchQuery } from 'graphql/requests/search/queries/SearchQuery.generated';
 import { FilterQueries } from 'types/urlQueries';
@@ -90,6 +91,23 @@ const resolveSearchProductsRequest = async (index: number, data: TypeSearchProdu
         testState.searchProductsRequestResolvers[index]({ data });
     });
 };
+
+const createProductsSearch = (totalCount: number, maximalPrice: string) =>
+    ({ totalCount, productFilterOptions: { maximalPrice } }) as unknown as TypeSearchResultsConnectionFragment;
+
+describe('isSearchWithoutAnyProducts', () => {
+    test('is true when the search itself found no product', () => {
+        expect(isSearchWithoutAnyProducts(createProductsSearch(0, '0'))).toBe(true);
+    });
+
+    test('is false when the filter hid the products the search found', () => {
+        expect(isSearchWithoutAnyProducts(createProductsSearch(0, '1944.00'))).toBe(false);
+    });
+
+    test('is false when products are shown', () => {
+        expect(isSearchWithoutAnyProducts(createProductsSearch(12, '1944.00'))).toBe(false);
+    });
+});
 
 describe('useSearchQuery', () => {
     beforeEach(() => {
