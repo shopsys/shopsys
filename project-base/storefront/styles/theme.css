@@ -216,7 +216,6 @@
     --color-text-default: var(--color-base-black);
     --color-text-less: var(--color-neutral-600);
     --color-text-accent: var(--color-primary-600);
-    --color-text-primary: var(--color-primary-600);
     --color-text-disabled: var(--color-neutral-400);
     --color-text-success: var(--color-green-600);
     --color-text-warning: var(--color-orange-800);
