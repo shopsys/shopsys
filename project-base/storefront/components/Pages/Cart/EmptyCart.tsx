@@ -5,6 +5,7 @@ import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { Webline } from 'components/Layout/Webline/Webline';
 import { TIDs } from 'cypress/tids';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { SavedInWishlist } from './SavedInWishlist';
 
 export const EmptyCart: FC = () => {
     const { t } = useTranslation();
@@ -24,6 +25,8 @@ export const EmptyCart: FC = () => {
                     )}
                 />
             </Webline>
+
+            <SavedInWishlist />
 
             <EmptyPageSuggestions />
         </VerticalStack>
