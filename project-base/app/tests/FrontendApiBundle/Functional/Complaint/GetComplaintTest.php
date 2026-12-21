@@ -43,6 +43,22 @@ class GetComplaintTest extends GraphQlWithLoginTestCase
         $this->assertComplaint($expectedComplaint, $responseData);
     }
 
+    public function testGetComplaintWithoutDeliveryTelephone(): void
+    {
+        $complaint = $this->getReference(ComplaintDataFixture::COMPLAINT_PREFIX . 1, Complaint::class);
+        $complaint->setDeliveryTelephoneData(null);
+        $this->em->flush();
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetComplaintQuery.graphql', [
+            'complaintNumber' => $complaint->getNumber(),
+        ]);
+
+        $responseData = $this->getResponseDataForGraphQlType($response, 'complaint');
+        $this->assertSame($complaint->getNumber(), $responseData['number']);
+        $this->assertNull($responseData['deliveryTelephone']);
+        $this->assertNull($responseData['deliveryTelephoneData']);
+    }
+
     public function testComplaintItemWithHiddenProductHasNoProduct(): void
     {
         $complaint = $this->getReference(ComplaintDataFixture::COMPLAINT_PREFIX . 1, Complaint::class);

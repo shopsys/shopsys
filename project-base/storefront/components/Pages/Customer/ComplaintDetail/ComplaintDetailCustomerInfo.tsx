@@ -31,7 +31,7 @@ export const ComplaintDetailCustomerInfo: FC<ComplaintDetailCustomerInfoProps> =
                     {complaint.email}
                 </ExtendedNextLink>
 
-                <span>{normalizeTelephone(complaint.deliveryTelephone)}</span>
+                {complaint.deliveryTelephone && <span>{normalizeTelephone(complaint.deliveryTelephone)}</span>}
             </InformationCard>
 
             <InformationCard heading={t('Delivery address')} icon={<DeliveryAddressIcon className="size-8" />}>
