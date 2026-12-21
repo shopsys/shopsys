@@ -48,6 +48,7 @@ export const cache = cacheExchange({
         CurrentCompanyCustomerUser: keyUuid,
         CurrentRegularCustomerUser: keyUuid,
         DeliveryAddress: keyUuid,
+        FaqItem: keyUuid,
         File: keyUuid,
         Flag: keyUuid,
         FlagFilterOption: keyNull,

@@ -8,6 +8,7 @@ import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationa
 import { useContacts } from 'utils/useContacts';
 import { FooterProps } from './Footer';
 import { FooterContainer } from './FooterContainer';
+import { FooterMenuLinks } from './FooterMenuLinks';
 
 export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticles }) => {
     const { t } = useTranslation();
@@ -19,7 +20,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
 
     return (
         <>
-            {!simpleFooter && !!footerArticles?.length && (
+            {!simpleFooter && footerArticles && (
                 <FooterContainer>
                     <nav className="vl:flex-row flex flex-col gap-7 lg:gap-6">
                         <div className="flex flex-1 flex-col gap-1.5 lg:flex-row lg:gap-6">
@@ -30,22 +31,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                                     </h3>
 
                                     <ul className="space-y-2 lg:space-y-4">
-                                        {item.items.map((article) => (
-                                            <li key={article.uuid}>
-                                                <ExtendedNextLink
-                                                    className="font-secondary text-footer-foreground hover:text-footer-foreground block text-sm font-semibold tracking-wider no-underline hover:underline"
-                                                    rel={article.external ? 'nofollow noreferrer noopener' : undefined}
-                                                    target={article.external ? '_blank' : undefined}
-                                                    href={
-                                                        article.__typename === 'ArticleSite'
-                                                            ? article.slug
-                                                            : article.url
-                                                    }
-                                                >
-                                                    {article.name}
-                                                </ExtendedNextLink>
-                                            </li>
-                                        ))}
+                                        <FooterMenuLinks items={item.items} />
                                     </ul>
                                 </div>
                             ))}

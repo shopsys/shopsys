@@ -1,15 +1,15 @@
 import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
-import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { AnimatePresence } from 'framer-motion';
-import { TypeSimpleNotBlogArticleFragment } from 'graphql/requests/articlesInterface/articles/fragments/SimpleNotBlogArticleFragment.generated';
 import { useState } from 'react';
+import { FooterLink } from 'types/footerArticle';
 import { createAriaParameter } from 'utils/accessibility/createAriaParameter';
 import { twMergeCustom } from 'utils/twMerge';
+import { FooterMenuLinks } from './FooterMenuLinks';
 
 type FooterMenuItemProps = {
     title: string;
-    items: TypeSimpleNotBlogArticleFragment[];
+    items: FooterLink[];
 };
 
 export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
@@ -27,11 +27,7 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
                 <FooterMenuItemTitle title={title} />
 
                 <ul className="space-y-2 lg:space-y-4">
-                    {items.map((item) => (
-                        <li key={item.uuid}>
-                            <FooterMenuItemLink item={item} />
-                        </li>
-                    ))}
+                    <FooterMenuLinks items={items} />
                 </ul>
             </div>
 
@@ -60,11 +56,7 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
                         {isExpanded && (
                             <AnimateCollapseDiv className="block!" keyName={`footer-menu-${title}`}>
                                 <ul className="space-y-5 pt-5">
-                                    {items.map((item) => (
-                                        <li key={item.uuid}>
-                                            <FooterMenuItemLink item={item} />
-                                        </li>
-                                    ))}
+                                    <FooterMenuLinks items={items} />
                                 </ul>
                             </AnimateCollapseDiv>
                         )}
@@ -77,23 +69,4 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
 
 const FooterMenuItemTitle: FC<{ title: string }> = ({ title }) => {
     return <span className="font-secondary text-xs font-semibold tracking-wider uppercase">{title}</span>;
-};
-
-const FooterMenuItemLink: FC<{ item: TypeSimpleNotBlogArticleFragment }> = ({ item }) => {
-    // ArticleLink can point to any URL (product, category, external site, ...), so it must not be
-    // routed as an article detail page and has to go through the friendly URL resolution instead
-    const isArticleSite = item.__typename === 'ArticleSite';
-
-    return (
-        <ExtendedNextLink
-            className="font-secondary text-footer-foreground hover:text-footer-foreground block text-sm font-semibold tracking-wider no-underline hover:underline"
-            href={isArticleSite ? item.slug : item.url}
-            rel={item.external ? 'nofollow noreferrer noopener' : undefined}
-            skeletonType={isArticleSite ? 'article' : undefined}
-            target={item.external ? '_blank' : undefined}
-            type={isArticleSite ? 'article' : undefined}
-        >
-            {item.name}
-        </ExtendedNextLink>
-    );
 };
