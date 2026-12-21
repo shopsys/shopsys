@@ -105,6 +105,34 @@ class OrderItem
     protected $totalPriceWithVat;
 
     /**
+     * @var \Shopsys\FrameworkBundle\Component\Money\Money|null
+     */
+    #[AsMcpColumn(exposed: false)]
+    #[ORM\Column(type: 'money', precision: 20, scale: 6, nullable: true)]
+    protected $totalPriceBeforeDiscountWithVat;
+
+    /**
+     * @var \Shopsys\FrameworkBundle\Component\Money\Money|null
+     */
+    #[AsMcpColumn(exposed: false)]
+    #[ORM\Column(type: 'money', precision: 20, scale: 6, nullable: true)]
+    protected $totalPriceBeforeDiscountWithoutVat;
+
+    /**
+     * @var \Shopsys\FrameworkBundle\Component\Money\Money|null
+     */
+    #[AsMcpColumn(exposed: false)]
+    #[ORM\Column(type: 'money', precision: 20, scale: 6, nullable: true)]
+    protected $checkoutTotalPriceWithVat;
+
+    /**
+     * @var \Shopsys\FrameworkBundle\Component\Money\Money|null
+     */
+    #[AsMcpColumn(exposed: false)]
+    #[ORM\Column(type: 'money', precision: 20, scale: 6, nullable: true)]
+    protected $checkoutTotalPriceWithoutVat;
+
+    /**
      * @var string
      */
     #[AsMcpColumn]
@@ -295,6 +323,48 @@ class OrderItem
     }
 
     /**
+     * @return \Shopsys\FrameworkBundle\Model\Pricing\PriceInterface|null
+     */
+    public function getTotalPriceBeforeDiscount()
+    {
+        if ($this->totalPriceBeforeDiscountWithVat === null) {
+            return null;
+        }
+
+        return new Price($this->totalPriceBeforeDiscountWithoutVat, $this->totalPriceBeforeDiscountWithVat);
+    }
+
+    /**
+     * @param \Shopsys\FrameworkBundle\Model\Pricing\PriceInterface|null $price
+     */
+    public function setTotalPriceBeforeDiscount($price): void
+    {
+        $this->totalPriceBeforeDiscountWithVat = $price?->getPriceWithVat();
+        $this->totalPriceBeforeDiscountWithoutVat = $price?->getPriceWithoutVat();
+    }
+
+    /**
+     * @return \Shopsys\FrameworkBundle\Model\Pricing\PriceInterface|null
+     */
+    public function getCheckoutTotalPrice()
+    {
+        if ($this->checkoutTotalPriceWithVat === null) {
+            return null;
+        }
+
+        return new Price($this->checkoutTotalPriceWithoutVat, $this->checkoutTotalPriceWithVat);
+    }
+
+    /**
+     * @param \Shopsys\FrameworkBundle\Model\Pricing\PriceInterface|null $price
+     */
+    public function setCheckoutTotalPrice($price): void
+    {
+        $this->checkoutTotalPriceWithVat = $price?->getPriceWithVat();
+        $this->checkoutTotalPriceWithoutVat = $price?->getPriceWithoutVat();
+    }
+
+    /**
      * The total price property can be used when order item has prices that differ from current price calculation implementation.
      * Otherwise, it should be set to NULL (which means it will be calculated automatically).
      */
@@ -347,6 +417,17 @@ class OrderItem
 
     public function edit(OrderItemData $orderItemData): void
     {
+        if ($this->quantity !== $orderItemData->quantity
+            || !$this->getPrice()->equals($orderItemData->getUnitPrice())
+            || !BigDecimal::of($this->vatPercent)->isEqualTo($orderItemData->vatPercent)
+            || $this->hasForcedTotalPrice() === $orderItemData->usePriceCalculation
+            || ($this->hasForcedTotalPrice() && (!$this->totalPriceWithVat->equals($orderItemData->totalPriceWithVat)
+                || !$this->totalPriceWithoutVat->equals($orderItemData->totalPriceWithoutVat)))
+        ) {
+            $this->setTotalPriceBeforeDiscount(null);
+            $this->setCheckoutTotalPrice(null);
+        }
+
         $this->name = $orderItemData->name;
         $this->unitPriceWithoutVat = $orderItemData->unitPriceWithoutVat;
         $this->unitPriceWithVat = $orderItemData->unitPriceWithVat;

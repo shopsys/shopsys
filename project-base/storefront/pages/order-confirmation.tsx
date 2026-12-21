@@ -174,6 +174,7 @@ const OrderConfirmationPage: FC<ServerSidePropsType> = () => {
                         />
 
                         <OrderConfirmationSummary
+                            discountSummary={order.discountSummary}
                             giftVouchers={order.giftVouchers}
                             promoCode={order.promoCode}
                             remainingAmountToPay={order.remainingAmountToPay}

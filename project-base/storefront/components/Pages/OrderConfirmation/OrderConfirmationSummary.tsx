@@ -1,10 +1,12 @@
 import { Flag } from 'components/Basic/Flag/Flag';
+import { OrderDiscountSummary } from 'components/Blocks/OrderSummary/OrderDiscountSummary';
+import { TypeOrderDetailFragment } from 'graphql/requests/orders/fragments/OrderDetailFragment.generated';
 import { TypePriceFragment } from 'graphql/requests/prices/fragments/PriceFragment.generated';
 import { twJoin } from 'tailwind-merge';
 import { AppliedGiftVoucherType } from 'types/cart';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { isPriceVisible, mapPriceForCalculations } from 'utils/mappers/price';
+import { isPriceVisible } from 'utils/mappers/price';
 
 type OrderConfirmationSummaryProps = {
     promoCode?: string | null;
@@ -18,8 +20,7 @@ type OrderConfirmationSummaryProps = {
     };
     totalPrice: TypePriceFragment;
     roundingPrice?: TypePriceFragment | null;
-    totalItemsPriceBeforeDiscount?: TypePriceFragment | null;
-    totalDiscountPrice?: TypePriceFragment | null;
+    discountSummary: TypeOrderDetailFragment['discountSummary'];
     giftVouchers?: AppliedGiftVoucherType[];
     remainingAmountToPay?: string;
 };
@@ -30,18 +31,12 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
     transport,
     totalPrice,
     roundingPrice,
-    totalItemsPriceBeforeDiscount,
-    totalDiscountPrice,
+    discountSummary,
     giftVouchers,
     remainingAmountToPay,
 }) => {
     const formatPrice = useFormatPrice();
     const { t } = useTranslation();
-
-    const hasTotalDiscounts =
-        totalDiscountPrice &&
-        isPriceVisible(totalDiscountPrice.priceWithVat) &&
-        mapPriceForCalculations(totalDiscountPrice.priceWithVat) > 0;
 
     return (
         <div className="bg-background-more font-secondary flex flex-col gap-4 rounded-xl p-8 text-sm font-semibold">
@@ -81,27 +76,7 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
                 </div>
             )}
 
-            {hasTotalDiscounts && (
-                <div className="flex flex-col gap-4">
-                    {totalItemsPriceBeforeDiscount && isPriceVisible(totalItemsPriceBeforeDiscount.priceWithVat) && (
-                        <div className="border-border-less flex items-center justify-between gap-4 border-t pt-4">
-                            <span>{t('Price before discount')}</span>
-
-                            <span className="whitespace-nowrap">
-                                {formatPrice(totalItemsPriceBeforeDiscount.priceWithVat)}
-                            </span>
-                        </div>
-                    )}
-
-                    <div className="border-border-less flex items-center justify-between gap-4">
-                        <span className="text-price-discounted">{t('Save in total')}</span>
-
-                        <span className="text-price-discounted whitespace-nowrap">
-                            {formatPrice(totalDiscountPrice.priceWithVat)}
-                        </span>
-                    </div>
-                </div>
-            )}
+            <OrderDiscountSummary summary={discountSummary} />
 
             {isPriceVisible(totalPrice.priceWithVat) && isPriceVisible(totalPrice.priceWithoutVat) && (
                 <div className="border-border-less flex items-center justify-between gap-4 border-t-3 pt-4">

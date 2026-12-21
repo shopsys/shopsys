@@ -79,6 +79,7 @@
     * [Order](#order)
     * [OrderConfirmationPageContent](#orderconfirmationpagecontent)
     * [OrderConnection](#orderconnection)
+    * [OrderDiscountSummary](#orderdiscountsummary)
     * [OrderEdge](#orderedge)
     * [OrderItem](#orderitem)
     * [OrderItemConnection](#orderitemconnection)
@@ -7664,6 +7665,15 @@ Contact phone number data for delivery
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="order.discountsummary">discountSummary</strong></td>
+<td valign="top"><a href="#orderdiscountsummary">OrderDiscountSummary</a></td>
+<td>
+
+Historical product savings, when the original prices are known for all products
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="order.email">email</strong></td>
 <td valign="top"><a href="#string">String</a>!</td>
 <td>
@@ -8094,6 +8104,39 @@ Total number of orders
 </tbody>
 </table>
 
+### OrderDiscountSummary
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="orderdiscountsummary.totaldiscountprice">totalDiscountPrice</strong></td>
+<td valign="top"><a href="#price">Price</a>!</td>
+<td>
+
+Total savings from product prices, promotions and discount coupons
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="orderdiscountsummary.totalitemspricebeforediscount">totalItemsPriceBeforeDiscount</strong></td>
+<td valign="top"><a href="#price">Price</a>!</td>
+<td>
+
+Total price of the items before discounts
+
+</td>
+</tr>
+</tbody>
+</table>
+
 ### OrderEdge
 
 An edge in a connection.
@@ -8244,6 +8287,15 @@ Quantity still available for complaint after subtracting quantities claimed by c
 <td>
 
 Total price for the quantity of order item
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="orderitem.totalpricebeforediscount">totalPriceBeforeDiscount</strong></td>
+<td valign="top"><a href="#price">Price</a></td>
+<td>
+
+Original product line total at checkout, if recorded
 
 </td>
 </tr>

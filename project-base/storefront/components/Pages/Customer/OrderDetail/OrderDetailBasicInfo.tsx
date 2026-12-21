@@ -2,6 +2,7 @@ import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNext
 import { Flag } from 'components/Basic/Flag/Flag';
 import { WalletIcon } from 'components/Basic/Icon/WalletIcon';
 import { ExpectedDeliveryDateSummary } from 'components/Blocks/ExpectedDeliveryDateInfo/ExpectedDeliveryDateSummary';
+import { OrderDiscountSummary } from 'components/Blocks/OrderSummary/OrderDiscountSummary';
 import { useCurrentCustomerUserReviewedProductUuids } from 'components/Blocks/ProductReviews/useCurrentCustomerUserReviewedProductUuids';
 import { Button } from 'components/Forms/Button/Button';
 import {
@@ -24,7 +25,12 @@ import { useFormatDate } from 'utils/formatting/useFormatDate';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getImageAlt } from 'utils/imageAltText';
-import { getOrderPaymentItem, getOrderRoundingItem, getOrderTransportItem } from 'utils/mappers/order';
+import {
+    getIncludedPromotionUuids,
+    getOrderPaymentItem,
+    getOrderRoundingItem,
+    getOrderTransportItem,
+} from 'utils/mappers/order';
 import { isPriceVisible } from 'utils/mappers/price';
 import { isProductSellable } from 'utils/product/isProductSellable';
 import { OrderDetailOrderItem } from './OrderDetailOrderItem';
@@ -49,6 +55,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
     const orderTransport = getOrderTransportItem(order.items);
     const orderPayment = getOrderPaymentItem(order.items);
 
+    const includedPromotionUuids = getIncludedPromotionUuids(order.items);
     const filteredOrderItems = order.items.filter(
         (orderItem) =>
             ![
@@ -206,6 +213,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                             key={orderItem.name}
                             isOrderFromRegisteredCustomer={order.customerUser !== null}
                             orderItem={orderItem}
+                            isPriceIncludedInProduct={includedPromotionUuids.has(orderItem.uuid)}
                             orderUrlHash={order.urlHash}
                             orderUuid={order.uuid}
                             productReviewsAllowed={order.productReviewsAllowed}
@@ -236,6 +244,8 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                             <Flag type="discount">{order.promoCode}</Flag>
                         </div>
                     )}
+
+                    <OrderDiscountSummary summary={order.discountSummary} />
 
                     {isPriceVisible(order.totalPrice.priceWithVat) &&
                         isPriceVisible(order.totalPrice.priceWithoutVat) && (

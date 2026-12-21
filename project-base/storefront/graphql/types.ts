@@ -2196,6 +2196,8 @@ export type TypeOrder = {
   deliveryTelephone: Maybe<Scalars['String']['output']>;
   /** Contact phone number data for delivery */
   deliveryTelephoneData: Maybe<TypePhoneData>;
+  /** Historical product savings, when the original prices are known for all products */
+  discountSummary: Maybe<TypeOrderDiscountSummary>;
   /** The customer's email address */
   email: Scalars['String']['output'];
   /** Expected delivery date captured when the order was created; null when no delivery date could be promised */
@@ -2300,6 +2302,14 @@ export type TypeOrderConnection = {
   pageInfo: TypePageInfo;
   /** Total number of orders */
   totalCount: Scalars['Int']['output'];
+};
+
+export type TypeOrderDiscountSummary = {
+  __typename?: 'OrderDiscountSummary';
+  /** Total savings from product prices, promotions and discount coupons */
+  totalDiscountPrice: TypePrice;
+  /** Total price of the items before discounts */
+  totalItemsPriceBeforeDiscount: TypePrice;
 };
 
 /** An edge in a connection. */
@@ -2408,6 +2418,8 @@ export type TypeOrderItem = {
   remainingComplaintQuantity: Scalars['Int']['output'];
   /** Total price for the quantity of order item */
   totalPrice: TypePrice;
+  /** Original product line total at checkout, if recorded */
+  totalPriceBeforeDiscount: Maybe<TypePrice>;
   /** Transport method applied to the order */
   transport: Maybe<TypeTransport>;
   /** Type of the order item */

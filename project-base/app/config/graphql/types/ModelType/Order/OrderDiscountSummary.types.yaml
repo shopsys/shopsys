@@ -1,0 +1,4 @@
+OrderDiscountSummary:
+    type: object
+    inherits:
+        - 'OrderDiscountSummaryDecorator'

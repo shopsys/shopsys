@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\FrontendApiBundle\Functional\Order;
 
+use App\DataFixtures\Demo\OrderDataFixture;
+use App\Model\Order\Order;
 use Shopsys\FrameworkBundle\Model\Order\OrderFacade;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
@@ -57,6 +59,26 @@ class GetOrderAsUnauthenticatedCustomerUserTest extends GraphQlTestCase
             $this->assertArrayHasKey('customerUser', $responseData);
             $this->assertNull($responseData['customerUser']);
         }
+    }
+
+    public function testHistoricalOrderWithoutRecordedPricesHasNoDiscountSummary(): void
+    {
+        $order = $this->getReferenceForDomain(OrderDataFixture::ORDER_CANCELLED, 1, Order::class);
+        $this->assertNotEmpty($order->getProductItems());
+
+        foreach ($order->getItems() as $item) {
+            $item->setTotalPriceBeforeDiscount(null);
+            $item->setCheckoutTotalPrice(null);
+        }
+
+        $this->em->flush();
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/GetOrderQuery.graphql', [
+            'urlHash' => $order->getUrlHash(),
+        ]);
+        $responseData = $this->getResponseDataForGraphQlType($response, 'order');
+
+        $this->assertNull($responseData['discountSummary']);
     }
 
     public function testGetOrderReturnsError(): void

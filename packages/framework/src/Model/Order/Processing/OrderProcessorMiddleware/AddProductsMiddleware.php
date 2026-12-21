@@ -57,11 +57,11 @@ class AddProductsMiddleware implements OrderProcessorMiddlewareInterface
             $orderProcessingData->getDomainLocale(),
         );
 
-        $orderData->addItem($orderItemData);
-
         $sellingTotalPrice = $quantifiedPrices->sellingQuantifiedItemPrice->getTotalPrice();
         $basicTotalPrice = $quantifiedPrices->basicQuantifiedItemPrice->getTotalPrice();
 
+        $orderItemData->totalPriceBeforeDiscount = $basicTotalPrice;
+        $orderData->addItem($orderItemData);
         $orderData->addTotalPrice($sellingTotalPrice, OrderItemTypeEnum::TYPE_PRODUCT);
         $orderData->addBasicTotalItemsPrice($basicTotalPrice);
 
