@@ -1,3 +1,5 @@
+import { WrenchIcon } from 'components/Basic/Icon/WrenchIcon';
+import { Button } from 'components/Forms/Button/Button';
 import { ErrorLayout } from 'components/Layout/ErrorLayout';
 import { useRouter } from 'next/router';
 import { useEffect, useEffectEvent } from 'react';
@@ -23,10 +25,12 @@ export const Error503Content: FC = () => {
     return (
         <ErrorLayout>
             <ErrorPage
-                heading={t('The page is currently under maintenance.')}
-                statusCode="503"
-                text={t('Please try again later or contact us.')}
-            />
+                heading={t('We are doing maintenance')}
+                icon={WrenchIcon}
+                text={t('The shop will be back shortly.')}
+            >
+                <Button onClick={() => window.location.reload()}>{t('Try again')}</Button>
+            </ErrorPage>
         </ErrorLayout>
     );
 };

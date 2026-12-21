@@ -59,6 +59,7 @@ import { PlusIcon } from 'components/Basic/Icon/PlusIcon';
 import { ReceiptIcon } from 'components/Basic/Icon/ReceiptIcon';
 import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { SeznamIcon } from 'components/Basic/Icon/SeznamIcon';
+import { SignpostIcon } from 'components/Basic/Icon/SignpostIcon';
 import { SortIcon } from 'components/Basic/Icon/SortIcon';
 import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { StarIcon } from 'components/Basic/Icon/StarIcon';
@@ -309,6 +310,10 @@ export const StyleguideIcons = () => (
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <SeznamIcon className="size-8" />
             <code className="text-center text-xs break-all">SeznamIcon</code>
+        </div>
+        <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
+            <SignpostIcon className="size-8" />
+            <code className="text-center text-xs break-all">SignpostIcon</code>
         </div>
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <SortIcon className="size-8" />

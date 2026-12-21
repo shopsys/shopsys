@@ -96,8 +96,12 @@ vi.mock('components/Forms/Button/Button', () => ({
     ),
 }));
 
-vi.mock('components/Layout/PageHero/PageHero', () => ({
-    PageHero: ({ description }: { description: string }) => <p>{description}</p>,
+vi.mock('components/Forms/Button/LinkButton', () => ({
+    LinkButton: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
+}));
+
+vi.mock('components/Blocks/SignInHint/SignInHint', () => ({
+    SignInHint: () => null,
 }));
 
 vi.mock('components/Layout/VerticalStack/VerticalStack', () => ({
@@ -363,7 +367,7 @@ describe('Wishlist', () => {
         const { rerender } = render(<Wishlist />);
 
         expect(screen.getByText('Something went wrong.')).toBeInTheDocument();
-        expect(screen.queryByText(/Your wishlist is feeling empty/)).not.toBeInTheDocument();
+        expect(screen.queryByText('Your wishlist is empty')).not.toBeInTheDocument();
         expect(mocks.replace).not.toHaveBeenCalled();
 
         mocks.hasProductListError = false;
@@ -412,7 +416,7 @@ describe('Wishlist', () => {
         mocks.productCount = 0;
         rerender(<Wishlist />);
 
-        expect(screen.getByText(/Your wishlist is feeling empty/)).toBeInTheDocument();
+        expect(screen.getByText('Your wishlist is empty')).toBeInTheDocument();
         expect(screen.queryByTestId('products-list')).not.toBeInTheDocument();
         expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
         expect(mocks.replace).toHaveBeenCalledWith(

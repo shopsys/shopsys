@@ -1,10 +1,21 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
 import { Webline } from 'components/Layout/Webline/Webline';
-import { ErrorPageBody, ErrorPageBodyProps } from 'components/Pages/ErrorPage/ErrorPageBody';
+import { ElementType, ReactNode } from 'react';
 
-export const ErrorPage: FC<ErrorPageBodyProps> = ({ children, heading, statusCode, text }) => (
-    <Webline className="py-10 lg:py-20">
-        <ErrorPageBody heading={heading} statusCode={statusCode} text={text}>
+type ErrorPageProps = {
+    icon: ElementType;
+    heading: string;
+    text: ReactNode;
+};
+
+/**
+ * An error page says what happened in words and offers the next step (children): the status code itself means
+ * nothing to a customer.
+ */
+export const ErrorPage: FC<ErrorPageProps> = ({ icon, heading, text, children, tid }) => (
+    <Webline>
+        <EmptyState description={text} icon={icon} size="page" tid={tid} title={heading}>
             {children}
-        </ErrorPageBody>
+        </EmptyState>
     </Webline>
 );

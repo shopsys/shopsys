@@ -1,4 +1,5 @@
 import { Alert } from 'components/Basic/Alert/Alert';
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
 import { HeartIcon } from 'components/Basic/Icon/HeartIcon';
 import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
@@ -6,9 +7,10 @@ import { DeferredLastVisitedProducts } from 'components/Blocks/Product/LastVisit
 import { ProductListViewModeToggle } from 'components/Blocks/Product/ProductsList/ProductListViewModeToggle';
 import { ProductsCount } from 'components/Blocks/Product/ProductsList/ProductsCount';
 import { ProductsList } from 'components/Blocks/Product/ProductsList/ProductsList';
+import { SignInHint } from 'components/Blocks/SignInHint/SignInHint';
 import { SkeletonModuleWishlist } from 'components/Blocks/Skeleton/SkeletonModuleWishlist';
 import { Button } from 'components/Forms/Button/Button';
-import { PageHero } from 'components/Layout/PageHero/PageHero';
+import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { Webline } from 'components/Layout/Webline/Webline';
 import { PaginationProvider } from 'components/providers/PaginationProvider';
@@ -130,16 +132,18 @@ export const Wishlist: FC = () => {
                 )}
 
                 {totalCount === 0 && !isProductListFetching && !hasProductListError && (
-                    <PageHero
-                        actionHref="/"
-                        actionSkeletonType="homepage"
-                        actionTitle={t('Discover our products')}
+                    <EmptyState
+                        description={t('Save products with the heart to find them here.')}
                         icon={HeartIcon}
-                        title={t('Wishlist')}
-                        description={t(
-                            'Your wishlist is feeling empty! Add products you love so you can easily find them here later.',
-                        )}
-                    />
+                        size="page"
+                        title={t('Your wishlist is empty')}
+                    >
+                        <SignInHint content="wishlist" />
+
+                        <LinkButton href="/" skeletonType="homepage">
+                            {t('Discover products')}
+                        </LinkButton>
+                    </EmptyState>
                 )}
             </Webline>
 
