@@ -1,0 +1,4 @@
+FaqItem:
+    type: object
+    inherits:
+        - 'FaqItemDecorator'

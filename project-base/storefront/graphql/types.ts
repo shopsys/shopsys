@@ -1399,6 +1399,36 @@ export type TypeEditCustomerUserPersonalDataInput = {
   telephone: TypePhoneDataInput;
 };
 
+export type TypeFaqItem = {
+  __typename?: 'FaqItem';
+  /** Formatted answer */
+  answer: Scalars['String']['output'];
+  /** Question */
+  question: Scalars['String']['output'];
+  /** UUID */
+  uuid: Scalars['Uuid']['output'];
+};
+
+/** A connection to a list of items. */
+export type TypeFaqItemConnection = {
+  __typename?: 'FaqItemConnection';
+  /** Information to aid in pagination. */
+  edges: Maybe<Array<Maybe<TypeFaqItemEdge>>>;
+  /** Information to aid in pagination. */
+  pageInfo: TypePageInfo;
+  /** Total number of visible FAQ items */
+  totalCount: Scalars['Int']['output'];
+};
+
+/** An edge in a connection. */
+export type TypeFaqItemEdge = {
+  __typename?: 'FaqItemEdge';
+  /** A cursor for use in pagination. */
+  cursor: Scalars['String']['output'];
+  /** The item at the end of the edge. */
+  node: Maybe<TypeFaqItem>;
+};
+
 /** Represents a downloadable file */
 export type TypeFile = {
   __typename?: 'File';
@@ -3501,6 +3531,8 @@ export type TypeQuery = {
   customerUserRoleGroups: Array<TypeCustomerUserRoleGroup>;
   /** Returns all customer users assigned to the current customer */
   customerUsers: Array<TypeBaseCustomerUser>;
+  /** Visible questions and answers in display order for the current domain */
+  faqItems: TypeFaqItemConnection;
   /** Returns a flag by uuid or url slug */
   flag: Maybe<TypeFlag>;
   /** Returns a complete list of the flags */
@@ -3692,6 +3724,14 @@ export type TypeQueryCurrentCustomerUserProductReviewsArgs = {
   first: InputMaybe<Scalars['Int']['input']>;
   last: InputMaybe<Scalars['Int']['input']>;
   productUuid: InputMaybe<Scalars['Uuid']['input']>;
+};
+
+
+export type TypeQueryFaqItemsArgs = {
+  after: InputMaybe<Scalars['String']['input']>;
+  before: InputMaybe<Scalars['String']['input']>;
+  first: InputMaybe<Scalars['Int']['input']>;
+  last: InputMaybe<Scalars['Int']['input']>;
 };
 
 
