@@ -1,0 +1,8 @@
+mutation AddProductsToCartTwice($items: [AddProductsToCartItemInput!]!) {
+    first: AddProductsToCart(input: { items: $items }) {
+        uuid
+    }
+    second: AddProductsToCart(input: { items: $items }) {
+        uuid
+    }
+}
