@@ -1,0 +1,11 @@
+AddProductsToCartInputDecorator:
+    type: input-object
+    decorator: true
+    inherits:
+        - 'CartInput'
+    config:
+        fields:
+            items:
+                type: "[AddProductsToCartItemInput!]!"
+                description: "Products to add to the cart"
+                validation: cascade

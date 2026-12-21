@@ -52,6 +52,22 @@ export type TypeAddProductResult = {
   notOnStockQuantity: Scalars['Int']['output'];
 };
 
+export type TypeAddProductsToCartInput = {
+  /** Cart identifier, new cart will be created if not provided and customer is not logged in */
+  cartUuid?: InputMaybe<Scalars['Uuid']['input']>;
+  /** Products to add to the cart */
+  items: Array<TypeAddProductsToCartItemInput>;
+};
+
+export type TypeAddProductsToCartItemInput = {
+  /** True if quantity should be set no matter the current state of the cart. False if quantity should be added to the already existing same item in the cart */
+  isAbsoluteQuantity?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Product UUID */
+  productUuid: Scalars['Uuid']['input'];
+  /** Item quantity */
+  quantity: Scalars['Int']['input'];
+};
+
 export type TypeAddToCartInput = {
   /** Cart identifier, new cart will be created if not provided and customer is not logged in */
   cartUuid?: InputMaybe<Scalars['Uuid']['input']>;
@@ -666,7 +682,7 @@ export type TypeCartModificationsResult = {
 
 export type TypeCartMultipleAddedProductModificationsResult = {
   __typename?: 'CartMultipleAddedProductModificationsResult';
-  /** Names of all order items that could not be added to the cart, including the items whose product is no longer available */
+  /** Names of all products that could not be added to the cart by AddOrderItemsToCart or AddProductsToCart, including the order items whose product is no longer available */
   notAddedProductNames: Array<Scalars['String']['output']>;
 };
 
@@ -1733,6 +1749,8 @@ export type TypeMutation = {
   AddOrderItemsToCart: TypeCart;
   /** Adds a product to a product list */
   AddProductToList: TypeProductList;
+  /** Add several products to cart at once, products that cannot be added are skipped and the ones visible on the domain are reported in modifications */
+  AddProductsToCart: TypeCart;
   /** Add product to cart for future checkout */
   AddToCart: TypeAddToCartResult;
   /** Apply a code as either a promo code or a gift voucher, whichever it matches */
@@ -1832,6 +1850,11 @@ export type TypeMutationAddOrderItemsToCartArgs = {
 
 export type TypeMutationAddProductToListArgs = {
   input: TypeProductListUpdateInput;
+};
+
+
+export type TypeMutationAddProductsToCartArgs = {
+  input: TypeAddProductsToCartInput;
 };
 
 

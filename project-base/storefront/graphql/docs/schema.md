@@ -143,6 +143,8 @@
   * [Inputs](#inputs)
     * [AddNewCustomerUserDataInput](#addnewcustomeruserdatainput)
     * [AddOrderItemsToCartInput](#addorderitemstocartinput)
+    * [AddProductsToCartInput](#addproductstocartinput)
+    * [AddProductsToCartItemInput](#addproductstocartiteminput)
     * [AddToCartInput](#addtocartinput)
     * [ApplyCodeToCartInput](#applycodetocartinput)
     * [CartInput](#cartinput)
@@ -1576,6 +1578,20 @@ Fills cart based on a given order, possibly merging it with the current cart
 <tr>
 <td colspan="2" align="right" valign="top">input</td>
 <td valign="top"><a href="#addorderitemstocartinput">AddOrderItemsToCartInput</a>!</td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="mutation.addproductstocart">AddProductsToCart</strong></td>
+<td valign="top"><a href="#cart">Cart</a>!</td>
+<td>
+
+Add several products to cart at once, products that cannot be added are skipped and the ones visible on the domain are reported in modifications
+
+</td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">input</td>
+<td valign="top"><a href="#addproductstocartinput">AddProductsToCartInput</a>!</td>
 <td></td>
 </tr>
 <tr>
@@ -4119,7 +4135,7 @@ Cart item UUID
 <td valign="top">[<a href="#string">String</a>!]!</td>
 <td>
 
-Names of all order items that could not be added to the cart, including the items whose product is no longer available
+Names of all products that could not be added to the cart by AddOrderItemsToCart or AddProductsToCart, including the order items whose product is no longer available
 
 </td>
 </tr>
@@ -13305,6 +13321,79 @@ UUID of the order based on which the cart should be prefilled
 <td>
 
 Information if the prefilled cart should be merged with the current cart
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### AddProductsToCartInput
+
+<table>
+<thead>
+<tr>
+<th colspan="2" align="left">Field</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="addproductstocartinput.cartuuid">cartUuid</strong></td>
+<td valign="top"><a href="#uuid">Uuid</a></td>
+<td>
+
+Cart identifier, new cart will be created if not provided and customer is not logged in
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="addproductstocartinput.items">items</strong></td>
+<td valign="top">[<a href="#addproductstocartiteminput">AddProductsToCartItemInput</a>!]!</td>
+<td>
+
+Products to add to the cart
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### AddProductsToCartItemInput
+
+<table>
+<thead>
+<tr>
+<th colspan="2" align="left">Field</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="addproductstocartiteminput.isabsolutequantity">isAbsoluteQuantity</strong></td>
+<td valign="top"><a href="#boolean">Boolean</a></td>
+<td>
+
+True if quantity should be set no matter the current state of the cart. False if quantity should be added to the already existing same item in the cart
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="addproductstocartiteminput.productuuid">productUuid</strong></td>
+<td valign="top"><a href="#uuid">Uuid</a>!</td>
+<td>
+
+Product UUID
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="addproductstocartiteminput.quantity">quantity</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+Item quantity
 
 </td>
 </tr>

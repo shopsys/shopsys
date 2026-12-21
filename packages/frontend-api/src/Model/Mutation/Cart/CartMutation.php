@@ -51,6 +51,26 @@ class CartMutation extends AbstractMutation
         return new AddToCartResult($cartWithModifications, $addProductResult);
     }
 
+    public function addProductsToCartMutation(
+        Argument $argument,
+        InputValidator $validator,
+    ): CartWithModificationsResult {
+        $validator->validate();
+
+        $input = $argument['input'];
+
+        $customerUser = $this->currentCustomerUser->findCurrentCustomerUser();
+
+        $cart = $this->cartApiFacade->getCartCreateIfNotExists($customerUser, $input['cartUuid']);
+
+        $notAddedProductNames = $this->cartApiFacade->addProductsToCart($input['items'], $cart);
+
+        $cartWithModificationsResult = $this->cartWatcherFacade->getCheckedCartWithModifications($cart);
+        $cartWithModificationsResult->addProductNamesNotAddedByMultipleAddition($notAddedProductNames);
+
+        return $cartWithModificationsResult;
+    }
+
     public function removeFromCartMutation(Argument $argument, InputValidator $validator): ?CartWithModificationsResult
     {
         $validator->validate();
