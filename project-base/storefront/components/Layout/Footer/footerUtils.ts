@@ -41,7 +41,7 @@ export const useFooterArticles = () => {
         },
     ];
 
-    return footerArticles;
+    return footerArticles.filter((group) => group.items.length > 0);
 };
 
 const filterArticlesByPlacement = (

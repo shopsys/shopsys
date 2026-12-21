@@ -2,6 +2,7 @@ import { AdvertsQueryDocument } from 'graphql/requests/adverts/queries/AdvertsQu
 import { ArticlesQueryDocument } from 'graphql/requests/articlesInterface/articles/queries/ArticlesQuery.generated';
 import { CurrentCustomerUserAuthQueryDocument } from 'graphql/requests/customer/queries/CurrentCustomerUserAuthQuery.generated';
 import { CurrentCustomerUserQueryDocument } from 'graphql/requests/customer/queries/CurrentCustomerUserQuery.generated';
+import { FaqCountQueryDocument } from 'graphql/requests/faq/queries/FaqCountQuery.generated';
 import { NavigationQueryDocument } from 'graphql/requests/navigation/queries/NavigationQuery.generated';
 import { NotificationBarsDocument } from 'graphql/requests/notificationBars/queries/NotificationBarsQuery.generated';
 import { SeoPageQueryDocument } from 'graphql/requests/seoPage/queries/SeoPageQuery.generated';
@@ -74,6 +75,7 @@ describe('prefetchLayoutQueries', () => {
             { query: CurrentCustomerUserAuthQueryDocument, variables: undefined },
             { query: NotificationBarsDocument, variables: undefined },
             { query: NavigationQueryDocument, variables: undefined },
+            { query: FaqCountQueryDocument, variables: undefined },
             {
                 query: ArticlesQueryDocument,
                 variables: {
@@ -89,7 +91,7 @@ describe('prefetchLayoutQueries', () => {
             { query: AdvertsQueryDocument, variables: { positionNames: ['header', 'footer'], categoryUuid: null } },
             { query: SettingsQueryDocument, variables: undefined },
         ]);
-        expect(result.resolvedQueries).toHaveLength(6);
+        expect(result.resolvedQueries).toHaveLength(7);
         expect(result.seoPageSlug).toBeNull();
     });
 
@@ -108,7 +110,7 @@ describe('prefetchLayoutQueries', () => {
             query: CurrentCustomerUserQueryDocument,
             variables: undefined,
         });
-        expect(result.resolvedQueries).toHaveLength(6);
+        expect(result.resolvedQueries).toHaveLength(7);
     });
 
     test('fetches only customer and additional queries on client-side data request', async () => {
@@ -145,7 +147,7 @@ describe('prefetchLayoutQueries', () => {
             query: SeoPageQueryDocument,
             variables: { pageSlug: 'seo-slug' },
         });
-        expect(result.resolvedQueries).toHaveLength(7);
+        expect(result.resolvedQueries).toHaveLength(8);
         expect(result.seoPageSlug).toBe('seo-slug');
     });
 });
