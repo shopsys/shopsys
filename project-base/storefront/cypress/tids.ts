@@ -97,6 +97,8 @@ export enum TIDs {
     simple_navigation_image = 'simple_navigation_image',
     category_bestseller_image = 'category_bestseller_image',
     last_visited_products = 'last_visited_products',
+    empty_page_suggestions_categories = 'empty_page_suggestions_categories',
+    empty_page_suggestions_our_tips = 'empty_page_suggestions_our_tips',
 
     // Cart
     pages_cart_list_item_ = 'pages_cart_list_item_',

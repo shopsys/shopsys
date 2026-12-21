@@ -1,0 +1,10 @@
+query EmptyPageSuggestionsQuery @redisCachePerPricingGroup(ttl: 3600) {
+    autocompleteFavorites {
+        products {
+            ...ListedProductFragment
+        }
+        categories {
+            ...ListedCategoryFragment
+        }
+    }
+}

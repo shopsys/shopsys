@@ -35,6 +35,13 @@ type UseSearchProductsDataOptions = {
     totalProductCount?: number;
 };
 
+/**
+ * The price range of the filter covers all products of the search regardless of the selected filter, so a zero
+ * maximum means that the search itself found no product and the filter and sorting have nothing to work with.
+ */
+export const isSearchWithoutAnyProducts = (searchProductsData: TypeSearchResultsConnectionFragment): boolean =>
+    !searchProductsData.totalCount && parseFloat(searchProductsData.productFilterOptions.maximalPrice) === 0;
+
 export const useSearchProductsData = ({
     searchProductsDataFromMainQuery,
     totalProductCount,

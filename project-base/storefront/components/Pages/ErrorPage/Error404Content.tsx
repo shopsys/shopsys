@@ -1,4 +1,6 @@
+import { EmptyPageSuggestions } from 'components/Blocks/EmptyPageSuggestions/EmptyPageSuggestions';
 import { CommonLayout } from 'components/Layout/CommonLayout';
+import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { GtmPageType } from 'gtm/enums/GtmPageType';
 import { useGtmStaticPageReadyEvent } from 'gtm/factories/useGtmStaticPageReadyEvent';
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
@@ -14,13 +16,17 @@ export const Error404Content: FC = () => {
 
     return (
         <CommonLayout defaultTitle={t('Something wrong happened... Page not found')}>
-            <ErrorPage
-                heading={t('This page got lost.')}
-                statusCode={t('404')}
-                text={t('The address may be wrong, but there is still plenty to discover.')}
-            >
-                <ErrorPageUsefulLinks />
-            </ErrorPage>
+            <VerticalStack gap="md">
+                <ErrorPage
+                    heading={t('This page got lost.')}
+                    statusCode={t('404')}
+                    text={t('The address may be wrong, but there is still plenty to discover.')}
+                >
+                    <ErrorPageUsefulLinks />
+                </ErrorPage>
+
+                <EmptyPageSuggestions />
+            </VerticalStack>
         </CommonLayout>
     );
 };

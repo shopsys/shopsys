@@ -1,6 +1,7 @@
 import { Alert } from 'components/Basic/Alert/Alert';
 import { CompareIcon } from 'components/Basic/Icon/CompareIcon';
 import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
+import { EmptyPageSuggestions } from 'components/Blocks/EmptyPageSuggestions/EmptyPageSuggestions';
 import { SkeletonModuleComparison } from 'components/Blocks/Skeleton/SkeletonModuleComparison';
 import { Button } from 'components/Forms/Button/Button';
 import { PageHero } from 'components/Layout/PageHero/PageHero';
@@ -35,6 +36,7 @@ export const ProductComparison: FC = () => {
         }
     }, [products]);
     const title = `${t('Product comparison')}${products.length ? ` (${products.length})` : ''}`;
+    const isComparisonEmpty = !isLoading && !products.length && !hasProductListError;
 
     return (
         <VerticalStack gap="md">
@@ -117,6 +119,8 @@ export const ProductComparison: FC = () => {
                     </Alert>
                 )}
             </Webline>
+
+            {isComparisonEmpty && <EmptyPageSuggestions />}
         </VerticalStack>
     );
 };
