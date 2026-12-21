@@ -56,6 +56,9 @@
     * [CustomerUserProductReviewEdge](#customeruserproductreviewedge)
     * [CustomerUserRoleGroup](#customeruserrolegroup)
     * [DeliveryAddress](#deliveryaddress)
+    * [FaqItem](#faqitem)
+    * [FaqItemConnection](#faqitemconnection)
+    * [FaqItemEdge](#faqitemedge)
     * [File](#file)
     * [Flag](#flag)
     * [FlagFilterOption](#flagfilteroption)
@@ -782,6 +785,35 @@ Returns customer user role groups the current customer user can assign
 Returns all customer users assigned to the current customer
 
 </td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="query.faqitems">faqItems</strong></td>
+<td valign="top"><a href="#faqitemconnection">FaqItemConnection</a>!</td>
+<td>
+
+Visible questions and answers in display order for the current domain
+
+</td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">after</td>
+<td valign="top"><a href="#string">String</a></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">before</td>
+<td valign="top"><a href="#string">String</a></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">first</td>
+<td valign="top"><a href="#int">Int</a></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">last</td>
+<td valign="top"><a href="#int">Int</a></td>
+<td></td>
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="query.flag">flag</strong></td>
@@ -6006,6 +6038,127 @@ Delivery address phone number data
 <td>
 
 UUID
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### FaqItem
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitem.answer">answer</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Formatted answer
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitem.question">question</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Question
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitem.uuid">uuid</strong></td>
+<td valign="top"><a href="#uuid">Uuid</a>!</td>
+<td>
+
+UUID
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### FaqItemConnection
+
+A connection to a list of items.
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitemconnection.edges">edges</strong></td>
+<td valign="top">[<a href="#faqitemedge">FaqItemEdge</a>]</td>
+<td>
+
+Information to aid in pagination.
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitemconnection.pageinfo">pageInfo</strong></td>
+<td valign="top"><a href="#pageinfo">PageInfo</a>!</td>
+<td>
+
+Information to aid in pagination.
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitemconnection.totalcount">totalCount</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+Total number of visible FAQ items
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### FaqItemEdge
+
+An edge in a connection.
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitemedge.cursor">cursor</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+A cursor for use in pagination.
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="faqitemedge.node">node</strong></td>
+<td valign="top"><a href="#faqitem">FaqItem</a></td>
+<td>
+
+The item at the end of the edge.
 
 </td>
 </tr>

@@ -1,0 +1,16 @@
+query FaqItemsQuery($first: Int!, $after: String) {
+    faqItems(first: $first, after: $after) {
+        edges {
+            node {
+                uuid
+                question
+                answer
+            }
+        }
+        pageInfo {
+            hasNextPage
+            endCursor
+        }
+        totalCount
+    }
+}
