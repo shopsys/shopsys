@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AutocompleteSearch } from 'components/Layout/Header/AutocompleteSearch/AutocompleteSearch';
 import { CookiesStoreProvider } from 'components/providers/CookiesStoreProvider';
@@ -7,7 +7,7 @@ import {
     useAutocompleteFavoritesQuery,
 } from 'graphql/requests/autocomplete/queries/AutocompleteFavoritesQuery.generated';
 import { createRecentSearchesSlice, type RecentSearchesSlice } from 'store/slices/createRecentSearchesSlice';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { createProduct } from 'vitest/helpers/productFixture';
 import { create, useStore } from 'zustand';
 
@@ -27,6 +27,7 @@ vi.mock('graphql/requests/search/queries/AutocompleteSearchQuery.generated', () 
 }));
 
 type AutocompleteSearchPopupMockProps = {
+    areAutocompleteSearchDataFetching: boolean;
     showFavorites: boolean;
     recentSearches: string[];
     onRecentSearch: (query: string) => void;
@@ -36,7 +37,12 @@ type AutocompleteSearchPopupMockProps = {
 vi.mock('next/dynamic', () => ({
     default:
         () =>
-        ({ showFavorites, recentSearches, onRecentSearch }: AutocompleteSearchPopupMockProps) => (
+        ({
+            areAutocompleteSearchDataFetching,
+            showFavorites,
+            recentSearches,
+            onRecentSearch,
+        }: AutocompleteSearchPopupMockProps) => (
             <div data-testid="autocomplete-popup">
                 {recentSearches.length > 0 && `Recent searches: ${recentSearches.join(', ')}`}
                 {recentSearches.map((recentSearch) => (
@@ -46,6 +52,16 @@ vi.mock('next/dynamic', () => ({
                 ))}
                 {showFavorites && 'Favorites'}
                 {!showFavorites && recentSearches.length === 0 && 'Search results'}
+                {areAutocompleteSearchDataFetching && ' are loading'}
+                <a data-autocomplete-item href="/phones">
+                    Phones
+                </a>
+                <a data-autocomplete-item className="hidden" href="/hidden-product">
+                    Hidden product
+                </a>
+                <a data-autocomplete-item href="/iphone">
+                    iPhone
+                </a>
             </div>
         ),
 }));
@@ -109,10 +125,24 @@ describe('AutocompleteSearch popup visibility', () => {
             'categories',
             {
                 ...emptyFavorites,
-                categories: [{ __typename: 'Category', uuid: 'category', name: 'Electronics', slug: '/electronics' }],
+                categories: [
+                    {
+                        __typename: 'Category',
+                        uuid: 'category',
+                        name: 'Electronics',
+                        slug: '/electronics',
+                        mainImage: null,
+                    },
+                ],
             },
         ],
-        ['brands', { ...emptyFavorites, brands: [{ __typename: 'Brand', name: 'Apple', slug: '/apple' }] }],
+        [
+            'brands',
+            {
+                ...emptyFavorites,
+                brands: [{ __typename: 'Brand', uuid: 'brand', name: 'Apple', slug: '/apple', mainImage: null }],
+            },
+        ],
     ] satisfies [string, TypeAutocompleteFavoritesQuery['autocompleteFavorites']][])(
         'opens recommendations on mobile when only %s are configured',
         async (_, favorites) => {
@@ -142,6 +172,16 @@ describe('AutocompleteSearch popup visibility', () => {
 
         expect(input).toHaveValue('');
         expect(screen.queryByTestId('autocomplete-popup')).not.toBeInTheDocument();
+    });
+
+    test('keeps the results loading until the typed query is the searched one', async () => {
+        const user = userEvent.setup();
+        render(<AutocompleteSearch shouldRenderResultsOverlay={false} />, { wrapper: CookiesStoreProvider });
+
+        await user.type(screen.getByRole('searchbox'), 'apple');
+
+        expect(screen.getByTestId('autocomplete-popup')).toHaveTextContent('Search results are loading');
+        await waitFor(() => expect(screen.getByTestId('autocomplete-popup')).not.toHaveTextContent('are loading'));
     });
 
     test('opens recent searches without recommendations and hides them as soon as the user types', async () => {
@@ -184,5 +224,71 @@ describe('AutocompleteSearch popup visibility', () => {
             query: { q: 'laptop', source: 'recentSearch' },
         });
         expect(recentSearchesStore.getState().recentSearches).toEqual(['laptop', 'phone']);
+    });
+});
+
+describe('AutocompleteSearch keyboard', () => {
+    const offsetParentDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetParent');
+    const scrollIntoViewMock = vi.fn();
+
+    beforeEach(() => {
+        mockFavorites(emptyFavorites);
+        scrollIntoViewMock.mockClear();
+        // jsdom does not scroll, the popup scrolls a focused result above the link that stays at its bottom
+        window.HTMLElement.prototype.scrollIntoView = scrollIntoViewMock;
+        // jsdom does not lay out the page, so a result counts as visible unless it is hidden by its class
+        Object.defineProperty(HTMLElement.prototype, 'offsetParent', {
+            configurable: true,
+            get() {
+                return this.classList.contains('hidden') ? null : this.parentNode;
+            },
+        });
+    });
+
+    afterEach(() => {
+        if (offsetParentDescriptor) {
+            Object.defineProperty(HTMLElement.prototype, 'offsetParent', offsetParentDescriptor);
+        }
+    });
+
+    const renderWithQuery = async () => {
+        const user = userEvent.setup();
+        render(<AutocompleteSearch shouldRenderResultsOverlay={false} />, { wrapper: CookiesStoreProvider });
+        const input = screen.getByRole('searchbox');
+
+        await user.type(input, 'apple');
+        await screen.findByTestId('autocomplete-popup');
+
+        return { user, input };
+    };
+
+    test('moves through the visible results with the arrows and back to the field', async () => {
+        const { user, input } = await renderWithQuery();
+
+        await user.keyboard('{ArrowDown}');
+        expect(screen.getByRole('link', { name: 'Phones' })).toHaveFocus();
+        expect(scrollIntoViewMock).toHaveBeenCalledWith({ block: 'nearest' });
+
+        await user.keyboard('{ArrowDown}{ArrowDown}');
+        expect(screen.getByRole('link', { name: 'iPhone' })).toHaveFocus();
+
+        await user.keyboard('{ArrowUp}{ArrowUp}');
+        expect(input).toHaveFocus();
+    });
+
+    test('tells what Enter does in the field and on a result', async () => {
+        const { user } = await renderWithQuery();
+
+        expect(screen.getByText('↵ Enter key: search')).toBeInTheDocument();
+
+        await user.keyboard('{ArrowDown}');
+
+        expect(screen.getByText('↵ Enter key: open')).toBeInTheDocument();
+    });
+
+    test('shows no Enter hint for an empty field', () => {
+        render(<AutocompleteSearch shouldRenderResultsOverlay={false} />, { wrapper: CookiesStoreProvider });
+
+        expect(screen.queryByText(/Enter key/)).not.toBeInTheDocument();
     });
 });

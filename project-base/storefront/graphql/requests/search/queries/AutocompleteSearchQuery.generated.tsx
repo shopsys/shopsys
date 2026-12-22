@@ -2,11 +2,11 @@
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-import { SimpleBrandFragment } from '../../brands/fragments/SimpleBrandFragment.generated';
-import { SimpleCategoryFragment } from '../../categories/fragments/SimpleCategoryFragment.generated';
+import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
+import { ListedBrandFragment } from '../../brands/fragments/ListedBrandFragment.generated';
+import { ListedCategoryFragment } from '../../categories/fragments/ListedCategoryFragment.generated';
 import { CompactProductFragment } from '../../products/fragments/CompactProductFragment.generated';
 import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.generated';
-import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
 import { ListedProductPriceFragment } from '../../products/fragments/ListedProductPriceFragment.generated';
 import { AvailabilityFragment } from '../../availabilities/fragments/AvailabilityFragment.generated';
 import * as Urql from 'urql';
@@ -49,8 +49,8 @@ export type TypeAutocompleteSearchQueryVariables = Exact<{
 
 export type TypeAutocompleteSearchQuery = { articlesSearch: Array<
     | { __typename: 'ArticleSite', uuid: string, name: string, slug: string }
-    | { __typename: 'BlogArticle', name: string, slug: string }
-  >, brandSearch: Array<{ __typename: 'Brand', name: string, slug: string }>, categoriesSearch: { __typename: 'CategoryConnection', totalCount: number, edges: Array<{ __typename: 'CategoryEdge', node: { __typename: 'Category', uuid: string, name: string, slug: string } | null } | null> | null }, productsSearch: { __typename: 'ProductConnection', totalCount: number, edges: Array<{ __typename: 'ProductEdge', node:
+    | { __typename: 'BlogArticle', name: string, slug: string, mainImage: { __typename: 'Image', name: string | null, url: string } | null }
+  >, brandSearch: Array<{ __typename: 'Brand', uuid: string, name: string, slug: string, mainImage: { __typename: 'Image', name: string | null, url: string } | null }>, categoriesSearch: { __typename: 'CategoryConnection', totalCount: number, edges: Array<{ __typename: 'CategoryEdge', node: { __typename: 'Category', uuid: string, name: string, slug: string, mainImage: { __typename: 'Image', name: string | null, url: string } | null } | null } | null> | null }, productsSearch: { __typename: 'ProductConnection', totalCount: number, edges: Array<{ __typename: 'ProductEdge', node:
         | { __typename: 'MainVariant', variantsCount: number, id: number, uuid: string, slug: string, fullName: string, isSellingDenied: boolean, expectedRestockingDate: string | null, catalogNumber: string, isMainVariant: boolean, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, flags: Array<{ __typename: 'Flag', uuid: string, name: string, rgbColor: string }>, mainImage: { __typename: 'Image', name: string | null, url: string } | null, price: { __typename: 'ProductPrice', priceWithVat: string, priceWithoutVat: string, vatAmount: string, isPriceFrom: boolean, percentageDiscount: number | null, basicPrice: { __typename: 'Price', priceWithVat: string } }, availability: { __typename: 'Availability', name: string, status: Types.TypeAvailabilityStatusEnum }, brand: { __typename: 'Brand', name: string } | null, categories: Array<{ __typename: 'Category', name: string }>, reviewsSummary: { __typename: 'ProductReviewsSummary', averageRating: number | null, totalCount: number } | null }
         | { __typename: 'RegularProduct', id: number, uuid: string, slug: string, fullName: string, isSellingDenied: boolean, expectedRestockingDate: string | null, catalogNumber: string, isMainVariant: boolean, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, flags: Array<{ __typename: 'Flag', uuid: string, name: string, rgbColor: string }>, mainImage: { __typename: 'Image', name: string | null, url: string } | null, price: { __typename: 'ProductPrice', priceWithVat: string, priceWithoutVat: string, vatAmount: string, isPriceFrom: boolean, percentageDiscount: number | null, basicPrice: { __typename: 'Price', priceWithVat: string } }, availability: { __typename: 'Availability', name: string, status: Types.TypeAvailabilityStatusEnum }, brand: { __typename: 'Brand', name: string } | null, categories: Array<{ __typename: 'Category', name: string }>, reviewsSummary: { __typename: 'ProductReviewsSummary', averageRating: number | null, totalCount: number } | null }
         | { __typename: 'Variant', id: number, uuid: string, slug: string, fullName: string, isSellingDenied: boolean, expectedRestockingDate: string | null, catalogNumber: string, isMainVariant: boolean, productType: Types.TypeProductTypeEnum, mainVariant: { __typename: 'MainVariant', reviewsSummary: { __typename: 'ProductReviewsSummary', averageRating: number | null, totalCount: number } | null } | null, mainCategory: { name: string } | null, flags: Array<{ __typename: 'Flag', uuid: string, name: string, rgbColor: string }>, mainImage: { __typename: 'Image', name: string | null, url: string } | null, price: { __typename: 'ProductPrice', priceWithVat: string, priceWithoutVat: string, vatAmount: string, isPriceFrom: boolean, percentageDiscount: number | null, basicPrice: { __typename: 'Price', priceWithVat: string } }, availability: { __typename: 'Availability', name: string, status: Types.TypeAvailabilityStatusEnum }, brand: { __typename: 'Brand', name: string } | null, categories: Array<{ __typename: 'Category', name: string }>, reviewsSummary: { __typename: 'ProductReviewsSummary', averageRating: number | null, totalCount: number } | null }
@@ -75,6 +75,9 @@ export const AutocompleteSearchQueryDocument = gql`
     ... on BlogArticle {
       name
       slug
+      mainImage {
+        ...ImageFragment
+      }
     }
   }
   brandSearch(
@@ -84,7 +87,7 @@ export const AutocompleteSearchQueryDocument = gql`
       userIdentifier: $userIdentifier
     }
   ) {
-    ...SimpleBrandFragment
+    ...ListedBrandFragment
   }
   categoriesSearch(
     searchInput: {
@@ -99,7 +102,7 @@ export const AutocompleteSearchQueryDocument = gql`
     edges {
       __typename
       node {
-        ...SimpleCategoryFragment
+        ...ListedCategoryFragment
       }
     }
   }
@@ -122,11 +125,11 @@ export const AutocompleteSearchQueryDocument = gql`
     }
   }
 }
-    ${SimpleBrandFragment}
-${SimpleCategoryFragment}
+    ${ImageFragment}
+${ListedBrandFragment}
+${ListedCategoryFragment}
 ${CompactProductFragment}
 ${SimpleFlagFragment}
-${ImageFragment}
 ${ListedProductPriceFragment}
 ${AvailabilityFragment}`;
 

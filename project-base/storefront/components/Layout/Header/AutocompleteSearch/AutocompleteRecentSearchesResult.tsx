@@ -6,8 +6,9 @@ import { GtmSectionType } from 'gtm/enums/GtmSectionType';
 import { onGtmAutocompleteResultClickEventHandler } from 'gtm/handlers/onGtmAutocompleteResultClickEventHandler';
 import { onGtmDeleteKeywordEventHandler } from 'gtm/handlers/onGtmDeleteKeywordEventHandler';
 import { usePersistStore } from 'store/usePersistStore';
+import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { SearchResultSectionGroup, SearchResultSectionTitle } from './AutocompleteSearchPopup';
+import { AUTOCOMPLETE_CHIP_ROW_TW_CLASS } from './constants';
 
 type AutocompleteRecentSearchesResultProps = {
     recentSearches: string[];
@@ -46,8 +47,8 @@ export const AutocompleteRecentSearchesResult: FC<AutocompleteRecentSearchesResu
 
     return (
         <div data-tid={TIDs.layout_header_search_autocomplete_popup_recent_searches}>
-            <div className="flex items-baseline justify-between gap-4">
-                <SearchResultSectionTitle>{t('Recent searches')}</SearchResultSectionTitle>
+            <div className="mb-2 flex items-baseline justify-between gap-4">
+                <h2 className="font-secondary text-text-default text-sm font-semibold">{t('Recent searches')}</h2>
 
                 <button
                     className="font-secondary text-link-default hover:text-link-hovered cursor-pointer rounded-sm text-sm font-semibold underline"
@@ -58,10 +59,14 @@ export const AutocompleteRecentSearchesResult: FC<AutocompleteRecentSearchesResu
                 </button>
             </div>
 
-            <SearchResultSectionGroup>
+            <ul className={twJoin(AUTOCOMPLETE_CHIP_ROW_TW_CLASS, 'vl:flex-wrap')}>
                 {recentSearches.map((recentSearch) => (
-                    <li key={recentSearch} className="flex">
-                        <Tag className="rounded-r-none pr-2" onClick={() => searchAgain(recentSearch)}>
+                    <li key={recentSearch} className="flex shrink-0">
+                        <Tag
+                            data-autocomplete-item
+                            className="vl:h-auto vl:whitespace-normal h-10 rounded-l-full rounded-r-none pr-2 whitespace-nowrap"
+                            onClick={() => searchAgain(recentSearch)}
+                        >
                             {recentSearch}
                         </Tag>
 
@@ -70,14 +75,14 @@ export const AutocompleteRecentSearchesResult: FC<AutocompleteRecentSearchesResu
                                 ns: 'accessibility',
                                 query: recentSearch,
                             })}
-                            className="text-text-less hover:text-text-error rounded-l-none pl-1.5"
+                            className="text-text-less hover:text-text-error vl:h-auto h-10 rounded-l-none rounded-r-full pl-1.5"
                             onClick={() => removeFromRecentSearches(recentSearch)}
                         >
                             <CloseIcon className="size-3.5" />
                         </Tag>
                     </li>
                 ))}
-            </SearchResultSectionGroup>
+            </ul>
         </div>
     );
 };

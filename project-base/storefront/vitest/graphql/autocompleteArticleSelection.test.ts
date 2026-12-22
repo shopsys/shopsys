@@ -7,8 +7,8 @@ import { getFields, getSelectionAt } from 'vitest/helpers/graphqlSelections';
 describe('autocomplete article data requirements', () => {
     test.each([
         ['ArticleSite', ['name', 'slug', 'uuid']],
-        ['BlogArticle', ['name', 'slug']],
-    ])('fetches only link fields and existing cache identity for %s', (typeName, expectedFields) => {
+        ['BlogArticle', ['mainImage', 'name', 'slug']],
+    ])('fetches only the row fields and existing cache identity for %s', (typeName, expectedFields) => {
         const selection = getSelectionAt(AutocompleteSearchQueryDocument, ['articlesSearch']);
         const branch = selection.selections.find(
             (node) => node.kind === Kind.INLINE_FRAGMENT && node.typeCondition?.name.value === typeName,

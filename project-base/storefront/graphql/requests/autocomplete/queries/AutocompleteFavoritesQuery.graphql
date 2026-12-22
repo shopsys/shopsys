@@ -4,10 +4,10 @@ query AutocompleteFavoritesQuery {
       ...CompactProductFragment
     }
     categories {
-      ...SimpleCategoryFragment
+      ...ListedCategoryFragment
     }
     brands {
-      ...SimpleBrandFragment
+      ...ListedBrandFragment
     }
   }
 }

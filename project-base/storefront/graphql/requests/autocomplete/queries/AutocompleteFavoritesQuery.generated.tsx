@@ -7,8 +7,8 @@ import { SimpleFlagFragment } from '../../flags/fragments/SimpleFlagFragment.gen
 import { ImageFragment } from '../../images/fragments/ImageFragment.generated';
 import { ListedProductPriceFragment } from '../../products/fragments/ListedProductPriceFragment.generated';
 import { AvailabilityFragment } from '../../availabilities/fragments/AvailabilityFragment.generated';
-import { SimpleCategoryFragment } from '../../categories/fragments/SimpleCategoryFragment.generated';
-import { SimpleBrandFragment } from '../../brands/fragments/SimpleBrandFragment.generated';
+import { ListedCategoryFragment } from '../../categories/fragments/ListedCategoryFragment.generated';
+import { ListedBrandFragment } from '../../brands/fragments/ListedBrandFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
 /** Internal type. DO NOT USE DIRECTLY. */
@@ -44,7 +44,7 @@ export type TypeAutocompleteFavoritesQuery = { autocompleteFavorites: { products
       | { __typename: 'MainVariant', variantsCount: number, id: number, uuid: string, slug: string, fullName: string, isSellingDenied: boolean, expectedRestockingDate: string | null, catalogNumber: string, isMainVariant: boolean, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, flags: Array<{ __typename: 'Flag', uuid: string, name: string, rgbColor: string }>, mainImage: { __typename: 'Image', name: string | null, url: string } | null, price: { __typename: 'ProductPrice', priceWithVat: string, priceWithoutVat: string, vatAmount: string, isPriceFrom: boolean, percentageDiscount: number | null, basicPrice: { __typename: 'Price', priceWithVat: string } }, availability: { __typename: 'Availability', name: string, status: Types.TypeAvailabilityStatusEnum }, brand: { __typename: 'Brand', name: string } | null, categories: Array<{ __typename: 'Category', name: string }>, reviewsSummary: { __typename: 'ProductReviewsSummary', averageRating: number | null, totalCount: number } | null }
       | { __typename: 'RegularProduct', id: number, uuid: string, slug: string, fullName: string, isSellingDenied: boolean, expectedRestockingDate: string | null, catalogNumber: string, isMainVariant: boolean, productType: Types.TypeProductTypeEnum, mainCategory: { name: string } | null, flags: Array<{ __typename: 'Flag', uuid: string, name: string, rgbColor: string }>, mainImage: { __typename: 'Image', name: string | null, url: string } | null, price: { __typename: 'ProductPrice', priceWithVat: string, priceWithoutVat: string, vatAmount: string, isPriceFrom: boolean, percentageDiscount: number | null, basicPrice: { __typename: 'Price', priceWithVat: string } }, availability: { __typename: 'Availability', name: string, status: Types.TypeAvailabilityStatusEnum }, brand: { __typename: 'Brand', name: string } | null, categories: Array<{ __typename: 'Category', name: string }>, reviewsSummary: { __typename: 'ProductReviewsSummary', averageRating: number | null, totalCount: number } | null }
       | { __typename: 'Variant', id: number, uuid: string, slug: string, fullName: string, isSellingDenied: boolean, expectedRestockingDate: string | null, catalogNumber: string, isMainVariant: boolean, productType: Types.TypeProductTypeEnum, mainVariant: { __typename: 'MainVariant', reviewsSummary: { __typename: 'ProductReviewsSummary', averageRating: number | null, totalCount: number } | null } | null, mainCategory: { name: string } | null, flags: Array<{ __typename: 'Flag', uuid: string, name: string, rgbColor: string }>, mainImage: { __typename: 'Image', name: string | null, url: string } | null, price: { __typename: 'ProductPrice', priceWithVat: string, priceWithoutVat: string, vatAmount: string, isPriceFrom: boolean, percentageDiscount: number | null, basicPrice: { __typename: 'Price', priceWithVat: string } }, availability: { __typename: 'Availability', name: string, status: Types.TypeAvailabilityStatusEnum }, brand: { __typename: 'Brand', name: string } | null, categories: Array<{ __typename: 'Category', name: string }>, reviewsSummary: { __typename: 'ProductReviewsSummary', averageRating: number | null, totalCount: number } | null }
-    >, categories: Array<{ __typename: 'Category', uuid: string, name: string, slug: string }>, brands: Array<{ __typename: 'Brand', name: string, slug: string }> } };
+    >, categories: Array<{ __typename: 'Category', uuid: string, name: string, slug: string, mainImage: { __typename: 'Image', name: string | null, url: string } | null }>, brands: Array<{ __typename: 'Brand', uuid: string, name: string, slug: string, mainImage: { __typename: 'Image', name: string | null, url: string } | null }> } };
 
 
 export const AutocompleteFavoritesQueryDocument = gql`
@@ -54,10 +54,10 @@ export const AutocompleteFavoritesQueryDocument = gql`
       ...CompactProductFragment
     }
     categories {
-      ...SimpleCategoryFragment
+      ...ListedCategoryFragment
     }
     brands {
-      ...SimpleBrandFragment
+      ...ListedBrandFragment
     }
   }
 }
@@ -66,8 +66,8 @@ ${SimpleFlagFragment}
 ${ImageFragment}
 ${ListedProductPriceFragment}
 ${AvailabilityFragment}
-${SimpleCategoryFragment}
-${SimpleBrandFragment}`;
+${ListedCategoryFragment}
+${ListedBrandFragment}`;
 
 export function useAutocompleteFavoritesQuery(options?: Omit<Urql.UseQueryArgs<TypeAutocompleteFavoritesQueryVariables>, 'query'>) {
   return Urql.useQuery<TypeAutocompleteFavoritesQuery, TypeAutocompleteFavoritesQueryVariables>({ query: AutocompleteFavoritesQueryDocument, ...options });
