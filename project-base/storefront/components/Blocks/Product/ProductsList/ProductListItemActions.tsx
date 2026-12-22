@@ -6,7 +6,7 @@ import type { TypeListedProductFragment } from 'graphql/requests/products/fragme
 import type { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import type { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import type { CurrentCartType } from 'types/cart';
-import type { ProductItemProps, ProductVisibleItemsConfigType } from './ProductListItem';
+import type { ProductItemProps } from './ProductListItem';
 
 type ProductListItemButtonsProps = {
     allowKeyboardFocus: boolean;
@@ -103,7 +103,6 @@ export type ProductListItemActionProps = {
     shouldShowProductActionSkeleton: boolean;
     toggleProductInComparison: () => void;
     toggleProductInWishlist: () => void;
-    visibleItemsConfig: ProductVisibleItemsConfigType;
 };
 
 export type ProductListItemLayoutProps = ProductListItemActionProps &

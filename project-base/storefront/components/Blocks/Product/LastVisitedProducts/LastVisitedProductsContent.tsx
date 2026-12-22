@@ -20,12 +20,6 @@ export const LastVisitedProductsContent: FC<LastVisitedProductsProps> = ({ produ
         return null;
     }
 
-    const productItemStyleProps = {
-        size: 'small' as const,
-        visibleItemsConfig: { price: false, flags: false, discount: false },
-        textSize: 'xs' as const,
-    };
-
     return (
         <>
             {lastVisitedProducts && !areProductsFetching ? (
@@ -33,7 +27,7 @@ export const LastVisitedProductsContent: FC<LastVisitedProductsProps> = ({ produ
                     cardVariant="compact"
                     ariaAnchorName="product-slider-last-visited"
                     gtmProductListName={GtmProductListNameType.last_visited_products}
-                    productItemProps={productItemStyleProps}
+                    productItemProps={{ density: 'compact' }}
                     products={lastVisitedProducts}
                     variant="lastVisited"
                     visibleSliderItems={VISIBLE_SLIDER_ITEMS_LAST_VISITED}

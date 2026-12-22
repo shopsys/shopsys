@@ -1,19 +1,12 @@
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
-import type { ProductItemProps, ProductListViewModeType } from 'components/Blocks/Product/ProductsList/ProductListItem';
-import { twMergeCustom } from 'utils/twMerge';
+import type { ProductListViewModeType } from 'components/Blocks/Product/ProductsList/ProductListItem';
 
 type SkeletonModuleProductListItemProps = {
-    isBasketPopup?: boolean;
     productListViewMode?: ProductListViewModeType;
-    size?: ProductItemProps['size'];
-    visibleItemsConfig?: ProductItemProps['visibleItemsConfig'];
 };
 
 export const SkeletonModuleProductListItem: FC<SkeletonModuleProductListItemProps> = ({
-    isBasketPopup,
     productListViewMode = 'grid',
-    size,
-    visibleItemsConfig,
 }) =>
     productListViewMode === 'list' ? (
         <div className="bg-skeleton-less grid w-full gap-4 rounded-xl p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
@@ -39,82 +32,33 @@ export const SkeletonModuleProductListItem: FC<SkeletonModuleProductListItemProp
             </div>
         </div>
     ) : (
-        <SkeletonModuleProductGridListItem
-            isBasketPopup={isBasketPopup}
-            size={size}
-            visibleItemsConfig={visibleItemsConfig}
-        />
+        <SkeletonModuleProductGridListItem />
     );
 
-type SkeletonModuleProductGridListItemProps = Pick<
-    SkeletonModuleProductListItemProps,
-    'isBasketPopup' | 'size' | 'visibleItemsConfig'
->;
-
-const SkeletonModuleProductGridListItem: FC<SkeletonModuleProductGridListItemProps> = ({
-    isBasketPopup,
-    size = 'large',
-    visibleItemsConfig,
-}) => (
-    <div
-        className={twMergeCustom(
-            'bg-skeleton-less flex h-full w-full flex-col gap-2.5 rounded-xl px-2.5 py-5 sm:p-5',
-            size === 'large' && 'border border-transparent pt-4 pb-2.5 sm:pt-4 sm:pb-5',
-            size === 'medium' && 'pt-10 pb-2.5 sm:pt-10 sm:pb-5',
-            isBasketPopup && 'border border-transparent',
-        )}
-    >
-        {size === 'large' && (visibleItemsConfig?.productListButtons ?? visibleItemsConfig === undefined) && (
-            <div className="-mb-2.5 flex h-6 justify-end gap-1">
-                <Skeleton className="size-5" />
-                <Skeleton className="size-5" />
-            </div>
-        )}
-
-        <Skeleton
-            className={twMergeCustom(
-                'h-45',
-                size === 'extraLarge' && 'h-55',
-                size === 'medium' && 'h-35.5',
-                size === 'small' && 'h-23.5',
-                size === 'extraSmall' && 'h-20',
-            )}
-        />
-
-        {size === 'large' && (visibleItemsConfig?.reviews ?? visibleItemsConfig === undefined) && (
-            <Skeleton className="h-8.5 w-4/6 sm:h-4" />
-        )}
-
-        <div
-            className={twMergeCustom(
-                'flex flex-col gap-1',
-                (size === 'large' || size === 'medium') && 'min-h-15',
-                isBasketPopup && 'sm:min-h-10',
-            )}
-        >
-            <Skeleton className="h-4" />
-            <Skeleton className={twMergeCustom('h-4', size !== 'medium' && 'w-4/6')} />
-            {size === 'large' && <Skeleton className="h-4 w-4/6" />}
-            {size === 'medium' && <Skeleton className={twMergeCustom('h-4 w-4/6', isBasketPopup && 'sm:hidden')} />}
+const SkeletonModuleProductGridListItem: FC = () => (
+    <div className="bg-skeleton-less flex h-full w-full flex-col gap-2.5 rounded-xl border border-transparent px-2.5 pt-4 pb-2.5 sm:px-5 sm:pt-4 sm:pb-5">
+        <div className="-mb-2.5 flex h-6 justify-end gap-1">
+            <Skeleton className="size-5" />
+            <Skeleton className="size-5" />
         </div>
 
-        {(visibleItemsConfig?.price ?? true) && <Skeleton className="h-7 w-20" />}
+        <Skeleton className="h-45" />
 
-        {(visibleItemsConfig?.storeAvailability ?? true) && (
-            <div
-                className={twMergeCustom(
-                    'flex flex-col gap-1',
-                    size === 'large' && 'xs:min-h-15 min-h-10 sm:min-h-10',
-                    size === 'medium' && 'min-h-15',
-                    isBasketPopup && 'sm:min-h-10',
-                )}
-            >
-                <Skeleton className="h-4" />
-                <Skeleton className={twMergeCustom('h-4', size !== 'medium' && 'w-4/6')} />
-                {size === 'medium' && <Skeleton className={twMergeCustom('h-4 w-4/6', isBasketPopup && 'sm:hidden')} />}
-            </div>
-        )}
+        <Skeleton className="h-8.5 w-4/6 sm:h-4" />
 
-        {(visibleItemsConfig === undefined || visibleItemsConfig.addToCart) && <Skeleton className="h-9 w-full" />}
+        <div className="flex min-h-15 flex-col gap-1">
+            <Skeleton className="h-4" />
+            <Skeleton className="h-4 w-4/6" />
+            <Skeleton className="h-4 w-4/6" />
+        </div>
+
+        <Skeleton className="h-7 w-20" />
+
+        <div className="xs:min-h-15 flex min-h-10 flex-col gap-1 sm:min-h-10">
+            <Skeleton className="h-4" />
+            <Skeleton className="h-4 w-4/6" />
+        </div>
+
+        <Skeleton className="h-9 w-full" />
     </div>
 );

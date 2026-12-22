@@ -4,7 +4,6 @@ import { useSessionStore } from 'store/useSessionStore';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { useCurrentFilterQuery } from 'utils/queryParams/useCurrentFilterQuery';
 import { twMergeCustom } from 'utils/twMerge';
-import { ProductVisibleItemsConfigType } from './ProductsList/ProductListItem';
 
 const MAX_FLAGS = 5;
 
@@ -12,7 +11,7 @@ type ProductFlagsProps = {
     flags: TypeSimpleFlagFragment[];
     percentageDiscount: number | null;
     variant: 'grid' | 'gridHeader' | 'list' | 'detail' | 'comparison' | 'bestsellers';
-    visibleItemsConfig?: ProductVisibleItemsConfigType;
+    isDiscountVisible?: boolean;
 };
 
 type ProductFlagItem =
@@ -23,22 +22,21 @@ export const ProductFlags: FC<ProductFlagsProps> = ({
     flags,
     percentageDiscount,
     variant,
-    visibleItemsConfig = { flags: true, discount: false },
+    isDiscountVisible = false,
 }) => {
     const { t } = useTranslation();
     const currentFilterQuery = useCurrentFilterQuery();
     const defaultSelectedFlags = useSessionStore((state) => state.defaultProductFiltersMap.flags);
 
     const isValidDiscountPercentage = percentageDiscount !== null && percentageDiscount > 0 && percentageDiscount < 100;
-    const hasVisibleDiscount = visibleItemsConfig.discount && isValidDiscountPercentage;
+    const hasVisibleDiscount = isDiscountVisible && isValidDiscountPercentage;
     const isProductList = variant !== 'detail' && variant !== 'comparison';
     const activeFlagUuids =
         isProductList && variant !== 'bestsellers'
             ? [...Array.from(defaultSelectedFlags), ...(currentFilterQuery?.flags ?? [])]
             : [];
-    const visibleFlags = visibleItemsConfig.flags ? flags : [];
-    const activeFlags = visibleFlags.filter((flag) => activeFlagUuids.includes(flag.uuid));
-    const remainingFlags = visibleFlags.filter((flag) => !activeFlagUuids.includes(flag.uuid));
+    const activeFlags = flags.filter((flag) => activeFlagUuids.includes(flag.uuid));
+    const remainingFlags = flags.filter((flag) => !activeFlagUuids.includes(flag.uuid));
     const orderedItems: ProductFlagItem[] = [
         ...activeFlags.map((flag) => ({ type: 'flag' as const, flag })),
         ...(hasVisibleDiscount

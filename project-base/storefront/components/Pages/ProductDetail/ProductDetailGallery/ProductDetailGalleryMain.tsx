@@ -159,10 +159,10 @@ export const ProductDetailGalleryMain: FC<ProductDetailGalleryMainProps> = ({
                 )}
 
                 <ProductFlags
+                    isDiscountVisible
                     flags={flags}
                     percentageDiscount={percentageDiscount}
                     variant="detail"
-                    visibleItemsConfig={{ flags: true, discount: true }}
                 />
             </div>
 
