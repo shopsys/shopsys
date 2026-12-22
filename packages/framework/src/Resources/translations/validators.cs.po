@@ -4,6 +4,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: cs\n"
 
+msgid "\"Display date TO\" must be later than \"Display date FROM\""
+msgstr "\"Datum zobrazení DO\" musí být později než \"Datum zobrazení OD\""
+
 msgid "\"Valid to\" must be greater than \"Valid from\""
 msgstr "\"Platnost do\" musí být větší než \"Platnost od\""
 

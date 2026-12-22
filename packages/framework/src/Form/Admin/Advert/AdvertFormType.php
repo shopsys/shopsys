@@ -8,6 +8,7 @@ use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FormTypesBundle\YesNoType;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
+use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Form\CategoriesType;
 use Shopsys\FrameworkBundle\Form\Constraints\MustUploadFile;
 use Shopsys\FrameworkBundle\Form\DateTimeType;
@@ -27,6 +28,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final class AdvertFormType extends AbstractType
 {
@@ -204,6 +206,9 @@ final class AdvertFormType extends AbstractType
             ->setDefaults([
                 'data_class' => AdvertData::class,
                 'attr' => ['novalidate' => 'novalidate'],
+                'constraints' => [
+                    new Constraints\Callback(callback: [$this, 'checkDateValidity']),
+                ],
                 'validation_groups' => function (FormInterface $form) {
                     $validationGroups = [ValidationGroup::VALIDATION_GROUP_DEFAULT];
 
@@ -219,5 +224,17 @@ final class AdvertFormType extends AbstractType
                     return $validationGroups;
                 },
             ]);
+    }
+
+    public function checkDateValidity(AdvertData $advertData, ExecutionContextInterface $context): void
+    {
+        if ($advertData->datetimeVisibleFrom !== null
+            && $advertData->datetimeVisibleTo !== null
+            && $advertData->datetimeVisibleTo <= $advertData->datetimeVisibleFrom
+        ) {
+            $context->buildViolation(t('"Display date TO" must be later than "Display date FROM"', [], Translator::VALIDATOR_TRANSLATION_DOMAIN))
+                ->atPath('datetimeVisibleTo')
+                ->addViolation();
+        }
     }
 }

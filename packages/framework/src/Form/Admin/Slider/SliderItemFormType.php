@@ -8,6 +8,7 @@ use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FormTypesBundle\YesNoType;
 use Shopsys\FrameworkBundle\Component\Image\Processing\ImageProcessor;
+use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Form\ColorPickerType;
 use Shopsys\FrameworkBundle\Form\Constraints\MustUploadFile;
 use Shopsys\FrameworkBundle\Form\DateTimeType;
@@ -25,6 +26,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final class SliderItemFormType extends AbstractType
 {
@@ -176,6 +178,21 @@ final class SliderItemFormType extends AbstractType
             ->setDefaults([
                 'data_class' => SliderItemData::class,
                 'attr' => ['novalidate' => 'novalidate'],
+                'constraints' => [
+                    new Constraints\Callback(callback: [$this, 'checkDateValidity']),
+                ],
             ]);
+    }
+
+    public function checkDateValidity(SliderItemData $sliderItemData, ExecutionContextInterface $context): void
+    {
+        if ($sliderItemData->datetimeVisibleFrom !== null
+            && $sliderItemData->datetimeVisibleTo !== null
+            && $sliderItemData->datetimeVisibleTo <= $sliderItemData->datetimeVisibleFrom
+        ) {
+            $context->buildViolation(t('"Display date TO" must be later than "Display date FROM"', [], Translator::VALIDATOR_TRANSLATION_DOMAIN))
+                ->atPath('datetimeVisibleTo')
+                ->addViolation();
+        }
     }
 }
