@@ -24,7 +24,6 @@ export const LastVisitedProductsContent: FC<LastVisitedProductsProps> = ({ produ
         <>
             {lastVisitedProducts && !areProductsFetching ? (
                 <ProductsSlider
-                    cardVariant="compact"
                     ariaAnchorName="product-slider-last-visited"
                     gtmProductListName={GtmProductListNameType.last_visited_products}
                     productItemProps={{ density: 'compact' }}
