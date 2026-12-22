@@ -28,7 +28,7 @@ export type TypeSliderItemsQuery = { sliderItems: Array<{ __typename: 'SliderIte
 
 
 export const SliderItemsQueryDocument = gql`
-    query SliderItemsQuery @redisCache(ttl: 3600) {
+    query SliderItemsQuery @redisCache(ttl: 300) {
   sliderItems {
     ...SliderItemFragment
   }
