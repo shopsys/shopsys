@@ -57,7 +57,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
             data-tid={TIDs.blocks_product_list_listeditem_ + product.catalogNumber}
             ref={forwardedRef}
             className={twMergeCustom(
-                'group rounded-product-card border-background-more bg-background-more relative grid gap-2 border p-3 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out select-text pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)]',
+                'group rounded-product-card border-background-more bg-background-more pointer-fine:hover:shadow-card-hovered relative grid gap-2 border p-3 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out select-text',
                 'hover:border-border-less hover:bg-background-default',
                 'sm:p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center',
                 highlightBadgeText && 'bg-background-accent/20 hover:border-border-active',

@@ -74,7 +74,7 @@ export const BlogPreviewSide: FC<SideProps> = ({ articles, isPlaceholder = false
                         </div>
 
                         <h3 className="h5 text-text-inverted">
-                            <span className="rounded-detail group-focus-visible:bg-focus-background group-focus-visible:text-text-default! -mx-1 box-decoration-clone px-1">
+                            <span className="rounded-detail group-focus-visible:bg-focus-background group-focus-visible:text-text-default! -mx-1 box-decoration-clone px-1 group-hover:underline">
                                 {article.name}
                             </span>
                         </h3>
