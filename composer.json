@@ -116,7 +116,7 @@
         "fakerphp/faker": "^1.19.0",
         "friendsofsymfony/ckeditor-bundle": "^2.1",
         "gedmo/doctrine-extensions": "^3.22",
-        "giggsey/libphonenumber-for-php": "^8.13",
+        "giggsey/libphonenumber-for-php": "^9.0.46",
         "google/cloud-storage": "^1.10",
         "gopay/payments-sdk-php": "^1.7",
         "guzzlehttp/guzzle": "^7.5",
