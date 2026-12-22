@@ -49,6 +49,9 @@ msgstr ""
 msgid "-- Choose prefix --"
 msgstr ""
 
+msgid "-- Choose social network --"
+msgstr ""
+
 msgid "-- Choose transport group --"
 msgstr ""
 
@@ -164,6 +167,9 @@ msgid "Add language combination"
 msgstr ""
 
 msgid "Add limit"
+msgstr ""
+
+msgid "Add link"
 msgstr ""
 
 msgid "Add new customer user to %companyName%"
@@ -889,6 +895,9 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
+msgid "Custom link"
+msgstr ""
+
 msgid "Customer"
 msgstr ""
 
@@ -1333,6 +1342,9 @@ msgstr ""
 msgid "EAN"
 msgstr ""
 
+msgid "Each social network can be added only once"
+msgstr ""
+
 msgid "Edit"
 msgstr ""
 
@@ -1622,9 +1634,6 @@ msgid "External ID"
 msgstr ""
 
 msgid "External bridge ID"
-msgstr ""
-
-msgid "Facebook URL"
 msgstr ""
 
 msgid "Favorite Brands"
@@ -2026,9 +2035,6 @@ msgstr ""
 msgid "Inquiry info sent to customer"
 msgstr ""
 
-msgid "Instagram URL"
-msgstr ""
-
 msgid "Installment purchase option"
 msgstr ""
 
@@ -2119,6 +2125,9 @@ msgstr ""
 msgid "Link URL"
 msgstr ""
 
+msgid "Link name"
+msgstr ""
+
 msgid "Link to complete the registration"
 msgstr ""
 
@@ -2126,9 +2135,6 @@ msgid "Link to confirm the withdrawal request"
 msgstr ""
 
 msgid "Link to the log in page"
-msgstr ""
-
-msgid "LinkedIn URL"
 msgstr ""
 
 msgid "List of language constants"
@@ -2357,6 +2363,9 @@ msgid "No email whitelist is enabled, all emails will be sent."
 msgstr ""
 
 msgid "No group"
+msgstr ""
+
+msgid "No links have been added yet"
 msgstr ""
 
 msgid "No redirect"
@@ -3406,6 +3415,15 @@ msgstr ""
 msgid "Slug"
 msgstr ""
 
+msgid "Social network"
+msgstr ""
+
+msgid "Social networks"
+msgstr ""
+
+msgid "Social networks modified."
+msgstr ""
+
 msgid "Sorting priority"
 msgstr ""
 
@@ -3599,9 +3617,6 @@ msgid "This will send an email to customer user for resetting password. Do you r
 msgstr ""
 
 msgid "Thursday"
-msgstr ""
-
-msgid "TikTok URL"
 msgstr ""
 
 msgid "Title, description and image shown when this page is shared on social networks. If the Open Graph title or description is empty, the page title or meta description is used. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\" target=\"_blank\">SEO and Open Graph</a> is used."
@@ -3986,9 +4001,6 @@ msgid "You must wait 1 second before submitting the form.|You must wait %count% 
 msgstr ""
 
 msgid "Youtube ID"
-msgstr ""
-
-msgid "Youtube URL"
 msgstr ""
 
 msgid "above footer"

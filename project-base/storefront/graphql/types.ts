@@ -4270,6 +4270,8 @@ export type TypeSettings = {
   productReviewsEnabled: Scalars['Boolean']['output'];
   /** Settings related to SEO */
   seo: TypeSeoSetting;
+  /** Links to the e-shop profiles on social networks in the display order */
+  socialNetworkLinks: Array<TypeSocialNetworkLink>;
   /** Returns available social network logins */
   socialNetworkLoginConfig: Array<TypeLoginTypeEnum>;
   /** Returns Terms and Conditions article's url */
@@ -4319,6 +4321,33 @@ export type TypeSlug = {
   /** UUID */
   uuid: Scalars['Uuid']['output'];
 };
+
+/** Link to the e-shop profile on a social network or a custom link */
+export type TypeSocialNetworkLink = {
+  __typename?: 'SocialNetworkLink';
+  /** Name of the social network or of the custom link */
+  name: Scalars['String']['output'];
+  /** Social network the link leads to */
+  type: TypeSocialNetworkTypeEnum;
+  /** URL the link leads to */
+  url: Scalars['String']['output'];
+};
+
+/** Social network of a link to the e-shop profile, or a custom link */
+export enum TypeSocialNetworkTypeEnum {
+  Bluesky = 'bluesky',
+  Custom = 'custom',
+  Facebook = 'facebook',
+  Instagram = 'instagram',
+  Linkedin = 'linkedin',
+  Pinterest = 'pinterest',
+  Telegram = 'telegram',
+  Threads = 'threads',
+  Tiktok = 'tiktok',
+  Whatsapp = 'whatsapp',
+  X = 'x',
+  Youtube = 'youtube'
+}
 
 export type TypeStore = TypeBreadcrumb & TypeSeo & TypeSlug & {
   __typename?: 'Store';

@@ -1,8 +1,15 @@
 import { TypeSimpleNotBlogArticleFragment } from 'graphql/requests/articlesInterface/articles/fragments/SimpleNotBlogArticleFragment.generated';
 import { useArticlesQuery } from 'graphql/requests/articlesInterface/articles/queries/ArticlesQuery.generated';
+import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
 import { TypeArticlePlacementTypeEnum } from 'graphql/types';
 import { FooterArticle } from 'types/footerArticle';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+
+export const useSocialNetworkLinks = () => {
+    const [{ data: settingsData }] = useSettingsQuery();
+
+    return settingsData?.settings?.socialNetworkLinks ?? [];
+};
 
 export const useFooterArticles = () => {
     const { t } = useTranslation();

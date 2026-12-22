@@ -1,6 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 import Register from 'framework/common/utils/Register';
 import $ from 'jquery';
+import Sortable from 'sortablejs';
 
 export default class extends Controller {
     static targets = ['entries', 'entry', 'empty'];
@@ -9,10 +10,24 @@ export default class extends Controller {
         prototype: String,
         prototypeName: { type: String, default: '__name__' },
         index: Number,
+        sortable: { type: Boolean, default: false },
     };
 
     connect() {
         this.toggleEmptyMessage();
+
+        if (this.sortableValue) {
+            this.sortable = Sortable.create(this.entriesTarget, {
+                handle: '[data-interactive-collection-handle]',
+                draggable: '[data-interactive-collection-target="entry"]',
+                animation: 150,
+                onEnd: () => this.notifyFormChange(),
+            });
+        }
+    }
+
+    disconnect() {
+        this.sortable?.destroy();
     }
 
     add(event) {

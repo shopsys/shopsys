@@ -1,0 +1,16 @@
+SocialNetworkLinkDecorator:
+    type: object
+    decorator: true
+    config:
+        description: "Link to the e-shop profile on a social network or a custom link"
+        fields:
+            type:
+                type: "SocialNetworkTypeEnum!"
+                description: "Social network the link leads to"
+            name:
+                type: "String!"
+                description: "Name of the social network or of the custom link"
+                resolve: '@=query("socialNetworkLinkNameQuery", value)'
+            url:
+                type: "String!"
+                description: "URL the link leads to"

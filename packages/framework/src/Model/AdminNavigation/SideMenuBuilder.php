@@ -109,6 +109,7 @@ class SideMenuBuilder
     public const string EDIT_DOMAIN = 'edit';
     public const string SECTION_COMMUNICATION = 'communication';
     public const string MAIL_SETTING = 'mail_settings';
+    public const string SOCIAL_NETWORK_LINK_SETTING = 'social_network_link_settings';
     public const string LIST_MAIL_TEMPLATE = 'mail_templates';
     public const string EDIT_MAIL_TEMPLATE = 'edit_template';
     public const string SECTION_LISTS = 'lists';
@@ -675,6 +676,10 @@ class SideMenuBuilder
         $communicationMenu->addChild(
             static::MAIL_SETTING,
             ['route' => 'admin_mail_setting', 'label' => t('Email settings')],
+        );
+        $communicationMenu->addChild(
+            static::SOCIAL_NETWORK_LINK_SETTING,
+            ['route' => 'admin_socialnetworklink_settings', 'label' => t('Social networks')],
         );
         $mailTemplates = $communicationMenu->addChild(
             static::LIST_MAIL_TEMPLATE,

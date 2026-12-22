@@ -31,6 +31,7 @@ Each entry is rendered with `form_widget()` and `form_errors()` next to a remove
 | `empty_message`  | `string\|null` | `null`          | Message shown while the collection has no entries               |
 | `allow_add`      | `bool`         | `true`          | Allows adding entries, the add button is rendered               |
 | `allow_delete`   | `bool`         | `true`          | Allows removing entries, the remove buttons are rendered        |
+| `sortable`       | `bool`         | `false`         | Allows reordering entries by dragging their handle              |
 | `error_bubbling` | `bool`         | `false`         | Errors of the collection are displayed at the collection itself |
 
 All other `CollectionType` options work as usual, especially:
@@ -38,6 +39,9 @@ All other `CollectionType` options work as usual, especially:
 - `prototype_data` sets the default value of a newly added entry,
 - `prototype_name` is passed to the controller, so a custom placeholder works too,
 - a `disabled` collection is rendered without any buttons.
+
+The data of a `sortable` collection are returned in the order in which the entries were submitted and indexed from zero, so you can save the index as the position.
+The entries are matched to the original data by this new index, not by their identity. If you need to know which entry is which, add its identifier as a field of the entry, or replace all entries when saving.
 
 ## Customizing the look
 
@@ -75,11 +79,11 @@ Then embed the shared template in the widget block of the type, overriding only 
 {% endblock %}
 ```
 
-| Block                      | Default content                                                       |
-| -------------------------- | --------------------------------------------------------------------- |
-| `collection_header`        | nothing                                                               |
-| `collection_entry`         | `form_widget(entry)` and `form_errors(entry)`                         |
-| `collection_entry_wrapper` | the entry row with the `collection_entry` block and the remove button |
+| Block                      | Default content                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `collection_header`        | nothing                                                                                                      |
+| `collection_entry`         | `form_widget(entry)` and `form_errors(entry)`                                                                |
+| `collection_entry_wrapper` | the entry row with the `collection_entry` block, the remove button and the handle of a `sortable` collection |
 
 The current entry is available as `entry`, the collection as `form`.
 Newly added entries are rendered from the same blocks, so they look the same as the existing ones.

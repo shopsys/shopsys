@@ -1,0 +1,4 @@
+SocialNetworkLink:
+    type: object
+    inherits:
+        - 'SocialNetworkLinkDecorator'

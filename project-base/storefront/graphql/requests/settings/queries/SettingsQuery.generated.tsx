@@ -17,10 +17,25 @@ export type TypeLoginTypeEnum =
   | 'seznam'
   | 'web';
 
+/** Social network of a link to the e-shop profile, or a custom link */
+export type TypeSocialNetworkTypeEnum =
+  | 'bluesky'
+  | 'custom'
+  | 'facebook'
+  | 'instagram'
+  | 'linkedin'
+  | 'pinterest'
+  | 'telegram'
+  | 'threads'
+  | 'tiktok'
+  | 'whatsapp'
+  | 'x'
+  | 'youtube';
+
 export type TypeSettingsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type TypeSettingsQuery = { settings: { contactFormMainText: string | null, emailTransportDescription: string | null, displayTimezone: string, heurekaEnabled: boolean, productReviewsEnabled: boolean, privacyPolicyArticleUrl: string | null, productReviewPolicyArticleUrl: string | null, productReviewMinimalAverageRatingForListing: number | null, termsAndConditionsArticleUrl: string | null, userConsentPolicyArticleUrl: string | null, socialNetworkLoginConfig: Array<Types.TypeLoginTypeEnum>, cspHeader: string, defaultPricingGroupId: number, pricing: { __typename: 'PricingSetting', defaultCurrencyCode: string, minimumFractionDigits: number }, seo: { __typename: 'SeoSetting', alternativeDomainIds: Array<number>, titleAddOn: string | null, organization: { name: string | null, companyTaxNumber: string | null, companyVatNumber: string | null, companyNumber: string | null, description: string | null, street: string | null, city: string | null, postcode: string | null, country: string | null, socialNetworkUrls: Array<string>, logo: { __typename: 'Image', name: string | null, url: string } | null } }, mainBlogCategoryData: { mainBlogCategoryName: string | null, mainBlogCategoryUrl: string | null, mainBlogCategoryMainImage: { url: string } | null } } | null };
+export type TypeSettingsQuery = { settings: { contactFormMainText: string | null, emailTransportDescription: string | null, displayTimezone: string, heurekaEnabled: boolean, productReviewsEnabled: boolean, privacyPolicyArticleUrl: string | null, productReviewPolicyArticleUrl: string | null, productReviewMinimalAverageRatingForListing: number | null, termsAndConditionsArticleUrl: string | null, userConsentPolicyArticleUrl: string | null, socialNetworkLoginConfig: Array<Types.TypeLoginTypeEnum>, cspHeader: string, defaultPricingGroupId: number, pricing: { __typename: 'PricingSetting', defaultCurrencyCode: string, minimumFractionDigits: number }, seo: { __typename: 'SeoSetting', alternativeDomainIds: Array<number>, titleAddOn: string | null, organization: { name: string | null, companyTaxNumber: string | null, companyVatNumber: string | null, companyNumber: string | null, description: string | null, street: string | null, city: string | null, postcode: string | null, country: string | null, socialNetworkUrls: Array<string>, logo: { __typename: 'Image', name: string | null, url: string } | null } }, mainBlogCategoryData: { mainBlogCategoryName: string | null, mainBlogCategoryUrl: string | null, mainBlogCategoryMainImage: { url: string } | null }, socialNetworkLinks: Array<{ type: Types.TypeSocialNetworkTypeEnum, name: string, url: string }> } | null };
 
 
 export const SettingsQueryDocument = gql`
@@ -68,6 +83,11 @@ export const SettingsQueryDocument = gql`
     productReviewMinimalAverageRatingForListing
     termsAndConditionsArticleUrl
     userConsentPolicyArticleUrl
+    socialNetworkLinks {
+      type
+      name
+      url
+    }
     socialNetworkLoginConfig
     cspHeader
     defaultPricingGroupId

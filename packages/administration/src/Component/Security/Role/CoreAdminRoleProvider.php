@@ -142,6 +142,7 @@ class CoreAdminRoleProvider implements CoreRoleProviderInterface
             new Role(AdminRoleConstant::ROLE_DOMAIN, t('E-shop identification'), [Permission::EDIT]),
             new Role(AdminRoleConstant::ROLE_MAIL_SETTING, t('Mail setting'), [Permission::EDIT]),
             new Role(AdminRoleConstant::ROLE_MAIL_TEMPLATE, t('Mail templates'), [Permission::EDIT]),
+            new Role(AdminRoleConstant::ROLE_SOCIAL_NETWORK_LINK, t('Social networks'), [Permission::EDIT]),
             new Role(AdminRoleConstant::ROLE_FREE_TRANSPORT_AND_PAYMENT, t('Free transport and payment'), [Permission::EDIT]),
             new Role(AdminRoleConstant::ROLE_TRANSPORT_AND_PAYMENT, t('Transports and payments'), [Permission::FULL]),
             new Role(AdminRoleConstant::ROLE_COUNTRY, t('Countries'), [Permission::CREATE, Permission::EDIT]),

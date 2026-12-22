@@ -45,6 +45,7 @@ class AdminRoleConstant
     public const string ROLE_DOMAIN = 'ROLE_DOMAIN';
     public const string ROLE_MAIL_SETTING = 'ROLE_MAIL_SETTING';
     public const string ROLE_MAIL_TEMPLATE = 'ROLE_MAIL_TEMPLATE';
+    public const string ROLE_SOCIAL_NETWORK_LINK = 'ROLE_SOCIAL_NETWORK_LINK';
     public const string ROLE_FREE_TRANSPORT_AND_PAYMENT = 'ROLE_FREE_TRANSPORT_AND_PAYMENT';
     public const string ROLE_TRANSPORT_AND_PAYMENT = 'ROLE_TRANSPORT_AND_PAYMENT';
     public const string ROLE_COUNTRY = 'ROLE_COUNTRY';

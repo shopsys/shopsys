@@ -56,6 +56,10 @@ SettingsDecorator:
                 type: Float
                 resolve: "@=query('productReviewMinimalAverageRatingForListingQuery')"
                 description: "Minimal average rating a product needs to show review stars in product lists, null means no limit"
+            socialNetworkLinks:
+                type: "[SocialNetworkLink!]!"
+                resolve: "@=query('socialNetworkLinksQuery')"
+                description: "Links to the e-shop profiles on social networks in the display order"
             socialNetworkLoginConfig:
                 type: "[LoginTypeEnum!]!"
                 resolve: "@=query('socialNetworkLoginConfigQuery')"

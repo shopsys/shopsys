@@ -2434,6 +2434,9 @@ msgstr "Bannery"
 msgid "Smallest first"
 msgstr "Od nejmenšího"
 
+msgid "Social networks"
+msgstr "Sociální sítě"
+
 msgid "Some data may not be localized or serve the technical administrators of the e-shop."
 msgstr "Některá data nemusí být lokalizována nebo slouží technickým administrátorům e-shopu."
 

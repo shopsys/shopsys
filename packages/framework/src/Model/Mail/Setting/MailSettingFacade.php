@@ -53,73 +53,9 @@ class MailSettingFacade
         $this->setting->setForDomain(MailSetting::MAIL_WHITELIST_ENABLED, $enabled, $domainId);
     }
 
-    public function getFacebookUrl(int $domainId): ?string
-    {
-        return $this->setting->getForDomain(MailSetting::MAIL_FACEBOOK_URL, $domainId);
-    }
-
-    public function getInstagramUrl(int $domainId): ?string
-    {
-        return $this->setting->getForDomain(MailSetting::MAIL_INSTAGRAM_URL, $domainId);
-    }
-
-    public function getYoutubeUrl(int $domainId): ?string
-    {
-        return $this->setting->getForDomain(MailSetting::MAIL_YOUTUBE_URL, $domainId);
-    }
-
-    public function getLinkedInUrl(int $domainId): ?string
-    {
-        return $this->setting->getForDomain(MailSetting::MAIL_LINKEDIN_URL, $domainId);
-    }
-
-    public function getTiktokUrl(int $domainId): ?string
-    {
-        return $this->setting->getForDomain(MailSetting::MAIL_TIKTOK_URL, $domainId);
-    }
-
     public function getFooterText(int $domainId): ?string
     {
         return $this->setting->getForDomain(MailSetting::MAIL_FOOTER_TEXT, $domainId);
-    }
-
-    /**
-     * @return array<string, string|null>
-     */
-    public function getFooterIconUrls(int $domainId): array
-    {
-        return [
-            'facebook' => $this->getFacebookUrl($domainId),
-            'instagram' => $this->getInstagramUrl($domainId),
-            'youtube' => $this->getYoutubeUrl($domainId),
-            'linkedin' => $this->getLinkedInUrl($domainId),
-            'tiktok' => $this->getTiktokUrl($domainId),
-        ];
-    }
-
-    public function setFacebookUrl(?string $value, int $domainId): void
-    {
-        $this->setting->setForDomain(MailSetting::MAIL_FACEBOOK_URL, $value, $domainId);
-    }
-
-    public function setInstagramUrl(?string $value, int $domainId): void
-    {
-        $this->setting->setForDomain(MailSetting::MAIL_INSTAGRAM_URL, $value, $domainId);
-    }
-
-    public function setYoutubeUrl(?string $value, int $domainId): void
-    {
-        $this->setting->setForDomain(MailSetting::MAIL_YOUTUBE_URL, $value, $domainId);
-    }
-
-    public function setLinkedInUrl(?string $value, int $domainId): void
-    {
-        $this->setting->setForDomain(MailSetting::MAIL_LINKEDIN_URL, $value, $domainId);
-    }
-
-    public function setTiktokUrl(?string $value, int $domainId): void
-    {
-        $this->setting->setForDomain(MailSetting::MAIL_TIKTOK_URL, $value, $domainId);
     }
 
     /**

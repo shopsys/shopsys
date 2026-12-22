@@ -151,6 +151,9 @@ msgstr "Priezvisko nemôže byť dlhšie ako {{ limit }} znakov"
 msgid "Last name of contact person cannot be longer than {{ limit }} characters"
 msgstr "Priezvisko kontaktnej osoby nemôže byť dlhšie ako {{ limit }} znakov"
 
+msgid "Link name cannot be longer than {{ limit }} characters"
+msgstr "Názov odkazu nesmie byť dlhší ako {{ limit }} znakov"
+
 msgid "Name cannot be longer than {{ limit }} characters"
 msgstr "Názov nemôže byť dlhší ako {{ limit }} znakov"
 
@@ -234,6 +237,9 @@ msgstr "Prosím, vyberte parameter"
 
 msgid "Please choose review status"
 msgstr "Prosím, vyberte stav recenzie"
+
+msgid "Please choose social network"
+msgstr "Vyberte, prosím, sociálnu sieť"
 
 msgid "Please choose type of limitation"
 msgstr "Prosím, vyberte typ obmedzenia"
@@ -406,6 +412,9 @@ msgstr "Prosím, zadajte odkaz"
 msgid "Please enter link URL"
 msgstr "Prosím, zadajte URL adresu odkazu"
 
+msgid "Please enter link name"
+msgstr "Prosím, zadajte názov odkazu"
+
 msgid "Please enter login"
 msgstr "Prosím, zadajte prihlásenie"
 
@@ -558,6 +567,9 @@ msgstr "Prosím, zadajte používateľské meno"
 
 msgid "Please enter valid 3-digit currency code according to ISO 4217 standard (uppercase)"
 msgstr "Prosím, zadajte platný 3-miestny kód meny podľa štandardu ISO 4217 (veľké písmená)"
+
+msgid "Please enter valid URL"
+msgstr "Vyplňte, prosím, platnú URL adresu"
 
 msgid "Please enter valid email"
 msgstr "Prosím, zadajte platný e-mail"

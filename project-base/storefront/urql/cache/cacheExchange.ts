@@ -103,6 +103,7 @@ export const cache = cacheExchange({
         SeoPage: keyNull,
         Settings: keyNull,
         SliderItem: keyUuid,
+        SocialNetworkLink: keyNull,
         Store: keyUuid,
         Transport: keyUuid,
         TransportGroup: keyUuid,

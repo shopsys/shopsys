@@ -1,0 +1,24 @@
+{%- block social_network_link_form_widget -%}
+    <div
+        class="row g-2"
+        data-controller="social-network-link-form"
+        data-social-network-link-form-custom-type-value="{{ constant('Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::CUSTOM') }}"
+        data-action="change->social-network-link-form#updateNameVisibility"
+    >
+        <div class="col-12 col-md-4 col-xl-3">
+            {{- form_label(form.type, null, { label_attr: { class: 'visually-hidden' } }) -}}
+            {{- form_widget(form.type, { attr: { 'data-social-network-link-form-target': 'typeSelect' } }) -}}
+            {{- form_errors(form.type) -}}
+        </div>
+        <div class="col-12 col-md-3" data-social-network-link-form-target="name"{{ form.type.vars.value is not same as(constant('Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::CUSTOM')) ? ' hidden' }}>
+            {{- form_label(form.name, null, { label_attr: { class: 'visually-hidden' } }) -}}
+            {{- form_widget(form.name, { attr: { placeholder: form.name.vars.label } }) -}}
+            {{- form_errors(form.name) -}}
+        </div>
+        <div class="col-12 col-md">
+            {{- form_label(form.url, null, { label_attr: { class: 'visually-hidden' } }) -}}
+            {{- form_widget(form.url, { attr: { placeholder: 'https://' } }) -}}
+            {{- form_errors(form.url) -}}
+        </div>
+    </div>
+{%- endblock -%}
