@@ -1,5 +1,5 @@
 import type { getClient } from '@sentry/nextjs';
-import { routes } from 'config/routes';
+import { getAllLocalizedStaticPaths } from 'config/staticRewritePaths';
 
 type Integration = Parameters<NonNullable<ReturnType<typeof getClient>>['addIntegration']>[0];
 
@@ -15,7 +15,7 @@ const isSensitiveParameter = (name: string): boolean => {
 };
 
 // Derive localized capability URLs from the router so translated slugs stay covered.
-const sensitivePaths = Array.from(new Set(routes.flatMap((domainRoutes) => Object.values(domainRoutes))))
+const sensitivePaths = getAllLocalizedStaticPaths()
     .filter((route) =>
         route.split('/').some((segment) => segment.startsWith(':') && isSensitiveParameter(segment.slice(1))),
     )

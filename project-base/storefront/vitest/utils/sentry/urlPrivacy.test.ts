@@ -121,7 +121,10 @@ describe('Sentry outbound URL privacy', () => {
 
     test('removes capability credentials from every localized route and query name', async () => {
         const { client, requests } = createClient();
-        const urls = Array.from(new Set(routes.flatMap((domain) => Object.values(domain))))
+        const localizedRoutes: string[] = Object.values(routes).flatMap((localizedPaths) =>
+            Object.values(localizedPaths),
+        );
+        const urls = Array.from(new Set(localizedRoutes))
             .filter((route) => route.includes(':'))
             .map((route) => `https://shop.example${route.replace(/:[^/]+/g, 'FAKE_PATH_SECRET')}?page=2`);
         client.captureEvent({

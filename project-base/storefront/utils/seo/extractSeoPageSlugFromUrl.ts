@@ -1,20 +1,22 @@
-import { STATIC_REWRITE_PATHS, StaticRewritePathKeyType } from 'config/staticRewritePaths';
+import { getLocalizedStaticPath, getStaticRewritePathByLocalizedPath } from 'config/staticRewritePaths';
+import { getDomainIdByUrl } from 'utils/domain/domainConfig';
 import { getUrlWithoutGetParameters } from 'utils/parsing/getUrlWithoutGetParameters';
 
 export const extractSeoPageSlugFromUrl = (url: string, domain: string): string | null => {
-    const staticRewritePathsForDomain = STATIC_REWRITE_PATHS[domain];
-
     const slugOrI18nPagePath = getUrlWithoutGetParameters(url);
 
     if (slugOrI18nPagePath === '/' || slugOrI18nPagePath === '') {
         return '/';
     }
 
-    if (slugOrI18nPagePath in staticRewritePathsForDomain) {
-        return staticRewritePathsForDomain[slugOrI18nPagePath as StaticRewritePathKeyType];
+    const domainId = getDomainIdByUrl(domain);
+    const localizedStaticPath = getLocalizedStaticPath(slugOrI18nPagePath, domainId);
+
+    if (localizedStaticPath !== undefined) {
+        return localizedStaticPath;
     }
 
-    const path = Object.values(staticRewritePathsForDomain).find((path) => path === slugOrI18nPagePath);
+    const isLocalizedStaticPath = getStaticRewritePathByLocalizedPath(slugOrI18nPagePath, domainId) !== undefined;
 
-    return path ?? null;
+    return isLocalizedStaticPath ? slugOrI18nPagePath : null;
 };
