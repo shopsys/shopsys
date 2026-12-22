@@ -11,17 +11,30 @@ use Symfony\Component\HttpFoundation\Session\Session;
 use Twig\Environment;
 use Twig\Runtime\EscaperRuntime;
 
+/**
+ * A success, info or warning message is hidden after a few seconds, a persistent one (see the `$persistent` parameter) stays visible until it is closed.
+ * An error message always stays visible, so the error methods have no `$persistent` parameter.
+ */
 class FlashMessageService
 {
+    protected const string PERSISTENT_KEY_PREFIX = 'persistent_';
+
+    protected const array TYPES = [
+        FlashMessage::KEY_ERROR,
+        FlashMessage::KEY_INFO,
+        FlashMessage::KEY_SUCCESS,
+        FlashMessage::KEY_WARNING,
+    ];
+
     public function __construct(
         protected readonly RequestStack $requestStack,
         protected readonly Environment $twigEnvironment,
     ) {
     }
 
-    public function addSuccessFlashTwig(string $template, array $parameters = []): void
+    public function addSuccessFlashTwig(string $template, array $parameters = [], bool $persistent = false): void
     {
-        $this->addFlashMessage(FlashMessage::KEY_SUCCESS, $this->renderStringTwigTemplate($template, $parameters));
+        $this->addFlashMessage(FlashMessage::KEY_SUCCESS, $this->renderStringTwigTemplate($template, $parameters), $persistent);
     }
 
     public function addErrorFlashTwig(string $template, array $parameters = []): void
@@ -29,14 +42,14 @@ class FlashMessageService
         $this->addFlashMessage(FlashMessage::KEY_ERROR, $this->renderStringTwigTemplate($template, $parameters));
     }
 
-    public function addInfoFlashTwig(string $template, array $parameters = []): void
+    public function addInfoFlashTwig(string $template, array $parameters = [], bool $persistent = false): void
     {
-        $this->addFlashMessage(FlashMessage::KEY_INFO, $this->renderStringTwigTemplate($template, $parameters));
+        $this->addFlashMessage(FlashMessage::KEY_INFO, $this->renderStringTwigTemplate($template, $parameters), $persistent);
     }
 
-    public function addWarningFlashTwig(string $template, array $parameters = []): void
+    public function addWarningFlashTwig(string $template, array $parameters = [], bool $persistent = false): void
     {
-        $this->addFlashMessage(FlashMessage::KEY_WARNING, $this->renderStringTwigTemplate($template, $parameters));
+        $this->addFlashMessage(FlashMessage::KEY_WARNING, $this->renderStringTwigTemplate($template, $parameters), $persistent);
     }
 
     public function addErrorFlash(string $message): void
@@ -44,29 +57,32 @@ class FlashMessageService
         $this->addFlashMessage(FlashMessage::KEY_ERROR, $this->escape($message));
     }
 
-    public function addInfoFlash(string $message): void
+    public function addInfoFlash(string $message, bool $persistent = false): void
     {
-        $this->addFlashMessage(FlashMessage::KEY_INFO, $this->escape($message));
+        $this->addFlashMessage(FlashMessage::KEY_INFO, $this->escape($message), $persistent);
     }
 
-    public function addSuccessFlash(string $message): void
+    public function addSuccessFlash(string $message, bool $persistent = false): void
     {
-        $this->addFlashMessage(FlashMessage::KEY_SUCCESS, $this->escape($message));
+        $this->addFlashMessage(FlashMessage::KEY_SUCCESS, $this->escape($message), $persistent);
     }
 
-    public function addWarningFlash(string $message): void
+    public function addWarningFlash(string $message, bool $persistent = false): void
     {
-        $this->addFlashMessage(FlashMessage::KEY_WARNING, $this->escape($message));
+        $this->addFlashMessage(FlashMessage::KEY_WARNING, $this->escape($message), $persistent);
     }
 
     public function isFlashMessageBagEmpty(): bool
     {
         $flashBag = $this->getSession()->getFlashBag();
 
-        return !$flashBag->has(FlashMessage::KEY_ERROR)
-            && !$flashBag->has(FlashMessage::KEY_INFO)
-            && !$flashBag->has(FlashMessage::KEY_SUCCESS)
-            && !$flashBag->has(FlashMessage::KEY_WARNING);
+        foreach (static::TYPES as $type) {
+            if ($flashBag->has($type) || $flashBag->has($this->getFlashBagKey($type, true))) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public function hasErrorMessages(): bool
@@ -83,32 +99,33 @@ class FlashMessageService
     }
 
     /**
-     * @return string[]
+     * @return \Shopsys\FrameworkBundle\Component\FlashMessage\FlashMessage[]
      */
-    public function getInfoMessages(): array
+    public function getAllMessages(): array
     {
-        return $this->getMessages(FlashMessage::KEY_INFO);
+        $messages = [];
+
+        foreach (static::TYPES as $type) {
+            foreach ($this->getMessages($this->getFlashBagKey($type, false)) as $message) {
+                $messages[] = new FlashMessage($type, $message);
+            }
+
+            foreach ($this->getMessages($this->getFlashBagKey($type, true)) as $message) {
+                $messages[] = new FlashMessage($type, $message, true);
+            }
+        }
+
+        return $messages;
     }
 
-    /**
-     * @return string[]
-     */
-    public function getSuccessMessages(): array
+    protected function addFlashMessage(string $type, string $message, bool $persistent = false): void
     {
-        return $this->getMessages(FlashMessage::KEY_SUCCESS);
+        $this->getSession()->getFlashBag()->add($this->getFlashBagKey($type, $persistent), $message);
     }
 
-    /**
-     * @return string[]
-     */
-    public function getWarningMessages(): array
+    protected function getFlashBagKey(string $type, bool $persistent): string
     {
-        return $this->getMessages(FlashMessage::KEY_WARNING);
-    }
-
-    protected function addFlashMessage(string $type, string $message): void
-    {
-        $this->getSession()->getFlashBag()->add($type, $message);
+        return $persistent ? static::PERSISTENT_KEY_PREFIX . $type : $type;
     }
 
     protected function escape(string $value): string

@@ -271,6 +271,9 @@ msgstr "Povolit nákup do mínusu"
 msgid "Allow product reviews"
 msgstr "Povolit recenzování produktů"
 
+msgid "Already on line {{ line }}: {{ phrases }}"
+msgstr "Už na řádku {{ line }}: {{ phrases }}"
+
 msgid "Alternate language domains"
 msgstr "Domény alternativních jazyků"
 
@@ -576,6 +579,9 @@ msgstr "CMS"
 
 msgid "CSV file"
 msgstr "CSV soubor"
+
+msgid "CSV file in UTF-8 or Windows-1250 encoding without a header, the format of the export: one synonym group per line with its phrases in columns."
+msgstr "CSV soubor v kódování UTF-8 nebo Windows-1250 bez hlavičky ve formátu exportu: jedna skupina synonym na řádek, fráze ve sloupcích."
 
 msgid "CSV file must be in UTF-8 encoding with columns \"{{ columns }}\". A comma is recommended as a column delimiter and a dot (.) as a decimal separator."
 msgstr "CSV soubor musí být v kódování UTF-8 se sloupci \"{{ columns }}\". Doporučuje se čárka jako oddělovač sloupců a tečka (.) jako desetinný oddělovač."
@@ -1978,6 +1984,9 @@ msgstr "Nahrát"
 msgid "Import for domain"
 msgstr "Import pro doménu"
 
+msgid "Import mode"
+msgstr "Režim importu"
+
 msgid "Import price list"
 msgstr "Nahrát ceník"
 
@@ -2413,6 +2422,9 @@ msgstr "Odvoz starého spotřebiče"
 msgid "One domain cannot be used in two groups"
 msgstr "Stejná doména nemůže být použita ve dvou skupinách"
 
+msgid "One phrase per line. A phrase can have more words. Searching for any of the phrases finds the products of all phrases in the group."
+msgstr "Jedna fráze na řádek. Fráze může mít více slov. Hledání kterékoli z frází najde produkty všech frází ve skupině."
+
 msgid "Only 100 characters will be exported to the Google feed custom label, so not all chosen services may appear in it."
 msgstr "Do custom labelu v google feedu se vyexportuje jen 100 znaků, nemusí se v něm tedy projevit všechny zvolené služby."
 
@@ -2734,6 +2746,9 @@ msgstr "Nastavení telefonních předvoleb bylo upraveno."
 msgid "Phone prefixes"
 msgstr "Telefonní předvolby"
 
+msgid "Phrases"
+msgstr "Fráze"
+
 msgid "Pickup point"
 msgstr "Odběrné místo"
 
@@ -2742,6 +2757,9 @@ msgstr "Prosím překontrolujte následující informace:"
 
 msgid "Please check the correctness of all data filled."
 msgstr "Prosím zkontrolujte si správnost vyplnění všech údajů."
+
+msgid "Please enter at least two different phrases"
+msgstr "Zadejte prosím alespoň dvě různé fráze"
 
 msgid "Please enter phone prefix"
 msgstr "Zadejte prosím telefonní předvolbu"
@@ -3027,6 +3045,9 @@ msgstr "Zbývající počet použití"
 
 msgid "Removed %dataType%: %readableValue%"
 msgstr "Smazáno %dataType%: %readableValue%"
+
+msgid "Replace all"
+msgstr "Nahradit vše"
 
 msgid "Replace file"
 msgstr "Nahradit soubor"
@@ -3406,6 +3427,12 @@ msgstr "Velikost"
 msgid "Slug"
 msgstr "Slug"
 
+msgid "Smart update"
+msgstr "Chytrá aktualizace"
+
+msgid "Smart update adds the missing phrases to the existing groups and creates the other groups, nothing is deleted and invalid rows are skipped. Replace all deletes all synonym groups of the domain and creates the groups of the file, nothing is replaced when any row is invalid. Export the groups first to have a backup."
+msgstr "Chytrá aktualizace doplní chybějící fráze do existujících skupin a založí ostatní skupiny, nic se nemaže a chybné řádky se přeskočí. Nahradit vše smaže všechny skupiny synonym domény a založí skupiny ze souboru, při jakémkoli chybném řádku se nic nenahradí. Skupiny si předem vyexportujte jako zálohu."
+
 msgid "Sorting priority"
 msgstr "Priorita řazení"
 
@@ -3523,6 +3550,12 @@ msgstr "Testovací email odeslán na adresu %email%."
 msgid "Text review"
 msgstr "Textová recenze"
 
+msgid "The file contains no synonym groups."
+msgstr "Soubor neobsahuje žádné skupiny synonym."
+
+msgid "The file is not in the UTF-8 or Windows-1250 encoding, save it as CSV UTF-8."
+msgstr "Soubor není v kódování UTF-8 ani Windows-1250, uložte jej jako CSV UTF-8."
+
 msgid "The first parameters in the category order are shown. Enter 0 to show parameters only in the All filters popup."
 msgstr "Zobrazí se první parametry podle pořadí v kategorii. Zadáním 0 zobrazíte parametry pouze v okně Všechny filtry."
 
@@ -3546,6 +3579,9 @@ msgstr "Počet dní mezi expedicí objednávky a doručením. 0 znamená doruče
 
 msgid "The optimal size of the icon is 46x26 px. Only PNG format is allowed."
 msgstr "Optimální velikost ikony je 46x26 px. Je povolen pouze PNG formát."
+
+msgid "The phrases are in more existing synonym groups, merge the groups in the administration first."
+msgstr "Fráze jsou ve více existujících skupinách synonym, nejdříve skupiny sloučte v administraci."
 
 msgid "The pickup dates are driven by the weekly opening hours of the <a href=\"%storesUrl%\" target=\"_blank\">stores</a> and by the <a href=\"%closedDaysUrl%\" target=\"_blank\">Holidays and internal days</a> — a store excluded from a closed day hands the orders over even on that day."
 msgstr "Termíny vyzvednutí se řídí týdenní otevírací dobou <a href=\"%storesUrl%\" target=\"_blank\">prodejen</a> a správou <a href=\"%closedDaysUrl%\" target=\"_blank\">Svátky a interní dny</a> — prodejna vyjmutá ze zavřeného dne vydává objednávky i v tento den."

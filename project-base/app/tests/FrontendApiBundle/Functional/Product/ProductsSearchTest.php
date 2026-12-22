@@ -41,6 +41,48 @@ class ProductsSearchTest extends ProductsGraphQlTestCase
         }
     }
 
+    /**
+     * The search terms are search synonyms from the demo data
+     */
+    #[DataProvider('synonymSearchTermDataProvider')]
+    public function testSearchFindsProductsBySearchSynonyms(
+        string $searchTerm,
+        int $expectedProductId,
+    ): void {
+        $firstDomainLocale = $this->getFirstDomainLocale();
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/ProductsSearch.graphql', [
+            'search' => $searchTerm,
+            'userIdentifier' => Uuid::uuid4()->toString(),
+        ]);
+
+        $responseData = $this->getResponseDataForGraphQlType($response, 'productsSearch');
+        $foundProductNames = array_map(static fn (array $edge) => $edge['node']['name'], $responseData['edges']);
+        $expectedProduct = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . $expectedProductId, Product::class);
+        $this->assertContains($expectedProduct->getName($firstDomainLocale), $foundProductNames);
+    }
+
+    /**
+     * @return iterable<string, array{searchTerm: string, expectedProductId: int}>
+     */
+    public static function synonymSearchTermDataProvider(): iterable
+    {
+        yield 'misspelled brand' => [
+            'searchTerm' => 'phillips',
+            'expectedProductId' => 2,
+        ];
+
+        yield 'misspelled word of product name' => [
+            'searchTerm' => 'kity',
+            'expectedProductId' => 1,
+        ];
+
+        yield 'abbreviation shorter than the simple search threshold' => [
+            'searchTerm' => 'tv',
+            'expectedProductId' => 83,
+        ];
+    }
+
     #[DataProvider('shortSearchTermDataProvider')]
     public function testSearchWorksForShortSearchTerms(string $searchTerm): void
     {

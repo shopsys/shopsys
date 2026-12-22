@@ -25,6 +25,9 @@ msgstr "Správca s e-mailom \"{{ value }}\" je už zaregistrovaný"
 msgid "Administrator with user name \"{{ value }}\" is already registered"
 msgstr "Správca s používateľským menom \"{{ value }}\" je už zaregistrovaný"
 
+msgid "Already used in another synonym group on this domain: {{ phrases }}"
+msgstr "Už použité v inej skupine synoným na tejto doméne: {{ phrases }}"
+
 msgid "Amount of money should be greater than or equal to zero."
 msgstr "Suma penáz musí byť väčšia alebo rovná nule."
 
@@ -297,6 +300,9 @@ msgstr "Prosím, zadajte aspoň jeden limit zľavy"
 
 msgid "Please enter at least one price"
 msgstr "Prosím, zadajte aspoň jednu cenu"
+
+msgid "Please enter at least two different phrases"
+msgstr "Zadajte prosím aspoň dve rôzne frázy"
 
 msgid "Please enter bank account number"
 msgstr "Prosím, zadajte číslo bankového účtu"
@@ -714,6 +720,9 @@ msgstr "Suma peňazí by mala byť {{ limit }} alebo viac."
 
 msgid "The email is already registered on given domain."
 msgstr "E-mail je už zaregistrovaný na danej doméne."
+
+msgid "This domain is not available"
+msgstr "Táto doména nie je dostupná"
 
 msgid "This field must be empty"
 msgstr "Toto pole musí byť prázdne"

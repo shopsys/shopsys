@@ -271,6 +271,9 @@ msgstr ""
 msgid "Allow product reviews"
 msgstr ""
 
+msgid "Already on line {{ line }}: {{ phrases }}"
+msgstr ""
+
 msgid "Alternate language domains"
 msgstr ""
 
@@ -575,6 +578,9 @@ msgid "CMS"
 msgstr ""
 
 msgid "CSV file"
+msgstr ""
+
+msgid "CSV file in UTF-8 or Windows-1250 encoding without a header, the format of the export: one synonym group per line with its phrases in columns."
 msgstr ""
 
 msgid "CSV file must be in UTF-8 encoding with columns \"{{ columns }}\". A comma is recommended as a column delimiter and a dot (.) as a decimal separator."
@@ -1978,6 +1984,9 @@ msgstr ""
 msgid "Import for domain"
 msgstr ""
 
+msgid "Import mode"
+msgstr ""
+
 msgid "Import price list"
 msgstr ""
 
@@ -2413,6 +2422,9 @@ msgstr ""
 msgid "One domain cannot be used in two groups"
 msgstr ""
 
+msgid "One phrase per line. A phrase can have more words. Searching for any of the phrases finds the products of all phrases in the group."
+msgstr ""
+
 msgid "Only 100 characters will be exported to the Google feed custom label, so not all chosen services may appear in it."
 msgstr ""
 
@@ -2734,6 +2746,9 @@ msgstr ""
 msgid "Phone prefixes"
 msgstr ""
 
+msgid "Phrases"
+msgstr ""
+
 msgid "Pickup point"
 msgstr ""
 
@@ -2741,6 +2756,9 @@ msgid "Please check following information:"
 msgstr ""
 
 msgid "Please check the correctness of all data filled."
+msgstr ""
+
+msgid "Please enter at least two different phrases"
 msgstr ""
 
 msgid "Please enter phone prefix"
@@ -3026,6 +3044,9 @@ msgid "Remaining number of uses"
 msgstr ""
 
 msgid "Removed %dataType%: %readableValue%"
+msgstr ""
+
+msgid "Replace all"
 msgstr ""
 
 msgid "Replace file"
@@ -3406,6 +3427,12 @@ msgstr ""
 msgid "Slug"
 msgstr ""
 
+msgid "Smart update"
+msgstr ""
+
+msgid "Smart update adds the missing phrases to the existing groups and creates the other groups, nothing is deleted and invalid rows are skipped. Replace all deletes all synonym groups of the domain and creates the groups of the file, nothing is replaced when any row is invalid. Export the groups first to have a backup."
+msgstr ""
+
 msgid "Sorting priority"
 msgstr ""
 
@@ -3523,6 +3550,12 @@ msgstr ""
 msgid "Text review"
 msgstr ""
 
+msgid "The file contains no synonym groups."
+msgstr ""
+
+msgid "The file is not in the UTF-8 or Windows-1250 encoding, save it as CSV UTF-8."
+msgstr ""
+
 msgid "The first parameters in the category order are shown. Enter 0 to show parameters only in the All filters popup."
 msgstr ""
 
@@ -3545,6 +3578,9 @@ msgid "The number of days between the order dispatch and the delivery. 0 means t
 msgstr ""
 
 msgid "The optimal size of the icon is 46x26 px. Only PNG format is allowed."
+msgstr ""
+
+msgid "The phrases are in more existing synonym groups, merge the groups in the administration first."
 msgstr ""
 
 msgid "The pickup dates are driven by the weekly opening hours of the <a href=\"%storesUrl%\" target=\"_blank\">stores</a> and by the <a href=\"%closedDaysUrl%\" target=\"_blank\">Holidays and internal days</a> — a store excluded from a closed day hands the orders over even on that day."

@@ -148,6 +148,9 @@ msgstr "Pokud je zaškrtnuto, všechny ceny je třeba nastavovat ručně, jinak 
 msgid "All statuses"
 msgstr "Všechny stavy"
 
+msgid "All synonym groups of the domain were replaced. Created synonym groups: {{ createdCount }}."
+msgstr "Všechny skupiny synonym domény byly nahrazeny. Založené skupiny synonym: {{ createdCount }}."
+
 msgid "Allowed extensions: %extensions%"
 msgstr "Povolené přípony: %extensions%"
 
@@ -369,6 +372,9 @@ msgstr "Log změn"
 
 msgid "Change the extension?"
 msgstr "Změnit příponu?"
+
+msgid "Changes of search synonyms are being applied. The search uses the previous synonyms until then."
+msgstr "Změny synonym pro vyhledávání se právě aplikují. Do té doby vyhledávání používá předchozí synonyma."
 
 msgid "Changes saved."
 msgstr "Změny byly uloženy."
@@ -904,6 +910,9 @@ msgstr "Upravit osobní údaje"
 msgid "Edit the combination with SEO values"
 msgstr "Editace kombinace se SEO hodnotami"
 
+msgid "Edit the group"
+msgstr "Upravit skupinu"
+
 msgid "Edit tracking"
 msgstr "Upravit sledování zásilky"
 
@@ -1261,11 +1270,17 @@ msgstr "Obrázky"
 msgid "Import CSV"
 msgstr "Nahrát CSV"
 
+msgid "Import finished. Created synonym groups: {{ createdCount }}, extended synonym groups: {{ extendedCount }}."
+msgstr "Import dokončen. Založené skupiny synonym: {{ createdCount }}, doplněné skupiny synonym: {{ extendedCount }}."
+
 msgid "Import holidays"
 msgstr "Importovat svátky"
 
 msgid "Import price list"
 msgstr "Nahrát ceník"
+
+msgid "Import search synonyms"
+msgstr "Import synonym pro vyhledávání"
 
 msgid "Imported <strong>%count%</strong> holiday.|Imported <strong>%count%</strong> holidays."
 msgstr "Byl naimportován <strong>%count%</strong> svátek.|Byly naimportovány <strong>%count%</strong> svátky.|Bylo naimportováno <strong>%count%</strong> svátků."
@@ -1711,6 +1726,12 @@ msgstr "Poznámka"
 msgid "Note saved."
 msgstr "Poznámka uložena."
 
+msgid "Nothing was imported, fix the CSV file and import it again."
+msgstr "Nic nebylo naimportováno, opravte CSV soubor a naimportujte ho znovu."
+
+msgid "Nothing was replaced, fix the CSV file and import it again."
+msgstr "Nic nebylo nahrazeno, opravte CSV soubor a naimportujte ho znovu."
+
 msgid "Notification bar"
 msgstr "Notifikační lišta"
 
@@ -1899,6 +1920,12 @@ msgstr "Telefonní předvolby"
 
 msgid "Phone prefixes settings"
 msgstr "Nastavení telefonních předvoleb"
+
+msgid "Phrases"
+msgstr "Fráze"
+
+msgid "Phrases in a group are equivalent: searching for any of them finds the products of all phrases in the group. Use it for synonyms, abbreviations and common misspellings. Changes are applied to the search in the background within a few minutes."
+msgstr "Fráze ve skupině jsou rovnocenné: hledání kterékoli z nich najde produkty všech frází ve skupině. Použijte je pro synonyma, zkratky a časté překlepy. Změny se do vyhledávání promítnou na pozadí během několika minut."
 
 msgid "Pin"
 msgstr "Připnout"
@@ -2290,6 +2317,15 @@ msgstr "Hledat v: %fields%"
 msgid "Search navigation"
 msgstr "Vyhledat v navigaci"
 
+msgid "Search synonym group"
+msgstr "Skupina synonym pro vyhledávání"
+
+msgid "Search synonym groups"
+msgstr "Skupiny synonym pro vyhledávání"
+
+msgid "Search synonyms are not available on this domain because its search does not use them."
+msgstr "Synonyma pro vyhledávání nejsou na této doméně dostupná, protože je její vyhledávání nepoužívá."
+
 msgid "Searching in all currencies"
 msgstr "Vyhledává se ve všech měnách"
 
@@ -2439,6 +2475,9 @@ msgstr "Některá data nemusí být lokalizována nebo slouží technickým admi
 
 msgid "Some items cannot be imported due to errors:"
 msgstr "Některé položky nebyly naimportovány kvůli chybám:"
+
+msgid "Some lines were not imported, fix them in the CSV file and import it again."
+msgstr "Některé řádky nebyly naimportovány, opravte je v CSV souboru a naimportujte ho znovu."
 
 msgid "Sort"
 msgstr "Řazení"

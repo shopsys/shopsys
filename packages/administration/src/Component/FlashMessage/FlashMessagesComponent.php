@@ -22,34 +22,10 @@ class FlashMessagesComponent
     }
 
     /**
-     * @return string[]
+     * @return \Shopsys\FrameworkBundle\Component\FlashMessage\FlashMessage[]
      */
-    public function getErrorMessages(): array
+    public function getMessages(): array
     {
-        return $this->flashMessageService->getErrorMessages();
-    }
-
-    /**
-     * @return string[]
-     */
-    public function getInfoMessages(): array
-    {
-        return $this->flashMessageService->getInfoMessages();
-    }
-
-    /**
-     * @return string[]
-     */
-    public function getSuccessMessages(): array
-    {
-        return $this->flashMessageService->getSuccessMessages();
-    }
-
-    /**
-     * @return string[]
-     */
-    public function getWarningMessages(): array
-    {
-        return $this->flashMessageService->getWarningMessages();
+        return $this->flashMessageService->getAllMessages();
     }
 }

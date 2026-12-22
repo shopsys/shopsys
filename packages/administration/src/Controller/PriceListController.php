@@ -44,6 +44,8 @@ use Symfony\Component\Routing\Attribute\Route;
 #[ForRole(AdminRoleConstant::ROLE_PRICE_LIST)]
 class PriceListController extends AbstractCrudController
 {
+    protected const string IMPORT_PROBLEMS_FLASH_TEMPLATE = '<strong>{{ heading }}</strong><ul class="mb-0">{% for problem in problems %}<li>{{ problem }}</li>{% endfor %}</ul>';
+
     public function __construct(
         protected readonly PriceListFacade $priceListFacade,
         protected readonly PriceListDataFactory $priceListDataFactory,
@@ -190,11 +192,10 @@ class PriceListController extends AbstractCrudController
             $importResult = $this->priceListFacade->importPriceList($priceListData, $data['csvFile']);
 
             if ($importResult->hasErrors()) {
-                $this->addErrorFlash(t('Error while importing CSV file.'));
-
-                foreach ($importResult->getErrors() as $error) {
-                    $this->addErrorFlash($error);
-                }
+                $this->addErrorFlashTwig(
+                    static::IMPORT_PROBLEMS_FLASH_TEMPLATE,
+                    ['heading' => t('Error while importing CSV file.'), 'problems' => $importResult->getErrors()],
+                );
 
                 return $this->render('@ShopsysAdministration/content/priceList/import.html.twig', [
                     'form' => $form->createView(),
@@ -225,11 +226,11 @@ class PriceListController extends AbstractCrudController
             }
 
             if ($importResult->hasWarnings()) {
-                $this->addWarningFlash(t('Some items cannot be imported due to errors:'));
-
-                foreach ($importResult->getWarnings() as $warning) {
-                    $this->addWarningFlash($warning);
-                }
+                $this->addWarningFlashTwig(
+                    static::IMPORT_PROBLEMS_FLASH_TEMPLATE,
+                    ['heading' => t('Some items cannot be imported due to errors:'), 'problems' => $importResult->getWarnings()],
+                    persistent: true,
+                );
             }
 
             return $this->redirectToRoute('admin_crud_price_list_list');
