@@ -81,6 +81,7 @@ class QueryPaginatorTest extends TestCase
     private function createQueryBuilder(): QueryBuilder
     {
         $configuration = ORMSetup::createAttributeMetadataConfiguration([__DIR__ . '/Fixture'], true);
+        $configuration->enableNativeLazyObjects(true);
 
         // the server version is pinned so that the PostgreSQL platform is resolved without connecting to a database
         $connection = DriverManager::getConnection(

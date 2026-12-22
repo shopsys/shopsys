@@ -14,6 +14,7 @@ final class DummyEntityManagerFactory
     public static function create(): EntityManager
     {
         $configuration = ORMSetup::createAttributeMetadataConfiguration([__DIR__], true);
+        $configuration->enableNativeLazyObjects(true);
         $configuration->addCustomStringFunction('NORMALIZED', NormalizedFunction::class);
 
         // the server version is pinned so that the PostgreSQL platform is resolved without connecting to a database
