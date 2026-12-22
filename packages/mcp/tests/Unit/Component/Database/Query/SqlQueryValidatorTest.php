@@ -238,6 +238,11 @@ class SqlQueryValidatorTest extends TestCase
             'expectedErrorMessage' => sprintf(SqlQueryValidator::ERROR_LIMIT_REQUIRED_FORMAT, self::MAX_RETURNED_ROWS),
         ];
 
+        yield 'limit with ties is rejected' => [
+            'sql' => 'SELECT id FROM products ORDER BY id FETCH FIRST 1 ROWS WITH TIES',
+            'expectedErrorMessage' => sprintf(SqlQueryValidator::ERROR_LIMIT_REQUIRED_FORMAT, self::MAX_RETURNED_ROWS),
+        ];
+
         yield 'nextval is rejected' => [
             'sql' => 'SELECT nextval(\'products_id_seq\') LIMIT 1',
             'expectedErrorMessage' => SqlQueryValidator::ERROR_FUNCTION_NOT_ALLOWED,
