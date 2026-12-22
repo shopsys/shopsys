@@ -1099,6 +1099,15 @@ msgstr ""
 msgid "External transaction ID"
 msgstr ""
 
+msgid "FAQ question"
+msgstr "FAQ question"
+
+msgid "Faq item"
+msgstr "FAQ item"
+
+msgid "Faq items"
+msgstr "FAQ items"
+
 msgid "Feeds"
 msgstr ""
 
@@ -2025,6 +2034,12 @@ msgstr ""
 
 msgid "Quantity"
 msgstr ""
+
+msgid "Question"
+msgstr "Question"
+
+msgid "Questions and answers"
+msgstr "Questions and answers"
 
 msgid "Quick Domain Filter"
 msgstr ""

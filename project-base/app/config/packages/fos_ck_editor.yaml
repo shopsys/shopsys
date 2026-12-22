@@ -1,7 +1,7 @@
 fos_ck_editor:
     autoload: false
     configs:
-        default:
+        default: &default_config
             versionCheck: false
             entities_greek: false
             entities_latin: false
@@ -45,6 +45,13 @@ fos_ck_editor:
                 - ['Format']
                 - ['FontSize']
                 - ['TextColor']
+
+        faq:
+            <<: *default_config
+            toolbar:
+                - ['Bold', 'Italic']
+                - ['NumberedList', 'BulletedList']
+                - ['Link', 'Unlink']
     default_config: default
 
     plugins:

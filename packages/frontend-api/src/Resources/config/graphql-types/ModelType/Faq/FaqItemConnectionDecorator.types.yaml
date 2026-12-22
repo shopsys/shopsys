@@ -1,0 +1,3 @@
+FaqItemConnectionDecorator:
+    type: object
+    decorator: true

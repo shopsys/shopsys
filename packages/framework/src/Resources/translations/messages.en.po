@@ -286,6 +286,9 @@ msgstr ""
 msgid "Ancestor category"
 msgstr ""
 
+msgid "Answer"
+msgstr "Answer"
+
 msgid "Applies to Heureka, Google, Zboží.cz and Mergado feeds together."
 msgstr ""
 
@@ -2979,6 +2982,9 @@ msgstr ""
 
 msgid "QR code"
 msgstr ""
+
+msgid "Question"
+msgstr "Question"
 
 msgid "RGB Hex"
 msgstr ""
