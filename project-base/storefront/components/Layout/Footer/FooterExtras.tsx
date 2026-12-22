@@ -1,17 +1,13 @@
-import { FacebookIcon } from 'components/Basic/Icon/FacebookIcon';
-import { InstagramIcon } from 'components/Basic/Icon/InstagramIcon';
-import { YoutubeIcon } from 'components/Basic/Icon/YoutubeIcon';
 import { Image } from 'components/Basic/Image/Image';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 import { Tooltip } from 'components/Basic/Tooltip/Tooltip';
 import { FooterContainer } from 'components/Layout/Footer/FooterContainer';
 import { TIDs } from 'cypress/tids';
 import { useTransportsImage } from 'graphql/requests/transports/queries/TransportsImage.generated';
-import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getImageAlt } from 'utils/imageAltText';
+import { FooterSocialLinks } from './FooterSocialLinks';
 
 export const FooterExtras = () => {
-    const { t } = useTranslation();
     const [{ data: transportsImages, fetching: areTransportsImagesFetching }] = useTransportsImage();
 
     const transportsWithImages = transportsImages?.transports.filter((transport) => transport.mainImage) || [];
@@ -45,41 +41,7 @@ export const FooterExtras = () => {
                     )
                 )}
 
-                <div className="flex gap-4 lg:ml-auto" data-tid={TIDs.footer_social_links}>
-                    <Tooltip label="Instagram">
-                        <a
-                            aria-label={t('Go to Instagram', { ns: 'accessibility' })}
-                            href="https://example.com/demo-shop/instagram"
-                            rel="noopener"
-                            tabIndex={0}
-                            target="_blank"
-                        >
-                            <InstagramIcon className="size-10" />
-                        </a>
-                    </Tooltip>
-                    <Tooltip label="Facebook">
-                        <a
-                            aria-label={t('Go to Facebook', { ns: 'accessibility' })}
-                            href="https://example.com/demo-shop/facebook"
-                            rel="noopener"
-                            tabIndex={0}
-                            target="_blank"
-                        >
-                            <FacebookIcon className="size-10" />
-                        </a>
-                    </Tooltip>
-                    <Tooltip label="Youtube">
-                        <a
-                            aria-label={t('Go to Youtube', { ns: 'accessibility' })}
-                            href="https://example.com/demo-shop/youtube"
-                            rel="noopener"
-                            tabIndex={0}
-                            target="_blank"
-                        >
-                            <YoutubeIcon className="size-10" />
-                        </a>
-                    </Tooltip>
-                </div>
+                <FooterSocialLinks />
             </div>
         </FooterContainer>
     );

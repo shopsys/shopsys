@@ -129,6 +129,7 @@
     * [SeoSetting](#seosetting)
     * [Settings](#settings)
     * [SliderItem](#slideritem)
+    * [SocialNetworkLink](#socialnetworklink)
     * [Store](#store)
     * [StoreConnection](#storeconnection)
     * [StoreEdge](#storeedge)
@@ -209,6 +210,7 @@
     * [PromoCodeTypeEnum](#promocodetypeenum)
     * [RecommendationType](#recommendationtype)
     * [SellingPriceTypeEnum](#sellingpricetypeenum)
+    * [SocialNetworkTypeEnum](#socialnetworktypeenum)
     * [StoreOpeningStatusEnum](#storeopeningstatusenum)
     * [TransportTypeEnum](#transporttypeenum)
     * [TransportUnavailabilityReasonInCartEnum](#transportunavailabilityreasonincartenum)
@@ -11771,6 +11773,15 @@ Settings related to SEO
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="settings.socialnetworklinks">socialNetworkLinks</strong></td>
+<td valign="top">[<a href="#socialnetworklink">SocialNetworkLink</a>!]!</td>
+<td>
+
+Links to the e-shop profiles on social networks in the display order
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="settings.socialnetworkloginconfig">socialNetworkLoginConfig</strong></td>
 <td valign="top">[<a href="#logintypeenum">LoginTypeEnum</a>!]!</td>
 <td>
@@ -11909,6 +11920,50 @@ Friendly route name if exists, NULL for unknown (e.g., external) links
 <td>
 
 UUID
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### SocialNetworkLink
+
+Link to the e-shop profile on a social network or a custom link
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="socialnetworklink.name">name</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Name of the social network or of the custom link
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="socialnetworklink.type">type</strong></td>
+<td valign="top"><a href="#socialnetworktypeenum">SocialNetworkTypeEnum</a>!</td>
+<td>
+
+Social network the link leads to
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="socialnetworklink.url">url</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+URL the link leads to
 
 </td>
 </tr>
@@ -16681,6 +16736,69 @@ With VAT
 Without VAT
 
 </td>
+</tr>
+</tbody>
+</table>
+
+### SocialNetworkTypeEnum
+
+Social network of a link to the e-shop profile, or a custom link
+
+<table>
+<thead>
+<tr>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td valign="top"><strong>bluesky</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>custom</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>facebook</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>instagram</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>linkedin</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>pinterest</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>telegram</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>threads</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>tiktok</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>whatsapp</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>x</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>youtube</strong></td>
+<td></td>
 </tr>
 </tbody>
 </table>

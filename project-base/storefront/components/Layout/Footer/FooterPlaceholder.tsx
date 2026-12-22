@@ -8,6 +8,7 @@ import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationa
 import { useContacts } from 'utils/useContacts';
 import { FooterProps } from './Footer';
 import { FooterContainer } from './FooterContainer';
+import { useSocialNetworkLinks } from './footerUtils';
 
 export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticles }) => {
     const { t } = useTranslation();
@@ -16,6 +17,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
     const currentYear = new Date().getFullYear();
     const { phone, openingHours, email, emailSubtitle } = useContacts();
     const cleanPhone = removeSpaces(phone);
+    const socialNetworkLinks = useSocialNetworkLinks();
 
     return (
         <>
@@ -100,20 +102,23 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                     <div className="flex flex-col items-center justify-between gap-5 lg:flex-row">
                         <Skeleton className="h-16 w-64 rounded-lg" />
 
-                        <div data-tid={TIDs.footer_social_links}>
-                            <span className="sr-only">
-                                <a href="/" rel="noreferrer" target="_blank">
-                                    Instagram
-                                </a>
-                                <a href="/" rel="noreferrer" target="_blank">
-                                    Facebook
-                                </a>
-                                <a href="/" rel="noreferrer" target="_blank">
-                                    Youtube
-                                </a>
-                            </span>
-                            <Skeleton className="h-10 w-32 rounded-lg" />
-                        </div>
+                        {socialNetworkLinks.length > 0 && (
+                            <div data-tid={TIDs.footer_social_links}>
+                                <span className="sr-only">
+                                    {socialNetworkLinks.map(({ name, url: socialNetworkUrl }) => (
+                                        <a
+                                            key={`${name}-${socialNetworkUrl}`}
+                                            href={socialNetworkUrl}
+                                            rel="noopener"
+                                            target="_blank"
+                                        >
+                                            {name}
+                                        </a>
+                                    ))}
+                                </span>
+                                <Skeleton className="h-10 w-32 rounded-lg" />
+                            </div>
+                        )}
                     </div>
                 </FooterContainer>
             )}

@@ -1,9 +1,13 @@
 import { screen } from '@testing-library/react';
 import { FooterExtras } from 'components/Layout/Footer/FooterExtras';
+import { TypeSocialNetworkTypeEnum } from 'graphql/types';
 import { describe, expect, test, vi } from 'vitest';
 import { renderWithTooltipProvider } from 'vitest/helpers/renderWithTooltipProvider';
 
 const transportImage = vi.hoisted(() => ({ name: 'dpd-logo' as string | null }));
+const socialNetworks = vi.hoisted(() => ({
+    links: [] as { type: TypeSocialNetworkTypeEnum; name: string; url: string }[],
+}));
 
 vi.mock('graphql/requests/transports/queries/TransportsImage.generated', () => ({
     useTransportsImage: () => [
@@ -16,8 +20,15 @@ vi.mock('graphql/requests/transports/queries/TransportsImage.generated', () => (
     ],
 }));
 
+vi.mock('graphql/requests/settings/queries/SettingsQuery.generated', () => ({
+    useSettingsQuery: () => [{ data: { settings: { socialNetworkLinks: socialNetworks.links } } }],
+}));
+
 vi.mock('utils/i18n/useTranslationWrapper', () => ({
-    default: () => ({ t: (key: string) => key }),
+    default: () => ({
+        t: (key: string, options?: { socialNetwork?: string }) =>
+            key.replace('{{ socialNetwork }}', options?.socialNetwork ?? ''),
+    }),
 }));
 
 describe('FooterExtras', () => {
@@ -34,17 +45,32 @@ describe('FooterExtras', () => {
         expect(screen.getByRole('img', { name: expected })).toBeInTheDocument();
     });
 
-    test('uses distinct demo destinations for social links', () => {
+    test('renders social links in the order returned by the API', () => {
+        socialNetworks.links = [
+            { type: TypeSocialNetworkTypeEnum.Linkedin, name: 'LinkedIn', url: 'https://example.com/linkedin' },
+            { type: TypeSocialNetworkTypeEnum.Custom, name: 'our blog', url: 'https://example.com/blog' },
+            { type: TypeSocialNetworkTypeEnum.Facebook, name: 'Facebook', url: 'https://example.com/facebook' },
+        ];
+
         renderWithTooltipProvider(<FooterExtras />);
 
-        const instagramLink = screen.getByRole('link', { name: 'Go to Instagram' });
-        const facebookLink = screen.getByRole('link', { name: 'Go to Facebook' });
-        const youtubeLink = screen.getByRole('link', { name: 'Go to Youtube' });
-        const destinations = [instagramLink, facebookLink, youtubeLink].map((link) => link.getAttribute('href'));
+        const socialLinks = screen.getAllByRole('link');
 
-        expect(instagramLink).toHaveAttribute('href', 'https://example.com/demo-shop/instagram');
-        expect(facebookLink).toHaveAttribute('href', 'https://example.com/demo-shop/facebook');
-        expect(youtubeLink).toHaveAttribute('href', 'https://example.com/demo-shop/youtube');
-        expect(new Set(destinations).size).toBe(3);
+        expect(socialLinks.map((link) => link.getAttribute('href'))).toEqual([
+            'https://example.com/linkedin',
+            'https://example.com/blog',
+            'https://example.com/facebook',
+        ]);
+        expect(socialLinks[0]).toHaveAccessibleName('Go to LinkedIn');
+        expect(socialLinks[1]).toHaveAccessibleName('Go to our blog');
+        expect(socialLinks[2]).toHaveAccessibleName('Go to Facebook');
+    });
+
+    test('does not render the social links without any configured link', () => {
+        socialNetworks.links = [];
+
+        renderWithTooltipProvider(<FooterExtras />);
+
+        expect(screen.queryByRole('link')).not.toBeInTheDocument();
     });
 });

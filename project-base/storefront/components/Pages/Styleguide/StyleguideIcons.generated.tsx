@@ -8,6 +8,7 @@ import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { ArrowSecondaryIcon } from 'components/Basic/Icon/ArrowSecondaryIcon';
 import { BellIcon } from 'components/Basic/Icon/BellIcon';
 import { BillingAddressIcon } from 'components/Basic/Icon/BillingAddressIcon';
+import { BlueskyIcon } from 'components/Basic/Icon/BlueskyIcon';
 import { CartIcon } from 'components/Basic/Icon/CartIcon';
 import { ChatIcon } from 'components/Basic/Icon/ChatIcon';
 import { CheckmarkBadgeIcon } from 'components/Basic/Icon/CheckmarkBadgeIcon';
@@ -42,6 +43,7 @@ import { HeartIcon } from 'components/Basic/Icon/HeartIcon';
 import { HomeIcon } from 'components/Basic/Icon/HomeIcon';
 import { InfoIcon } from 'components/Basic/Icon/InfoIcon';
 import { InstagramIcon } from 'components/Basic/Icon/InstagramIcon';
+import { LinkedInIcon } from 'components/Basic/Icon/LinkedInIcon';
 import { ListIcon } from 'components/Basic/Icon/ListIcon';
 import { LockCheckIcon } from 'components/Basic/Icon/LockCheckIcon';
 import { LockCrossIcon } from 'components/Basic/Icon/LockCrossIcon';
@@ -53,6 +55,7 @@ import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { PackageDeliveredIcon } from 'components/Basic/Icon/PackageDeliveredIcon';
 import { PackageUnavailableIcon } from 'components/Basic/Icon/PackageUnavailableIcon';
 import { PhoneIcon } from 'components/Basic/Icon/PhoneIcon';
+import { PinterestIcon } from 'components/Basic/Icon/PinterestIcon';
 import { PlayIcon } from 'components/Basic/Icon/PlayIcon';
 import { PlusIcon } from 'components/Basic/Icon/PlusIcon';
 import { RejectedIcon } from 'components/Basic/Icon/RejectedIcon';
@@ -63,7 +66,10 @@ import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { StarIcon } from 'components/Basic/Icon/StarIcon';
 import { StoreIcon } from 'components/Basic/Icon/StoreIcon';
 import { TagIcon } from 'components/Basic/Icon/TagIcon';
+import { TelegramIcon } from 'components/Basic/Icon/TelegramIcon';
+import { ThreadsIcon } from 'components/Basic/Icon/ThreadsIcon';
 import { ThumbUpIcon } from 'components/Basic/Icon/ThumbUpIcon';
+import { TiktokIcon } from 'components/Basic/Icon/TiktokIcon';
 import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
 import { TruckClockIcon } from 'components/Basic/Icon/TruckClockIcon';
 import { UndoIcon } from 'components/Basic/Icon/UndoIcon';
@@ -78,9 +84,11 @@ import { UspThirdIcon } from 'components/Basic/Icon/UspThirdIcon';
 import { VariantIcon } from 'components/Basic/Icon/VariantIcon';
 import { WalletIcon } from 'components/Basic/Icon/WalletIcon';
 import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
+import { WhatsAppIcon } from 'components/Basic/Icon/WhatsAppIcon';
 import { WithdrawalIcon } from 'components/Basic/Icon/WithdrawalIcon';
 import { WrenchIcon } from 'components/Basic/Icon/WrenchIcon';
 import { WriteIcon } from 'components/Basic/Icon/WriteIcon';
+import { XIcon } from 'components/Basic/Icon/XIcon';
 import { YoutubeIcon } from 'components/Basic/Icon/YoutubeIcon';
 
 export const StyleguideIcons = () => (
@@ -101,6 +109,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <BillingAddressIcon className="size-10" />
                 <span className="text-center text-xs break-all">BillingAddressIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <BlueskyIcon className="size-10" />
+                <span className="text-center text-xs break-all">BlueskyIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <CartIcon className="size-10" />
@@ -239,6 +251,10 @@ export const StyleguideIcons = () => (
                 <span className="text-center text-xs break-all">InstagramIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <LinkedInIcon className="size-10" />
+                <span className="text-center text-xs break-all">LinkedInIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <ListIcon className="size-10" />
                 <span className="text-center text-xs break-all">ListIcon</span>
             </div>
@@ -283,6 +299,10 @@ export const StyleguideIcons = () => (
                 <span className="text-center text-xs break-all">PhoneIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <PinterestIcon className="size-10" />
+                <span className="text-center text-xs break-all">PinterestIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <PlayIcon className="size-10" />
                 <span className="text-center text-xs break-all">PlayIcon</span>
             </div>
@@ -323,8 +343,20 @@ export const StyleguideIcons = () => (
                 <span className="text-center text-xs break-all">TagIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <TelegramIcon className="size-10" />
+                <span className="text-center text-xs break-all">TelegramIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <ThreadsIcon className="size-10" />
+                <span className="text-center text-xs break-all">ThreadsIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <ThumbUpIcon className="size-10" />
                 <span className="text-center text-xs break-all">ThumbUpIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <TiktokIcon className="size-10" />
+                <span className="text-center text-xs break-all">TiktokIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <TrashCanIcon className="size-10" />
@@ -383,6 +415,10 @@ export const StyleguideIcons = () => (
                 <span className="text-center text-xs break-all">WarningIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <WhatsAppIcon className="size-10" />
+                <span className="text-center text-xs break-all">WhatsAppIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <WithdrawalIcon className="size-10" />
                 <span className="text-center text-xs break-all">WithdrawalIcon</span>
             </div>
@@ -393,6 +429,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <WriteIcon className="size-10" />
                 <span className="text-center text-xs break-all">WriteIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <XIcon className="size-10" />
+                <span className="text-center text-xs break-all">XIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <YoutubeIcon className="size-10" />

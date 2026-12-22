@@ -42,6 +42,11 @@ query SettingsQuery @redisCache(ttl: 3600) {
         productReviewMinimalAverageRatingForListing
         termsAndConditionsArticleUrl
         userConsentPolicyArticleUrl
+        socialNetworkLinks {
+            type
+            name
+            url
+        }
         socialNetworkLoginConfig
         cspHeader
         defaultPricingGroupId
