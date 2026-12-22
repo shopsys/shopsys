@@ -15,11 +15,9 @@ final class PhoneData
     ) {
     }
 
-    /**
-     * @phpstan-param \libphonenumber\PhoneNumberFormat::* $phoneNumberFormat
-     */
-    public function toPhoneNumber(int $phoneNumberFormat = libphonenumber\PhoneNumberFormat::INTERNATIONAL): ?string
-    {
+    public function toPhoneNumber(
+        libphonenumber\PhoneNumberFormat $phoneNumberFormat = libphonenumber\PhoneNumberFormat::INTERNATIONAL,
+    ): ?string {
         if ($this->prefix === null && $this->number === null) {
             return null;
         }
