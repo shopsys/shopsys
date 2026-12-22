@@ -10,7 +10,7 @@ use Shopsys\FormTypesBundle\YesNoType;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Form\CategoriesType;
 use Shopsys\FrameworkBundle\Form\Constraints\MustUploadFile;
-use Shopsys\FrameworkBundle\Form\DatePickerType;
+use Shopsys\FrameworkBundle\Form\DateTimeType;
 use Shopsys\FrameworkBundle\Form\DisplayOnlyType;
 use Shopsys\FrameworkBundle\Form\GroupType;
 use Shopsys\FrameworkBundle\Form\ImageUploadType;
@@ -180,11 +180,11 @@ final class AdvertFormType extends AbstractType
         $builder
             ->add($builderSettingsGroup)
             ->add($builderImageGroup)
-            ->add('datetimeVisibleFrom', DatePickerType::class, [
+            ->add('datetimeVisibleFrom', DateTimeType::class, [
                 'required' => false,
                 'label' => 'Display date FROM',
             ])
-            ->add('datetimeVisibleTo', DatePickerType::class, [
+            ->add('datetimeVisibleTo', DateTimeType::class, [
                 'required' => false,
                 'label' => 'Display date TO',
             ])

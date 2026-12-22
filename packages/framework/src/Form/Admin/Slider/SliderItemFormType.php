@@ -10,7 +10,7 @@ use Shopsys\FormTypesBundle\YesNoType;
 use Shopsys\FrameworkBundle\Component\Image\Processing\ImageProcessor;
 use Shopsys\FrameworkBundle\Form\ColorPickerType;
 use Shopsys\FrameworkBundle\Form\Constraints\MustUploadFile;
-use Shopsys\FrameworkBundle\Form\DatePickerType;
+use Shopsys\FrameworkBundle\Form\DateTimeType;
 use Shopsys\FrameworkBundle\Form\DisplayOnlyType;
 use Shopsys\FrameworkBundle\Form\DomainType;
 use Shopsys\FrameworkBundle\Form\GroupType;
@@ -113,11 +113,11 @@ final class SliderItemFormType extends AbstractType
             ->add('hidden', YesNoType::class, [
                 'label' => 'Hide',
             ])
-            ->add('datetimeVisibleFrom', DatePickerType::class, [
+            ->add('datetimeVisibleFrom', DateTimeType::class, [
                 'required' => false,
                 'label' => 'Display date FROM',
             ])
-            ->add('datetimeVisibleTo', DatePickerType::class, [
+            ->add('datetimeVisibleTo', DateTimeType::class, [
                 'required' => false,
                 'label' => 'Display date TO',
             ]);

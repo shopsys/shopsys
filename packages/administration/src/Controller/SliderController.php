@@ -59,7 +59,7 @@ class SliderController extends AbstractCrudController
     {
         $queryBuilder
             ->addSelect('CASE WHEN (o.hidden = FALSE AND (o.datetimeVisibleFrom IS NULL OR o.datetimeVisibleFrom <= :now) AND (o.datetimeVisibleTo IS NULL OR o.datetimeVisibleTo >= :now)) THEN TRUE ELSE FALSE END AS active')
-            ->setParameter('now', $this->clock->now()->format('Y-m-d 00:00:00'));
+            ->setParameter('now', $this->clock->now());
     }
 
     #[Override]
