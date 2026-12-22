@@ -13,7 +13,9 @@ export const FilterGroupInStock: FC<FilterGroupInStockProps> = ({ inStockCount, 
 
     const currentFilter = useCurrentFilterQuery();
     const { updateFilterInStockQuery } = useUpdateFilterQuery();
-    const isDisabled = inStockCount === 0 && !currentFilter?.onlyInStock;
+    const isChecked = !!currentFilter?.onlyInStock;
+    const isDisabled = inStockCount === 0 && !isChecked;
+    const hasSuccessLabel = !isChecked && !isDisabled;
 
     return (
         // the first row of the filter, without a heading: below vl it needs its own space under the drawer header
@@ -24,10 +26,10 @@ export const FilterGroupInStock: FC<FilterGroupInStockProps> = ({ inStockCount, 
                 disabled={isDisabled}
                 id={`${idPrefix}onlyInStock`}
                 label={t('In stock')}
-                labelWrapperClassName={isDisabled ? undefined : 'text-text-success hover:text-text-success'}
+                labelWrapperClassName={hasSuccessLabel ? 'text-text-success' : undefined}
                 name="onlyInStock"
-                value={!!currentFilter?.onlyInStock}
-                onChange={() => updateFilterInStockQuery(!currentFilter?.onlyInStock)}
+                value={isChecked}
+                onChange={() => updateFilterInStockQuery(!isChecked)}
             />
         </div>
     );

@@ -28,6 +28,9 @@
     --radius-toast: var(--radius-surface);
     --radius-product-card: var(--radius-card);
 
+    /* a card in a listing that leads to another page rises by this shadow on hover (the Hover section of the styleguide) */
+    --shadow-card-hovered: 0 8px 18px -12px rgb(37 40 61 / 30%), 0 2px 6px -4px rgb(37 40 61 / 16%);
+
     --border-width-0: 0px;
     --border-width-1: 1px;
     --border-width-2: 2px;

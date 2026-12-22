@@ -155,7 +155,7 @@ export const CartProductGifts: FC<CartProductGiftsProps> = ({
                                     disabled={isDisabled}
                                     id={checkboxId}
                                     label={<span aria-hidden="true" />}
-                                    labelWrapperClassName="h-full min-h-11 w-fit items-center gap-0 font-normal text-text-default hover:text-text-default"
+                                    labelWrapperClassName="h-full min-h-11 w-fit items-center gap-0 font-normal text-text-default"
                                     name={checkboxId}
                                     value={giftItem.state === 'added'}
                                     onChange={(event) => {
