@@ -947,7 +947,7 @@ msgid "Customer user role group <strong><a href=\"{{ url }}\">{{ name }}</a></st
 msgstr "Skupina práv <strong><a href=\"{{ url }}\">{{ name }}</a></strong> byla upravena"
 
 msgid "Customer user role group <strong>{{ name }}</strong> deleted."
-msgstr "Skupina práv <strong>{{ name }</strong> byla smazána"
+msgstr "Skupina práv <strong>{{ name }}</strong> byla smazána"
 
 msgid "Customer user role groups"
 msgstr "Skupina práv"
