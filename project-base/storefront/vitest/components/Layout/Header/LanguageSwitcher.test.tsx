@@ -37,6 +37,28 @@ test('offers translated pages and falls back to the target homepage, including a
     expect(screen.getAllByRole('link')).toHaveLength(2);
 });
 
+test('uses the exact homepage hreflang without a trailing slash for a locale subpath', async () => {
+    useSettingsQuery.mockReturnValue([{ data: { settings: { seo: { alternativeDomainIds: [3] } } } }]);
+    const homepage = 'https://test1.example.com/sk';
+    vi.spyOn(envConfig, 'getPublicConfigProperty').mockReturnValue([
+        defaultTestDomainConfig,
+        { ...defaultTestConfig.domains[2], url: `${homepage}/` },
+    ]);
+    render(
+        <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
+            <LanguageSwitcher
+                hreflangLinks={[
+                    { hreflang: 'sk', href: `${homepage}-extra` },
+                    { hreflang: 'sk', href: homepage },
+                ]}
+            />
+        </DomainConfigProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Change language: EN$/i }));
+    expect(await screen.findByRole('link', { name: /^slovenčina$/i })).toHaveAttribute('href', homepage);
+});
+
 test('hides the switcher when the current domain has no alternatives in its group', () => {
     useSettingsQuery.mockReturnValue([{ data: { settings: { seo: { alternativeDomainIds: [] } } } }]);
     vi.spyOn(envConfig, 'getPublicConfigProperty').mockReturnValue(defaultTestConfig.domains);

@@ -25,9 +25,10 @@ export const LanguageSwitcherItem: FC<LanguageSwitcherItemProps> = ({ domain, is
         );
     }
 
-    const homeUrl = domain.url.replace(/\/?$/, '/');
+    const homeUrl = domain.url.replace(/\/$/, '');
     const translation = hreflangLinks?.find(
-        (link) => link.hreflang === domain.defaultLocale && link.href.startsWith(homeUrl),
+        (link) =>
+            link.hreflang === domain.defaultLocale && (link.href === homeUrl || link.href.startsWith(`${homeUrl}/`)),
     );
 
     return (
