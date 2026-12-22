@@ -1,13 +1,13 @@
 import { findDomainByPath, getDomainEntries } from 'utils/domain/domainMatcher';
 import { describe, expect, test, vi } from 'vitest';
 
-vi.mock('config/staticRewritePaths', () => ({
-    STATIC_REWRITE_PATHS: {
-        'http://127.0.0.1:8000': {},
-        'http://127.0.0.1:8000/sk': {},
-        'http://127.0.0.1:8000/cs': {},
-        'http://127.0.0.2:8000/en': {},
-    },
+vi.mock('envConfig', () => ({
+    getPublicConfigProperty: () => [
+        { url: 'http://127.0.0.1:8000', domainId: 1 },
+        { url: 'http://127.0.0.1:8000/sk', domainId: 2 },
+        { url: 'http://127.0.0.1:8000/cs', domainId: 7 },
+        { url: 'http://127.0.0.2:8000/en', domainId: 4 },
+    ],
 }));
 
 vi.mock('utils/domain/domainUtils', () => ({
@@ -53,7 +53,7 @@ describe('getDomainEntries', () => {
         expect(entries[2]).toEqual({
             domainUrl: 'http://127.0.0.1:8000/cs',
             locale: 'cs',
-            domainId: 3,
+            domainId: 7,
             host: '127.0.0.1:8000',
             pathname: '/cs',
         });

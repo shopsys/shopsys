@@ -188,8 +188,8 @@ export const staticData = {
     },
 };
 
-const { routes } = require('/config/routes');
-const route = routes[0];
+const { getStaticRewritePaths } = require('/config/staticRewritePaths');
+const route = getStaticRewritePaths(1);
 
 export const url = {
     cart: route['/cart'] as string,
@@ -224,7 +224,9 @@ const b2bBaseUrl = (Cypress.expose('B2B_BASE_URL') as string) || null;
 
 // null when B2B is not configured — B2B test files check this and skip
 export const b2bDomain =
-    b2bDomainId && b2bBaseUrl ? { baseUrl: b2bBaseUrl, domainId: b2bDomainId, routes: routes[b2bDomainId - 1] } : null;
+    b2bDomainId && b2bBaseUrl
+        ? { baseUrl: b2bBaseUrl, domainId: b2bDomainId, routes: getStaticRewritePaths(b2bDomainId) }
+        : null;
 
 const b2bRoute: RouteMap = b2bDomain?.routes ?? {};
 

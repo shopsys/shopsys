@@ -1,31 +1,32 @@
-import { STATIC_REWRITE_PATHS } from 'config/staticRewritePaths';
 import type { GetServerSidePropsContext } from 'next';
 import { getUnauthenticatedRedirectSSR } from 'utils/auth/getUnauthenticatedRedirectSSR';
-import { beforeAll, describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { defaultTestConfig } from 'vitest/helpers/mockPublicConfig';
 
-describe('getUnauthenticatedRedirectSSR', () => {
-    beforeAll(() => {
-        Object.assign(STATIC_REWRITE_PATHS, {
-            [defaultTestConfig.domains[0].url]: {
-                '/login': '/login',
-                '/customer/orders': '/customer/orders',
-                '/order-withdrawal/:orderUrlHash': '/order-withdrawal/:orderUrlHash',
-            },
-            [defaultTestConfig.domains[1].url]: {
-                '/login': '/prihlaseni',
-                '/customer/orders': '/zakaznik/objednavky',
-                '/customer/order-detail': '/zakaznik/detail-objednavky',
-                '/order-withdrawal/:orderUrlHash': '/odstoupeni-od-smlouvy/:orderUrlHash',
-            },
-            [defaultTestConfig.domains[2].url]: {
-                '/login': '/prihlasenie',
-                '/customer/orders': '/zakaznik/objednavky',
-                '/order-withdrawal/:orderUrlHash': '/odstupenie-od-zmluvy/:orderUrlHash',
-            },
-        });
-    });
+vi.mock('config/routes', () => ({
+    routes: {
+        '/login': {
+            1: '/login',
+            2: '/prihlaseni',
+            3: '/prihlasenie',
+        },
+        '/customer/orders': {
+            1: '/customer/orders',
+            2: '/zakaznik/objednavky',
+            3: '/zakaznik/objednavky',
+        },
+        '/customer/order-detail': {
+            2: '/zakaznik/detail-objednavky',
+        },
+        '/order-withdrawal/:orderUrlHash': {
+            1: '/order-withdrawal/:orderUrlHash',
+            2: '/odstoupeni-od-smlouvy/:orderUrlHash',
+            3: '/odstupenie-od-zmluvy/:orderUrlHash',
+        },
+    },
+}));
 
+describe('getUnauthenticatedRedirectSSR', () => {
     test.each([
         [0, 'default', '/customer/orders', null, '/login?r=customer%2Forders'],
         [1, 'default', '/customer/orders', null, '/prihlaseni?r=zakaznik%2Fobjednavky'],

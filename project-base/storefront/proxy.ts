@@ -17,7 +17,7 @@ export const proxy: NextProxy = async (request) => {
 
         const domainInfo = getHostAndDomainFromRequest(request);
         const pathname = normalizePathname(request.nextUrl.pathname);
-        const { host, domainId, currentLocale } = domainInfo;
+        const { domainId, currentLocale } = domainInfo;
         const { search, origin: baseOrigin } = new URL(request.url);
 
         const domainRedirectResponse = handleDomainRedirect(domainInfo, pathname, search);
@@ -28,7 +28,7 @@ export const proxy: NextProxy = async (request) => {
 
         const origin = getBaseUrlWithLocale(baseOrigin, currentLocale);
 
-        const staticRouteResponse = handleStaticRoutes(request, host, origin);
+        const staticRouteResponse = handleStaticRoutes(request, domainId, origin);
 
         if (staticRouteResponse) {
             return staticRouteResponse;

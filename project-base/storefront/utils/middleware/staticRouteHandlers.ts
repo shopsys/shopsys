@@ -1,10 +1,8 @@
-import { STATIC_REWRITE_PATHS } from 'config/staticRewritePaths';
+import { getStaticRewritePaths } from 'config/staticRewritePaths';
 import { NextRequest, NextResponse } from 'next/server';
 
-export const handleStaticRoutes = (request: NextRequest, host: string, origin: string): NextResponse | null => {
-    const domainUrlFromStaticUrls = getDomainUrlFromStaticUrls(host);
-    const staticUrlsAvailableForDomain = getStaticUrlsAvailableForDomain(domainUrlFromStaticUrls);
-    const rewriteTargetUrl = getRewriteTargetPathname(request, staticUrlsAvailableForDomain);
+export const handleStaticRoutes = (request: NextRequest, domainId: number, origin: string): NextResponse | null => {
+    const rewriteTargetUrl = getRewriteTargetPathname(request, getStaticRewritePaths(domainId));
 
     if (rewriteTargetUrl) {
         const rewriteUrlObject = new URL(`${origin}${rewriteTargetUrl}`);
@@ -13,22 +11,6 @@ export const handleStaticRoutes = (request: NextRequest, host: string, origin: s
     }
 
     return null;
-};
-
-const getDomainUrlFromStaticUrls = (host: string): string => {
-    const domainUrlFromStaticUrls = Object.keys(STATIC_REWRITE_PATHS).find((domainUrl) => domainUrl.match(host));
-
-    if (domainUrlFromStaticUrls === undefined) {
-        throw new Error(`Host ${host} does not have a corresponding URL in the available static URLS.`);
-    }
-
-    return domainUrlFromStaticUrls;
-};
-
-const getStaticUrlsAvailableForDomain = (domainUrlFromStaticUrls: string): Record<string, string> => {
-    const staticUrlsAvailableForDomain = STATIC_REWRITE_PATHS[domainUrlFromStaticUrls];
-
-    return staticUrlsAvailableForDomain;
 };
 
 const getRewriteTargetPathname = (
@@ -43,8 +25,6 @@ const getRewriteTargetPathname = (
         const staticLocalizedPathnameSegments = staticLocalizedPathname.split('/');
 
         let areAllSegmentsIdenticalOrDynamic = true;
-        const rewriteTargetPathnameArrayBuffer = [];
-        const hasDynamicSegment = staticRewritePathnameSegments.some((segment) => isPathnameSegmentDynamic(segment));
 
         for (let index = 0; index < requestedPathnameSegments.length; index++) {
             const isCurrentPathnameSegmentDynamic = isPathnameSegmentDynamic(staticRewritePathnameSegments[index]);
@@ -53,20 +33,16 @@ const getRewriteTargetPathname = (
                 areAllSegmentsIdenticalOrDynamic &&
                 (staticLocalizedPathnameSegments[index] === requestedPathnameSegments[index] ||
                     isCurrentPathnameSegmentDynamic);
-
-            if (isCurrentPathnameSegmentDynamic) {
-                rewriteTargetPathnameArrayBuffer.push(requestedPathnameSegments[index]);
-            } else {
-                rewriteTargetPathnameArrayBuffer.push(staticRewritePathnameSegments[index]);
-            }
         }
 
-        if (hasDynamicSegment && requestedPathnameSegments.length !== staticRewritePathnameSegments.length) {
+        if (requestedPathnameSegments.length !== staticLocalizedPathnameSegments.length) {
             areAllSegmentsIdenticalOrDynamic = false;
         }
 
         if (areAllSegmentsIdenticalOrDynamic) {
-            rewriteTargetPathnameArray = [...rewriteTargetPathnameArrayBuffer];
+            rewriteTargetPathnameArray = staticRewritePathnameSegments.map((segment, index) =>
+                isPathnameSegmentDynamic(segment) ? requestedPathnameSegments[index] : segment,
+            );
         }
     }
 
