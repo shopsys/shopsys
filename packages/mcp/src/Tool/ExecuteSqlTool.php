@@ -22,19 +22,22 @@ class ExecuteSqlTool
 
     /**
      * @return \Mcp\Schema\Result\CallToolResult|array{
-     *     columnNames: array<string>,
-     *     rows: array<int, array<string, string|int|float|bool|null>>,
-     *     rowCount: int,
-     *     durationMs: float
+     *     columns: list<string>,
+     *     rows: list<list<string|int|float|bool|null>>,
+     *     row_count: int,
+     *     duration_ms: float
      * }
      */
     #[McpTool(
         name: self::TOOL_NAME,
-        description: 'Executes SQL through the MCP database connection and returns normalized result rows. Always include a top-level LIMIT to keep the result bounded.',
+        description: <<<'TEXT'
+Executes SQL through the MCP database connection and returns normalized result rows. Always include a top-level LIMIT to keep the result bounded.
+The rows are lists of values in the order of the columns. Give columns of the same name (e.g. ids of joined tables) unique aliases. The columns are empty when no row is found.
+TEXT,
         outputSchema: [
             'type' => 'object',
             'properties' => [
-                'columnNames' => [
+                'columns' => [
                     'type' => 'array',
                     'items' => [
                         'type' => 'string',
@@ -43,16 +46,16 @@ class ExecuteSqlTool
                 'rows' => [
                     'type' => 'array',
                     'items' => [
-                        'type' => 'object',
-                        'additionalProperties' => [
+                        'type' => 'array',
+                        'items' => [
                             'type' => ['string', 'number', 'boolean', 'null'],
                         ],
                     ],
                 ],
-                'rowCount' => ['type' => 'integer'],
-                'durationMs' => ['type' => 'number'],
+                'row_count' => ['type' => 'integer'],
+                'duration_ms' => ['type' => 'number'],
             ],
-            'required' => ['columnNames', 'rows', 'rowCount', 'durationMs'],
+            'required' => ['columns', 'rows', 'row_count', 'duration_ms'],
         ],
     )]
     public function executeSql(string $sql): CallToolResult|array
@@ -74,8 +77,8 @@ class ExecuteSqlTool
 
         $data = $sqlExecutionResult->data ?? [];
         $resultContext = [
-            'column_count' => count($data['columnNames'] ?? []),
-            'row_count' => $data['rowCount'] ?? 0,
+            'column_count' => count($data['columns'] ?? []),
+            'row_count' => $data['row_count'] ?? 0,
         ];
         $this->mcpToolCallLogger->logSuccess(static::TOOL_NAME, $inputContext, $resultContext, $startedAt);
 

@@ -11,8 +11,8 @@ use Stringable;
 class QueryResultMcpNormalizer
 {
     /**
-     * @param array<int, array<string, mixed>> $rows
-     * @return array<int, array<string, string|int|float|bool|null>>
+     * @param list<list<mixed>> $rows
+     * @return list<list<string|int|float|bool|null>>
      */
     public function normalizeRows(array $rows): array
     {
@@ -20,8 +20,8 @@ class QueryResultMcpNormalizer
     }
 
     /**
-     * @param array<string, mixed> $row
-     * @return array<string, string|int|float|bool|null>
+     * @param list<mixed> $row
+     * @return list<string|int|float|bool|null>
      */
     protected function normalizeRow(array $row): array
     {

@@ -21,6 +21,7 @@ class SqlQueryValidator
     public const string ERROR_SCHEMA_QUALIFIED_NAME = 'The SQL query must not qualify names with a schema or database. Use unqualified table names.';
     public const string ERROR_LIMIT_REQUIRED_FORMAT = 'The SQL query must include a top-level LIMIT <= %d.';
 
+    protected const string LIMIT_OPTION_WITH_TIES = 'LIMIT_OPTION_WITH_TIES';
     protected const string NODE_TAG_A_CONST = 'A_Const';
     protected const string NODE_TAG_A_EXPR = 'A_Expr';
     protected const string NODE_TAG_A_INDICES = 'A_Indices';
@@ -606,6 +607,11 @@ class SqlQueryValidator
      */
     protected function hasAllowedLimit(array $selectStatement): bool
     {
+        // FETCH FIRST n ROWS WITH TIES can return more than n rows
+        if (($selectStatement['limitOption'] ?? null) === self::LIMIT_OPTION_WITH_TIES) {
+            return false;
+        }
+
         $limitCount = $selectStatement['limitCount'] ?? null;
 
         if (!is_array($limitCount) || $this->getWrappedNodeTag($limitCount) !== self::NODE_TAG_A_CONST) {
