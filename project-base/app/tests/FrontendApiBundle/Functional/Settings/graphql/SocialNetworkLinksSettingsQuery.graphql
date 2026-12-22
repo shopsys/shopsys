@@ -1,0 +1,14 @@
+query SocialNetworkLinksSettingsQuery {
+    settings {
+        socialNetworkLinks {
+            type
+            name
+            url
+        }
+        seo {
+            organization {
+                socialNetworkUrls
+            }
+        }
+    }
+}

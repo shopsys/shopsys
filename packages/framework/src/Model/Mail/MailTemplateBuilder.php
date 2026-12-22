@@ -7,6 +7,7 @@ namespace Shopsys\FrameworkBundle\Model\Mail;
 use Shopsys\FrameworkBundle\Component\Cdn\CdnFacade;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Model\Mail\Setting\MailSettingFacade;
+use Shopsys\FrameworkBundle\Model\SocialNetworkLink\SocialNetworkLinkFacade;
 
 class MailTemplateBuilder
 {
@@ -15,6 +16,7 @@ class MailTemplateBuilder
         protected readonly Domain $domain,
         protected readonly CdnFacade $cdnFacade,
         protected readonly string $mailImagesUrlPrefix,
+        protected readonly SocialNetworkLinkFacade $socialNetworkLinkFacade,
     ) {
     }
 
@@ -72,12 +74,10 @@ class MailTemplateBuilder
     {
         $footerIconsHtml = '';
 
-        foreach ($this->mailSettingFacade->getFooterIconUrls($domainId) as $footerIconName => $footerIconUrl) {
-            if ($footerIconUrl === null) {
-                continue;
-            }
-
-            $footerIconNameWithExtension = $footerIconName . '.png';
+        foreach ($this->socialNetworkLinkFacade->getAllByDomainId($domainId) as $socialNetworkLink) {
+            $footerIconUrl = htmlspecialchars($socialNetworkLink->getUrl(), ENT_QUOTES);
+            $footerIconName = htmlspecialchars($socialNetworkLink->getName() ?? $socialNetworkLink->getType(), ENT_QUOTES);
+            $footerIconNameWithExtension = $socialNetworkLink->getType() . '.png';
             $footerIconsHtml .= <<<EOT
                 <a href="{$footerIconUrl}" style="border:none;text-decoration:none !important;padding: 0 10px;" target="_blank">
                     <img alt="{$footerIconName}" border="0" src="{$this->getMailImageSrc($domainId, $footerIconNameWithExtension)}" width="32" height="32" style="width: 32px; height: 32px;">

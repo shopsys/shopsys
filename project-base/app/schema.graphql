@@ -3402,6 +3402,8 @@ type Settings {
   productReviewsEnabled: Boolean!
   "Settings related to SEO"
   seo: SeoSetting!
+  "Links to the e-shop profiles on social networks in the display order"
+  socialNetworkLinks: [SocialNetworkLink!]!
   "Returns available social network logins"
   socialNetworkLoginConfig: [LoginTypeEnum!]!
   "Returns Terms and Conditions article's url"
@@ -3439,6 +3441,32 @@ interface Slug {
   slug: String!
   "UUID"
   uuid: Uuid!
+}
+
+"Link to the e-shop profile on a social network or a custom link"
+type SocialNetworkLink {
+  "Name of the social network or of the custom link"
+  name: String!
+  "Social network the link leads to"
+  type: SocialNetworkTypeEnum!
+  "URL the link leads to"
+  url: String!
+}
+
+"Social network of a link to the e-shop profile, or a custom link"
+enum SocialNetworkTypeEnum {
+  bluesky
+  custom
+  facebook
+  instagram
+  linkedin
+  pinterest
+  telegram
+  threads
+  tiktok
+  whatsapp
+  x
+  youtube
 }
 
 type Store implements Breadcrumb & Slug & Seo {

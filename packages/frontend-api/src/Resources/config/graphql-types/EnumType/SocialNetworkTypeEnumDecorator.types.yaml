@@ -1,0 +1,30 @@
+SocialNetworkTypeEnumDecorator:
+    type: enum
+    decorator: true
+    config:
+        description: "Social network of a link to the e-shop profile, or a custom link"
+        values:
+            facebook:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::FACEBOOK")'
+            instagram:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::INSTAGRAM")'
+            threads:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::THREADS")'
+            x:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::X")'
+            bluesky:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::BLUESKY")'
+            linkedin:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::LINKEDIN")'
+            youtube:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::YOUTUBE")'
+            tiktok:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::TIKTOK")'
+            pinterest:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::PINTEREST")'
+            whatsapp:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::WHATSAPP")'
+            telegram:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::TELEGRAM")'
+            custom:
+                value: '@=constant("Shopsys\\FrameworkBundle\\Model\\SocialNetworkLink\\SocialNetworkTypeEnum::CUSTOM")'

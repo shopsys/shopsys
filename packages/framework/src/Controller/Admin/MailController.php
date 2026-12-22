@@ -151,11 +151,6 @@ class MailController extends AdminBaseController
         $mailSettingData = [
             'email' => $this->mailSettingFacade->getMainAdminMail($selectedDomainId),
             'name' => $this->mailSettingFacade->getMainAdminMailName($selectedDomainId),
-            'facebookUrl' => $this->mailSettingFacade->getFacebookUrl($selectedDomainId),
-            'instagramUrl' => $this->mailSettingFacade->getInstagramUrl($selectedDomainId),
-            'youtubeUrl' => $this->mailSettingFacade->getYoutubeUrl($selectedDomainId),
-            'linkedinUrl' => $this->mailSettingFacade->getLinkedInUrl($selectedDomainId),
-            'tiktokUrl' => $this->mailSettingFacade->getTiktokUrl($selectedDomainId),
             'footerText' => $this->mailSettingFacade->getFooterText($selectedDomainId),
         ];
 
@@ -167,11 +162,6 @@ class MailController extends AdminBaseController
 
             $this->mailSettingFacade->setMainAdminMail($mailSettingData['email'], $selectedDomainId);
             $this->mailSettingFacade->setMainAdminMailName($mailSettingData['name'], $selectedDomainId);
-            $this->mailSettingFacade->setFacebookUrl($mailSettingData['facebookUrl'], $selectedDomainId);
-            $this->mailSettingFacade->setInstagramUrl($mailSettingData['instagramUrl'], $selectedDomainId);
-            $this->mailSettingFacade->setYoutubeUrl($mailSettingData['youtubeUrl'], $selectedDomainId);
-            $this->mailSettingFacade->setLinkedInUrl($mailSettingData['linkedinUrl'], $selectedDomainId);
-            $this->mailSettingFacade->setTiktokUrl($mailSettingData['tiktokUrl'], $selectedDomainId);
             $this->mailSettingFacade->setFooterText($mailSettingData['footerText'], $selectedDomainId);
 
             $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::SETTINGS_QUERY_KEY_PART);

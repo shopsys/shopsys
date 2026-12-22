@@ -49,6 +49,9 @@ msgstr "-- Vyberte skupinu --"
 msgid "-- Choose prefix --"
 msgstr "-- Vyberte predvoľbu --"
 
+msgid "-- Choose social network --"
+msgstr "-- Vyberte sociálnu sieť --"
+
 msgid "-- Choose transport group --"
 msgstr "-- Vyberte skupinu dopravy --"
 
@@ -165,6 +168,9 @@ msgstr "Pridať kombináciu jazykov"
 
 msgid "Add limit"
 msgstr "Pridať limit"
+
+msgid "Add link"
+msgstr "Pridať odkaz"
 
 msgid "Add new customer user to %companyName%"
 msgstr "Pridať nového zákazníka do %companyName%"
@@ -889,6 +895,9 @@ msgstr "Nastavenia mien upravené"
 msgid "Custom"
 msgstr "Vlastné"
 
+msgid "Custom link"
+msgstr "Vlastný odkaz"
+
 msgid "Customer"
 msgstr "Zákazník"
 
@@ -1333,6 +1342,9 @@ msgstr "Reakcia e-shopu"
 msgid "EAN"
 msgstr "EAN"
 
+msgid "Each social network can be added only once"
+msgstr "Každú sociálnu sieť je možné pridať len raz"
+
 msgid "Edit"
 msgstr "Upraviť"
 
@@ -1623,9 +1635,6 @@ msgstr "Externé ID"
 
 msgid "External bridge ID"
 msgstr "Externé bridge ID"
-
-msgid "Facebook URL"
-msgstr "Facebook URL"
 
 msgid "Favorite Brands"
 msgstr "Obľúbené Značky"
@@ -2026,9 +2035,6 @@ msgstr "Informácie o dopyte poslané administrátorovi"
 msgid "Inquiry info sent to customer"
 msgstr "Informácie o dopyte poslané zákazníkovi"
 
-msgid "Instagram URL"
-msgstr "Instagram URL"
-
 msgid "Installment purchase option"
 msgstr "Možnosť nákupu na splátky"
 
@@ -2119,6 +2125,9 @@ msgstr "Odkaz"
 msgid "Link URL"
 msgstr "Odkaz URL"
 
+msgid "Link name"
+msgstr "Názov odkazu"
+
 msgid "Link to complete the registration"
 msgstr "Odkaz na dokončenie registrácie"
 
@@ -2127,9 +2136,6 @@ msgstr "Odkaz pre potvrdenie žiadosti o odstúpenie"
 
 msgid "Link to the log in page"
 msgstr "Odkaz na prihlasovaciu stránku"
-
-msgid "LinkedIn URL"
-msgstr "LinkedIn URL"
 
 msgid "List of language constants"
 msgstr "Zoznam jazykových konštant"
@@ -2358,6 +2364,9 @@ msgstr "Nie je povolený žiadny whitelist e-mailov, všetky e-maily budú odosl
 
 msgid "No group"
 msgstr "Nezaradené"
+
+msgid "No links have been added yet"
+msgstr "Zatiaľ neboli pridané žiadne odkazy"
 
 msgid "No redirect"
 msgstr "Žiadne presmerovanie"
@@ -3406,6 +3415,15 @@ msgstr "Veľkosť"
 msgid "Slug"
 msgstr "Slug"
 
+msgid "Social network"
+msgstr "Sociálna sieť"
+
+msgid "Social networks"
+msgstr "Sociálne siete"
+
+msgid "Social networks modified."
+msgstr "Sociálne siete boli upravené."
+
 msgid "Sorting priority"
 msgstr "Priorita triedenia"
 
@@ -3600,9 +3618,6 @@ msgstr "Toto pošle e-mail používateľovi zákazníka na obnovu hesla. Naozaj 
 
 msgid "Thursday"
 msgstr "Štvrtok"
-
-msgid "TikTok URL"
-msgstr "TikTok URL"
 
 msgid "Title, description and image shown when this page is shared on social networks. If the Open Graph title or description is empty, the page title or meta description is used. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\" target=\"_blank\">SEO and Open Graph</a> is used."
 msgstr "Názov, popis a obrázok zobrazené pri zdieľaní tejto stránky na sociálnych sieťach. Ak je Open Graph názov alebo popis prázdny, použije sa nadpis stránky alebo meta popis. Bez Open Graph obrázka sa použije logo firmy z <a href=\"%seoSettingsUrl%\" target=\"_blank\">nastavenia SEO a Open Graph</a>."
@@ -3987,9 +4002,6 @@ msgstr "Musíte počkať 1 sekundu pred odoslaním formulára.|Musíte počkať 
 
 msgid "Youtube ID"
 msgstr "YouTube ID"
-
-msgid "Youtube URL"
-msgstr "YouTube URL"
 
 msgid "above footer"
 msgstr "nad patičkou"

@@ -44,26 +44,6 @@ final class MailSettingFormType extends AbstractType
             'label' => 'Footer',
         ]);
 
-        $footerGroup->add('facebookUrl', TextType::class, [
-            'label' => 'Facebook URL',
-            'required' => false,
-        ]);
-        $footerGroup->add('instagramUrl', TextType::class, [
-            'label' => 'Instagram URL',
-            'required' => false,
-        ]);
-        $footerGroup->add('youtubeUrl', TextType::class, [
-            'label' => 'Youtube URL',
-            'required' => false,
-        ]);
-        $footerGroup->add('linkedinUrl', TextType::class, [
-            'label' => 'LinkedIn URL',
-            'required' => false,
-        ]);
-        $footerGroup->add('tiktokUrl', TextType::class, [
-            'label' => 'TikTok URL',
-            'required' => false,
-        ]);
         $footerGroup->add('footerText', CKEditorType::class, [
             'label' => 'Footer Text',
         ]);

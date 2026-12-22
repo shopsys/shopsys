@@ -8,17 +8,11 @@ use App\DataFixtures\Demo\OrganizationDataFixture;
 use PHPUnit\Framework\Attributes\Group;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
-use Shopsys\FrameworkBundle\Model\Mail\Setting\MailSettingFacade;
 use Shopsys\FrameworkBundle\Model\Seo\SeoSettingFacade;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
 class SeoSettingTest extends GraphQlTestCase
 {
-    /**
-     * @inject
-     */
-    private MailSettingFacade $mailSettingFacade;
-
     /**
      * @inject
      */
@@ -57,20 +51,14 @@ class SeoSettingTest extends GraphQlTestCase
             ],
             $organization['logo'],
         );
-        self::assertNotContains('', $organization['socialNetworkUrls']);
-    }
-
-    public function testOnlyFilledSocialNetworkUrlsAreReturned(): void
-    {
-        $this->mailSettingFacade->setFacebookUrl('https://www.facebook.com/shopsys', Domain::FIRST_DOMAIN_ID);
-        $this->mailSettingFacade->setInstagramUrl(null, Domain::FIRST_DOMAIN_ID);
-        $this->mailSettingFacade->setYoutubeUrl(null, Domain::FIRST_DOMAIN_ID);
-        $this->mailSettingFacade->setLinkedInUrl(null, Domain::FIRST_DOMAIN_ID);
-        $this->mailSettingFacade->setTiktokUrl(null, Domain::FIRST_DOMAIN_ID);
-
-        $organization = $this->getOrganizationFromApi();
-
-        self::assertSame(['https://www.facebook.com/shopsys'], $organization['socialNetworkUrls']);
+        self::assertSame(
+            [
+                'https://example.com/demo-shop/instagram',
+                'https://example.com/demo-shop/facebook',
+                'https://example.com/demo-shop/youtube',
+            ],
+            $organization['socialNetworkUrls'],
+        );
     }
 
     /**

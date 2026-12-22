@@ -151,6 +151,9 @@ msgstr ""
 msgid "Last name of contact person cannot be longer than {{ limit }} characters"
 msgstr ""
 
+msgid "Link name cannot be longer than {{ limit }} characters"
+msgstr ""
+
 msgid "Name cannot be longer than {{ limit }} characters"
 msgstr ""
 
@@ -233,6 +236,9 @@ msgid "Please choose parameter"
 msgstr ""
 
 msgid "Please choose review status"
+msgstr ""
+
+msgid "Please choose social network"
 msgstr ""
 
 msgid "Please choose type of limitation"
@@ -406,6 +412,9 @@ msgstr ""
 msgid "Please enter link URL"
 msgstr ""
 
+msgid "Please enter link name"
+msgstr ""
+
 msgid "Please enter login"
 msgstr ""
 
@@ -557,6 +566,9 @@ msgid "Please enter username"
 msgstr ""
 
 msgid "Please enter valid 3-digit currency code according to ISO 4217 standard (uppercase)"
+msgstr ""
+
+msgid "Please enter valid URL"
 msgstr ""
 
 msgid "Please enter valid email"

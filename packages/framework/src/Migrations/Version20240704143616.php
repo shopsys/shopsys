@@ -141,31 +141,31 @@ final class Version20240704143616 extends AbstractMigration implements DomainAwa
         if ($this->isAppMigrationNotInstalledRemoveIfExists('Version20220808131537')) {
             foreach ($this->getAllDomainIds() as $domainId) {
                 $this->sql('INSERT INTO setting_values (name, domain_id, value, type) VALUES (:name, :domainId, :value, :type)', [
-                    'name' => MailSetting::MAIL_FACEBOOK_URL,
+                    'name' => 'mailFacebookUrl',
                     'domainId' => $domainId,
                     'value' => 'https://facebook.com',
                     'type' => 'string',
                 ]);
                 $this->sql('INSERT INTO setting_values (name, domain_id, value, type) VALUES (:name, :domainId, :value, :type)', [
-                    'name' => MailSetting::MAIL_INSTAGRAM_URL,
+                    'name' => 'mailInstagramUrl',
                     'domainId' => $domainId,
                     'value' => 'https://instagram.com',
                     'type' => 'string',
                 ]);
                 $this->sql('INSERT INTO setting_values (name, domain_id, value, type) VALUES (:name, :domainId, :value, :type)', [
-                    'name' => MailSetting::MAIL_YOUTUBE_URL,
+                    'name' => 'mailYoutubeUrl',
                     'domainId' => $domainId,
                     'value' => 'https://youtube.com',
                     'type' => 'string',
                 ]);
                 $this->sql('INSERT INTO setting_values (name, domain_id, value, type) VALUES (:name, :domainId, :value, :type)', [
-                    'name' => MailSetting::MAIL_LINKEDIN_URL,
+                    'name' => 'mailLinkedinUrl',
                     'domainId' => $domainId,
                     'value' => 'https://linkedin.com',
                     'type' => 'string',
                 ]);
                 $this->sql('INSERT INTO setting_values (name, domain_id, value, type) VALUES (:name, :domainId, :value, :type)', [
-                    'name' => MailSetting::MAIL_TIKTOK_URL,
+                    'name' => 'mailTiktokUrl',
                     'domainId' => $domainId,
                     'value' => 'https://tiktok.com',
                     'type' => 'string',

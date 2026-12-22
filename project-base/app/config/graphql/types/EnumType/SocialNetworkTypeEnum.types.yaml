@@ -1,0 +1,4 @@
+SocialNetworkTypeEnum:
+    type: enum
+    inherits:
+        - 'SocialNetworkTypeEnumDecorator'
