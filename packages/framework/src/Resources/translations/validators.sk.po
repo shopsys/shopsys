@@ -4,6 +4,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: sk\n"
 
+msgid "\"Display date TO\" must be later than \"Display date FROM\""
+msgstr "\"Dátum zobrazenia DO\" musí byť neskôr ako \"Dátum zobrazenia OD\""
+
 msgid "\"Valid to\" must be greater than \"Valid from\""
 msgstr "\"Platné do\" musí byť väčšie ako \"Platné od\""
 
