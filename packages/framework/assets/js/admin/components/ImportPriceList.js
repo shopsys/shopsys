@@ -1,4 +1,5 @@
 import $ from 'jquery';
+import { setDatePickerValue } from '../../common/components/datePicker';
 import Ajax from '../../common/utils/Ajax';
 import Register from '../../common/utils/Register';
 
@@ -20,8 +21,8 @@ export default class ImportPriceList {
         if (priceListId === '') {
             $domainIdField.show();
             $('.js-import-price-list-name').val('');
-            $('.js-import-price-list-valid-from').val('');
-            $('.js-import-price-list-valid-to').val('');
+            setDatePickerValue($('[data-js-import-price-list-valid-from]'), '');
+            setDatePickerValue($('[data-js-import-price-list-valid-to]'), '');
 
             return;
         }
@@ -36,8 +37,8 @@ export default class ImportPriceList {
             method: 'POST',
             success: data => {
                 $('.js-import-price-list-name').val(data.name);
-                $('.js-import-price-list-valid-from').val(data.validFrom);
-                $('.js-import-price-list-valid-to').val(data.validTo);
+                setDatePickerValue($('[data-js-import-price-list-valid-from]'), data.validFrom);
+                setDatePickerValue($('[data-js-import-price-list-valid-to]'), data.validTo);
             },
         });
     }

@@ -13,11 +13,13 @@ export default function datePicker($container) {
 
     $container.filterAllNodes('[data-js-datepicker]').each(function () {
         const $element = $(this);
+        const withTime = $element.data('js-datepicker') === 'datetime';
         const defaultOptions = {
-            dateFormat: 'd.m.Y', // backend accepted format
+            dateFormat: withTime ? 'd.m.Y H:i:S' : 'd.m.Y', // backend accepted format
             monthSelectorType: 'static',
             altInput: true,
-            altFormat: 'm/d/Y', // default English format
+            altFormat: getFormatForLocale('en', withTime),
+            enableTime: withTime,
             allowInput: true,
             onReady: rememberLastDispatchedValue,
             onChange: rememberLastDispatchedValue,
@@ -37,13 +39,26 @@ export default function datePicker($container) {
                 $element.flatpickr({
                     ...defaultOptions,
                     locale,
-                    altFormat: getDateFormatForLocale(locale),
+                    altFormat: getFormatForLocale(locale, withTime),
+                    time_24hr: uses24HourClock(locale),
                 });
             })
             .catch(() => {
                 $element.flatpickr(defaultOptions);
             });
     });
+}
+
+export function setDatePickerValue($input, value) {
+    const flatpickrInstance = $input[0]?._flatpickr;
+
+    if (flatpickrInstance) {
+        flatpickrInstance.setDate(value, true);
+
+        return;
+    }
+
+    $input.val(value).trigger('change');
 }
 
 function rememberLastDispatchedValue(_selectedDates, _dateStr, instance) {
@@ -59,21 +74,52 @@ function dispatchChangeAfterSilentValueCommit(selectedDates, dateStr, instance) 
     instance.input.dispatchEvent(new Event('change', { bubbles: true, cancelable: true }));
 }
 
-function getDateFormatForLocale(locale) {
-    // Pick a fixed sample date (1999-12-31) so parts are predictable
-    const parts = new Intl.DateTimeFormat(locale).formatToParts(new Date(1999, 11, 31));
+function getFormatForLocale(locale, withTime) {
+    // Pick a fixed sample date (1999-12-31 13:45) so parts are predictable
+    const parts = createFormatter(locale, withTime).formatToParts(new Date(1999, 11, 31, 13, 45));
 
     // Map Intl part types to Flatpickr tokens
-    const tokenMap = { year: 'Y', month: 'm', day: 'd' };
+    const tokenMap = {
+        year: 'Y',
+        month: 'm',
+        day: 'd',
+        hour: uses24HourClock(locale) ? 'H' : 'h',
+        minute: 'i',
+        dayPeriod: 'K',
+    };
 
     // Rebuild the pattern
     return parts
         .map(p =>
             p.type === 'literal' // separator, like "/" or "."
-                ? p.value
+                ? escapeFormatTokens(p.value)
                 : tokenMap[p.type],
         )
         .join('');
+}
+
+function escapeFormatTokens(literal) {
+    return literal.replace(/[a-zA-Z]/g, '\\$&');
+}
+
+function uses24HourClock(locale) {
+    const { hourCycle } = createFormatter(locale, true).resolvedOptions();
+
+    return hourCycle === 'h23' || hourCycle === 'h24';
+}
+
+function createFormatter(locale, withTime) {
+    if (!withTime) {
+        return new Intl.DateTimeFormat(locale);
+    }
+
+    return new Intl.DateTimeFormat(locale, {
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+    });
 }
 
 new Register().registerCallback(datePicker, 'datePicker');
