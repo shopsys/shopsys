@@ -166,9 +166,6 @@ msgstr "Prosím, zadajte ulicu"
 msgid "Please enter the message"
 msgstr "Prosím, zadajte správu"
 
-msgid "Please enter uuid"
-msgstr "Prosím, zadajte UUID"
-
 msgid "Please enter valid email"
 msgstr "Prosím, zadajte platný e-mail"
 

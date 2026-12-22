@@ -24,7 +24,7 @@ export type TypeCustomerUserRoleEnum =
 
 export type TypeEditCustomerUserPersonalDataInput = {
   /** UUID */
-  customerUserUuid?: string | null | undefined;
+  customerUserUuid: string;
   /** Customer user first name */
   firstName: string;
   /** Customer user last name */

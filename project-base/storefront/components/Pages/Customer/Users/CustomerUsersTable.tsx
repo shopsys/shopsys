@@ -75,13 +75,7 @@ export const CustomerUsersTable: FC = () => {
     };
 
     const openManageCustomerUserPopup = (customerUser?: TypeSimpleCustomerUserFragment) => {
-        updatePortalContent(
-            <ManageCustomerUserPopup
-                customerUser={customerUser}
-                mode={customerUser ? 'edit' : 'add'}
-                onSuccess={refetchCustomerUsers}
-            />,
-        );
+        updatePortalContent(<ManageCustomerUserPopup customerUser={customerUser} onSuccess={refetchCustomerUsers} />);
     };
 
     return (
