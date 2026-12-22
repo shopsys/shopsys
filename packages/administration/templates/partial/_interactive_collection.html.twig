@@ -14,6 +14,7 @@
      data-interactive-collection-prototype-value="{{ prototypeHtml|trim|e }}"
      data-interactive-collection-index-value="{{ nextIndex }}"
      {% if form.vars.prototype is defined %}data-interactive-collection-prototype-name-value="{{ form.vars.prototype.vars.name }}"{% endif %}
+     {% if form.vars.sortable|default(false) and not form.vars.disabled %}data-interactive-collection-sortable-value="true"{% endif %}
 >
     {% block collection_header %}{% endblock %}
 
@@ -21,6 +22,11 @@
         {% for entry in form %}
             {% block collection_entry_wrapper %}
                 <div class="row g-2 align-items-center mb-3 pb-3 border-bottom" data-interactive-collection-target="entry">
+                    {% if form.vars.sortable|default(false) and not form.vars.disabled %}
+                        <div class="col-auto cursor-move" data-interactive-collection-handle title="{{ 'Move'|trans }}">
+                            {{ ux_icon('move', {class: 'icon icon-sm d-flex'}) }}
+                        </div>
+                    {% endif %}
                     <div class="col">
                         {% block collection_entry %}
                             {{ form_widget(entry) }}
