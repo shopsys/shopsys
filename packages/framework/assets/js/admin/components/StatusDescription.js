@@ -1,4 +1,5 @@
 import $ from 'jquery';
+import { setDatePickerValue } from '../../common/components/datePicker';
 import Register from '../../common/utils/Register';
 
 const PRIORITY_AFTER_INIT_COMPONENTS = 600;
@@ -26,8 +27,7 @@ function initStatusDescription($container) {
             $help.html(descriptions[value] || '');
 
             if (value === STATUS_PUBLISHED && $publishDateInput.length && !$publishDateInput.val()) {
-                $publishDateInput.val(formatDateTime(new Date()));
-                $publishDateInput.trigger('change');
+                setDatePickerValue($publishDateInput, formatDateTime(new Date()));
             }
         };
 

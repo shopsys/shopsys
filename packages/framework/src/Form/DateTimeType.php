@@ -8,6 +8,8 @@ use Override;
 use Shopsys\FrameworkBundle\Component\Localization\DisplayTimeZoneProviderInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType as SymfonyDateTimeType;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 final class DateTimeType extends AbstractType
@@ -25,10 +27,15 @@ final class DateTimeType extends AbstractType
             'widget' => 'single_text',
             'format' => self::FORMAT_PHP,
             'view_timezone' => $this->displayTimeZoneProvider->getDisplayTimeZoneForAdmin()->getName(),
-            'help' => t('Enter the date and time in the format dd.mm.yyyy hh:mm (e.g. 31.12.2023 10:12:00)'),
             'html5' => false,
             'input' => 'datetime_immutable',
         ]);
+    }
+
+    #[Override]
+    public function buildView(FormView $view, FormInterface $form, array $options): void
+    {
+        $view->vars['attr']['data-js-datepicker'] = 'datetime';
     }
 
     /**
