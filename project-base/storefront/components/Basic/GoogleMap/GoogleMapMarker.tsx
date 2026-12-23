@@ -21,7 +21,7 @@ const ClusterMarker: FC<{ count: number; onClick: () => void }> = ({ count, onCl
             >
                 <GoogleMapMarkerIcon className="size-11" />
 
-                <CountBadge className="bg-icon-accent text-text-inverted absolute -top-1 right-0.5">{count}</CountBadge>
+                <CountBadge className="absolute -top-1 right-0.5" count={count} variant="accent" />
             </button>
         </Tooltip>
     );

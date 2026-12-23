@@ -38,7 +38,7 @@ export const BlogSignpostItem: FC<BlogSignpostItemProps> = ({
                     <ArrowIcon
                         className={twMergeCustom(
                             'text-text-less size-4 shrink-0 -rotate-90 transition-transform group-hover:translate-x-0.5',
-                            isInActivePath && 'text-link',
+                            isInActivePath && 'text-text-accent',
                         )}
                     />
                 </button>
