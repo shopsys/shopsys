@@ -22,6 +22,7 @@ import { useProductListItemLinkDescription } from './useProductListItemLinkDescr
 type ProductListItemGridViewProps = Pick<
     ProductItemProps,
     | 'imageCount'
+    | 'imageLoadingProps'
     | 'isWithImageGallery'
     | 'size'
     | 'textSize'
@@ -45,6 +46,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
     forwardedRef,
     highlightBadgeText,
     imageCount,
+    imageLoadingProps,
     isWithImageGallery = false,
     onProductClick,
     product,
@@ -119,6 +121,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                     <div className="row-start-1">
                         <ProductListItemImage
                             imageCount={imageCount}
+                            imageLoadingProps={imageLoadingProps}
                             isProductFlagsVisible={false}
                             isWithImageGallery={isWithImageGallery}
                             product={product}
