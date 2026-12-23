@@ -17,7 +17,7 @@ export const SkeletonModuleProductListItem: FC<SkeletonModuleProductListItemProp
     visibleItemsConfig,
 }) =>
     productListViewMode === 'list' ? (
-        <div className="bg-skeleton-less grid w-full gap-4 rounded-xl p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div className="rounded-card bg-skeleton-less grid w-full gap-4 p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
             <div className="grid min-w-0 grid-cols-[80px_minmax(0,1fr)] gap-3 sm:gap-4 xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,280px)] xl:items-center">
                 <div className="flex justify-center">
                     <Skeleton className="size-20" />
@@ -36,7 +36,9 @@ export const SkeletonModuleProductListItem: FC<SkeletonModuleProductListItemProp
 
             <div className="flex min-w-0 flex-col items-end justify-center gap-2">
                 <Skeleton className="h-7 w-24" />
-                <Skeleton className={twMergeCustom('w-40 sm:w-44', getButtonHeightClassName('medium'))} />
+                <Skeleton
+                    className={twMergeCustom('rounded-button w-40 sm:w-44', getButtonHeightClassName('medium'))}
+                />
             </div>
         </div>
     ) : (
@@ -59,17 +61,15 @@ const SkeletonModuleProductGridListItem: FC<SkeletonModuleProductGridListItemPro
 }) => (
     <div
         className={twMergeCustom(
-            'bg-skeleton-less flex h-full w-full flex-col gap-2.5 rounded-xl px-2.5 py-5 sm:p-5',
-            size === 'large' && 'border border-transparent pt-4 pb-2.5 sm:pt-4 sm:pb-5',
+            'rounded-card bg-skeleton-less flex h-full w-full flex-col gap-2.5 p-2.5 sm:p-5',
+            size === 'large' && 'border border-transparent',
             size === 'medium' && 'pt-10 pb-2.5 sm:pt-10 sm:pb-5',
             isBasketPopup && 'border border-transparent',
         )}
     >
         {size === 'large' && (visibleItemsConfig?.productListButtons ?? visibleItemsConfig === undefined) && (
-            <div className="-mb-2.5 flex h-6 justify-end gap-1">
-                <Skeleton className="size-5" />
-                <Skeleton className="size-5" />
-            </div>
+            // keeps the row of the comparison and wishlist icons empty, so the image starts where it does on the loaded card
+            <div className="-mb-2.5 h-6" />
         )}
 
         <Skeleton
@@ -117,7 +117,7 @@ const SkeletonModuleProductGridListItem: FC<SkeletonModuleProductGridListItemPro
         )}
 
         {(visibleItemsConfig === undefined || visibleItemsConfig.addToCart) && (
-            <Skeleton className={twMergeCustom('w-full', getButtonHeightClassName('medium'))} />
+            <Skeleton className={twMergeCustom('rounded-button w-full', getButtonHeightClassName('medium'))} />
         )}
     </div>
 );

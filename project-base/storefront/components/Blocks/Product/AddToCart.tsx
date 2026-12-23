@@ -86,7 +86,11 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
     });
 
     if (isCartFetchingOrUnavailable) {
-        return <Skeleton className={twMergeCustom('w-full', getButtonHeightClassName(buttonSize), className)} />;
+        return (
+            <Skeleton
+                className={twMergeCustom('rounded-button w-full', getButtonHeightClassName(buttonSize), className)}
+            />
+        );
     }
 
     if (cartItem) {
@@ -105,7 +109,7 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
     return (
         <div className={twMergeCustom('relative', className)}>
             {isAddingToCart && (
-                <Loader className="z-overlay bg-background-more absolute inset-0 flex h-full w-full items-center justify-center rounded-sm py-2 opacity-50" />
+                <Loader className="z-overlay rounded-button bg-background-more absolute inset-0 flex h-full w-full items-center justify-center py-2 opacity-50" />
             )}
 
             <Button

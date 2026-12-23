@@ -39,7 +39,7 @@ export type PacketeryExtendedPoint = {
         compactShort: string;
         compactLong: string;
         tableLong: string;
-        regular: string;
+        regular: PacketeryRegularOpeningHours;
     };
     exceptionDays: PacketeryExceptionDay[];
     pickupPointType: string;
@@ -48,7 +48,14 @@ export type PacketeryExtendedPoint = {
     carrierPickupPointId: string;
 };
 
-type PacketeryExceptionDay = {
+export type PacketeryDayName = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+
+/**
+ * The hours of each day, e.g. "08:00–12:00, 13:00–17:00" or "nonstop"
+ */
+export type PacketeryRegularOpeningHours = Record<PacketeryDayName, string>;
+
+export type PacketeryExceptionDay = {
     from: string;
     to: string | null;
     times: PacketeryTime[];
@@ -81,5 +88,7 @@ export type StoreOrPacketeryPoint = TypeListedStoreFragment & {
     expectedDeliveryDate?: string | null;
     openingHours: TypeListedStoreFragment['openingHours'] & {
         exceptionDays?: PacketeryExceptionDay[];
+        // the source of the days of a Packeta point, which are put together again when the point is shown
+        regularOpeningHours?: PacketeryRegularOpeningHours;
     };
 };

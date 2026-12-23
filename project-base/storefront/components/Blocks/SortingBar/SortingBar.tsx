@@ -4,6 +4,7 @@ import {
     scrollToProductListControls,
 } from 'components/Blocks/Product/Filter/filterElementIds';
 import { ProductListViewModeToggle } from 'components/Blocks/Product/ProductsList/ProductListViewModeToggle';
+import { ProductsCount } from 'components/Blocks/Product/ProductsList/ProductsCount';
 import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { DEFAULT_SORT } from 'config/constants';
 import { TypeProductOrderingModeEnum } from 'graphql/types';
@@ -15,7 +16,7 @@ import { useCurrentFilterQuery } from 'utils/queryParams/useCurrentFilterQuery';
 import { useCurrentSortQuery } from 'utils/queryParams/useCurrentSortQuery';
 import { useUpdateSortQuery } from 'utils/queryParams/useUpdateSortQuery';
 import { MobileFilterAction, MobileSortingActions } from './MobileSortingActions';
-import { SortingBarOptions } from './SortingBarOptions';
+import { SortingBarTabs } from './SortingBarTabs';
 import { getActiveFilterCount, getIsPriceRelatedSortOption } from './sortingBarUtils';
 
 export type SortingBarProps = {
@@ -54,11 +55,20 @@ export const SortingBar: FC<SortingBarProps> = ({ sorting, totalCount, customSor
         [TypeProductOrderingModeEnum.Position]: t('Position'),
     };
 
+    const sortOptionsShortLabels = {
+        ...sortOptionsLabels,
+        [TypeProductOrderingModeEnum.PriceAsc]: t('Cheapest'),
+        [TypeProductOrderingModeEnum.PriceDesc]: t('Most expensive'),
+    };
+
     const sortOptions = (customSortOptions || DEFAULT_SORT_OPTIONS).filter((sortOption) =>
         !canSeePrices ? !getIsPriceRelatedSortOption(sortOption) : true,
     );
-
     const selectedSortOption = currentSort || sorting || DEFAULT_SORT;
+    // Without another option than the active one there is nothing to choose, the bar keeps only the product count
+    // and the view toggle. A sort from the URL outside the options (e.g. by price without the right to see prices)
+    // keeps the options, so the customer can return to them.
+    const hasSortChoice = sortOptions.some((sortOption) => sortOption !== selectedSortOption);
     const [portalElement, setPortalElement] = useState<HTMLElement | null>(null);
 
     useEffect(() => {
@@ -79,18 +89,21 @@ export const SortingBar: FC<SortingBarProps> = ({ sorting, totalCount, customSor
 
     return (
         <div
-            className="scroll-mt-fixed-header vl:border-border-less vl:border-b relative flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
+            className="scroll-mt-fixed-header vl:gap-4 relative flex items-center gap-2"
             id={PRODUCT_LIST_CONTROLS_ELEMENT_ID}
         >
-            <MobileSortingActions
-                isSortMenuOpen={isSortMenuOpen}
-                selectedSortOption={selectedSortOption}
-                sortOptions={sortOptions}
-                sortOptionsLabels={sortOptionsLabels}
-                onChangeSort={handleChangeSort}
-                onSortMenuClose={() => setIsSortMenuOpen(false)}
-                onSortMenuToggle={() => setIsSortMenuOpen(!isSortMenuOpen)}
-            />
+            {hasSortChoice && (
+                <MobileSortingActions
+                    isSortMenuOpen={isSortMenuOpen}
+                    selectedSortOption={selectedSortOption}
+                    sortOptions={sortOptions}
+                    sortOptionsLabels={sortOptionsLabels}
+                    sortOptionsShortLabels={sortOptionsShortLabels}
+                    onChangeSort={handleChangeSort}
+                    onSortMenuClose={() => setIsSortMenuOpen(false)}
+                    onSortMenuToggle={() => setIsSortMenuOpen(!isSortMenuOpen)}
+                />
+            )}
 
             {portalElement &&
                 createPortal(
@@ -102,24 +115,18 @@ export const SortingBar: FC<SortingBarProps> = ({ sorting, totalCount, customSor
                     portalElement,
                 )}
 
-            <div
-                aria-label={t('Sort options', { ns: 'accessibility' })}
-                role="listbox"
-                className="vl:flex vl:flex-row vl:gap-2.5 bg-background-default hidden rounded-xl"
-            >
-                <SortingBarOptions
-                    itemRole="option"
+            {hasSortChoice && (
+                <SortingBarTabs
                     selectedSortOption={selectedSortOption}
                     sortOptions={sortOptions}
                     sortOptionsLabels={sortOptionsLabels}
                     onChangeSort={handleChangeSort}
                 />
-            </div>
+            )}
 
-            <div className="flex w-full items-center justify-between gap-2 sm:w-auto md:ml-auto">
-                <div className="font-secondary text-input-placeholder-default text-xs">
-                    {totalCount} {t('products count', { count: totalCount })}
-                </div>
+            <div className="ml-auto flex shrink-0 items-center gap-4">
+                {/* Below vl the count is shown next to the page heading, so the bar fits one row. */}
+                <ProductsCount className="vl:block hidden" totalCount={totalCount} />
 
                 <ProductListViewModeToggle />
             </div>

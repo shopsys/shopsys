@@ -70,8 +70,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
             data-tid={TIDs.blocks_product_list_listeditem_ + product.catalogNumber}
             ref={forwardedRef}
             className={twMergeCustom(
-                'group border-background-more bg-background-more relative flex flex-col rounded-xl border px-2.5 pt-4 pb-2.5 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out select-text sm:px-5 sm:pb-5 pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)]',
-                size === 'small' && 'pb-4 sm:pb-4',
+                'group rounded-product-card border-background-more bg-background-more relative flex flex-col border p-2.5 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out select-text sm:p-5 pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)]',
                 'hover:border-border-less hover:bg-background-default',
                 highlightBadgeText && 'bg-background-accent/20 hover:border-border-active',
                 className,
@@ -97,7 +96,9 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                     </div>
 
                     {productListButtons && (
-                        <div className="col-start-2 -mt-2 -mr-2 flex shrink-0 items-center">{productListButtons}</div>
+                        // pulled into the corner by the 4px inner space of the icon buttons, so the icons line up
+                        // with the content of the card
+                        <div className="col-start-2 -mt-1 -mr-1 flex shrink-0 items-center">{productListButtons}</div>
                     )}
                 </div>
             )}
@@ -106,7 +107,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                 <ExtendedNextLink
                     data-pagination-item-link
                     preventRedirectOnTextSelection
-                    className="group/product-link text-text-default hover:text-text-default col-start-1 row-start-1 row-end-7 -mx-2.5 grid grid-cols-1 grid-rows-subgrid rounded-xl px-2.5 no-underline select-text hover:no-underline focus-visible:outline-hidden sm:-mx-5 sm:px-5"
+                    className="group/product-link rounded-product-card text-text-default hover:text-text-default col-start-1 row-start-1 row-end-7 -mx-2.5 grid grid-cols-1 grid-rows-subgrid px-2.5 no-underline select-text hover:no-underline focus-visible:outline-hidden sm:-mx-5 sm:px-5"
                     data-focus-color="preserve"
                     draggable={false}
                     href={product.slug}
@@ -138,13 +139,13 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                             textSize === 'xs' ? 'text-xs lg:text-xs' : 'text-sm lg:text-sm',
                         )}
                     >
-                        <span className="group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1">
+                        <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1">
                             {product.fullName}
                         </span>
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="bg-background-default font-secondary group-hover:text-text-default row-start-4 mt-2.5 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap">
+                        <div className="rounded-detail bg-background-default font-secondary group-hover:text-text-default row-start-4 mt-2.5 flex w-fit items-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
                             <VariantIcon className="text-text-accent size-4" fill="currentColor" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>

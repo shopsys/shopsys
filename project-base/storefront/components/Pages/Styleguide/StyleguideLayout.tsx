@@ -28,7 +28,7 @@ export const StyleguideLayout: FC<StyleguideLayoutProps> = ({ children, navigati
                 <header className="z-above border-border-less bg-background-default vl:px-8 sticky top-0 flex h-14 items-center gap-4 border-b px-5">
                     <ExtendedNextLink
                         aria-label={t('Go to homepage', { ns: 'accessibility' })}
-                        className="shrink-0 rounded-md"
+                        className="rounded-detail shrink-0"
                         href="/"
                         type="homepage"
                     >

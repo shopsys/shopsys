@@ -86,15 +86,14 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
             className={twMergeCustom('flex flex-col gap-3', className)}
             ref={contentRef}
         >
-            <div className="bg-background-accent-less flex flex-col gap-1 rounded-xl px-3 py-4">
+            <div className="rounded-card bg-background-accent-less flex flex-col gap-1 px-3 py-4">
                 <span className="h5">
                     {user?.firstName} {user?.lastName}
                 </span>
                 {user?.companyName && <span className="h6 text-text-less">{user.companyName}</span>}
                 <span
                     className={twJoin(
-                        'max-w-64 overflow-x-auto text-sm font-semibold whitespace-nowrap',
-                        '[&::-webkit-scrollbar-thumb]:bg-background-most [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent',
+                        'thin-scrollbar max-w-64 overflow-x-auto text-sm font-semibold whitespace-nowrap',
                     )}
                 >
                     {user?.email}

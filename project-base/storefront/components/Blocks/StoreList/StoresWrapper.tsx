@@ -169,7 +169,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                 >
                     <div
                         className={twMergeCustom(
-                            'vl:sticky bg-background-more flex rounded-xl p-5',
+                            'vl:sticky rounded-card bg-background-more flex p-5',
                             isPickupSelectionVariant
                                 ? 'vl:top-0 vl:h-[min(520px,calc(80dvh-180px))] h-72'
                                 : 'vl:top-[calc(var(--sticky-navigation-offset,0px)+var(--spacing-5))] aspect-square',
@@ -188,7 +188,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                                 userCoordinates={resolvedUserCoordinates}
                             />
                         ) : (
-                            <Skeleton className="bg-skeleton-less size-full rounded-lg" />
+                            <Skeleton className="rounded-card bg-skeleton-less size-full" />
                         )}
                     </div>
                 </div>

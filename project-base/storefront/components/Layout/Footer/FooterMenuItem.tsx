@@ -37,7 +37,7 @@ export const FooterMenuItem: FC<FooterMenuItemProps> = ({ items, title }) => {
             </div>
 
             {/* Mobile accordion layout */}
-            <div className="bg-footer-surface rounded-xl px-5 py-4 lg:hidden">
+            <div className="rounded-card bg-footer-surface px-5 py-4 lg:hidden">
                 <button
                     aria-controls={contentId}
                     aria-expanded={isExpanded}

@@ -16,7 +16,7 @@ export const ComplaintDetailCustomerInfo: FC<ComplaintDetailCustomerInfoProps> =
     const { t } = useTranslation();
 
     return (
-        <div className="vl:grid-cols-3 bg-background-more grid grid-cols-1 gap-2.5 rounded-xl p-5 lg:grid-cols-2">
+        <div className="vl:grid-cols-3 rounded-card bg-background-more grid grid-cols-1 gap-2.5 p-5 lg:grid-cols-2">
             <InformationCard heading={t('Contact information')} icon={<ContactInformationsIcon className="size-8" />}>
                 <span>
                     {complaint.deliveryFirstName} {complaint.deliveryLastName}
@@ -24,11 +24,7 @@ export const ComplaintDetailCustomerInfo: FC<ComplaintDetailCustomerInfoProps> =
 
                 <ExtendedNextLink
                     href={`mailto:${complaint.email}`}
-                    className={twJoin(
-                        getLinkClassName(),
-                        'overflow-x-auto whitespace-nowrap',
-                        '[&::-webkit-scrollbar-thumb]:bg-background-most [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent',
-                    )}
+                    className={twJoin(getLinkClassName(), 'thin-scrollbar overflow-x-auto whitespace-nowrap')}
                 >
                     {complaint.email}
                 </ExtendedNextLink>

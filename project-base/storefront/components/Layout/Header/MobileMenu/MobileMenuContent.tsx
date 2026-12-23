@@ -180,7 +180,7 @@ const MenuItems: FC<{
                         aria-label={viewAllItem.name}
                         className={twJoin(
                             getLinkClassName({ variant: 'navigation', tone: 'accent' }),
-                            'font-secondary inline-flex shrink-0 items-center gap-1 rounded-md py-1 text-xs font-semibold',
+                            'rounded-detail font-secondary inline-flex shrink-0 items-center gap-1 py-1 text-xs font-semibold',
                         )}
                         href={viewAllItem.link}
                         skeletonType={DEFAULT_SKELETON_TYPE}

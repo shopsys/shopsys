@@ -55,7 +55,7 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
                         <div
                             className={twJoin(
                                 'max-w-full',
-                                needsBackdrop && 'rounded-xl px-4 py-3',
+                                needsBackdrop && 'rounded-card px-4 py-3',
                                 textColor,
                                 needsBackdrop && (lightText ? 'bg-background-dark/65' : 'bg-background-default/85'),
                             )}

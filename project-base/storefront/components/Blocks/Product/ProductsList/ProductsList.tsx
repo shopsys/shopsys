@@ -1,4 +1,5 @@
 import { Adverts } from 'components/Blocks/Adverts/Adverts';
+import { SkeletonCrossfade } from 'components/Blocks/Skeleton/SkeletonCrossfade';
 import { SkeletonModuleProductListItem } from 'components/Blocks/Skeleton/SkeletonModuleProductListItem';
 import { CategoryDetailContentMessage } from 'components/Pages/CategoryDetail/CategoryDetailContentMessage';
 import { usePaginatedListRef } from 'components/providers/PaginationProvider';
@@ -11,6 +12,7 @@ import { useCookiesStore } from 'store/useCookiesStore';
 import { createEmptyArray } from 'utils/arrays/createEmptyArray';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { calculatePageSize } from 'utils/loadMore/calculatePageSize';
+import { getValidLoadMore } from 'utils/loadMore/getValidLoadMore';
 import { useCurrentLoadMoreQuery } from 'utils/queryParams/useCurrentLoadMoreQuery';
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { ProductItemProps, ProductListViewModeType } from './ProductListItem';
@@ -53,7 +55,7 @@ export const ProductsList: FC<ProductsListProps> = ({
 }) => {
     const listRef = usePaginatedListRef();
     const { t } = useTranslation();
-    const currentLoadMore = useCurrentLoadMoreQuery();
+    const currentLoadMore = getValidLoadMore(useCurrentLoadMoreQuery());
     const currentPage = useCurrentPageQuery();
     const productListViewMode = useCookiesStore((store) => store.productListViewMode);
     const currentProductListTwClass = getProductListTwClass(productListViewMode);
@@ -66,9 +68,21 @@ export const ProductsList: FC<ProductsListProps> = ({
         return <CategoryDetailContentMessage />;
     }
 
-    if (products?.length && !areProductsFetching) {
-        return (
-            <>
+    const isListSkeletonVisible = !products?.length || !!areProductsFetching;
+    const isLoadMoreSkeletonVisible = !isListSkeletonVisible && isLoadingMoreProducts && loadingMoreProductsCount > 0;
+    // the crossfade keeps the last skeleton while it fades out, so it is built only while the list loads
+    const listSkeleton = isListSkeletonVisible && (
+        <div className={currentProductListTwClass}>
+            {createEmptyArray(calculatePageSize(currentLoadMore)).map((_, index) => (
+                <SkeletonModuleProductListItem key={index} productListViewMode={productListViewMode} />
+            ))}
+        </div>
+    );
+
+    return (
+        <>
+            {/* a sort, filter or page change shows the skeleton, which then fades out over the loaded products */}
+            <SkeletonCrossfade isSkeletonVisible={isListSkeletonVisible} skeleton={listSkeleton}>
                 <h2 className="sr-only">{t('Product list')}</h2>
 
                 <ProductsListContent
@@ -79,7 +93,7 @@ export const ProductsList: FC<ProductsListProps> = ({
                     isWithImageGallery
                     productListViewMode={productListViewMode}
                     productItemProps={productItemProps}
-                    products={products}
+                    products={products ?? []}
                 >
                     {category && (
                         <li className="col-span-full row-start-2 mx-auto w-full min-w-0 justify-center">
@@ -87,23 +101,15 @@ export const ProductsList: FC<ProductsListProps> = ({
                         </li>
                     )}
                 </ProductsListContent>
+            </SkeletonCrossfade>
 
-                {isLoadingMoreProducts && loadingMoreProductsCount > 0 && (
-                    <div className={currentProductListTwClass}>
-                        {createEmptyArray(loadingMoreProductsCount).map((_, index) => (
-                            <SkeletonModuleProductListItem key={index} productListViewMode={productListViewMode} />
-                        ))}
-                    </div>
-                )}
-            </>
-        );
-    }
-
-    return (
-        <div className={currentProductListTwClass}>
-            {createEmptyArray(calculatePageSize(currentLoadMore)).map((_, index) => (
-                <SkeletonModuleProductListItem key={index} productListViewMode={productListViewMode} />
-            ))}
-        </div>
+            {isLoadMoreSkeletonVisible && (
+                <div className={currentProductListTwClass}>
+                    {createEmptyArray(loadingMoreProductsCount).map((_, index) => (
+                        <SkeletonModuleProductListItem key={index} productListViewMode={productListViewMode} />
+                    ))}
+                </div>
+            )}
+        </>
     );
 };

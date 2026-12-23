@@ -161,7 +161,7 @@ export const fillInRegstrationForm = (custmerType: 'commonCustomer' | 'companyCu
         generatedData.companyNumber &&
         generatedData.companyTaxNumber
     ) {
-        cy.get('[for="registration-formcustomer1"]').click({ scrollBehavior: 'center' });
+        cy.get('[for="registration-form-customer"]').click({ scrollBehavior: 'center' });
         cy.waitForStableAndInteractiveDOM();
 
         cy.get('#registration-form-companyName')
@@ -175,8 +175,6 @@ export const fillInRegstrationForm = (custmerType: 'commonCustomer' | 'companyCu
         cy.get('#registration-form-companyTaxNumber')
             .should('have.attr', 'placeholder', translations.placeholder.companyTaxNumber)
             .type(generatedData.companyTaxNumber!, { scrollBehavior: 'center' });
-    } else {
-        cy.get('[for="registration-formcustomer0"]').click({ scrollBehavior: 'center' });
     }
 
     cy.get('#registration-form-street')

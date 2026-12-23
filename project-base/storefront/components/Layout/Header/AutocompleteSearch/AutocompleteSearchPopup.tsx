@@ -67,7 +67,7 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
                 initial="hidden"
                 variants={fadeAnimation}
                 className={twMergeCustom(
-                    'z-aboveOverlay vl:gap-6 bg-background-default absolute -bottom-3 left-0 flex origin-top translate-y-full flex-col gap-5 overflow-auto rounded-xl p-5',
+                    'z-aboveOverlay vl:gap-6 rounded-surface bg-background-default absolute -bottom-3 left-0 flex origin-top translate-y-full flex-col gap-5 overflow-auto p-5',
                     'vl:w-3xl w-full',
                     'vl:max-h-[calc(98vh-120px)] max-h-[calc(85vh-100px)] md:max-h-[calc(98vh-169px)] lg:max-h-[calc(98vh-180px)]',
                     popupClassName,

@@ -298,7 +298,11 @@ export const Spinbox = forwardRef<HTMLInputElement, SpinboxProps>(
             <div
                 aria-busy={hasPendingLook}
                 className={twMergeCustom(
-                    'rounded-counter bg-background-default outline-border-less inline-flex h-fit w-full shrink-0 items-center justify-between overflow-hidden outline -outline-offset-1',
+                    'rounded-counter bg-input-bg-default relative inline-flex h-fit w-full shrink-0 items-center justify-between overflow-hidden',
+                    // The border is an overlay above the buttons, so a hovered button never covers it. Like the other
+                    // fields: hover darkens the border and typing into the value thickens it to 2px inside.
+                    'after:z-above after:rounded-counter after:border-input-border-default after:pointer-events-none after:absolute after:inset-0 after:border after:transition after:content-[""]',
+                    'hover:after:border-input-border-hovered has-[input:focus]:after:border-input-border-hovered has-[input:focus]:after:border-2',
                     className,
                 )}
             >
@@ -347,7 +351,7 @@ export const Spinbox = forwardRef<HTMLInputElement, SpinboxProps>(
                     tid={TIDs.spinbox_input}
                     type="number"
                     className={twJoin(
-                        'font-secondary text-input-text-default w-13 text-center text-lg font-semibold outline-hidden',
+                        'font-secondary text-input-text-default focus-keyboard:bg-focus-background w-13 self-stretch text-center text-lg font-semibold outline-hidden',
                     )}
                     onBlur={handleBlur}
                     onInput={handleInput}

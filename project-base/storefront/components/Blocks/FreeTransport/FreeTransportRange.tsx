@@ -32,7 +32,7 @@ export const FreeTransportRange: FC = () => {
             <div className="vl:order-0 relative order-1 h-1">
                 <div className="bg-border-less absolute top-1/2 left-0 h-1 w-full">
                     <div
-                        className="bg-background-success transition-width ease-defaultTransition relative h-1 rounded-md duration-200"
+                        className="bg-background-success transition-width ease-defaultTransition relative h-1 rounded-full duration-200"
                         style={{
                             width: totalPriceRemaining > 0 ? `${Math.min(totalPriceRemainingPercents, 100)}%` : '100%',
                         }}

@@ -60,7 +60,7 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
     return (
         <article
             className={twMergeCustom(
-                'group vl:gap-x-8 bg-background-more hover:border-border-less hover:bg-background-default relative grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[repeat(4,auto)_0_repeat(3,auto)] gap-x-5 rounded-2xl border border-transparent p-5 text-left transition md:grid-cols-[240px_minmax(0,1fr)_auto] md:grid-rows-[repeat(3,auto)_0_repeat(3,auto)]',
+                'group vl:gap-x-8 rounded-surface bg-background-more hover:border-border-less hover:bg-background-default relative grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[repeat(4,auto)_0_repeat(3,auto)] gap-x-5 border border-transparent p-5 text-left transition md:grid-cols-[240px_minmax(0,1fr)_auto] md:grid-rows-[repeat(3,auto)_0_repeat(3,auto)]',
                 product.__typename === 'MainVariant' && 'grid-rows-[repeat(8,auto)] md:grid-rows-[repeat(7,auto)]',
             )}
             data-product-catnum={product.catalogNumber}
@@ -112,13 +112,13 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
                     </div>
 
                     <h3 className="font-secondary group-hover/product-link:text-text-default col-span-2 col-start-1 row-start-2 mb-2 overflow-hidden text-lg leading-tight font-semibold wrap-break-word sm:text-xl">
-                        <span className="group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1">
+                        <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1">
                             {product.fullName}
                         </span>
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="bg-background-default font-secondary group-hover:text-text-default col-span-2 col-start-1 row-start-4 mb-2 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap">
+                        <div className="rounded-detail bg-background-default font-secondary group-hover:text-text-default col-span-2 col-start-1 row-start-4 mb-2 flex w-fit items-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
                             <VariantIcon className="text-text-accent size-3" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>

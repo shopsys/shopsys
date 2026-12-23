@@ -12,7 +12,7 @@ export const SkeletonPageBlogCategory: FC = () => (
 
         <div className="flex flex-col gap-6 xl:gap-10">
             <Webline>
-                <Skeleton className="h-48 rounded-xl" />
+                <Skeleton className="rounded-card h-48" />
             </Webline>
 
             <Webline>
@@ -25,7 +25,7 @@ export const SkeletonPageBlogCategory: FC = () => (
                         </VerticalStack>
                     </div>
 
-                    <Skeleton className="vl:h-112.5 h-11 rounded-xl xl:w-75" />
+                    <Skeleton className="vl:h-112.5 rounded-card h-11 xl:w-75" />
                 </div>
             </Webline>
         </div>

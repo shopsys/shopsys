@@ -1,3 +1,4 @@
+import { Alert } from 'components/Basic/Alert/Alert';
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { InfoIcon } from 'components/Basic/Icon/InfoIcon';
 import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
@@ -88,10 +89,8 @@ export const ConfirmationPageContent: FC<ConfirmationPageContentProps> = ({
             )}
 
             {isContentExpiredError && (
-                <div className="border-toast-border-warning bg-toast-bg-warning mt-4 flex items-center gap-2 rounded-xl border-1 p-5">
-                    <InfoIcon className="text-icon-warning size-5" />
-
-                    <p className="text-sm">
+                <Alert className="mt-4" icon={InfoIcon} variant="warning">
+                    <p>
                         {isLoggedIn && orderDetailUrl ? (
                             <Trans
                                 i18nKey="Order content has expired. <link>View order details</link>"
@@ -109,15 +108,13 @@ export const ConfirmationPageContent: FC<ConfirmationPageContentProps> = ({
                             t('Order content has expired. Check your email for order details.')
                         )}
                     </p>
-                </div>
+                </Alert>
             )}
 
             {applicationError && !isContentExpiredError && (
-                <div className="border-toast-border-error bg-toast-bg-error mt-4 flex items-center gap-2 rounded-xl border-1 p-5">
-                    <WarningIcon className="text-icon-error size-5" />
-
-                    <p className="text-sm">{applicationError.message}</p>
-                </div>
+                <Alert className="mt-4" icon={WarningIcon} variant="error">
+                    {applicationError.message}
+                </Alert>
             )}
         </>
     );

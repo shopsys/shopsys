@@ -43,7 +43,7 @@ export const MenuIconicSubItemLink: FC<MenuIconicItemLinkProps> = ({
     const menuIconicSubItemLinkTwClass = twMergeCustom(
         getLinkClassName({ variant: 'navigation' }),
         // the whole row is the card, its list item reacts to hover by the surface, so the label is not underlined
-        'flex w-full items-center gap-5 rounded-md px-3 py-4 text-sm font-semibold hover:no-underline',
+        'rounded-control flex w-full items-center gap-5 px-3 py-4 text-sm font-semibold hover:no-underline',
         isActive && 'text-text-accent!',
     );
 
@@ -79,7 +79,7 @@ export const MenuIconicSubItemLink: FC<MenuIconicItemLinkProps> = ({
 };
 
 export const menuIconicItemLinkTwClass =
-    'w-10 sm:w-12 lg:w-auto flex flex-col items-center justify-center gap-1 text-xs rounded-sm font-semibold text-header-foreground no-underline transition-colors hover:text-header-hovered hover:no-underline font-secondary';
+    'w-10 sm:w-12 lg:w-auto flex flex-col items-center justify-center gap-1 text-xs rounded-detail font-semibold text-header-foreground no-underline transition-colors hover:text-header-hovered hover:no-underline font-secondary';
 
 export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
     (
@@ -152,7 +152,7 @@ export const MenuIconicItemUserAuthenticatedContentListItem: FC<
 > = ({ children, className, isActive = false }) => (
     <li
         className={twMergeCustom(
-            'border-background-default bg-background-more h-14 rounded-xl border',
+            'rounded-control border-background-default bg-background-more h-14 border',
             'hover:border-border-less hover:bg-background-default',
             isActive && 'border-border-less bg-background-default',
             className,
@@ -186,7 +186,7 @@ export const MenuIconicItemUserPopover: FC<MenuIconicItemUserPopoverProps> = ({
                 <AnimateAppearDiv
                     id={id}
                     className={twMergeCustom(
-                        'z-cart border-border-less bg-background-default pointer-events-auto absolute right-0 max-h-[70dvh] w-89 origin-top-right overflow-y-auto rounded-xl border p-4 shadow-xl',
+                        'z-cart rounded-card border-border-less bg-background-default pointer-events-auto absolute right-0 max-h-[70dvh] w-89 origin-top-right overflow-y-auto border p-4 shadow-xl',
                         topClassName,
                     )}
                 >

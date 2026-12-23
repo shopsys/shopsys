@@ -44,7 +44,7 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
         mapPriceForCalculations(totalDiscountPrice.priceWithVat) > 0;
 
     return (
-        <div className="bg-background-more font-secondary flex flex-col gap-4 rounded-xl p-8 text-sm font-semibold">
+        <div className="rounded-surface bg-background-more font-secondary flex flex-col gap-4 p-8 text-sm font-semibold">
             <div className="flex items-center justify-between gap-4">
                 {t('Transport')}
                 {transport.name ? (

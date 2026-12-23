@@ -6,11 +6,12 @@ import { useSessionStore } from 'store/useSessionStore';
 import { CurrentCartType } from 'types/cart';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { getSelectedPickupPlace } from 'utils/cart/pickupPlaceCalculations';
+import { usePacketeryPickupPoint } from 'utils/packetery/usePacketeryPickupPoint';
 
 export const useCurrentCart = (fromCache = true): CurrentCartType => {
     const isUserLoggedIn = useIsUserLoggedIn();
     const cartUuid = usePersistStore((store) => store.cartUuid);
-    const packeteryPickupPoint = usePersistStore((store) => store.packeteryPickupPoint);
+    const packeteryPickupPoint = usePacketeryPickupPoint();
     const isCartHydrated = useSessionStore((s) => s.isCartHydrated);
     const isCartStale = useSessionStore((s) => s.isCartStale);
     const updatePageLoadingState = useSessionStore((s) => s.updatePageLoadingState);

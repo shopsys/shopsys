@@ -1,10 +1,10 @@
 import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
-import { AnimateSlideDiv } from 'components/Basic/Animations/AnimateSlideDiv';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { ReactNode } from 'react';
 import { twJoin } from 'tailwind-merge';
+import { fadeAnimation } from 'utils/animations/animationVariants';
 import { twMergeCustom } from 'utils/twMerge';
 
 export const FilterGroupWrapper: FC<{ isStandalone?: boolean }> = ({ children, isStandalone }) => (
@@ -26,7 +26,7 @@ export const FilterGroupTitle: FC<{
                 aria-controls={contentId}
                 aria-expanded={isOpen}
                 aria-label={ariaLabel}
-                className="h6 hover:text-text-accent flex cursor-pointer items-center gap-2.5 rounded-sm text-left uppercase transition after:absolute after:inset-0"
+                className="h6 rounded-detail hover:text-text-accent flex cursor-pointer items-center gap-2.5 text-left uppercase transition after:absolute after:inset-0"
                 tabIndex={0}
                 type="button"
                 onClick={onClick}
@@ -86,14 +86,25 @@ export const FilterGroupHiddenItems: FC<{ id: string; isShown: boolean; keyName:
     </div>
 );
 
-export const SelectedParametersName: FC = ({ children }) => (
+const SelectedParametersName: FC = ({ children }) => (
     <p className="font-secondary text-input-placeholder-default text-xs font-semibold">{children}</p>
 );
 
-export const SelectedParametersList: FC<{ keyName?: string }> = ({ children, keyName }) => (
-    <AnimateSlideDiv className="flex! flex-wrap items-center gap-x-2.5 gap-y-2" direction="right" keyName={keyName}>
-        {children}
-    </AnimateSlideDiv>
+// selected filters only fade in and out: nothing slides, so a removed group or value never moves over its neighbours
+const SELECTED_PARAMETERS_FADE_PROPS = {
+    animate: 'visible',
+    exit: 'hidden',
+    initial: 'hidden',
+    transition: { duration: 0.15 },
+    variants: fadeAnimation,
+} as const;
+
+// the name stays outside AnimatePresence, which animates only the keyed values
+export const SelectedParametersList: FC<{ keyName?: string; name: string }> = ({ children, keyName, name }) => (
+    <m.div key={keyName} className="flex flex-wrap items-center gap-x-2.5 gap-y-2" {...SELECTED_PARAMETERS_FADE_PROPS}>
+        <SelectedParametersName>{name}</SelectedParametersName>
+        <AnimatePresence initial={false}>{children}</AnimatePresence>
+    </m.div>
 );
 
 export const SelectedParametersListItem: FC<{ onClick: () => void; ariaLabel: string }> = ({
@@ -101,11 +112,13 @@ export const SelectedParametersListItem: FC<{ onClick: () => void; ariaLabel: st
     onClick,
     ariaLabel,
 }) => (
-    <Tag
-        ariaLabel={ariaLabel}
-        className="group bg-background-accent-less text-text-default last-of-type:mr-6"
-        onClick={onClick}
-    >
-        {children}
-    </Tag>
+    <m.span className="flex last-of-type:mr-6" {...SELECTED_PARAMETERS_FADE_PROPS}>
+        <Tag
+            ariaLabel={ariaLabel}
+            className="group rounded-tag border-tag-border-default bg-tag-bg-default text-tag-text-default hover:bg-tag-bg-hovered hover:text-tag-text-hovered border py-1.25"
+            onClick={onClick}
+        >
+            {children}
+        </Tag>
+    </m.span>
 );

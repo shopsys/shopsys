@@ -35,7 +35,7 @@ export const NavigationItemColumn: FC<NavigationItemColumnProps> = ({
                     return (
                         <li
                             key={columnCategory.uuid}
-                            className="group/main-category hover:bg-background-more min-w-0 rounded-lg p-2 transition-colors"
+                            className="group/main-category rounded-control hover:bg-background-more min-w-0 p-2 transition-colors"
                             style={{
                                 gridColumn: columnCategories.columnNumber,
                                 gridRow: columnCategoryIndex + 1,
@@ -55,7 +55,7 @@ export const NavigationItemColumn: FC<NavigationItemColumnProps> = ({
                                     <div className="flex size-12 w-auto items-center justify-center" aria-hidden="true">
                                         <Image
                                             alt=""
-                                            className="h-auto max-h-full w-auto max-w-full rounded-md object-contain mix-blend-multiply"
+                                            className="rounded-detail h-auto max-h-full w-auto max-w-full object-contain mix-blend-multiply"
                                             height={40}
                                             width={40}
                                             src={mainImageUrl}
