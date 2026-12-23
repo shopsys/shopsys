@@ -10,11 +10,12 @@ import { BillingAddressIcon } from 'components/Basic/Icon/BillingAddressIcon';
 import { CartIcon } from 'components/Basic/Icon/CartIcon';
 import { ChatIcon } from 'components/Basic/Icon/ChatIcon';
 import { CheckmarkBadgeIcon } from 'components/Basic/Icon/CheckmarkBadgeIcon';
-import { CheckmarkDoneIcon } from 'components/Basic/Icon/CheckmarkDoneIcon';
 import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
+import { CheckmarkRoundIcon } from 'components/Basic/Icon/CheckmarkRoundIcon';
 import { ChevronEmptyDotIcon } from 'components/Basic/Icon/ChevronEmptyDotIcon';
 import { ClockIcon } from 'components/Basic/Icon/ClockIcon';
 import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
+import { CloseRoundIcon } from 'components/Basic/Icon/CloseRoundIcon';
 import { CompareFilledIcon } from 'components/Basic/Icon/CompareFilledIcon';
 import { CompareIcon } from 'components/Basic/Icon/CompareIcon';
 import { ContactInformationsIcon } from 'components/Basic/Icon/ContactInformationsIcon';
@@ -55,9 +56,10 @@ import { PencilIcon } from 'components/Basic/Icon/PencilIcon';
 import { PhoneIcon } from 'components/Basic/Icon/PhoneIcon';
 import { PlayIcon } from 'components/Basic/Icon/PlayIcon';
 import { PlusIcon } from 'components/Basic/Icon/PlusIcon';
-import { RejectedIcon } from 'components/Basic/Icon/RejectedIcon';
+import { ReceiptIcon } from 'components/Basic/Icon/ReceiptIcon';
 import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { SeznamIcon } from 'components/Basic/Icon/SeznamIcon';
+import { SignpostIcon } from 'components/Basic/Icon/SignpostIcon';
 import { SortIcon } from 'components/Basic/Icon/SortIcon';
 import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { StarIcon } from 'components/Basic/Icon/StarIcon';
@@ -114,12 +116,12 @@ export const StyleguideIcons = () => (
             <code className="text-center text-xs break-all">CheckmarkBadgeIcon</code>
         </div>
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
-            <CheckmarkDoneIcon className="size-8" />
-            <code className="text-center text-xs break-all">CheckmarkDoneIcon</code>
-        </div>
-        <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <CheckmarkIcon className="size-8" />
             <code className="text-center text-xs break-all">CheckmarkIcon</code>
+        </div>
+        <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
+            <CheckmarkRoundIcon className="size-8" />
+            <code className="text-center text-xs break-all">CheckmarkRoundIcon</code>
         </div>
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <ChevronEmptyDotIcon className="size-8" />
@@ -132,6 +134,10 @@ export const StyleguideIcons = () => (
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <CloseIcon className="size-8" />
             <code className="text-center text-xs break-all">CloseIcon</code>
+        </div>
+        <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
+            <CloseRoundIcon className="size-8" />
+            <code className="text-center text-xs break-all">CloseRoundIcon</code>
         </div>
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <CompareFilledIcon className="size-8" />
@@ -294,8 +300,8 @@ export const StyleguideIcons = () => (
             <code className="text-center text-xs break-all">PlusIcon</code>
         </div>
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
-            <RejectedIcon className="size-8" />
-            <code className="text-center text-xs break-all">RejectedIcon</code>
+            <ReceiptIcon className="size-8" />
+            <code className="text-center text-xs break-all">ReceiptIcon</code>
         </div>
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <SearchIcon className="size-8" />
@@ -304,6 +310,10 @@ export const StyleguideIcons = () => (
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <SeznamIcon className="size-8" />
             <code className="text-center text-xs break-all">SeznamIcon</code>
+        </div>
+        <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
+            <SignpostIcon className="size-8" />
+            <code className="text-center text-xs break-all">SignpostIcon</code>
         </div>
         <div className="flex flex-col items-center gap-3 rounded-lg border border-border-less p-4">
             <SortIcon className="size-8" />

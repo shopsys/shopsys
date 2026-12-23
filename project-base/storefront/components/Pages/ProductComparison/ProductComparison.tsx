@@ -1,9 +1,10 @@
 import { Alert } from 'components/Basic/Alert/Alert';
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
 import { CompareIcon } from 'components/Basic/Icon/CompareIcon';
 import { TrashCanIcon } from 'components/Basic/Icon/TrashCanIcon';
 import { SkeletonModuleComparison } from 'components/Blocks/Skeleton/SkeletonModuleComparison';
 import { Button } from 'components/Forms/Button/Button';
-import { PageHero } from 'components/Layout/PageHero/PageHero';
+import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { Webline } from 'components/Layout/Webline/Webline';
 import { TIDs } from 'cypress/tids';
@@ -97,17 +98,19 @@ export const ProductComparison: FC = () => {
                     </div>
                 ) : hasProductListError ? null : (
                     <div data-tid={TIDs.comparison_empty_state} ref={emptyStateRef} tabIndex={-1}>
-                        <PageHero
-                            actionHref="/"
-                            actionSkeletonType="homepage"
-                            actionTitle={t('Discover our products')}
-                            icon={CompareIcon}
-                            title={t('Comparison')}
-                            titleTid={TIDs.page_title}
+                        <EmptyState
                             description={t(
-                                'Add products to compare their prices, availability and parameters side by side.',
+                                'Add products with the compare button to see their prices and parameters side by side.',
                             )}
-                        />
+                            icon={CompareIcon}
+                            size="page"
+                            tid={TIDs.page_title}
+                            title={t('Nothing to compare')}
+                        >
+                            <LinkButton href="/" skeletonType="homepage">
+                                {t('Discover products')}
+                            </LinkButton>
+                        </EmptyState>
                     </div>
                 )}
 

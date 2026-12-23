@@ -1,7 +1,7 @@
 import { Adverts } from 'components/Blocks/Adverts/Adverts';
+import { FilteredProductsEmptyState } from 'components/Blocks/Product/FilteredProductsEmptyState/FilteredProductsEmptyState';
 import { SkeletonCrossfade } from 'components/Blocks/Skeleton/SkeletonCrossfade';
 import { SkeletonModuleProductListItem } from 'components/Blocks/Skeleton/SkeletonModuleProductListItem';
-import { CategoryDetailContentMessage } from 'components/Pages/CategoryDetail/CategoryDetailContentMessage';
 import { usePaginatedListRef } from 'components/providers/PaginationProvider';
 import { DEFAULT_PAGE_SIZE } from 'config/constants';
 import { TypeCategoryDetailFragment } from 'graphql/requests/categories/fragments/CategoryDetailFragment.generated';
@@ -65,7 +65,7 @@ export const ProductsList: FC<ProductsListProps> = ({
             : getRemainingProductsCount(totalCount, currentPage, currentLoadMore, products?.length ?? 0);
 
     if (!products?.length && !areProductsFetching) {
-        return <CategoryDetailContentMessage />;
+        return <FilteredProductsEmptyState />;
     }
 
     const isListSkeletonVisible = !products?.length || !!areProductsFetching;

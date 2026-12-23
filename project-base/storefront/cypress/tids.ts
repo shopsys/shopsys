@@ -54,6 +54,8 @@ export enum TIDs {
     layout_header_search_autocomplete_popup_products = 'layout_header_search_autocomplete_popup_products',
     layout_header_search_autocomplete_popup_favorites = 'layout_header_search_autocomplete_popup_favorites',
     search_results_heading = 'search_results_heading',
+    search_no_results = 'search_no_results',
+    search_no_products = 'search_no_products',
 
     // Login & Registration
     layout_header_menuiconic_login_link_popup = 'layout_header_menuiconic_login_link_popup',
@@ -148,6 +150,8 @@ export enum TIDs {
     blocks_promocode_giftvoucherinfo_code = 'blocks_promocode_giftvoucherinfo_code',
     blocks_promocode_giftvoucher_remove_button = 'blocks_promocode_giftvoucher_remove_button',
     cart_preview_remaining_amount_to_pay = 'cart_preview_remaining_amount_to_pay',
+    cart_modifications_box = 'cart_modifications_box',
+    cart_modifications_box_close_button = 'cart_modifications_box_close_button',
 
     // Order Process
     blocks_orderaction_next = 'blocks_orderaction_next',
@@ -161,6 +165,7 @@ export enum TIDs {
     pages_order_no_available_payment_info = 'pages_order_no_available_payment_info',
     pages_order_paid_by_gift_voucher_info = 'pages_order_paid_by_gift_voucher_info',
     pages_order_gift_vouchers_exceed_payable_amount_warning = 'pages_order_gift_vouchers_exceed_payable_amount_warning',
+    pages_order_not_submitted_alert = 'pages_order_not_submitted_alert',
     transport_group_button = 'transport_group_button',
     transport_group_panel = 'transport_group_panel',
     transport_unavailability_info = 'transport_unavailability_info',
@@ -260,7 +265,7 @@ export enum TIDs {
     overlay = 'overlay',
     toast_success = 'toast_success',
     toast_error = 'toast_error',
-    toast_info = 'toast_info',
+    toast_warning = 'toast_warning',
     toast_close_button = 'toast_close_button',
 
     // Stores
@@ -286,6 +291,7 @@ export enum TIDs {
     filter_price_input_min = 'filter_price_input_min',
     filter_price_input_max = 'filter_price_input_max',
     clear_all_filters_button = 'clear_all_filters_button',
+    filtered_products_clear_filters_button = 'filtered_products_clear_filters_button',
 
     // Order Withdrawal
     order_withdrawal_confirmation_button = 'order_withdrawal_confirmation_button',

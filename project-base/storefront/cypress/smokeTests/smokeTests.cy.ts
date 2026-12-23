@@ -137,7 +137,7 @@ context('Smoke tests', () => {
         ['/product-comparison']: {
             skip: false,
             test: () => {
-                checktHeadlineText('Comparison');
+                checktHeadlineText('Nothing to compare');
             },
         },
         ['/registration']: {
@@ -176,7 +176,7 @@ context('Smoke tests', () => {
         ['/wishlist']: {
             skip: false,
             test: () => {
-                checktHeadlineText('Wishlist');
+                checktHeadlineText('Your wishlist is empty');
             },
         },
 

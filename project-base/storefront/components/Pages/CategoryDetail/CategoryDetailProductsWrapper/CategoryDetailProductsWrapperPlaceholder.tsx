@@ -1,10 +1,10 @@
 import { Adverts } from 'components/Blocks/Adverts/Adverts';
+import { FilteredProductsEmptyState } from 'components/Blocks/Product/FilteredProductsEmptyState/FilteredProductsEmptyState';
 import { ProductListItemPlaceholder } from 'components/Blocks/Product/ProductsList/ProductListItemPlaceholder';
 import {
     productListTwClass,
     productListViewModeListTwClass,
 } from 'components/Blocks/Product/ProductsList/productsListConstants';
-import { CategoryDetailContentMessage } from 'components/Pages/CategoryDetail/CategoryDetailContentMessage';
 import { useCookiesStore } from 'store/useCookiesStore';
 import { CategoryDetailProductsWrapperProps } from './CategoryDetailProductsWrapper';
 
@@ -19,7 +19,7 @@ export const CategoryDetailProductsWrapperPlaceholder: FC<CategoryDetailProducts
         productListViewMode === 'grid' ? productListTwClass : productListViewModeListTwClass;
 
     if (!products?.length) {
-        return <CategoryDetailContentMessage />;
+        return <FilteredProductsEmptyState />;
     }
 
     return (
