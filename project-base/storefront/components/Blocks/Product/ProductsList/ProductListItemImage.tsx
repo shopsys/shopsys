@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { forwardRef } from 'react';
 import { generateProductImageAlt } from 'utils/productAltText';
 
+import type { ProductImageLoadingProps } from './getProductImageLoadingProps';
 import { ProductItemProps } from './ProductListItem';
 import { ProductListItemGallery, ProductListItemGalleryHandle } from './ProductListItemGallery';
 
@@ -14,6 +15,7 @@ const ProductFlags = dynamic(() =>
 
 type ProductListItemImageProps = {
     imageCount?: number;
+    imageLoadingProps?: ProductImageLoadingProps;
     isWithImageGallery?: boolean;
     size: ProductItemProps['size'];
     product: TypeCompactProductFragment;
@@ -48,6 +50,7 @@ export const ProductListItemImage = forwardRef<ProductListItemImageHandle, Produ
             visibleItemsConfig,
             size,
             imageCount = 0,
+            imageLoadingProps,
             isWithImageGallery = false,
             tid,
             isProductFlagsVisible = true,
@@ -69,6 +72,7 @@ export const ProductListItemImage = forwardRef<ProductListItemImageHandle, Produ
                     <ProductListItemGallery
                         imageAlt={generateProductImageAlt(product.fullName, product.mainCategory?.name)}
                         imageCount={imageCount}
+                        imageLoadingProps={imageLoadingProps}
                         imageSize={imageSize}
                         product={product}
                         ref={ref}
@@ -87,6 +91,7 @@ export const ProductListItemImage = forwardRef<ProductListItemImageHandle, Produ
                                 draggable={false}
                                 sizes={`${imageSize}px`}
                                 src={product.mainImage?.url}
+                                {...imageLoadingProps}
                             />
                         </div>
 

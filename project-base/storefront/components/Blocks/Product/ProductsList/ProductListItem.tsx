@@ -10,6 +10,7 @@ import type { CurrentCartType } from 'types/cart';
 import type { FunctionComponentProps } from 'types/globals';
 import type { ProductListViewModeType } from 'types/product';
 import { isProductSellable } from 'utils/product/isProductSellable';
+import type { ProductImageLoadingProps } from './getProductImageLoadingProps';
 import { ProductListItemAddToCart, ProductListItemButtons } from './ProductListItemActions';
 import { ProductListItemGridView } from './ProductListItemGridView';
 import { ProductListItemListView } from './ProductListItemListView';
@@ -50,6 +51,7 @@ export type ProductItemProps = {
     productListViewMode?: ProductListViewModeType;
     imageCount?: number;
     isWithImageGallery?: boolean;
+    imageLoadingProps?: ProductImageLoadingProps;
 } & FunctionComponentProps;
 
 export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
@@ -77,6 +79,7 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
             productListViewMode = 'grid',
             imageCount,
             isWithImageGallery = false,
+            imageLoadingProps,
         },
         ref,
     ) => {
@@ -102,6 +105,7 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
                     gtmMessageOrigin={gtmMessageOrigin}
                     gtmProductListName={gtmProductListName}
                     highlightBadgeText={highlightBadgeText}
+                    imageLoadingProps={imageLoadingProps}
                     isComparisonVariantSelection={isComparisonVariantSelection}
                     isProductInComparison={isProductInComparison}
                     isProductInWishlist={isProductInWishlist}
@@ -124,6 +128,7 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
                 forwardedRef={ref}
                 highlightBadgeText={highlightBadgeText}
                 imageCount={imageCount}
+                imageLoadingProps={imageLoadingProps}
                 isWithImageGallery={isWithImageGallery}
                 product={product}
                 size={size}

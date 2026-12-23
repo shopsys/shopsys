@@ -10,3 +10,7 @@ export const productListTwClass = twJoin(
 );
 
 export const productListViewModeListTwClass = 'relative grid grid-cols-1 gap-2';
+
+// The server does not know the width of the screen, so one count covers the products visible right after opening
+// a list on a phone, a tablet and a laptop. A phone shows only two of them, so just the first one has a high priority
+export const EAGER_PRODUCT_IMAGES_COUNT = 4;
