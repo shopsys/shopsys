@@ -9,9 +9,9 @@ import { twJoin } from 'tailwind-merge';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getImageAlt } from 'utils/imageAltText';
-import { isPriceVisible } from 'utils/mappers/price';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { TransportListItem } from './TransportSelectListItem';
+import { getTransportGroupPrice, isTransportSelectableInCart } from './transportGroupUtils';
 
 type ChangeTransport = (
     updatedTransportUuid: string | null,
@@ -26,31 +26,6 @@ type TransportGroupListItemProps = {
     pickupPlace: StoreOrPacketeryPoint | null;
     changeTransport: ChangeTransport;
     toggleSelectedTransportGroup: (transportGroupUuid: string) => void;
-};
-
-type TransportGroupPrice = {
-    price: number;
-    shouldDisplayFromPrefix: boolean;
-};
-
-const getTransportGroupPrice = (
-    transports: TypeTransportWithAvailablePaymentsFragment[],
-): TransportGroupPrice | null => {
-    const visiblePrices = transports
-        .filter((transport) => isPriceVisible(transport.price.priceWithVat))
-        .map((transport) => Number.parseFloat(transport.price.priceWithVat));
-
-    if (visiblePrices.length === 0) {
-        return null;
-    }
-
-    const minPrice = Math.min(...visiblePrices);
-    const hasDifferentPrices = new Set(visiblePrices).size > 1;
-
-    return {
-        price: minPrice,
-        shouldDisplayFromPrefix: hasDifferentPrices,
-    };
 };
 
 type TransportGroupIconProps = {
@@ -93,6 +68,7 @@ export const TransportGroupListItem: FC<TransportGroupListItemProps> = ({
     const { t } = useTranslation();
     const formatPrice = useFormatPrice();
     const groupPrice = getTransportGroupPrice(transports);
+    const isGroupUnavailable = !transports.some(isTransportSelectableInCart);
     const transportGroupButtonId = `transport-group-${group.uuid}`;
     const transportGroupPanelId = `transport-group-panel-${group.uuid}`;
 
@@ -121,6 +97,12 @@ export const TransportGroupListItem: FC<TransportGroupListItemProps> = ({
 
                     <span className="flex min-w-0 flex-col text-left">
                         <span className="font-secondary text-text-default text-base font-semibold">{group.name}</span>
+
+                        {isGroupUnavailable && (
+                            <span className="text-sm text-text-less">
+                                {t('Not available for the products in your cart')}
+                            </span>
+                        )}
 
                         {groupPrice !== null && (
                             <span className="font-secondary text-text-less text-sm font-semibold">
@@ -158,8 +140,7 @@ export const TransportGroupListItem: FC<TransportGroupListItemProps> = ({
                                     key={transportItem.uuid}
                                     changeTransport={changeTransport}
                                     disabled={
-                                        isTransportSelectionLoading ||
-                                        transportItem.productsBlockingSelectionInCart.length > 0
+                                        isTransportSelectionLoading || !isTransportSelectableInCart(transportItem)
                                     }
                                     pickupPlace={pickupPlace}
                                     transport={transportItem}
