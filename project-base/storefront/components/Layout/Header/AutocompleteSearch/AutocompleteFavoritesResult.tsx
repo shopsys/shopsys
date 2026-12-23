@@ -45,9 +45,7 @@ export const AutocompleteFavoritesResult: FC<AutocompleteFavoritesResultProps> =
                             textSize: 'xs',
                             textSizePrice: 'base',
                             visibleItemsConfig: { price: true, priceFromWord: true },
-                            onClick: () => {
-                                onClosePopupCallback();
-                            },
+                            onNavigate: onClosePopupCallback,
                         }}
                     />
                 </div>
@@ -63,9 +61,7 @@ export const AutocompleteFavoritesResult: FC<AutocompleteFavoritesResultProps> =
                                 <SearchResultLink
                                     href={category.slug}
                                     type="category"
-                                    onClick={() => {
-                                        onClosePopupCallback();
-                                    }}
+                                    onNavigate={onClosePopupCallback}
                                 >
                                     {category.name}
                                 </SearchResultLink>
@@ -82,13 +78,7 @@ export const AutocompleteFavoritesResult: FC<AutocompleteFavoritesResultProps> =
                     <SearchResultSectionGroup>
                         {brands.map((brand) => (
                             <li key={brand.slug}>
-                                <SearchResultLink
-                                    href={brand.slug}
-                                    type="brand"
-                                    onClick={() => {
-                                        onClosePopupCallback();
-                                    }}
-                                >
+                                <SearchResultLink href={brand.slug} type="brand" onNavigate={onClosePopupCallback}>
                                     {brand.name}
                                 </SearchResultLink>
                             </li>

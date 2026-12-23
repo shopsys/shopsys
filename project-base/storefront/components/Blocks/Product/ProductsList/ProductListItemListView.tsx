@@ -107,7 +107,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                         />
                     </div>
 
-                    <h3 className="font-secondary group-hover:text-text-default col-start-2 row-start-2 mt-1.5 overflow-hidden text-sm font-semibold wrap-break-word group-hover:underline xl:max-w-70">
+                    <h3 className="font-secondary group-hover/product-link:text-text-default col-start-2 row-start-2 mt-1.5 overflow-hidden text-sm font-semibold wrap-break-word xl:max-w-70">
                         <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                             {product.fullName}
                         </span>
@@ -189,7 +189,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                             product={product}
                             productActionClassName="w-40 shrink-0 sm:w-44"
                             shouldShowProductActionSkeleton={shouldShowProductActionSkeleton}
-                            skeletonClassName="h-9 w-40 shrink-0 sm:w-44"
+                            skeletonClassName="w-40 shrink-0 sm:w-44"
                         />
                     )}
                 </div>

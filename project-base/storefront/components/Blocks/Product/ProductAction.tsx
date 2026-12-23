@@ -74,14 +74,14 @@ export const ProductAction: FC<ProductActionProps> = ({
     const isWatchdogButtonVisible =
         showWatchdogButton(product) && (isWatchdogButtonShownWithPurchaseAction || purchaseAction === 'outOfStock');
 
-    const addToCartVariant: 'primary' | 'secondary' = isWatchdogButtonVisible ? 'secondary' : 'primary';
+    // next to add to cart the watchdog is the secondary action, so a product that can be ordered leads with the purchase
+    const watchdogButtonVariant = purchaseAction === 'addToCart' ? 'secondary' : 'primary';
 
     const addToCartProps = {
         ariaPrice: product.price.priceWithVat,
         ariaProductName: product.fullName,
         ariaUnit: product.unit.name,
         buttonSize,
-        buttonVariant: addToCartVariant,
         gtmMessageOrigin,
         gtmProductListName,
         listIndex,
@@ -96,16 +96,6 @@ export const ProductAction: FC<ProductActionProps> = ({
 
     return (
         <>
-            {isWatchdogButtonVisible && (
-                <WatchDogButton
-                    className="w-full"
-                    label={t('Notify me')}
-                    listIndex={listIndex}
-                    product={product}
-                    size={buttonSize}
-                />
-            )}
-
             {purchaseAction === 'sellingDenied' && (
                 <div className="max-w-53 text-center">{t('This item can no longer be purchased')}</div>
             )}
@@ -138,6 +128,17 @@ export const ProductAction: FC<ProductActionProps> = ({
                 ) : (
                     <AddToCart {...addToCartProps} />
                 ))}
+
+            {isWatchdogButtonVisible && (
+                <WatchDogButton
+                    className="w-full"
+                    label={t('Notify me')}
+                    listIndex={listIndex}
+                    product={product}
+                    size={buttonSize}
+                    variant={watchdogButtonVariant}
+                />
+            )}
         </>
     );
 };

@@ -2,6 +2,7 @@ import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNext
 import { ContactInformationsIcon } from 'components/Basic/Icon/ContactInformationsIcon';
 import { DeliveryAddressIcon } from 'components/Basic/Icon/DeliveryAddressIcon';
 import { InformationCard } from 'components/Basic/InformationCard/InformationCard';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { TypeComplaintDetailFragment } from 'graphql/requests/complaints/fragments/ComplaintDetailFragment.generated';
 import { twJoin } from 'tailwind-merge';
 import { normalizeTelephone } from 'utils/formaters/normalizeTelephone';
@@ -24,7 +25,8 @@ export const ComplaintDetailCustomerInfo: FC<ComplaintDetailCustomerInfoProps> =
                 <ExtendedNextLink
                     href={`mailto:${complaint.email}`}
                     className={twJoin(
-                        'text-text-default overflow-x-auto text-sm whitespace-nowrap underline hover:no-underline',
+                        getLinkClassName(),
+                        'overflow-x-auto whitespace-nowrap',
                         '[&::-webkit-scrollbar-thumb]:bg-background-most [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent',
                     )}
                 >
