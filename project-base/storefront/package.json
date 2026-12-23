@@ -38,7 +38,7 @@
         "@urql/exchange-graphcache": "~9.0.3",
         "cookie": "~2.0.2",
         "cookies-next": "~6.2.0",
-        "framer-motion": "^13.5.1",
+        "framer-motion": "^15.0.3",
         "google-map-react": "^2.2.5",
         "graphql": "~17.1.0",
         "graphql-tag": "~2.13.0",

@@ -159,4 +159,20 @@ describe('ProductComparisonHeadItem', () => {
         fireEvent.keyDown(handle, { key: 'ArrowLeft' });
         expect(onMove.mock.calls).toEqual([[1], [-1]]);
     });
+
+    test('keeps the product column unfocusable so only the handle reorders it', () => {
+        const { container } = render(
+            <Reorder.Group values={[product.uuid]} onReorder={vi.fn()}>
+                <ProductComparisonHeadItem
+                    canReorder
+                    columnIndex={0}
+                    listIndex={0}
+                    product={product}
+                    toggleProductInComparison={vi.fn()}
+                />
+            </Reorder.Group>,
+        );
+
+        expect(container.querySelector('[data-comparison-product]')).not.toHaveAttribute('tabindex');
+    });
 });
