@@ -227,6 +227,7 @@ export type GtmProductListViewEventType = GtmEventInterface<
     ecommerce: {
       listName: GtmProductListNameType; // the name of the product list
       products: GtmListedProductType[] | undefined; // an array of product information objects for the listed products, if available
+      LuigiListName: string | undefined; // 'user_click_based' for Luigi's Box recommendation sliders, undefined otherwise
     };
   }
 >;
@@ -335,7 +336,7 @@ export type GtmTransportChangeEventType = GtmEventInterface<
       transportPriceWithoutVat: number; // the price of the transport without VAT
       transportPriceWithVat: number; // the price of the transport with VAT
       transportType: string; // the type of transport selected by the user
-      transportDetail: string; // any additional details about the transport selected by the user
+      transportDetail: string | undefined; // the name and address of the selected pickup place, undefined for a transport without a pickup place
       transportExtra: string[]; // an array of any extra transport-related information provided by the user
       products: GtmCartItemType[]; // information about the products in the cart
     };
@@ -401,7 +402,7 @@ export type GtmPaymentFailEventType = GtmEventInterface<
 
 ## GtmWithdrawalEventType
 
-This type is used for tracking when a user submits an order withdrawal request.
+This type is used for tracking order withdrawal requests.
 
 ```ts
 export type GtmWithdrawalEventType = GtmEventInterface<
@@ -409,10 +410,17 @@ export type GtmWithdrawalEventType = GtmEventInterface<
   {
     ecommerce: {
       id: string; // the number of the order for which the withdrawal was requested
+      type: GtmWithdrawalType; // 'withLogin', 'withoutLogin' or 'confirm', see below
     };
   }
 >;
 ```
+
+- `withLogin` is sent when a signed-in customer submits the withdrawal form of their order.
+- `withoutLogin` is sent when the withdrawal form of an order created without registration is submitted. The withdrawal request still waits for the confirmation link sent by email.
+- `confirm` is sent when the customer opens the confirmation link from the email and the withdrawal request is confirmed.
+
+An order created without registration therefore sends two events with the same `id`, first with the `withoutLogin` type and then with the `confirm` type. Count completed withdrawals by the `withLogin` and `confirm` types to avoid counting one withdrawal twice. The confirmation link contains the `utm_nooverride=true` parameter, so the return from the email does not replace the original traffic source of the visit.
 
 ## GtmCreateOrderEventOrderPartType
 
@@ -420,23 +428,25 @@ This type represents the order part of the GtmCreateOrderEventType. It is stored
 
 ```ts
 export type GtmCreateOrderEventOrderPartType = {
-  currency: string; // the code of the currency used on the domain
+  currencyCode: string; // the code of the currency used on the domain
   id: string; // the ID of the order
-  value: number | null; // the value of the order without VAT, null when prices are hidden for the user
-  valueWithTax: number | null; // the value of the order with VAT, null when prices are hidden for the user
-  valueTax: number; // the total amount of VAT paid for the order
+  valueWithoutVat: number | null; // the value of the order without VAT, null when prices are hidden for the user
+  valueWithVat: number | null; // the value of the order with VAT, null when prices are hidden for the user
+  vatAmount: number; // the total amount of VAT paid for the order
   paymentPriceWithoutVat: number | null; // the price of the payment without VAT, null when prices are hidden for the user
   paymentPriceWithVat: number | null; // the price of the payment with VAT, null when prices are hidden for the user
   transportPriceWithoutVat: number | null; // the price of the transport without VAT, null when no transport is selected or prices are hidden for the user
   transportPriceWithVat: number | null; // the price of the transport with VAT, null when no transport is selected or prices are hidden for the user
-  transportType: string; // the name of the transport used for the order
+  transportType: string | undefined; // the name of the transport used for the order, undefined for an order without transport
+  transportDetail: string | undefined; // the name and address of the selected pickup place, undefined for a transport without a pickup place
+  transportExtra: string[]; // an array of extra transport details
   promoCodes?: string[]; // any promo codes used for the order, if available
   coupons?: string[]; // the same promo codes as in `promoCodes`, provided under the name expected by GA4
-  voucherAmount: number; // the total value of the gift vouchers applied to the order without VAT
-  voucherAmountWithTax: number; // the total value of the gift vouchers applied to the order with VAT
+  voucherAmount: number | null; // the total value of the gift vouchers applied to the order without VAT, null when prices are hidden for the user
+  voucherAmountWithVat: number | null; // the total value of the gift vouchers applied to the order with VAT, null when prices are hidden for the user
   voucherName: string[]; // names of the purchased gift voucher products the applied vouchers were generated from, the voucher code is used as a fallback
-  discountAmount: number | null; // the total amount of discounts applied to the order without VAT, null when prices are hidden for the user
-  discountAmountWithTax: number | null; // the total amount of discounts applied to the order with VAT, null when prices are hidden for the user
+  discountAmountWithoutVat: number | null; // the total amount of discounts applied to the order without VAT, null when prices are hidden for the user
+  discountAmountWithVat: number | null; // the total amount of discounts applied to the order with VAT, null when prices are hidden for the user
   paymentType: string; // the type of payment used for the order
   reviewConsents?: GtmReviewConsentsType; // user's review consents, if available
   products: GtmCartItemType[] | undefined; // information about the products in the order, if available
@@ -496,6 +506,19 @@ export type GtmSendFormEventType = GtmEventInterface<
     eventParameters: {
       form: GtmFormType; // information about the form submitted by the user
     };
+  }
+>;
+```
+
+## GtmUserEntryEventType
+
+This type is used for tracking when the user registers (`ec.registration`) or logs in (`ec.login`).
+
+```ts
+export type GtmUserEntryEventType = GtmEventInterface<
+  GtmEventType.login | GtmEventType.registration, // the type of the event
+  {
+    user: GtmUserEntryInfoType | null | undefined; // information about the registered or logged-in user
   }
 >;
 ```

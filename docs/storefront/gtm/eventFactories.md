@@ -67,7 +67,8 @@ export const getGtmCreateOrderEventOrderPart = (
   promoCode: string | null, // promo code used for the order, if applicable
   orderNumber: string, // identifying number of the order
   reviewConsents: GtmReviewConsentsType, // information about consents previously given by the user
-  domainConfig: DomainConfigType // configuration for the current domain
+  domainConfig: DomainConfigType, // configuration for the current domain
+  pickupPlace: StoreOrPacketeryPoint | null // pickup place selected for the order, if any
 ): GtmCreateOrderEventOrderPartType => {
   // function body not included in this code block
 };
