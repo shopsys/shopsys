@@ -107,7 +107,7 @@ services:
 
     Shopsys\FrontendApiBundle\Model\Mutation\Login\LoginMutation:
         arguments:
-            $loginRateLimiter: '@security.login_throttling.frontend_api.limiter'
+            $loginRateLimiter: '@frontend_api_login_rate_limiter'
 
     Shopsys\FrontendApiBundle\Model\Mutation\Order\OrderWithdrawalRequestMutation:
         arguments:
@@ -351,3 +351,10 @@ services:
         exclude: '../../Voter/Exception'
         resource: '../../Voter/'
         tags: [ 'security.voter' ]
+
+    frontend_api_login_rate_limiter:
+        arguments:
+            $globalFactory: '@limiter.frontend_api_login_ip'
+            $localFactory: '@limiter.frontend_api_login_username_ip'
+            $secret: '%kernel.secret%'
+        class: Symfony\Component\Security\Http\RateLimiter\DefaultLoginRateLimiter
