@@ -16,6 +16,10 @@ vi.mock('next/router', () => ({
     useRouter: () => ({ asPath: '/my-reviews', query: {}, events: { on: vi.fn(), off: vi.fn() } }),
 }));
 
+vi.mock('components/providers/DomainConfigProvider', () => ({
+    useDomainConfig: () => ({ url: 'https://example.com/', defaultLocale: 'en' }),
+}));
+
 vi.mock('components/providers/PaginationProvider', () => ({
     usePaginationContext: () => ({ paginationScrollTargetRef: null }),
 }));

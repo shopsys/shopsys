@@ -1,10 +1,14 @@
 import { Button } from 'components/Forms/Button/Button';
+import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { usePaginationContext } from 'components/providers/PaginationProvider';
 import { DEFAULT_PAGE_SIZE } from 'config/constants';
 import { useRouter } from 'next/router';
 import { Fragment, forwardRef, MouseEventHandler, useEffect, useRef } from 'react';
+import { getLocalePrefix } from 'utils/domain/domainUtils';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { getUrlQueriesWithoutDynamicPageQueries } from 'utils/parsing/getUrlQueriesWithoutDynamicPageQueries';
+import { getQueryWithoutSlugTypeParameterFromParsedUrlQuery } from 'utils/parsing/getQueryWithoutSlugTypeParameterFromParsedUrlQuery';
+import { getSearchParamsWithoutDynamicPageQueries } from 'utils/parsing/getSearchParamsWithoutDynamicPageQueries';
+import { LOAD_MORE_QUERY_PARAMETER_NAME, PAGE_QUERY_PARAMETER_NAME } from 'utils/queryParamNames';
 import { useCurrentLoadMoreQuery } from 'utils/queryParams/useCurrentLoadMoreQuery';
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { useUpdateLoadMoreQuery } from 'utils/queryParams/useUpdateLoadMoreQuery';
@@ -34,6 +38,7 @@ export const Pagination: FC<PaginationProps> = ({
     );
     const { listRef, paginationScrollTargetRef } = usePaginationContext();
     const router = useRouter();
+    const domainConfig = useDomainConfig();
     const isDesktop = useMediaMin('sm');
     const currentPage = useCurrentPageQuery();
     const currentLoadMore = useCurrentLoadMoreQuery();
@@ -78,8 +83,24 @@ export const Pagination: FC<PaginationProps> = ({
         return null;
     }
 
-    const asPathWithoutQueryParams = router.asPath.split('?')[0];
-    const queryParams = getUrlQueriesWithoutDynamicPageQueries(router.query);
+    // the links are plain anchors, so they need the locale prefix of the domain, which the router path leaves out
+    const listPath = `${getLocalePrefix(domainConfig)}${router.asPath.split('?')[0]}`;
+
+    const getPageHref = (pageNumber: number) => {
+        const searchParams = getSearchParamsWithoutDynamicPageQueries(
+            getQueryWithoutSlugTypeParameterFromParsedUrlQuery(router.query),
+        );
+        searchParams.delete(LOAD_MORE_QUERY_PARAMETER_NAME);
+        searchParams.delete(PAGE_QUERY_PARAMETER_NAME);
+
+        if (pageNumber > 1) {
+            searchParams.set(PAGE_QUERY_PARAMETER_NAME, pageNumber.toString());
+        }
+
+        const queryString = searchParams.toString();
+
+        return queryString ? `${listPath}?${queryString}` : listPath;
+    };
 
     const onChangePage = (pageNumber: number) => () => {
         updatePagination(pageNumber);
@@ -119,28 +140,20 @@ export const Pagination: FC<PaginationProps> = ({
 
             <nav aria-label={t('Pagination navigation', { ns: 'accessibility' })} className="ml-auto">
                 <div className="flex gap-1">
-                    {paginationButtons.map((pageNumber, index, array) => {
-                        const urlPageNumber = pageNumber > 1 ? pageNumber.toString() : undefined;
-                        const pageParams = urlPageNumber
-                            ? new URLSearchParams({ ...queryParams, page: urlPageNumber }).toString()
-                            : undefined;
-                        const pageHref = `${asPathWithoutQueryParams}${pageParams ? `?${pageParams}` : ''}`;
-
-                        return (
-                            <Fragment key={pageNumber}>
-                                {isDotKey(array[index - 1] ?? null, pageNumber) && (
-                                    <PaginationButton isDotButton>&#8230;</PaginationButton>
-                                )}
-                                {currentPageWithLoadMore === pageNumber ? (
-                                    <PaginationButton isActive>{pageNumber}</PaginationButton>
-                                ) : (
-                                    <PaginationButton href={pageHref} onClick={onChangePage(pageNumber)}>
-                                        {pageNumber}
-                                    </PaginationButton>
-                                )}
-                            </Fragment>
-                        );
-                    })}
+                    {paginationButtons.map((pageNumber, index, array) => (
+                        <Fragment key={pageNumber}>
+                            {isDotKey(array[index - 1] ?? null, pageNumber) && (
+                                <PaginationButton isDotButton>&#8230;</PaginationButton>
+                            )}
+                            {currentPageWithLoadMore === pageNumber ? (
+                                <PaginationButton isActive>{pageNumber}</PaginationButton>
+                            ) : (
+                                <PaginationButton href={getPageHref(pageNumber)} onClick={onChangePage(pageNumber)}>
+                                    {pageNumber}
+                                </PaginationButton>
+                            )}
+                        </Fragment>
+                    ))}
                 </div>
             </nav>
         </div>
