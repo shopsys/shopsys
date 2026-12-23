@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\Product\TopProduct;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Shopsys\FrameworkBundle\Component\Redis\CleanStorefrontCacheFacade;
 use Shopsys\FrameworkBundle\Model\Product\Elasticsearch\Scope\ProductExportScopeConfig;
 use Shopsys\FrameworkBundle\Model\Product\Recalculation\ProductRecalculationDispatcher;
+use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\Messenger\Stamp\TransportNamesStamp;
 
 class TopProductFacade
 {
@@ -16,7 +17,7 @@ class TopProductFacade
         protected readonly TopProductRepository $topProductRepository,
         protected readonly TopProductFactory $topProductFactory,
         protected readonly ProductRecalculationDispatcher $productRecalculationDispatcher,
-        protected readonly CleanStorefrontCacheFacade $cleanStorefrontCacheFacade,
+        protected readonly MessageBusInterface $messageBus,
     ) {
     }
 
@@ -57,6 +58,6 @@ class TopProductFacade
             exportScopes: [ProductExportScopeConfig::SCOPE_TOP_PRODUCT],
         );
 
-        $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::PROMOTED_PRODUCTS_QUERY_KEY_PART);
+        $this->messageBus->dispatch(new PromotedProductsChangedMessage($domainId), [new TransportNamesStamp([])]);
     }
 }

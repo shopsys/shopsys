@@ -211,7 +211,13 @@ export const fetcher =
                 });
             }
 
-            const key = `${getRedisPrefixPattern()}${queryName}:${host}:${domainId ? `${domainId}:` : ''}${authBucket}`;
+            let key = `${getRedisPrefixPattern()}${queryName}:${host}:${domainId ? `${domainId}:` : ''}${authBucket}`;
+            if (queryName === 'PromotedProductsQuery') {
+                const version = await redisClient.get(
+                    `${process.env.REDIS_PREFIX}:fe:promotedProducts:version:${domainId}`,
+                );
+                key += `${version ?? '0'}:`;
+            }
             const hash = `${key}${await getHash(body)}`;
             const cacheStartedAt = performance.now();
             const fromCache = await redisClient.get(hash);

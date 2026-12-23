@@ -397,7 +397,11 @@ describe('fetcher test', () => {
         headers.delete('X-Auth-Token');
         headers.set('X-Domain-Id', domainId);
         const request = { ...PER_PRICING_GROUP_REQUEST_WITH_FORGED_TOKEN, headers };
-        mockRedisClientGet.mockReturnValueOnce(null).mockReturnValueOnce(JSON.stringify(TEST_RESPONSE_BODY));
+        mockRedisClientGet
+            .mockReturnValueOnce('2')
+            .mockReturnValueOnce(null)
+            .mockReturnValueOnce('2')
+            .mockReturnValueOnce(JSON.stringify(TEST_RESPONSE_BODY));
 
         const testFetcher = fetcher(mockRedisClient);
         const uncachedResponse = await testFetcher(TEST_URL, request);
@@ -406,12 +410,32 @@ describe('fetcher test', () => {
         expect(await uncachedResponse.json()).toEqual({ data: TEST_RESPONSE_BODY });
         expect(await cachedResponse.json()).toEqual({ data: TEST_RESPONSE_BODY });
         expect(mockFetch).toHaveBeenCalledTimes(1);
-        expect(mockRedisClient.get).toHaveBeenCalledTimes(2);
+        expect(mockRedisClient.get).toHaveBeenNthCalledWith(1, `TEST_PREFIX:fe:promotedProducts:version:${domainId}`);
+        expect(mockRedisClient.get).toHaveBeenCalledTimes(4);
         expect(mockRedisClient.set).toHaveBeenCalledExactlyOnceWith(
             expect.stringContaining(`TEST_PREFIX:fe:queryCache:PromotedProductsQuery:127.0.0.1:8000:${domainId}:pg0_`),
             JSON.stringify(TEST_RESPONSE_BODY),
             { EX: 3600 },
         );
+    });
+
+    test('uses a different promoted products cache entry after the admin saves a new list', async () => {
+        const headers = new Headers(PER_PRICING_GROUP_REQUEST_WITH_FORGED_TOKEN.headers);
+        headers.delete('X-Auth-Token');
+        const request = { ...PER_PRICING_GROUP_REQUEST_WITH_FORGED_TOKEN, headers };
+        mockRedisClientGet
+            .mockReturnValueOnce('1')
+            .mockReturnValueOnce(null)
+            .mockReturnValueOnce('2')
+            .mockReturnValueOnce(null);
+
+        const testFetcher = fetcher(mockRedisClient);
+        await testFetcher(TEST_URL, request);
+        await testFetcher(TEST_URL, request);
+
+        const [oldWrite, newWrite] = vi.mocked(mockRedisClient.set).mock.calls;
+        expect(oldWrite[0]).not.toBe(newWrite[0]);
+        expect(mockRedisClient.get).toHaveBeenNthCalledWith(4, newWrite[0]);
     });
 
     describe('URL directive cleaning', () => {
