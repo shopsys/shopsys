@@ -21,10 +21,11 @@ export const AccessibilityNavigation: FC<AccessibilityNavigationProps> = ({ simp
                 </li>
                 {!simpleHeader && (
                     <>
-                        <li>
+                        {/* mobile has no search or main navigation in the header to skip to */}
+                        <li className="vl:block hidden">
                             <AccessibleLink href="#search-input" title={t('Skip to search', { ns: 'accessibility' })} />
                         </li>
-                        <li>
+                        <li className="vl:block hidden">
                             <AccessibleLink
                                 href="#main-navigation"
                                 title={t('Skip to navigation', { ns: 'accessibility' })}
