@@ -9,5 +9,12 @@ describe('UserText images', () => {
         render(<UserText htmlContent={HTML_WITH_IMAGE} isGrapesJs={isGrapesJs} />);
 
         expect(screen.getByAltText('Photo')).toHaveAttribute('srcset', '/content/wysiwyg/photo.jpg?width=1440');
+        expect(screen.getByAltText('Photo')).not.toHaveAttribute('loading');
+    });
+
+    test('loads images lazily on request', () => {
+        render(<UserText areImagesLazy htmlContent={HTML_WITH_IMAGE} />);
+
+        expect(screen.getByAltText('Photo')).toHaveAttribute('loading', 'lazy');
     });
 });

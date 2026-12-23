@@ -10,6 +10,10 @@ type UseHashNavigationReturn = {
     activeSection: string | null;
 };
 
+const SCROLL_INTERRUPTING_EVENTS = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+
+const getPositionOnPage = (element: HTMLElement): number => element.getBoundingClientRect().top + window.scrollY;
+
 const focusSectionHeading = (sectionElement: HTMLElement) => {
     const headingElement = sectionElement.querySelector<HTMLElement>('h2[tabindex="-1"]');
 
@@ -19,11 +23,42 @@ const focusSectionHeading = (sectionElement: HTMLElement) => {
 export const useHashNavigation = (sections: SectionRef[]): UseHashNavigationReturn => {
     const [activeSection, setActiveSection] = useState<string | null>(null);
     const isUserScrollingRef = useRef(true);
+    const scrollControllerRef = useRef<AbortController | null>(null);
 
     const updateHash = (sectionId: string | null) => {
         const url = new URL(window.location.href);
         url.hash = sectionId ?? '';
         window.history.replaceState(null, '', url);
+    };
+
+    // images without known dimensions may load during the scroll or after it and move the section, so the scroll is
+    // repeated when the height of the page changes, until the user takes over
+    const scrollToElement = (element: HTMLElement, options: ScrollIntoViewOptions) => {
+        scrollControllerRef.current?.abort();
+
+        const scrollController = new AbortController();
+        const { signal } = scrollController;
+        scrollControllerRef.current = scrollController;
+
+        let targetPosition = getPositionOnPage(element);
+        element.scrollIntoView(options);
+
+        const followMovedElement = () => {
+            const position = getPositionOnPage(element);
+
+            if (Math.abs(position - targetPosition) >= 1) {
+                targetPosition = position;
+                element.scrollIntoView(options);
+            }
+        };
+
+        const pageHeightObserver = new ResizeObserver(followMovedElement);
+        pageHeightObserver.observe(document.body);
+        signal.addEventListener('abort', () => pageHeightObserver.disconnect());
+
+        for (const event of SCROLL_INTERRUPTING_EVENTS) {
+            window.addEventListener(event, () => scrollController.abort(), { passive: true, signal });
+        }
     };
 
     const scrollToSection = (sectionId: string) => {
@@ -35,7 +70,7 @@ export const useHashNavigation = (sections: SectionRef[]): UseHashNavigationRetu
 
             setActiveSection(sectionId);
             updateHash(sectionId);
-            section.ref.current.scrollIntoView({ behavior: 'smooth' });
+            scrollToElement(section.ref.current, { behavior: 'smooth' });
             focusSectionHeading(section.ref.current);
         }
     };
@@ -71,6 +106,8 @@ export const useHashNavigation = (sections: SectionRef[]): UseHashNavigationRetu
         return () => document.removeEventListener('click', onSectionAnchorClick);
     }, []);
 
+    useEffect(() => () => scrollControllerRef.current?.abort(), []);
+
     // Handle initial hash and same-page anchor navigation
     useEffect(() => {
         let animationFrameId: number | null = null;
@@ -96,8 +133,8 @@ export const useHashNavigation = (sections: SectionRef[]): UseHashNavigationRetu
             }
 
             animationFrameId = window.requestAnimationFrame(() => {
-                section.ref.current?.scrollIntoView({ block: 'start' });
                 if (section.ref.current) {
+                    scrollToElement(section.ref.current, { block: 'start' });
                     focusSectionHeading(section.ref.current);
                 }
                 animationFrameId = null;

@@ -8,9 +8,9 @@ vi.mock('envConfig', () => ({ getPublicConfig: mockGetPublicConfig }));
 
 const IMAGE_URL = 'https://test1.example.com/content/wysiwyg/image.png';
 
-const getImage = (html: string): HTMLImageElement => {
+const getImage = (html: string, options?: Parameters<typeof getHtmlWithResponsiveImages>[1]): HTMLImageElement => {
     const container = document.createElement('div');
-    container.innerHTML = getHtmlWithResponsiveImages(html);
+    container.innerHTML = getHtmlWithResponsiveImages(html, options);
 
     return container.querySelector('img') as HTMLImageElement;
 };
@@ -35,6 +35,7 @@ describe('getHtmlWithResponsiveImages', () => {
         expect(image.srcset.startsWith(`${IMAGE_URL}?width=`)).toBe(true);
         // the test runs with the default widths of Next.js
         expect(getCandidates(image).slice(0, 3)).toEqual(['640 640w', '750 750w', '828 828w']);
+        expect(image).not.toHaveAttribute('loading');
     });
 
     test('limits an image wider than the text to the width of the text', () => {
@@ -107,5 +108,23 @@ describe('getHtmlWithResponsiveImages', () => {
         ['text without images', '<p>Text with 1 &lt; 2</p>'],
     ])('does not change %s', (_, html) => {
         expect(getHtmlWithResponsiveImages(html)).toBe(html);
+    });
+
+    test('loads all images lazily on request and respects the value from the editor', () => {
+        const html = [
+            `<img src="${IMAGE_URL}" alt="own > other">`,
+            '<img src="https://foreign.example.org/image.png" alt="foreign">',
+            `<img src="${IMAGE_URL}" alt="eager" loading="eager">`,
+        ].join('<p>Text</p>');
+        const container = document.createElement('div');
+        container.innerHTML = getHtmlWithResponsiveImages(html, { areImagesLazy: true });
+
+        const images = [...container.querySelectorAll('img')];
+
+        expect(images.map((image) => [image.alt, image.getAttribute('loading')])).toEqual([
+            ['own > other', 'lazy'],
+            ['foreign', 'lazy'],
+            ['eager', 'eager'],
+        ]);
     });
 });
