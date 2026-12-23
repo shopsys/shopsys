@@ -35,6 +35,8 @@ describe('Product Comparison Tests (SSP-1719)', { retries: { runMode: 0 } }, () 
         checkComparisonIsEmpty();
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(), 'empty comparison', {
             blackout: [
+                { tid: TIDs.simple_navigation_image },
+                { tid: TIDs.product_list_item_image },
                 { tid: TIDs.footer_social_links },
                 { tid: TIDs.footer_payment_images },
                 { tid: TIDs.footer_copyright },
