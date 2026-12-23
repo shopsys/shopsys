@@ -1,5 +1,6 @@
 services:
     gotenberg:
+        restart: unless-stopped
         image: gotenberg/gotenberg:8
         command:
             - gotenberg
@@ -7,12 +8,16 @@ services:
             - --api-download-from-deny-private-ips
         networks:
             - default
+        labels:
+            - sablier.enable=true
+            - sablier.group=${BRANCH_NAME_ESCAPED}
 
     webserver:
-        restart: always
+        restart: unless-stopped
         image: nginx:1.31-alpine
         depends_on:
-            - php-fpm
+            php-fpm:
+                condition: service_healthy
         volumes:
             - web-volume:/var/www/html/project-base/app/web
             - ./nginx.conf:/etc/nginx/templates/default.conf.template
@@ -23,8 +28,17 @@ services:
             - traefik.http.routers.${BRANCH_NAME_ESCAPED}.entrypoints=http,https
             - traefik.http.routers.${BRANCH_NAME_ESCAPED}.tls.certresolver=letsencrypt
             - traefik.http.services.${BRANCH_NAME_ESCAPED}.loadbalancer.server.port=8080
+            - traefik.http.routers.${BRANCH_NAME_ESCAPED}.middlewares=${BRANCH_NAME_ESCAPED}-sablier
+            - traefik.http.middlewares.${BRANCH_NAME_ESCAPED}-sablier.plugin.sablier.group=${BRANCH_NAME_ESCAPED}
             - traefik.docker.network=github-runner_traefik-network
+            - traefik.docker.allownonrunning=true
             - traefik.enable=true
+            - sablier.enable=true
+            - sablier.group=${BRANCH_NAME_ESCAPED}
+        healthcheck:
+            test: ["CMD", "nc", "-z", "127.0.0.1", "8080"]
+            start_period: 60s
+            start_interval: 1s
         networks:
             - default
             - github-runner_traefik-network
@@ -34,7 +48,7 @@ services:
                     memory: 200M
 
     php-fpm:
-        restart: always
+        restart: unless-stopped
         image: php-fpm-image
         volumes:
             - web-volume:/var/www/html/project-base/app/web
@@ -79,13 +93,19 @@ services:
             - chadburn.job-exec.${BRANCH_NAME_ESCAPED}-cron.no-overlap=true
             - chadburn.job-exec.${BRANCH_NAME_ESCAPED}-cron.user=www-data
             - chadburn.job-exec.${BRANCH_NAME_ESCAPED}-cron.tty=true
+            - sablier.enable=true
+            - sablier.group=${BRANCH_NAME_ESCAPED}
+        healthcheck:
+            test: ["CMD", "nc", "-z", "127.0.0.1", "9000"]
+            start_period: 60s
+            start_interval: 1s
         deploy:
             resources:
                 limits:
                     memory: 1G
 
     php-consumer:
-        restart: always
+        restart: unless-stopped
         image: php-fpm-image
         volumes:
             - web-volume:/var/www/html/project-base/app/web
@@ -122,13 +142,15 @@ services:
             - sleep 5 && project-base/app/docker/php-fpm/consumer-entrypoint.sh 600
         labels:
             - traefik.enable=false
+            - sablier.enable=true
+            - sablier.group=${BRANCH_NAME_ESCAPED}
         deploy:
             resources:
                 limits:
                     memory: 400M
 
     storefront:
-        restart: always
+        restart: unless-stopped
         image: storefront-image
         environment:
             REDIS_PREFIX: "${BRANCH_NAME_ESCAPED}"
@@ -143,45 +165,62 @@ services:
             - services-network
         labels:
             - traefik.enable=false
+            - sablier.enable=true
+            - sablier.group=${BRANCH_NAME_ESCAPED}
+        healthcheck:
+            test: ["CMD", "nc", "-z", "127.0.0.1", "3000"]
+            start_period: 60s
+            start_interval: 1s
         deploy:
             resources:
                 limits:
                     memory: 500M
 
     img-proxy:
+        restart: unless-stopped
         image: ghcr.io/imgproxy/imgproxy:latest
         environment:
             IMGPROXY_AUTO_WEBP: true
             IMGPROXY_ENFORCE_WEBP: true
+        labels:
+            - sablier.enable=true
+            - sablier.group=${BRANCH_NAME_ESCAPED}
 
     mailpit:
-        restart: always
+        restart: unless-stopped
         image: axllent/mailpit:v1.34
         container_name: ${BRANCH_NAME_ESCAPED}-mailpit
         environment:
             MP_SMTP_RELAY_HOST: smtp-server
             MP_SMTP_RELAY_PORT: 25
             MP_SMTP_RELAY_ALL: true
+            MP_DATABASE: /mailpit.db
         labels:
             - traefik.http.routers.${BRANCH_NAME_ESCAPED}-mailpit.rule=${TRAEFIK_MAILPIT_HOSTS}
             - traefik.http.routers.${BRANCH_NAME_ESCAPED}-mailpit.entrypoints=http,https
             - traefik.http.routers.${BRANCH_NAME_ESCAPED}-mailpit.tls.certresolver=letsencrypt
             - traefik.http.services.${BRANCH_NAME_ESCAPED}-mailpit.loadbalancer.server.port=8025
+            - traefik.http.routers.${BRANCH_NAME_ESCAPED}-mailpit.middlewares=${BRANCH_NAME_ESCAPED}-sablier
             - traefik.docker.network=github-runner_traefik-network
+            - traefik.docker.allownonrunning=true
             - traefik.enable=true
+            - sablier.enable=true
+            - sablier.group=${BRANCH_NAME_ESCAPED}
         networks:
             - default
             - services-network
             - github-runner_traefik-network
 
     review-redis:
-        restart: always
+        restart: unless-stopped
         image: redis:7.4-alpine
         command: redis-server --save ""
         networks:
             - default
         labels:
             - traefik.enable=false
+            - sablier.enable=true
+            - sablier.group=${BRANCH_NAME_ESCAPED}
         deploy:
             resources:
                 limits:
