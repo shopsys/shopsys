@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\McpBundle\Controller\Admin;
 
+use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Router\Security\Attribute\CsrfProtection;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\SuperAdminOnly;
 use Shopsys\FrameworkBundle\Controller\Admin\AdminBaseController;
@@ -30,14 +31,25 @@ class McpServerController extends AdminBaseController
     }
 
     #[Route(path: '/superadmin/mcp-server/', name: McpRouteName::ADMIN_MCP_TOKEN, methods: ['GET'])]
-    public function listAction(): Response
+    public function listAction(Request $request): Response
     {
         $administrator = $this->getCurrentAdministrator();
-        $grid = $this->mcpTokenGridFactory->create($administrator);
+        $activeTokenGrid = $this->mcpTokenGridFactory->createActiveTokenGrid($administrator);
+        $inactiveTokenGrid = $this->mcpTokenGridFactory->createInactiveTokenGrid($administrator);
+        $inactiveTokenGridView = $inactiveTokenGrid->createView();
+
+        // paging and sorting reload the page, so the collapsed section with inactive tokens must stay open then
+        $isInactiveTokenGridOpen = array_key_exists(
+            $inactiveTokenGrid->getId(),
+            $request->query->all(Grid::GET_PARAMETER),
+        );
 
         return $this->render('@ShopsysMcp/content/superadmin/mcpServer.html.twig', [
+            'activeTokenGridView' => $activeTokenGrid->createView(),
             'bearerTokenEnvVarName' => self::BEARER_TOKEN_ENV_VAR,
-            'gridView' => $grid->createView(),
+            'inactiveTokenCount' => $inactiveTokenGrid->getTotalCount(),
+            'inactiveTokenGridView' => $inactiveTokenGridView,
+            'isInactiveTokenGridOpen' => $isInactiveTokenGridOpen,
             'manualTokenUrl' => $this->urlGenerator->generate(McpRouteName::ADMIN_MCP_TOKEN_MANUAL),
             'mcpServerName' => self::MCP_SERVER_NAME,
             'mcpEndpointUrl' => $this->urlGenerator->generate(McpRouteName::MCP_ENDPOINT, [], UrlGeneratorInterface::ABSOLUTE_URL),

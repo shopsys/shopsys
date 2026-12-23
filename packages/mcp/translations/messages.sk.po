@@ -19,8 +19,8 @@ msgstr "31 dní"
 msgid "7 days"
 msgstr "7 dní"
 
-msgid "Active"
-msgstr "Aktívny"
+msgid "Active MCP tokens"
+msgstr "Aktívne MCP tokeny"
 
 msgid "Add the server once, then authenticate it in Claude Code when prompted."
 msgstr "Pridajte server raz a potom ho v Claude Code po vyzvaní overte."
@@ -100,6 +100,9 @@ msgstr "Platnosť"
 msgid "Expired"
 msgstr "Vypršal"
 
+msgid "Expired and revoked tokens"
+msgstr "Vypršané a zneplatnené tokeny"
+
 msgid "Expires at"
 msgstr "Vyprší"
 
@@ -145,17 +148,14 @@ msgstr "Manuálny"
 msgid "My MCP server"
 msgstr "Môj MCP server"
 
-msgid "My MCP tokens"
-msgstr "Moje MCP tokeny"
-
 msgid "Name (%locale%)"
 msgstr "Názov (%locale%)"
 
 msgid "Never used"
 msgstr "Nikdy nepoužité"
 
-msgid "No MCP token is currently configured for your administrator account."
-msgstr "Pre váš administrátorský účet nie je momentálne nakonfigurovaný žiadny MCP token."
+msgid "No active MCP token is currently configured for your administrator account."
+msgstr "Pre váš administrátorský účet nie je momentálne nakonfigurovaný žiadny aktívny MCP token."
 
 msgid "OAuth client"
 msgstr "OAuth klient"
@@ -262,8 +262,8 @@ msgstr "Pre klientov ako Codex CLI použite manuálny token."
 msgid "View Codex CLI instructions"
 msgstr "Zobraziť pokyny pre Codex CLI"
 
-msgid "You can generate a new token manually or connect an MCP client using the instructions below."
-msgstr "Nový token môžete vygenerovať manuálne alebo pripojiť MCP klienta podľa pokynov nižšie."
+msgid "You can generate a new token manually or connect an MCP client using the instructions above."
+msgstr "Nový token môžete vygenerovať manuálne alebo pripojiť MCP klienta podľa pokynov vyššie."
 
 msgid "from"
 msgstr "z"

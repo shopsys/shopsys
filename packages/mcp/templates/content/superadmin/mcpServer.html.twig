@@ -5,15 +5,7 @@
 {% block pre_title %}{{ 'Settings'|trans }}{% endblock %}
 {% block h1 %}{{ 'My MCP server'|trans }}{% endblock %}
 
-{% block btn %}
-    <a href="#" class="btn btn-primary js-mcp-open-manual-token-window" data-url="{{ manualTokenUrl }}">
-        {{ 'Generate manual token'|trans }}
-    </a>
-{% endblock %}
-
 {% block main_content %}
-    {{ gridView.render() }}
-
     <details class="card">
         <summary class="card-header cursor-pointer details-card-summary">
             <span class="card-title">{{ 'Claude Code client setup'|trans }}</span>
@@ -50,4 +42,25 @@
             }) }}
         </div>
     </details>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">{{ 'Active MCP tokens'|trans }}</h3>
+            <div class="card-actions">
+                <a href="#" class="btn btn-primary js-mcp-open-manual-token-window" data-url="{{ manualTokenUrl }}">
+                    {{ 'Generate manual token'|trans }}
+                </a>
+            </div>
+        </div>
+        {{ activeTokenGridView.render() }}
+    </div>
+
+    {% if inactiveTokenCount > 0 %}
+        <details class="card"{% if isInactiveTokenGridOpen %} open{% endif %}>
+            <summary class="card-header cursor-pointer details-card-summary">
+                <span class="card-title">{{ 'Expired and revoked tokens'|trans }} ({{ inactiveTokenCount }})</span>
+            </summary>
+            {{ inactiveTokenGridView.render() }}
+        </details>
+    {% endif %}
 {% endblock %}
