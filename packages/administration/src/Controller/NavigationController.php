@@ -28,7 +28,7 @@ class NavigationController extends AbstractCrudController
     {
         $config
             ->setEntityNamePlural(t('Navigation'))
-            ->setMenuSection(SideMenuBuilder::ROOT_CMS, null, ['after' => SideMenuBuilder::SECTION_BLOG])
+            ->setMenuSection(SideMenuBuilder::ROOT_CONTENT, null, ['after' => SideMenuBuilder::SECTION_BLOG])
             ->setListDomainControl(DomainControlType::SWITCHER)
             ->registerHandler(NavigationItemCrudHandler::class);
     }

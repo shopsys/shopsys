@@ -93,26 +93,43 @@ class RequiredSettingExtension extends AbstractExtension
         $this->checkMandatoryArticlesExist();
         $this->checkAllSliderNumericValuesAreSet();
         $this->checkPublicHolidaysAreSet();
-        $this->checkPaymentsAndTransportsAreSet();
+        $this->checkTransportsAreSet();
+        $this->checkPaymentsAreSet();
     }
 
-    protected function checkPaymentsAndTransportsAreSet(): void
+    protected function checkTransportsAreSet(): void
     {
-        $domainIdsWithPayment = array_flip($this->paymentFacade->getDomainIdsWithAnyEnabledPayment());
         $domainIdsWithTransport = array_flip($this->transportFacade->getDomainIdsWithAnyEnabledTransport());
 
         foreach ($this->domain->getAdminEnabledDomainIds() as $domainId) {
-            if (isset($domainIdsWithPayment[$domainId], $domainIdsWithTransport[$domainId])) {
+            if (isset($domainIdsWithTransport[$domainId])) {
                 continue;
             }
 
-            $domainConfig = $this->domain->getDomainConfigById($domainId);
+            $this->addRequiredSettingsMessage(
+                t('<a href="%url%">No shipping method is set for domain %domainName%.</a>'),
+                [
+                    '%url%' => $this->generateUrlWithSelectedDomainTab('admin_transport_list', $domainId),
+                    '%domainName%' => $this->domain->getDomainConfigById($domainId)->getName(),
+                ],
+            );
+        }
+    }
+
+    protected function checkPaymentsAreSet(): void
+    {
+        $domainIdsWithPayment = array_flip($this->paymentFacade->getDomainIdsWithAnyEnabledPayment());
+
+        foreach ($this->domain->getAdminEnabledDomainIds() as $domainId) {
+            if (isset($domainIdsWithPayment[$domainId])) {
+                continue;
+            }
 
             $this->addRequiredSettingsMessage(
-                t('<a href="%url%">Shipping or payment is not set for domain %domainName%.</a>'),
+                t('<a href="%url%">No payment method is set for domain %domainName%.</a>'),
                 [
-                    '%url%' => $this->generateUrlWithSelectedDomainTab('admin_transportandpayment_list', $domainId),
-                    '%domainName%' => $domainConfig->getName(),
+                    '%url%' => $this->generateUrlWithSelectedDomainTab('admin_payment_list', $domainId),
+                    '%domainName%' => $this->domain->getDomainConfigById($domainId)->getName(),
                 ],
             );
         }
@@ -217,7 +234,7 @@ class RequiredSettingExtension extends AbstractExtension
 
             if ($this->setting->getForDomain(Setting::TERMS_AND_CONDITIONS_ARTICLE_ID, $domainConfig->getId()) === null) {
                 $this->addRequiredSettingsMessage(
-                    t('<a href="%url%">Term and conditions article for domain %domainName% is not set.</a>'),
+                    t('<a href="%url%">Term and conditions page for domain %domainName% is not set.</a>'),
                     [
                         '%url%' => $this->generateUrlWithSelectedDomainTab('admin_legalconditions_termsandconditions', $domainId),
                         '%domainName%' => $domainConfig->getName(),
@@ -227,7 +244,7 @@ class RequiredSettingExtension extends AbstractExtension
 
             if ($this->setting->getForDomain(Setting::PRIVACY_POLICY_ARTICLE_ID, $domainConfig->getId()) === null) {
                 $this->addRequiredSettingsMessage(
-                    t('<a href="%url%">Privacy policy article for domain %domainName% is not set.</a>'),
+                    t('<a href="%url%">Privacy policy page for domain %domainName% is not set.</a>'),
                     [
                         '%url%' => $this->generateUrlWithSelectedDomainTab('admin_legalconditions_privacypolicy', $domainId),
                         '%domainName%' => $domainConfig->getName(),
@@ -237,7 +254,7 @@ class RequiredSettingExtension extends AbstractExtension
 
             if ($this->setting->getForDomain(Setting::USER_CONSENT_POLICY_ARTICLE_ID, $domainConfig->getId()) === null) {
                 $this->addRequiredSettingsMessage(
-                    t('<a href="%url%">User consent policy article for domain %domainName% is not set.</a>'),
+                    t('<a href="%url%">User consent policy page for domain %domainName% is not set.</a>'),
                     [
                         '%url%' => $this->generateUrlWithSelectedDomainTab('admin_userconsentpolicy_setting', $domainId),
                         '%domainName%' => $domainConfig->getName(),
@@ -249,7 +266,7 @@ class RequiredSettingExtension extends AbstractExtension
                 && $this->setting->getForDomain(Setting::PRODUCT_REVIEW_POLICY_ARTICLE_ID, $domainConfig->getId()) === null
             ) {
                 $this->addRequiredSettingsMessage(
-                    t('<a href="%url%">Product review policy article for domain %domainName% is not set.</a>'),
+                    t('<a href="%url%">Product review policy page for domain %domainName% is not set.</a>'),
                     [
                         '%url%' => $this->generateUrlWithSelectedDomainTab('shopsys_administration_productreviewpolicy_setting', $domainId),
                         '%domainName%' => $domainConfig->getName(),

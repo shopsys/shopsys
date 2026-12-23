@@ -51,7 +51,7 @@ class FriendlyUrlGridFactory implements GridFactoryInterface
     public function getReadableNameForRouteName(string $routeName): string
     {
         $readableNamesByRouteName = [
-            FriendlyUrlRouteNameEnum::FRONT_ARTICLE_DETAIL => t('Article'),
+            FriendlyUrlRouteNameEnum::FRONT_ARTICLE_DETAIL => t('Page'),
             FriendlyUrlRouteNameEnum::FRONT_BLOGARTICLE_DETAIL => t('Blog article'),
             FriendlyUrlRouteNameEnum::FRONT_BLOGCATEGORY_DETAIL => t('Blog category'),
             FriendlyUrlRouteNameEnum::FRONT_BRAND_DETAIL => t('Brand'),

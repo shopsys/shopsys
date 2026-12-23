@@ -83,7 +83,7 @@ msgid "Add new customer user to %companyName%"
 msgstr "Přidat nový zákaznický účet do %companyName%"
 
 msgid "Add product"
-msgstr "Přidat zboží"
+msgstr "Přidat produkt"
 
 msgid "Add requirement"
 msgstr "Přidat podmínku"
@@ -112,14 +112,8 @@ msgstr "Administrátor přihlášen"
 msgid "Administrator role group"
 msgstr "Skupiny práv pro administrátora"
 
-msgid "Administrator role groups"
-msgstr "Skupiny práv pro administrátora"
-
 msgid "Administrators"
 msgstr "Administrátoři"
-
-msgid "Administrators overview"
-msgstr "Přehled administrátorů"
 
 msgid "Advanced search"
 msgstr "Rozšířené hledání"
@@ -127,14 +121,8 @@ msgstr "Rozšířené hledání"
 msgid "Advert"
 msgstr "Reklama"
 
-msgid "Advertising"
-msgstr "Reklama"
-
-msgid "Advertising system"
-msgstr "Reklamní systém"
-
 msgid "Adverts"
-msgstr "Reklamní systém"
+msgstr "Reklamy"
 
 msgid "All"
 msgstr "Vše"
@@ -151,11 +139,8 @@ msgstr "Všechny stavy"
 msgid "Allowed extensions: %extensions%"
 msgstr "Povolené přípony: %extensions%"
 
-msgid "Alternate language"
+msgid "Alternate languages"
 msgstr "Alternativní jazyky"
-
-msgid "Alternate language settings"
-msgstr "Nastavení alternativních jazyků"
 
 msgid "Amount"
 msgstr "Množství"
@@ -199,9 +184,6 @@ msgstr "Opravdu?"
 msgid "Area"
 msgstr "Plocha"
 
-msgid "Article"
-msgstr "Článek"
-
 msgid "Article is accessible via direct URL only, with noindex/nofollow."
 msgstr "Článek je přístupný pouze přes přímý odkaz, s noindex/nofollow."
 
@@ -217,14 +199,8 @@ msgstr "Článek je publikován, ale není viditelný na eshopu (chybí název n
 msgid "Article will be visible from %date%."
 msgstr "Článek bude viditelný od %date%."
 
-msgid "Articles"
-msgstr "Články"
-
 msgid "Articles by this author"
 msgstr "Články tohoto autora"
-
-msgid "Articles overview"
-msgstr "Přehled článků"
 
 msgid "Assigned stores"
 msgstr "Přiřazené prodejny"
@@ -266,13 +242,10 @@ msgid "Basic price"
 msgstr "Základní cena"
 
 msgid "Bestsellers"
-msgstr "Nejprodávanější zboží"
+msgstr "Nejprodávanější produkty"
 
 msgid "Bestsellers of the category"
-msgstr "Nejprodávanější zboží kategorie"
-
-msgid "Bestselling products"
-msgstr "Nejprodávanější zboží"
+msgstr "Nejprodávanější produkty kategorie"
 
 msgid "Billing address"
 msgstr "Fakturační adresa"
@@ -310,9 +283,6 @@ msgstr "Rubrika blogu je viditelná na některých doménách"
 msgid "Brand"
 msgstr "Značka"
 
-msgid "Brand overview"
-msgstr "Přehled značek"
-
 msgid "Brands"
 msgstr "Značky"
 
@@ -337,14 +307,14 @@ msgstr "Zrušit"
 msgid "Cancelled"
 msgstr "Stornovaný"
 
+msgid "Catalog"
+msgstr "Katalog"
+
 msgid "Catalog number"
 msgstr "Katalogové číslo"
 
 msgid "Categories"
 msgstr "Kategorie"
-
-msgid "Categories extended SEO"
-msgstr "Rozšířené SEO kategorií"
 
 msgid "Category"
 msgstr "Kategorie"
@@ -388,6 +358,9 @@ msgstr "Město"
 msgid "Clean Storefront Query Cache"
 msgstr "Vymazat cache s graphql dotazy na FE"
 
+msgid "Clean Storefront cache"
+msgstr "Vymazat Storefront cache"
+
 msgid "Clear"
 msgstr "Vymazat"
 
@@ -403,9 +376,6 @@ msgstr "Svátek / interní den"
 msgid "Closed days"
 msgstr "Svátky a interní dny"
 
-msgid "Closing modules"
-msgstr "Zapínací moduly"
-
 msgid "Code"
 msgstr "Kód"
 
@@ -413,7 +383,10 @@ msgid "Code can't be modified because it is used for pairing with existing order
 msgstr "Kód nemůže být upraven, protože je spárovaný s existujícím objednávkami."
 
 msgid "Color parameter values"
-msgstr "Hodnota parametru typu barva"
+msgstr "Hodnoty barevných parametrů"
+
+msgid "Communication"
+msgstr "Komunikace"
 
 msgid "Company"
 msgstr "Firma"
@@ -439,17 +412,11 @@ msgstr "Položky reklamace"
 msgid "Complaint statuses"
 msgstr "Stavy reklamací"
 
-msgid "Complaint statuses overview"
-msgstr "Přehled stavů reklamací"
-
 msgid "Complaint was created manually without link to a particular order"
 msgstr "Reklamace byla vytvořena ručně bez vazby na existující objednávku"
 
 msgid "Complaints"
 msgstr "Reklamace"
-
-msgid "Complaints overview"
-msgstr "Přehled reklamací"
 
 msgid "Confirm one-time passcode"
 msgstr "Potvrďte jednorázový přístupový kód"
@@ -457,26 +424,17 @@ msgstr "Potvrďte jednorázový přístupový kód"
 msgid "Contact"
 msgstr "Kontakt"
 
-msgid "Contact Form"
-msgstr "Kontaktní formulář"
-
 msgid "Contact form"
 msgstr "Kontaktní formulář"
 
-msgid "Contact form settings"
-msgstr "Nastavení kontaktní stránky"
-
-msgid "Content Management"
-msgstr "Správa obsahu"
+msgid "Content"
+msgstr "Obsah"
 
 msgid "Content media"
 msgstr "Obsahová média"
 
 msgid "Content-Security-Policy header"
 msgstr "Hlavička Content-Security-Policy"
-
-msgid "Content-Security-Policy header setting"
-msgstr "Nastavení hlavičky Content-Security-Policy"
 
 msgid "Continues on failure"
 msgstr "Pokračuje při chybě"
@@ -507,9 +465,6 @@ msgstr "Nelze načíst data z Elasticsearch."
 
 msgid "Countries"
 msgstr "Státy"
-
-msgid "Countries overview"
-msgstr "Přehled států"
 
 msgid "Country"
 msgstr "Stát"
@@ -547,9 +502,6 @@ msgstr "Vytvořit novou skupinu práv pro administrátora"
 msgid "Create new advertising"
 msgstr "Vytvořit novou reklamu"
 
-msgid "Create new article"
-msgstr "Vytvořit nový článek"
-
 msgid "Create new banner"
 msgstr "Vytvořit nový banner"
 
@@ -575,7 +527,7 @@ msgid "Create new customer"
 msgstr "Vytvořit nového zákazníka"
 
 msgid "Create new customer user role group"
-msgstr "Vytvořit novou skupinu uživatelských práv"
+msgstr "Vytvořit novou skupinu práv zákazníků"
 
 msgid "Create new delivery address"
 msgstr "Vytvořit novou adresu"
@@ -592,6 +544,9 @@ msgstr "Vytvořit novou položku"
 msgid "Create new order status"
 msgstr "Vytvořit nový stav objednávek"
 
+msgid "Create new page"
+msgstr "Vytvořit novou stránku"
+
 msgid "Create new parameter"
 msgstr "Vytvořit nový parametr"
 
@@ -602,7 +557,7 @@ msgid "Create new price list"
 msgstr "Vytvořit nový ceník"
 
 msgid "Create new product"
-msgstr "Vytvořit nové zboží"
+msgstr "Vytvořit nový produkt"
 
 msgid "Create new sales representative"
 msgstr "Vytvořit nového obchodního zástupce"
@@ -674,16 +629,13 @@ msgid "Customer user role group"
 msgstr "Skupina práv"
 
 msgid "Customer user role groups"
-msgstr "Skupina práv"
+msgstr "Skupiny práv zákazníků"
 
 msgid "Customer users"
 msgstr "Uživatelé"
 
 msgid "Customers"
 msgstr "Zákazníci"
-
-msgid "Customers overview"
-msgstr "Přehled zákazníků"
 
 msgid "Dashboard"
 msgstr "Nástěnka"
@@ -757,12 +709,6 @@ msgstr "Sleva"
 msgid "Discount against basic price"
 msgstr "Sleva oproti základní ceně"
 
-msgid "Display personal information"
-msgstr "Zobrazení osobních údajů"
-
-msgid "Display personal information settings"
-msgstr "Nastavení zobrazení osobních údajů"
-
 msgid "Displaying"
 msgstr "Zobrazuji"
 
@@ -779,7 +725,7 @@ msgid "Do you really want to delete this category?"
 msgstr "Opravdu chcete smazat tuto kategorii?"
 
 msgid "Do you really want to delete this file? It will be permanently deleted and unassigned from related records."
-msgstr "Opravdu chcete smazat tento soubor? Soubor bude nevratně odstraněn a odebrán z přiřažených záznamů."
+msgstr "Opravdu chcete smazat tento soubor? Soubor bude nevratně odstraněn a odebrán z přiřazených záznamů."
 
 msgid "Do you really want to delete this item?"
 msgstr "Opravdu chcete odstranit tuto položku?"
@@ -862,12 +808,6 @@ msgstr "E-mail"
 msgid "E-mail whitelist"
 msgstr "Whitelist e-mailových adres"
 
-msgid "E-mail whitelist settings"
-msgstr "Nastavení whitelistu e-mailových adres"
-
-msgid "E-shop domains"
-msgstr "Domény eshopu"
-
 msgid "E-shop identification"
 msgstr "Identifikace e-shopu"
 
@@ -925,9 +865,6 @@ msgstr "Editace administrátora"
 msgid "Editing administrator role group"
 msgstr "Editace skupiny práv pro administrátora"
 
-msgid "Editing article"
-msgstr "Editace článku"
-
 msgid "Editing blog article"
 msgstr "Editace článku blogu"
 
@@ -970,6 +907,9 @@ msgstr "Editace dárkového poukazu"
 msgid "Editing order - Nr. %number%"
 msgstr "Editace objednávky - č. %number%"
 
+msgid "Editing page"
+msgstr "Editace stránky"
+
 msgid "Editing parameter of type color"
 msgstr "Editace parametru typu barva"
 
@@ -977,7 +917,7 @@ msgid "Editing payment"
 msgstr "Editace platby"
 
 msgid "Editing product"
-msgstr "Editace zboží"
+msgstr "Editace produktu"
 
 msgid "Editing promo code"
 msgstr "Editace slevového kupónu"
@@ -994,9 +934,6 @@ msgstr "E-mail"
 msgid "Email allowed recipients (whitelist)"
 msgstr "Povolení příjemci e-mailů (whitelist)"
 
-msgid "Email newsletter"
-msgstr "E-maily zpravodaje"
-
 msgid "Email settings"
 msgstr "Nastavení e-mailů"
 
@@ -1005,9 +942,6 @@ msgstr "E-mailová šablona"
 
 msgid "Email templates"
 msgstr "E-mailové šablony"
-
-msgid "Email templates settings"
-msgstr "Nastavení šablon e-mailů"
 
 msgid "Emails are sent normally on this domain"
 msgstr "Na této doméně jsou e-maily odesílány běžným způsobem."
@@ -1099,9 +1033,6 @@ msgstr "Rozšířená SEO kategorie - editace kombinace se SEO hodnotami"
 msgid "External transaction ID"
 msgstr "Externí indentifikátor transakce"
 
-msgid "Feeds"
-msgstr "XML Feedy"
-
 msgid "File"
 msgstr "Soubor"
 
@@ -1141,9 +1072,6 @@ msgstr "Příznak"
 msgid "Flags"
 msgstr "Příznaky"
 
-msgid "Flags overview"
-msgstr "Přehled příznaků"
-
 msgid "Folder names separated by a slash must not be empty."
 msgstr "Názvy složek oddělené lomítkem nesmí být prázdné."
 
@@ -1157,9 +1085,6 @@ msgid "Free from order value"
 msgstr "Zdarma od hodnoty objednávky"
 
 msgid "Free shipping and payment"
-msgstr "Doprava a platba zdarma"
-
-msgid "Free transport and payment"
 msgstr "Doprava a platba zdarma"
 
 msgid "Friday"
@@ -1176,6 +1101,9 @@ msgstr "Budoucí"
 
 msgid "Generate"
 msgstr "Vygenerovat"
+
+msgid "Generated batches"
+msgstr "Vygenerované dávky"
 
 msgid "Gift plan"
 msgstr "Dárkový plán"
@@ -1216,17 +1144,14 @@ msgstr "GoPay API vrátilo chybu - přejděte do administrace GoPay, vyhledejte 
 msgid "Granted"
 msgstr "Uděleno"
 
-msgid "Heureka - Verified by Customer"
-msgstr "Heureka - Ověřeno zákazníky"
+msgid "Heureka"
+msgstr "Heureka"
 
 msgid "Heureka - Verified by Customer service does not support the language of this domain."
 msgstr "Služba Heureka - Ověřeno zákazníky nepodporuje jazyk této domény."
 
 msgid "Heureka agreement"
 msgstr "Souhlas s Heureka Ověřeno zákazníky"
-
-msgid "Heureka setting"
-msgstr "Heureka nastavení"
 
 msgid "History"
 msgstr "Historie"
@@ -1288,11 +1213,11 @@ msgstr "Poptávaný produkt"
 msgid "Inquiries"
 msgstr "Poptávky"
 
-msgid "Inquiries overview"
-msgstr "Přehled poptávek"
-
 msgid "Inquiry by"
 msgstr "Poptávka od"
+
+msgid "Integrations"
+msgstr "Integrace"
 
 msgid "Internal ID"
 msgstr "Interní ID"
@@ -1348,11 +1273,8 @@ msgstr "Příjmení"
 msgid "Last update"
 msgstr "Poslední aktualizace"
 
-msgid "Legal & Compliance"
-msgstr "Právní záležitosti a dodržování předpisů"
-
-msgid "Legal conditions article setting"
-msgstr "Obchodní podmínky"
+msgid "Legal"
+msgstr "Legislativa"
 
 msgid "Link"
 msgstr "Odkaz"
@@ -1365,9 +1287,6 @@ msgstr "Odkaz na přehled značek"
 
 msgid "List"
 msgstr "Seznam"
-
-msgid "List of language constants"
-msgstr "Přehled jazykových konstant"
 
 msgid "Loading"
 msgstr "Nahrávám"
@@ -1389,12 +1308,6 @@ msgstr "Odhlásit se"
 
 msgid "Login"
 msgstr "Přihlášení"
-
-msgid "Mail setting"
-msgstr "Nastavení e-mailů"
-
-msgid "Mail templates"
-msgstr "Šablony e-mailů"
 
 msgid "Main URL can't be deleted"
 msgstr "Hlavní URL nelze smazat"
@@ -1420,17 +1333,11 @@ msgstr "Spravovat refundaci"
 msgid "Manual correction"
 msgstr "Ruční korekce"
 
-msgid "Marketing & Promotions"
-msgstr "Marketing a propagační akce"
-
 msgid "Maximum weight of products"
 msgstr "Maximální hmotnost produktů"
 
 msgid "Measurement units"
 msgstr "Měrné jednotky"
-
-msgid "Measurement units overview"
-msgstr "Přehled měrných jednotek"
 
 msgid "Medium"
 msgstr "Střední"
@@ -1446,6 +1353,9 @@ msgstr "Různé"
 
 msgid "Modifications"
 msgstr "Úpravy"
+
+msgid "Modules"
+msgstr "Zapínací moduly"
 
 msgid "Monday"
 msgstr "Pondělí"
@@ -1489,9 +1399,6 @@ msgstr "Nový administrátor"
 msgid "New administrator role group"
 msgstr "Nová skupina práv pro administrátora"
 
-msgid "New article"
-msgstr "Nový článek"
-
 msgid "New blog article"
 msgstr "Nový článek blogu"
 
@@ -1534,6 +1441,9 @@ msgstr "Nový dárkový poukaz"
 msgid "New orders"
 msgstr "Nové objednávky"
 
+msgid "New page"
+msgstr "Nová stránka"
+
 msgid "New parameter"
 msgstr "Nový parametr"
 
@@ -1544,7 +1454,7 @@ msgid "New price list <strong><a href=\"{{ url }}\">{{ name }}</a></strong> was 
 msgstr "Byl vytvořen nový ceník <strong><a href=\"{{ url }}\">{{ name }}</a></strong>."
 
 msgid "New product"
-msgstr "Nové zboží"
+msgstr "Nový produkt"
 
 msgid "New promo code"
 msgstr "Nový slevový kupón"
@@ -1564,8 +1474,8 @@ msgstr "Nová hodnota"
 msgid "New warehouse"
 msgstr "Nový sklad"
 
-msgid "Newsletter"
-msgstr "E-maily zpravodaje"
+msgid "Newsletter subscribers"
+msgstr "Odběratelé newsletteru"
 
 msgid "No"
 msgstr "Ne"
@@ -1578,9 +1488,6 @@ msgstr "Doposud nejsou žádné url adresy."
 
 msgid "No VAT rate found. You have to create some first."
 msgstr "Nebyly nalezeny žádné sazby DPH. Nejprve musíte nějakou vytvořit."
-
-msgid "No articles found on this domain. You have to create some first."
-msgstr "Na této doméně nebyly nalezeny žádné články. Nejprve musíte nějaký vytvořit."
 
 msgid "No blog articles found."
 msgstr "Nebyly nalezeny žádné články blogu."
@@ -1654,6 +1561,9 @@ msgstr "Nebyla nalezena žádná objednávka."
 msgid "No orders status found."
 msgstr "Nebyl nalezen žádný stav objednávek."
 
+msgid "No pages found on this domain. You have to create some first."
+msgstr "Na této doméně nebyly nalezeny žádné stránky. Nejprve musíte nějakou vytvořit."
+
 msgid "No parameters found. You have to create some first."
 msgstr "Nebyly nalezeny žádné parametry. Nejprve musíte nějaké vytvořit."
 
@@ -1664,7 +1574,7 @@ msgid "No pricing groups found. You have to create some first."
 msgstr "Nebyly nalezeny žádné cenové skupiny. Nejprve musíte nějakou vytvořit."
 
 msgid "No product found."
-msgstr "Nebylo nalezeno žádné zboží."
+msgstr "Nebyl nalezen žádný produkt."
 
 msgid "No promo codes found. You have to create some first."
 msgstr "Nebyly nalezeny žádné slevové kupóny. Nejprve musíte nějaký vytvořit."
@@ -1792,23 +1702,11 @@ msgstr "Stav objednávky ještě nebyl změněn!"
 msgid "Order statuses"
 msgstr "Stavy objednávek"
 
-msgid "Order statuses overview"
-msgstr "Přehled stavů objednávek"
-
-msgid "Order submitted page setting"
-msgstr "Stránka s potvrzením objednávky"
-
 msgid "Ordering"
 msgstr "Řazení"
 
 msgid "Orders"
 msgstr "Objednávky"
-
-msgid "Orders & Customers"
-msgstr "Objednávky a zákazníci"
-
-msgid "Orders overview"
-msgstr "Přehled objednávek"
 
 msgid "Orders sold"
 msgstr "Prodaných objednávek"
@@ -1824,6 +1722,15 @@ msgstr "Přepsat"
 
 msgid "Packetery rejected the order"
 msgstr "Zásilkovna objednávku odmítla"
+
+msgid "Page"
+msgstr "Stránka"
+
+msgid "Page [abbreviation]"
+msgstr "S"
+
+msgid "Pages"
+msgstr "Stránky"
 
 msgid "Paid"
 msgstr "Zaplaceno"
@@ -1843,14 +1750,8 @@ msgstr "Skupiny parametrů"
 msgid "Parameter value of type color"
 msgstr "Hodnota parameteru typu barva"
 
-msgid "Parameter values of type color"
-msgstr "Hodnoty parameteru typu barva"
-
 msgid "Parameters"
 msgstr "Parametry"
-
-msgid "Parameters overview"
-msgstr "Přehled parametrů"
 
 msgid "Parent folder"
 msgstr "Nadřazená složka"
@@ -1858,7 +1759,7 @@ msgstr "Nadřazená složka"
 msgid "Payment"
 msgstr "Platba"
 
-msgid "Payment & Transport"
+msgid "Payment & Shipping"
 msgstr "Platba a doprava"
 
 msgid "Payment instructions"
@@ -1866,6 +1767,9 @@ msgstr "Pokyny k platbě"
 
 msgid "Payment method"
 msgstr "Platební metoda"
+
+msgid "Payment methods"
+msgstr "Způsoby platby"
 
 msgid "Payment of type Gift voucher cannot be deleted, exactly one must always exist."
 msgstr "Platbu typu Dárkový poukaz nelze smazat, vždy musí existovat právě jedna."
@@ -1879,8 +1783,8 @@ msgstr "Platby"
 msgid "Pending"
 msgstr "Čeká na schválení"
 
-msgid "Personal data access pages setting"
-msgstr "Nastavení zobrazení osobních údajů"
+msgid "Personal data access"
+msgstr "Přístup k osobním údajům"
 
 msgid "Personal data saved."
 msgstr "Osobní údaje uloženy."
@@ -1896,9 +1800,6 @@ msgstr "Telefon"
 
 msgid "Phone prefixes"
 msgstr "Telefonní předvolby"
-
-msgid "Phone prefixes settings"
-msgstr "Nastavení telefonních předvoleb"
 
 msgid "Pin"
 msgstr "Připnout"
@@ -1939,20 +1840,17 @@ msgstr "Název ceníku"
 msgid "Price lists"
 msgstr "Ceníky"
 
+msgid "Prices and discounts"
+msgstr "Ceny a slevy"
+
 msgid "Pricing groups"
 msgstr "Cenové skupiny"
 
 msgid "Privacy policy"
 msgstr "Zásady ochrany osobních údajů"
 
-msgid "Privacy policy article setting"
-msgstr "Nastavení zásad ochrany osobních údajů"
-
-msgid "Privacy policy settings"
-msgstr "Nastavení zásad ochrany osobních údajů"
-
 msgid "Product"
-msgstr "Zboží"
+msgstr "Produkt"
 
 msgid "Product associated with this inquiry is no longer available in the catalog."
 msgstr "Produkt v této poptávce není již dostupný v katalogu."
@@ -1961,19 +1859,13 @@ msgid "Product name or catalog number"
 msgstr "Název produktu nebo katalogové číslo"
 
 msgid "Product not in e-shop."
-msgstr "Zboží se nenachází v eshopu."
+msgstr "Produkt se nenachází v eshopu."
 
 msgid "Product review"
 msgstr "Recenze produktu"
 
 msgid "Product review policy"
 msgstr "Zásady recenzí"
-
-msgid "Product review policy article setting"
-msgstr "Nastavení článku se zásadami recenzí"
-
-msgid "Product review policy settings"
-msgstr "Nastavení zásad recenzí"
 
 msgid "Product review policy settings modified."
 msgstr "Nastavení zásad recenzí bylo uloženo"
@@ -1985,22 +1877,13 @@ msgid "Product with X + Y free promotion"
 msgstr "Produkt s akcí X + Y zdarma"
 
 msgid "Products"
-msgstr "Zboží"
-
-msgid "Products & Catalog"
-msgstr "Produkty a katalog"
-
-msgid "Products overview"
-msgstr "Přehled zboží"
+msgstr "Produkty"
 
 msgid "Promo code"
 msgstr "Slevový kupón"
 
 msgid "Promo codes"
 msgstr "Slevové kupóny"
-
-msgid "Promo codes - generated batches"
-msgstr "Slevové kupóny - vygenerované dávky"
 
 msgid "Promoted categories"
 msgstr "Promované kategorie"
@@ -2146,23 +2029,20 @@ msgstr "Recenze nejsou na této doméně povolené"
 msgid "Robots.txt"
 msgstr "Robots.txt"
 
-msgid "Robots.txt settings"
-msgstr "Nastavení Robots.txt"
-
 msgid "Role"
 msgstr "Role"
+
+msgid "Role groups"
+msgstr "Skupiny práv"
 
 msgid "Running"
 msgstr "Probíhá"
 
-msgid "SEO & Marketing Tools"
-msgstr "SEO a marketingové nástroje"
+msgid "SEO"
+msgstr "SEO"
 
 msgid "SEO and Open Graph"
 msgstr "SEO a Open Graph"
-
-msgid "SEO and Open Graph settings"
-msgstr "Nastavení SEO a Open Graph"
 
 msgid "SEO page"
 msgstr "SEO stránka"
@@ -2170,14 +2050,14 @@ msgstr "SEO stránka"
 msgid "SEO pages"
 msgstr "SEO stránky"
 
-msgid "SEO pages apply only to static storefront pages (e.g. cart, search or customer section). To set up SEO of a particular entity, e.g. an article, use the SEO settings in the administration of that entity. SEO pages also set the title, description and image shown when the page is shared on social networks. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\">SEO and Open Graph</a> is used."
-msgstr "SEO stránky se používají jen pro statické stránky storefrontu (např. košík, vyhledávání nebo zákaznická sekce). Pokud chcete nastavit SEO konkrétní entity, např. článku, použijte SEO nastavení v administraci dané entity. SEO stránky také určují titulek, popis a obrázek zobrazené při sdílení stránky na sociálních sítích. Bez Open Graph obrázku se použije logo firmy z <a href=\"%seoSettingsUrl%\">nastavení SEO a Open Graph</a>."
+msgid "SEO pages apply only to static storefront pages (e.g. cart, search or customer section). To set up SEO of a particular entity, e.g. a content page, use the SEO settings in the administration of that entity. SEO pages also set the title, description and image shown when the page is shared on social networks. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\">SEO and Open Graph</a> is used."
+msgstr "SEO stránky se používají jen pro statické stránky storefrontu (např. košík, vyhledávání nebo zákaznická sekce). Pokud chcete nastavit SEO konkrétní entity, např. obsahové stránky, použijte SEO nastavení v administraci dané entity. SEO stránky také určují titulek, popis a obrázek zobrazené při sdílení stránky na sociálních sítích. Bez Open Graph obrázku se použije logo firmy z <a href=\"%seoSettingsUrl%\">nastavení SEO a Open Graph</a>."
 
 msgid "Sale including/excluding VAT"
 msgstr "Prodej s/bez DPH"
 
-msgid "Sale including/excluding VAT settings"
-msgstr "Nastavení prodeje s/bez DPH"
+msgid "Sales"
+msgstr "Prodej"
 
 msgid "Sales representative"
 msgstr "Obchodní zástupce"
@@ -2389,26 +2269,32 @@ msgstr "Manuálně nastavené ceny"
 msgid "Settings"
 msgstr "Nastavení"
 
-msgid "Settings & Configuration"
-msgstr "Nastavení a konfigurace"
-
 msgid "Several changes"
 msgstr "Několik změn"
 
 msgid "Shipping"
 msgstr "Doprava"
 
+msgid "Shipping and payment methods"
+msgstr "Způsoby dopravy a platby"
+
+msgid "Shipping group"
+msgstr "Skupina doprav"
+
+msgid "Shipping groups"
+msgstr "Skupiny doprav"
+
 msgid "Shipping instructions"
 msgstr "Pokyny k dopravě"
+
+msgid "Shipping methods"
+msgstr "Způsoby dopravy"
 
 msgid "Shipping of type Email cannot be deleted, exactly one must always exist."
 msgstr "Dopravu typu E-mail nelze smazat, vždy musí existovat právě jedna."
 
-msgid "Shippings"
-msgstr "Dopravy"
-
-msgid "Shippings and payments"
-msgstr "Dopravy a platby"
+msgid "Shipping, payments and stock"
+msgstr "Dopravy, platby a sklady"
 
 msgid "Show all customer orders"
 msgstr "Zobrazit všechny objednávky zákazníka"
@@ -2418,12 +2304,6 @@ msgstr "Zobrazit méně"
 
 msgid "Show more"
 msgstr "Zobrazit více"
-
-msgid "Site"
-msgstr "Stránka"
-
-msgid "Site [abbreviation]"
-msgstr "S"
 
 msgid "Slider item"
 msgstr "Banner"
@@ -2485,9 +2365,6 @@ msgstr "Neděle"
 msgid "Super Administrator"
 msgstr "Super administrátor"
 
-msgid "Superadmin - URL addresses"
-msgstr "Superadmin - URL adresy"
-
 msgid "Superadmins have all permissions including changing system configuration and access to hidden administration sections."
 msgstr "Superadministrátoři mají všechna oprávnění včetně změny systémové konfigurace a přístupu k skrytým sekcím administrace."
 
@@ -2499,9 +2376,6 @@ msgstr "Přepnout jazyk"
 
 msgid "System"
 msgstr "Systém"
-
-msgid "System Tools"
-msgstr "Systémové nástroje"
 
 msgid "Tab content could not be loaded."
 msgstr "Obsah záložky se nepodařilo načíst."
@@ -2518,9 +2392,6 @@ msgstr "Telefon"
 msgid "Terms and conditions"
 msgstr "Obchodní podmínky"
 
-msgid "Terms and conditions settings"
-msgstr "Nastavení obchodních podmínek"
-
 msgid "Text"
 msgstr "Text"
 
@@ -2530,7 +2401,7 @@ msgstr "Textová recenze"
 msgid "The current list of URL addresses can be found in the project's repository in the \"storefront/config/routes.ts\" file."
 msgstr "Aktuální seznam URL adres lze nalézt v repozitáři projektu v souboru \"storefront/config/routes.ts\"."
 
-msgid "The days are used to display proper stores opening hours, to calculate order withdrawal deadline, and to calculate the expected delivery date of transports."
+msgid "The days are used to display proper stores opening hours, to calculate order withdrawal deadline, and to calculate the expected delivery date of shipping methods."
 msgstr "Dny se používají k zobrazení správné otevírací doby prodejen, k výpočtu lhůty pro odstoupení od smlouvy u objednávky a k výpočtu předpokládaného data doručení doprav."
 
 msgid "The name must not contain a backslash."
@@ -2644,12 +2515,6 @@ msgstr "Zobrazit/skrýt chybu"
 msgid "Toggle navigation"
 msgstr "Zobrazit/skrýt navigaci"
 
-msgid "Top categories"
-msgstr "Promované kategorie"
-
-msgid "Top products"
-msgstr "Promované produkty"
-
 msgid "Total"
 msgstr "Celkem"
 
@@ -2686,17 +2551,11 @@ msgstr "Přehled problémů v přenosech"
 msgid "Transfers"
 msgstr "Přehled chyb v přenosech"
 
-msgid "Transport"
-msgstr "Doprava"
-
 msgid "Transport group"
 msgstr "Skupina doprav"
 
 msgid "Transport groups"
 msgstr "Skupiny doprav"
-
-msgid "Transports and payments"
-msgstr "Dopravy a platby"
 
 msgid "Try adjusting your search or filter to find what you’re looking for, or create a new one if needed."
 msgstr "Zkuste upravit své hledání nebo filtr, abyste našli, co hledáte, nebo vytvořte nový záznam, pokud je to potřeba."
@@ -2758,9 +2617,6 @@ msgstr "Neuplatněný"
 msgid "Unregistered"
 msgstr "Neregistrovaný"
 
-msgid "Unused friendly URL list"
-msgstr "Seznam nepoužívaných hezkých URL"
-
 msgid "Unused friendly URLs"
 msgstr "Nepoužívané hezké URL"
 
@@ -2791,11 +2647,8 @@ msgstr "Využito: %currentLength% znaků. Doporučeno max. %recommendedLength%"
 msgid "User"
 msgstr "Uživatel"
 
-msgid "User consent policy article setting"
-msgstr "Správa osobních údajů (nastavení článku)"
-
-msgid "User consent policy settings"
-msgstr "Nastavení správy osobních údajů"
+msgid "User consent policy"
+msgstr "Správa osobních údajů"
 
 msgid "Using price calculation has been disabled, don't forget to edit all prices."
 msgstr "Přepočítávání cen bylo zakázáno, nezapomeňte upravovat všechny ceny."
@@ -2819,16 +2672,13 @@ msgid "Value"
 msgstr "Hodnota"
 
 msgid "Value of bought products after application of all discounts and promo codes without price of shipping and payment"
-msgstr "Hodnota nakoupených produktů po aplikaci všech slev a promo kódů bez ceny dopravy a platby"
+msgstr "Hodnota nakoupených produktů po aplikaci všech slev a slevových kupónů bez ceny dopravy a platby"
 
 msgid "Variant"
 msgstr "Varianta"
 
 msgid "Variant [abbreviation]"
 msgstr "V"
-
-msgid "Vats"
-msgstr "DPH"
 
 msgid "Verified purchase"
 msgstr "Ověřený nákup"
@@ -2863,17 +2713,11 @@ msgstr "Nastavení skladů"
 msgid "Warehouses"
 msgstr "Sklady"
 
-msgid "Warehouses overview"
-msgstr "Přehled skladů"
-
 msgid "Watchdog"
 msgstr "Hlídací pes"
 
 msgid "Watchdogs"
 msgstr "Hlídací psi"
-
-msgid "Watchdogs overview"
-msgstr "Přehled hlídacích psů"
 
 msgid "We have nothing to show you at this url."
 msgstr "Na téhle url adrese nemáme nic, co bychom Vám ukázali."
@@ -2902,7 +2746,7 @@ msgstr "Žádost o odstoupení"
 msgid "Withdrawal request saved."
 msgstr "Žádost o odstoupení uložena."
 
-msgid "XML Feeds"
+msgid "XML feeds"
 msgstr "XML Feedy"
 
 msgid "Yes"
@@ -2920,17 +2764,17 @@ msgstr "Nastavení můžete změnit <a href=\"%linkUrl%\">zde</a>."
 msgid "You can drag additional content here."
 msgstr "Zde můžete přetáhnout další obsah."
 
-msgid "You can drag articles here."
-msgstr "Zde můžete přetáhnout články"
+msgid "You can drag pages here."
+msgstr "Zde můžete přetáhnout stránky."
 
 msgid "You can't delete yourself."
 msgstr "Nemůžete smazat sami sebe."
 
 msgid "You cannot choose product that is main variant"
-msgstr "Nelze vybrat zboží, které je hlavní variantou"
+msgstr "Nelze vybrat produkt, který je hlavní variantou"
 
 msgid "You cannot choose product that is variant"
-msgstr "Nelze vybrat zboží, které je variantou"
+msgstr "Nelze vybrat produkt, který je variantou"
 
 msgid "You have unsaved changes. Do you really want to close the editor without saving?"
 msgstr "Máte neuložené změny. Opravdu chcete zavřít editor bez uložení?"
@@ -2952,9 +2796,6 @@ msgstr "některá ze skupin platí"
 
 msgid "any of the rules matches"
 msgstr "některé z pravidel platí"
-
-msgid "articles"
-msgstr "článků"
 
 msgid "at"
 msgstr "v"
@@ -3073,6 +2914,9 @@ msgstr "stavů objednávek"
 msgid "orders"
 msgstr "objednávek"
 
+msgid "pages"
+msgstr "stránek"
+
 msgid "parameter values"
 msgstr "hodnoty parametru"
 
@@ -3080,7 +2924,7 @@ msgid "parameters"
 msgstr "parametry"
 
 msgid "products"
-msgstr "zboží"
+msgstr "produktů"
 
 msgid "promo codes"
 msgstr "slevové kupóny"
