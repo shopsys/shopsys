@@ -293,7 +293,7 @@ class FilterQueryTest extends ParameterTransactionFunctionalTestCase
         $categoriesAggregation = $result['aggregations']['by_categories'];
 
         $this->assertSame(0, $categoriesAggregation['sum_other_doc_count'], 'No category should be left out of the aggregation');
-        $this->assertCount(11, $categoriesAggregation['buckets']);
+        $this->assertCount(12, $categoriesAggregation['buckets']);
     }
 
     /**

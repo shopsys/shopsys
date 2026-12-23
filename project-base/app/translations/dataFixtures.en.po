@@ -298,6 +298,12 @@ msgstr ""
 msgid "A Next.js storefront that communicates with the application through a typed GraphQL API, which can also serve mobile apps"
 msgstr ""
 
+msgid "A and B"
+msgstr ""
+
+msgid "A and C"
+msgstr ""
+
 msgid "A and micro B"
 msgstr ""
 
@@ -497,6 +503,9 @@ msgid "By entering an email below, you can download your personal and other info
 msgstr ""
 
 msgid "By entering an email below, you can view your personal information that we register in our online store. An email with a link will be sent to you after entering your email address, to verify your identity. Clicking on the link will take you to a page listing all the personal details we have connected to your email address."
+msgstr ""
+
+msgid "C and C"
 msgstr ""
 
 msgid "CD-R VERBATIM 210MB"
