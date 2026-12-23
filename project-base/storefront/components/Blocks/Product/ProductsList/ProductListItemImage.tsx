@@ -80,17 +80,18 @@ export const ProductListItemImage = forwardRef<ProductListItemImageHandle, Produ
                 ) : (
                     <>
                         <div
-                            className="relative flex w-full items-center justify-center"
+                            className="flex w-full items-center justify-center"
                             data-tid={imageTid}
                             style={{ height: imageSize }}
                         >
+                            {/* sized like the image in the gallery, so the browser does not download it again in another size */}
                             <Image
-                                fill
                                 alt={imageAlt}
-                                className="object-contain mix-blend-multiply"
+                                className="h-full w-full object-contain mix-blend-multiply"
                                 draggable={false}
-                                sizes={`${imageSize}px`}
+                                height={imageSize}
                                 src={product.mainImage?.url}
+                                width={imageSize}
                                 {...imageLoadingProps}
                             />
                         </div>

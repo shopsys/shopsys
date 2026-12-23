@@ -73,6 +73,8 @@ const listProps = {
 const getImageLoading = () =>
     screen.getAllByRole('img').map((image) => [image.getAttribute('loading'), image.getAttribute('fetchpriority')]);
 
+const getImageSources = () => screen.getAllByRole('img').map((image) => image.getAttribute('srcset'));
+
 const categoryWithoutBestsellers = { bestsellers: [] } as unknown as TypeCategoryDetailFragment;
 const categoryWithBestsellers = { bestsellers: [{ uuid: 'bestseller' }] } as TypeCategoryDetailFragment;
 
@@ -118,6 +120,19 @@ describe('loading of the product list images', () => {
             expect(getImageLoading()).toEqual(imageLoadingOfList);
         },
     );
+
+    test('requests the same image files in the server list of a category and in the full one', () => {
+        const products = getProducts(3);
+        const { unmount } = render(
+            <CategoryDetailProductsWrapperPlaceholder category={categoryWithoutBestsellers} products={products} />,
+        );
+        const serverImageSources = getImageSources();
+        unmount();
+
+        render(<ProductsList {...listProps} products={products} />);
+
+        expect(getImageSources()).toEqual(serverImageSources);
+    });
 
     test('loads the first images at once also on the next pages', () => {
         state.page = 3;
