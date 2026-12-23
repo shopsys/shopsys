@@ -130,7 +130,7 @@ export const MobileBottomNavigation: FC = () => {
                         {isUserLoggedIn && (
                             <span
                                 aria-hidden="true"
-                                className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-green-400 shadow-sm"
+                                className="bg-icon-success-inverted absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full shadow-sm"
                             />
                         )}
                     </MobileBottomNavigationButton>
@@ -141,7 +141,7 @@ export const MobileBottomNavigation: FC = () => {
                         label={t('Cart')}
                         onClick={() => togglePanel(MobileNavigationPanelEnum.Cart)}
                     >
-                        <CartCount>{cart?.items.length ?? 0}</CartCount>
+                        <CartCount count={cart?.items.length ?? 0} />
                     </MobileBottomNavigationButton>
 
                     <MobileBottomNavigationButton

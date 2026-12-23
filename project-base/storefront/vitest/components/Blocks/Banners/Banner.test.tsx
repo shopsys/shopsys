@@ -47,9 +47,9 @@ describe('Banner', () => {
     });
 
     test.each([
-        ['#000000', 0, 'bg-black/65'],
-        ['#ffffff', 0, 'bg-white/85'],
-        ['#000000', 0.4, 'bg-black/65'],
+        ['#000000', 0, 'bg-background-dark/65'],
+        ['#ffffff', 0, 'bg-background-default/85'],
+        ['#000000', 0.4, 'bg-background-dark/65'],
         ['#000000', 0.8, null],
         ['#000000', 1, null],
     ] as const)('protects the copy for %s at opacity %s', (rgbBackgroundColor, opacity, backdrop) => {
@@ -59,9 +59,25 @@ describe('Banner', () => {
         if (backdrop) {
             expect(copy).toHaveClass(backdrop);
         } else {
-            expect(copy).not.toHaveClass('bg-black/65');
+            expect(copy).not.toHaveClass('bg-background-dark/65');
         }
     });
+
+    test.each([
+        ['#000000', 1, 'bg-button-inverted-bg-default'],
+        ['#ffffff', 1, 'bg-button-primary-bg-default'],
+        ['#000000', 0, 'bg-button-primary-bg-default'],
+        // white text passes at rest (4.54:1) but not on the lighter fill of a hovered or pressed outline button
+        ['#767676', 1, 'bg-button-primary-bg-default'],
+        ['#555555', 1, 'bg-button-inverted-bg-default'],
+    ] as const)(
+        'shows the call to action for %s at opacity %s as %s',
+        (rgbBackgroundColor, opacity, buttonClassName) => {
+            render(<Banner banner={{ ...banner, rgbBackgroundColor, opacity }} isFirst />);
+
+            expect(screen.getByText('Show more').parentElement).toHaveClass(buttonClassName);
+        },
+    );
 
     test('shows a custom call to action even without a description', () => {
         render(<Banner banner={{ ...banner, description: null, buttonText: 'Shop the collection' }} isFirst />);

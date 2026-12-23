@@ -5,9 +5,7 @@ type ProductDetailHeadingProps = {
     nameSuffix: string | null;
 };
 
-const ProductDetailPrefix: FC = ({ children }) => (
-    <div className="font-secondary text-text-disabled mb-1">{children}</div>
-);
+const ProductDetailPrefix: FC = ({ children }) => <div className="font-secondary text-text-less mb-1">{children}</div>;
 
 const ProductDetailH1: FC = ({ children }) => <h1 className="wrap-anywhere">{children}</h1>;
 

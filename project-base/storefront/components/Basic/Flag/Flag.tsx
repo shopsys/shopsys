@@ -18,10 +18,10 @@ export const Flag: FC<FlagProps> = ({ children, href, className, type, rgbBgColo
         'rounded-flag font-secondary text-flag-text inline-flex px-1.5 py-0.5 text-xs font-semibold transition-all',
         textColor,
         href && 'cursor-pointer',
-        type === 'blog' && 'bg-secondary-500',
+        type === 'blog' && 'bg-flag-bg-blog',
         type === 'blog' && href && 'hover:bg-background-accent-more',
         type === 'discount' && 'bg-price-discounted',
-        type === 'highlight' && 'text-text-default bg-orange-500',
+        type === 'highlight' && 'bg-flag-bg-highlight text-text-default',
         className,
     );
 

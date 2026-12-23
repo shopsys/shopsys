@@ -298,7 +298,7 @@ export const Spinbox = forwardRef<HTMLInputElement, SpinboxProps>(
             <div
                 aria-busy={hasPendingLook}
                 className={twMergeCustom(
-                    'rounded-counter bg-background-default inline-flex h-fit w-full shrink-0 items-center justify-between overflow-hidden outline -outline-offset-1 outline-gray-400',
+                    'rounded-counter bg-background-default outline-border-less inline-flex h-fit w-full shrink-0 items-center justify-between overflow-hidden outline -outline-offset-1',
                     className,
                 )}
             >
@@ -308,7 +308,7 @@ export const Spinbox = forwardRef<HTMLInputElement, SpinboxProps>(
                             ? minValueDecreaseAriaLabel
                             : (decreaseAriaLabel ?? t('Decrease quantity', { ns: 'accessibility' }))
                     }
-                    className="bg-gray-300 hover:bg-gray-500"
+                    className="text-button-ghost-text-default hover:bg-button-ghost-bg-hovered hover:text-button-ghost-text-hovered"
                     disabled={isDecreaseDisabled}
                     size={size}
                     tid={TIDs.forms_spinbox_decrease}
