@@ -6,6 +6,7 @@ import { HEADER_PANEL_OPEN_DELAY } from 'components/Layout/Header/headerUtils';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { twJoin } from 'tailwind-merge';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
@@ -44,6 +45,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
     const [cartUrl] = getInternationalizedStaticUrls(['/cart'], url);
 
     const emptyCartRef = useRef<HTMLDivElement>(null);
+    const cartButtonRef = useRef<HTMLButtonElement>(null);
     const [isActive, setIsActive] = useState(false);
     const [shouldOpenImmediately, setShouldOpenImmediately] = useState(false);
     const popoverOpenDelay = isActive && !shouldOpenImmediately ? HEADER_PANEL_OPEN_DELAY : 0;
@@ -90,16 +92,22 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
         setIsActive(false);
     }, [isCartEmpty]);
 
-    const handleOnKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-        // the keyboard asks for the popover on purpose, so it does not wait like a passing pointer
-        if (e.key === 'Enter') {
-            setShouldOpenImmediately(true);
-            setIsActive(true);
+    // the button asks for the cart on purpose, so it does not wait like a passing pointer
+    const toggleCart = () => {
+        setShouldOpenImmediately(true);
+        // toggles what the customer sees, so it also opens a popover that still waits for the hover delay
+        setIsActive(!isActiveDelayed);
+    };
+
+    const closeOnEscape = (event: React.KeyboardEvent<HTMLDivElement>) => {
+        if (event.key !== 'Escape' || !isActive) {
+            return;
         }
 
-        if (e.key === 'Escape') {
-            setIsActive(false);
-        }
+        // the focused control closes together with the popover, so the focus returns to the button that opened it,
+        // the state is flushed first to release the focus trap, which would take the focus back
+        flushSync(() => setIsActive(false));
+        cartButtonRef.current?.focus({ preventScroll: true });
     };
 
     const openOnHover = () => {
@@ -129,8 +137,13 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
 
     const cartLink = (
         <ExtendedNextLink
+            // a cart with products is announced and focused by its button, the link is a shortcut for the mouse
+            aria-hidden={isCartEmpty ? undefined : true}
             aria-label={isCartEmpty ? cartAccessibleLabel : undefined}
-            className="vl:flex rounded-control hidden no-underline hover:no-underline"
+            className={twJoin(
+                'vl:flex rounded-control hidden no-underline hover:no-underline',
+                'peer-focus-visible:*:bg-focus-background! peer-focus-visible:*:text-text-default!',
+            )}
             href={cartUrl}
             skeletonType="cart"
             tabIndex={isCartEmpty ? undefined : -1}
@@ -161,46 +174,43 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
 
     return (
         <>
-            {/* biome-ignore lint/a11y/useSemanticElements: The cart wrapper coordinates hover state and nested interactive controls, so it cannot be replaced with a single semantic button. */}
+            {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/noNoninteractiveElementInteractions: The wrapper only follows the pointer over the cart and its popover, the button inside is the control. */}
             <div
-                aria-expanded={isActive}
-                aria-haspopup="menu"
-                aria-label={cartAccessibleLabel}
                 data-tid={TIDs.header_cart}
-                role="button"
-                tabIndex={0}
                 className={twMergeCustom(
-                    'group vl:flex group-has-[[aria-haspopup=menu][aria-expanded=true]]/header:z-aboveOverlay relative outline-hidden',
+                    'group vl:flex group-has-[[aria-haspopup=menu][aria-expanded=true]]/header:z-aboveOverlay relative',
                     className,
                 )}
-                onClick={() => !isDesktop && setIsActive(!isActive)}
-                onKeyDown={(e) => handleOnKeyDown(e)}
+                onKeyDown={closeOnEscape}
                 onMouseEnter={openOnHover}
                 onMouseLeave={() => isDesktop && setIsActive(false)}
                 onTouchEnd={openOnTouch}
             >
-                {cartLink}
-
                 <button
+                    ref={cartButtonRef}
                     aria-expanded={isActive}
                     aria-haspopup="menu"
                     aria-label={cartAccessibleLabel}
-                    tabIndex={-1}
+                    data-tid={TIDs.header_cart_button}
                     title={t('Cart')}
                     className={twJoin(
-                        'vl:hidden rounded-control flex h-full w-full cursor-pointer items-center justify-center border p-3 text-lg no-underline transition-colors hover:no-underline',
+                        // on desktop it lies invisible over the link, which shows its focus and takes the mouse
+                        'peer vl:pointer-events-none vl:absolute vl:inset-0 vl:opacity-0',
+                        'rounded-control flex h-full w-full cursor-pointer items-center justify-center border p-3 text-lg no-underline transition-colors hover:no-underline',
                         'border-button-primary-border-default bg-button-primary-bg-default text-button-primary-text-default',
                         isActiveDelayed &&
                             'hover:border-button-primary-border-hovered hover:bg-button-primary-bg-hovered hover:text-button-primary-text-hovered',
                         'active:border-button-primary-border-active active:bg-button-primary-bg-active active:text-button-primary-text-active',
-                        'group-focus-visible:bg-focus-background group-focus-visible:text-text-default',
+                        'focus-visible:bg-focus-background focus-visible:text-text-default',
                     )}
                     type="button"
-                    onClick={() => setIsActive(!isActive)}
+                    onClick={toggleCart}
                 >
                     <CartIcon className="size-6" />
                     <CartCount count={cart?.items.length ?? 0} />
                 </button>
+
+                {cartLink}
 
                 <Drawer
                     className="flex w-full max-w-137 min-w-0 flex-col overflow-hidden"
@@ -212,7 +222,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                 </Drawer>
 
                 <CartInHeaderPopover isActive={isActiveDelayed}>
-                    <CartInHeaderList />
+                    <CartInHeaderList hideFocusTrap={!isActive} />
                 </CartInHeaderPopover>
             </div>
 

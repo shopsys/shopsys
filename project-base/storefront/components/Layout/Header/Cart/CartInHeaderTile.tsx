@@ -12,7 +12,8 @@ type CartInHeaderTileProps = {
 /**
  * The tile of the cart in the header, shared by the cart and its skeleton, so the header keeps its layout while the
  * cart loads. The minimal width holds the price of a usual purchase, a larger price widens the tile instead of being
- * cut. The focus background answers the focus of any parent, which is the cart link or the cart button around it.
+ * cut. The focus background answers the focus of the link around it, a cart with products gets it from its button in
+ * `CartInHeader`.
  */
 export const CartInHeaderTile: FC<CartInHeaderTileProps> = ({ label, count = 0, isCompact, className }) => (
     <span

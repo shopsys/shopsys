@@ -44,7 +44,7 @@ describe('Cart In Header Tests', () => {
         removeProductFromHeaderCartWithSpinbox(staticData.products.philips32PFL4308.catnum, 1);
         // an empty cart has nothing to preview, so the popover closes and the cart is only a link to the cart page
         cy.getByTID([TIDs.header_cart_popover]).should('not.exist');
-        getHeaderElementByTID(TIDs.header_cart).should('not.have.attr', 'aria-expanded');
+        getHeaderElementByTID(TIDs.header_cart_button).should('not.exist');
         // the removed control took the focus with it, so the focus stays in the cart on its link
         getHeaderElementByTID(TIDs.header_cart_link).should('have.focus');
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(), 'after second remove', {
@@ -104,27 +104,31 @@ describe('Cart In Header Tests', () => {
     });
 
     it('[Cart Header Keyboard] should open the cart by Enter and close it by Escape', () => {
-        getHeaderElementByTID(TIDs.header_cart).focus();
+        getHeaderElementByTID(TIDs.header_cart_button).focus();
         cy.realPress('{enter}');
-        getHeaderElementByTID(TIDs.header_cart).should('have.attr', 'aria-expanded', 'true');
+        getHeaderElementByTID(TIDs.header_cart_button).should('have.attr', 'aria-expanded', 'true');
         cy.getByTID([TIDs.header_cart_popover]).should('be.visible');
 
+        cy.realPress('Tab');
+        cy.getByTID([TIDs.header_cart_popover]).find(':focus').should('exist');
+
         cy.realPress('{esc}');
-        getHeaderElementByTID(TIDs.header_cart).should('have.attr', 'aria-expanded', 'false');
+        getHeaderElementByTID(TIDs.header_cart_button).should('have.attr', 'aria-expanded', 'false');
+        getHeaderElementByTID(TIDs.header_cart_button).should('have.focus');
         cy.getByTID([TIDs.header_cart_popover]).should('not.exist');
     });
 
     it('[Cart Header Hover] should close the cart before opening the account dialog on click', () => {
         getHeaderElementByTID(TIDs.header_homepage_link).realHover({ scrollBehavior: false });
         getHeaderElementByTID(TIDs.header_cart_link).should('be.visible').realHover({ scrollBehavior: false });
-        getHeaderElementByTID(TIDs.header_cart).should('have.attr', 'aria-expanded', 'true');
+        getHeaderElementByTID(TIDs.header_cart_button).should('have.attr', 'aria-expanded', 'true');
         cy.getByTID([TIDs.overlay]).should('be.visible');
 
         getHeaderElementByTID(TIDs.my_account_link)
             .should('be.visible')
             .realHover({ scrollBehavior: false })
             .should('have.attr', 'aria-expanded', 'false');
-        getHeaderElementByTID(TIDs.header_cart).should('have.attr', 'aria-expanded', 'false');
+        getHeaderElementByTID(TIDs.header_cart_button).should('have.attr', 'aria-expanded', 'false');
         cy.getByTID([TIDs.layout_popup]).should('not.exist');
         getHeaderElementByTID(TIDs.my_account_link).click({ scrollBehavior: false });
         cy.getByTID([TIDs.layout_popup, TIDs.login_form]).should('be.visible');
@@ -133,7 +137,7 @@ describe('Cart In Header Tests', () => {
         cy.getByTID([TIDs.overlay]).should('not.exist');
 
         getHeaderElementByTID(TIDs.header_cart_link).should('be.visible').realHover({ scrollBehavior: false });
-        getHeaderElementByTID(TIDs.header_cart).should('have.attr', 'aria-expanded', 'true');
+        getHeaderElementByTID(TIDs.header_cart_button).should('have.attr', 'aria-expanded', 'true');
         getHeaderElementByTID(TIDs.my_account_link).should('have.attr', 'aria-expanded', 'false');
         cy.getByTID([
             TIDs.header,
