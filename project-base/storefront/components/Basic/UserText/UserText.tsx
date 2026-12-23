@@ -3,11 +3,12 @@ import { GrapesJs } from './GrapesJs';
 
 type UserTextProps = {
     htmlContent: string;
+    areImagesLazy?: boolean;
     isGrapesJs?: boolean;
 };
 
-export const UserText: FC<UserTextProps> = ({ htmlContent, isGrapesJs }) => {
-    const htmlWithResponsiveImages = getHtmlWithResponsiveImages(htmlContent);
+export const UserText: FC<UserTextProps> = ({ htmlContent, areImagesLazy, isGrapesJs }) => {
+    const htmlWithResponsiveImages = getHtmlWithResponsiveImages(htmlContent, { areImagesLazy });
 
     if (isGrapesJs) {
         return <GrapesJs content={htmlWithResponsiveImages} />;

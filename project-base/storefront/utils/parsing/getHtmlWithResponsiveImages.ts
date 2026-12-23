@@ -1,6 +1,10 @@
 import { getPublicConfig } from 'envConfig';
 import { getImageProps } from 'next/image';
 
+type HtmlWithResponsiveImagesOptions = {
+    areImagesLazy?: boolean;
+};
+
 const IMAGE_TAG_REGEX = /<img\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 // the size of an image in columns, next to a text or in a flex container depends on its natural size, a text with any of
 // them is treated as a whole, because the container of a particular image is not known without parsing the HTML
@@ -115,17 +119,22 @@ const addMissingAttributes = (imageTag: string, attributes: Record<string, strin
  * Editors save images with the URL of the original file. The browser gets smaller variants in `srcset`, `src` keeps the
  * original, because resized images are disallowed for crawlers in robots.txt.
  */
-export const getHtmlWithResponsiveImages = (html: string): string => {
+export const getHtmlWithResponsiveImages = (
+    html: string,
+    { areImagesLazy = false }: HtmlWithResponsiveImagesOptions = {},
+): string => {
     const isNaturalSizeUsed = NATURAL_SIZE_LAYOUT_REGEX.test(html);
 
     const addResponsiveAttributes = (imageTag: string): string => {
         const src = getAttribute(imageTag, 'src');
+        const lazyAttributes = { loading: areImagesLazy ? 'lazy' : undefined };
 
         if (!src || !isResizableImage(src) || hasAttribute(imageTag, 'srcset')) {
-            return imageTag;
+            return addMissingAttributes(imageTag, lazyAttributes);
         }
 
         return addMissingAttributes(imageTag, {
+            ...lazyAttributes,
             ...getResponsiveAttributes(src, getDisplayedWidth(imageTag), isNaturalSizeUsed),
             ...getDimensionAttributes(imageTag),
         });
