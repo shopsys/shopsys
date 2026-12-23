@@ -107,7 +107,6 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
                             flags={product.flags}
                             percentageDiscount={product.price.percentageDiscount}
                             variant="bestsellers"
-                            visibleItemsConfig={{ flags: true, discount: false }}
                         />
                     </div>
 

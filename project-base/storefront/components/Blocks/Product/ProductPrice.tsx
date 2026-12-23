@@ -11,6 +11,8 @@ type ProductPriceProps = {
     id?: string;
     productPrice: TypeProductPriceFragment | TypeListedProductPriceFragment;
     isPriceFromVisible?: boolean;
+    /** Keeps the price on one line: a discounted product shows only the price after the discount. */
+    isPriceBeforeDiscountHidden?: boolean;
     placeholder?: string;
     textPriceSize?: 'base' | 'lg';
 };
@@ -19,6 +21,7 @@ export const ProductPrice: FC<ProductPriceProps> = ({
     id,
     productPrice,
     isPriceFromVisible,
+    isPriceBeforeDiscountHidden = false,
     placeholder,
     textPriceSize = 'lg',
     className,
@@ -29,6 +32,7 @@ export const ProductPrice: FC<ProductPriceProps> = ({
         !!productPrice.percentageDiscount &&
         productPrice.percentageDiscount > 0 &&
         productPrice.percentageDiscount < 100;
+    const isPriceBeforeDiscountVisible = !isSpecialPrice || !isPriceBeforeDiscountHidden;
 
     if (!isPriceVisible(productPrice.priceWithVat)) {
         return placeholder ?? null;
@@ -40,20 +44,22 @@ export const ProductPrice: FC<ProductPriceProps> = ({
             className={twMergeCustom('flex flex-wrap items-center gap-x-2 gap-y-0.5', className)}
             data-tid={TIDs.product_price}
         >
-            <div
-                className={twMergeCustom(
-                    'font-secondary text-price-default text-lg font-bold whitespace-nowrap',
-                    textPriceSize === 'base' ? 'text-md' : 'text-lg',
-                    isSpecialPrice && 'text-price-before text-sm font-semibold line-through',
-                )}
-            >
-                {productPrice.isPriceFrom && isPriceFromVisible && `${t('From')}\u00A0`}
-                {formatPrice(productPrice.basicPrice.priceWithVat)}
-            </div>
+            {isPriceBeforeDiscountVisible && (
+                <div
+                    className={twMergeCustom(
+                        'font-secondary text-price-default text-lg font-bold whitespace-nowrap',
+                        textPriceSize === 'base' ? 'text-md' : 'text-lg',
+                        isSpecialPrice && 'text-price-before text-sm font-semibold line-through',
+                    )}
+                >
+                    {productPrice.isPriceFrom && isPriceFromVisible && `${t('From')}\u00A0`}
+                    {formatPrice(productPrice.basicPrice.priceWithVat)}
+                </div>
+            )}
 
             {isSpecialPrice && (
                 <>
-                    <Flag type="discount">-{productPrice.percentageDiscount}%</Flag>
+                    {isPriceBeforeDiscountVisible && <Flag type="discount">-{productPrice.percentageDiscount}%</Flag>}
 
                     <div
                         className={twMergeCustom(

@@ -25,35 +25,30 @@ const createProduct = ({
 
 describe('useProductListItemLinkDescription', () => {
     test('describes the product link with every rendered product detail', () => {
-        const { result } = renderHook(() =>
-            useProductListItemLinkDescription(createProduct(), { price: true, storeAvailability: true }),
-        );
+        const { result } = renderHook(() => useProductListItemLinkDescription(createProduct(), true));
 
         expect(result.current.productLinkAriaDescribedBy).toBe(
             `${result.current.priceDescriptionId} ${result.current.availabilityDescriptionId}`,
         );
     });
 
-    test('describes the product link only with details enabled in the visible items configuration', () => {
-        const { result: priceResult } = renderHook(() =>
-            useProductListItemLinkDescription(createProduct(), { price: true }),
-        );
-        const { result: availabilityResult } = renderHook(() =>
-            useProductListItemLinkDescription(createProduct(), { storeAvailability: true }),
+    test('describes the product link without the availability when the card does not show it', () => {
+        const { result } = renderHook(() => useProductListItemLinkDescription(createProduct(), false));
+
+        expect(result.current.productLinkAriaDescribedBy).toBe(result.current.priceDescriptionId);
+    });
+
+    test('describes the product link without the price of a main variant that cannot be bought', () => {
+        const { result } = renderHook(() =>
+            useProductListItemLinkDescription(createProduct({ isMainVariant: true, isSellingDenied: true }), true),
         );
 
-        expect(priceResult.current.productLinkAriaDescribedBy).toBe(priceResult.current.priceDescriptionId);
-        expect(availabilityResult.current.productLinkAriaDescribedBy).toBe(
-            availabilityResult.current.availabilityDescriptionId,
-        );
+        expect(result.current.productLinkAriaDescribedBy).toBeUndefined();
     });
 
     test('omits descriptions which have no rendered content', () => {
         const { result } = renderHook(() =>
-            useProductListItemLinkDescription(createProduct({ isInquiryType: true, priceWithVat: '***' }), {
-                price: true,
-                storeAvailability: true,
-            }),
+            useProductListItemLinkDescription(createProduct({ isInquiryType: true, priceWithVat: '***' }), true),
         );
 
         expect(result.current.productLinkAriaDescribedBy).toBeUndefined();

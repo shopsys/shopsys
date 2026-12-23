@@ -46,11 +46,10 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
     shouldShowProductActionSkeleton,
     toggleProductInComparison,
     toggleProductInWishlist,
-    visibleItemsConfig,
 }) => {
     const { t } = useTranslation();
     const { availabilityDescriptionId, priceDescriptionId, productLinkAriaDescribedBy } =
-        useProductListItemLinkDescription(product, visibleItemsConfig);
+        useProductListItemLinkDescription(product, true);
 
     return (
         <li
@@ -90,11 +89,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                 >
                     <div className="col-start-1 row-start-1 row-end-6 flex items-center justify-center xl:relative xl:block xl:min-h-0">
                         <div className="flex w-full items-center justify-center xl:absolute xl:inset-0">
-                            <ProductListItemImage
-                                product={product}
-                                size="extraSmall"
-                                visibleItemsConfig={{ ...visibleItemsConfig, discount: false, flags: false }}
-                            />
+                            <ProductListItemImage isProductFlagsVisible={false} product={product} size="extraSmall" />
                         </div>
                     </div>
 
@@ -103,7 +98,6 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                             flags={product.flags}
                             percentageDiscount={product.price.percentageDiscount}
                             variant="list"
-                            visibleItemsConfig={visibleItemsConfig}
                         />
                     </div>
 
@@ -120,7 +114,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                         </div>
                     )}
 
-                    {visibleItemsConfig.storeAvailability && !product.isSellingDenied && (
+                    {!product.isSellingDenied && (
                         <ProductAvailability
                             id={availabilityDescriptionId}
                             availability={product.availability}
@@ -139,21 +133,19 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                     tabIndex={allowKeyboardFocus ? 0 : -1}
                 />
 
-                {visibleItemsConfig.reviews && (
-                    <ProductListReviewsSummaryLink
-                        allowKeyboardFocus={allowKeyboardFocus}
-                        className="product-list-reviews z-above xxl:col-start-3 xxl:row-start-1 xxl:row-end-6 xxl:mt-0 xxl:self-center relative col-start-2 row-start-3 mt-1.5 min-w-0"
-                        product={product}
-                    />
-                )}
+                <ProductListReviewsSummaryLink
+                    allowKeyboardFocus={allowKeyboardFocus}
+                    className="product-list-reviews z-above xxl:col-start-3 xxl:row-start-1 xxl:row-end-6 xxl:mt-0 xxl:self-center relative col-start-2 row-start-3 mt-1.5 min-w-0"
+                    product={product}
+                />
             </div>
 
             <div className="flex min-w-0 flex-col items-stretch gap-2 sm:flex-row sm:items-end sm:justify-between md:flex-col md:items-end md:justify-center">
-                {visibleItemsConfig.price && !(product.isMainVariant && product.isSellingDenied) && (
+                {!(product.isMainVariant && product.isSellingDenied) && (
                     <ProductPrice
                         id={priceDescriptionId}
+                        isPriceFromVisible
                         className="justify-end text-right"
-                        isPriceFromVisible={visibleItemsConfig.priceFromWord}
                         productPrice={product.price}
                         textPriceSize="lg"
                     />
@@ -163,35 +155,31 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                     className="ml-auto flex flex-wrap items-center justify-end gap-2"
                     onMouseDownCapture={preventProductActionTextSelection}
                 >
-                    {visibleItemsConfig.productListButtons && (
-                        <div className="flex shrink-0 items-center">
-                            <ProductListItemButtons
-                                allowKeyboardFocus={allowKeyboardFocus}
-                                isProductInComparison={isProductInComparison}
-                                isProductInWishlist={isProductInWishlist}
-                                isComparisonVariantSelection={isComparisonVariantSelection}
-                                isWishlistVariantSelection={isWishlistVariantSelection}
-                                productName={product.fullName}
-                                toggleProductInComparison={toggleProductInComparison}
-                                toggleProductInWishlist={toggleProductInWishlist}
-                            />
-                        </div>
-                    )}
-
-                    {visibleItemsConfig.addToCart && (
-                        <ProductListItemAddToCart
+                    <div className="flex shrink-0 items-center">
+                        <ProductListItemButtons
                             allowKeyboardFocus={allowKeyboardFocus}
-                            buttonSize="medium"
-                            currentCart={currentCart}
-                            gtmMessageOrigin={gtmMessageOrigin}
-                            gtmProductListName={gtmProductListName}
-                            listIndex={listIndex}
-                            product={product}
-                            productActionClassName="w-40 shrink-0 sm:w-44"
-                            shouldShowProductActionSkeleton={shouldShowProductActionSkeleton}
-                            skeletonClassName="h-9 w-40 shrink-0 sm:w-44"
+                            isProductInComparison={isProductInComparison}
+                            isProductInWishlist={isProductInWishlist}
+                            isComparisonVariantSelection={isComparisonVariantSelection}
+                            isWishlistVariantSelection={isWishlistVariantSelection}
+                            productName={product.fullName}
+                            toggleProductInComparison={toggleProductInComparison}
+                            toggleProductInWishlist={toggleProductInWishlist}
                         />
-                    )}
+                    </div>
+
+                    <ProductListItemAddToCart
+                        allowKeyboardFocus={allowKeyboardFocus}
+                        buttonSize="medium"
+                        currentCart={currentCart}
+                        gtmMessageOrigin={gtmMessageOrigin}
+                        gtmProductListName={gtmProductListName}
+                        listIndex={listIndex}
+                        product={product}
+                        productActionClassName="w-40 shrink-0 sm:w-44"
+                        shouldShowProductActionSkeleton={shouldShowProductActionSkeleton}
+                        skeletonClassName="h-9 w-40 shrink-0 sm:w-44"
+                    />
                 </div>
             </div>
         </li>

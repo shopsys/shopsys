@@ -5,26 +5,26 @@ import dynamic from 'next/dynamic';
 import { forwardRef } from 'react';
 import { generateProductImageAlt } from 'utils/productAltText';
 
-import { ProductItemProps } from './ProductListItem';
 import { ProductListItemGallery, ProductListItemGalleryHandle } from './ProductListItemGallery';
 
 const ProductFlags = dynamic(() =>
     import('components/Blocks/Product/ProductFlags').then((component) => component.ProductFlags),
 );
 
+export type ProductListItemImageSizeType = 'extraSmall' | 'small' | 'medium' | 'large' | 'extraLarge';
+
 type ProductListItemImageProps = {
     imageCount?: number;
     isWithImageGallery?: boolean;
-    size: ProductItemProps['size'];
+    size: ProductListItemImageSizeType;
     product: TypeCompactProductFragment;
-    visibleItemsConfig: ProductItemProps['visibleItemsConfig'];
     tid?: string;
     isProductFlagsVisible?: boolean;
 };
 
 export type ProductListItemImageHandle = ProductListItemGalleryHandle;
 
-export const getProductListItemImageSize = (size: ProductItemProps['size']): number => {
+export const getProductListItemImageSize = (size: ProductListItemImageSizeType): number => {
     switch (size) {
         case 'extraLarge':
             return 220;
@@ -42,18 +42,7 @@ export const getProductListItemImageSize = (size: ProductItemProps['size']): num
 };
 
 export const ProductListItemImage = forwardRef<ProductListItemImageHandle, ProductListItemImageProps>(
-    (
-        {
-            product,
-            visibleItemsConfig,
-            size,
-            imageCount = 0,
-            isWithImageGallery = false,
-            tid,
-            isProductFlagsVisible = true,
-        },
-        ref,
-    ) => {
+    ({ product, size, imageCount = 0, isWithImageGallery = false, tid, isProductFlagsVisible = true }, ref) => {
         const imageSize = getProductListItemImageSize(size);
         const imageAlt = generateProductImageAlt(product.fullName, product.mainCategory?.name, product.mainImage?.name);
         const isGalleryEnabled = isWithImageGallery && imageCount > 1;
@@ -99,7 +88,6 @@ export const ProductListItemImage = forwardRef<ProductListItemImageHandle, Produ
                         flags={product.flags}
                         percentageDiscount={product.price.percentageDiscount}
                         variant="grid"
-                        visibleItemsConfig={visibleItemsConfig}
                     />
                 )}
             </div>

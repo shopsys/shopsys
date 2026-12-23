@@ -50,10 +50,10 @@ export const CategoryBestsellersListItem: FC<CategoryBestsellersListItemProps> =
             >
                 <div className="col-start-1 row-start-1 row-end-6 flex w-20 shrink-0 items-center">
                     <ProductListItemImage
+                        isProductFlagsVisible={false}
                         product={product}
                         size="extraSmall"
                         tid={TIDs.category_bestseller_image}
-                        visibleItemsConfig={{ flags: false }}
                     />
                 </div>
 

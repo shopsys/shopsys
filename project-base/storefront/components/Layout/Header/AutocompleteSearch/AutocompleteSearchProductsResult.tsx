@@ -45,10 +45,7 @@ export const AutocompleteSearchProductsResult: FC<AutocompleteSearchProductsResu
                 variant="autocomplete"
                 visibleSliderItems={VISIBLE_SLIDER_ITEMS_AUTOCOMPLETE}
                 productItemProps={{
-                    size: 'small',
-                    textSize: 'xs',
-                    textSizePrice: 'base',
-                    visibleItemsConfig: { price: true, priceFromWord: true },
+                    density: 'compact',
                     onClick: (product) => {
                         onGtmAutocompleteResultClickEventHandler(
                             autocompleteSearchQueryValue,

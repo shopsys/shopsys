@@ -3,7 +3,7 @@ import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TypeCompactProductFragment } from 'graphql/requests/products/fragments/CompactProductFragment.generated';
 import { onGtmProductClickEventHandler } from 'gtm/handlers/onGtmProductClickEventHandler';
 import { forwardRef } from 'react';
-import { ProductItemProps, ProductVisibleItemsConfigType } from './ProductListItem';
+import { ProductItemProps } from './ProductListItem';
 import { ProductListItemGridView } from './ProductListItemGridView';
 
 export type CompactProductItemProps = Pick<
@@ -12,24 +12,18 @@ export type CompactProductItemProps = Pick<
     | 'gtmProductListName'
     | 'gtmMessageOrigin'
     | 'className'
-    | 'size'
-    | 'textSize'
-    | 'textSizePrice'
+    | 'density'
     | 'allowKeyboardFocus'
     | 'highlightBadgeText'
 > & {
     product: TypeCompactProductFragment;
-    visibleItemsConfig?: Pick<
-        ProductVisibleItemsConfigType,
-        'price' | 'flags' | 'discount' | 'priceFromWord' | 'reviews'
-    > & {
-        addToCart?: never;
-        storeAvailability?: never;
-        productListButtons?: never;
-    };
     onClick?: (product: TypeCompactProductFragment, index: number) => void;
 };
 
+/**
+ * A product card without the wishlist, comparison and cart actions, for products loaded
+ * without the stock data the actions need.
+ */
 export const CompactProductListItem = forwardRef<HTMLLIElement, CompactProductItemProps>(
     (
         {
@@ -38,7 +32,6 @@ export const CompactProductListItem = forwardRef<HTMLLIElement, CompactProductIt
             gtmProductListName,
             gtmMessageOrigin: _gtmMessageOrigin,
             onClick,
-            visibleItemsConfig = {},
             allowKeyboardFocus = true,
             ...props
         },
@@ -53,7 +46,6 @@ export const CompactProductListItem = forwardRef<HTMLLIElement, CompactProductIt
                 product={product}
                 forwardedRef={ref}
                 allowKeyboardFocus={allowKeyboardFocus}
-                visibleItemsConfig={visibleItemsConfig}
                 onProductClick={() => {
                     onGtmProductClickEventHandler(product, gtmProductListName, listIndex, url, !canSeePrices);
                     onClick?.(product, listIndex);

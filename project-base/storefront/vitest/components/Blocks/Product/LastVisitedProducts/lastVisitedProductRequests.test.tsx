@@ -23,11 +23,17 @@ vi.mock('components/Blocks/Product/ProductsSlider', () => ({
     ProductsSlider: ({
         products,
         cardVariant,
+        productItemProps,
     }: {
         products: TypeProductsByCatnums['productsByCatnums'];
-        cardVariant: string;
+        cardVariant?: string;
+        productItemProps?: { density?: string };
     }) => (
-        <div data-testid="visited-products" data-card-variant={cardVariant}>
+        <div
+            data-testid="visited-products"
+            data-card-variant={cardVariant ?? 'full'}
+            data-density={productItemProps?.density}
+        >
             {products.map((product) => product.fullName).join(',')}
         </div>
     ),
@@ -69,7 +75,7 @@ const createPage = () => {
 };
 
 describe('shared article and last-visited product requests', () => {
-    test('deduplicates overlapping requests for identical products and keeps compact visited cards', async () => {
+    test('deduplicates overlapping requests for identical products and shows full visited cards in the compact density', async () => {
         const { page, operations, releaseResponse } = createPage();
 
         render(page(true, true));
@@ -79,7 +85,8 @@ describe('shared article and last-visited product requests', () => {
 
         await waitFor(() => expect(screen.getByTestId('article-products')).toHaveTextContent(catnums.join(',')));
         expect(await screen.findByTestId('visited-products')).toHaveTextContent(catnums.join(','));
-        expect(screen.getByTestId('visited-products')).toHaveAttribute('data-card-variant', 'compact');
+        expect(screen.getByTestId('visited-products')).toHaveAttribute('data-card-variant', 'full');
+        expect(screen.getByTestId('visited-products')).toHaveAttribute('data-density', 'compact');
         expect(operations).toEqual(['ProductsByCatnums']);
     });
 

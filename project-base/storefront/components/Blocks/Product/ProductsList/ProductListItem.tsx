@@ -8,23 +8,11 @@ import { onGtmProductClickEventHandler } from 'gtm/handlers/onGtmProductClickEve
 import { forwardRef } from 'react';
 import type { CurrentCartType } from 'types/cart';
 import type { FunctionComponentProps } from 'types/globals';
-import type { ProductListViewModeType } from 'types/product';
+import type { ProductListItemDensityType, ProductListViewModeType } from 'types/product';
 import { isProductSellable } from 'utils/product/isProductSellable';
 import { ProductListItemAddToCart, ProductListItemButtons } from './ProductListItemActions';
 import { ProductListItemGridView } from './ProductListItemGridView';
 import { ProductListItemListView } from './ProductListItemListView';
-import { PREDEFINED_VISIBLE_ITEMS_CONFIGS } from './productListItemConstants';
-
-export type ProductVisibleItemsConfigType = {
-    addToCart?: boolean;
-    productListButtons?: boolean;
-    storeAvailability?: boolean;
-    price?: boolean;
-    flags?: boolean;
-    discount?: boolean;
-    priceFromWord?: boolean;
-    reviews?: boolean;
-};
 
 export type { ProductListViewModeType } from 'types/product';
 
@@ -40,11 +28,8 @@ export type ProductItemProps = {
     isWishlistVariantSelection?: boolean;
     toggleProductInComparison: () => void;
     toggleProductInWishlist: () => void;
-    visibleItemsConfig?: ProductVisibleItemsConfigType;
-    size?: 'extraSmall' | 'small' | 'medium' | 'large' | 'extraLarge';
+    density?: ProductListItemDensityType;
     onClick?: (product: TypeListedProductFragment, index: number) => void;
-    textSize?: 'xs' | 'sm';
-    textSizePrice?: 'base' | 'lg';
     allowKeyboardFocus?: boolean;
     highlightBadgeText?: string;
     productListViewMode?: ProductListViewModeType;
@@ -67,10 +52,7 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
             toggleProductInComparison,
             toggleProductInWishlist,
             className,
-            visibleItemsConfig = PREDEFINED_VISIBLE_ITEMS_CONFIGS.largeItem,
-            size = 'large',
-            textSize = 'sm',
-            textSizePrice = 'lg',
+            density = 'default',
             onClick,
             allowKeyboardFocus = true,
             highlightBadgeText,
@@ -82,10 +64,11 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
     ) => {
         const { url } = useDomainConfig();
         const { canCreateOrder, canSeePrices } = useAuthorization();
-        const isProductActionDependentOnCart =
-            visibleItemsConfig.addToCart && canCreateOrder && isProductSellable(product);
+        // The list layout always holds the full card, the grid one only in the default density.
+        const isFullCard = productListViewMode === 'list' || density === 'default';
+        const isProductActionDependentOnCart = isFullCard && canCreateOrder && isProductSellable(product);
         const shouldShowProductActionSkeleton =
-            !!isProductActionDependentOnCart && currentCart.isCartFetchingOrUnavailable;
+            isProductActionDependentOnCart && currentCart.isCartFetchingOrUnavailable;
 
         const handleProductClick = () => {
             onGtmProductClickEventHandler(product, gtmProductListName, listIndex, url, !canSeePrices);
@@ -111,7 +94,6 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
                     shouldShowProductActionSkeleton={shouldShowProductActionSkeleton}
                     toggleProductInComparison={toggleProductInComparison}
                     toggleProductInWishlist={toggleProductInWishlist}
-                    visibleItemsConfig={visibleItemsConfig}
                     onProductClick={handleProductClick}
                 />
             );
@@ -121,32 +103,27 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
             <ProductListItemGridView
                 allowKeyboardFocus={allowKeyboardFocus}
                 className={className}
+                density={density}
                 forwardedRef={ref}
                 highlightBadgeText={highlightBadgeText}
                 imageCount={imageCount}
                 isWithImageGallery={isWithImageGallery}
                 product={product}
-                size={size}
-                textSize={textSize}
-                textSizePrice={textSizePrice}
-                visibleItemsConfig={visibleItemsConfig}
                 onProductClick={handleProductClick}
                 productListButtons={
-                    visibleItemsConfig.productListButtons && (
-                        <ProductListItemButtons
-                            allowKeyboardFocus={allowKeyboardFocus}
-                            isProductInComparison={isProductInComparison}
-                            isProductInWishlist={isProductInWishlist}
-                            isComparisonVariantSelection={isComparisonVariantSelection}
-                            isWishlistVariantSelection={isWishlistVariantSelection}
-                            productName={product.fullName}
-                            toggleProductInComparison={toggleProductInComparison}
-                            toggleProductInWishlist={toggleProductInWishlist}
-                        />
-                    )
+                    <ProductListItemButtons
+                        allowKeyboardFocus={allowKeyboardFocus}
+                        isProductInComparison={isProductInComparison}
+                        isProductInWishlist={isProductInWishlist}
+                        isComparisonVariantSelection={isComparisonVariantSelection}
+                        isWishlistVariantSelection={isWishlistVariantSelection}
+                        productName={product.fullName}
+                        toggleProductInComparison={toggleProductInComparison}
+                        toggleProductInWishlist={toggleProductInWishlist}
+                    />
                 }
                 availability={
-                    visibleItemsConfig.storeAvailability &&
+                    isFullCard &&
                     !product.isSellingDenied && (
                         <ProductAvailability
                             availability={product.availability}
@@ -157,7 +134,7 @@ export const ProductListItem = forwardRef<HTMLLIElement, ProductItemProps>(
                     )
                 }
                 addToCart={
-                    visibleItemsConfig.addToCart && (
+                    isFullCard && (
                         <ProductListItemAddToCart
                             allowKeyboardFocus={allowKeyboardFocus}
                             currentCart={currentCart}

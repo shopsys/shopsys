@@ -9,26 +9,15 @@ const mockedUseRecommendedProductsQuery = vi.fn();
 vi.mock('components/Blocks/Skeleton/SkeletonModuleProductSlider', () => ({
     SkeletonModuleProductSlider: ({
         isHeadingHidden,
-        productItemProps,
         variant,
         visibleSliderItems,
     }: {
         isHeadingHidden?: boolean;
-        productItemProps?: {
-            size?: string;
-            visibleItemsConfig?: {
-                addToCart?: boolean;
-                storeAvailability?: boolean;
-            };
-        };
         variant?: string;
         visibleSliderItems?: number;
     }) => (
         <div
-            data-add-to-cart={productItemProps?.visibleItemsConfig?.addToCart}
             data-heading-hidden={isHeadingHidden}
-            data-size={productItemProps?.size}
-            data-store-availability={productItemProps?.visibleItemsConfig?.storeAvailability}
             data-testid="recommended-products-skeleton"
             data-variant={variant}
             data-visible-slider-items={visibleSliderItems}
@@ -62,7 +51,7 @@ vi.mock('utils/useDeferredRender', () => ({
 }));
 
 describe('DeferredRecommendedProducts', () => {
-    test('renders the basket popup skeleton through the same wrapper and card configuration as products', () => {
+    test('renders the basket popup skeleton through the same wrapper and slider layout as products', () => {
         mockedUseRecommendedProductsQuery.mockReturnValue([{ data: undefined, fetching: true }]);
 
         render(
@@ -82,9 +71,6 @@ describe('DeferredRecommendedProducts', () => {
         );
         expect(screen.getByRole('heading', { name: 'Recommended for you' })).toBeVisible();
         expect(screen.getByTestId('recommended-products-skeleton')).toHaveAttribute('data-heading-hidden', 'true');
-        expect(screen.getByTestId('recommended-products-skeleton')).toHaveAttribute('data-size', 'medium');
-        expect(screen.getByTestId('recommended-products-skeleton')).toHaveAttribute('data-add-to-cart', 'true');
-        expect(screen.getByTestId('recommended-products-skeleton')).toHaveAttribute('data-store-availability', 'true');
         expect(screen.getByTestId('recommended-products-skeleton')).toHaveAttribute('data-variant', 'basketPopup');
         expect(screen.getByTestId('recommended-products-skeleton')).toHaveAttribute('data-visible-slider-items', '4');
     });

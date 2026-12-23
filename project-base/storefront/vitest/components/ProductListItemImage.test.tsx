@@ -87,7 +87,6 @@ const renderProductImage = (isWithImageGallery = true) =>
                 isWithImageGallery={isWithImageGallery}
                 product={product}
                 size="large"
-                visibleItemsConfig={{ flags: true }}
             />
         </a>,
     );
@@ -95,11 +94,7 @@ const renderProductImage = (isWithImageGallery = true) =>
 describe('ProductListItemImage', () => {
     test.each([null, '', '   ', 'Custom image ALT'])('honors the individual image ALT %j', (name) => {
         render(
-            <ProductListItemImage
-                product={{ ...product, mainImage: { ...product.mainImage, name } }}
-                size="large"
-                visibleItemsConfig={{ flags: true }}
-            />,
+            <ProductListItemImage product={{ ...product, mainImage: { ...product.mainImage, name } }} size="large" />,
         );
 
         expect(screen.getByRole('img')).toHaveAttribute('aria-label', name?.trim() || 'Main category - Test product');
@@ -138,7 +133,7 @@ describe('ProductListItemImage', () => {
                 product={product}
                 size="large"
                 tid={TIDs.category_bestseller_image}
-                visibleItemsConfig={{ flags: false }}
+                isProductFlagsVisible={false}
             />,
         );
 
@@ -186,13 +181,7 @@ describe('ProductListItemImage', () => {
             productImagesQueryMocks.data = { product: { images: galleryImages } };
             rerender(
                 <a href="/test-product">
-                    <ProductListItemImage
-                        imageCount={3}
-                        isWithImageGallery
-                        product={product}
-                        size="large"
-                        visibleItemsConfig={{ flags: true }}
-                    />
+                    <ProductListItemImage imageCount={3} isWithImageGallery product={product} size="large" />
                 </a>,
             );
 
@@ -213,13 +202,7 @@ describe('ProductListItemImage', () => {
         const onProductClick = vi.fn();
         render(
             <a href="/test-product" onClick={onProductClick}>
-                <ProductListItemImage
-                    imageCount={3}
-                    isWithImageGallery
-                    product={product}
-                    size="large"
-                    visibleItemsConfig={{ flags: true }}
-                />
+                <ProductListItemImage imageCount={3} isWithImageGallery product={product} size="large" />
             </a>,
         );
         const galleryTrack = screen.getByRole('list', { name: 'Product media gallery' });

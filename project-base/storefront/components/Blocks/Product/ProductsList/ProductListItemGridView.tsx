@@ -21,17 +21,9 @@ import { useProductListItemLinkDescription } from './useProductListItemLinkDescr
 
 type ProductListItemGridViewProps = Pick<
     ProductItemProps,
-    | 'imageCount'
-    | 'isWithImageGallery'
-    | 'size'
-    | 'textSize'
-    | 'textSizePrice'
-    | 'allowKeyboardFocus'
-    | 'className'
-    | 'highlightBadgeText'
+    'imageCount' | 'isWithImageGallery' | 'density' | 'allowKeyboardFocus' | 'className' | 'highlightBadgeText'
 > & {
     product: TypeCompactProductFragment;
-    visibleItemsConfig: NonNullable<ProductItemProps['visibleItemsConfig']>;
     onProductClick: () => void;
     forwardedRef: Ref<HTMLLIElement>;
     productListButtons?: ReactNode;
@@ -48,19 +40,19 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
     isWithImageGallery = false,
     onProductClick,
     product,
-    size = 'large',
-    textSize = 'sm',
-    textSizePrice = 'lg',
-    visibleItemsConfig,
+    density = 'default',
     productListButtons,
     availability,
     addToCart,
 }) => {
     const { t } = useTranslation();
     const productListItemImageRef = useRef<ProductListItemImageHandle>(null);
+    const isCompact = density === 'compact';
+    const imageSize = isCompact ? 'small' : 'large';
     const isImageGalleryEnabled = isWithImageGallery && (imageCount ?? 0) > 1;
+    const isHeaderVisible = !!highlightBadgeText || !!productListButtons || !isCompact;
     const { availabilityDescriptionId, priceDescriptionId, productLinkAriaDescribedBy } =
-        useProductListItemLinkDescription(product, visibleItemsConfig);
+        useProductListItemLinkDescription(product, !!availability);
 
     return (
         <li
@@ -68,13 +60,13 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
             ref={forwardedRef}
             className={twMergeCustom(
                 'group border-background-more bg-background-more relative flex flex-col rounded-xl border px-2.5 pt-4 pb-2.5 text-left transition-[box-shadow,border-color,background-color,color] duration-200 ease-out select-text sm:px-5 sm:pb-5 pointer-fine:hover:shadow-[0_8px_18px_-12px_rgb(37_40_61/30%),0_2px_6px_-4px_rgb(37_40_61/16%)]',
-                size === 'small' && 'pb-4 sm:pb-4',
+                isCompact && 'pb-4 sm:pb-4',
                 'hover:border-border-less hover:bg-background-default',
                 highlightBadgeText && 'bg-primary-500/20 hover:border-primary-500',
                 className,
             )}
         >
-            {(highlightBadgeText || productListButtons || visibleItemsConfig.flags || visibleItemsConfig.discount) && (
+            {isHeaderVisible && (
                 <div className="z-above relative grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
                     <div className="relative min-w-0">
                         <div className="flex min-h-11 flex-col items-start gap-1">
@@ -84,12 +76,13 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                                 </Flag>
                             )}
 
-                            <ProductFlags
-                                flags={product.flags}
-                                percentageDiscount={product.price.percentageDiscount}
-                                variant="gridHeader"
-                                visibleItemsConfig={visibleItemsConfig}
-                            />
+                            {!isCompact && (
+                                <ProductFlags
+                                    flags={product.flags}
+                                    percentageDiscount={product.price.percentageDiscount}
+                                    variant="gridHeader"
+                                />
+                            )}
                         </div>
                     </div>
 
@@ -123,15 +116,14 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                             isWithImageGallery={isWithImageGallery}
                             product={product}
                             ref={productListItemImageRef}
-                            size={size}
-                            visibleItemsConfig={visibleItemsConfig}
+                            size={imageSize}
                         />
                     </div>
 
                     <h3
                         className={twJoin(
                             'font-secondary group-hover:text-text-default row-start-3 mt-2.5 overflow-hidden font-semibold wrap-break-word group-hover:underline',
-                            textSize === 'xs' ? 'text-xs lg:text-xs' : 'text-sm lg:text-sm',
+                            isCompact ? 'text-xs lg:text-xs' : 'text-sm lg:text-sm',
                         )}
                     >
                         <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
@@ -146,13 +138,14 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                         </div>
                     )}
 
-                    {visibleItemsConfig.price && !(product.isMainVariant && product.isSellingDenied) && (
+                    {!(product.isMainVariant && product.isSellingDenied) && (
                         <ProductPrice
                             id={priceDescriptionId}
+                            isPriceBeforeDiscountHidden={isCompact}
+                            isPriceFromVisible
                             className="row-start-5 mt-2.5 min-h-6 sm:min-h-7"
-                            isPriceFromVisible={visibleItemsConfig.priceFromWord}
                             productPrice={product.price}
-                            textPriceSize={textSizePrice}
+                            textPriceSize={isCompact ? 'base' : 'lg'}
                         />
                     )}
 
@@ -166,7 +159,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                     )}
                 </ExtendedNextLink>
 
-                {visibleItemsConfig.reviews && (
+                {!isCompact && (
                     <ProductListReviewsSummaryLink
                         allowKeyboardFocus={allowKeyboardFocus}
                         className="z-above relative col-start-1 row-start-2 mt-2.5 min-w-0"
@@ -177,7 +170,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
 
                 {isImageGalleryEnabled && (
                     <ProductListItemGalleryControls
-                        imageHeight={getProductListItemImageSize(size)}
+                        imageHeight={getProductListItemImageSize(imageSize)}
                         onNext={() => productListItemImageRef.current?.selectNextImage()}
                         onPrepareGallery={() => productListItemImageRef.current?.prepareGallery()}
                         onPrevious={() => productListItemImageRef.current?.selectPreviousImage()}
