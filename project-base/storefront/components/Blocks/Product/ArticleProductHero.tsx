@@ -60,7 +60,7 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
     return (
         <article
             className={twMergeCustom(
-                'group vl:gap-x-8 rounded-surface bg-background-more hover:border-border-less hover:bg-background-default relative grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[repeat(4,auto)_0_repeat(3,auto)] gap-x-5 border border-transparent p-5 text-left transition md:grid-cols-[240px_minmax(0,1fr)_auto] md:grid-rows-[repeat(3,auto)_0_repeat(3,auto)]',
+                'group vl:gap-x-8 rounded-surface bg-background-more hover:border-border-less hover:bg-background-default pointer-fine:hover:shadow-card-hovered relative grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[repeat(4,auto)_0_repeat(3,auto)] gap-x-5 border border-transparent p-5 text-left transition md:grid-cols-[240px_minmax(0,1fr)_auto] md:grid-rows-[repeat(3,auto)_0_repeat(3,auto)]',
                 product.__typename === 'MainVariant' && 'grid-rows-[repeat(8,auto)] md:grid-rows-[repeat(7,auto)]',
             )}
             data-product-catnum={product.catalogNumber}

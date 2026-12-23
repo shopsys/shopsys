@@ -1,27 +1,12 @@
-import { CartIcon } from 'components/Basic/Icon/CartIcon';
-import { twJoin } from 'tailwind-merge';
+import { CartInHeaderTile } from 'components/Layout/Header/Cart/CartInHeaderTile';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 
 export const SkeletonModuleCartInHeader: FC = () => {
     const { t } = useTranslation();
+
     return (
-        <div className="vl:order-4 order-3 flex">
-            <div className="vl:flex rounded-control border-header-foreground text-header-foreground hidden h-11 min-w-37 cursor-pointer items-center justify-center gap-x-3 border px-3 no-underline transition-all group-hover:shadow-lg hover:no-underline">
-                <span className="relative flex text-lg">
-                    <CartIcon className="size-6" />
-                </span>
-                <span className="font-secondary hidden text-sm font-semibold lg:block">{t('Empty')}</span>
-            </div>
-            <div className="vl:hidden relative">
-                <div
-                    className={twJoin(
-                        'rounded-control flex h-full w-full cursor-pointer items-center justify-center border p-3 text-lg no-underline transition-colors hover:no-underline',
-                        'border-button-primary-border-default bg-button-primary-bg-default text-button-primary-text-default',
-                    )}
-                >
-                    <CartIcon className="size-6" />
-                </div>
-            </div>
+        <div className="vl:order-4 vl:flex order-3 hidden">
+            <CartInHeaderTile label={t('Cart')} />
         </div>
     );
 };

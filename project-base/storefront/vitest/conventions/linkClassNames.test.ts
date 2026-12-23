@@ -36,25 +36,25 @@ const OWN_LINK_STYLE_PATHS = new Set([
     'components/Layout/Header/Navigation/NavigationItem.tsx',
     'components/Layout/Header/Navigation/NavigationPlaceholder.tsx',
 
-    // own interactive families with a selected state: sorting tabs, blog category pills, calendar days, accordions
-    'components/Blocks/BlogSignpost/BlogSignpostCategoryLink.tsx',
+    // own interactive families with a selected state: sorting tabs, calendar days, gallery thumbnails
     'components/Blocks/CartSteps/CartStep.tsx',
     'components/Blocks/Product/ProductsList/ProductListViewModeToggle.tsx',
-    'components/Blocks/PromoCode/PromoCode.tsx',
     'components/Blocks/SortingBar/SortingBarTabs.tsx',
     'components/Forms/DatePicker/datePickerUtils.ts',
     'components/Pages/ProductDetail/ProductDetailGallery/ProductDetailGalleryThumbnails.tsx',
 
-    // availability keeps its status color; a row link (a product image with its name) underlines only the name
-    'components/Blocks/Popup/AddToCartPopup.tsx',
+    // availability keeps its status color, the review count link underlines only its label, an uploaded file name
+    // turns to the link color on hover
     'components/Blocks/Product/ProductAvailability.tsx',
     'components/Blocks/ProductReviews/ProductListReviewsSummaryLink.tsx',
-    'components/Blocks/ProductReviews/ProductReviewItem.tsx',
     'components/Forms/Dropzone/DropzoneControlled.tsx',
-    'components/Layout/Header/Cart/CartInHeaderListItem.tsx',
-    'components/Pages/Cart/CartList/CartListItem.tsx',
 
-    // waiting for a design decision: the label of a choice reacts to hover like a link
+    // a blog article on the homepage is a photo and a name without its own surface, so like a product row it
+    // underlines only the name on hover
+    'components/Blocks/BlogPreview/BlogPreviewMain.tsx',
+    'components/Blocks/BlogPreview/BlogPreviewSide.tsx',
+
+    // a link inside the label of a checkbox (the consents) keeps the link colors over the color of the label
     'components/Forms/Lib/LabelWrapper.tsx',
 
     // developer tools, not part of the shop
