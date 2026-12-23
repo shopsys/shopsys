@@ -26,7 +26,7 @@ You can see a possibility for automation, and you are right. All of this can be 
 make generate-schema
 ```
 
-After this, you should see your hooks generated near your operation files, and the global types file generated in as `/graphql/types.ts`.
+After this, you should see your hooks generated near your operation files, and the global types file generated in as `/graphql/types.ts`. It contains only enums, input types and scalars (`onlyOperationTypes` in `codegen-config.ts`). The generated documents use `gql` from `@urql/core`, so the `graphql` parser does not end up in the client bundle.
 
 ## Generated types and fragments
 
@@ -58,7 +58,7 @@ type OrderProps = {
 };
 ```
 
-Operation-derived aliases are available when they genuinely simplify local code, but are not a goal of fragment cleanup. Use `NonNullable` only where the caller actually checks for a missing value. Do not use schema object types from `graphql/types.ts` as query result types: those describe all available fields, including ones the operation did not select.
+Operation-derived aliases are available when they genuinely simplify local code, but are not a goal of fragment cleanup. Use `NonNullable` only where the caller actually checks for a missing value. Schema object types are not generated, because they describe all available fields, including ones the operation did not select. Use the fragment or operation type of the data instead, and add a fragment when there is none.
 
 ### Choosing fragment boundaries
 

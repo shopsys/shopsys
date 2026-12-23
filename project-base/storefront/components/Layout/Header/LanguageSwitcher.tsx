@@ -4,8 +4,8 @@ import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { GlobeIcon } from 'components/Basic/Icon/GlobeIcon';
 import { Tooltip } from 'components/Basic/Tooltip/Tooltip';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
+import { TypeHreflangLinksFragment } from 'graphql/requests/hreflangLinks/fragments/HreflangLinksFragment.generated';
 import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
-import { TypeHreflangLink } from 'graphql/types';
 import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { LanguageSwitcherItem } from './LanguageSwitcherItem';
@@ -13,7 +13,7 @@ import { menuIconicItemLinkTwClass } from './MenuIconic/MenuIconicElements';
 
 type LanguageSwitcherProps = {
     isCompact?: boolean;
-    hreflangLinks?: TypeHreflangLink[];
+    hreflangLinks?: TypeHreflangLinksFragment[];
 };
 
 export const LanguageSwitcher: FC<LanguageSwitcherProps> = ({ hreflangLinks, isCompact }) => {

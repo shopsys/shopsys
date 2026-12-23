@@ -1,5 +1,5 @@
 import { TypeTransportWithAvailablePaymentsAndStoresFragment } from '../../../graphql/requests/transports/fragments/TransportWithAvailablePaymentsAndStoresFragment.generated';
-import { TypeOpeningHoursOfDay, TypeStoreOpeningStatusEnum } from '../../../graphql/types';
+import { TypeStoreOpeningStatusEnum } from '../../../graphql/types';
 import { staticData } from 'fixtures/demodata';
 import { t, translations } from 'support';
 import { TIDs } from 'tids';
@@ -197,7 +197,8 @@ export const changeDayOfWeekInChangeTransportMutationResponse = (dayOfWeek: numb
     });
 };
 
-export const getStaticOpeningHoursOfDays = (): TypeOpeningHoursOfDay[] => [
+// Not typed by the fragment, which has no __typename; the urql cache needs it, and the assigned response fields check the shape
+export const getStaticOpeningHoursOfDays = () => [
     {
         __typename: 'OpeningHoursOfDay',
         date: '2024-02-19T00:00:00+01:00',

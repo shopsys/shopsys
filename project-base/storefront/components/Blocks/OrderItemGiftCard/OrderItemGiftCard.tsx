@@ -5,14 +5,14 @@ import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
 import { OrderItemPrice } from 'components/Blocks/OrderItemProductCard/OrderItemPrice';
 import { ProductAvailability } from 'components/Blocks/Product/ProductAvailability';
 import { TIDs } from 'cypress/tids';
+import { TypeAvailabilityFragment } from 'graphql/requests/availabilities/fragments/AvailabilityFragment.generated';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
-import { TypeAvailability } from 'graphql/types';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { generateProductImageAlt } from 'utils/productAltText';
 import { twMergeCustom } from 'utils/twMerge';
 
 type OrderItemGiftCardProps = {
-    availability?: TypeAvailability;
+    availability?: TypeAvailabilityFragment;
     mainImage?: TypeImageFragment | null;
     fullName: string;
     categoryName?: string;

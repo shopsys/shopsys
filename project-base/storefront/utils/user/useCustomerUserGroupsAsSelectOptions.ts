@@ -1,9 +1,9 @@
+import { TypeCustomerUserRoleGroupFragment } from 'graphql/requests/customer/fragments/CustomerUserRoleGroupGragment.generated';
 import { useCustomerUserRoleGroupsQuery } from 'graphql/requests/customer/queries/CustomerUserRoleGroupsQuery.generated';
-import { TypeCustomerUserRoleGroup } from 'graphql/types';
 import { RadiobuttonOptionType } from 'types/radiobuttonOptions';
 import { useRedirectOnPermissionsChange } from './useRedirectOnPermissionsChange';
 
-type RoleGroupOption = Pick<TypeCustomerUserRoleGroup, 'uuid' | 'name'>;
+type RoleGroupOption = Pick<TypeCustomerUserRoleGroupFragment, 'uuid' | 'name'>;
 
 export const useCustomerUserGroupsAsRadiobuttonOptions = (
     isDisabled: boolean,

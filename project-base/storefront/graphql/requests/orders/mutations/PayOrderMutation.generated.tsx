@@ -1,7 +1,8 @@
 // @ts-nocheck
 import * as Types from '../../../types';
 
-import gql from 'graphql-tag';
+import { gql } from '@urql/core';
+import { GoPayCreatePaymentSetupFragment } from '../fragments/GoPayCreatePaymentSetupFragment.generated';
 import * as Urql from 'urql';
 export type Omit<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
 /** Internal type. DO NOT USE DIRECTLY. */
@@ -21,13 +22,11 @@ export const PayOrderMutationDocument = gql`
     mutation PayOrderMutation($orderUuid: Uuid!, $orderUrlHash: String) {
   PayOrder(orderUuid: $orderUuid, orderUrlHash: $orderUrlHash) {
     goPayCreatePaymentSetup {
-      gatewayUrl
-      goPayId
-      embedJs
+      ...GoPayCreatePaymentSetupFragment
     }
   }
 }
-    `;
+    ${GoPayCreatePaymentSetupFragment}`;
 
 export function usePayOrderMutation() {
   return Urql.useMutation<TypePayOrderMutation, TypePayOrderMutationVariables>(PayOrderMutationDocument);
