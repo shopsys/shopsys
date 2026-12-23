@@ -3,9 +3,7 @@ import { DeliveryOptionsLink } from 'components/Blocks/Popup/DeliveryOptionsPopu
 import { DeferredLastVisitedProducts } from 'components/Blocks/Product/LastVisitedProducts/DeferredLastVisitedProducts';
 import { useLastVisitedProductView } from 'components/Blocks/Product/LastVisitedProducts/lastVisitedProductsUtils';
 import { ProductEmailDeliveryInfo } from 'components/Blocks/Product/ProductEmailDeliveryInfo';
-import { PRODUCT_VARIANTS_ID } from 'components/Blocks/Product/productActionConstants';
 import { useOpenReviewPopupFromUrl } from 'components/Blocks/ProductReviews/useOpenReviewPopupFromUrl';
-import { getButtonClassName } from 'components/Forms/Button/buttonUtils';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { Webline } from 'components/Layout/Webline/Webline';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
@@ -14,20 +12,17 @@ import { useGtmFriendlyPageReadyEvent } from 'gtm/factories/useGtmFriendlyPageRe
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
 import { useGtmProductDetailViewEvent } from 'gtm/utils/pageReadyEvents/useGtmProductDetailViewEvent';
 import { useRouter } from 'next/router';
-import { type MouseEvent } from 'react';
-import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getUrlWithoutGetParameters } from 'utils/parsing/getUrlWithoutGetParameters';
 import { isProductSellable } from 'utils/product/isProductSellable';
 import { showProductDeliveryOptionsPopup } from 'utils/product/showProductDeliveryOptionsPopup';
-import { twMergeCustom } from 'utils/twMerge';
 import { DeferredProductDetailAccessories } from './ProductDetailAccessories/DeferredProductDetailAccessories';
+import { ProductDetailChooseVariantLink } from './ProductDetailChooseVariantLink';
 import { ProductDetailHeading } from './ProductDetailElements';
 import { ProductDetailGallery } from './ProductDetailGallery';
 import { ProductDetailInfo } from './ProductDetailInfo';
 import { DeferredProductDetailSecondaryActions } from './ProductDetailSecondaryActions/DeferredProductDetailSecondaryActions';
 import { ProductDetailSections } from './ProductDetailSections/ProductDetailSections';
 import { ProductVariantsTable } from './ProductDetailVariantsTable';
-import { scrollToProductVariants } from './scrollToProductVariants';
 
 type ProductDetailMainVariantContentProps = {
     product: TypeMainVariantDetailFragment;
@@ -39,7 +34,6 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
     isProductDetailFetching,
 }) => {
     const router = useRouter();
-    const { t } = useTranslation();
 
     const variantImages = product.variants.reduce((mappedVariantImages, variant) => {
         if (variant.mainImage) {
@@ -52,16 +46,7 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
     const mainVariantImagesWithVariantImages = [...product.images, ...variantImages];
     const sellableVariants = product.variants.filter(isProductSellable);
     const deliveryOptionsProducts = product.variants.filter(showProductDeliveryOptionsPopup);
-
-    const scrollToVariants = (event: MouseEvent<HTMLAnchorElement>) => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-            return;
-        }
-
-        if (scrollToProductVariants()) {
-            event.preventDefault();
-        }
-    };
+    const hasVariants = product.variants.length > 0;
 
     const pageReadyEvent = useGtmFriendlyPageReadyEvent(product);
     useGtmPageReadyEvent(pageReadyEvent, isProductDetailFetching);
@@ -107,18 +92,9 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
                             shortDescription={product.shortDescription}
                         />
 
-                        {product.variants.length > 0 && (
+                        {hasVariants && (
                             <div className="bg-background-more flex flex-col gap-4 rounded-xl p-4 sm:p-5">
-                                <a
-                                    href={`#${PRODUCT_VARIANTS_ID}`}
-                                    className={twMergeCustom(
-                                        getButtonClassName('primary', 'large', false, false),
-                                        'w-full no-underline hover:no-underline sm:max-w-60',
-                                    )}
-                                    onClick={scrollToVariants}
-                                >
-                                    {t('Choose a variant')}
-                                </a>
+                                <ProductDetailChooseVariantLink />
 
                                 {deliveryOptionsProducts.length > 0 && (
                                     <DeliveryOptionsLink products={deliveryOptionsProducts} />
@@ -142,6 +118,7 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
                     files={product.files}
                     initialProductReviews={product.reviews}
                     parameters={product.parameters}
+                    product={hasVariants ? product : undefined}
                     productFullName={product.fullName}
                     productUuid={product.uuid}
                     relatedProducts={product.relatedProducts}

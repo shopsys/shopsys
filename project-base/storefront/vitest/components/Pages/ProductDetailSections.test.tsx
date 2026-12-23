@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { ProductDetailSections } from 'components/Pages/ProductDetail/ProductDetailSections/ProductDetailSections';
+import type { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
+import { createRef } from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
 vi.mock('components/Pages/ProductDetail/ProductDetailSections/ProductDetailSectionNavigation', () => ({
@@ -22,14 +24,16 @@ vi.mock('utils/ui/useHashNavigation', () => ({
     useHashNavigation: () => ({ activeSection: null, scrollToSection: vi.fn() }),
 }));
 
-const renderProductDetailSections = (description: string | null) =>
+const renderProductDetailSections = (description: string | null, product?: TypeProductDetailFragment) =>
     render(
         <ProductDetailSections
             description={description}
             files={[]}
             parameters={[]}
+            product={product}
             productFullName="Product"
             productUuid="product-uuid"
+            purchaseActionRef={createRef<HTMLElement>()}
             relatedProducts={[]}
         />,
     );
@@ -49,5 +53,12 @@ describe('ProductDetailSections', () => {
         expect(screen.getByRole('button', { name: 'Overview' })).toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'Overview' })).toBeInTheDocument();
         expect(screen.getByText('Product description')).toBeInTheDocument();
+    });
+
+    test('keeps the navigation hosting the floating purchase action of a product without sections', () => {
+        renderProductDetailSections(null, { __typename: 'RegularProduct' } as TypeProductDetailFragment);
+
+        expect(screen.getByRole('navigation')).toBeInTheDocument();
+        expect(screen.queryByRole('button')).not.toBeInTheDocument();
     });
 });
