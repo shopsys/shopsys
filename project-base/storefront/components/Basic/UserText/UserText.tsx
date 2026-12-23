@@ -1,3 +1,4 @@
+import { getHtmlWithResponsiveImages } from 'utils/parsing/getHtmlWithResponsiveImages';
 import { GrapesJs } from './GrapesJs';
 
 type UserTextProps = {
@@ -6,9 +7,11 @@ type UserTextProps = {
 };
 
 export const UserText: FC<UserTextProps> = ({ htmlContent, isGrapesJs }) => {
+    const htmlWithResponsiveImages = getHtmlWithResponsiveImages(htmlContent);
+
     if (isGrapesJs) {
-        return <GrapesJs content={htmlContent} />;
+        return <GrapesJs content={htmlWithResponsiveImages} />;
     }
 
-    return <section className="user-text" dangerouslySetInnerHTML={{ __html: htmlContent }} />;
+    return <section className="user-text" dangerouslySetInnerHTML={{ __html: htmlWithResponsiveImages }} />;
 };
