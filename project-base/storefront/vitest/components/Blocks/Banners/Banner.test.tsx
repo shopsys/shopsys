@@ -3,7 +3,7 @@ import { Banner } from 'components/Blocks/Banners/Banner';
 import { BannersSlider } from 'components/Blocks/Banners/BannersSlider';
 import { DomainConfigProvider } from 'components/providers/DomainConfigProvider';
 import type { TypeSliderItemFragment } from 'graphql/requests/sliderItems/fragments/SliderItemFragment.generated';
-import { describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { defaultTestDomainConfig } from 'vitest/helpers/mockPublicConfig';
 
@@ -105,114 +105,123 @@ describe('Banner', () => {
     });
 });
 
+const secondBanner = { ...banner, uuid: 'second', name: 'Documentation', link: '/docs' };
+
+const renderSlider = (sliderItems: TypeSliderItemFragment[]) =>
+    render(
+        <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
+            <BannersSlider sliderItems={sliderItems} />
+        </DomainConfigProvider>,
+    );
+
+const stubReducedMotion = (prefersReducedMotion: boolean) => {
+    const listeners = new Set<() => void>();
+    const mediaQueryList = {
+        matches: prefersReducedMotion,
+        addEventListener: (_type: 'change', listener: () => void) => listeners.add(listener),
+        removeEventListener: (_type: 'change', listener: () => void) => listeners.delete(listener),
+    };
+    vi.stubGlobal('matchMedia', () => mediaQueryList);
+
+    const changeReducedMotion = (matches: boolean) =>
+        act(() => {
+            mediaQueryList.matches = matches;
+            listeners.forEach((listener) => listener());
+        });
+
+    return changeReducedMotion;
+};
+
 describe('BannersSlider', () => {
+    beforeEach(() => {
+        stubReducedMotion(false);
+        vi.stubGlobal(
+            'ResizeObserver',
+            class ResizeObserver {
+                constructor(private readonly callback: () => void) {}
+                disconnect() {}
+                observe() {
+                    this.callback();
+                }
+            },
+        );
+        Element.prototype.animate = vi.fn(() => ({ playState: 'finished', cancel: vi.fn() }) as unknown as Animation);
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        vi.useRealTimers();
+        delete (Element.prototype as Partial<Element>).animate;
+    });
+
     test('suppresses the click following a mouse drag but allows a new click', () => {
-        vi.stubGlobal('matchMedia', () => ({ matches: true }));
-        try {
-            const secondBanner = { ...banner, uuid: 'second', link: 'https://example.com/second' };
-            render(
-                <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
-                    <BannersSlider sliderItems={[banner, secondBanner]} />
-                </DomainConfigProvider>,
-            );
+        renderSlider([banner, secondBanner]);
 
-            const firstLink = screen.getByRole('link');
-            expect(firstLink).toHaveAttribute('href', banner.link);
-            fireEvent.mouseDown(firstLink, { clientX: 200 });
-            fireEvent.mouseMove(firstLink, { clientX: 40 });
-            fireEvent.mouseUp(firstLink, { clientX: 40 });
-            expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
-            expect(fireEvent.click(firstLink, { detail: 1 })).toBe(false);
+        const firstLink = screen.getByRole('link');
+        expect(firstLink).toHaveAttribute('href', banner.link);
+        fireEvent.mouseDown(firstLink, { clientX: 200 });
+        fireEvent.mouseMove(firstLink, { clientX: 40 });
+        fireEvent.mouseUp(firstLink, { clientX: 40 });
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
+        expect(fireEvent.click(firstLink, { detail: 1 })).toBe(false);
 
-            const secondLink = screen.getByRole('link');
-            fireEvent.mouseDown(secondLink, { clientX: 40 });
-            fireEvent.mouseUp(secondLink, { clientX: 40 });
-            expect(fireEvent.click(secondLink, { detail: 1 })).toBe(true);
+        const secondLink = screen.getByRole('link');
+        fireEvent.mouseDown(secondLink, { clientX: 40 });
+        fireEvent.mouseUp(secondLink, { clientX: 40 });
+        expect(fireEvent.click(secondLink, { detail: 1 })).toBe(true);
 
-            fireEvent.mouseDown(secondLink, { clientX: 200 });
-            fireEvent.mouseMove(secondLink, { clientX: 40 });
-            fireEvent.mouseUp(secondLink, { clientX: 40 });
-            expect(screen.getByRole('link')).toBe(firstLink);
-        } finally {
-            vi.unstubAllGlobals();
-        }
+        fireEvent.mouseDown(secondLink, { clientX: 200 });
+        fireEvent.mouseMove(secondLink, { clientX: 40 });
+        fireEvent.mouseUp(secondLink, { clientX: 40 });
+        expect(screen.getByRole('link')).toBe(firstLink);
     });
 
     test.each(['touchEnd', 'touchCancel'] as const)('pauses rotation during touch and resumes after %s', (endTouch) => {
         vi.useFakeTimers();
-        vi.stubGlobal('matchMedia', () => ({ matches: true }));
-        try {
-            const secondBanner = { ...banner, uuid: 'second', link: '/second' };
-            render(
-                <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
-                    <BannersSlider sliderItems={[banner, secondBanner]} />
-                </DomainConfigProvider>,
-            );
+        renderSlider([banner, secondBanner]);
 
-            const link = screen.getByRole('link');
-            expect(link).toHaveAttribute('href', banner.link);
-            act(() => vi.advanceTimersByTime(4900));
-            fireEvent.touchStart(link, { touches: [{ target: link, clientX: 10, clientY: 10 }] });
-            act(() => vi.advanceTimersByTime(200));
-            expect(screen.getByRole('link')).toBe(link);
+        const link = screen.getByRole('link');
+        expect(link).toHaveAttribute('href', banner.link);
+        act(() => vi.advanceTimersByTime(4900));
+        fireEvent.touchStart(link, { touches: [{ target: link, clientX: 10, clientY: 10 }] });
+        act(() => vi.advanceTimersByTime(200));
+        expect(screen.getByRole('link')).toBe(link);
 
-            fireEvent[endTouch](link, { touches: [] });
-            act(() => vi.advanceTimersByTime(4999));
-            expect(screen.getByRole('link')).toBe(link);
-            act(() => vi.advanceTimersByTime(1));
-            expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
-        } finally {
-            vi.unstubAllGlobals();
-            vi.useRealTimers();
-        }
+        fireEvent[endTouch](link, { touches: [] });
+        act(() => vi.advanceTimersByTime(4999));
+        expect(screen.getByRole('link')).toBe(link);
+        act(() => vi.advanceTimersByTime(1));
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
     });
 
     test('shows the last selection immediately when a slide animation is interrupted', () => {
-        vi.stubGlobal('matchMedia', () => ({ matches: false }));
-        try {
-            const banners = [
-                banner,
-                { ...banner, uuid: 'second', link: '/second' },
-                { ...banner, uuid: 'third', link: '/third' },
-            ];
-            render(
-                <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
-                    <BannersSlider sliderItems={banners} />
-                </DomainConfigProvider>,
-            );
+        renderSlider([banner, secondBanner, { ...banner, uuid: 'third', link: '/third' }]);
 
-            const track = screen.getByRole('link').parentElement!;
-            Object.defineProperty(track, 'clientWidth', { value: 500 });
-            const animation = { playState: 'running', cancel: vi.fn() };
-            const animate = vi.fn().mockReturnValue(animation);
-            for (const link of Array.from(track.children)) {
-                link.firstElementChild!.animate = animate;
-            }
-            const [firstDot, secondDot, thirdDot] = screen.getAllByRole('button');
-            expect(firstDot).toHaveAttribute('aria-current', 'true');
-            fireEvent.click(thirdDot, { detail: 1 });
-            expect(track.scrollLeft).toBe(1000);
-            expect(animate).toHaveBeenCalledTimes(2);
-            fireEvent.click(secondDot, { detail: 1 });
-            expect(track.scrollLeft).toBe(500);
-            expect(animation.cancel).toHaveBeenCalled();
-            expect(animate).toHaveBeenCalledTimes(2);
-            expect(screen.getByRole('link')).toHaveAttribute('href', '/second');
-        } finally {
-            vi.unstubAllGlobals();
+        const track = screen.getByRole('link').parentElement!;
+        Object.defineProperty(track, 'clientWidth', { value: 500 });
+        const animation = { playState: 'running', cancel: vi.fn() };
+        const animate = vi.fn().mockReturnValue(animation);
+        for (const link of Array.from(track.children)) {
+            link.firstElementChild!.animate = animate;
         }
+        const [firstDot, secondDot, thirdDot] = screen.getAllByRole('button', { name: /^Go to slide/ });
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
+        fireEvent.click(thirdDot, { detail: 1 });
+        expect(track.scrollLeft).toBe(1000);
+        expect(animate).toHaveBeenCalledTimes(2);
+        fireEvent.click(secondDot, { detail: 1 });
+        expect(track.scrollLeft).toBe(500);
+        expect(animation.cancel).toHaveBeenCalled();
+        expect(animate).toHaveBeenCalledTimes(2);
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
     });
 
     test('updates the active banner and navigation after a native horizontal scroll', () => {
-        render(
-            <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
-                <BannersSlider sliderItems={[banner, { ...banner, uuid: 'second', link: '/second' }]} />
-            </DomainConfigProvider>,
-        );
+        renderSlider([banner, secondBanner]);
 
         const firstLink = screen.getByRole('link');
         const track = firstLink.parentElement!;
-        const [firstDot, secondDot] = screen.getAllByRole('button');
+        const [firstDot, secondDot] = screen.getAllByRole('button', { name: /^Go to slide/ });
         expect(firstDot).toHaveAttribute('aria-current', 'true');
         expect(firstLink).toHaveAttribute('href', banner.link);
         Object.defineProperty(track, 'clientWidth', { value: 500 });
@@ -221,55 +230,169 @@ describe('BannersSlider', () => {
 
         expect(secondDot).toHaveAttribute('aria-current', 'true');
         expect(firstLink).toHaveAttribute('tabindex', '-1');
-        expect(screen.getByRole('link')).toHaveAttribute('href', '/second');
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
+    });
+
+    test('moves to the neighbouring banner in both directions, including around the ends', () => {
+        renderSlider([banner, secondBanner, { ...banner, uuid: 'third', link: '/third' }]);
+
+        const previousButton = screen.getByRole('button', { name: 'Previous banner' });
+        const nextButton = screen.getByRole('button', { name: 'Next banner' });
+        fireEvent.click(previousButton, { detail: 1 });
+        expect(screen.getByRole('link')).toHaveAttribute('href', '/third');
+
+        fireEvent.click(nextButton, { detail: 1 });
+        expect(screen.getByRole('link')).toHaveAttribute('href', banner.link);
+
+        act(() => nextButton.focus());
+        fireEvent.click(nextButton, { detail: 0 });
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
+        expect(nextButton).toHaveFocus();
+    });
+
+    test('announces the active banner only while the banners do not rotate on their own', () => {
+        renderSlider([banner, secondBanner]);
+
+        const announcement = screen.getByText('{{ slideName }}, slide {{ current }} of {{ total }}');
+        expect(announcement).toHaveAttribute('aria-live', 'off');
+
+        act(() => screen.getByRole('button', { name: 'Next banner' }).focus());
+        expect(announcement).toHaveAttribute('aria-live', 'polite');
+    });
+
+    test('keeps the active or keyboard-focused name in the middle of the scrollable names', () => {
+        renderSlider([banner, secondBanner]);
+
+        const secondName = screen.getByRole('button', { name: /^Go to slide/, current: false });
+        const nameList = secondName.parentElement!;
+        Object.defineProperty(nameList, 'clientWidth', { value: 500 });
+        Object.defineProperty(secondName, 'clientWidth', { value: 100 });
+        Object.defineProperty(secondName, 'offsetLeft', { value: 900 });
+        fireEvent.click(screen.getByRole('button', { name: 'Next banner' }), { detail: 1 });
+
+        expect(secondName).toHaveAttribute('aria-current', 'true');
+        expect(nameList.scrollLeft).toBe(700);
+
+        const firstName = nameList.firstElementChild as HTMLElement;
+        Object.defineProperty(firstName, 'clientWidth', { value: 100 });
+        Object.defineProperty(firstName, 'offsetLeft', { value: 300 });
+        act(() => firstName.focus());
+        expect(nameList.scrollLeft).toBe(100);
     });
 
     test('keeps links with their banners and pauses rotation while navigating the slider', () => {
         vi.useFakeTimers();
-        vi.stubGlobal('matchMedia', () => ({ matches: true }));
-        try {
-            const secondBanner = { ...banner, uuid: 'second', name: 'Documentation', link: '/docs' };
-            render(
-                <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
-                    <BannersSlider sliderItems={[banner, secondBanner]} />
-                    <button type="button">Outside slider</button>
-                </DomainConfigProvider>,
-            );
+        render(
+            <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
+                <BannersSlider sliderItems={[banner, secondBanner]} />
+                <button type="button">Outside slider</button>
+            </DomainConfigProvider>,
+        );
 
-            const firstLink = screen.getByRole('link');
-            const [firstDot, secondDot, outside] = screen.getAllByRole('button');
-            expect(firstLink).toHaveAttribute('href', banner.link);
-            expect(firstDot).toHaveAttribute('aria-current', 'true');
-            act(() => firstLink.focus());
-            act(() => secondDot.focus());
-            act(() => vi.advanceTimersByTime(5500));
-            expect(secondDot).toHaveFocus();
-            expect(firstDot).toHaveAttribute('aria-current', 'true');
+        const firstLink = screen.getByRole('link');
+        const [firstDot, secondDot] = screen.getAllByRole('button', { name: /^Go to slide/ });
+        const outside = screen.getByRole('button', { name: 'Outside slider' });
+        expect(firstLink).toHaveAttribute('href', banner.link);
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
+        act(() => firstLink.focus());
+        act(() => secondDot.focus());
+        act(() => vi.advanceTimersByTime(5500));
+        expect(secondDot).toHaveFocus();
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
 
-            fireEvent.click(secondDot, { detail: 1 });
-            expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
-            expect(firstLink).toBeInTheDocument();
-            expect(firstLink).toHaveAttribute('href', banner.link);
+        fireEvent.click(secondDot, { detail: 1 });
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
+        expect(firstLink).toBeInTheDocument();
+        expect(firstLink).toHaveAttribute('href', banner.link);
 
-            expect(secondDot).toHaveFocus();
-            fireEvent.click(firstDot, { detail: 0 });
-            expect(firstLink).toHaveFocus();
-            act(() => firstDot.focus());
-            fireEvent.click(firstDot, { detail: 0 });
-            expect(firstLink).toHaveFocus();
+        expect(secondDot).toHaveFocus();
+        fireEvent.click(firstDot, { detail: 0 });
+        expect(firstLink).toHaveFocus();
+        act(() => firstDot.focus());
+        fireEvent.click(firstDot, { detail: 0 });
+        expect(firstLink).toHaveFocus();
 
-            fireEvent.pointerEnter(firstLink, { pointerType: 'mouse' });
-            act(() => outside.focus());
-            act(() => vi.advanceTimersByTime(5500));
-            expect(firstDot).toHaveAttribute('aria-current', 'true');
-            fireEvent.pointerLeave(firstLink, { pointerType: 'mouse' });
-            act(() => vi.advanceTimersByTime(4999));
-            expect(firstDot).toHaveAttribute('aria-current', 'true');
-            act(() => vi.advanceTimersByTime(1));
-            expect(secondDot).toHaveAttribute('aria-current', 'true');
-        } finally {
-            vi.unstubAllGlobals();
-            vi.useRealTimers();
-        }
+        fireEvent.pointerEnter(firstLink, { pointerType: 'mouse' });
+        act(() => outside.focus());
+        act(() => vi.advanceTimersByTime(5500));
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
+        fireEvent.pointerLeave(firstLink, { pointerType: 'mouse' });
+        act(() => vi.advanceTimersByTime(4999));
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
+        act(() => vi.advanceTimersByTime(1));
+        expect(secondDot).toHaveAttribute('aria-current', 'true');
+    });
+
+    test('pauses rotation until the customer starts it again and starts it even while the button is focused and hovered', () => {
+        vi.useFakeTimers();
+        renderSlider([banner, secondBanner]);
+
+        const firstLink = screen.getByRole('link');
+        const [firstDot, secondDot] = screen.getAllByRole('button', { name: /^Go to slide/ });
+        const rotationButton = screen.getByRole('button', { name: 'Pause banner rotation' });
+        expect(screen.getAllByRole('button')[0]).toBe(rotationButton);
+        act(() => rotationButton.focus());
+        fireEvent.pointerOver(rotationButton, { pointerType: 'mouse' });
+        act(() => vi.advanceTimersByTime(15000));
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
+
+        fireEvent.click(rotationButton, { detail: 1 });
+        expect(rotationButton).toHaveAccessibleName('Start banner rotation');
+        act(() => rotationButton.blur());
+        fireEvent.pointerLeave(rotationButton, { pointerType: 'mouse' });
+        act(() => vi.advanceTimersByTime(15000));
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
+
+        act(() => rotationButton.focus());
+        fireEvent.pointerOver(rotationButton, { pointerType: 'mouse' });
+        fireEvent.click(rotationButton, { detail: 1 });
+        expect(rotationButton).toHaveAccessibleName('Pause banner rotation');
+        expect(rotationButton).toHaveFocus();
+        act(() => vi.advanceTimersByTime(5000));
+        expect(secondDot).toHaveAttribute('aria-current', 'true');
+
+        fireEvent.pointerOver(firstLink, { pointerType: 'mouse' });
+        act(() => vi.advanceTimersByTime(15000));
+        expect(secondDot).toHaveAttribute('aria-current', 'true');
+    });
+
+    test('does not rotate with reduced motion, keeps manual navigation and follows a runtime system change', () => {
+        vi.useFakeTimers();
+        const changeReducedMotion = stubReducedMotion(true);
+        renderSlider([banner, secondBanner]);
+
+        const [firstDot, secondDot] = screen.getAllByRole('button', { name: /^Go to slide/ });
+        act(() => vi.advanceTimersByTime(15000));
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
+        expect(screen.getByRole('button', { name: 'Start banner rotation' })).toBeVisible();
+
+        fireEvent.click(secondDot, { detail: 1 });
+        expect(secondDot).toHaveAttribute('aria-current', 'true');
+        expect(Element.prototype.animate).not.toHaveBeenCalled();
+
+        changeReducedMotion(false);
+        expect(screen.getByRole('button', { name: 'Pause banner rotation' })).toBeVisible();
+        act(() => vi.advanceTimersByTime(5000));
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
+
+        changeReducedMotion(true);
+        act(() => vi.advanceTimersByTime(15000));
+        expect(firstDot).toHaveAttribute('aria-current', 'true');
+    });
+
+    test('lets a reduced-motion customer start the rotation explicitly', () => {
+        vi.useFakeTimers();
+        stubReducedMotion(true);
+        renderSlider([banner, secondBanner]);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Start banner rotation' }), { detail: 1 });
+        act(() => vi.advanceTimersByTime(5000));
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
+    });
+
+    test('shows no rotation button for a single banner', () => {
+        renderSlider([banner]);
+
+        expect(screen.queryByRole('button')).not.toBeInTheDocument();
     });
 });
