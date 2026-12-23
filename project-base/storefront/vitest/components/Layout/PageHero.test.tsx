@@ -29,4 +29,20 @@ describe('PageHero', () => {
             expect(screen.getByRole(descriptionRole)).toHaveTextContent('Dynamic page description');
         },
     );
+
+    test('renders the given actions under the description', () => {
+        render(
+            <PageHero
+                actions={<button type="button">Page action</button>}
+                description="Page description"
+                icon={TestIcon}
+                title="Page title"
+            />,
+        );
+
+        const description = screen.getByText('Page description');
+        const action = screen.getByRole('button', { name: 'Page action' });
+
+        expect(description.compareDocumentPosition(action)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
 });

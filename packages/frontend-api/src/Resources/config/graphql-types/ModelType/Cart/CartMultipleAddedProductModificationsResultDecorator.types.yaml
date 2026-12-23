@@ -5,4 +5,4 @@ CartMultipleAddedProductModificationsResultDecorator:
         fields:
             notAddedProductNames:
                 type: "[String!]!"
-                description: "Names of all order items that could not be added to the cart, including the items whose product is no longer available"
+                description: "Names of all products that could not be added to the cart by AddOrderItemsToCart or AddProductsToCart, including the order items whose product is no longer available"

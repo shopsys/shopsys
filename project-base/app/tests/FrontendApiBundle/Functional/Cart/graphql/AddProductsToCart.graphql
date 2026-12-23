@@ -1,0 +1,16 @@
+mutation AddProductsToCart($cartUuid: Uuid, $items: [AddProductsToCartItemInput!]!) {
+    AddProductsToCart(input: { cartUuid: $cartUuid, items: $items }) {
+        uuid
+        items {
+            quantity
+            product {
+                uuid
+            }
+        }
+        modifications {
+            multipleAddedProductModifications {
+                notAddedProductNames
+            }
+        }
+    }
+}

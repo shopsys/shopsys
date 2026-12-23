@@ -37,6 +37,10 @@ const MUTATION_ERROR_CONFIG: Partial<Record<string, MutationErrorConfig>> = {
         errorType: 'add-order-items-error',
         gtmOrigin: GtmMessageOriginType.other,
     },
+    AddProductsToCartMutation: {
+        errorType: 'add-to-cart-error',
+        gtmOrigin: GtmMessageOriginType.other,
+    },
     ApplyCodeToCartMutation: {
         errorType: 'apply-code-error',
         gtmOrigin: GtmMessageOriginType.cart,

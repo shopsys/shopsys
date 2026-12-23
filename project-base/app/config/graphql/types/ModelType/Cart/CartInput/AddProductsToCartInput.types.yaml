@@ -1,0 +1,4 @@
+AddProductsToCartInput:
+    type: input-object
+    inherits:
+        - 'AddProductsToCartInputDecorator'

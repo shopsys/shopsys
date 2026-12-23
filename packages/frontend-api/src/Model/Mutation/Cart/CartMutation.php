@@ -11,11 +11,14 @@ use Shopsys\FrontendApiBundle\Model\Cart\AddToCartResult;
 use Shopsys\FrontendApiBundle\Model\Cart\CartApiFacade;
 use Shopsys\FrontendApiBundle\Model\Cart\CartWatcherFacade;
 use Shopsys\FrontendApiBundle\Model\Cart\CartWithModificationsResult;
+use Shopsys\FrontendApiBundle\Model\Error\InvalidArgumentUserError;
 use Shopsys\FrontendApiBundle\Model\Mutation\AbstractMutation;
 use Shopsys\FrontendApiBundle\Model\Order\OrderApiFacade;
 
 class CartMutation extends AbstractMutation
 {
+    protected const int ADD_PRODUCTS_TO_CART_MAX_ITEMS = 100;
+
     public function __construct(
         protected readonly CartApiFacade $cartApiFacade,
         protected readonly CurrentCustomerUser $currentCustomerUser,
@@ -49,6 +52,33 @@ class CartMutation extends AbstractMutation
         $cartWithModifications = $this->cartWatcherFacade->getCheckedCartWithModifications($cart);
 
         return new AddToCartResult($cartWithModifications, $addProductResult);
+    }
+
+    public function addProductsToCartMutation(
+        Argument $argument,
+        InputValidator $validator,
+    ): CartWithModificationsResult {
+        $input = $argument['input'];
+
+        // overblog drops a Count constraint on a field that also cascades, so the size of the list is checked here
+        if (count($input['items']) > static::ADD_PRODUCTS_TO_CART_MAX_ITEMS) {
+            throw new InvalidArgumentUserError(
+                sprintf('At most %d products can be added to the cart at once.', static::ADD_PRODUCTS_TO_CART_MAX_ITEMS),
+            );
+        }
+
+        $validator->validate();
+
+        $customerUser = $this->currentCustomerUser->findCurrentCustomerUser();
+
+        $cart = $this->cartApiFacade->getCartCreateIfNotExists($customerUser, $input['cartUuid']);
+
+        $notAddedProductNames = $this->cartApiFacade->addProductsToCart($input['items'], $cart);
+
+        $cartWithModificationsResult = $this->cartWatcherFacade->getCheckedCartWithModifications($cart);
+        $cartWithModificationsResult->addProductNamesNotAddedByMultipleAddition($notAddedProductNames);
+
+        return $cartWithModificationsResult;
     }
 
     public function removeFromCartMutation(Argument $argument, InputValidator $validator): ?CartWithModificationsResult
