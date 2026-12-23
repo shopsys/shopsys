@@ -1,4 +1,5 @@
 import { Variables } from '@urql/exchange-graphcache';
+import { getAdvertsQueryVariables } from 'components/Blocks/Adverts/getAdvertsQueryVariables';
 import { AdvertsQueryDocument } from 'graphql/requests/adverts/queries/AdvertsQuery.generated';
 import { ArticlesQueryDocument } from 'graphql/requests/articlesInterface/articles/queries/ArticlesQuery.generated';
 import { CurrentCustomerUserAuthQueryDocument } from 'graphql/requests/customer/queries/CurrentCustomerUserAuthQuery.generated';
@@ -27,7 +28,7 @@ const getLayoutOnlyQueries = (seoPageSlug: string | null): QueriesArray<any> => 
             first: 100,
         },
     },
-    { query: AdvertsQueryDocument, variables: { positionNames: ['header', 'footer'], categoryUuid: null } },
+    { query: AdvertsQueryDocument, variables: getAdvertsQueryVariables('header') },
     { query: SettingsQueryDocument },
     ...(seoPageSlug ? [{ query: SeoPageQueryDocument, variables: { pageSlug: seoPageSlug } }] : []),
 ];

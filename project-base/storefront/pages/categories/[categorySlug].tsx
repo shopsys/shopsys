@@ -1,3 +1,4 @@
+import { getAdvertsQueryVariables } from 'components/Blocks/Adverts/getAdvertsQueryVariables';
 import { getEndCursor } from 'components/Blocks/Product/Filter/utils/getEndCursor';
 import { CommonLayout } from 'components/Layout/CommonLayout';
 import { PageDefer } from 'components/Layout/PageDefer';
@@ -6,7 +7,9 @@ import {
     useCategoryDetailData,
     useHandleDefaultFiltersUpdate,
 } from 'components/Pages/CategoryDetail/categoryDetailUtils';
+import { AdvertSeedProvider } from 'components/providers/AdvertSeedProvider';
 import { DEFAULT_PAGE_SIZE } from 'config/constants';
+import { AdvertsQueryDocument } from 'graphql/requests/adverts/queries/AdvertsQuery.generated';
 import {
     CategoryDetailQueryDocument,
     TypeCategoryDetailQuery,
@@ -15,6 +18,7 @@ import {
 import { CategoryProductsQueryDocument } from 'graphql/requests/products/queries/CategoryProductsQuery.generated';
 import { NextPage } from 'next';
 import dynamic from 'next/dynamic';
+import type { Client, OperationResult } from 'urql';
 import { createClient } from 'urql/createClient';
 import { getBasePathWithLocale } from 'utils/domain/domainUtils';
 import { handleServerSideErrorResponseForFriendlyUrls } from 'utils/errors/handleServerSideErrorResponseForFriendlyUrls';
@@ -40,7 +44,7 @@ const Error404Content = dynamic(
     { ssr: false },
 );
 
-const CategoryDetailPage: NextPage<ServerSidePropsType> = () => {
+const CategoryDetailPage: NextPage<ServerSidePropsType> = ({ advertSeed }) => {
     const currentFilter = useCurrentFilterQuery();
     const currentSort = useCurrentSortQuery();
     const { categoryData, isFetchingVisible } = useCategoryDetailData(currentFilter);
@@ -66,11 +70,29 @@ const CategoryDetailPage: NextPage<ServerSidePropsType> = () => {
                 defaultTitle={categoryData?.name}
             >
                 {!!categoryData && (
-                    <CategoryDetailContent category={categoryData} isFetchingVisible={isFetchingVisible} />
+                    <AdvertSeedProvider advertSeed={advertSeed}>
+                        <CategoryDetailContent category={categoryData} isFetchingVisible={isFetchingVisible} />
+                    </AdvertSeedProvider>
                 )}
             </CommonLayout>
         </PageDefer>
     );
+};
+
+// visitors can read the seed in the page data, Math.random() would let them predict other random numbers of the server
+const getRandomAdvertSeed = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+
+const prefetchProductListAdverts = async (
+    client: Client,
+    categoryDetailResponsePromise: Promise<OperationResult<TypeCategoryDetailQuery>>,
+) => {
+    const { data } = await categoryDetailResponsePromise;
+
+    if (data?.category) {
+        const variables = getAdvertsQueryVariables('productListSecondRow', data.category.uuid);
+
+        await client.query(AdvertsQueryDocument, variables).toPromise();
+    }
 };
 
 export const getServerSideProps = getServerSidePropsWrapper(
@@ -120,6 +142,7 @@ export const getServerSideProps = getServerSidePropsWrapper(
                 categoryDetailResponsePromise,
                 categoryProductsResponsePromise,
                 prefetchLayoutQueries({ client, context, domainConfig }),
+                prefetchProductListAdverts(client, categoryDetailResponsePromise),
             ]);
 
             const serverSideCategoryDetailErrorResponse = handleServerSideErrorResponseForFriendlyUrls(
@@ -153,6 +176,7 @@ export const getServerSideProps = getServerSidePropsWrapper(
                 ssrExchange,
                 context,
                 domainConfig,
+                additionalProps: { advertSeed: getRandomAdvertSeed() },
                 pageQueryResults: [categoryDetailResponse, categoryProductsResponse],
             });
         },
