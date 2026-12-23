@@ -4,51 +4,33 @@ import { TypeArticlePlacementTypeEnum } from 'graphql/types';
 import { FooterArticle } from 'types/footerArticle';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 
-export const useFooterArticles = () => {
+const FOOTER_PLACEMENTS = [
+    TypeArticlePlacementTypeEnum.Footer1,
+    TypeArticlePlacementTypeEnum.Footer2,
+    TypeArticlePlacementTypeEnum.Footer3,
+    TypeArticlePlacementTypeEnum.Footer4,
+];
+
+export const useFooterArticles = (): FooterArticle[] => {
     const { t } = useTranslation();
-    const [{ data: articlesData }] = useArticlesQuery({
-        variables: {
-            placement: [
-                TypeArticlePlacementTypeEnum.Footer1,
-                TypeArticlePlacementTypeEnum.Footer2,
-                TypeArticlePlacementTypeEnum.Footer3,
-                TypeArticlePlacementTypeEnum.Footer4,
-            ],
-            first: 100,
-        },
-    });
+    const [{ data: articlesData }] = useArticlesQuery({ variables: { placement: FOOTER_PLACEMENTS, first: 100 } });
 
-    const footerArticles: FooterArticle[] = [
+    const articles =
+        articlesData?.articles.edges?.flatMap((edge): TypeSimpleNotBlogArticleFragment[] =>
+            edge?.node ? [edge.node] : [],
+        ) ?? [];
+
+    const getArticlesIn = (placement: TypeArticlePlacementTypeEnum) =>
+        articles.filter((article) => article.placement === placement);
+
+    return [
+        { key: 'about-cc', title: t('About Shopsys'), items: getArticlesIn(TypeArticlePlacementTypeEnum.Footer1) },
+        { key: 'shopping', title: t('Shopping'), items: getArticlesIn(TypeArticlePlacementTypeEnum.Footer2) },
         {
-            key: 'about-cc',
-            title: t('About Shopsys'),
-            items: filterArticlesByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer1),
+            key: 'after-purchase',
+            title: t('After purchase'),
+            items: getArticlesIn(TypeArticlePlacementTypeEnum.Footer3),
         },
-        {
-            key: 'about-shopping',
-            title: t('About shopping'),
-            items: filterArticlesByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer2),
-        },
-        {
-            key: 'e-shop',
-            title: t('E-shop'),
-            items: filterArticlesByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer3),
-        },
-        {
-            key: 'stores',
-            title: t('Stores'),
-            items: filterArticlesByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer4),
-        },
+        { key: 'stores', title: t('Stores'), items: getArticlesIn(TypeArticlePlacementTypeEnum.Footer4) },
     ];
-
-    return footerArticles;
 };
-
-const filterArticlesByPlacement = (
-    array: ({ node: TypeSimpleNotBlogArticleFragment | null } | null)[] | undefined | null,
-    placement: TypeArticlePlacementTypeEnum,
-): TypeSimpleNotBlogArticleFragment[] =>
-    array?.reduce(
-        (prev, current) => (current?.node?.placement === placement ? [...prev, current.node] : prev),
-        [] as TypeSimpleNotBlogArticleFragment[],
-    ) ?? [];
