@@ -301,6 +301,7 @@ export const DEFAULT_PERSIST_STORE_STATE = {
             isWithoutHeurekaAgreement: false,
         },
         packeteryPickupPoint: null,
+        recentSearches: [] as string[],
     },
-    version: 5,
+    version: 6,
 };
