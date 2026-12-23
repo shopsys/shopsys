@@ -62,4 +62,29 @@ class BlogArticlesBatchLoader
 
         return $this->promiseAdapter->all(array_values($batchedResult[BlogArticleElasticsearchBatchRepository::TOTALS_KEY]));
     }
+
+    /**
+     * @param \Shopsys\FrontendApiBundle\Model\Blog\Article\AdjacentBlogArticleBatchLoadData[] $batchLoadDataList
+     */
+    public function loadAdjacentWithSameMainBlogCategory(array $batchLoadDataList): Promise
+    {
+        $filterQueries = [];
+
+        foreach ($batchLoadDataList as $batchLoadData) {
+            $filterQueries[] = $this->filterQueryFactory->createPublishedAdjacentWithSameMainBlogCategory(
+                $batchLoadData->mainBlogCategoryUuid,
+                $batchLoadData->publishDate,
+                $batchLoadData->createdAt,
+                $batchLoadData->uuid,
+                $batchLoadData->sortDirection,
+            );
+        }
+
+        $batchedResult = $this->blogArticleElasticsearchBatchRepository->getBatchedHitsAndTotalsByFilterQueries($filterQueries);
+
+        return $this->promiseAdapter->all(array_map(
+            static fn (array $blogArticles): ?array => $blogArticles[0] ?? null,
+            $batchedResult[BlogArticleElasticsearchBatchRepository::HITS_KEY],
+        ));
+    }
 }

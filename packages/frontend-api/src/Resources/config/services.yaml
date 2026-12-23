@@ -41,6 +41,7 @@ services:
     Shopsys\FrontendApiBundle\Model\Blog\Article\BlogArticleResolverMap:
         arguments:
             $blogCategoriesVisibleBatchLoader: '@blog_categories_visible_batch_loader'
+            $adjacentBlogArticleBatchLoader: '@adjacent_blog_article_batch_loader'
         tags:
             - { name: overblog_graphql.resolver_map, schema: default }
 

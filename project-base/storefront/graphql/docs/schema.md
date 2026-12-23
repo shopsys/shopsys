@@ -3099,6 +3099,15 @@ The blog article title
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="blogarticle.nextblogarticle">nextBlogArticle</strong></td>
+<td valign="top"><a href="#blogarticle">BlogArticle</a></td>
+<td>
+
+The published blog article with the same main blog category right after this one by publish date (the newer one)
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="blogarticle.perex">perex</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td>
@@ -3108,11 +3117,29 @@ The blog article perex
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="blogarticle.previousblogarticle">previousBlogArticle</strong></td>
+<td valign="top"><a href="#blogarticle">BlogArticle</a></td>
+<td>
+
+The published blog article with the same main blog category right before this one by publish date (the older one)
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="blogarticle.publishdate">publishDate</strong></td>
 <td valign="top"><a href="#datetime">DateTime</a></td>
 <td>
 
 Date and time of the blog article publishing
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="blogarticle.readingtime">readingTime</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+Estimated reading time of the blog article text in minutes (0 when the article has no text)
 
 </td>
 </tr>

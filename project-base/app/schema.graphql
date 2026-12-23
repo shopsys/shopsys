@@ -324,10 +324,16 @@ type BlogArticle implements Breadcrumb & Slug & ArticleInterface & Hreflang & Se
   modifiedAt: DateTime
   "The blog article title"
   name: String!
+  "The published blog article with the same main blog category right after this one by publish date (the newer one)"
+  nextBlogArticle: BlogArticle
   "The blog article perex"
   perex: String
+  "The published blog article with the same main blog category right before this one by publish date (the older one)"
+  previousBlogArticle: BlogArticle
   "Date and time of the blog article publishing"
   publishDate: DateTime
+  "Estimated reading time of the blog article text in minutes (0 when the article has no text)"
+  readingTime: Int!
   "SEO attributes of the blog article page"
   seo: SeoAttributes!
   "The blog article URL slug"

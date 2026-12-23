@@ -14,6 +14,7 @@ type BlogSignpostPanelProps = {
     activePanelUuid: string;
     blogCategory: ListedBlogCategoryRecursiveType;
     isRoot?: boolean;
+    panelIdPrefix: string;
     panelUuidToFocus?: string;
     parentPanelUuid?: string;
     previousPanelUuid?: string;
@@ -29,6 +30,7 @@ export const BlogSignpostPanel: FC<BlogSignpostPanelProps> = ({
     activePanelUuid,
     blogCategory,
     isRoot = false,
+    panelIdPrefix,
     panelUuidToFocus,
     parentPanelUuid,
     previousPanelUuid,
@@ -59,7 +61,7 @@ export const BlogSignpostPanel: FC<BlogSignpostPanelProps> = ({
             <div
                 ref={panelRef}
                 aria-hidden={!isActive || undefined}
-                id={getBlogSignpostPanelId(blogCategory.uuid)}
+                id={getBlogSignpostPanelId(panelIdPrefix, blogCategory.uuid)}
                 className={twJoin(
                     'bg-background-default flex flex-col gap-2 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out',
                     isActive ? 'relative translate-x-0' : 'pointer-events-none absolute inset-x-0 top-0',
@@ -96,6 +98,7 @@ export const BlogSignpostPanel: FC<BlogSignpostPanelProps> = ({
                         activeArticleCategoryPathUuids={activeArticleCategoryPathUuids}
                         activeItem={activeItem}
                         blogCategory={blogCategoryChild}
+                        panelIdPrefix={panelIdPrefix}
                         onPanelChange={onPanelChange}
                     />
                 ))}
@@ -120,6 +123,7 @@ export const BlogSignpostPanel: FC<BlogSignpostPanelProps> = ({
                             activePanelPathUuids={activePanelPathUuids}
                             activePanelUuid={activePanelUuid}
                             blogCategory={blogCategoryChild}
+                            panelIdPrefix={panelIdPrefix}
                             panelUuidToFocus={panelUuidToFocus}
                             parentPanelUuid={blogCategory.uuid}
                             previousPanelUuid={previousPanelUuid}

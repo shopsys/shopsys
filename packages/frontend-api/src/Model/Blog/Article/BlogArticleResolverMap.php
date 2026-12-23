@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Shopsys\FrontendApiBundle\Model\Blog\Article;
 
+use GraphQL\Executor\Promise\Promise;
 use Overblog\DataLoader\DataLoaderInterface;
 use Overblog\GraphQLBundle\Resolver\ResolverMap;
 use Override;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlFacade;
+use Shopsys\FrameworkBundle\Model\Blog\Article\BlogArticleReadingTimeCalculation;
 use Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategory;
 use Shopsys\FrameworkBundle\Model\Seo\HreflangLinksFacade;
 use Shopsys\FrontendApiBundle\Model\Seo\SeoAttributesQueryDtoFactory;
@@ -22,6 +24,8 @@ class BlogArticleResolverMap extends ResolverMap
         protected readonly SeoAttributesQueryDtoFactory $seoAttributesQueryDtoFactory,
         protected readonly FriendlyUrlFacade $friendlyUrlFacade,
         protected readonly DataLoaderInterface $blogCategoriesVisibleBatchLoader,
+        protected readonly BlogArticleReadingTimeCalculation $blogArticleReadingTimeCalculation,
+        protected readonly DataLoaderInterface $adjacentBlogArticleBatchLoader,
     ) {
     }
 
@@ -56,8 +60,17 @@ class BlogArticleResolverMap extends ResolverMap
                 'hreflangLinks' => function (array $blogArticleData) {
                     return $this->hreflangLinksFacade->getHreflangLinksWithIncludedDomainUrl($blogArticleData['hreflangLinks']);
                 },
+                'readingTime' => function (array $blogArticleData) {
+                    return $this->blogArticleReadingTimeCalculation->calculateReadingTimeInMinutes($blogArticleData['text']);
+                },
                 'mainBlogCategoryUuid' => function (array $blogArticleData) {
                     return $blogArticleData['mainBlogCategoryUuid'];
+                },
+                'previousBlogArticle' => function (array $blogArticleData) {
+                    return $this->loadAdjacentBlogArticle($blogArticleData, 'desc');
+                },
+                'nextBlogArticle' => function (array $blogArticleData) {
+                    return $this->loadAdjacentBlogArticle($blogArticleData, 'asc');
                 },
                 'seo' => function (array $blogArticleData) {
                     return $this->seoAttributesQueryDtoFactory->create(
@@ -70,6 +83,26 @@ class BlogArticleResolverMap extends ResolverMap
                 },
             ],
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $blogArticleData
+     */
+    protected function loadAdjacentBlogArticle(array $blogArticleData, string $sortDirection): ?Promise
+    {
+        if ($blogArticleData['publishDate'] === null) {
+            return null;
+        }
+
+        return $this->adjacentBlogArticleBatchLoader->load(
+            new AdjacentBlogArticleBatchLoadData(
+                $blogArticleData['uuid'],
+                $blogArticleData['publishDate'],
+                $blogArticleData['createdAt'],
+                $blogArticleData['mainBlogCategoryUuid'],
+                $sortDirection,
+            ),
+        );
     }
 
     /**
