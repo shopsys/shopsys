@@ -8,9 +8,10 @@ use Override;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FormTypesBundle\YesNoType;
 use Shopsys\FrameworkBundle\Component\Image\Processing\ImageProcessor;
+use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Form\ColorPickerType;
 use Shopsys\FrameworkBundle\Form\Constraints\MustUploadFile;
-use Shopsys\FrameworkBundle\Form\DatePickerType;
+use Shopsys\FrameworkBundle\Form\DateTimeType;
 use Shopsys\FrameworkBundle\Form\DisplayOnlyType;
 use Shopsys\FrameworkBundle\Form\DomainType;
 use Shopsys\FrameworkBundle\Form\GroupType;
@@ -25,6 +26,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final class SliderItemFormType extends AbstractType
 {
@@ -112,6 +114,14 @@ final class SliderItemFormType extends AbstractType
             ])
             ->add('hidden', YesNoType::class, [
                 'label' => 'Hide',
+            ])
+            ->add('datetimeVisibleFrom', DateTimeType::class, [
+                'required' => false,
+                'label' => 'Display date FROM',
+            ])
+            ->add('datetimeVisibleTo', DateTimeType::class, [
+                'required' => false,
+                'label' => 'Display date TO',
             ]);
 
         $builderImageGroup = $builder->create('image', GroupType::class, [
@@ -152,14 +162,6 @@ final class SliderItemFormType extends AbstractType
         $builder
             ->add($builderSettingsGroup)
             ->add($builderImageGroup)
-            ->add('datetimeVisibleFrom', DatePickerType::class, [
-                'required' => false,
-                'label' => 'Display date FROM',
-            ])
-            ->add('datetimeVisibleTo', DatePickerType::class, [
-                'required' => false,
-                'label' => 'Display date TO',
-            ])
             ->add('actionBar', ActionBarType::class, [
                 'back_route' => 'admin_crud_slider_list',
                 'entity' => $options['slider_item'],
@@ -176,6 +178,21 @@ final class SliderItemFormType extends AbstractType
             ->setDefaults([
                 'data_class' => SliderItemData::class,
                 'attr' => ['novalidate' => 'novalidate'],
+                'constraints' => [
+                    new Constraints\Callback(callback: [$this, 'checkDateValidity']),
+                ],
             ]);
+    }
+
+    public function checkDateValidity(SliderItemData $sliderItemData, ExecutionContextInterface $context): void
+    {
+        if ($sliderItemData->datetimeVisibleFrom !== null
+            && $sliderItemData->datetimeVisibleTo !== null
+            && $sliderItemData->datetimeVisibleTo <= $sliderItemData->datetimeVisibleFrom
+        ) {
+            $context->buildViolation(t('"Display date TO" must be later than "Display date FROM"', [], Translator::VALIDATOR_TRANSLATION_DOMAIN))
+                ->atPath('datetimeVisibleTo')
+                ->addViolation();
+        }
     }
 }

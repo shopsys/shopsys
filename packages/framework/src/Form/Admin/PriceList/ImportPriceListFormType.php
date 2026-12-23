@@ -80,7 +80,7 @@ final class ImportPriceListFormType extends AbstractType
                     new Constraints\NotBlank(message: 'Please enter valid from date'),
                 ],
                 'attr' => [
-                    'class' => 'js-import-price-list-valid-from',
+                    'data-js-import-price-list-valid-from' => null,
                 ],
             ])
             ->add('validTo', DateTimeType::class, [
@@ -90,7 +90,7 @@ final class ImportPriceListFormType extends AbstractType
                     new Constraints\NotBlank(message: 'Please enter valid to date'),
                 ],
                 'attr' => [
-                    'class' => 'js-import-price-list-valid-to',
+                    'data-js-import-price-list-valid-to' => null,
                 ],
             ])
             ->add('csvFile', BasicFileUploadType::class, [
