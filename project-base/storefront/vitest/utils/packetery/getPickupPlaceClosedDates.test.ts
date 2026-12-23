@@ -87,22 +87,25 @@ describe('getPickupPlaceClosedDates', () => {
     });
 
     it('considers the days missing in the opening hours reported by the widget as closed', () => {
-        const packeteryPoint = mapPacketeryExtendedPoint({
-            id: 13789,
-            zip: '102 00',
-            country: 'cz',
-            openingHours: {
-                // the widget leaves out the days the point is closed on, unlike the example in the Packeta docs
-                regular: {
-                    monday: '08:00–18:00',
-                    tuesday: '08:00–18:00',
-                    wednesday: '08:00–18:00',
-                    thursday: '08:00–18:00',
-                    friday: '08:00–18:00',
+        const packeteryPoint = mapPacketeryExtendedPoint(
+            {
+                id: 13789,
+                zip: '102 00',
+                country: 'cz',
+                openingHours: {
+                    // the widget leaves out the days the point is closed on, unlike the example in the Packeta docs
+                    regular: {
+                        monday: '08:00–18:00',
+                        tuesday: '08:00–18:00',
+                        wednesday: '08:00–18:00',
+                        thursday: '08:00–18:00',
+                        friday: '08:00–18:00',
+                    },
                 },
-            },
-            exceptionDays: [],
-        } as unknown as PacketeryExtendedPoint);
+                exceptionDays: [],
+            } as unknown as PacketeryExtendedPoint,
+            TIMEZONE,
+        );
 
         const closedDates = getPickupPlaceClosedDates(packeteryPoint, new Date('2026-11-27T10:00:00Z'), TIMEZONE);
 
