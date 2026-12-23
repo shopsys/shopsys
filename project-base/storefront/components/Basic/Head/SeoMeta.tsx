@@ -8,6 +8,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { MetaRobotsContent, OgTypeEnum } from 'types/seo';
 import { logMessage } from 'utils/errors/logMessage';
+import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { CanonicalQueryParameters } from 'utils/seo/generateCanonicalUrl';
 import { getDocumentTitle } from 'utils/seo/getDocumentTitle';
 import { useSeo } from 'utils/seo/useSeo';
@@ -72,7 +73,9 @@ export const SeoMeta: FC<SeoMetaProps> = ({
     const { url, defaultLocale } = useDomainConfig();
     const currentUrlWithDomain = url.substring(0, url.length - 1) + currentUri;
 
-    const hreflangLinks = hreflangLinksSeoPage || defaultHreflangLinks;
+    const isFirstPage = useCurrentPageQuery() <= 1;
+    // the number of pages differs between domains, so the next pages have no certain counterpart in other languages
+    const hreflangLinks = isFirstPage ? hreflangLinksSeoPage || defaultHreflangLinks : undefined;
 
     useEffect(() => {
         if (!title && !titleSuffix && !areMissingRequiredTagsReported) {
