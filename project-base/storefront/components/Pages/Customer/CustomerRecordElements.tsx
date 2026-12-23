@@ -35,7 +35,7 @@ export const CustomerRecordElementWithImage: FC<CustomerRecordElementWithImagePr
     imageAlt,
     tid,
 }) => (
-    <div className="font-secondary flex items-center gap-4 font-semibold">
+    <div className="flex items-center gap-4 font-semibold">
         <div
             className="rounded-control bg-background-default flex h-12 w-20 shrink-0 items-center justify-center"
             data-tid={tid}
@@ -68,7 +68,7 @@ export const CustomerRecordColumnInfo: FC<CustomerRecordColumnInfoProps> = ({
     valueClassName,
     tid,
 }) => (
-    <div className={twMergeCustom('font-secondary flex min-w-25 flex-col gap-1 text-sm font-semibold', className)}>
+    <div className={twMergeCustom('flex min-w-25 flex-col gap-1 text-sm', className)}>
         <span className="text-text-less">{title}</span>
         <span className={valueClassName} data-tid={tid}>
             {children}
@@ -95,9 +95,7 @@ export const CustomerRecordRowInfo: FC<CustomerRecordRowInfoProps> = ({
         className={twMergeCustom('vl:flex-row vl:items-center vl:gap-3 flex flex-col gap-1 text-sm', className)}
         data-tid={tid}
     >
-        <span className={twMergeCustom('font-secondary text-text-less min-w-25 font-semibold', titleClassName)}>
-            {title}
-        </span>
+        <span className={twMergeCustom('text-text-less min-w-25', titleClassName)}>{title}</span>
         {children}
     </div>
 );

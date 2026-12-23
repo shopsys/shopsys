@@ -130,7 +130,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                                 />
                             </div>
 
-                            <span className="font-secondary min-w-0 flex-1 text-sm font-semibold group-focus-visible/product-link:underline">
+                            <span className="font-product-name min-w-0 flex-1 text-sm group-focus-visible/product-link:underline">
                                 {product.fullName}
                             </span>
                         </ExtendedNextLink>
@@ -154,9 +154,7 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                         </div>
 
                         <div className="flex flex-1 flex-col items-start gap-1">
-                            <span className="font-secondary text-text-default text-sm font-semibold">
-                                {product.fullName}
-                            </span>
+                            <span className="font-product-name text-text-default text-sm">{product.fullName}</span>
 
                             {additionalServicesToggle}
                         </div>
@@ -212,11 +210,11 @@ export const CartInHeaderListItem: FC<CartInHeaderListItemProps> = ({
                         />
                     </div>
                 ) : (
-                    <div className="font-secondary text-sm font-semibold">{`${quantity} ${product.unit.name}`}</div>
+                    <div className="text-sm">{`${quantity} ${product.unit.name}`}</div>
                 )}
 
                 {isProduct && isPriceVisible(product.price.priceWithVat) && (
-                    <div className="font-secondary text-price-default w-28 text-right font-bold wrap-break-word">
+                    <div className="font-price text-price-default w-28 text-right wrap-break-word tabular-nums">
                         {formatPrice(productLinePrice)}
                     </div>
                 )}

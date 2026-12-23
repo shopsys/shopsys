@@ -78,7 +78,7 @@ export const PaymentListItem: FC<PaymentListItemProps> = ({
                     onClick={changePayment}
                 />
             ) : (
-                <div className="vl:px-5 font-secondary w-full px-4 py-4 text-sm font-semibold">{paymentLabel}</div>
+                <div className="vl:px-5 w-full px-4 py-4 text-sm">{paymentLabel}</div>
             )}
         </TransportAndPaymentListItem>
     );

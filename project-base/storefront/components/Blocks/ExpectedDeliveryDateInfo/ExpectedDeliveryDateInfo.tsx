@@ -25,7 +25,7 @@ export const ExpectedDeliveryDateInfo: FC<ExpectedDeliveryDateInfoProps> = ({
     if (expectedDeliveryDateMessage !== null) {
         return (
             <div
-                className={twMergeCustom('font-secondary text-text-success text-sm font-semibold', className)}
+                className={twMergeCustom('text-text-success text-sm', className)}
                 data-tid={TIDs.expected_delivery_date_message}
             >
                 {expectedDeliveryDateMessage}

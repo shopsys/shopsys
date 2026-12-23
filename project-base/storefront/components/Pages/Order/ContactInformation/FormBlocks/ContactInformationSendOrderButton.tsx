@@ -11,7 +11,7 @@ export const ContactInformationSendOrderButton: FC = () => {
     return (
         // the agreement with the terms belongs to the submit button, so it is separated from the options by the section gap
         <FormBlockAgreements className="pt-5 pb-0">
-            <div className="font-secondary text-sm font-semibold text-pretty">
+            <div className="text-sm text-pretty">
                 <Trans
                     defaultTrans="By submitting the order, you agree to the <lnk1>terms and conditions</lnk1> and the <lnk2>privacy policy</lnk2>."
                     i18nKey="ContactInformationInfo"

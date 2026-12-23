@@ -40,10 +40,8 @@ export const NewsletterForm: FC = () => {
         <FooterContainer className="bg-background-brand text-text-inverted border-t-0!">
             <div className="vl:grid-cols-[minmax(20rem,28rem)_minmax(0,32rem)] vl:justify-center vl:gap-12 grid grid-cols-1 items-center gap-4">
                 <div className="flex flex-col gap-1.5">
-                    <span className="font-secondary text-text-inverted text-xs font-semibold tracking-widest uppercase">
-                        {t('Newsletter')}
-                    </span>
-                    <h2 className="font-secondary text-text-inverted text-xl leading-tight font-semibold tracking-tight text-balance lg:text-2xl">
+                    <span className="text-text-inverted text-sm font-semibold">{t('Newsletter')}</span>
+                    <h2 className="font-heading font-secondary text-text-inverted text-xl leading-tight tracking-tight text-balance lg:text-2xl">
                         {t('Sign up for our newsletter and get 15% off your next purchase')}
                     </h2>
                 </div>

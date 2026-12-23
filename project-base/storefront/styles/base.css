@@ -75,7 +75,7 @@
     .h4,
     .h5,
     .h6 {
-        @apply font-secondary font-semibold;
+        @apply font-secondary font-heading;
     }
 
     h1,
@@ -105,7 +105,7 @@
 
     h6,
     .h6 {
-        @apply text-xs tracking-wider uppercase;
+        @apply text-sm;
     }
 
     td,
@@ -136,7 +136,7 @@
 
     b,
     strong {
-        @apply font-bold;
+        @apply font-semibold;
     }
 
     input::-webkit-outer-spin-button,
@@ -158,7 +158,7 @@
 
     .Toastify {
         --toastify-toast-min-height: 48px;
-        --toastify-font-family: sans-serif;
+        --toastify-font-family: var(--font-inter);
         --toastify-z-index: 10200;
         --toastify-toast-width: 480px;
 

@@ -42,7 +42,7 @@ export const ProductPrice: FC<ProductPriceProps> = ({
         >
             <div
                 className={twMergeCustom(
-                    'font-secondary text-price-default text-lg font-bold whitespace-nowrap',
+                    'font-price text-price-default text-lg whitespace-nowrap tabular-nums',
                     textPriceSize === 'base' ? 'text-md' : 'text-lg',
                     isSpecialPrice && 'text-price-before text-sm font-semibold line-through',
                 )}
@@ -57,7 +57,7 @@ export const ProductPrice: FC<ProductPriceProps> = ({
 
                     <div
                         className={twMergeCustom(
-                            'font-secondary text-price-discounted font-bold whitespace-nowrap',
+                            'font-price text-price-discounted whitespace-nowrap tabular-nums',
                             textPriceSize === 'base' ? 'text-md' : 'text-lg',
                         )}
                     >

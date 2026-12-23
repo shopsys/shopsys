@@ -23,17 +23,17 @@ export const ExpectedDeliveryDateSummary: FC<ExpectedDeliveryDateSummaryProps> =
     return (
         <div
             className={twMergeCustom(
-                'rounded-card bg-background-more font-secondary flex items-center justify-between gap-3 p-4 text-sm',
+                'rounded-card bg-background-more flex items-center justify-between gap-3 p-4 text-sm',
                 className,
             )}
             data-tid={TIDs.expected_delivery_date_summary}
         >
-            <span className="flex items-center gap-2 font-semibold">
+            <span className="flex items-center gap-2">
                 <ClockIcon className="size-5 shrink-0" />
                 {t('Expected delivery date')}
             </span>
 
-            <span className="text-right font-bold">
+            <span className="text-right">
                 {expectedDeliveryDate ? formatDate(expectedDeliveryDate) : t('The delivery date cannot be determined')}
             </span>
         </div>

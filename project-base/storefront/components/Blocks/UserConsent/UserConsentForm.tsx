@@ -131,7 +131,7 @@ type ToggleContentProps = {
 const ToggleContent: FC<ToggleContentProps> = ({ isCompact, name, toggleSwitch, toggleSwitchId }) => (
     <label
         className={twMergeCustom(
-            'group font-secondary hover:bg-background-default flex cursor-pointer items-center justify-between gap-4 px-4 text-sm font-semibold transition-colors',
+            'group hover:bg-background-default flex cursor-pointer items-center justify-between gap-4 px-4 text-sm font-semibold transition-colors',
             isCompact ? 'min-h-13 py-2.5' : 'min-h-16 py-3',
         )}
         htmlFor={toggleSwitchId}

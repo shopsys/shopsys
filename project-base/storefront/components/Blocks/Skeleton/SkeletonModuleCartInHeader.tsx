@@ -10,7 +10,7 @@ export const SkeletonModuleCartInHeader: FC = () => {
                 <span className="relative flex text-lg">
                     <CartIcon className="size-6" />
                 </span>
-                <span className="font-secondary hidden text-sm font-bold lg:block">{t('Empty')}</span>
+                <span className="font-secondary hidden text-sm font-semibold lg:block">{t('Empty')}</span>
             </div>
             <div className="vl:hidden relative">
                 <div

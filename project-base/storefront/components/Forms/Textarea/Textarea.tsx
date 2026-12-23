@@ -30,7 +30,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
                     value={value}
                     // class "peer" is used for styling in LabelWrapper
                     className={twJoin(
-                        'peer rounded-input w-full resize-y appearance-none px-3 py-5 font-medium placeholder:opacity-0 focus:outline-hidden disabled:pointer-events-none disabled:cursor-no-drop',
+                        'peer rounded-input w-full resize-y appearance-none px-3 py-5 placeholder:opacity-0 focus:outline-hidden disabled:pointer-events-none disabled:cursor-no-drop',
                         getFieldStateClassName({ hasError }),
                         '[&:-internal-autofill-selected]:bg-input-bg-default! [&:-webkit-autofill]:bg-input-bg-default! [&:-webkit-autofill]:hover:bg-input-bg-hovered! [&:-webkit-autofill]:focus:bg-input-bg-default! [&:-internal-autofill-selected]:shadow-inner! [&:-webkit-autofill]:shadow-inner! [&:-webkit-autofill]:hover:shadow-inner! [&:-webkit-autofill]:focus:shadow-inner!',
                     )}

@@ -111,14 +111,14 @@ export const ArticleProductHero: FC<ArticleProductHeroProps> = ({ product }) => 
                         />
                     </div>
 
-                    <h3 className="font-secondary group-hover/product-link:text-text-default col-span-2 col-start-1 row-start-2 mb-2 overflow-hidden text-lg leading-tight font-semibold wrap-break-word sm:text-xl">
+                    <h3 className="font-default font-product-name group-hover/product-link:text-text-default col-span-2 col-start-1 row-start-2 mb-2 overflow-hidden text-lg leading-tight wrap-break-word sm:text-xl">
                         <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1">
                             {product.fullName}
                         </span>
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="rounded-detail bg-background-default font-secondary group-hover:text-text-default col-span-2 col-start-1 row-start-4 mb-2 flex w-fit items-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
+                        <div className="rounded-detail bg-background-default group-hover:text-text-default col-span-2 col-start-1 row-start-4 mb-2 flex w-fit items-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
                             <VariantIcon className="text-text-accent size-3" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>

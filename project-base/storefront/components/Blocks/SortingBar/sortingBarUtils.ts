@@ -17,7 +17,7 @@ const MAX_VISIBLE_SORT_TABS = 4;
  */
 export const getSortingTabClassName = ({ isActive }: { isActive: boolean }) =>
     twJoin(
-        'rounded-detail font-secondary relative inline-flex min-h-11 cursor-pointer items-center px-1 text-sm font-semibold no-underline transition-colors hover:no-underline',
+        'rounded-detail relative inline-flex min-h-11 cursor-pointer items-center px-1 text-sm no-underline transition-colors hover:no-underline',
         // the hover line has the place and the shape of the TabIndicator (inside the px-1 padding, 3px high); it stays
         // when the hovered tab becomes the current one, so the TabIndicator slides into it and covers it
         'hover:after:bg-border-less after:absolute after:inset-x-1 after:bottom-0 after:h-0.75 after:rounded-full after:transition-colors',
@@ -30,7 +30,7 @@ export const getSortingTabClassName = ({ isActive }: { isActive: boolean }) =>
  */
 export const getSortingOptionClassName = ({ isActive }: { isActive: boolean }) =>
     twJoin(
-        'font-secondary text-text-default hover:bg-background-more hover:text-text-default flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-none px-4 py-3 text-left text-sm no-underline hover:no-underline',
+        'text-text-default hover:bg-background-more hover:text-text-default flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-none px-4 py-3 text-left text-sm no-underline hover:no-underline',
         isActive && 'bg-background-accent-less font-semibold',
     );
 

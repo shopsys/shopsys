@@ -42,7 +42,7 @@ export const SalesRepresentative: FC<SalesRepresentativeProps> = ({ onContactCli
                 )}
                 <div className="flex flex-col">
                     {fullName && <span className="h5">{fullName}</span>}
-                    <span className="h6 text-text-less">{t('Your sales representative')}</span>
+                    <span className="text-text-less text-sm">{t('Your sales representative')}</span>
                 </div>
             </div>
 

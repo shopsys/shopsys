@@ -200,7 +200,7 @@ export const PhoneNumberInputControlled: FC<PhoneNumberInputControlledProps> = (
 
                 {activeError?.message !== undefined && (
                     <span
-                        className="font-secondary text-text-error mt-1 block text-sm"
+                        className="text-text-error mt-1 block text-sm"
                         data-tid={TIDs.form_line_error}
                         id={phoneInputErrorMessageId}
                     >

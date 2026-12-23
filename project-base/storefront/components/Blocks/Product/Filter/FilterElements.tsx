@@ -26,7 +26,7 @@ export const FilterGroupTitle: FC<{
                 aria-controls={contentId}
                 aria-expanded={isOpen}
                 aria-label={ariaLabel}
-                className="h6 rounded-detail hover:text-text-accent flex cursor-pointer items-center gap-2.5 text-left uppercase transition after:absolute after:inset-0"
+                className="rounded-detail hover:text-text-accent flex cursor-pointer items-center gap-2.5 text-left text-sm font-semibold transition after:absolute after:inset-0"
                 tabIndex={0}
                 type="button"
                 onClick={onClick}
@@ -87,7 +87,7 @@ export const FilterGroupHiddenItems: FC<{ id: string; isShown: boolean; keyName:
 );
 
 const SelectedParametersName: FC = ({ children }) => (
-    <p className="font-secondary text-input-placeholder-default text-xs font-semibold">{children}</p>
+    <p className="text-input-placeholder-default text-xs font-semibold">{children}</p>
 );
 
 // selected filters only fade in and out: nothing slides, so a removed group or value never moves over its neighbours
