@@ -20,18 +20,25 @@ import { ContactInformation } from 'store/slices/createContactInformationSlice';
 import { FormMeta } from 'types/formMeta';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
+import { useCountriesAsSelectOptions } from 'utils/countries/useCountriesAsSelectOptions';
 import { createFields } from 'utils/forms/createFields';
 import { useFormWrapper } from 'utils/forms/useFormWrapper';
 import { yupResolver } from 'utils/forms/yupResolver';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { isEmailTransport } from 'utils/packetery';
+import { getContactInformationWithAvailableCountries } from 'utils/user/getContactInformationWithAvailableCountries';
 import { useCurrentUserContactInformation } from 'utils/user/useCurrentUserContactInformation';
 import * as Yup from 'yup';
 
 export const useContactInformationForm = (): [UseFormReturn<ContactInformation>, ContactInformation] => {
     const { t } = useTranslation();
     const isUserLoggedIn = useIsUserLoggedIn();
-    const contactInformationValues = useCurrentUserContactInformation();
+    const currentUserContactInformation = useCurrentUserContactInformation();
+    const countriesAsSelectOptions = useCountriesAsSelectOptions();
+    const contactInformationValues = getContactInformationWithAvailableCountries(
+        currentUserContactInformation,
+        countriesAsSelectOptions,
+    );
     const { pickupPlace, transport } = useCurrentCart();
     const isDeliveryByEmail = isEmailTransport(transport?.transportTypeCode);
 

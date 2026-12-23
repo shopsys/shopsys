@@ -3,12 +3,9 @@ import type { TypeCurrentCustomerUserQuery } from 'graphql/requests/customer/que
 import type { ContactInformation } from 'store/slices/createContactInformationSlice';
 import { usePersistStore } from 'store/usePersistStore';
 import { CustomerTypeEnum } from 'types/customer';
-import type { SelectOptionType } from 'types/selectOptions';
-import { useCountriesAsSelectOptions } from 'utils/countries/useCountriesAsSelectOptions';
 
 export const useCurrentUserContactInformation = (): ContactInformation => {
     const currentCustomerUserData = useCurrentCustomerUserQueryData();
-    const countriesAsSelectOptions = useCountriesAsSelectOptions();
 
     const contactInformationApiData = mapCurrentCustomerContactInformationApiData(
         currentCustomerUserData?.currentCustomerUser,
@@ -19,19 +16,17 @@ export const useCurrentUserContactInformation = (): ContactInformation => {
         const contactInformation = {
             ...contactInformationFromStore,
         };
-        assertCountries(contactInformation, countriesAsSelectOptions);
         assertCustomer(contactInformation);
 
         return contactInformation;
     }
 
-    return mergeContactInformation(contactInformationApiData, contactInformationFromStore, countriesAsSelectOptions);
+    return mergeContactInformation(contactInformationApiData, contactInformationFromStore);
 };
 
 const mergeContactInformation = (
     contactInformationFromApi: Partial<ContactInformation>,
     contactInformationFromStore: ContactInformation,
-    countriesAsSelectOptions: SelectOptionType[],
 ): ContactInformation => {
     const filteredContactInformationFromApi: Partial<ContactInformation> = {
         ...contactInformationFromApi,
@@ -74,7 +69,6 @@ const mergeContactInformation = (
         ...filteredContactInformationFromApi,
     };
 
-    assertCountries(contactInformation, countriesAsSelectOptions);
     assertCustomer(contactInformation);
 
     return contactInformation;
@@ -82,22 +76,6 @@ const mergeContactInformation = (
 
 const assertCustomer = (contactInformation: ContactInformation) => {
     contactInformation.customer = contactInformation.customer ?? CustomerTypeEnum.CommonCustomer;
-};
-
-const assertCountries = (contactInformation: ContactInformation, countriesAsSelectOptions: SelectOptionType[]) => {
-    if (countriesAsSelectOptions.length > 0) {
-        const currentCountryExists = countriesAsSelectOptions.some(
-            (option) => option.value === contactInformation.country.value,
-        );
-        contactInformation.country = currentCountryExists ? contactInformation.country : countriesAsSelectOptions[0];
-
-        const currentDeliveryCountryExists = countriesAsSelectOptions.some(
-            (option) => option.value === contactInformation.deliveryCountry.value,
-        );
-        contactInformation.deliveryCountry = currentDeliveryCountryExists
-            ? contactInformation.deliveryCountry
-            : countriesAsSelectOptions[0];
-    }
 };
 
 const mapCurrentCustomerContactInformationApiData = (
