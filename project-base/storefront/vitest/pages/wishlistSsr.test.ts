@@ -17,8 +17,8 @@ vi.mock('utils/serverSide/getServerSidePropsWrapper', () => ({
     getServerSidePropsWrapper: (callback: unknown) => callback,
 }));
 vi.mock('urql/createClient', () => ({ createClient: vi.fn() }));
-vi.mock('config/staticRewritePaths', () => ({
-    STATIC_REWRITE_PATHS: { 'https://test1.example.com/': { '/wishlist': '/wishlist' } },
+vi.mock('config/routes', () => ({
+    routes: { '/wishlist': { 1: '/wishlist' } },
 }));
 vi.mock('next-translate/loadNamespaces', () => ({
     default: () => Promise.resolve({ __lang: 'en', __namespaces: {} }),

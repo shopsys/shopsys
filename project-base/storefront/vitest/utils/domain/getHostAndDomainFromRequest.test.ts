@@ -2,12 +2,12 @@ import { NextRequest } from 'next/server';
 import { getHostAndDomainFromRequest } from 'utils/domain/getHostAndDomainFromRequest';
 import { describe, expect, test, vi } from 'vitest';
 
-vi.mock('config/staticRewritePaths', () => ({
-    STATIC_REWRITE_PATHS: {
-        'http://127.0.0.1:8000': {}, // Domain 1 - Root domain
-        'http://127.0.0.1:8000/sk': {}, // Domain 2 - Locale in path
-        'http://127.0.0.2:8000/sk': {}, // Domain 3 - Different host with locale in path
-    },
+vi.mock('envConfig', () => ({
+    getPublicConfigProperty: () => [
+        { url: 'http://127.0.0.1:8000', domainId: 1 }, // Root domain
+        { url: 'http://127.0.0.1:8000/sk', domainId: 2 }, // Locale in path
+        { url: 'http://127.0.0.2:8000/sk', domainId: 5 }, // Different host with locale in path
+    ],
 }));
 
 const createMockRequest = (host: string, path: string, forwardedHost?: string): NextRequest => {
@@ -133,7 +133,7 @@ describe('getHostAndDomainFromRequest', () => {
             // Should redirect to the /sk domain since browser prefers Slovak
             expect(result).toEqual({
                 host: 'http://127.0.0.2:8000/sk/',
-                domainId: 3,
+                domainId: 5,
                 currentLocale: 'sk',
                 redirect: true,
             });
@@ -156,10 +156,10 @@ describe('getHostAndDomainFromRequest', () => {
 
             const result = getHostAndDomainFromRequest(request);
 
-            // Should fallback to the only available domain for this host (domain 3)
+            // Should fallback to the only available domain for this host (domain 5)
             expect(result).toEqual({
                 host: 'http://127.0.0.2:8000/sk/',
-                domainId: 3,
+                domainId: 5,
                 currentLocale: 'sk',
                 redirect: true,
             });
@@ -185,7 +185,7 @@ describe('getHostAndDomainFromRequest', () => {
             // Should redirect to the /sk domain
             expect(result).toEqual({
                 host: 'http://127.0.0.2:8000/sk/',
-                domainId: 3,
+                domainId: 5,
                 currentLocale: 'sk',
                 redirect: true,
             });

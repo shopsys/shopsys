@@ -32,7 +32,7 @@ export const GoPayGateway: FC<GoPayGatewayProps> = ({
 }) => {
     const { t } = useTranslation();
     const [, payOrder] = usePayOrderMutation();
-    const { url: domainUrl } = useDomainConfig();
+    const { url: domainUrl, domainId } = useDomainConfig();
     const router = useRouter();
 
     const [initiatedPaymentGate, setInitiatedPaymentGate] = useState(false);
@@ -47,7 +47,7 @@ export const GoPayGateway: FC<GoPayGatewayProps> = ({
             requiresAction: true,
         };
 
-        const staticPathname = getStaticRewritePathKeyType(router.pathname, domainUrl);
+        const staticPathname = getStaticRewritePathKeyType(router.pathname, domainId);
 
         if (staticPathname) {
             const [originalInternationalizedPathname] = getInternationalizedStaticUrls([staticPathname], domainUrl);

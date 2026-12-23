@@ -6,6 +6,7 @@ namespace Shopsys\Cli\Worker\Storefront;
 
 use Override;
 use RuntimeException;
+use Shopsys\Cli\Config\CoreDomainConfig;
 use Shopsys\Cli\Config\CoreProjectConfig;
 use Shopsys\Cli\Model\FileHandler;
 use Shopsys\Cli\Worker\AbstractWorker;
@@ -16,9 +17,15 @@ final class RoutesWorker extends AbstractWorker
     private const string FILE_PATH = 'storefront/config/routes.ts';
 
     /**
-     * @var array<string, array<string, string>>
+     * The domains of the routes.ts shipped with the project, by the locale their paths are written in
      */
-    private array $routesByLocale = [];
+    private const array SOURCE_DOMAIN_IDS_BY_LOCALE = [
+        'en' => 1,
+        'cs' => 2,
+        'sk' => 3,
+    ];
+
+    private const string FALLBACK_LOCALE = 'en';
 
     public function __construct(
         private readonly FileHandler $fileHandler,
@@ -31,7 +38,7 @@ final class RoutesWorker extends AbstractWorker
     #[Override]
     public function getDescription(): string
     {
-        return 'Generates storefront/config/routes.ts with route mappings per domain';
+        return 'Generates storefront/config/routes.ts with the localized paths of every route per domain';
     }
 
     /**
@@ -51,90 +58,150 @@ final class RoutesWorker extends AbstractWorker
     {
         $filePath = $projectPath . '/' . self::FILE_PATH;
 
-        $existingContent = $this->fileHandler->readFile($filePath);
-        $this->parseExistingRoutes($existingContent);
+        $content = $this->fileHandler->readFile($filePath);
+        $routes = $this->localizeRoutesForDomains($this->parseRoutes($content), $config);
 
-        $routesContent = $this->generateRoutesContent($config);
-        $this->fileHandler->writeFile($filePath, $routesContent);
+        $content = $this->replaceDomainIds($content, $config);
+        $content = $this->replaceRoutes($content, $routes);
+        $this->fileHandler->writeFile($filePath, $content);
 
         return WorkerResult::success(
             'Generated routes.ts',
             filesModified: [self::FILE_PATH],
             hints: [
-                sprintf('Update route translations in "%s" for each locale.', self::FILE_PATH),
+                sprintf('Update the localized paths in "%s" for each domain.', self::FILE_PATH),
             ],
         );
     }
 
     /**
-     * Parses existing routes.ts and stores routes by locale (1st=en, 2nd=cs, 3rd=sk)
+     * Parses the localized paths of every route by the domain ID,
+     * e.g. ['/cart' => [1 => '/cart', 2 => '/kosik', 3 => '/kosik']]
+     *
+     * @return array<string, array<int, string>>
      */
-    private function parseExistingRoutes(string $content): void
+    private function parseRoutes(string $content): array
     {
-        $localeOrder = ['en', 'cs', 'sk'];
+        preg_match_all("/'([^']+)':\s*\{([^}]*)}/", $content, $routeMatches, PREG_SET_ORDER);
 
-        preg_match_all('/\{([^}]+)}/', $content, $matches);
-
-        if (count($matches[1]) === 0) {
-            throw new RuntimeException('Could not parse route objects from routes.ts');
-        }
-
-        foreach ($matches[1] as $index => $objectContent) {
-            $routes = $this->parseRouteObject($objectContent);
-            $locale = $localeOrder[$index] ?? 'en';
-            $this->routesByLocale[$locale] = $routes;
-        }
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private function parseRouteObject(string $objectContent): array
-    {
         $routes = [];
 
-        preg_match_all("/'([^']+)':\s*'([^']+)'/", $objectContent, $matches, PREG_SET_ORDER);
+        foreach ($routeMatches as [, $internalPath, $localizedPathsContent]) {
+            preg_match_all("/(\d+):\s*'([^']+)'/", $localizedPathsContent, $localizedPathMatches, PREG_SET_ORDER);
+            $routes[$internalPath] = [];
 
-        foreach ($matches as $match) {
-            $routes[$match[1]] = $match[2];
+            foreach ($localizedPathMatches as [, $domainId, $localizedPath]) {
+                $routes[$internalPath][(int)$domainId] = $localizedPath;
+            }
+        }
+
+        if ($routes === []) {
+            throw new RuntimeException('Could not parse routes from routes.ts');
         }
 
         return $routes;
     }
 
-    private function generateRoutesContent(CoreProjectConfig $config): string
+    /**
+     * Gives every configured domain the paths written in its locale (English when routes.ts has no paths in that locale).
+     * A route that the source domain does not have stays left out on the configured domain as well,
+     * the route itself is kept even without any domain, so that the code linking to it still compiles.
+     *
+     * @param array<string, array<int, string>> $sourceRoutes
+     * @return array<string, array<int, string>>
+     */
+    private function localizeRoutesForDomains(array $sourceRoutes, CoreProjectConfig $config): array
     {
-        $routeObjects = [];
+        $availableSourceDomainIds = array_keys(array_replace(...array_values($sourceRoutes)));
+        $sourceDomainIdsByDomainId = [];
 
         foreach ($config->domains as $domain) {
-            $routes = $this->getRoutesForLocale($domain->locale);
-            $routeObjects[] = $this->formatRouteObject($routes);
+            $sourceDomainIdsByDomainId[$domain->id] = $this->getSourceDomainId($domain, $availableSourceDomainIds);
         }
 
-        $routesArrayContent = implode(",\n", $routeObjects);
+        $routes = [];
 
-        return "export const routes = [\n" . $routesArrayContent . ",\n];\n";
+        foreach ($sourceRoutes as $internalPath => $localizedPathsBySourceDomainId) {
+            $routes[$internalPath] = [];
+
+            foreach ($sourceDomainIdsByDomainId as $domainId => $sourceDomainId) {
+                if (array_key_exists($sourceDomainId, $localizedPathsBySourceDomainId)) {
+                    $routes[$internalPath][$domainId] = $localizedPathsBySourceDomainId[$sourceDomainId];
+                }
+            }
+        }
+
+        return $routes;
     }
 
     /**
-     * @return array<string, string>
+     * @param array<int> $availableSourceDomainIds
      */
-    private function getRoutesForLocale(string $locale): array
+    private function getSourceDomainId(CoreDomainConfig $domain, array $availableSourceDomainIds): int
     {
-        return $this->routesByLocale[$locale] ?? $this->routesByLocale['en'] ?? throw new RuntimeException('English routes not found');
+        $sourceDomainIds = [
+            self::SOURCE_DOMAIN_IDS_BY_LOCALE[$domain->locale] ?? null,
+            self::SOURCE_DOMAIN_IDS_BY_LOCALE[self::FALLBACK_LOCALE],
+        ];
+
+        foreach ($sourceDomainIds as $sourceDomainId) {
+            if (in_array($sourceDomainId, $availableSourceDomainIds, true)) {
+                return $sourceDomainId;
+            }
+        }
+
+        throw new RuntimeException(sprintf('Could not find the paths for the locale "%s" in routes.ts', $domain->locale));
+    }
+
+    private function replaceDomainIds(string $content, CoreProjectConfig $config): string
+    {
+        $domainIdType = sprintf('type DomainId = %s;', implode(' | ', $config->getAllDomainIds()));
+        $newContent = preg_replace('/^type DomainId = .*;$/m', $domainIdType, $content, 1, $replacementsCount);
+
+        if ($newContent === null || $replacementsCount !== 1) {
+            throw new RuntimeException('Could not find the DomainId type in routes.ts');
+        }
+
+        return $newContent;
     }
 
     /**
-     * @param array<string, string> $routes
+     * @param array<string, array<int, string>> $routes
      */
-    private function formatRouteObject(array $routes): string
+    private function replaceRoutes(string $content, array $routes): string
     {
+        $formattedRoutes = implode("\n", array_map($this->formatRoute(...), array_keys($routes), $routes));
+
+        $newContent = preg_replace_callback(
+            '/^(export const routes = \{\n).*(\n\} as const)/ms',
+            static fn (array $matches): string => $matches[1] . $formattedRoutes . $matches[2],
+            $content,
+            1,
+            $replacementsCount,
+        );
+
+        if ($newContent === null || $replacementsCount !== 1) {
+            throw new RuntimeException('Could not find the routes object in routes.ts');
+        }
+
+        return $newContent;
+    }
+
+    /**
+     * @param array<int, string> $localizedPathsByDomainId
+     */
+    private function formatRoute(string $internalPath, array $localizedPathsByDomainId): string
+    {
+        if ($localizedPathsByDomainId === []) {
+            return sprintf("    '%s': {},", $internalPath);
+        }
+
         $lines = [];
 
-        foreach ($routes as $key => $value) {
-            $lines[] = sprintf("        '%s': '%s'", $key, $value);
+        foreach ($localizedPathsByDomainId as $domainId => $localizedPath) {
+            $lines[] = sprintf("        %d: '%s',", $domainId, $localizedPath);
         }
 
-        return "    {\n" . implode(",\n", $lines) . ",\n    }";
+        return sprintf("    '%s': {\n%s\n    },", $internalPath, implode("\n", $lines));
     }
 }

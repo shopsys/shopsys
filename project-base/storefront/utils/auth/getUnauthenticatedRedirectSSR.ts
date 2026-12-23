@@ -1,10 +1,13 @@
-import { getStaticRewritePathKeyType, STATIC_REWRITE_PATHS } from 'config/staticRewritePaths';
+import { getStaticRewritePathKeyType, getStaticRewritePaths } from 'config/staticRewritePaths';
 import { GetServerSidePropsContext, Redirect } from 'next';
+import { getDomainIdByUrl } from 'utils/domain/domainConfig';
 import { getInternationalizedStaticUrl } from 'utils/staticUrls/getInternationalizedStaticUrl';
 import { getLoginUrlWithRedirect } from './getLoginUrlWithRedirect';
 
 const getLocalizedRedirectTarget = (path: string, domainUrl: string): string => {
-    const staticPath = getStaticRewritePathKeyType(path, domainUrl);
+    const domainId = getDomainIdByUrl(domainUrl);
+    const staticPath = getStaticRewritePathKeyType(path, domainId);
+
     if (staticPath) {
         return getInternationalizedStaticUrl(staticPath, domainUrl);
     }
@@ -12,8 +15,8 @@ const getLocalizedRedirectTarget = (path: string, domainUrl: string): string => 
     const lastSegmentStart = path.lastIndexOf('/') + 1;
     const param = path.slice(lastSegmentStart);
     const templatePrefix = `${path.slice(0, lastSegmentStart)}:`;
-    const template = Object.keys(STATIC_REWRITE_PATHS[domainUrl]).find((route) => route.startsWith(templatePrefix));
-    const routeKey = template && getStaticRewritePathKeyType(template, domainUrl);
+    const template = Object.keys(getStaticRewritePaths(domainId)).find((route) => route.startsWith(templatePrefix));
+    const routeKey = template && getStaticRewritePathKeyType(template, domainId);
 
     return param && routeKey ? getInternationalizedStaticUrl({ url: routeKey, param }, domainUrl) : path;
 };

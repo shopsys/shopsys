@@ -35,7 +35,7 @@ vi.mock('components/providers/DomainConfigProvider', () => ({
 }));
 
 vi.mock('config/routes', () => ({
-    routes: [{ '/order-detail/:urlHash': '/detail-objednavky/:urlHash' }],
+    routes: { '/order-detail/:urlHash': { 1: '/detail-objednavky/:urlHash' } },
 }));
 
 vi.mock('next/router', () => ({

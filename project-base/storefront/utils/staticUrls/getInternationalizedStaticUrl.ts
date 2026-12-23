@@ -1,17 +1,21 @@
-import { STATIC_REWRITE_PATHS, StaticRewritePathKeyType } from 'config/staticRewritePaths';
+import { getLocalizedStaticPath, StaticRewritePathKeyType } from 'config/staticRewritePaths';
+import { getDomainIdByUrl } from 'utils/domain/domainConfig';
 
 export type Url = StaticRewritePathKeyType | { url: StaticRewritePathKeyType; param: string | undefined | null };
 
 export const getInternationalizedStaticUrl = (url: Url, domainUrl: string) => {
-    const urlsOnDomain = STATIC_REWRITE_PATHS[domainUrl];
+    const staticRewritePath = typeof url === 'string' ? url : url.url;
+    const localizedStaticPath = getLocalizedStaticPath(staticRewritePath, getDomainIdByUrl(domainUrl));
 
-    if (typeof url === 'string') {
-        const internationalizedUrl = urlsOnDomain[url];
-        return typeof internationalizedUrl !== 'undefined' ? internationalizedUrl : '';
+    if (localizedStaticPath === undefined) {
+        return '';
     }
 
-    const staticUrlTemplate = urlsOnDomain[url.url];
-    const staticPart = staticUrlTemplate.split(':')[0];
+    if (typeof url === 'string') {
+        return localizedStaticPath;
+    }
+
+    const staticPart = localizedStaticPath.split(':')[0];
 
     return staticPart + (url.param ?? '');
 };

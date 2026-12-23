@@ -1,5 +1,7 @@
-import { STATIC_REWRITE_PATHS } from 'config/staticRewritePaths';
+import { getPublicConfigProperty } from 'envConfig';
 import { getExplicitPathDomainLocaleOrDefault } from './domainUtils';
+
+const domainsConfig = getPublicConfigProperty('domains');
 
 export type DomainEntry = {
     domainUrl: string;
@@ -10,15 +12,15 @@ export type DomainEntry = {
 };
 
 export const getDomainEntries = (): DomainEntry[] => {
-    return Object.keys(STATIC_REWRITE_PATHS).map((domainUrl, index) => {
-        const normalizedDomainUrl = removeTrailingSlash(domainUrl);
+    return domainsConfig.map((domainConfig) => {
+        const normalizedDomainUrl = removeTrailingSlash(domainConfig.url);
         const locale = getExplicitPathDomainLocaleOrDefault(normalizedDomainUrl);
         const domainUrlObj = new URL(normalizedDomainUrl);
 
         return {
             domainUrl: normalizedDomainUrl,
             locale,
-            domainId: index + 1,
+            domainId: domainConfig.domainId,
             host: domainUrlObj.host,
             pathname: domainUrlObj.pathname,
         };
