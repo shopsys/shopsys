@@ -6,7 +6,9 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { mapConnectionEdges } from 'utils/mappers/connection';
+import { getPriceRounded, isPriceVisible } from 'utils/mappers/price';
 import { getStringWithoutTrailingSlash } from 'utils/parsing/stringWIthoutSlash';
+import { htmlToPlainText } from 'utils/seo/getMetaDescription';
 import { serializeJsonForScriptTag } from 'utils/serialization/serializeJsonForScriptTag';
 
 type ProductMetadataProps = {
@@ -41,19 +43,25 @@ export const ProductMetadata: FC<ProductMetadataProps> = ({ product }) => {
         product.__typename === 'MainVariant'
             ? product.variants.filter((variant) => !variant.isInquiryType && !variant.isSellingDenied)
             : [];
-    const variantPrices = variants.map((variant) => Number(variant.price.priceWithVat));
+    const variantPrices = variants.map((variant) => getPriceRounded(variant.price.priceWithVat));
     const offer = {
         url: getStringWithoutTrailingSlash(url) + router.asPath,
         priceCurrency: currencyCode,
         itemCondition: 'https://schema.org/NewCondition',
         availability: getSchemaOrgAvailability(product.availability.status),
         ...(product.__typename === 'MainVariant'
-            ? { '@type': 'AggregateOffer', lowPrice: Math.min(...variantPrices), highPrice: Math.max(...variantPrices) }
-            : { '@type': 'Offer', price: product.price.priceWithVat }),
+            ? {
+                  '@type': 'AggregateOffer',
+                  lowPrice: Math.min(...variantPrices),
+                  highPrice: Math.max(...variantPrices),
+                  offerCount: variants.length,
+              }
+            : { '@type': 'Offer', price: getPriceRounded(product.price.priceWithVat) }),
     };
     const hasOffers =
         !product.isInquiryType &&
         !product.isSellingDenied &&
+        isPriceVisible(product.price.priceWithVat) &&
         (product.__typename !== 'MainVariant' || variants.length > 0);
 
     return (
@@ -68,16 +76,10 @@ export const ProductMetadata: FC<ProductMetadataProps> = ({ product }) => {
                         '@type': 'Product',
                         name: product.fullName,
                         image: product.images.map((image) => image.url),
-                        description: product.description
-                            ?.replace(/<[^>]*>/g, ' ')
-                            .replace(/\s+/g, ' ')
-                            .trim(),
+                        description: htmlToPlainText(product.description) || undefined,
                         sku: product.catalogNumber,
                         gtin13: product.ean || undefined,
-                        brand: {
-                            '@type': 'Brand',
-                            name: product.brand?.name,
-                        },
+                        brand: product.brand ? { '@type': 'Brand', name: product.brand.name } : undefined,
                         offers: hasOffers ? offer : undefined,
                         ...(hasReviews &&
                             reviewsSummary.averageRating !== null && {

@@ -20,7 +20,11 @@ export const SearchContent: FC<SearchContentProps> = ({ searchResults }) => {
                     <Webline>
                         <h2 className="h5 mb-2">{t('Found articles')}</h2>
                     </Webline>
-                    <SimpleNavigation isWithoutSlider listedItems={searchResults.articlesSearch} />
+                    <SimpleNavigation
+                        isWithoutSlider
+                        ariaLabel={t('Found articles')}
+                        listedItems={searchResults.articlesSearch}
+                    />
                 </div>
             )}
 
@@ -29,7 +33,11 @@ export const SearchContent: FC<SearchContentProps> = ({ searchResults }) => {
                     <Webline>
                         <h2 className="h5 mb-2">{t('Found brands')}</h2>
                     </Webline>
-                    <SimpleNavigation isWithoutSlider listedItems={searchResults.brandSearch} />
+                    <SimpleNavigation
+                        isWithoutSlider
+                        ariaLabel={t('Found brands')}
+                        listedItems={searchResults.brandSearch}
+                    />
                 </div>
             )}
 
@@ -38,7 +46,11 @@ export const SearchContent: FC<SearchContentProps> = ({ searchResults }) => {
                     <Webline>
                         <h2 className="h5 mb-2">{t('Found categories')}</h2>
                     </Webline>
-                    <SimpleNavigation isWithoutSlider listedItems={mappedCategoriesSearchResults} />
+                    <SimpleNavigation
+                        isWithoutSlider
+                        ariaLabel={t('Found categories')}
+                        listedItems={mappedCategoriesSearchResults}
+                    />
                 </div>
             )}
         </>

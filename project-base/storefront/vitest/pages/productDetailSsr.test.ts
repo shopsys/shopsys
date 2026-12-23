@@ -1,6 +1,7 @@
 import { ProductDetailQueryDocument } from 'graphql/requests/products/queries/ProductDetailQuery.generated';
 import { getServerSideProps } from 'pages/products/[productSlug]';
 import { createClient } from 'urql/createClient';
+import { DEFAULT_LOCALE } from 'utils/domain/domainUtils';
 import { buildServerSideProps, prefetchLayoutQueries } from 'utils/serverSide/initServerSideProps';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { defaultTestDomainConfig } from 'vitest/helpers/mockPublicConfig';
@@ -20,12 +21,13 @@ vi.mock('utils/errors/handleServerSideErrorResponseForFriendlyUrls', () => ({
 describe('product detail SSR prefetch', () => {
     const query = vi.fn();
     let product: {
-        __typename: 'RegularProduct' | 'MainVariant';
+        __typename: 'RegularProduct' | 'MainVariant' | 'Variant';
         uuid: string;
+        mainVariant?: { slug: string };
         reviewsSummary: { totalCount: number } | null;
     };
 
-    const runSsr = (isLuigisBoxActive = true) =>
+    const runSsr = (isLuigisBoxActive = true, resolvedUrl = '/test-product') =>
         getServerSideProps({
             redisClient: undefined,
             domainConfig: { ...defaultTestDomainConfig, isLuigisBoxActive },
@@ -33,7 +35,8 @@ describe('product detail SSR prefetch', () => {
             t: (key: string) => key,
         })({
             req: { url: '/test-product', headers: {} },
-            resolvedUrl: '/test-product',
+            resolvedUrl,
+            locale: DEFAULT_LOCALE,
         });
 
     beforeEach(() => {
@@ -78,4 +81,14 @@ describe('product detail SSR prefetch', () => {
             expect(query.mock.calls.map(([document]) => document)).toEqual([ProductDetailQueryDocument]);
         },
     );
+
+    test('redirects a variant to its main variant permanently and keeps the query parameters', async () => {
+        product = { ...product, __typename: 'Variant', mainVariant: { slug: '/main-variant' } };
+
+        const result = await runSsr(true, '/test-product?writeReviewProduct=test-product');
+
+        expect(result).toEqual({
+            redirect: { destination: '/main-variant?writeReviewProduct=test-product', permanent: true },
+        });
+    });
 });

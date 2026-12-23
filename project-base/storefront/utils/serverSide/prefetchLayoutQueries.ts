@@ -1,4 +1,5 @@
 import { Variables } from '@urql/exchange-graphcache';
+import { getAdvertsQueryVariables } from 'components/Blocks/Adverts/getAdvertsQueryVariables';
 import { AdvertsQueryDocument } from 'graphql/requests/adverts/queries/AdvertsQuery.generated';
 import { ArticlesQueryDocument } from 'graphql/requests/articlesInterface/articles/queries/ArticlesQuery.generated';
 import { CurrentCustomerUserAuthQueryDocument } from 'graphql/requests/customer/queries/CurrentCustomerUserAuthQuery.generated';
@@ -7,6 +8,7 @@ import { NavigationQueryDocument } from 'graphql/requests/navigation/queries/Nav
 import { NotificationBarsDocument } from 'graphql/requests/notificationBars/queries/NotificationBarsQuery.generated';
 import { SeoPageQueryDocument } from 'graphql/requests/seoPage/queries/SeoPageQuery.generated';
 import { SettingsQueryDocument } from 'graphql/requests/settings/queries/SettingsQuery.generated';
+import { TransportsImageDocument } from 'graphql/requests/transports/queries/TransportsImage.generated';
 import { TypeArticlePlacementTypeEnum } from 'graphql/types';
 import { isFullPageRequest } from 'utils/isFullPageRequest';
 import { extractSeoPageSlugFromUrl } from 'utils/seo/extractSeoPageSlugFromUrl';
@@ -27,7 +29,8 @@ const getLayoutOnlyQueries = (seoPageSlug: string | null): QueriesArray<any> => 
             first: 100,
         },
     },
-    { query: AdvertsQueryDocument, variables: { positionNames: ['header', 'footer'], categoryUuid: null } },
+    { query: AdvertsQueryDocument, variables: getAdvertsQueryVariables('header') },
+    { query: TransportsImageDocument },
     { query: SettingsQueryDocument },
     ...(seoPageSlug ? [{ query: SeoPageQueryDocument, variables: { pageSlug: seoPageSlug } }] : []),
 ];
