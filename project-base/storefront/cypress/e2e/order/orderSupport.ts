@@ -52,10 +52,23 @@ type ContactFormValues = {
     note: string;
 };
 
-export const checkContactInformationInThirdStep = (expected: ContactFormValues) => {
+export const checkContactInformationInThirdStep = ({ note, ...expected }: ContactFormValues) => {
     Object.entries(expected).forEach(([field, value]) => {
         cy.get(`#contact-information-form-${field}`).should('have.value', value);
     });
+    checkNoteInThirdStep(note);
+};
+
+const checkNoteInThirdStep = (note: string) => {
+    if (note) {
+        cy.get('#contact-information-form-note').should('have.value', note);
+
+        return;
+    }
+
+    // the note is shown on demand, so an empty one has no field
+    cy.get('#contact-information-form-isNoteVisible').should('not.be.checked');
+    cy.get('#contact-information-form-note').should('not.exist');
 };
 
 export const checkDeliveryContactInThirdStep = (expected: { firstName: string; lastName: string; phone: string }) => {
