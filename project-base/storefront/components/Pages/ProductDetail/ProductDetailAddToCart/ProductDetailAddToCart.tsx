@@ -16,7 +16,6 @@ import { useAddToCartHandler } from 'utils/cart/useAddToCartHandler';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { useProductAdditionalServices } from 'utils/cart/useProductAdditionalServices';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { showWatchdogButton } from 'utils/product/showWatchdogButton';
 
 export type ProductDetailAddToCartProps = {
     buttonSize?: 'small' | 'medium' | 'large' | 'xlarge';
@@ -97,11 +96,7 @@ export const ProductDetailAddToCart: FC<ProductDetailAddToCartProps> = ({
         return (
             <CartItemQuantityControls
                 cartItem={cartItem}
-                className={twJoin(
-                    'w-full',
-                    !isFullWidth && 'sm:max-w-60',
-                    buttonSize === 'xlarge' && '[&_button]:size-14',
-                )}
+                className={twJoin('w-full', !isFullWidth && 'sm:max-w-60')}
                 gtmMessageOrigin={GtmMessageOriginType.product_detail_page}
                 gtmProductListName={GtmProductListNameType.product_detail}
                 size={buttonSize}
@@ -109,8 +104,6 @@ export const ProductDetailAddToCart: FC<ProductDetailAddToCartProps> = ({
             />
         );
     }
-
-    const isWatchdogButtonVisible = showWatchdogButton(product);
 
     return (
         <div className={twJoin('relative flex w-full', !isFullWidth && 'sm:max-w-60')}>
@@ -121,17 +114,11 @@ export const ProductDetailAddToCart: FC<ProductDetailAddToCartProps> = ({
             <Button
                 aria-haspopup="dialog"
                 aria-label={addToCartAriaLabel}
-                className={twJoin(
-                    'h-auto w-full text-balance whitespace-normal',
-                    buttonSize !== 'xlarge' && 'min-h-9',
-                    buttonSize === 'large' && 'sm:min-h-10',
-                    buttonSize === 'xlarge' && 'min-h-14',
-                )}
+                className="h-auto w-full text-balance whitespace-normal"
                 disabled={isAddToCartPending}
                 hasDisabledLook={isAddToCartPending}
                 size={buttonSize}
                 tid={buttonTid}
-                variant={isWatchdogButtonVisible ? 'secondary' : 'primary'}
                 onClick={onAddToCartHandler}
             >
                 <CartIcon className={getButtonIconClassName(buttonSize)} />

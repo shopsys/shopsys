@@ -3,7 +3,7 @@ import { Loader } from 'components/Basic/Loader/Loader';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 import { CartItemQuantityControls } from 'components/Blocks/Product/CartItemQuantityControls';
 import { Button } from 'components/Forms/Button/Button';
-import { getButtonIconClassName } from 'components/Forms/Button/buttonUtils';
+import { getButtonHeightClassName, getButtonIconClassName } from 'components/Forms/Button/buttonUtils';
 import { TIDs } from 'cypress/tids';
 import { TypeCartItemTypeEnum } from 'graphql/types';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
@@ -25,7 +25,6 @@ type AddToCartProps = {
     gtmProductListName: GtmProductListNameType;
     listIndex: number;
     buttonSize?: 'small' | 'medium' | 'large' | 'xlarge';
-    buttonVariant?: 'primary' | 'secondary';
     tabIndex?: number;
     ariaProductName: string;
     ariaPrice: string;
@@ -47,7 +46,6 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
     minQuantity,
     className,
     buttonSize = 'medium',
-    buttonVariant = 'primary',
     tabIndex = 0,
     ariaProductName,
     ariaPrice,
@@ -88,7 +86,7 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
     });
 
     if (isCartFetchingOrUnavailable) {
-        return <Skeleton className={twMergeCustom('h-9 w-1/2', className)} />;
+        return <Skeleton className={twMergeCustom('w-full', getButtonHeightClassName(buttonSize), className)} />;
     }
 
     if (cartItem) {
@@ -120,7 +118,7 @@ export const AddToCartContent: FC<AddToCartContentProps> = ({
                 size={buttonSize}
                 tabIndex={tabIndex}
                 tid={TIDs.blocks_product_addtocart}
-                variant={buttonVariant}
+                variant="primary"
                 onClick={onAddToCartHandler}
                 onFocus={onFocusHandler}
             >

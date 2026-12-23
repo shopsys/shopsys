@@ -44,8 +44,8 @@ export const AutocompleteSearchCategoriesResult: FC<AutocompleteSearchCategories
                                     GtmSectionType.category,
                                     category.name,
                                 );
-                                onClosePopupCallback();
                             }}
+                            onNavigate={onClosePopupCallback}
                         >
                             {category.name}
                         </SearchResultLink>
