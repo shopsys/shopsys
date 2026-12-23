@@ -170,18 +170,29 @@ const getMutationName = (operation: Operation): string => {
     return operationDefinition?.name?.value ?? 'UnknownMutation';
 };
 
+// The user already sees these outcomes, or the visitor's browser never reached the API, so Sentry gets nothing to act on.
+// fetch() rejects with a TypeError only on network failures; on the server the same failure means our API is down.
+const isExpectedMutationError = (error: CombinedError, mutationName: string): boolean => {
+    const isUnreachableApiFromBrowser =
+        isClient && error.networkError instanceof TypeError && error.response === undefined;
+    const isGraphqlErrorOnly =
+        !error.networkError && (error.response?.status ?? 200) < 500 && error.graphQLErrors.length > 0;
+    const isValidationError =
+        isGraphqlErrorOnly && error.graphQLErrors.every(({ extensions }) => extensions.validation !== undefined);
+    const isInvalidLogin =
+        isGraphqlErrorOnly &&
+        mutationName === 'LoginMutation' &&
+        error.graphQLErrors.every(({ extensions }) => extensions.userCode === 'invalid-credentials');
+
+    return isUnreachableApiFromBrowser || isValidationError || isInvalidLogin;
+};
+
 const handleErrorMessagesForMutation = (error: CombinedError, t: Translate, operation: Operation) => {
     const parsedErrors = getUserFriendlyErrors(error, t);
     const mutationName = getMutationName(operation);
     const config = MUTATION_ERROR_CONFIG[mutationName];
-    const isExpectedLoginError =
-        mutationName === 'LoginMutation' &&
-        !error.networkError &&
-        (error.response?.status ?? 200) < 500 &&
-        error.graphQLErrors.length > 0 &&
-        error.graphQLErrors.every(({ extensions }) => extensions.userCode === 'invalid-credentials');
 
-    if (!isNoLogError(parsedErrors.applicationError?.type ?? '') && !isExpectedLoginError) {
+    if (!isNoLogError(parsedErrors.applicationError?.type ?? '') && !isExpectedMutationError(error, mutationName)) {
         logException(error, {
             graphQLErrors: JSON.stringify(error.graphQLErrors),
             networkError: error.networkError,
