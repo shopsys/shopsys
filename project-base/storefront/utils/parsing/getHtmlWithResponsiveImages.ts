@@ -1,0 +1,144 @@
+import { getPublicConfig } from 'envConfig';
+import { getImageProps } from 'next/image';
+
+type HtmlWithResponsiveImagesOptions = {
+    areImagesLazy?: boolean;
+};
+
+const IMAGE_TAG_REGEX = /<img\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
+// the size of an image in columns, next to a text or in a flex container depends on its natural size, a text with any of
+// them is treated as a whole, because the container of a particular image is not known without parsing the HTML
+const NATURAL_SIZE_LAYOUT_REGEX =
+    /\s(?:class=["'](?:[^"']*\s)?(?:row|gjs-text-with-image)[\s"']|style=(?:"[^"]*|'[^']*)display\s*:\s*(?:inline-)?flex)/i;
+const RESIZABLE_IMAGE_PATH_REGEX = /\/content(?:-test)?\/(?:wysiwyg|images)\/.+\.(?:jpe?g|png|webp)$/i;
+
+const CONTENT_MAX_WIDTH = 840;
+const FULL_WIDTH_CONTENT_MEDIA = '(max-width: 1239px)';
+const SMALL_IMAGE_MAX_WIDTH = 480;
+const SINGLE_VARIANT_MAX_WIDTH = 1440;
+
+const getAttribute = (imageTag: string, name: string): string | undefined => {
+    const match = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i').exec(imageTag);
+
+    return match?.[1] ?? match?.[2];
+};
+
+const hasAttribute = (imageTag: string, name: string): boolean => getAttribute(imageTag, name) !== undefined;
+
+const getPixels = (value: string | undefined): number | undefined => {
+    const pixels = Number(/^\s*(\d+(?:\.\d+)?)(?:px)?\s*$/i.exec(value ?? '')?.[1]);
+
+    return pixels > 0 ? Math.round(pixels) : undefined;
+};
+
+const getStyleProperty = (imageTag: string, name: string): string | undefined =>
+    new RegExp(`(?:^|;)\\s*${name}\\s*:\\s*([^;!]+)`, 'i').exec(getAttribute(imageTag, 'style') ?? '')?.[1];
+
+// a relative width is unknown, for example in a table it depends on the natural size of the image
+const getDisplayedWidth = (imageTag: string): number | undefined =>
+    getPixels(getStyleProperty(imageTag, 'width') ?? getAttribute(imageTag, 'width'));
+
+// the browser reserves space for an image by these attributes, the editor may save its dimensions only in `style`
+const getDimensionAttributes = (imageTag: string): Record<string, string | undefined> => {
+    const width = getPixels(getStyleProperty(imageTag, 'width'));
+    const height = getPixels(getStyleProperty(imageTag, 'height'));
+    const hasDimensionAttribute = hasAttribute(imageTag, 'width') || hasAttribute(imageTag, 'height');
+
+    if (!width || !height || hasDimensionAttribute) {
+        return {};
+    }
+
+    return { width: String(width), height: String(height) };
+};
+
+const isResizableImage = (src: string): boolean => {
+    const { cdnDomain, domains } = getPublicConfig();
+    const storefrontUrls = domains.map(({ url }) => url);
+    const ownHosts = [...storefrontUrls, cdnDomain].filter(Boolean).map((url) => new URL(url).host);
+
+    try {
+        const { host, pathname, search } = new URL(src, storefrontUrls[0]);
+
+        return search === '' && ownHosts.includes(host) && RESIZABLE_IMAGE_PATH_REGEX.test(pathname);
+    } catch {
+        return false;
+    }
+};
+
+// up to `SMALL_IMAGE_MAX_WIDTH` the candidates differ in pixel density, `sizes` would offer only the larger ones
+const getSizes = (width: number): string | undefined => {
+    if (width <= SMALL_IMAGE_MAX_WIDTH) {
+        return undefined;
+    }
+
+    return width > CONTENT_MAX_WIDTH
+        ? `${FULL_WIDTH_CONTENT_MEDIA} 100vw, ${CONTENT_MAX_WIDTH}px`
+        : `(max-width: ${width}px) 100vw, ${width}px`;
+};
+
+const getResponsiveAttributes = (
+    src: string,
+    width: number | undefined,
+    isNaturalSizeUsed: boolean,
+): Record<string, string | undefined> => {
+    const encodedSrc = src.trim().replaceAll(' ', '%20');
+    const getResizedImageUrl = (resizedWidth: number) => `${encodedSrc}?width=${resizedWidth}`;
+
+    // `srcset` with several candidates changes the natural size of an image, so an image displayed by its natural size
+    // gets a single one, sharp also on screens with the double density
+    if (!width || isNaturalSizeUsed) {
+        const doubleWidth = width ? width * 2 : SINGLE_VARIANT_MAX_WIDTH;
+
+        return { srcset: getResizedImageUrl(Math.min(doubleWidth, SINGLE_VARIANT_MAX_WIDTH)) };
+    }
+
+    const sizes = getSizes(width);
+    const { srcSet } = getImageProps({
+        alt: '',
+        // only the width affects the generated `srcset`
+        height: width,
+        loader: ({ width: resizedWidth }) => getResizedImageUrl(resizedWidth),
+        sizes,
+        src: encodedSrc,
+        width,
+    }).props;
+
+    return { srcset: srcSet, sizes };
+};
+
+const addMissingAttributes = (imageTag: string, attributes: Record<string, string | undefined>): string => {
+    const missingAttributes = Object.entries(attributes)
+        .filter(([name, value]) => value !== undefined && !hasAttribute(imageTag, name))
+        .map(([name, value]) => ` ${name}="${value?.replaceAll('"', '&quot;')}"`)
+        .join('');
+
+    return imageTag.replace(/^<img/i, (tagStart) => `${tagStart}${missingAttributes}`);
+};
+
+/**
+ * Editors save images with the URL of the original file. The browser gets smaller variants in `srcset`, `src` keeps the
+ * original, because resized images are disallowed for crawlers in robots.txt.
+ */
+export const getHtmlWithResponsiveImages = (
+    html: string,
+    { areImagesLazy = false }: HtmlWithResponsiveImagesOptions = {},
+): string => {
+    const isNaturalSizeUsed = NATURAL_SIZE_LAYOUT_REGEX.test(html);
+
+    const addResponsiveAttributes = (imageTag: string): string => {
+        const src = getAttribute(imageTag, 'src');
+        const lazyAttributes = { loading: areImagesLazy ? 'lazy' : undefined };
+
+        if (!src || !isResizableImage(src) || hasAttribute(imageTag, 'srcset')) {
+            return addMissingAttributes(imageTag, lazyAttributes);
+        }
+
+        return addMissingAttributes(imageTag, {
+            ...lazyAttributes,
+            ...getResponsiveAttributes(src, getDisplayedWidth(imageTag), isNaturalSizeUsed),
+            ...getDimensionAttributes(imageTag),
+        });
+    };
+
+    return html.replace(IMAGE_TAG_REGEX, addResponsiveAttributes);
+};

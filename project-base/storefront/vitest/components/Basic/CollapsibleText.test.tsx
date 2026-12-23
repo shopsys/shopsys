@@ -46,6 +46,12 @@ describe('CollapsibleText', () => {
         expect(textWrapper).not.toHaveClass('max-w-2xl');
     });
 
+    test('offers a resized image', () => {
+        render(<CollapsibleText text={'<img alt="Photo" src="/content/wysiwyg/photo.jpg">'} />);
+
+        expect(screen.getByAltText('Photo')).toHaveAttribute('srcset', '/content/wysiwyg/photo.jpg?width=1440');
+    });
+
     test('collapses in place when the description starts below the sticky header', () => {
         const scrollTo = vi.fn();
         vi.stubGlobal('scrollY', 100);

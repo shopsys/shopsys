@@ -1,8 +1,9 @@
 import { ArrowSecondaryIcon } from 'components/Basic/Icon/ArrowSecondaryIcon';
 import { m, useReducedMotion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { getHtmlWithResponsiveImages } from 'utils/parsing/getHtmlWithResponsiveImages';
 import { twMergeCustom } from 'utils/twMerge';
 
 type CollapsibleTextProps = {
@@ -19,6 +20,7 @@ export const CollapsibleText: FC<CollapsibleTextProps> = ({ text, textClassName 
     const textRef = useRef<HTMLDivElement>(null);
     const hasInteractedRef = useRef(false);
     const shouldReduceMotion = useReducedMotion();
+    const htmlWithResponsiveImages = useMemo(() => getHtmlWithResponsiveImages(text), [text]);
 
     useEffect(() => {
         const textElement = textRef.current;
@@ -124,7 +126,7 @@ export const CollapsibleText: FC<CollapsibleTextProps> = ({ text, textClassName 
                 )}
             >
                 <div
-                    dangerouslySetInnerHTML={{ __html: text }}
+                    dangerouslySetInnerHTML={{ __html: htmlWithResponsiveImages }}
                     className={twJoin(
                         'user-text scroll-mt-fixed-header',
                         !hasInteractedRef.current && 'max-h-[4lh] overflow-hidden',
