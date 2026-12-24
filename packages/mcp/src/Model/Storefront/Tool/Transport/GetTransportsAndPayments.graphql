@@ -1,0 +1,27 @@
+query GetTransportsAndPayments {
+    transports {
+        uuid
+        name
+        description
+        price {
+            priceWithVat
+            priceWithoutVat
+        }
+        productsBlockingSelectionInCart {
+            reason
+            products {
+                uuid
+                fullName
+            }
+        }
+        payments {
+            uuid
+            name
+            description
+            price {
+                priceWithVat
+                priceWithoutVat
+            }
+        }
+    }
+}

@@ -7,6 +7,7 @@ namespace Tests\FrontendApiBundle\Functional\Order;
 use App\DataFixtures\Demo\ProductDataFixture;
 use App\Model\Product\Product;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
+use Shopsys\FrameworkBundle\Model\Order\Item\OrderItemTypeEnum;
 use Shopsys\FrameworkBundle\Model\PhonePrefix\PhoneData;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
@@ -19,7 +20,7 @@ class FullOrderTest extends GraphQlTestCase
         $firstDomainLocale = $this->getLocaleForFirstDomain();
         $expectedOrderItems = array_map(
             static fn (array $expectedOrderItem): array => $expectedOrderItem + [
-                'remainingComplaintQuantity' => $expectedOrderItem['quantity'],
+                'remainingComplaintQuantity' => $expectedOrderItem['type'] === OrderItemTypeEnum::TYPE_PRODUCT ? $expectedOrderItem['quantity'] : 0,
             ],
             $this->getExpectedOrderItems(),
         );

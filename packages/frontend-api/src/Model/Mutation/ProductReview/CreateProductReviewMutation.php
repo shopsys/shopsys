@@ -7,13 +7,12 @@ namespace Shopsys\FrontendApiBundle\Model\Mutation\ProductReview;
 use Overblog\GraphQLBundle\Definition\Argument;
 use Overblog\GraphQLBundle\Validator\InputValidator;
 use Shopsys\FrameworkBundle\Model\Customer\User\CurrentCustomerUser;
-use Shopsys\FrameworkBundle\Model\Customer\User\CustomerUser;
 use Shopsys\FrameworkBundle\Model\Product\Exception\ProductNotFoundException;
+use Shopsys\FrontendApiBundle\Component\HttpFoundation\RateLimiterKeyProvider;
 use Shopsys\FrontendApiBundle\Model\Mutation\AbstractMutation;
 use Shopsys\FrontendApiBundle\Model\ProductReview\Exception\TooManyProductReviewsUserError;
 use Shopsys\FrontendApiBundle\Model\ProductReview\ProductReviewApiFacade;
 use Shopsys\FrontendApiBundle\Model\Resolver\Products\Exception\ProductNotFoundUserError;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
 class CreateProductReviewMutation extends AbstractMutation
@@ -24,7 +23,7 @@ class CreateProductReviewMutation extends AbstractMutation
         protected readonly CurrentCustomerUser $currentCustomerUser,
         protected readonly ProductReviewApiFacade $productReviewApiFacade,
         protected readonly RateLimiterFactoryInterface $productReviewCreateRateLimiter,
-        protected readonly RequestStack $requestStack,
+        protected readonly RateLimiterKeyProvider $rateLimiterKeyProvider,
     ) {
     }
 
@@ -39,7 +38,7 @@ class CreateProductReviewMutation extends AbstractMutation
 
         $validator->validate($this->computeValidationGroups($customerUser !== null));
 
-        $this->checkProductReviewCreationRateLimit($customerUser);
+        $this->checkProductReviewCreationRateLimit();
 
         try {
             $productReview = $this->productReviewApiFacade->createFromProductReviewInputArgument(
@@ -53,14 +52,10 @@ class CreateProductReviewMutation extends AbstractMutation
         return $this->productReviewApiFacade->extractReviewToPublicArray($productReview);
     }
 
-    protected function checkProductReviewCreationRateLimit(?CustomerUser $customerUser): void
+    protected function checkProductReviewCreationRateLimit(): void
     {
-        $limiterKey = $customerUser !== null
-            ? 'product-review-create:customer:' . $customerUser->getUuid()
-            : 'product-review-create:ip:' . ($this->requestStack->getCurrentRequest()?->getClientIp() ?? 'unknown');
-
         $limit = $this->productReviewCreateRateLimiter
-            ->create($limiterKey)
+            ->create('product-review-create:' . $this->rateLimiterKeyProvider->getKey())
             ->consume();
 
         if (!$limit->isAccepted()) {

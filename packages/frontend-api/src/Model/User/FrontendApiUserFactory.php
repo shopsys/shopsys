@@ -6,6 +6,7 @@ namespace Shopsys\FrontendApiBundle\Model\User;
 
 use Lcobucci\JWT\Token\DataSet;
 use Lcobucci\JWT\UnencryptedToken;
+use Shopsys\FrameworkBundle\Model\Customer\User\CustomerUser;
 use Shopsys\FrontendApiBundle\Model\Token\Exception\InvalidTokenUserMessageException;
 
 class FrontendApiUserFactory
@@ -21,6 +22,18 @@ class FrontendApiUserFactory
             $token->claims()->get(FrontendApiUser::CLAIM_DEVICE_ID),
             $token->claims()->get(FrontendApiUser::CLAIM_ROLES),
             $token->claims()->get(FrontendApiUser::CLAIM_ADMINISTRATOR_UUID),
+        );
+    }
+
+    public function createFromCustomerUser(CustomerUser $customerUser, string $deviceId): FrontendApiUser
+    {
+        return new FrontendApiUser(
+            $customerUser->getUuid(),
+            $customerUser->getFullName(),
+            $customerUser->getEmail(),
+            $deviceId,
+            $customerUser->getRoles(),
+            null,
         );
     }
 

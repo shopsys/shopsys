@@ -6,6 +6,7 @@ import { GtmPageType } from 'gtm/enums/GtmPageType';
 import { useGtmStaticPageReadyEvent } from 'gtm/factories/useGtmStaticPageReadyEvent';
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
 import { createClient } from 'urql/createClient';
+import { getSameOriginPath } from 'utils/auth/getSameOriginPath';
 import { isUserLoggedInSSR } from 'utils/auth/isUserLoggedInSSR';
 import { getBasePathWithLocale } from 'utils/domain/domainUtils';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
@@ -49,15 +50,15 @@ export const getServerSideProps = getServerSidePropsWrapper(
             const isLogged = isUserLoggedInSSR(client);
 
             if (isLogged) {
-                let redirectUrl = '/';
-                if (typeof context.query.r === 'string') {
-                    redirectUrl = context.query.r;
-                }
+                const redirectPath =
+                    typeof context.query.r === 'string'
+                        ? getSameOriginPath(context.query.r, new URL(domainConfig.url).origin)
+                        : null;
 
                 return {
                     redirect: {
                         statusCode: 302,
-                        destination: getBasePathWithLocale(redirectUrl, context),
+                        destination: getBasePathWithLocale(redirectPath ?? '/', context),
                     },
                 };
             }

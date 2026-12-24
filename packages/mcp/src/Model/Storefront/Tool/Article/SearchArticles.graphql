@@ -1,0 +1,8 @@
+query SearchArticles($search: String!, $userIdentifier: Uuid!) {
+    articlesSearch(searchInput: { search: $search, userIdentifier: $userIdentifier }) {
+        __typename
+        uuid
+        name
+        slug
+    }
+}

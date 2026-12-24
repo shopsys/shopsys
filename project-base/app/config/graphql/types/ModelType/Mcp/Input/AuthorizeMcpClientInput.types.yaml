@@ -1,0 +1,4 @@
+AuthorizeMcpClientInput:
+    type: input-object
+    inherits:
+        - 'AuthorizeMcpClientInputDecorator'

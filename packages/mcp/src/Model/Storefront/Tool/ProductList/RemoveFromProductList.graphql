@@ -1,0 +1,14 @@
+mutation RemoveFromProductList($productUuid: Uuid!, $type: ProductListTypeEnum!) {
+    RemoveProductFromList(input: { productUuid: $productUuid, productListInput: { type: $type } }) {
+        uuid
+        type
+        products(first: 50) {
+            edges {
+                node {
+                    uuid
+                    fullName
+                }
+            }
+        }
+    }
+}

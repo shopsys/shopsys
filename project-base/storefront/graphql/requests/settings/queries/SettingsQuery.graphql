@@ -30,6 +30,7 @@ query SettingsQuery @redisCache(ttl: 3600) {
         displayTimezone
         heurekaEnabled
         productReviewsEnabled
+        storefrontMcpEnabled
         mainBlogCategoryData {
             mainBlogCategoryName
             mainBlogCategoryUrl

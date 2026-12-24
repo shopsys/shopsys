@@ -1,0 +1,3 @@
+mutation AskProductQuestion($productUuid: Uuid!, $question: String!, $customerName: String!, $email: String!) {
+    ProductQuestion(input: { productUuid: $productUuid, question: $question, customerName: $customerName, email: $email })
+}

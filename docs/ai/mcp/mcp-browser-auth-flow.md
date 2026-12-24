@@ -39,6 +39,7 @@ When an AI client starts authentication for the configured MCP server, the flow 
 - Route name: `admin_superadmin_mcp_oauth_authorize`
 - Request: `GET` query with `response_type=code`, `client_id`, `redirect_uri`, `state`, `code_challenge`, and `code_challenge_method=S256`
 - Behavior: Shopsys validates the request shape and the registered `client_id` / `redirect_uri`, then shows the consent page to the administrator.
+- Note: the client name is chosen by whoever registered the client, so it is not verified. For a remote `redirect_uri`, the consent page shows its host and warns the administrator to allow the access only if they started connecting the client themselves. See [MCP for customers](./mcp-for-customers.md#consent-page-and-phishing) for the details.
 
 ### 4. Consent result
 
