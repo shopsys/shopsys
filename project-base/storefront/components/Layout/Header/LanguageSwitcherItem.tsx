@@ -1,6 +1,7 @@
 import { DomainConfig } from 'envConfig';
 import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
 import { TypeHreflangLink } from 'graphql/types';
+import { getStringWithoutTrailingSlash } from 'utils/parsing/stringWIthoutSlash';
 
 type LanguageSwitcherItemProps = {
     domain: DomainConfig;
@@ -25,15 +26,15 @@ export const LanguageSwitcherItem: FC<LanguageSwitcherItemProps> = ({ domain, is
         );
     }
 
-    const homeUrl = domain.url.replace(/\/?$/, '/');
+    const homeUrl = getStringWithoutTrailingSlash(domain.url);
     const translation = hreflangLinks?.find(
-        (link) => link.hreflang === domain.defaultLocale && link.href.startsWith(homeUrl),
+        (link) => link.hreflang === domain.defaultLocale && link.href.startsWith(`${homeUrl}/`),
     );
 
     return (
         <a
             className="text-text-default hover:bg-secondary-50 hover:text-text-accent focus-visible:bg-secondary-50 active:bg-secondary-100 block rounded-md px-3 py-2.5 text-sm font-semibold capitalize no-underline transition-colors focus-visible:outline-2 focus-visible:outline-current"
-            href={translation?.href ?? domain.url}
+            href={translation?.href ?? homeUrl}
             hrefLang={domain.defaultLocale}
             lang={domain.defaultLocale}
         >
