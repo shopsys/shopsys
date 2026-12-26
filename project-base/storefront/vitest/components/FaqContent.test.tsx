@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { FaqContent } from 'components/Pages/Faq/FaqContent';
+import type { TypeFaqItemsQuery } from 'graphql/requests/faq/queries/FaqItemsQuery.generated';
 import { expect, test, vi } from 'vitest';
 
 vi.mock('components/providers/DomainConfigProvider', () => ({
@@ -12,20 +13,26 @@ vi.mock('utils/staticUrls/getInternationalizedStaticUrl', () => ({
 vi.mock('utils/queryParams/useCurrentPageQuery', () => ({ useCurrentPageQuery: () => 1 }));
 
 const { useFaqItemsQuery } = vi.hoisted(() => ({
-    useFaqItemsQuery: vi.fn(() => [
-        {
-            data: {
-                faqItems: {
-                    totalCount: 0,
-                    edges: [] as { node: { uuid: string; question: string; answer: string } }[],
-                },
-            },
-        },
+    useFaqItemsQuery: vi.fn<() => { data?: TypeFaqItemsQuery; error?: Error }[]>(() => [
+        { data: { faqItems: { totalCount: 0, edges: [] } } },
     ]),
 }));
 vi.mock('graphql/requests/faq/queries/FaqItemsQuery.generated', () => ({
     useFaqItemsQuery,
 }));
+
+test('shows a loading skeleton while waiting for questions', () => {
+    useFaqItemsQuery.mockReturnValueOnce([{}]);
+    render(<FaqContent />);
+    expect(screen.getByRole('status')).toBeInTheDocument();
+});
+
+test('offers customer support when questions fail to load', () => {
+    useFaqItemsQuery.mockReturnValueOnce([{ error: new Error('Request failed') }]);
+    render(<FaqContent />);
+    expect(screen.getByText('Questions could not be loaded. You can still contact us.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Write to us' })).toHaveAttribute('href', '/kontaktni-formular');
+});
 
 test('offers customer support when the domain has no published questions', () => {
     const { container } = render(<FaqContent />);
