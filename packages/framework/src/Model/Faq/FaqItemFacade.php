@@ -6,6 +6,7 @@ namespace Shopsys\FrameworkBundle\Model\Faq;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
+use Shopsys\FrameworkBundle\Component\Redis\CleanStorefrontCacheFacade;
 
 class FaqItemFacade
 {
@@ -14,6 +15,7 @@ class FaqItemFacade
         protected readonly FaqItemRepository $faqItemRepository,
         protected readonly Domain $domain,
         protected readonly FaqItemFactory $faqItemFactory,
+        protected readonly CleanStorefrontCacheFacade $cleanStorefrontCacheFacade,
     ) {
     }
 
@@ -34,6 +36,8 @@ class FaqItemFacade
         $this->em->persist($faqItem);
         $this->em->flush();
 
+        $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::FAQ_COUNT_QUERY_KEY_PART);
+
         return $faqItem;
     }
 
@@ -47,6 +51,8 @@ class FaqItemFacade
 
         $this->em->flush();
 
+        $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::FAQ_COUNT_QUERY_KEY_PART);
+
         return $faqItem;
     }
 
@@ -56,6 +62,8 @@ class FaqItemFacade
 
         $this->em->remove($faqItem);
         $this->em->flush();
+
+        $this->cleanStorefrontCacheFacade->cleanStorefrontGraphqlQueryCache(CleanStorefrontCacheFacade::FAQ_COUNT_QUERY_KEY_PART);
     }
 
     /**
