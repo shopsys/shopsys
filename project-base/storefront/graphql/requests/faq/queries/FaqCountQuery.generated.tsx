@@ -15,7 +15,7 @@ export type TypeFaqCountQuery = { faqItems: { totalCount: number } };
 
 
 export const FaqCountQueryDocument = gql`
-    query FaqCountQuery {
+    query FaqCountQuery @redisCache(ttl: 3600) {
   faqItems(first: 0) {
     totalCount
   }

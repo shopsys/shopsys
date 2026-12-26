@@ -4,7 +4,6 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { removeSpaces } from 'utils/removeSpaces';
 import { useContacts } from 'utils/useContacts';
 import { FooterContact } from './FooterContact';
-import { FooterFaqLink } from './FooterFaqLink';
 
 export const FooterContacts: FC = () => {
     const { t } = useTranslation();
@@ -36,7 +35,6 @@ export const FooterContacts: FC = () => {
                 subtitle={emailSubtitle}
                 title={email}
             />
-            <FooterFaqLink />
         </div>
     );
 };

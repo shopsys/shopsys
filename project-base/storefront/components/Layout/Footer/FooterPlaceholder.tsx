@@ -8,7 +8,7 @@ import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationa
 import { useContacts } from 'utils/useContacts';
 import { FooterProps } from './Footer';
 import { FooterContainer } from './FooterContainer';
-import { FooterFaqLink } from './FooterFaqLink';
+import { FooterMenuLinks } from './FooterMenuLinks';
 
 export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticles }) => {
     const { t } = useTranslation();
@@ -31,22 +31,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                                     </h3>
 
                                     <ul className="space-y-2 lg:space-y-4">
-                                        {item.items.map((article) => (
-                                            <li key={article.uuid}>
-                                                <ExtendedNextLink
-                                                    className="font-secondary text-footer-foreground hover:text-footer-foreground block text-sm font-semibold tracking-wider no-underline hover:underline"
-                                                    rel={article.external ? 'nofollow noreferrer noopener' : undefined}
-                                                    target={article.external ? '_blank' : undefined}
-                                                    href={
-                                                        article.__typename === 'ArticleSite'
-                                                            ? article.slug
-                                                            : article.url
-                                                    }
-                                                >
-                                                    {article.name}
-                                                </ExtendedNextLink>
-                                            </li>
-                                        ))}
+                                        <FooterMenuLinks items={item.items} />
                                     </ul>
                                 </div>
                             ))}
@@ -91,7 +76,6 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                                     <Skeleton className="h-3 w-28" />
                                 </div>
                             </div>
-                            <FooterFaqLink />
                         </div>
                     </nav>
                 </FooterContainer>

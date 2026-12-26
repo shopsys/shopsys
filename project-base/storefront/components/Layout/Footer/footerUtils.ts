@@ -1,11 +1,16 @@
+import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TypeSimpleNotBlogArticleFragment } from 'graphql/requests/articlesInterface/articles/fragments/SimpleNotBlogArticleFragment.generated';
 import { useArticlesQuery } from 'graphql/requests/articlesInterface/articles/queries/ArticlesQuery.generated';
+import { useFaqCountQuery } from 'graphql/requests/faq/queries/FaqCountQuery.generated';
 import { TypeArticlePlacementTypeEnum } from 'graphql/types';
-import { FooterArticle } from 'types/footerArticle';
+import { FooterArticle, FooterLink } from 'types/footerArticle';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { getInternationalizedStaticUrl } from 'utils/staticUrls/getInternationalizedStaticUrl';
 
 export const useFooterArticles = () => {
     const { t } = useTranslation();
+    const { url } = useDomainConfig();
+    const [{ data: faqData }] = useFaqCountQuery();
     const [{ data: articlesData }] = useArticlesQuery({
         variables: {
             placement: [
@@ -18,37 +23,65 @@ export const useFooterArticles = () => {
         },
     });
 
+    const shoppingLinks = getFooterLinksByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer2);
+
+    if (faqData?.faqItems.totalCount) {
+        shoppingLinks.unshift({
+            key: 'faq',
+            name: t('Questions and answers'),
+            href: getInternationalizedStaticUrl('/faq', url),
+            skeletonType: 'article',
+        });
+    }
+
     const footerArticles: FooterArticle[] = [
         {
             key: 'about-cc',
             title: t('About Shopsys'),
-            items: filterArticlesByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer1),
+            items: getFooterLinksByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer1),
         },
         {
             key: 'about-shopping',
             title: t('About shopping'),
-            items: filterArticlesByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer2),
+            items: shoppingLinks,
         },
         {
             key: 'e-shop',
             title: t('E-shop'),
-            items: filterArticlesByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer3),
+            items: getFooterLinksByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer3),
         },
         {
             key: 'stores',
             title: t('Stores'),
-            items: filterArticlesByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer4),
+            items: getFooterLinksByPlacement(articlesData?.articles.edges, TypeArticlePlacementTypeEnum.Footer4),
         },
     ];
 
     return footerArticles.filter((group) => group.items.length > 0);
 };
 
-const filterArticlesByPlacement = (
+const getFooterLinksByPlacement = (
     array: ({ node: TypeSimpleNotBlogArticleFragment | null } | null)[] | undefined | null,
     placement: TypeArticlePlacementTypeEnum,
-): TypeSimpleNotBlogArticleFragment[] =>
-    array?.reduce(
-        (prev, current) => (current?.node?.placement === placement ? [...prev, current.node] : prev),
-        [] as TypeSimpleNotBlogArticleFragment[],
-    ) ?? [];
+): FooterLink[] =>
+    array?.flatMap((edge): FooterLink[] => {
+        const article = edge?.node;
+
+        if (article?.placement !== placement) {
+            return [];
+        }
+
+        // ArticleLink may target any page and needs friendly URL resolution.
+        const isArticleSite = article.__typename === 'ArticleSite';
+
+        return [
+            {
+                key: article.uuid,
+                name: article.name,
+                external: article.external,
+                href: isArticleSite ? article.slug : article.url,
+                type: isArticleSite ? 'article' : undefined,
+                skeletonType: isArticleSite ? 'article' : undefined,
+            },
+        ];
+    }) ?? [];
