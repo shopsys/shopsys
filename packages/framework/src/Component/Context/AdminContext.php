@@ -49,7 +49,7 @@ final class AdminContext extends AbstractContext
 
     private function isPathMatchingAdminPattern(string $pathinfo): bool
     {
-        return ExtendedClassNameResolver::resolve(Utils::class)::strStartsWithAny($pathinfo, $this->additionalAdminPathPrefixes) ||
+        return ExtendedClassNameResolver::resolve(Utils::class)::strStartsWithAny(rawurldecode($pathinfo), $this->additionalAdminPathPrefixes) ||
             $this->resolveContextHelper->requestPathMatchesPattern($this->adminUrlProvider->getAdminUrl(), $pathinfo);
     }
 }
