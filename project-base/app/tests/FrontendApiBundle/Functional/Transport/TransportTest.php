@@ -121,14 +121,15 @@ class TransportTest extends GraphQlTestCase
         $personalPickupTransport = $this->getReference(TransportDataFixture::TRANSPORT_PERSONAL, Transport::class);
         $store = $this->getReferenceForDomain(StoreDataFixture::STORE_FIRST, $this->domain->getId(), Store::class);
 
+        // calculated before the request, as the request detaches the store and the exceptions from closed days are then not matched
+        $expectedDeliveryDate = $this->transportExpectedDeliveryDateCalculation
+            ->calculateExpectedDeliveryDateForStore($personalPickupTransport, null, $this->domain->getId(), $store)
+            ?->format(DATE_ATOM);
+
         $response = $this->getResponseContentForGql(__DIR__ . '/graphql/StoreExpectedDeliveryDateQuery.graphql', [
             'storeUuid' => $store->getUuid(),
             'transportUuid' => $personalPickupTransport->getUuid(),
         ]);
-
-        $expectedDeliveryDate = $this->transportExpectedDeliveryDateCalculation
-            ->calculateExpectedDeliveryDateForStore($personalPickupTransport, null, $this->domain->getId(), $store)
-            ?->format(DATE_ATOM);
 
         $this->assertNotNull($expectedDeliveryDate);
         $this->assertSame(
