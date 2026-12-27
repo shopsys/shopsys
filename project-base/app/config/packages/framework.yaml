@@ -4,7 +4,7 @@ framework:
         base_urls:
             - '%env(CDN_DOMAIN)%'
     csrf_protection: ~
-    fragments: ~ # We rely on the default path configuration ("/_fragment"). If this is changed, it must be reflected in Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlMatcher::IGNORED_INTERNAL_ROUTE constant.
+    fragments: false # render(controller()) in Twig works without the public "/_fragment" endpoint
     http_method_override: true
     ide: '%env(SYMFONY_IDE_URL_FORMAT)%&/var/www/html/>%env(LOCAL_PATH_TO_PROJECT_ROOT)%/'
     profiler:

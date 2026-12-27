@@ -156,6 +156,11 @@ data:
             error_page 469 = @storefront;
             error_page 468 = @imageResizer;
 
+            # rendering of controllers over HTTP is not used and it must not be reachable from outside
+            location ~ /_fragment(/|$) {
+                return 404;
+            }
+
             location = /resolve-friendly-url {
                 allow 10.0.0.0/8;
                 allow 127.0.0.0/8;
