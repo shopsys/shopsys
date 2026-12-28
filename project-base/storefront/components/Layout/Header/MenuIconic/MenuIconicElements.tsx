@@ -1,7 +1,13 @@
 import { AnimateAppearDiv } from 'components/Basic/Animations/AnimateAppearDiv';
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { AnimatePresence } from 'framer-motion';
-import { forwardRef, type MouseEventHandler, TouchEvent as ReactTouchEvent } from 'react';
+import {
+    type FocusEventHandler,
+    forwardRef,
+    type MouseEventHandler,
+    type PointerEventHandler,
+    TouchEvent as ReactTouchEvent,
+} from 'react';
 import { PageType } from 'store/slices/createPageLoadingStateSlice';
 import { twJoin } from 'tailwind-merge';
 import { twMergeCustom } from 'utils/twMerge';
@@ -19,6 +25,8 @@ type MenuIconicItemLinkProps = {
     name?: string;
     type?: PageType;
     onClick?: MouseEventHandler<HTMLElement>;
+    onFocus?: FocusEventHandler<HTMLButtonElement>;
+    onPointerEnter?: PointerEventHandler<HTMLButtonElement>;
     onTouchEnd?: (e: ReactTouchEvent<HTMLButtonElement>) => void;
     isActive?: boolean;
     tabIndex?: number;
@@ -90,6 +98,8 @@ export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
             type,
             tabIndex,
             onClick,
+            onFocus,
+            onPointerEnter,
             onTouchEnd,
             ariaLabel,
             ariaExpanded,
@@ -130,6 +140,8 @@ export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
                 title={title}
                 type="button"
                 onClick={onClick}
+                onFocus={onFocus}
+                onPointerEnter={onPointerEnter}
                 onTouchEnd={onTouchEnd}
             >
                 {children}

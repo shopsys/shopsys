@@ -1,5 +1,5 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
-import type { MouseEventHandler } from 'react';
+import type { FocusEventHandler, MouseEventHandler, PointerEventHandler } from 'react';
 
 const mobileBottomNavigationItemClassName =
     'flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-md px-1 text-xs text-header-foreground no-underline';
@@ -32,6 +32,8 @@ type MobileBottomNavigationButtonProps = {
     ariaHaspopup?: 'dialog';
     name?: string;
     onClick: MouseEventHandler<HTMLButtonElement>;
+    onFocus?: FocusEventHandler<HTMLButtonElement>;
+    onPointerEnter?: PointerEventHandler<HTMLButtonElement>;
 };
 
 export const MobileBottomNavigationButton: FC<MobileBottomNavigationButtonProps> = ({
@@ -42,6 +44,8 @@ export const MobileBottomNavigationButton: FC<MobileBottomNavigationButtonProps>
     ariaHaspopup,
     name,
     onClick,
+    onFocus,
+    onPointerEnter,
 }) => (
     <li>
         <button
@@ -51,6 +55,8 @@ export const MobileBottomNavigationButton: FC<MobileBottomNavigationButtonProps>
             name={name}
             type="button"
             onClick={onClick}
+            onFocus={onFocus}
+            onPointerEnter={onPointerEnter}
         >
             <span className="relative flex">
                 <Icon className="size-5" />

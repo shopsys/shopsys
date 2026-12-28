@@ -1,7 +1,6 @@
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
-import { AccountLoginPopup } from 'components/Blocks/Popup/AccountLoginPopup';
+import { useAccountLoginPopup } from 'components/Blocks/Popup/useAccountLoginPopup';
 import { TIDs } from 'cypress/tids';
-import { useSessionStore } from 'store/useSessionStore';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { MenuIconicItemLink } from './MenuIconicElements';
 
@@ -15,12 +14,12 @@ export const MenuIconicItemUserUnauthenticated: FC<MenuIconicItemUserUnauthentic
     shouldShowLabel = true,
 }) => {
     const { t } = useTranslation();
-    const updatePortalContent = useSessionStore((s) => s.updatePortalContent);
-    const isActive = useSessionStore((s) => s.portalContent?.type === AccountLoginPopup);
+    const { isAccountLoginPopupOpen, openAccountLoginPopup, preloadAccountLoginPopup } =
+        useAccountLoginPopup(loginFormName);
 
     return (
         <MenuIconicItemLink
-            ariaExpanded={isActive}
+            ariaExpanded={isAccountLoginPopupOpen}
             ariaHaspopup="dialog"
             ariaLabel={t('Show registration and login popup', { ns: 'accessibility' })}
             className="min-size-12 cursor-pointer text-nowrap focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -30,8 +29,10 @@ export const MenuIconicItemUserUnauthenticated: FC<MenuIconicItemUserUnauthentic
             onClick={(event) => {
                 // Safari does not focus buttons on pointer clicks; the popup must restore focus here too.
                 event.currentTarget.focus({ preventScroll: true });
-                updatePortalContent(<AccountLoginPopup loginFormName={loginFormName} />);
+                openAccountLoginPopup();
             }}
+            onFocus={preloadAccountLoginPopup}
+            onPointerEnter={preloadAccountLoginPopup}
         >
             <span
                 className="flex flex-col items-center gap-1"
