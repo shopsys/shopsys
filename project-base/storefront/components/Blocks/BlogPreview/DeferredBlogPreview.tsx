@@ -5,9 +5,7 @@ import dynamic from 'next/dynamic';
 import { twJoin } from 'tailwind-merge';
 import { useDeferredRender } from 'utils/useDeferredRender';
 
-const BlogPreview = dynamic(() => import('./BlogPreview').then((component) => component.BlogPreview), {
-    ssr: false,
-});
+const BlogPreview = dynamic(() => import('./BlogPreview').then((component) => component.BlogPreview));
 
 const BlogPreviewPlaceholder = dynamic(() =>
     import('./BlogPreviewPlaceholder').then((component) => component.BlogPreviewPlaceholder),

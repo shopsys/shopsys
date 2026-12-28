@@ -8,9 +8,7 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { useDeferredRender } from 'utils/useDeferredRender';
 import { ProductsSliderPlaceholder } from './ProductsSliderPlaceholder';
 
-const ProductsSlider = dynamic(() => import('./ProductsSlider').then((component) => component.ProductsSlider), {
-    ssr: false,
-});
+const ProductsSlider = dynamic(() => import('./ProductsSlider').then((component) => component.ProductsSlider));
 
 export const DeferredPromotedProducts: FC = () => {
     const { t } = useTranslation();

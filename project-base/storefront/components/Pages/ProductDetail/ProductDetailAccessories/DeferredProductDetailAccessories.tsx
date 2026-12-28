@@ -5,9 +5,8 @@ import dynamic from 'next/dynamic';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { useDeferredRender } from 'utils/useDeferredRender';
 
-const ProductDetailAccessories = dynamic(
-    () => import('./ProductDetailAccessories').then((component) => component.ProductDetailAccessories),
-    { ssr: false },
+const ProductDetailAccessories = dynamic(() =>
+    import('./ProductDetailAccessories').then((component) => component.ProductDetailAccessories),
 );
 
 export const DeferredProductDetailAccessories: FC<ProductDetailAccessoriesProps> = ({ accessories }) => {

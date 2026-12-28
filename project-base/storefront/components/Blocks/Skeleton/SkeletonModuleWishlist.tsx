@@ -4,7 +4,7 @@ import { SkeletonModuleProductListItem } from './SkeletonModuleProductListItem';
 
 export const SkeletonModuleWishlist: FC = () => (
     <>
-        <div className="mb-4 flex flex-col gap-2">
+        <div className="mb-4 flex flex-col gap-2" data-hide-footer>
             <div className="flex items-center justify-between gap-2">
                 <Skeleton className="h-8 w-36 lg:h-10" />
                 <Skeleton className="xs:w-30 h-9 w-10 shrink-0" />

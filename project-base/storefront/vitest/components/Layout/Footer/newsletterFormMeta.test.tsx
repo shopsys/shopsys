@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
+import { NewsletterForm } from 'components/Layout/Footer/NewsletterForm/NewsletterForm';
 import { useNewsletterSubscriptionAgreement } from 'components/Layout/Footer/NewsletterForm/newsletterFormMeta';
 import type { AnchorHTMLAttributes, ReactElement } from 'react';
+import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const { settingsState } = vi.hoisted(() => ({
@@ -12,6 +14,11 @@ const { settingsState } = vi.hoisted(() => ({
 vi.mock('components/Basic/Link/Link', () => ({
     Link: ({ children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props}>{children}</a>,
 }));
+
+vi.mock('graphql/requests/newsletterSubscription/mutations/NewsletterSubscribeMutation.generated', () => ({
+    useNewsletterSubscribeMutation: () => [{}, vi.fn()],
+}));
+vi.mock('utils/errors/useErrorHandler', () => ({ useErrorHandler: () => vi.fn() }));
 
 vi.mock('graphql/requests/settings/queries/SettingsQuery.generated', () => ({
     useSettingsQuery: () => [
@@ -60,4 +67,23 @@ describe('useNewsletterSubscriptionAgreement', () => {
         const agreementLink = screen.getByRole('link', { name: 'Go to privacy policy article' });
         expect(agreementLink).toHaveAttribute('href', '/privacy-policy');
     });
+});
+
+test('excludes the email from native submissions until the live newsletter form mounts', () => {
+    const container = document.createElement('div');
+    vi.stubGlobal('window', undefined);
+    try {
+        container.innerHTML = renderToString(<NewsletterForm />);
+    } finally {
+        vi.unstubAllGlobals();
+    }
+
+    const form = container.querySelector('form')!;
+    expect(form.querySelector('input[name="email"]')).toBeDisabled();
+    expect(form.querySelector('button[type="submit"]')).toBeDisabled();
+    expect(new FormData(form).has('email')).toBe(false);
+
+    render(<NewsletterForm />);
+    expect(screen.getByRole('textbox')).toBeEnabled();
+    expect(screen.getByRole('button')).toBeEnabled();
 });

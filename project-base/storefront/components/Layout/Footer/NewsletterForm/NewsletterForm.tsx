@@ -13,6 +13,8 @@ import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
 import { useNewsletterForm, useNewsletterFormMeta, useNewsletterSubscriptionAgreement } from './newsletterFormMeta';
 
 export const NewsletterForm: FC = () => {
+    // Prevent native GET submission before the live form replaces the server HTML in browsers without inert.
+    const isServer = typeof window === 'undefined';
     const { t } = useTranslation();
     const [, subscribeToNewsletter] = useNewsletterSubscribeMutation();
     const [formProviderMethods, defaultValues] = useNewsletterForm();
@@ -66,6 +68,7 @@ export const NewsletterForm: FC = () => {
                                         }),
                                         className:
                                             'border-white bg-input-bg-default text-input-text-default aria-invalid:border-input-border-error',
+                                        disabled: isServer,
                                         inputSize: 'small',
                                         label: formMeta.fields.email.label,
                                         required: true,
@@ -78,6 +81,7 @@ export const NewsletterForm: FC = () => {
                             <SubmitButton
                                 aria-label={t('Send. Sign up for newsletter', { ns: 'accessibility' })}
                                 className="h-12 py-0"
+                                disabled={isServer}
                                 hasDisabledCursor={!formProviderMethods.formState.isValid}
                                 title={t('Sign up')}
                                 variant="inverted"

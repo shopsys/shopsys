@@ -8,7 +8,7 @@ export const SkeletonPageCart: FC = () => (
         <Webline width="xl">
             <Skeleton className="vl:h-11 mx-auto mt-1 mb-5 flex h-16 w-full max-w-210 rounded-xl lg:mt-6 lg:mb-10" />
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4" data-hide-footer>
                 {createEmptyArray(3).map((_, index) => (
                     <Skeleton key={index} className="vl:h-32 h-60 w-full rounded-xl" />
                 ))}
