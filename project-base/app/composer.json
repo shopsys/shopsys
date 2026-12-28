@@ -203,6 +203,10 @@
                     "egulias/email-validator": {
                         "constraint": "4.0.7",
                         "reason": "security release fixing PKSA-q5t3-8g8c-p7t9 and PKSA-vkg8-98zx-4wms, removable after 2027-01-04"
+                    },
+                    "nette/utils": {
+                        "constraint": "4.1.7",
+                        "reason": "security release fixing PKSA-n1cr-865k-z8y6, removable after 2027-01-02"
                     }
                 }
             }
