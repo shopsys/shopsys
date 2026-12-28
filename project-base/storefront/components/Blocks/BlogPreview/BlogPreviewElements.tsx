@@ -4,7 +4,6 @@ import { twJoin } from 'tailwind-merge';
 type ArticleLinkProps = {
     href: string;
     tabIndex?: number;
-    ariaLabel?: string;
     title: string;
     preventRedirectOnTextSelection?: boolean;
     draggable?: boolean;
@@ -15,14 +14,12 @@ export const ArticleLink: FC<ArticleLinkProps> = ({
     children,
     className,
     tabIndex,
-    ariaLabel,
     title,
     preventRedirectOnTextSelection,
     draggable,
 }) => (
     <ExtendedNextLink
         preventRedirectOnTextSelection={preventRedirectOnTextSelection}
-        aria-label={ariaLabel}
         className={twJoin('rounded-xl no-underline hover:no-underline focus-visible:outline-hidden', className)}
         data-focus-color="preserve"
         draggable={draggable}

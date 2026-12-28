@@ -81,14 +81,13 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                     tabIndex={allowKeyboardFocus ? 0 : -1}
                     title={t('Go to product page')}
                     type={product.isMainVariant ? 'productMainVariant' : 'product'}
-                    aria-label={t('Go to product page of {{ productName }}', {
-                        ns: 'accessibility',
-                        productName: product.fullName,
-                    })}
                     aria-describedby={productLinkAriaDescribedBy}
                     onMouseUp={onProductClick}
                 >
-                    <div className="col-start-1 row-start-1 row-end-6 flex items-center justify-center xl:relative xl:block xl:min-h-0">
+                    <div
+                        aria-hidden="true"
+                        className="col-start-1 row-start-1 row-end-6 flex items-center justify-center xl:relative xl:block xl:min-h-0"
+                    >
                         <div className="flex w-full items-center justify-center xl:absolute xl:inset-0">
                             <ProductListItemImage
                                 product={product}
@@ -98,7 +97,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                         </div>
                     </div>
 
-                    <div className="col-start-2 row-start-1 min-w-0 empty:hidden xl:max-w-70">
+                    <div aria-hidden="true" className="col-start-2 row-start-1 min-w-0 empty:hidden xl:max-w-70">
                         <ProductFlags
                             flags={product.flags}
                             percentageDiscount={product.price.percentageDiscount}
@@ -114,7 +113,10 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="bg-background-default font-secondary group-hover:text-text-default col-start-2 row-start-5 mt-1 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap">
+                        <div
+                            aria-hidden="true"
+                            className="bg-background-default font-secondary group-hover:text-text-default col-start-2 row-start-5 mt-1 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap"
+                        >
                             <VariantIcon className="text-text-accent size-3" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>
@@ -122,6 +124,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
 
                     {visibleItemsConfig.storeAvailability && !product.isSellingDenied && (
                         <ProductAvailability
+                            ariaHidden
                             id={availabilityDescriptionId}
                             availability={product.availability}
                             availableStoresCount={product.availableStoresCount}

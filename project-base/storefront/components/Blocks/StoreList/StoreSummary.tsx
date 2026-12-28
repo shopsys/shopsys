@@ -49,11 +49,6 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
         isPickupDateShown && !isPickupToday && pickupDate !== null
             ? findOpeningHoursOfDayForDate(store.openingHours.openingHoursOfDays, pickupDate)
             : null;
-    const ariaLabel = isSelectionMode
-        ? t('Select store {{storeName}}', { ns: 'accessibility', storeName: store.name })
-        : isExpanded
-          ? t('Collapse store info {{storeName}}', { ns: 'accessibility', storeName: store.name })
-          : t('Expand store info {{storeName}}', { ns: 'accessibility', storeName: store.name });
     const title = isSelectionMode ? t('Select store') : isExpanded ? t('Collapse store info') : t('Expand store info');
 
     return (
@@ -62,7 +57,6 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
             aria-checked={isSelectionMode ? isSelected : undefined}
             aria-controls={storeInfoId}
             aria-expanded={isSelectionMode ? undefined : isExpanded}
-            aria-label={ariaLabel}
             className={twMergeCustom(
                 'group flex cursor-pointer items-center text-left outline-hidden',
                 isSelectionMode ? 'w-full gap-2.5 pr-4' : 'flex-1 gap-4',
@@ -81,7 +75,7 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
                 <div className="flex flex-col gap-1">
                     <span className="h5">{store.name}</span>
 
-                    <p aria-label={t('Address', { ns: 'accessibility' })} className="text-xs">
+                    <p className="text-xs">
                         {store.street}, {store.postcode} {store.city}
                     </p>
 

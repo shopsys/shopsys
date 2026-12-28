@@ -18,6 +18,20 @@ export type FilterSelectedParametersProps = {
     filterOptions: TypeProductFilterOptionsFragment;
 };
 
+type SliderFilterOptions = Extract<
+    NonNullable<TypeProductFilterOptionsFragment['parameters']>[number],
+    { __typename: 'ParameterSliderFilterOption' }
+>;
+
+const getSliderRange = (selectedParameter: FilterOptionsParameterUrlQueryType, sliderOptions: SliderFilterOptions) => {
+    const unitText = sliderOptions.unit?.name ? `\xa0${sliderOptions.unit.name}` : '';
+
+    return {
+        minimalValueText: `${selectedParameter.minimalValue || sliderOptions.minimalValue}${unitText}`,
+        maximalValueText: `${selectedParameter.maximalValue || sliderOptions.maximalValue}${unitText}`,
+    };
+};
+
 export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ filterOptions }) => {
     const { t } = useTranslation();
     const formatPrice = useFormatPrice();
@@ -185,6 +199,10 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                                         return null;
                                     }
 
+                                    const sliderRange = isSliderParameter
+                                        ? getSliderRange(selectedParameter, selectedParameterOptions)
+                                        : undefined;
+
                                     return (
                                         <SelectedParametersList
                                             key={selectedParameterOptions.uuid}
@@ -193,19 +211,15 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                                             <SelectedParametersName>
                                                 {selectedParameterOptions.name}
                                             </SelectedParametersName>
-                                            {isSliderParameter && (
+                                            {sliderRange && (
                                                 <SelectedParametersListItem
                                                     key={selectedParameterOptions.uuid}
                                                     ariaLabel={t(
                                                         'Remove parameter range from {{ minValue }} to {{ maxValue }} from group {{ groupName }}',
                                                         {
                                                             ns: 'accessibility',
-                                                            minValue:
-                                                                selectedParameter.minimalValue ||
-                                                                selectedParameterOptions.minimalValue,
-                                                            maxValue:
-                                                                selectedParameter.maximalValue ||
-                                                                selectedParameterOptions.maximalValue,
+                                                            minValue: sliderRange.minimalValueText,
+                                                            maxValue: sliderRange.maximalValueText,
                                                             groupName: selectedParameterOptions.name,
                                                         },
                                                     )}
@@ -217,15 +231,9 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                                                     }
                                                 >
                                                     <span>{t('from')}&nbsp;</span>
-                                                    {selectedParameter.minimalValue ||
-                                                        selectedParameterOptions.minimalValue}
-                                                    {!!selectedParameterOptions.unit?.name &&
-                                                        `\xa0${selectedParameterOptions.unit.name}`}
+                                                    {sliderRange.minimalValueText}
                                                     <span>&nbsp;{t('to')}&nbsp;</span>
-                                                    {selectedParameter.maximalValue ||
-                                                        selectedParameterOptions.maximalValue}
-                                                    {selectedParameterOptions.unit?.name &&
-                                                        `\xa0${selectedParameterOptions.unit.name}`}
+                                                    {sliderRange.maximalValueText}
                                                     <SelectedParametersIcon />
                                                 </SelectedParametersListItem>
                                             )}

@@ -80,7 +80,7 @@ describe('Banner', () => {
 
     test('uses the ALT of the displayed image and updates it after resizing', async () => {
         window.innerWidth = 1024;
-        render(<Banner banner={banner} isFirst={false} />);
+        render(<Banner banner={{ ...banner, description: null }} isFirst={false} />);
 
         const image = screen.getByRole('img', { name: banner.webMainImage.name });
 
@@ -98,7 +98,10 @@ describe('Banner', () => {
     test('uses the banner name when the selected variant has no ALT', () => {
         window.innerWidth = 1024;
         render(
-            <Banner banner={{ ...banner, webMainImage: { ...banner.webMainImage, name: '   ' } }} isFirst={false} />,
+            <Banner
+                banner={{ ...banner, description: null, webMainImage: { ...banner.webMainImage, name: '   ' } }}
+                isFirst={false}
+            />,
         );
 
         expect(screen.getByRole('img')).toHaveAttribute('alt', banner.name);
@@ -106,6 +109,18 @@ describe('Banner', () => {
 });
 
 describe('BannersSlider', () => {
+    test('names the link by the visible text and the position of the slide', () => {
+        render(
+            <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
+                <BannersSlider sliderItems={[banner]} />
+            </DomainConfigProvider>,
+        );
+
+        expect(screen.getByRole('link')).toHaveAccessibleName(
+            `${banner.name} ${banner.description} Show more slide {{ current }} of {{ total }}`,
+        );
+    });
+
     test('suppresses the click following a mouse drag but allows a new click', () => {
         vi.stubGlobal('matchMedia', () => ({ matches: true }));
         try {

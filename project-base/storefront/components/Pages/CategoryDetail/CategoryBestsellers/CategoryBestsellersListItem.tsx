@@ -3,6 +3,7 @@ import { ProductAvailability } from 'components/Blocks/Product/ProductAvailabili
 import { ProductFlags } from 'components/Blocks/Product/ProductFlags';
 import { ProductPrice } from 'components/Blocks/Product/ProductPrice';
 import { ProductListItemImage } from 'components/Blocks/Product/ProductsList/ProductListItemImage';
+import { useProductListItemLinkDescription } from 'components/Blocks/Product/ProductsList/useProductListItemLinkDescription';
 import { ProductListReviewsSummaryLink } from 'components/Blocks/ProductReviews/ProductListReviewsSummaryLink';
 import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
@@ -10,7 +11,6 @@ import { TIDs } from 'cypress/tids';
 import { TypeCategoryBestsellerFragment } from 'graphql/requests/categories/fragments/CategoryBestsellerFragment.generated';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { onGtmProductClickEventHandler } from 'gtm/handlers/onGtmProductClickEventHandler';
-import useTranslation from 'utils/i18n/useTranslationWrapper';
 
 type CategoryBestsellersListItemProps = {
     product: TypeCategoryBestsellerFragment;
@@ -23,9 +23,10 @@ export const CategoryBestsellersListItem: FC<CategoryBestsellersListItemProps> =
     gtmProductListName,
     listIndex,
 }) => {
-    const { t } = useTranslation();
     const { url } = useDomainConfig();
     const { canSeePrices } = useAuthorization();
+    const { availabilityDescriptionId, priceDescriptionId, productLinkAriaDescribedBy } =
+        useProductListItemLinkDescription(product, { price: true, storeAvailability: true });
 
     const productUrl = (product.__typename === 'Variant' && product.mainVariant?.slug) || product.slug;
 
@@ -40,15 +41,12 @@ export const CategoryBestsellersListItem: FC<CategoryBestsellersListItemProps> =
                 draggable={false}
                 href={productUrl}
                 type={productLinkType}
-                aria-label={t('Go to bestseller product page of {{ productName }}', {
-                    ns: 'accessibility',
-                    productName: product.fullName,
-                })}
+                aria-describedby={productLinkAriaDescribedBy}
                 onMouseUp={() =>
                     onGtmProductClickEventHandler(product, gtmProductListName, listIndex, url, !canSeePrices)
                 }
             >
-                <div className="col-start-1 row-start-1 row-end-6 flex w-20 shrink-0 items-center">
+                <div aria-hidden="true" className="col-start-1 row-start-1 row-end-6 flex w-20 shrink-0 items-center">
                     <ProductListItemImage
                         product={product}
                         size="extraSmall"
@@ -57,7 +55,7 @@ export const CategoryBestsellersListItem: FC<CategoryBestsellersListItemProps> =
                     />
                 </div>
 
-                <div className="col-start-2 row-start-2 min-w-0 empty:hidden xl:max-w-80">
+                <div aria-hidden="true" className="col-start-2 row-start-2 min-w-0 empty:hidden xl:max-w-80">
                     <ProductFlags
                         flags={product.flags}
                         percentageDiscount={product.price.percentageDiscount}
@@ -72,6 +70,8 @@ export const CategoryBestsellersListItem: FC<CategoryBestsellersListItemProps> =
                 </h3>
 
                 <ProductAvailability
+                    ariaHidden
+                    id={availabilityDescriptionId}
                     availability={product.availability}
                     availableStoresCount={product.availableStoresCount}
                     isPersonalPickupOnly={product.isPersonalPickupOnly}
@@ -80,6 +80,8 @@ export const CategoryBestsellersListItem: FC<CategoryBestsellersListItemProps> =
                 />
 
                 <ProductPrice
+                    ariaHidden
+                    id={priceDescriptionId}
                     className="xxl:col-start-5 col-start-2 row-start-7 mt-2.5 md:col-start-4 md:row-start-1 md:row-end-6 md:mt-0 md:flex-col md:items-end md:self-center"
                     productPrice={product.price}
                 />

@@ -18,6 +18,11 @@ export const ProductReviewsSummaryBadge: FC<ProductReviewsSummaryBadgeProps> = (
     }
 
     const formattedAverageRating = formatAverageRating(reviewsSummary.averageRating, defaultLocale);
+    const reviewCountText = t('{{ count }} reviews', { count: reviewsSummary.totalCount });
+    const ratingDescription = t('Average rating {{ averageRating }} out of 5', {
+        ns: 'accessibility',
+        averageRating: formattedAverageRating,
+    });
 
     return (
         <div className="flex items-center gap-2 self-start text-sm">
@@ -28,15 +33,11 @@ export const ProductReviewsSummaryBadge: FC<ProductReviewsSummaryBadgeProps> = (
             </span>
 
             <a
-                aria-label={t('Average rating {{ averageRating }} out of 5, review count {{ count }}, go to reviews', {
-                    ns: 'accessibility',
-                    averageRating: formattedAverageRating,
-                    count: reviewsSummary.totalCount,
-                })}
+                aria-label={`${reviewCountText}. ${ratingDescription}`}
                 className="text-link-default hover:text-link-hovered text-sm no-underline hover:underline"
                 href={`#${PRODUCT_DETAIL_SECTIONS_IDS.reviews}`}
             >
-                {t('{{ count }} reviews', { count: reviewsSummary.totalCount })}
+                {reviewCountText}
             </a>
         </div>
     );

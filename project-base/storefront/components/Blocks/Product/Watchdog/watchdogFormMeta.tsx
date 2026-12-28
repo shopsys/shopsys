@@ -46,12 +46,7 @@ export const useWatchdogFormMeta = (): FormMeta<WatchdogFormType, { error: strin
                     i18nKey="WatchdogGdprAgreementCheckbox"
                     components={{
                         lnk1: privacyPolicyArticleUrl ? (
-                            <Link
-                                aria-label={t('Go to privacy policy article', { ns: 'accessibility' })}
-                                className="inline text-sm"
-                                href={privacyPolicyArticleUrl}
-                                target="_blank"
-                            />
+                            <Link className="inline text-sm" href={privacyPolicyArticleUrl} target="_blank" />
                         ) : (
                             <span className={linkPlaceholderTwClass} />
                         ),

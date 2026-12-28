@@ -43,11 +43,17 @@ describe('MenuIconic', () => {
     test('keeps compact icon links accessible by name', () => {
         render(<MenuIconic isCompact />);
 
-        expect(screen.getByRole('link', { name: 'Go to stores page' })).toHaveAttribute('href', '/stores');
-        expect(screen.getByRole('link', { name: 'Go to comparison page' })).toHaveAttribute(
-            'href',
-            '/product-comparison',
-        );
-        expect(screen.getByRole('link', { name: 'Go to wishlist page' })).toHaveAttribute('href', '/wishlist');
+        expect(screen.getByRole('link', { name: 'Stores' })).toHaveAttribute('href', '/stores');
+        expect(screen.getByRole('link', { name: 'Comparison' })).toHaveAttribute('href', '/product-comparison');
+        expect(screen.getByRole('link', { name: 'Wishlist' })).toHaveAttribute('href', '/wishlist');
+    });
+
+    test('announces the visible number of products together with the link text', () => {
+        useProductListCountMock.mockReturnValue(3);
+
+        render(<MenuIconic />);
+
+        expect(screen.getByRole('link', { name: '3 Comparison' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '3 Wishlist' })).toBeInTheDocument();
     });
 });

@@ -1,7 +1,6 @@
 import { PageType } from 'store/slices/createPageLoadingStateSlice';
 import { twJoin } from 'tailwind-merge';
 import { useCartStepNavigation } from 'utils/cart/useCartStepNavigation';
-import useTranslation from 'utils/i18n/useTranslationWrapper';
 
 type CartStepProps = {
     step: number;
@@ -22,13 +21,11 @@ export const CartStep: FC<CartStepProps> = ({
     onClickHandler,
     isClickable,
 }) => {
-    const { t } = useTranslation();
     const isDisabled = (activeStep === 1 && step === 3 && !isClickable) || activeStep === step;
 
     return (
         <li>
             <button
-                aria-label={t('Go to {{ step }} step', { ns: 'accessibility', step: step })}
                 disabled={isDisabled}
                 tabIndex={0}
                 className={twJoin(

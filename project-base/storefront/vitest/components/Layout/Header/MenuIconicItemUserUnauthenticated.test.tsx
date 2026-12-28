@@ -107,7 +107,7 @@ describe('Header account dialog', () => {
     test('opens one dialog on click, ignores hover and keeps it open when the pointer leaves', async () => {
         const user = userEvent.setup();
         render(<TestPage />);
-        const trigger = screen.getAllByRole('button', { name: 'Show registration and login popup' })[0];
+        const trigger = screen.getAllByRole('button', { name: 'Account' })[0];
         await user.hover(trigger);
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
         await user.click(trigger);
@@ -126,7 +126,7 @@ describe('Header account dialog', () => {
         async (action) => {
             const user = userEvent.setup();
             render(<TestPage />);
-            const trigger = screen.getAllByRole('button', { name: 'Show registration and login popup' })[1];
+            const trigger = screen.getAllByRole('button', { name: 'Account' })[1];
             await user.click(trigger);
             if (action === 'Escape') await user.keyboard('{Escape}');
             else await user.click(screen.getByRole('button', { name: action }));
@@ -139,7 +139,7 @@ describe('Header account dialog', () => {
     test('returns focus to the mobile account button when its desktop trigger has unmounted', async () => {
         const user = userEvent.setup();
         const { rerender } = render(<TestPage />);
-        await user.click(screen.getAllByRole('button', { name: 'Show registration and login popup' })[1]);
+        await user.click(screen.getAllByRole('button', { name: 'Account' })[1]);
 
         rerender(<TestPage isDesktop={false} />);
         await user.keyboard('{Escape}');
@@ -150,7 +150,7 @@ describe('Header account dialog', () => {
     test.each(['{Enter}', ' '])('opens with %s, moves focus inside and traps both tab directions', async (key) => {
         const user = userEvent.setup();
         render(<TestPage />);
-        const trigger = screen.getAllByRole('button', { name: 'Show registration and login popup' })[0];
+        const trigger = screen.getAllByRole('button', { name: 'Account' })[0];
         trigger.focus();
         await user.keyboard(key);
         const dialog = screen.getByRole('dialog');

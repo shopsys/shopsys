@@ -56,12 +56,7 @@ vi.mock('store/useSessionStore', () => ({
 vi.mock('next-translate/useTranslation', () => ({
     __esModule: true,
     default: () => ({
-        t: (key: string, options?: { ns?: string; parameterName?: string }) => {
-            if (key === 'Filter by parameter {{ parameterName }}' && options?.parameterName) {
-                return `Filter by parameter ${options.parameterName}`;
-            }
-            return key;
-        },
+        t: (key: string) => key,
     }),
 }));
 
@@ -591,7 +586,7 @@ describe('FilterGroupParameters', () => {
             const parameter = { ...mockCheckboxParameter, explanation: 'What the product is made of' };
             renderWithTooltipProvider(<FilterGroupParameters {...defaultCheckboxProps} parameter={parameter} />);
 
-            const groupButton = screen.getByRole('button', { name: /Filter by parameter/ });
+            const groupButton = screen.getByRole('button', { name: 'Material Filter' });
             expect(groupButton).toHaveAttribute('aria-expanded', 'true');
             await user.click(screen.getByRole('button', { name: /Explanation for/ }));
 
@@ -612,7 +607,7 @@ describe('FilterGroupParameters', () => {
 
             render(<FilterGroupParameters {...defaultCheckboxProps} />);
 
-            const titleButton = screen.getByLabelText('Filter by parameter Material Filter');
+            const titleButton = screen.getByRole('button', { name: 'Material Filter' });
             await user.click(titleButton);
 
             expect(titleButton).toBeInTheDocument();
@@ -623,7 +618,7 @@ describe('FilterGroupParameters', () => {
 
             render(<FilterGroupParameters {...defaultCheckboxProps} />);
 
-            const titleButton = screen.getByLabelText('Filter by parameter Material Filter');
+            const titleButton = screen.getByRole('button', { name: 'Material Filter' });
 
             await user.click(titleButton);
 
@@ -733,7 +728,7 @@ describe('FilterGroupParameters', () => {
         test('supports keyboard activation of group title', async () => {
             render(<FilterGroupParameters {...defaultCheckboxProps} />);
 
-            const titleButton = screen.getByLabelText('Filter by parameter Material Filter');
+            const titleButton = screen.getByRole('button', { name: 'Material Filter' });
 
             titleButton.focus();
             await pressEnterKey();

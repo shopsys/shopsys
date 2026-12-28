@@ -103,7 +103,7 @@ describe('StoreListItem', () => {
         const storeCard = container.querySelector(`[data-tid="${TIDs.store_list_item_}store-uuid"]`)!;
         const storeSummary = storeCard.querySelector('[role="button"]')!;
 
-        expect(screen.getAllByRole('button', { name: 'Expand store info Test store' })).toHaveLength(1);
+        expect(screen.getAllByRole('button', { name: /^Test store/ })).toHaveLength(1);
 
         fireEvent.click(storeSummary);
 
@@ -136,7 +136,7 @@ describe('StoreListItem', () => {
             />,
         );
 
-        fireEvent.click(screen.getByRole('radio', { name: 'Select store Test store' }));
+        fireEvent.click(screen.getByRole('radio', { name: /^Test store/ }));
 
         expect(onSelectStoreCallback).toHaveBeenCalledWith('store-uuid');
         expect(screen.queryByText('Store opening hours detail')).not.toBeInTheDocument();
@@ -163,7 +163,7 @@ describe('StoreListItem', () => {
         expect(container.querySelector(`[data-tid="${TIDs.store_list_item_}store-uuid"]`)).toHaveClass(
             'border-border-brand',
         );
-        expect(screen.getByRole('radio', { name: 'Select store Test store' })).toHaveAttribute('aria-checked', 'true');
+        expect(screen.getByRole('radio', { name: /^Test store/ })).toHaveAttribute('aria-checked', 'true');
     });
 
     test('shows the current opening status when the pickup is today', () => {
@@ -220,12 +220,13 @@ describe('StoreListItem', () => {
         );
         const collapsedToggle = container.querySelector<HTMLElement>('[role="button"]')!;
 
-        expect(collapsedToggle).toHaveAccessibleName('Expand store info Test store');
+        expect(collapsedToggle).toHaveAccessibleName(/^Test store Test street, 12345 Test city/);
+        expect(collapsedToggle).toHaveAttribute('aria-expanded', 'false');
         expect(screen.getAllByRole('button')).toHaveLength(1);
 
         fireEvent.click(collapsedToggle);
 
-        expect(collapsedToggle).toHaveAccessibleName('Collapse store info Test store');
+        expect(collapsedToggle).toHaveAttribute('aria-expanded', 'true');
         expect(screen.getAllByRole('button')).toHaveLength(1);
     });
 });

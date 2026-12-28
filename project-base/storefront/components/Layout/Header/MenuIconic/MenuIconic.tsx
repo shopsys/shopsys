@@ -37,6 +37,7 @@ export const MenuIconic: FC<MenuIconicProps> = ({
     const isUserLoggedIn = useIsUserLoggedIn();
 
     const menuCountTwClass = 'absolute -right-3 -top-2 bg-icon-accent-red text-text-inverted lg:top-[-6.5px]';
+    const responsiveLabelTwClass = isCompact ? 'sr-only' : 'max-lg:sr-only';
     const userPopoverTopClassName = isCompact ? 'top-10' : undefined;
 
     return (
@@ -45,14 +46,13 @@ export const MenuIconic: FC<MenuIconicProps> = ({
                 <MenuIconicItem className="flex max-lg:hidden">
                     <MenuIconicTooltip isEnabled={isCompact} label={t('Stores')}>
                         <MenuIconicItemLink
-                            ariaLabel={t('Go to stores page', { ns: 'accessibility' })}
                             href={storesUrl}
                             tid={TIDs.header_stores_link}
                             title={isCompact ? undefined : t('Stores page')}
                             type="stores"
                         >
                             <StoreIcon className="size-6" />
-                            {!isCompact && t('Stores')}
+                            <span className={isCompact ? 'sr-only' : undefined}>{t('Stores')}</span>
                         </MenuIconicItemLink>
                     </MenuIconicTooltip>
                 </MenuIconicItem>
@@ -60,7 +60,6 @@ export const MenuIconic: FC<MenuIconicProps> = ({
                 <MenuIconicItem>
                     <MenuIconicTooltip isEnabled={isCompact} label={t('Comparison')}>
                         <MenuIconicItemLink
-                            ariaLabel={t('Go to comparison page', { ns: 'accessibility' })}
                             href={productComparisonUrl}
                             tid={TIDs.header_comparison_link}
                             title={isCompact ? undefined : t('Comparison page')}
@@ -72,7 +71,7 @@ export const MenuIconic: FC<MenuIconicProps> = ({
                                     <CountBadge className={menuCountTwClass}>{comparisonCount}</CountBadge>
                                 )}
                             </div>
-                            {!isCompact && <span className="max-lg:hidden">{t('Comparison')}</span>}
+                            <span className={responsiveLabelTwClass}>{t('Comparison')}</span>
                         </MenuIconicItemLink>
                     </MenuIconicTooltip>
                 </MenuIconicItem>
@@ -80,7 +79,6 @@ export const MenuIconic: FC<MenuIconicProps> = ({
                 <MenuIconicItem>
                     <MenuIconicTooltip isEnabled={isCompact} label={t('Wishlist')}>
                         <MenuIconicItemLink
-                            ariaLabel={t('Go to wishlist page', { ns: 'accessibility' })}
                             href={wishlistUrl}
                             title={isCompact ? undefined : t('Wishlist page')}
                             type="wishlist"
@@ -91,7 +89,7 @@ export const MenuIconic: FC<MenuIconicProps> = ({
                                     <CountBadge className={menuCountTwClass}>{wishlistCount}</CountBadge>
                                 )}
                             </div>
-                            {!isCompact && <span className="max-lg:hidden">{t('Wishlist')}</span>}
+                            <span className={responsiveLabelTwClass}>{t('Wishlist')}</span>
                         </MenuIconicItemLink>
                     </MenuIconicTooltip>
                 </MenuIconicItem>

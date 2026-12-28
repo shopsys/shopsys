@@ -116,10 +116,6 @@ export const TransportAndPaymentContent: FC = () => {
                     buttonNext={t('Contact information')}
                     isDisabled={isDisabled}
                     nextStepClickHandler={goToNextStepFromTransportAndPaymentPage}
-                    ariaLabelNextStep={t('Continue with order to {{ step }}', {
-                        ns: 'accessibility',
-                        step: t('Contact information'),
-                    })}
                     shouldShowSpinnerOnNextStepButton={
                         (isChangingTransportInCart || isChangingPaymentInCart) && !!transport && !!payment
                     }

@@ -33,7 +33,6 @@ export const BlogPreview: FC<BlogPreviewProps> = ({ blogArticles, blogName, blog
 
                 {!!blogUrl && (
                     <ExtendedNextLink
-                        aria-label={t('Go to all articles page', { ns: 'accessibility' })}
                         className="group font-secondary text-text-inverted hover:text-text-inverted flex items-center gap-2 text-sm font-semibold tracking-wide no-underline"
                         href={blogUrl}
                         type="blogCategory"

@@ -22,7 +22,6 @@ export const MenuIconicItemUserUnauthenticated: FC<MenuIconicItemUserUnauthentic
         <MenuIconicItemLink
             ariaExpanded={isActive}
             ariaHaspopup="dialog"
-            ariaLabel={t('Show registration and login popup', { ns: 'accessibility' })}
             className="min-size-12 cursor-pointer text-nowrap focus-visible:outline-2 focus-visible:outline-offset-2"
             tid={TIDs.my_account_link}
             name="account-login"
@@ -38,7 +37,7 @@ export const MenuIconicItemUserUnauthenticated: FC<MenuIconicItemUserUnauthentic
                 data-tid={TIDs.layout_header_menuiconic_login_link_popup}
             >
                 <UserIcon className="size-6" />
-                {shouldShowLabel && <span className="hidden lg:inline-block">{t('Account')}</span>}
+                <span className={shouldShowLabel ? 'max-lg:sr-only' : 'sr-only'}>{t('Account')}</span>
             </span>
         </MenuIconicItemLink>
     );

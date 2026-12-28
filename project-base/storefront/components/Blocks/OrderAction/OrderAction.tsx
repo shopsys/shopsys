@@ -2,7 +2,6 @@ import { ArrowSecondaryIcon } from 'components/Basic/Icon/ArrowSecondaryIcon';
 import { Button } from 'components/Forms/Button/Button';
 import { SubmitButton } from 'components/Forms/Button/SubmitButton';
 import { TIDs } from 'cypress/tids';
-import useTranslation from 'utils/i18n/useTranslationWrapper';
 
 type OrderActionProps = {
     buttonBack: string;
@@ -13,7 +12,6 @@ type OrderActionProps = {
     backStepClickHandler?: () => void;
     nextStepClickHandler?: () => void;
     shouldShowSpinnerOnNextStepButton?: boolean;
-    ariaLabelNextStep?: string;
 };
 
 export const OrderAction: FC<OrderActionProps> = ({
@@ -25,25 +23,15 @@ export const OrderAction: FC<OrderActionProps> = ({
     backStepClickHandler,
     nextStepClickHandler,
     shouldShowSpinnerOnNextStepButton,
-    ariaLabelNextStep,
 }) => {
-    const { t } = useTranslation();
-
     return (
         <div className="my-5 flex flex-wrap-reverse items-center justify-between gap-4 md:my-10">
-            <Button
-                aria-label={t('Go to previous step', { ns: 'accessibility' })}
-                size="large"
-                tid={TIDs.blocks_orderaction_back}
-                variant="tertiary"
-                onClick={backStepClickHandler}
-            >
+            <Button size="large" tid={TIDs.blocks_orderaction_back} variant="tertiary" onClick={backStepClickHandler}>
                 <ArrowSecondaryIcon className="size-3 rotate-90" />
                 {buttonBack}
             </Button>
 
             <SubmitButton
-                aria-label={ariaLabelNextStep}
                 disabled={isDisabled}
                 hasDisabledCursor={hasDisabledCursor}
                 hasDisabledLook={isDisabled || hasDisabledLook}

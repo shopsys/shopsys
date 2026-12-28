@@ -49,9 +49,9 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
 
     const isPriceVisibleOrEmtpyCart = isPriceVisible(cart?.totalItemsPrice.priceWithVat) || !cart?.items.length;
     const cartAccessibleLabel = cart?.items.length
-        ? t('Cart, {{ count }} items, {{ price }}. Show cart popup', {
+        ? t('{{ itemsCount }}, {{ price }}. Items in the cart and their price. Show cart popup', {
               ns: 'accessibility',
-              count: cart.items.length,
+              itemsCount: cart.items.length,
               price: isPriceVisible(cart.totalItemsPrice.priceWithVat)
                   ? formatPrice(cart.totalItemsPrice.priceWithVat, { explicitZero: true })
                   : t('price hidden'),
@@ -121,7 +121,7 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                         <CartIcon className="size-6" />
                         {!!cart?.items.length && <CartCount>{cart.items.length}</CartCount>}
                     </span>
-
+                    {/* separates the count from the price in the accessible name */}{' '}
                     {isPriceVisibleOrEmtpyCart && (
                         <span className={twJoin('vl:block font-secondary hidden text-sm font-bold')}>
                             {cart?.items.length

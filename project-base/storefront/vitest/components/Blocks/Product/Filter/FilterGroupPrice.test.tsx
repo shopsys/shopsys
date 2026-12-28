@@ -57,7 +57,6 @@ describe('FilterGroupPrice Component', () => {
         initialMinPrice: '0',
         initialMaxPrice: '1000',
         isActive: false,
-        ariaLabel: 'Test Price',
     };
 
     beforeEach(() => {
@@ -159,7 +158,7 @@ describe('FilterGroupPrice Component', () => {
             const toggleButton = screen.getByRole('button');
             expect(toggleButton).toHaveAttribute('tabIndex', '0');
             expect(toggleButton).toHaveAttribute('type', 'button');
-            expect(toggleButton).toHaveAttribute('aria-label', 'Test Price');
+            expect(toggleButton).toHaveAccessibleName('Test Price');
         });
     });
 

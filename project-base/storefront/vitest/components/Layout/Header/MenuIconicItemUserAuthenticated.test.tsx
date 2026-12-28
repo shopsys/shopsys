@@ -79,7 +79,7 @@ describe('Authenticated account disclosure', () => {
     test('opens with an overlay, remains open after pointer leaves, and toggles closed', async () => {
         const user = userEvent.setup();
         render(<TestPage />);
-        const trigger = screen.getByRole('button', { name: 'Show logged in user popup' });
+        const trigger = screen.getByRole('button', { name: 'Account' });
         await user.hover(trigger);
         expect(screen.queryByRole('navigation', { name: 'Account links' })).not.toBeInTheDocument();
         await user.click(trigger);
@@ -101,7 +101,7 @@ describe('Authenticated account disclosure', () => {
     test.each(['{Enter}', ' '])('opens with %s and Escape restores the trigger', async (key) => {
         const user = userEvent.setup();
         render(<TestPage />);
-        const trigger = screen.getByRole('button', { name: 'Show logged in user popup' });
+        const trigger = screen.getByRole('button', { name: 'Account' });
         trigger.focus();
         await user.keyboard(key);
         await user.tab();
@@ -115,7 +115,7 @@ describe('Authenticated account disclosure', () => {
     test('closes on outside click, tabbing away, and selecting a destination', async () => {
         const user = userEvent.setup();
         render(<TestPage />);
-        const trigger = screen.getByRole('button', { name: 'Show logged in user popup' });
+        const trigger = screen.getByRole('button', { name: 'Account' });
         await user.click(trigger);
         await user.click(screen.getByRole('button', { name: 'Outside' }));
         expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -134,7 +134,7 @@ describe('Authenticated account disclosure', () => {
     test('switches between main and fixed header menus without opening two panels', async () => {
         const user = userEvent.setup();
         render(<TestPage withFixedHeader />);
-        const triggers = screen.getAllByRole('button', { name: 'Show logged in user popup' });
+        const triggers = screen.getAllByRole('button', { name: 'Account' });
         await user.click(triggers[0]);
         await user.click(triggers[1]);
         expect(triggers[0]).toHaveAttribute('aria-expanded', 'false');

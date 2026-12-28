@@ -7,6 +7,8 @@ import { getAvailabilityTextColorClassName } from 'utils/ui/getAvailabilityTextC
 import { ProductAvailabilityIcon } from './ProductAvailabilityIcon';
 
 type ProductAvailabilityProps = {
+    /** Hides the availability inside a link which refers to it by aria-describedby instead */
+    ariaHidden?: boolean;
     id?: string;
     availability: Pick<TypeAvailabilityFragment, 'name' | 'status'>;
     availableStoresCount: number | null;
@@ -21,6 +23,7 @@ type ProductAvailabilityProps = {
 };
 
 export const ProductAvailability: FC<ProductAvailabilityProps> = ({
+    ariaHidden,
     id,
     availability,
     availableStoresCount,
@@ -47,6 +50,7 @@ export const ProductAvailability: FC<ProductAvailabilityProps> = ({
 
     return (
         <span
+            aria-hidden={ariaHidden}
             id={id}
             data-tid={TIDs.product_availability}
             className={twMergeCustom(

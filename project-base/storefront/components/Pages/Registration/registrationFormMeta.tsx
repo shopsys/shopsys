@@ -123,12 +123,7 @@ export const useRegistrationFormMeta = (): FormMeta<RegistrationFormType, { erro
                     i18nKey="GdprAgreementCheckbox"
                     components={{
                         lnk1: privacyPolicyArticleUrl ? (
-                            <Link
-                                aria-label={t('Go to privacy policy article', { ns: 'accessibility' })}
-                                className="inline text-sm"
-                                href={privacyPolicyArticleUrl}
-                                target="_blank"
-                            />
+                            <Link className="inline text-sm" href={privacyPolicyArticleUrl} target="_blank" />
                         ) : (
                             <span className={linkPlaceholderTwClass} />
                         ),

@@ -388,7 +388,7 @@ describe('ProductVariantsPopup', () => {
     test('closes the selector when navigating to the product detail', () => {
         render(<ProductVariantsPopup {...props} />);
 
-        fireEvent.click(screen.getByRole('link', { name: 'Go to page with product variants of Main product' }));
+        fireEvent.click(screen.getByRole('link', { name: 'Product detail' }));
 
         expect(closePortalContent).toHaveBeenCalledOnce();
     });

@@ -140,7 +140,6 @@ const defaultProps = {
     options: mockFlagOptions,
     defaultNumberOfShownItems: 3,
     isActive: false,
-    ariaLabel: 'Test Filter',
 };
 
 describe('FilterGroupGeneric', () => {

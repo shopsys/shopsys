@@ -5,8 +5,18 @@ import type { ReactNode } from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
 vi.mock('components/Basic/ExtendedNextLink/ExtendedNextLink', () => ({
-    ExtendedNextLink: ({ children, className, href }: { children: ReactNode; className?: string; href: string }) => (
-        <a className={className} href={href}>
+    ExtendedNextLink: ({
+        'aria-label': ariaLabel,
+        children,
+        className,
+        href,
+    }: {
+        'aria-label'?: string;
+        children: ReactNode;
+        className?: string;
+        href: string;
+    }) => (
+        <a aria-label={ariaLabel} className={className} href={href}>
             {children}
         </a>
     ),
@@ -60,6 +70,13 @@ describe('ProductListReviewsSummaryLink', () => {
         expect(screen.getByText('4.5')).toBeInTheDocument();
         expect(screen.getByText('2 reviews')).toBeInTheDocument();
         expect(screen.getByRole('link')).toHaveAttribute('href', '/reviewed-variant#reviews');
+    });
+
+    test('starts the accessible name with the visible rating and review count', () => {
+        render(<ProductListReviewsSummaryLink product={variantProduct} />);
+
+        expect(screen.getByRole('link')).toHaveAccessibleName('4.5 2 reviews. Average rating 4.5 out of 5');
+        expect(screen.getByRole('link')).toHaveTextContent('4.5 2 reviews');
     });
 
     test('wraps the review count on mobile when requested', () => {

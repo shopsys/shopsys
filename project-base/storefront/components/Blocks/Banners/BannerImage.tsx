@@ -9,9 +9,18 @@ type BannerImageProps = {
     mobileAlt: string;
     desktopAlt: string;
     isFirst: boolean;
+    /** The name of the banner is already in the text over the image */
+    isDecorative: boolean;
 };
 
-export const BannerImage: FC<BannerImageProps> = ({ mobileSrc, desktopSrc, mobileAlt, desktopAlt, isFirst }) => {
+export const BannerImage: FC<BannerImageProps> = ({
+    mobileSrc,
+    desktopSrc,
+    mobileAlt,
+    desktopAlt,
+    isFirst,
+    isDecorative,
+}) => {
     const isDesktop = useMediaMin('lg');
     const commonImageProps = {
         fill: true,
@@ -59,7 +68,10 @@ export const BannerImage: FC<BannerImageProps> = ({ mobileSrc, desktopSrc, mobil
                     />
                 </Head>
             )}
-            <div className="vl:min-h-106.25 relative col-start-1 row-start-1 min-h-62.5 w-full overflow-hidden md:min-h-86.25">
+            <div
+                aria-hidden={isDecorative}
+                className="vl:min-h-106.25 relative col-start-1 row-start-1 min-h-62.5 w-full overflow-hidden md:min-h-86.25"
+            >
                 <picture>
                     <source media="(min-width: 769px)" srcSet={`${desktopImageSrc}?width=1400`} />
                     <source media="(max-width: 768px)" srcSet={`${mobileImageSrc}?width=480`} />

@@ -50,7 +50,6 @@ export const FooterCopyright: FC = () => {
 
                 {!getCouldNotFindUserConsentPolicyArticleUrl(settingsResponse) && (
                     <ExtendedNextLink
-                        aria-label={t('Update your consent. Go to user consent update page', { ns: 'accessibility' })}
                         className="text-footer-link hover:text-footer-link-hovered text-sm leading-6"
                         href={userConsentUrl}
                         skeletonType="user-consent"
@@ -61,7 +60,6 @@ export const FooterCopyright: FC = () => {
                 )}
 
                 <Button
-                    aria-label={t('Go to top of the page', { ns: 'accessibility' })}
                     className="vl:hidden w-auto"
                     variant={FOOTER_THEME === 'dark' ? 'inverted' : 'tertiary'}
                     onClick={handleBackToTop}

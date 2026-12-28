@@ -22,17 +22,16 @@ export const BlogPreviewSide: FC<SideProps> = ({ articles, isPlaceholder = false
             {articles.map((article) => (
                 <ArticleLink
                     preventRedirectOnTextSelection
-                    ariaLabel={t('Go to article page of {{ articleName }}', {
-                        ns: 'accessibility',
-                        articleName: article.name,
-                    })}
                     className="group flex snap-start flex-col gap-5 select-text xl:flex-row"
                     draggable={false}
                     href={article.link}
                     key={article.uuid}
                     title={t('Blog article')}
                 >
-                    <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl xl:h-24 xl:w-36">
+                    <div
+                        aria-hidden="true"
+                        className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl xl:h-24 xl:w-36"
+                    >
                         <Image
                             fill
                             alt={getImageAlt(article.mainImage?.name, article.name)}

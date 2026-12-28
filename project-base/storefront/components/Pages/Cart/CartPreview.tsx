@@ -268,10 +268,6 @@ export const CartPreview: FC<CartPreviewProps> = ({
                         size="xlarge"
                         tid={TIDs.blocks_orderaction_next}
                         variant="primary"
-                        aria-label={t('Continue with order to {{ step }}', {
-                            ns: 'accessibility',
-                            step: t('Transport and payment'),
-                        })}
                         onClick={goToNextStepFromCartPage}
                     >
                         {t('Continue with order')}

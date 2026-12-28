@@ -200,22 +200,12 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                             {t('Choose another variant')}
                         </Button>
                     ) : (
-                        <Button
-                            aria-label={t('Go back to shop', { ns: 'accessibility' })}
-                            variant="tertiary"
-                            onClick={handleClosePopup}
-                        >
+                        <Button variant="tertiary" onClick={handleClosePopup}>
                             {t('Back to shop')}
                         </Button>
                     )}
 
-                    <LinkButton
-                        aria-label={t('Go to cart', { ns: 'accessibility' })}
-                        href={cartUrl}
-                        skeletonType="cart"
-                        tid={TIDs.popup_go_to_cart_button}
-                        size="large"
-                    >
+                    <LinkButton href={cartUrl} skeletonType="cart" tid={TIDs.popup_go_to_cart_button} size="large">
                         {t('Continue to cart')}
                     </LinkButton>
                 </div>

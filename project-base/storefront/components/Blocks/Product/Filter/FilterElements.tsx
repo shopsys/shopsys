@@ -15,16 +15,14 @@ export const FilterGroupTitle: FC<{
     title: string;
     onClick: () => void;
     isActive: boolean;
-    ariaLabel: string;
     contentId: string;
     afterTitle?: ReactNode;
-}> = ({ isOpen, title, onClick, isActive, ariaLabel, contentId, afterTitle }) => {
+}> = ({ isOpen, title, onClick, isActive, contentId, afterTitle }) => {
     return (
         <div className="relative flex items-center gap-1 pr-6">
             <button
                 aria-controls={contentId}
                 aria-expanded={isOpen}
-                aria-label={ariaLabel}
                 className="h6 flex cursor-pointer items-center gap-2.5 rounded-sm text-left uppercase after:absolute after:inset-0"
                 tabIndex={0}
                 type="button"

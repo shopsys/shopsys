@@ -29,7 +29,6 @@ type FilterGroupGenericProps = {
     isActive: boolean;
     isStandalone?: boolean;
     idPrefix?: string;
-    ariaLabel: string;
 };
 
 export const FilterGroupGeneric: FC<FilterGroupGenericProps> = ({
@@ -40,7 +39,6 @@ export const FilterGroupGeneric: FC<FilterGroupGenericProps> = ({
     isActive,
     isStandalone = false,
     idPrefix = '',
-    ariaLabel,
 }) => {
     const { t } = useTranslation();
     const [isGroupOpen, setIsGroupOpen] = useState(true);
@@ -107,7 +105,6 @@ export const FilterGroupGeneric: FC<FilterGroupGenericProps> = ({
         <FilterGroupWrapper isStandalone={isStandalone}>
             {!isStandalone && (
                 <FilterGroupTitle
-                    ariaLabel={ariaLabel}
                     contentId={contentId}
                     isActive={isActive}
                     isOpen={isGroupOpen}

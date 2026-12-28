@@ -27,6 +27,7 @@ export const ProductInquiryButton: FC<ProductInquiryButtonProps> = ({
     className,
 }) => {
     const { t } = useTranslation();
+    const buttonText = t('Inquire');
     const updatePortalContent = useSessionStore((s) => s.updatePortalContent);
 
     const openInquiryPopup = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
@@ -41,13 +42,10 @@ export const ProductInquiryButton: FC<ProductInquiryButtonProps> = ({
             size={buttonSize}
             tabIndex={skipKeyboardNavigation ? -1 : 0}
             title={t('Inquire popup')}
-            aria-label={t('Open inquiry popup for product {{ productName }}', {
-                productName: productName,
-                ns: 'accessibility',
-            })}
+            aria-label={`${buttonText}: ${productName}`}
             onClick={openInquiryPopup}
         >
-            {t('Inquire')}
+            {buttonText}
         </Button>
     );
 };

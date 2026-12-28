@@ -155,7 +155,7 @@ describe('ProductAction', () => {
         );
 
         const button = screen.getByRole('button', {
-            name: 'Choose a variant of Television Philips [M]',
+            name: 'Choose: Television Philips [M]',
         });
         expect(button).toHaveAttribute('aria-haspopup', 'dialog');
         expect(updatePortalContent).not.toHaveBeenCalled();
@@ -223,7 +223,7 @@ describe('ProductAction', () => {
         renderProductAction(createProduct({ isMainVariant: true }));
 
         expect(getWatchdogButtons()).toHaveLength(0);
-        expect(screen.getByRole('button', { name: 'Choose a variant of Product' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Choose: Product' })).toBeInTheDocument();
         expect(screen.queryByTestId('add-to-cart')).not.toBeInTheDocument();
     });
 
@@ -231,13 +231,13 @@ describe('ProductAction', () => {
         renderProductAction(createProduct({ ...expectedRestockProduct, isMainVariant: true }));
 
         expect(getWatchdogButtons()).toHaveLength(0);
-        expect(screen.getByRole('button', { name: 'Choose a variant of Product' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Choose: Product' })).toBeInTheDocument();
     });
 
     test('keeps hidden duplicate card actions outside keyboard navigation', () => {
         renderProductAction(createProduct({ isMainVariant: true }), { skipKeyboardNavigation: true });
 
-        expect(screen.getByRole('button', { name: 'Choose a variant of Product' })).toHaveAttribute('tabindex', '-1');
+        expect(screen.getByRole('button', { name: 'Choose: Product' })).toHaveAttribute('tabindex', '-1');
     });
 
     test('does not offer variant selection to a customer who cannot create an order', () => {
@@ -245,7 +245,7 @@ describe('ProductAction', () => {
 
         renderProductAction(createProduct({ isMainVariant: true }));
 
-        expect(screen.queryByRole('button', { name: 'Choose a variant of Product' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Choose: Product' })).not.toBeInTheDocument();
     });
 
     test('offers nothing to a customer who cannot create an order', () => {

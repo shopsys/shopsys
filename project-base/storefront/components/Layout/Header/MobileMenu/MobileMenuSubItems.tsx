@@ -74,7 +74,6 @@ const SubMenuItem: FC<SubMenuItemProps> = ({ count, href, icon: Icon, label, onC
     return (
         <ExtendedNextLink
             passHref
-            aria-label={count ? `${label} (${count})` : label}
             className="bg-background-more font-secondary text-text-default hover:bg-background-most hover:text-text-default active:bg-background-most flex min-h-12 items-center gap-3 rounded-md px-3 py-3 text-left text-base font-semibold no-underline transition-colors hover:no-underline"
             href={href}
             type={type}
@@ -83,16 +82,12 @@ const SubMenuItem: FC<SubMenuItemProps> = ({ count, href, icon: Icon, label, onC
             <span className="relative shrink-0">
                 <Icon className="size-6" />
                 {!!count && (
-                    <CountBadge
-                        aria-hidden="true"
-                        className="bg-icon-accent-red text-text-inverted absolute -top-2 -right-2"
-                    >
+                    <CountBadge className="bg-icon-accent-red text-text-inverted absolute -top-2 -right-2">
                         {count}
                     </CountBadge>
                 )}
             </span>
-
-            {label}
+            {/* separates the count from the label in the accessible name */} {label}
         </ExtendedNextLink>
     );
 };
