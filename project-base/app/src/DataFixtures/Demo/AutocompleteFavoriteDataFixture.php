@@ -50,10 +50,12 @@ class AutocompleteFavoriteDataFixture extends AbstractReferenceFixture implement
     {
         $productsReferencesForDomain = [
             ProductDataFixture::PRODUCT_PREFIX . '1',
-            ProductDataFixture::PRODUCT_PREFIX . '72',
-            ProductDataFixture::PRODUCT_PREFIX . '69', // main variant
-            ProductDataFixture::PRODUCT_PREFIX . '148', // variant
-            ProductDataFixture::PRODUCT_PREFIX . '76', // excluded from sale
+            ProductDataFixture::PRODUCT_PREFIX . '148', // variant, not listed
+            ProductDataFixture::PRODUCT_PREFIX . '76', // excluded from sale, not listed
+            ProductDataFixture::PRODUCT_PREFIX . '14',
+            ProductDataFixture::PRODUCT_PREFIX . '28', // with a discount
+            ProductDataFixture::PRODUCT_ELECTRONIC_GIFT_VOUCHER_MAIN_VARIANT, // main variant
+            ProductDataFixture::PRODUCT_PREFIX . '5',
         ];
 
         $products = [];
