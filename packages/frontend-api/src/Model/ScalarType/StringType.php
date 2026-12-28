@@ -53,14 +53,15 @@ class StringType extends ScalarType
             throw new Error("String cannot represent a non string value: {$notString}");
         }
 
-        return ExtendedClassNameResolver::resolve(TransformStringHelper::class)::getTrimmedStringOrNullOnEmpty($value);
+        // A blank value has to stay a string here, because webonyx/graphql-php rejects null variables in non-null input fields.
+        return trim($value);
     }
 
     #[Override]
     public function parseLiteral(Node $valueNode, ?array $variables = null): ?string
     {
         if ($valueNode instanceof StringValueNode) {
-            return ExtendedClassNameResolver::resolve(TransformStringHelper::class)::getTrimmedStringOrNullOnEmpty($valueNode->value);
+            return trim($valueNode->value);
         }
 
         $notString = Printer::doPrint($valueNode);
