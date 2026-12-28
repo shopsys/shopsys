@@ -78,6 +78,10 @@ ProductReviewInputDecorator:
                             -   File:
                                     extensions: ['jpg', 'jpeg', 'png']
                                     maxSize: 10485760
+                                    # file systems allow 255 bytes per file name and FileUpload::getTemporaryFilename() adds a prefix of 25 characters
+                                    filenameMaxLength: 230
+                                    filenameCountUnit: codepoints
                                     mimeTypesMessage: "Type of file {{ name }} is unsupported."
                                     extensionsMessage: "Type of file {{ name }} is unsupported."
                                     maxSizeMessage: "The file {{ name }} is too big."
+                                    filenameTooLongMessage: "File name cannot be longer than {{ filename_max_length }} characters"

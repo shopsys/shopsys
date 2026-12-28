@@ -138,6 +138,7 @@ abstract class GraphQlTestCase extends ApplicationTestCase
      * @param array<string, mixed> $variables
      * @param array<int, string> $filePaths
      * @param array<int, string[]> $filePathsVariablesMap
+     * @param array<int, string> $originalFilenames
      * @return array<string, mixed>
      */
     protected function getResponseContentForGql(
@@ -145,6 +146,7 @@ abstract class GraphQlTestCase extends ApplicationTestCase
         array $variables = [],
         array $filePaths = [],
         array $filePathsVariablesMap = [],
+        array $originalFilenames = [],
     ): array {
         $path = $this->getLocalizedPathOnFirstDomainByRouteName('overblog_graphql_endpoint');
 
@@ -161,7 +163,7 @@ abstract class GraphQlTestCase extends ApplicationTestCase
                 'POST',
                 $path,
                 $parameters,
-                $this->createUploadedFiles($filePaths),
+                $this->createUploadedFiles($filePaths, $originalFilenames),
                 ['CONTENT_TYPE' => 'multipart/form-data'],
             );
         } else {
@@ -379,16 +381,17 @@ abstract class GraphQlTestCase extends ApplicationTestCase
 
     /**
      * @param array<int, string> $filePaths
+     * @param array<int, string> $originalFilenames
      * @return array<int, \Symfony\Component\HttpFoundation\File\UploadedFile>
      */
-    private function createUploadedFiles(array $filePaths): array
+    private function createUploadedFiles(array $filePaths, array $originalFilenames): array
     {
         $uploadedFiles = [];
 
         foreach ($filePaths as $key => $fileName) {
             $tmpFile = tempnam(sys_get_temp_dir(), 'gql_test_');
             copy($fileName, $tmpFile);
-            $uploadedFiles[$key] = new UploadedFile($tmpFile, basename($fileName));
+            $uploadedFiles[$key] = new UploadedFile($tmpFile, $originalFilenames[$key] ?? basename($fileName));
         }
 
         return $uploadedFiles;

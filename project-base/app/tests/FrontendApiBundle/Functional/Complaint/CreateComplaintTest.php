@@ -15,6 +15,7 @@ use Shopsys\FrameworkBundle\Model\Order\Withdrawal\WithdrawalRequestFacade;
 use Shopsys\FrameworkBundle\Model\PhonePrefix\PhoneData;
 use Shopsys\FrameworkBundle\Model\Product\Product;
 use Shopsys\FrontendApiBundle\Component\Constraints\ComplaintResolution;
+use Symfony\Component\Validator\Constraints\File;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Tests\FrontendApiBundle\Test\GraphQlWithLoginTestCase;
 
@@ -367,6 +368,50 @@ class CreateComplaintTest extends GraphQlWithLoginTestCase
 
         $this->assertArrayHasKey('input.items[0].manualComplaintItemName', $errors);
         $this->assertSame(NotBlank::IS_BLANK_ERROR, $errors['input.items[0].manualComplaintItemName'][0]['code']);
+    }
+
+    public function testCreateComplaintWithTooLongFilenameIsRejectedByValidation(): void
+    {
+        $response = $this->getResponseContentForGql(
+            __DIR__ . '/graphql/CreateComplaintMutation.graphql',
+            [
+                'input' => [
+                    'email' => self::COMPLAINT_EMAIL,
+                    'manualDocumentNumber' => '1234567890',
+                    'preferredResolution' => ComplaintResolutionEnum::FIX,
+                    'items' => [
+                        [
+                            'manualComplaintItemName' => 'Item name',
+                            'quantity' => 1,
+                            'description' => 'Broken!!!',
+                            'files' => [null],
+                        ],
+                    ],
+                    'deliveryAddress' => [
+                        'firstName' => 'Jiří',
+                        'lastName' => 'Ševčík',
+                        'street' => 'První 1',
+                        'city' => 'Ostrava',
+                        'postcode' => '71200',
+                        'telephone' => new PhoneData('CZ', '+420', '123456789'),
+                        'country' => 'CZ',
+                    ],
+                ],
+            ],
+            [
+                1 => __DIR__ . '/files/1.jpg',
+            ],
+            [
+                1 => ['variables.input.items.0.files.0'],
+            ],
+            [
+                1 => str_repeat('α', 227) . '.jpg',
+            ],
+        );
+
+        $errors = $this->getErrorsExtensionValidationFromResponse($response);
+
+        $this->assertSame(File::FILENAME_TOO_LONG, $errors['input.items[0].files[0]'][0]['code']);
     }
 
     public function testCreateComplaintFromOrderWithWithdrawalRequestIsNotAllowed(): void

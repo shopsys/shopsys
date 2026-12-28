@@ -11,6 +11,7 @@ use App\Model\Product\Product;
 use Shopsys\FrameworkBundle\Model\Order\Item\OrderItem;
 use Shopsys\FrameworkBundle\Model\ProductReview\ProductReview;
 use Shopsys\FrameworkBundle\Model\ProductReview\ProductReviewStatusEnum;
+use Symfony\Component\Validator\Constraints\File;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
 final class CreateProductReviewMutationTest extends GraphQlTestCase
@@ -219,6 +220,53 @@ final class CreateProductReviewMutationTest extends GraphQlTestCase
         $this->assertResponseContainsArrayOfExtensionValidationErrors($response);
         $validationErrors = $this->getErrorsFromResponse($response)[0]['extensions']['validation'];
         $this->assertArrayHasKey('input.rating', $validationErrors);
+    }
+
+    public function testPhotoWithTooLongFilenameIsRejectedByValidation(): void
+    {
+        $response = $this->createReviewWithPhoto(str_repeat('α', 227) . '.jpg');
+
+        $validationErrors = $this->getErrorsExtensionValidationFromResponse($response);
+        $this->assertSame(File::FILENAME_TOO_LONG, $validationErrors['input.images[0]'][0]['code']);
+    }
+
+    public function testFilenameLengthOfPhotoIsCountedInCharactersNotBytes(): void
+    {
+        $response = $this->createReviewWithPhoto(str_repeat('α', 226) . '.jpg');
+
+        $data = $this->getResponseDataForGraphQlType($response, 'CreateProductReview');
+        $this->assertCount(1, $this->getProductReviewByUuid($data['uuid'])->getImages());
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function createReviewWithPhoto(string $originalFilename): array
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '5', Product::class);
+
+        return $this->getResponseContentForGql(
+            __DIR__ . '/graphql/CreateProductReviewMutation.graphql',
+            [
+                'input' => [
+                    'productUuid' => $product->getUuid(),
+                    'rating' => 4,
+                    'firstName' => 'Guybrush',
+                    'lastName' => 'Threepwood',
+                    'email' => 'guybrush@example.com',
+                    'images' => [null],
+                ],
+            ],
+            [
+                1 => __DIR__ . '/../Complaint/files/1.jpg',
+            ],
+            [
+                1 => ['variables.input.images.0'],
+            ],
+            [
+                1 => $originalFilename,
+            ],
+        );
     }
 
     private function getProductReviewByUuid(string $uuid): ProductReview

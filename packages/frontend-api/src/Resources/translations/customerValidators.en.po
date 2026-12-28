@@ -49,6 +49,9 @@ msgstr ""
 msgid "Email is not valid"
 msgstr ""
 
+msgid "File name cannot be longer than {{ filename_max_length }} characters"
+msgstr ""
+
 msgid "First name cannot be longer than {{ limit }} characters"
 msgstr ""
 
