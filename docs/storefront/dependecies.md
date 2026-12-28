@@ -6,7 +6,7 @@ Sometimes, it's not worth reinventing the wheel, right? For those cases, we use 
 - [cookies-next](https://www.npmjs.com/package/cookies-next) - cookie parser
 - [embla-carousel-react](https://www.embla-carousel.com/) - lightweight carousel library
 - [zustand](https://github.com/pmndrs/zustand) - store management
-- [react-toastify](https://fkhadra.github.io/react-toastify/introduction) - solution for displaying toast notifications
+- [react-toastify](https://fkhadra.github.io/react-toastify/introduction) - solution for displaying toast notifications. The library is not part of the JavaScript needed for the first load, it arrives together with the toast container. Show toasts with `showSuccessMessage()`, `showErrorMessage()` and `showInfoMessage()`, and for anything else use `runWithToast()` and `dismissToast()` from `utils/toasts/deferredToast.ts` instead of importing `toast` directly, so that requests made before the library is loaded are not lost. Pass the toast ID as the second argument of `runWithToast()`, otherwise `dismissToast()` cannot cancel a request that is still waiting for the library
 - [react-hook-form](https://github.com/react-hook-form/react-hook-form) - solution for forms
 - [nprogress](https://www.npmjs.com/package/nprogress) - show loading state between navigation
 

@@ -2,7 +2,6 @@ import { Button } from 'components/Forms/Button/Button';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { useProductLists } from 'components/providers/ProductListsProvider';
 import { useLogoutMutation } from 'graphql/requests/auth/mutations/LogoutMutation.generated';
-import { toast } from 'react-toastify';
 import { useLogoutStore } from 'store/useLogoutStore';
 import { usePersistStore } from 'store/usePersistStore';
 import { getAuthMutationFetcher } from 'utils/auth/authMutationFetcher';
@@ -11,6 +10,7 @@ import { performAuthHardNavigation } from 'utils/auth/performAuthHardNavigation'
 import { withAuthLock } from 'utils/auth/withAuthLock';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { clearOrderConfirmationContext } from 'utils/order/orderConfirmationContextStorage';
+import { dismissToast, runWithToast } from 'utils/toasts/deferredToast';
 import { showErrorMessage } from 'utils/toasts/showErrorMessage';
 import { dispatchBroadcastChannel } from 'utils/useBroadcastChannel';
 import { v4 as uuid } from 'uuid';
@@ -37,10 +37,37 @@ export const useLogout = () => {
         const errorToastId = `${progressToastId}-error`;
         let slowMessageTimeout: ReturnType<typeof setTimeout> | undefined;
         let isLogoutSuccessful = false;
+
+        const showLogoutProgress = () => {
+            runWithToast(
+                (toast) =>
+                    toast.loading(t<string>('Logging out...'), {
+                        toastId: progressToastId,
+                        role: 'status',
+                        closeButton: false,
+                        closeOnClick: false,
+                        draggable: false,
+                        autoClose: false,
+                    }),
+                progressToastId,
+            );
+        };
+
+        const showSlowLogoutMessage = () => {
+            runWithToast(
+                (toast) =>
+                    toast.update(progressToastId, {
+                        render: t<string>('Logging out is taking longer than usual. Please wait.'),
+                    }),
+                progressToastId,
+            );
+        };
+
         const retryLogout = () => {
-            toast.dismiss(errorToastId);
+            dismissToast(errorToastId);
             void logout();
         };
+
         const showLogoutError = () => {
             showErrorMessage(t('Unable to log out. Please try again.'), undefined, {
                 toastId: errorToastId,
@@ -53,19 +80,8 @@ export const useLogout = () => {
         };
 
         try {
-            toast.loading(t<string>('Logging out...'), {
-                toastId: progressToastId,
-                role: 'status',
-                closeButton: false,
-                closeOnClick: false,
-                draggable: false,
-                autoClose: false,
-            });
-            slowMessageTimeout = setTimeout(() => {
-                toast.update(progressToastId, {
-                    render: t<string>('Logging out is taking longer than usual. Please wait.'),
-                });
-            }, 10_000);
+            showLogoutProgress();
+            slowMessageTimeout = setTimeout(showSlowLogoutMessage, 10_000);
             const logoutResult = await logoutMutation(
                 {},
                 {
@@ -93,7 +109,7 @@ export const useLogout = () => {
             showLogoutError();
         } finally {
             clearTimeout(slowMessageTimeout);
-            toast.dismiss(progressToastId);
+            dismissToast(progressToastId);
             if (!isLogoutSuccessful) {
                 setLogoutDeadline(domainId, undefined);
             }

@@ -4,10 +4,10 @@ import { RejectedIcon } from 'components/Basic/Icon/RejectedIcon';
 import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
 import { TIDs } from 'cypress/tids';
 import { ReactNode } from 'react';
-import { toast } from 'react-toastify';
 import { getErrorIdentifier, isErrorIgnored } from 'utils/errors/ignoredErrors';
 import { isWithToastAndConsoleErrorDebugging } from 'utils/errors/isWithErrorDebugging';
 import { parseGraphqlErrorFromJson } from 'utils/errors/parseGraphqlError';
+import { dismissToast, runWithToast, type Toast } from 'utils/toasts/deferredToast';
 
 const getErrorIdentifierFromMessage = (message: string): string => {
     const parsed = parseGraphqlErrorFromJson(message);
@@ -41,13 +41,15 @@ const ToastMessageContent: FC<ToastMessageContentProps> = ({ message, tid, actio
     </div>
 );
 
-export const showMessage = (
+type MessageType = 'info' | 'error' | 'success';
+
+const showMessageToast = (
+    toast: Toast,
+    toastId: string,
     message: string,
-    type: 'info' | 'error' | 'success',
+    type: MessageType,
     options?: ShowMessageOptions,
 ): void => {
-    const toastId = options?.toastId ?? message;
-
     if (type === 'error') {
         if (isWithToastAndConsoleErrorDebugging && !options?.action) {
             const errorIdentifier = getErrorIdentifierFromMessage(message);
@@ -59,12 +61,7 @@ export const showMessage = (
             toast.error(
                 () => (
                     <div className="custom-toast-content">
-                        <CopyTextBlock
-                            textToCopy={message}
-                            onIgnore={() => {
-                                toast.dismiss(toastId);
-                            }}
-                        />
+                        <CopyTextBlock textToCopy={message} onIgnore={() => dismissToast(toastId)} />
                     </div>
                 ),
                 {
@@ -105,4 +102,10 @@ export const showMessage = (
             toast.success(content, successOptions);
         }
     }
+};
+
+export const showMessage = (message: string, type: MessageType, options?: ShowMessageOptions): void => {
+    const toastId = options?.toastId ?? message;
+
+    runWithToast((toast) => showMessageToast(toast, toastId, message, type, options), toastId);
 };

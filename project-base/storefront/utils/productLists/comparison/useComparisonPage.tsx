@@ -7,10 +7,10 @@ import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { useGtmSliderProductListViewEvent } from 'gtm/utils/pageReadyEvents/productList/useGtmSliderProductListViewEvent';
 import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { toast } from 'react-toastify';
 import { useSessionStore } from 'store/useSessionStore';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { useComparison, useComparisonDetails } from 'utils/productLists/comparison/useComparison';
+import { dismissToast } from 'utils/toasts/deferredToast';
 import { showErrorMessage } from 'utils/toasts/showErrorMessage';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
 import { useLatest } from 'utils/ui/useLatest';
@@ -50,7 +50,7 @@ export const useComparisonPage = () => {
 
     useEffect(
         () => () => {
-            toast.dismiss(COMPARISON_UNDO_TOAST_ID);
+            dismissToast(COMPARISON_UNDO_TOAST_ID);
         },
         [],
     );
