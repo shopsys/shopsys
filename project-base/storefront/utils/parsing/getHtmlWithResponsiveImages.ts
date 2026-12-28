@@ -5,7 +5,9 @@ type HtmlWithResponsiveImagesOptions = {
     areImagesLazy?: boolean;
 };
 
-const IMAGE_TAG_REGEX = /<img\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
+// matches all tags, so that a text looking like an image in an attribute of another tag is not changed
+const HTML_TAG_REGEX = /<[a-z](?:"[^"]*"|'[^']*'|[^'">])*>/gi;
+const IMAGE_TAG_START_REGEX = /^<img\b/i;
 // the size of an image in columns, next to a text or in a flex container depends on its natural size, a text with any of
 // them is treated as a whole, because the container of a particular image is not known without parsing the HTML
 const NATURAL_SIZE_LAYOUT_REGEX =
@@ -140,5 +142,7 @@ export const getHtmlWithResponsiveImages = (
         });
     };
 
-    return html.replace(IMAGE_TAG_REGEX, addResponsiveAttributes);
+    return html.replace(HTML_TAG_REGEX, (tag) =>
+        IMAGE_TAG_START_REGEX.test(tag) ? addResponsiveAttributes(tag) : tag,
+    );
 };

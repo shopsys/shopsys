@@ -110,6 +110,14 @@ describe('getHtmlWithResponsiveImages', () => {
         expect(getHtmlWithResponsiveImages(html)).toBe(html);
     });
 
+    test('does not change a text looking like an image in an attribute of another tag', () => {
+        const title = `<img src='${IMAGE_URL}'>`;
+        const image = getImage(`<a title="${title}"><img src="${IMAGE_URL}"></a>`);
+
+        expect(image.parentElement).toHaveAttribute('title', title);
+        expect(image).toHaveAttribute('srcset', `${IMAGE_URL}?width=1440`);
+    });
+
     test('loads all images lazily on request and respects the value from the editor', () => {
         const html = [
             `<img src="${IMAGE_URL}" alt="own > other">`,
