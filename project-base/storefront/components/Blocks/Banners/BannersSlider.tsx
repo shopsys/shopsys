@@ -121,7 +121,16 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
         setRotationChoice(!isRotationOn);
     };
 
+    // Must not rely on the focus pause: Safari does not focus a clicked button, so the chosen banner would rotate away.
+    const stopRotation = () => setRotationChoice(false);
+
+    const selectSlide = (index: number, focusBanner: boolean) => {
+        stopRotation();
+        moveToSlide(index, focusBanner);
+    };
+
     const moveByOne = (direction: 1 | -1) => {
+        stopRotation();
         moveToSlide((activeIndex + direction + numItems) % numItems, false, direction);
     };
 
@@ -232,7 +241,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                     isRotating={isRotating}
                     sliderItems={sliderItems}
                     onMove={moveByOne}
-                    onSelect={moveToSlide}
+                    onSelect={selectSlide}
                 />
             )}
         </div>

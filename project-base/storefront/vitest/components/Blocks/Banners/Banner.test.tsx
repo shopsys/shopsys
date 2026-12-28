@@ -132,6 +132,16 @@ const stubReducedMotion = (prefersReducedMotion: boolean) => {
     return changeReducedMotion;
 };
 
+const clickNextBannerName = () =>
+    fireEvent.click(screen.getByRole('button', { name: /^Go to slide/, current: false }), { detail: 1 });
+
+const swipeToNextBanner = () => {
+    const link = screen.getByRole('link');
+    fireEvent.touchStart(link, { touches: [{ target: link, clientX: 200, clientY: 10 }] });
+    fireEvent.touchMove(link, { touches: [{ target: link, clientX: 40, clientY: 10 }] });
+    fireEvent.touchEnd(link, { touches: [] });
+};
+
 describe('BannersSlider', () => {
     beforeEach(() => {
         stubReducedMotion(false);
@@ -312,7 +322,9 @@ describe('BannersSlider', () => {
         fireEvent.click(firstDot, { detail: 0 });
         expect(firstLink).toHaveFocus();
 
-        fireEvent.pointerEnter(firstLink, { pointerType: 'mouse' });
+        fireEvent.click(screen.getByRole('button', { name: 'Start banner rotation' }), { detail: 1 });
+        act(() => secondDot.focus());
+        fireEvent.pointerOver(firstLink, { pointerType: 'mouse' });
         act(() => outside.focus());
         act(() => vi.advanceTimersByTime(5500));
         expect(firstDot).toHaveAttribute('aria-current', 'true');
@@ -356,6 +368,37 @@ describe('BannersSlider', () => {
         expect(secondDot).toHaveAttribute('aria-current', 'true');
     });
 
+    test.each([
+        ['a banner name', clickNextBannerName],
+        ['the next banner button', () => fireEvent.click(screen.getByRole('button', { name: 'Next banner' }))],
+        ['a swipe', swipeToNextBanner],
+    ])('stays on the banner chosen by %s until the rotation is started again', (_control, chooseSecondBanner) => {
+        vi.useFakeTimers();
+        renderSlider([banner, secondBanner]);
+
+        // The chosen control does not get focus here, the same as in Safari.
+        chooseSecondBanner();
+        act(() => vi.advanceTimersByTime(15000));
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Start banner rotation' }), { detail: 1 });
+        act(() => vi.advanceTimersByTime(5000));
+        expect(screen.getByRole('link')).toHaveAttribute('href', banner.link);
+    });
+
+    test('pauses on the same banner even when the mouse slips to the side while pressing the button', () => {
+        renderSlider([banner, secondBanner]);
+
+        const rotationButton = screen.getByRole('button', { name: 'Pause banner rotation' });
+        fireEvent.mouseDown(rotationButton, { clientX: 200 });
+        fireEvent.mouseMove(rotationButton, { clientX: 180 });
+        fireEvent.mouseUp(rotationButton, { clientX: 180 });
+        fireEvent.click(rotationButton, { detail: 1 });
+
+        expect(rotationButton).toHaveAccessibleName('Start banner rotation');
+        expect(screen.getByRole('link')).toHaveAttribute('href', banner.link);
+    });
+
     test('does not rotate with reduced motion, keeps manual navigation and follows a runtime system change', () => {
         vi.useFakeTimers();
         const changeReducedMotion = stubReducedMotion(true);
@@ -366,18 +409,19 @@ describe('BannersSlider', () => {
         expect(firstDot).toHaveAttribute('aria-current', 'true');
         expect(screen.getByRole('button', { name: 'Start banner rotation' })).toBeVisible();
 
-        fireEvent.click(secondDot, { detail: 1 });
-        expect(secondDot).toHaveAttribute('aria-current', 'true');
-        expect(Element.prototype.animate).not.toHaveBeenCalled();
-
         changeReducedMotion(false);
         expect(screen.getByRole('button', { name: 'Pause banner rotation' })).toBeVisible();
         act(() => vi.advanceTimersByTime(5000));
-        expect(firstDot).toHaveAttribute('aria-current', 'true');
+        expect(secondDot).toHaveAttribute('aria-current', 'true');
 
         changeReducedMotion(true);
         act(() => vi.advanceTimersByTime(15000));
+        expect(secondDot).toHaveAttribute('aria-current', 'true');
+
+        vi.mocked(Element.prototype.animate).mockClear();
+        fireEvent.click(firstDot, { detail: 1 });
         expect(firstDot).toHaveAttribute('aria-current', 'true');
+        expect(Element.prototype.animate).not.toHaveBeenCalled();
     });
 
     test('lets a reduced-motion customer start the rotation explicitly', () => {
