@@ -19,6 +19,7 @@ import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { CompareFilledIcon } from 'components/Basic/Icon/CompareFilledIcon';
 import { CompareIcon } from 'components/Basic/Icon/CompareIcon';
 import { ContactInformationsIcon } from 'components/Basic/Icon/ContactInformationsIcon';
+import { CurrentLocationIcon } from 'components/Basic/Icon/CurrentLocationIcon';
 import { DeliveryAddressIcon } from 'components/Basic/Icon/DeliveryAddressIcon';
 import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
 import { DownloadIcon } from 'components/Basic/Icon/DownloadIcon';
@@ -145,6 +146,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <ContactInformationsIcon className="size-10" />
                 <span className="text-center text-xs break-all">ContactInformationsIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <CurrentLocationIcon className="size-10" />
+                <span className="text-center text-xs break-all">CurrentLocationIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <DeliveryAddressIcon className="size-10" />

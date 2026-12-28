@@ -65,6 +65,7 @@ export const PickupPlacePopup: FC<PickupPlacePopupProps> = ({
         storeConnectionError,
         stores: transportStores,
         userCoordinates,
+        userLocation,
     } = usePaginatedStoreConnection<TypeTransportStoresQuery, { uuid: string; cartUuid: string | null }>({
         queryDocument: TransportStoresQueryDocument,
         additionalQueryVariables: transportStoresAdditionalQueryVariables,
@@ -127,6 +128,7 @@ export const PickupPlacePopup: FC<PickupPlacePopupProps> = ({
                     storeConnectionErrorMessage={storeConnectionError ? storeConnectionErrorMessage : undefined}
                     stores={transportStores}
                     userCoordinates={userCoordinates}
+                    userLocation={userLocation}
                     variant="pickupSelection"
                     onLoadMoreStoresCallback={loadMoreStores}
                     onSearchTextCallback={setSearchTextValue}

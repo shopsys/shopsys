@@ -33,6 +33,7 @@ const StoresPage: FC<ServerSidePropsType> = () => {
         storeConnectionError,
         stores,
         userCoordinates,
+        userLocation,
     } = usePaginatedStoreConnection<TypeStoresQuery>({
         queryDocument: StoresQueryDocument,
         requestPolicy: 'cache-and-network',
@@ -55,6 +56,7 @@ const StoresPage: FC<ServerSidePropsType> = () => {
                 storeConnectionErrorMessage={storeConnectionError ? storeConnectionErrorMessage : undefined}
                 stores={stores}
                 userCoordinates={userCoordinates}
+                userLocation={userLocation}
                 onLoadMoreStoresCallback={loadMoreStores}
                 onSearchTextCallback={setSearchTextValue}
                 onUserCoordinatesCallback={setUserCoordinates}

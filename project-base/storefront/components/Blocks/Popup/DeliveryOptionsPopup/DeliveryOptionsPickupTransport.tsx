@@ -37,6 +37,7 @@ export const DeliveryOptionsPickupTransport: FC<DeliveryOptionsPickupTransportPr
         setSearchTextValue,
         storeConnectionError,
         stores,
+        userLocation,
     } = usePaginatedStoreConnection<TypeProductDeliveryStoresQuery, { transportUuid: string; productUuid: string }>({
         queryDocument: ProductDeliveryStoresQueryDocument,
         additionalQueryVariables,
@@ -62,6 +63,7 @@ export const DeliveryOptionsPickupTransport: FC<DeliveryOptionsPickupTransportPr
                 scrollableTargetId={scrollableTargetId}
                 searchTextValue={searchTextValue}
                 stores={stores}
+                userLocation={userLocation}
                 unknownDeliveryDateExplanation={t(
                     'The product is out of stock and we do not know its restocking date yet',
                 )}

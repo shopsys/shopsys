@@ -15,6 +15,16 @@ type StoreConnectionQueryVariables = {
     after?: string | null;
 };
 
+export type StoreListUserLocation = {
+    isButtonVisible: boolean;
+    isLocating: boolean;
+    hasFailed: boolean;
+    /** False when a searched text or a clicked map marker decides the order instead */
+    isSortedByUserLocation: boolean;
+    /** Resolves to false when the browser does not provide the location */
+    sortStoresByUserLocation: () => Promise<boolean>;
+};
+
 type UsePaginatedStoreConnectionProps<TData, TAdditionalQueryVariables extends Record<string, unknown>> = {
     queryDocument: DocumentNode;
     additionalQueryVariables?: TAdditionalQueryVariables;
@@ -34,10 +44,16 @@ export const usePaginatedStoreConnection = <
     type QueryVariables = StoreConnectionQueryVariables & TAdditionalQueryVariables;
 
     const client = useClient();
-    const defaultUserCoordinates = useUserCoordinates();
+    const {
+        coordinates: defaultUserCoordinates,
+        isGeolocationSupported,
+        requestUserCoordinates,
+    } = useUserCoordinates();
     const [searchTextValue, setSearchTextValue] = useState<string>('');
+    const latestSearchTextValueRef = useRef(searchTextValue);
     // the coordinates can be overridden locally (e.g. by clicking a map marker), the shared ones are just the default
     const [userCoordinates, setUserCoordinates] = useState<TypeCoordinates | null>(defaultUserCoordinates);
+    const [userLocationStatus, setUserLocationStatus] = useState<'idle' | 'locating' | 'failed'>('idle');
     const [isLoadingMoreStores, setIsLoadingMoreStores] = useState(false);
     const [loadMoreStoresError, setLoadMoreStoresError] = useState<CombinedError | undefined>();
     const debouncedSearchTextValue = useDebounce(searchTextValue, 700);
@@ -88,6 +104,36 @@ export const usePaginatedStoreConnection = <
             setLoadMoreStoresError(undefined);
         }
     }, [data, getStoreConnectionFromData]);
+
+    const searchStoresByText = (searchText: string) => {
+        latestSearchTextValueRef.current = searchText;
+        setSearchTextValue(searchText);
+        // the visitor has followed the advice from the failure message, so it can go away
+        setUserLocationStatus((currentStatus) => (currentStatus === 'failed' ? 'idle' : currentStatus));
+    };
+
+    const sortStoresByUserLocation = async () => {
+        setUserLocationStatus('locating');
+
+        const requestedUserCoordinates = await requestUserCoordinates();
+        // a text typed while the browser was locating the visitor is newer than the click, so it stays and decides the order
+        const hasSearchTextChanged = latestSearchTextValueRef.current !== searchTextValue;
+
+        if (requestedUserCoordinates === null) {
+            setUserLocationStatus(hasSearchTextChanged ? 'idle' : 'failed');
+
+            return false;
+        }
+
+        setUserLocationStatus('idle');
+        setUserCoordinates(requestedUserCoordinates);
+
+        if (!hasSearchTextChanged) {
+            searchStoresByText('');
+        }
+
+        return true;
+    };
 
     const loadMoreStores = useCallback(async () => {
         if (stores === null || !stores.pageInfo.hasNextPage || stores.pageInfo.endCursor === null) {
@@ -154,6 +200,17 @@ export const usePaginatedStoreConnection = <
         stores,
     ]);
 
+    const isSortedByUserLocation =
+        defaultUserCoordinates !== null && userCoordinates === defaultUserCoordinates && !isDistanceFromSearchText;
+
+    const userLocation: StoreListUserLocation = {
+        isButtonVisible: isGeolocationSupported && defaultUserCoordinates === null,
+        isLocating: userLocationStatus === 'locating',
+        hasFailed: userLocationStatus === 'failed',
+        isSortedByUserLocation,
+        sortStoresByUserLocation,
+    };
+
     return {
         appliedSearchTextValue: normalizedSearchTextValue,
         isDistanceFromSearchText,
@@ -162,10 +219,11 @@ export const usePaginatedStoreConnection = <
         isLoadingMoreStores,
         loadMoreStores,
         searchTextValue,
-        setSearchTextValue,
+        setSearchTextValue: searchStoresByText,
         setUserCoordinates,
         storeConnectionError: storeConnectionQueryError ?? loadMoreStoresError,
         stores,
         userCoordinates,
+        userLocation,
     };
 };

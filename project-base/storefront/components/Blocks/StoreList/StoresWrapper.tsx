@@ -13,6 +13,7 @@ import { mapConnectionEdges } from 'utils/mappers/connection';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { twMergeCustom } from 'utils/twMerge';
 import { getStoreListMapFocus } from './getStoreListMapFocus';
+import type { StoreListUserLocation } from './usePaginatedStoreConnection';
 
 type StoresWrapperProps = {
     stores: TypeListedStoreConnectionFragment | null;
@@ -25,6 +26,7 @@ type StoresWrapperProps = {
     priorityStore?: StoreOrPacketeryPoint | null;
     selectedStoreUuid?: string | null;
     userCoordinates?: TypeCoordinates | null;
+    userLocation: StoreListUserLocation;
     scrollableTargetId?: string;
     storeConnectionErrorMessage?: string;
     onLoadMoreStoresCallback?: () => void;
@@ -44,6 +46,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
     priorityStore = null,
     selectedStoreUuid,
     userCoordinates,
+    userLocation,
     scrollableTargetId,
     storeConnectionErrorMessage,
     onLoadMoreStoresCallback,
@@ -154,6 +157,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                         selectedStoreUuid={selectedStore}
                         storeConnectionErrorMessage={storeConnectionErrorMessage}
                         stores={stores}
+                        userLocation={userLocation}
                         onLoadMoreStoresCallback={onLoadMoreStoresCallback}
                         onSearchTextCallback={onSearchTextCallback}
                         onSelectStoreCallback={shouldAllowStoreSelection ? selectStoreHandler : undefined}

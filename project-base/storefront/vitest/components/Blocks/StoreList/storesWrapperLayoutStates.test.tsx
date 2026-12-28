@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { StoresWrapper } from 'components/Blocks/StoreList/StoresWrapper';
+import type { StoreListUserLocation } from 'components/Blocks/StoreList/usePaginatedStoreConnection';
 import { TIDs } from 'cypress/tids';
 import { TypeListedStoreConnectionFragment } from 'graphql/requests/stores/fragments/ListedStoreConnectionFragment.generated';
 import { type ReactNode } from 'react';
@@ -43,6 +44,14 @@ const storesWithoutResults: TypeListedStoreConnectionFragment = {
     edges: [],
 };
 
+const userLocation: StoreListUserLocation = {
+    isButtonVisible: false,
+    isLocating: false,
+    hasFailed: false,
+    isSortedByUserLocation: false,
+    sortStoresByUserLocation: vi.fn(),
+};
+
 describe('StoresWrapper layout states', () => {
     beforeEach(() => {
         testState.defaultCoordinates = null;
@@ -57,6 +66,7 @@ describe('StoresWrapper layout states', () => {
                 searchTextValue=""
                 storeConnectionErrorMessage="Stores could not be loaded. Please try again later."
                 stores={null}
+                userLocation={userLocation}
                 onSearchTextCallback={vi.fn()}
             />,
         );
@@ -73,6 +83,7 @@ describe('StoresWrapper layout states', () => {
                 isDistanceFromSearchText
                 searchTextValue="unknown city"
                 stores={storesWithoutResults}
+                userLocation={userLocation}
                 onSearchTextCallback={vi.fn()}
             />,
         );
@@ -90,6 +101,7 @@ describe('StoresWrapper layout states', () => {
                 isDistanceFromSearchText={false}
                 searchTextValue=""
                 stores={storesWithoutResults}
+                userLocation={userLocation}
                 onSearchTextCallback={vi.fn()}
             />,
         );
@@ -107,6 +119,7 @@ describe('StoresWrapper layout states', () => {
                 searchTextValue=""
                 stores={storesWithoutResults}
                 variant="pickupSelection"
+                userLocation={userLocation}
                 onSearchTextCallback={vi.fn()}
             />,
         );
