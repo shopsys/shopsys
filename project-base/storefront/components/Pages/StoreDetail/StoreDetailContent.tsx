@@ -1,5 +1,6 @@
 import { Image } from 'components/Basic/Image/Image';
 import { Infobox } from 'components/Basic/Infobox/Infobox';
+import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 import { OpeningHours } from 'components/Blocks/OpeningHours/OpeningHours';
 import { OpeningStatus } from 'components/Blocks/OpeningHours/OpeningStatus';
 import { StoreContact } from 'components/Blocks/StoreList/StoreContact';
@@ -16,15 +17,11 @@ type StoreDetailContentProps = {
     store: TypeStoreDetailFragment;
 };
 
-const GoogleMapPlaceholder: FC = () => (
-    <div aria-hidden="true" className="bg-background-default h-full w-full rounded-lg" />
-);
-
 const GoogleMap = dynamic(
     () => import('components/Basic/GoogleMap/GoogleMap').then((component) => component.GoogleMap),
     {
         ssr: false,
-        loading: () => <GoogleMapPlaceholder />,
+        loading: () => <Skeleton className="bg-skeleton-less size-full" />,
     },
 );
 
@@ -101,7 +98,7 @@ export const StoreDetailContent: FC<StoreDetailContentProps> = ({ store }) => {
                     </div>
                     <div className="w-full lg:basis-1/2">
                         <div
-                            className="bg-background-more flex aspect-square w-full rounded-xl p-5"
+                            className="flex aspect-square w-full overflow-hidden rounded-xl"
                             data-tid={TIDs.stores_map}
                         >
                             <GoogleMap
