@@ -2149,9 +2149,6 @@ msgstr "Hľadať podľa mena, e-mailu, telefónu alebo UUID..."
 msgid "Search by order number, email, name, or UUID..."
 msgstr "Hľadať podľa čísla objednávky, e-mailu, mena alebo UUID..."
 
-msgid "Search by section name…"
-msgstr "Hľadať podľa názvu sekcie…"
-
 msgid "Search by slug..."
 msgstr "Hľadať podľa slug..."
 
@@ -2166,9 +2163,6 @@ msgstr "Hľadať v nahraných súboroch podľa názvu súboru, prípony alebo pr
 
 msgid "Search in: %fields%"
 msgstr "Hľadať v: %fields%"
-
-msgid "Search navigation"
-msgstr "Vyhľadať v navigácii"
 
 msgid "Searching in all currencies"
 msgstr "Hľadanie vo všetkých menách"

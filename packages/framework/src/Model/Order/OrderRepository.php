@@ -249,4 +249,12 @@ class OrderRepository
 
         return $queryBuilder->getQuery()->getResult();
     }
+
+    public function findByNumber(string $number): ?Order
+    {
+        return $this->createOrderQueryBuilder()
+            ->andWhere('o.number = :number')
+            ->setParameter('number', $number)
+            ->getQuery()->getOneOrNullResult();
+    }
 }

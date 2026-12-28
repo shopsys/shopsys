@@ -16,6 +16,8 @@ use Shopsys\McpAttributes\Attribute\AsMcpTable;
 #[AsMcpTable]
 #[LoggableChild]
 #[ORM\Table(name: 'billing_addresses')]
+#[ORM\Index(name: 'billing_addresses_company_number_idx', columns: ['company_number'])]
+#[ORM\Index(name: 'billing_addresses_company_tax_number_idx', columns: ['company_tax_number'])]
 #[ORM\Entity]
 class BillingAddress
 {

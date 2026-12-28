@@ -38,6 +38,7 @@ use SortDirection;
 #[AsMcpTable]
 #[ORM\Table(name: 'products')]
 #[ORM\Index(columns: ['variant_type'])]
+#[ORM\Index(name: 'products_ean_idx', columns: ['ean'])]
 #[ORM\Entity]
 #[EntityImage(multiple: true)]
 class Product extends AbstractTranslatableEntity

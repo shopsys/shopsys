@@ -169,4 +169,12 @@ class CustomerUserRepository
 
         return $summariesIndexedBySalesRepresentativeId;
     }
+
+    /**
+     * @return \Shopsys\FrameworkBundle\Model\Customer\User\CustomerUser[]
+     */
+    public function findAllByEmail(string $email): array
+    {
+        return $this->getCustomerUserRepository()->findBy(['email' => mb_strtolower($email)]);
+    }
 }

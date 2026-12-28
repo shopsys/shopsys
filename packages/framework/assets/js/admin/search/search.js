@@ -89,10 +89,9 @@ export default class Search {
             const $input = $(this);
             clearTimeout(timeout);
             timeout = setTimeout(() => {
-                if ($input.val().length >= 3) {
+                if ($input.val().trim()) {
                     Search.findResultsByInput($input, $searchResults);
-                }
-                if ($input.val().length < 3) {
+                } else {
                     Search.clearResults($searchResults);
                 }
             }, 500);
@@ -119,7 +118,9 @@ export default class Search {
                 search: value,
             },
             success: results => {
-                Search.showResults(value, results, $searchResults);
+                if ($searchInput.val() === value) {
+                    Search.showResults(value, results, $searchResults);
+                }
             },
         });
     }
