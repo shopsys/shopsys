@@ -80,6 +80,8 @@ class AdministratorController extends AdminBaseController
         $grid->addColumn('realName', 'a.realName', t('Full name'), true);
         $grid->addColumn('userName', 'a.username', t('Username'), true);
         $grid->addColumn('email', 'a.email', t('Email'));
+        $grid->addColumn('twoFactorAuthentication', 'a.twoFactorAuthenticationType', t('2FA'))
+            ->setClassAttribute('text-center w-1');
 
         if ($this->getCurrentAdministrator()->isSuperadmin()) {
             $grid->addColumn('superadmin', 'is_superadmin', t('Superadmin'))
