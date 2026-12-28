@@ -49,6 +49,33 @@ final class OrderFacadeEditTest extends TransactionFunctionalTestCase
         $this->setOrderForTests();
     }
 
+    public function testCompanyDetailsCanBeAddedAndEditedIndependently(): void
+    {
+        $this->order->setCompanyInfo();
+        $orderData = $this->orderDataFactory->createFromOrder($this->order);
+        $this->assertFalse($orderData->isCompanyCustomer);
+
+        $orderData->companyName = 'Shopsys';
+        $orderData->companyNumber = '12345678';
+        $orderData->companyTaxNumber = 'CZ12345678';
+        $this->orderFacade->edit(self::ORDER_ID, $orderData);
+        $this->em->refresh($this->order);
+
+        $this->assertSame('Shopsys', $this->order->getCompanyName());
+        $this->assertSame('12345678', $this->order->getCompanyNumber());
+        $this->assertSame('CZ12345678', $this->order->getCompanyTaxNumber());
+
+        $orderData = $this->orderDataFactory->createFromOrder($this->order);
+        $orderData->companyName = null;
+        $this->orderFacade->edit(self::ORDER_ID, $orderData);
+        $this->orderFacade->edit(self::ORDER_ID, $this->orderDataFactory->createFromOrder($this->order));
+        $this->em->refresh($this->order);
+
+        $this->assertNull($this->order->getCompanyName());
+        $this->assertSame('12345678', $this->order->getCompanyNumber());
+        $this->assertSame('CZ12345678', $this->order->getCompanyTaxNumber());
+    }
+
     public function testEditExpectedDeliveryDate(): void
     {
         $expectedDeliveryDate = new DateTimeImmutable('2026-09-09 22:00:00', new DateTimeZone('UTC'));

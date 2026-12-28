@@ -145,6 +145,21 @@ class OrderFacadeTest extends TransactionFunctionalTestCase
         $this->assertCount(3, $orderFromDb->getItems());
     }
 
+    public function testCompanyDetailsAreNotSavedInNewOrderOfNonCompanyCustomer(): void
+    {
+        $orderData = $this->orderDataFactory->createFromOrder($this->getReference('order_1', Order::class));
+        $orderData->isCompanyCustomer = false;
+        $orderData->companyName = 'Shopsys';
+        $orderData->companyNumber = '12345678';
+        $orderData->companyTaxNumber = 'CZ12345678';
+
+        $order = new Order($orderData, 'orderNumber', 'urlHash');
+
+        $this->assertNull($order->getCompanyName());
+        $this->assertNull($order->getCompanyNumber());
+        $this->assertNull($order->getCompanyTaxNumber());
+    }
+
     public function testEdit(): void
     {
         $order = $this->getReference('order_1', Order::class);

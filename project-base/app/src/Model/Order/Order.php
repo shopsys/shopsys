@@ -40,6 +40,7 @@ use Shopsys\McpAttributes\Attribute\AsMcpTable;
  * @method void editData(\App\Model\Order\OrderData $orderData)
  * @method void setCustomerUser(\App\Model\Customer\User\CustomerUser|null $customerUser)
  * @method \App\Model\Order\Item\OrderItem[] getItemsSortedWithRelatedItems()
+ * @method void setCompanyInfoFromOrderData(\App\Model\Order\OrderData $orderData)
  */
 #[AsMcpTable]
 #[Loggable]
