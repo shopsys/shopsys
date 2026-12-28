@@ -204,6 +204,10 @@
                         "constraint": "2.13.8",
                         "reason": "required by guzzlehttp/guzzle 7.19.1 fixing PKSA-m2sm-vwsc-j9wy, removable after 2026-12-22"
                     },
+                    "nesbot/carbon": {
+                        "constraint": "3.17.0",
+                        "reason": "security release fixing PKSA-b3p7-s4gx-q5h5 and PKSA-nd2j-dhbc-377c, removable after 2027-01-02"
+                    },
                     "scheb/2fa-bundle": {
                         "constraint": "7.17.0",
                         "reason": "security release fixing PKSA-h4jw-3vfp-6m6r and 5 more advisories, removable after 2026-12-22"
