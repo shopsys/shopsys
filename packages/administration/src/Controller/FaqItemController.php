@@ -33,7 +33,7 @@ class FaqItemController extends AbstractCrudController
         $config
             ->setEntityNameSingular(t('FAQ question'))
             ->setEntityNamePlural(t('Questions and answers'))
-            ->setMenuSection(SideMenuBuilder::ROOT_CMS)
+            ->setMenuSection(SideMenuBuilder::ROOT_CONTENT)
             ->setListDomainControl(DomainControlType::SWITCHER)
             ->setTemplate(ActionType::LIST, '@ShopsysAdministration/content/faq/list.html.twig')
             ->registerHandler(FaqItemCrudHandler::class);
