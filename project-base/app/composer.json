@@ -195,6 +195,14 @@
                     "nesbot/carbon": {
                         "constraint": "3.17.0",
                         "reason": "security release fixing PKSA-b3p7-s4gx-q5h5 and PKSA-nd2j-dhbc-377c, removable after 2027-01-02"
+                    },
+                    "masterminds/html5": {
+                        "constraint": "2.14.0",
+                        "reason": "security release fixing PKSA-6wck-thwd-6py1, removable after 2027-01-04"
+                    },
+                    "egulias/email-validator": {
+                        "constraint": "4.0.7",
+                        "reason": "security release fixing PKSA-q5t3-8g8c-p7t9 and PKSA-vkg8-98zx-4wms, removable after 2027-01-04"
                     }
                 }
             }
