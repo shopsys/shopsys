@@ -137,10 +137,14 @@ describe('Server-side rendering tests', () => {
         });
     });
 
-    it('[Search] should be server-rendered as noindex without canonical and hreflang links', () => {
+    it('[Search] should be server-rendered with results as noindex without canonical and hreflang links', () => {
         requestSsrPage(url.search + 'kitty').then((response) => {
             expect(response.status).to.eq(200);
-            assertSsrResponse(response.body, [/<title[^>]*>.+<\/title>/]);
+            assertSsrResponse(response.body, [
+                /<title[^>]*>.+<\/title>/,
+                `data-tid="${TIDs.search_results_heading}"`,
+                `data-tid="${TIDs.blocks_product_list_listeditem_}`,
+            ]);
             assertNoindexPage(response.body, 'noindex, nofollow');
         });
     });

@@ -27,6 +27,7 @@ import { useCurrentLoadMoreQuery } from 'utils/queryParams/useCurrentLoadMoreQue
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { useCurrentSearchStringQuery } from 'utils/queryParams/useCurrentSearchStringQuery';
 import { useCurrentSortQuery } from 'utils/queryParams/useCurrentSortQuery';
+import { getSearchQueryVariables } from 'utils/search/getSearchQueryVariables';
 import { searchSessionId } from 'utils/search/searchSessionId';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 
@@ -260,19 +261,47 @@ const getPreviousProductsFromCache = (
     return cachedPartOfProducts;
 };
 
-export const useSearchQuery = (searchString: string | undefined) => {
+/**
+ * @param prefetchedSearchSessionId session ID of the search prefetched on the server, missing when there is no such search
+ */
+export const useSearchQuery = (searchString: string | undefined, prefetchedSearchSessionId?: string) => {
     const userIdentifier = useCookiesStore((store) => store.userIdentifier);
     const currentPage = useCurrentPageQuery();
     const currentFilter = useCurrentFilterQuery();
     const currentSort = useCurrentSortQuery();
     const currentLoadMore = useCurrentLoadMoreQuery();
     const mappedFilter = mapParametersFilter(currentFilter);
-    const parameters = mappedFilter?.parameters?.map((parameter) => parameter.parameter) ?? [];
-    const { pageSize, isMoreThanOnePage } = getPageSizeInfo(false, currentLoadMore);
-    const endCursor = getEndCursor(currentPage, isMoreThanOnePage ? undefined : currentLoadMore);
     const client = useClient();
-    const [searchData, setSearchData] = useState<TypeSearchQuery | undefined>(undefined);
-    const [loadedSearchString, setLoadedSearchString] = useState<string | undefined>(undefined);
+
+    const getSearchVariables = (
+        search: string,
+        filter: TypeProductFilter | null,
+        orderingMode: TypeProductOrderingModeEnum | null,
+    ) =>
+        getSearchQueryVariables({
+            search,
+            page: currentPage,
+            loadMore: currentLoadMore,
+            filter,
+            orderingMode,
+            userIdentifier,
+            sessionId: prefetchedSearchSessionId ?? searchSessionId,
+        });
+
+    const readPrefetchedSearchData = () => {
+        if (!searchString || !prefetchedSearchSessionId) {
+            return undefined;
+        }
+
+        return client.readQuery<TypeSearchQuery, TypeSearchQueryVariables>(
+            SearchQueryDocument,
+            getSearchVariables(searchString, mappedFilter, currentSort),
+        )?.data;
+    };
+
+    const [searchData, setSearchData] = useState(readPrefetchedSearchData);
+    const [loadedSearchString, setLoadedSearchString] = useState(searchData ? searchString : undefined);
+    const shouldSkipNextSearchRef = useRef(!!searchData);
     const latestSearchRequestIdRef = useRef(0);
 
     const router = useRouter();
@@ -284,17 +313,10 @@ export const useSearchQuery = (searchString: string | undefined) => {
         mappedFilter: TypeProductFilter | null,
         currentSort: TypeProductOrderingModeEnum | null,
     ) => {
-        const searchResponse = await client.query<TypeSearchQuery, TypeSearchQueryVariables>(SearchQueryDocument, {
-            search: requestedSearchString,
-            isAutocomplete: false,
-            userIdentifier,
-            endCursor,
-            filter: mappedFilter,
-            orderingMode: currentSort,
-            pageSize,
-            parameters,
-            sessionId: searchSessionId,
-        });
+        const searchResponse = await client.query<TypeSearchQuery, TypeSearchQueryVariables>(
+            SearchQueryDocument,
+            getSearchVariables(requestedSearchString, mappedFilter, currentSort),
+        );
 
         return searchResponse;
     };
@@ -318,6 +340,12 @@ export const useSearchQuery = (searchString: string | undefined) => {
     const currentFilterSerialized = JSON.stringify(currentFilter);
 
     const onSearch = useEffectEvent(() => {
+        if (shouldSkipNextSearchRef.current) {
+            shouldSkipNextSearchRef.current = false;
+
+            return;
+        }
+
         const searchRequestId = ++latestSearchRequestIdRef.current;
 
         if (searchString && userIdentifier) {
