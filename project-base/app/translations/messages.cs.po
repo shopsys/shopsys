@@ -8,7 +8,7 @@ msgid "Close"
 msgstr "Zavřít"
 
 msgid "File not found in main filesystem. Please try again later."
-msgstr "Soubor se nepodařilo nalézt na hlavním uložišti. Zkuste to, prosím znovu později."
+msgstr "Soubor se nepodařilo nalézt na hlavním úložišti. Zkuste to prosím znovu později."
 
 msgid "Insert variable"
 msgstr "Vložit proměnnou"

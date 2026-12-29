@@ -26,10 +26,10 @@ msgid "Administrator with user name \"{{ value }}\" is already registered"
 msgstr "Správca s používateľským menom \"{{ value }}\" je už zaregistrovaný"
 
 msgid "Amount of money should be greater than or equal to zero."
-msgstr "Suma penáz musí byť väčšia alebo rovná nule."
+msgstr "Suma peňazí musí byť väčšia alebo rovná nule."
 
 msgid "Amount of money should be greater to zero."
-msgstr "Suma penáz musí byť väčšia ako nula."
+msgstr "Suma peňazí musí byť väčšia ako nula."
 
 msgid "At least one phone prefix is required"
 msgstr "Je vyžadovaná aspoň jedna telefónna predvoľba"
@@ -59,13 +59,13 @@ msgid "Choose image"
 msgstr "Vyberte obrázok"
 
 msgid "City name cannot be longer than {{ limit }} characters"
-msgstr "Názov mesta nemôže byť dlþhší ako {{ limit }} znakov"
+msgstr "Názov mesta nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Color must be a valid hexadecimal code (e.g., #3333ff)"
 msgstr "Farba musí byť platný hexadecimálny kód (napr. #3333ff)"
 
 msgid "Company name cannot be longer than {{ limit }} characters"
-msgstr "Názov spoločnosti nemôže byť dlþhší ako {{ limit }} znakov"
+msgstr "Názov spoločnosti nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Country code cannot be longer than {{ limit }} characters"
 msgstr "Kód krajiny nemôže byť dlhší ako {{ limit }} znakov"
@@ -86,7 +86,7 @@ msgid "EAN cannot be longer than {{ limit }} characters"
 msgstr "EAN nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Email cannot be longer than {{ limit }} characters"
-msgstr "E-mail nemôže byť dlþhší ako {{ limit }} znakov"
+msgstr "E-mail nemôže byť dlhší ako {{ limit }} znakov"
 
 msgid "Email subject cannot be longer than {{ limit }} characters"
 msgstr "Predmet e-mailu nemôže byť dlhší ako {{ limit }} znakov"

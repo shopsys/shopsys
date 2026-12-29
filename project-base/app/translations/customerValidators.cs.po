@@ -5,13 +5,13 @@ msgstr ""
 "Language: cs\n"
 
 msgid "An array of values is not supported as an input for \"%type%\" type parameter. Use \"%minimalValue%\" and \"%maximalValue%\" instead."
-msgstr "Pole hodnot (\"values\") není podporováno jako vstup pro parametry typu \"%type%\". Namísto toho použijte \"%minimalValue%\" and \"%maximalValue%\"."
+msgstr "Pole hodnot (\"values\") není podporováno jako vstup pro parametry typu \"%type%\". Namísto toho použijte \"%minimalValue%\" a \"%maximalValue%\"."
 
 msgid "Email cannot be longer than {{ limit }} characters"
 msgstr "E-mail nesmí být delší než {{ limit }} znaků"
 
 msgid "Minimal and maximal value are not supported as an input for other than \"%type%\" type parameter. Use \"%values%\" instead."
-msgstr "Minimální a maximalní hodnota nejsou podporovány jako vstup pro parametry jiného typu než \"%type%\". Namísto toho použijte \"%values%\"."
+msgstr "Minimální a maximální hodnota nejsou podporovány jako vstup pro parametry jiného typu než \"%type%\". Namísto toho použijte \"%values%\"."
 
 msgid "New password must be at least {{ limit }} characters long"
 msgstr "Nové heslo musí být alespoň {{ limit }} znaků dlouhé"
