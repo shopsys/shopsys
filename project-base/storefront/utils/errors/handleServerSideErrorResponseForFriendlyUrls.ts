@@ -4,8 +4,7 @@ import { getLoginUrlWithRedirect } from 'utils/auth/getLoginUrlWithRedirect';
 import { isAuthError } from 'utils/errors/isAuthError';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { isExpectedPriceFilterError } from './expectedErrors';
-import { isWithErrorDebugging } from './isWithErrorDebugging';
-import { mapGraphqlErrorForDevelopment } from './mapGraphqlErrorForDevelopment';
+import { throwOnInternalServerError } from './internalServerError';
 
 export const handleServerSideErrorResponseForFriendlyUrls = (
     error: CombinedError | undefined,
@@ -25,13 +24,7 @@ export const handleServerSideErrorResponseForFriendlyUrls = (
         };
     }
 
-    if (error?.graphQLErrors.some((error) => error.extensions.code === 500)) {
-        if (isWithErrorDebugging) {
-            throw new Error(JSON.stringify(mapGraphqlErrorForDevelopment(error.graphQLErrors[0])));
-        }
-
-        throw new Error('Internal Server Error');
-    }
+    throwOnInternalServerError(error);
 
     if (isExpectedPriceFilterError(error)) {
         return {

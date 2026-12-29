@@ -12,6 +12,7 @@ import { useRouter } from 'next/router';
 import { createClient } from 'urql/createClient';
 import { getBasePathWithLocale } from 'utils/domain/domainUtils';
 import { handleServerSideErrorResponseForFriendlyUrls } from 'utils/errors/handleServerSideErrorResponseForFriendlyUrls';
+import { throwOnInternalServerError } from 'utils/errors/internalServerError';
 import { getSlugFromServerSideUrl } from 'utils/parsing/getSlugFromServerSideUrl';
 import { getSlugFromUrl } from 'utils/parsing/getSlugFromUrl';
 import { getServerSidePropsWrapper } from 'utils/serverSide/getServerSidePropsWrapper';
@@ -39,9 +40,10 @@ const ProductDetailMainVariantContent = dynamic(
 
 const ProductDetailPage: NextPage<ServerSidePropsType> = () => {
     const router = useRouter();
-    const [{ data: productData, fetching: isProductFetching }] = useProductDetailQuery({
+    const [{ data: productData, fetching: isProductFetching, error: productError }] = useProductDetailQuery({
         variables: { urlSlug: getSlugFromUrl(router.asPath) },
     });
+    throwOnInternalServerError(productError);
 
     const product =
         productData?.product?.__typename === 'RegularProduct' || productData?.product?.__typename === 'MainVariant'

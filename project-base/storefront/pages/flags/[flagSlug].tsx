@@ -20,6 +20,7 @@ import { useRouter } from 'next/router';
 import { createClient } from 'urql/createClient';
 import { getBasePathWithLocale } from 'utils/domain/domainUtils';
 import { handleServerSideErrorResponseForFriendlyUrls } from 'utils/errors/handleServerSideErrorResponseForFriendlyUrls';
+import { throwOnInternalServerError } from 'utils/errors/internalServerError';
 import { getMappedProductFilter } from 'utils/filterOptions/getMappedProductFilter';
 import { getRedirectWithValidFilter } from 'utils/filterOptions/getRedirectWithValidFilter';
 import { getRedirectWithOffsetPage } from 'utils/loadMore/getRedirectWithOffsetPage';
@@ -47,13 +48,14 @@ const FlagDetailPage: NextPage = () => {
     const filter = getMappedProductFilter(router.query[FILTER_QUERY_PARAMETER_NAME]);
     useResetSessionFilters();
 
-    const [{ data: flagDetailData, fetching: isFlagFetching }] = useFlagDetailQuery({
+    const [{ data: flagDetailData, fetching: isFlagFetching, error: flagDetailError }] = useFlagDetailQuery({
         variables: {
             urlSlug: getSlugFromUrl(router.asPath),
             orderingMode,
             filter,
         },
     });
+    throwOnInternalServerError(flagDetailError);
 
     const pageReadyEvent = useGtmFriendlyPageReadyEvent(flagDetailData?.flag);
     useGtmPageReadyEvent(pageReadyEvent, isFlagFetching);

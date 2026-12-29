@@ -10,6 +10,7 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { createClient } from 'urql/createClient';
 import { handleServerSideErrorResponseForFriendlyUrls } from 'utils/errors/handleServerSideErrorResponseForFriendlyUrls';
+import { throwOnInternalServerError } from 'utils/errors/internalServerError';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getSlugFromServerSideUrl } from 'utils/parsing/getSlugFromServerSideUrl';
 import { getSlugFromUrl } from 'utils/parsing/getSlugFromUrl';
@@ -24,9 +25,10 @@ const StoreDetailContent = dynamic(() =>
 const StoreDetailPage: NextPage = () => {
     const { t } = useTranslation();
     const router = useRouter();
-    const [{ data: storeDetailData, fetching: isStoreFetching }] = useStoreDetailQuery({
+    const [{ data: storeDetailData, fetching: isStoreFetching, error: storeDetailError }] = useStoreDetailQuery({
         variables: { urlSlug: getSlugFromUrl(router.asPath) },
     });
+    throwOnInternalServerError(storeDetailError);
 
     const pageReadyEvent = useGtmFriendlyPageReadyEvent(storeDetailData?.store);
     useGtmPageReadyEvent(pageReadyEvent, isStoreFetching);
