@@ -5,8 +5,8 @@ import { describe, expect, test, vi } from 'vitest';
 
 vi.mock('components/Basic/Image/Image', () => ({ Image: () => null }));
 
-vi.mock('components/Blocks/Login/LoginForm', () => ({
-    LoginForm: () => <form aria-label="Login form" />,
+vi.mock('components/Blocks/Login/LazyLoginForm', () => ({
+    LazyLoginForm: () => <form aria-label="Login form" />,
 }));
 
 vi.mock('components/Basic/ExtendedNextLink/ExtendedNextLink', () => ({

@@ -1,6 +1,8 @@
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
-import { useAccountLoginPopup } from 'components/Blocks/Popup/useAccountLoginPopup';
+import { preloadLoginForm } from 'components/Blocks/Login/LazyLoginForm';
+import { AccountLoginPopup } from 'components/Blocks/Popup/AccountLoginPopup';
 import { TIDs } from 'cypress/tids';
+import { useSessionStore } from 'store/useSessionStore';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { MenuIconicItemLink } from './MenuIconicElements';
 
@@ -14,12 +16,12 @@ export const MenuIconicItemUserUnauthenticated: FC<MenuIconicItemUserUnauthentic
     shouldShowLabel = true,
 }) => {
     const { t } = useTranslation();
-    const { isAccountLoginPopupOpen, openAccountLoginPopup, preloadAccountLoginPopup } =
-        useAccountLoginPopup(loginFormName);
+    const updatePortalContent = useSessionStore((s) => s.updatePortalContent);
+    const isActive = useSessionStore((s) => s.portalContent?.type === AccountLoginPopup);
 
     return (
         <MenuIconicItemLink
-            ariaExpanded={isAccountLoginPopupOpen}
+            ariaExpanded={isActive}
             ariaHaspopup="dialog"
             ariaLabel={t('Show registration and login popup', { ns: 'accessibility' })}
             className="min-size-12 cursor-pointer text-nowrap focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -29,10 +31,10 @@ export const MenuIconicItemUserUnauthenticated: FC<MenuIconicItemUserUnauthentic
             onClick={(event) => {
                 // Safari does not focus buttons on pointer clicks; the popup must restore focus here too.
                 event.currentTarget.focus({ preventScroll: true });
-                openAccountLoginPopup();
+                updatePortalContent(<AccountLoginPopup loginFormName={loginFormName} />);
             }}
-            onFocus={preloadAccountLoginPopup}
-            onPointerEnter={preloadAccountLoginPopup}
+            onFocus={preloadLoginForm}
+            onPointerEnter={preloadLoginForm}
         >
             <span
                 className="flex flex-col items-center gap-1"

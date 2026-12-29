@@ -3,7 +3,8 @@ import { HomeIcon } from 'components/Basic/Icon/HomeIcon';
 import { MenuIcon } from 'components/Basic/Icon/MenuIcon';
 import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
-import { useAccountLoginPopup } from 'components/Blocks/Popup/useAccountLoginPopup';
+import { preloadLoginForm } from 'components/Blocks/Login/LazyLoginForm';
+import { AccountLoginPopup } from 'components/Blocks/Popup/AccountLoginPopup';
 import { CartCount } from 'components/Layout/Header/Cart/CartCount';
 import {
     MobileBottomNavigationButton,
@@ -15,6 +16,7 @@ import { HEADER_THEME } from 'config/theme';
 import dynamic from 'next/dynamic';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { useSessionStore } from 'store/useSessionStore';
 import { MobileNavigationPanelEnum } from 'types/mobileNavigation';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
@@ -42,10 +44,9 @@ export const MobileBottomNavigation: FC = () => {
     const { url } = useDomainConfig();
     const { cart } = useCurrentCart();
     const isUserLoggedIn = useIsUserLoggedIn();
-    const { isAccountLoginPopupOpen, openAccountLoginPopup, preloadAccountLoginPopup } = useAccountLoginPopup(
-        'mobile-bottom-navigation-login-form',
-    );
-    const preloadGuestLoginPopup = isUserLoggedIn ? undefined : preloadAccountLoginPopup;
+    const preloadGuestLoginForm = isUserLoggedIn ? undefined : preloadLoginForm;
+    const updatePortalContent = useSessionStore((store) => store.updatePortalContent);
+    const isLoginPopupOpen = useSessionStore((store) => store.portalContent?.type === AccountLoginPopup);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const openedPanelsRef = useRef(new Set<MobileNavigationPanelEnum>());
     const [openPanel, setOpenPanel] = useState<MobileNavigationPanelEnum | null>(null);
@@ -94,9 +95,7 @@ export const MobileBottomNavigation: FC = () => {
                     <MobileBottomNavigationButton
                         ariaHaspopup="dialog"
                         icon={UserIcon}
-                        isExpanded={
-                            isUserLoggedIn ? openPanel === MobileNavigationPanelEnum.Account : isAccountLoginPopupOpen
-                        }
+                        isExpanded={isUserLoggedIn ? openPanel === MobileNavigationPanelEnum.Account : isLoginPopupOpen}
                         label={t('Account')}
                         name="account-login"
                         onClick={(event) => {
@@ -109,10 +108,12 @@ export const MobileBottomNavigation: FC = () => {
                             flushSync(closeOpenPanel);
                             // Safari does not focus buttons on pointer clicks; preserve the popup's return target.
                             event.currentTarget.focus({ preventScroll: true });
-                            openAccountLoginPopup();
+                            updatePortalContent(
+                                <AccountLoginPopup loginFormName="mobile-bottom-navigation-login-form" />,
+                            );
                         }}
-                        onFocus={preloadGuestLoginPopup}
-                        onPointerEnter={preloadGuestLoginPopup}
+                        onFocus={preloadGuestLoginForm}
+                        onPointerEnter={preloadGuestLoginForm}
                     >
                         {isUserLoggedIn && (
                             <span

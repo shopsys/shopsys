@@ -6,23 +6,12 @@ import { useSessionStore } from 'store/useSessionStore';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const isUserLoggedIn = vi.hoisted(() => vi.fn(() => false));
-const preloadAccountLoginPopup = vi.hoisted(() => vi.fn());
-
-vi.mock('components/Blocks/Popup/useAccountLoginPopup', async (importOriginal) => {
-    const original = await importOriginal<typeof import('components/Blocks/Popup/useAccountLoginPopup')>();
-
-    return {
-        useAccountLoginPopup: (loginFormName: string) => ({
-            ...original.useAccountLoginPopup(loginFormName),
-            preloadAccountLoginPopup,
-        }),
-    };
-});
+const preloadLoginForm = vi.hoisted(() => vi.fn());
 
 beforeEach(() => {
     isUserLoggedIn.mockReturnValue(false);
     useSessionStore.setState({ portalContent: null });
-    preloadAccountLoginPopup.mockClear();
+    preloadLoginForm.mockClear();
 });
 
 afterEach(() => {
@@ -51,6 +40,8 @@ vi.mock('utils/cart/useCurrentCart', () => ({
 vi.mock('utils/auth/useIsUserLoggedIn', () => ({
     useIsUserLoggedIn: isUserLoggedIn,
 }));
+
+vi.mock('components/Blocks/Login/LazyLoginForm', () => ({ preloadLoginForm }));
 
 vi.mock('components/Blocks/Popup/AccountLoginPopup', () => ({
     AccountLoginPopup: ({ loginFormName }: { loginFormName: string }) => (
@@ -124,7 +115,7 @@ describe('MobileBottomNavigation', () => {
         const accountButton = screen.getByRole('button', { name: 'Account' });
         expect(accountButton).toHaveAttribute('name', 'account-login');
         await user.click(accountButton);
-        expect(await screen.findByRole('dialog', { name: 'Account login' })).toHaveAttribute(
+        expect(screen.getByRole('dialog', { name: 'Account login' })).toHaveAttribute(
             'data-form-name',
             'mobile-bottom-navigation-login-form',
         );
@@ -137,18 +128,18 @@ describe('MobileBottomNavigation', () => {
         expect(accountButton).toHaveAttribute('aria-expanded', 'false');
     });
 
-    test('starts loading the login popup when a guest touches or focuses the account button', () => {
+    test('starts loading the login form when a guest touches or focuses the account button', () => {
         render(<MobileBottomNavigation />);
         const accountButton = screen.getByRole('button', { name: 'Account' });
 
         fireEvent.pointerEnter(accountButton);
-        expect(preloadAccountLoginPopup).toHaveBeenCalledOnce();
+        expect(preloadLoginForm).toHaveBeenCalledOnce();
 
         act(() => accountButton.focus());
-        expect(preloadAccountLoginPopup).toHaveBeenCalledTimes(2);
+        expect(preloadLoginForm).toHaveBeenCalledTimes(2);
     });
 
-    test('does not load the login popup for a logged-in customer', () => {
+    test('does not load the login form for a logged-in customer', () => {
         isUserLoggedIn.mockReturnValue(true);
         render(<MobileBottomNavigation />);
         const accountButton = screen.getByRole('button', { name: 'Account' });
@@ -156,7 +147,7 @@ describe('MobileBottomNavigation', () => {
         fireEvent.pointerEnter(accountButton);
         act(() => accountButton.focus());
 
-        expect(preloadAccountLoginPopup).not.toHaveBeenCalled();
+        expect(preloadLoginForm).not.toHaveBeenCalled();
     });
 
     test('mounts panel implementations only after their actions are used', async () => {

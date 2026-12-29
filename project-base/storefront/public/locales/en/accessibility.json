@@ -109,6 +109,7 @@
     "Increase quantity of {{ productName }}": "Increase quantity of {{ productName }}",
     "Item total with VAT: {{ price }}.": "Item total with VAT: {{ price }}.",
     "Item total without VAT: {{ price }}.": "Item total without VAT: {{ price }}.",
+    "Loading login form": "Loading login form",
     "Loading options": "Loading options",
     "Loading search results": "Loading search results",
     "Mail to {{email}}": "Mail to {{email}}",

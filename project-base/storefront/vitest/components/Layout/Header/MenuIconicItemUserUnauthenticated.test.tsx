@@ -14,18 +14,9 @@ const useTestStore = create<PortalSlice & FocusManagementSlice>()((...args) => (
     ...createFocusManagementSlice(...args),
 }));
 
-const preloadAccountLoginPopup = vi.hoisted(() => vi.fn());
+const preloadLoginForm = vi.hoisted(() => vi.fn());
 
-vi.mock('components/Blocks/Popup/useAccountLoginPopup', async (importOriginal) => {
-    const original = await importOriginal<typeof import('components/Blocks/Popup/useAccountLoginPopup')>();
-
-    return {
-        useAccountLoginPopup: (loginFormName: string) => ({
-            ...original.useAccountLoginPopup(loginFormName),
-            preloadAccountLoginPopup,
-        }),
-    };
-});
+vi.mock('components/Blocks/Login/LazyLoginForm', () => ({ preloadLoginForm }));
 vi.mock('store/useSessionStore', () => ({
     useSessionStore: (selector: (state: PortalSlice & FocusManagementSlice) => unknown) => useTestStore(selector),
 }));
@@ -59,10 +50,12 @@ vi.mock('components/Layout/Header/MenuIconic/MenuIconicItemUserUnauthenticatedCo
         </form>
     ),
 }));
-vi.mock('components/Basic/Overlay/Overlay', () => ({
-    Overlay: ({ onClick }: { onClick: () => void }) => (
-        <button aria-label="Backdrop" tabIndex={-1} type="button" onClick={onClick} />
-    ),
+vi.mock('next/dynamic', () => ({
+    default:
+        () =>
+        ({ onClick }: { onClick: () => void }) => (
+            <button aria-label="Backdrop" tabIndex={-1} type="button" onClick={onClick} />
+        ),
 }));
 vi.mock('framer-motion', () => ({
     AnimatePresence: ({ children }: { children: ReactNode }) => children,
@@ -108,7 +101,7 @@ describe('Header account dialog', () => {
             },
         );
         useTestStore.setState({ portalContent: null, storedFocusElement: null, storedFocusFallbackSelector: null });
-        preloadAccountLoginPopup.mockClear();
+        preloadLoginForm.mockClear();
     });
     afterEach(() => {
         cleanup();
@@ -122,7 +115,7 @@ describe('Header account dialog', () => {
         await user.hover(trigger);
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
         await user.click(trigger);
-        expect(await screen.findAllByRole('dialog')).toHaveLength(1);
+        expect(screen.getAllByRole('dialog')).toHaveLength(1);
         expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
         expect(trigger).toHaveAttribute('aria-expanded', 'true');
         await user.unhover(trigger);
@@ -132,7 +125,7 @@ describe('Header account dialog', () => {
         expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    test('starts loading the popup as soon as the pointer or the keyboard reaches the trigger', async () => {
+    test('starts loading the login form as soon as the pointer or the keyboard reaches the trigger', async () => {
         const user = userEvent.setup();
         render(<TestPage />);
         const [headerTrigger, fixedHeaderTrigger] = screen.getAllByRole('button', {
@@ -140,10 +133,10 @@ describe('Header account dialog', () => {
         });
 
         await user.hover(headerTrigger);
-        expect(preloadAccountLoginPopup).toHaveBeenCalledOnce();
+        expect(preloadLoginForm).toHaveBeenCalledOnce();
 
         fixedHeaderTrigger.focus();
-        expect(preloadAccountLoginPopup).toHaveBeenCalledTimes(2);
+        expect(preloadLoginForm).toHaveBeenCalledTimes(2);
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
@@ -154,9 +147,8 @@ describe('Header account dialog', () => {
             render(<TestPage />);
             const trigger = screen.getAllByRole('button', { name: 'Show registration and login popup' })[1];
             await user.click(trigger);
-            await screen.findByRole('dialog');
             if (action === 'Escape') await user.keyboard('{Escape}');
-            else await user.click(await screen.findByRole('button', { name: action }));
+            else await user.click(screen.getByRole('button', { name: action }));
             expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
             await waitFor(() => expect(trigger).toHaveFocus());
             expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -167,7 +159,6 @@ describe('Header account dialog', () => {
         const user = userEvent.setup();
         const { rerender } = render(<TestPage />);
         await user.click(screen.getAllByRole('button', { name: 'Show registration and login popup' })[1]);
-        await screen.findByRole('dialog');
 
         rerender(<TestPage isDesktop={false} />);
         await user.keyboard('{Escape}');
@@ -181,7 +172,7 @@ describe('Header account dialog', () => {
         const trigger = screen.getAllByRole('button', { name: 'Show registration and login popup' })[0];
         trigger.focus();
         await user.keyboard(key);
-        const dialog = await screen.findByRole('dialog');
+        const dialog = screen.getByRole('dialog');
         expect(dialog).toContainElement(document.activeElement as HTMLElement);
         const close = within(dialog).getByRole('button', { name: 'Close popup' });
         const register = within(dialog).getByRole('button', { name: 'Register' });
