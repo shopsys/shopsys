@@ -18,10 +18,14 @@ export type GtmReviewConsentsType = {
     heureka: boolean;
 };
 
+export type GtmBreadcrumbType = Omit<TypeBreadcrumbFragment, 'slug'> & {
+    slug: string | undefined;
+};
+
 export type GtmPageInfoInterface<PageType = GtmPageType, ExtendedPageProperties = object> = ExtendedPageProperties & {
     type: PageType;
     pageId: string;
-    breadcrumbs: TypeBreadcrumbFragment[];
+    breadcrumbs: GtmBreadcrumbType[];
 };
 
 export type GtmCategoryDetailPageInfoType = GtmPageInfoInterface<

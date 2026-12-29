@@ -14,6 +14,16 @@ export type GtmReviewConsentsType = {
 };
 ```
 
+## GtmBreadcrumbType
+
+The object represents one item of the breadcrumb navigation.
+
+```ts
+export type GtmBreadcrumbType = Omit<BreadcrumbFragment, 'slug'> & {
+  slug: string | undefined; // address of the page, undefined for the current page if its breadcrumb has no address (e.g. stores or order detail)
+};
+```
+
 ## GtmPageInfoInterface
 
 Interface representing basic information about a web page.
@@ -25,7 +35,7 @@ export type GtmPageInfoInterface<
 > = ExtendedPageProperties & {
   type: PageType; // type of the page, can be GtmPageType.category_detail or GtmPageType.seo_category_detail, GtmPageType.blog_article_detail or GtmPageType.brand_detail
   pageId: string; // unique identifier of the page
-  breadcrumbs: BreadcrumbFragment[]; // breadcrumbs to the current page
+  breadcrumbs: GtmBreadcrumbType[]; // breadcrumbs to the current page
 };
 ```
 
