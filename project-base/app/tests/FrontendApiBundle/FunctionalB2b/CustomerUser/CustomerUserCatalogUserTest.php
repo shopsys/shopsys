@@ -184,6 +184,17 @@ class CustomerUserCatalogUserTest extends GraphQlB2bDomainWithLoginTestCase
         $this->assertAccessDeniedError($response);
     }
 
+    public function testAddProductsToCartMutationIsNotAllowed(): void
+    {
+        $response = $this->getResponseContentForGql(__DIR__ . '/../../Functional/Cart/graphql/AddProductsToCart.graphql', [
+            'items' => [
+                ['productUuid' => self::FAKE_UUID, 'quantity' => 1],
+            ],
+        ]);
+
+        $this->assertAccessDeniedError($response);
+    }
+
     public function testRemoveFromCartMutationIsNotAllowed(): void
     {
         $response = $this->getResponseContentForGql(__DIR__ . '/../../Functional/Cart/graphql/RemoveFromCart.graphql', [

@@ -8,16 +8,26 @@ import { ProductPrice } from 'components/Blocks/Product/ProductPrice';
 import { ProductListReviewsSummaryLink } from 'components/Blocks/ProductReviews/ProductListReviewsSummaryLink';
 import { TIDs } from 'cypress/tids';
 import type { MouseEvent, Ref } from 'react';
+import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
+import type { ProductItemProps } from './ProductListItem';
 import type { ProductListItemLayoutProps } from './ProductListItemActions';
 import { ProductListItemAddToCart, ProductListItemButtons } from './ProductListItemActions';
 import { ProductListItemImage } from './ProductListItemImage';
 import { useProductListItemLinkDescription } from './useProductListItemLinkDescription';
 
-type ProductListItemListViewProps = ProductListItemLayoutProps & {
-    forwardedRef: Ref<HTMLLIElement>;
-};
+type ProductListItemListViewProps = ProductListItemLayoutProps &
+    Pick<ProductItemProps, 'isInNarrowList'> & {
+        forwardedRef: Ref<HTMLLIElement>;
+    };
+
+// On wide screens reviews and availability get their own columns; a narrow list (next to a side navigation)
+// keeps them under the product name, otherwise the name column shrinks to a few characters
+const wideScreenGridTwClass = 'xxl:w-full xxl:grid-cols-[88px_minmax(0,280px)_200px_minmax(240px,1fr)]';
+const wideScreenLinkTwClass = 'xxl:col-end-5';
+const wideScreenAvailabilityTwClass = 'xxl:col-start-4';
+const wideScreenReviewsTwClass = 'xxl:col-start-3 xxl:row-start-1 xxl:row-end-6 xxl:mt-0 xxl:self-center';
 
 const preventProductActionTextSelection = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target instanceof HTMLInputElement) {
@@ -40,6 +50,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
     isProductInWishlist,
     isComparisonVariantSelection,
     isWishlistVariantSelection,
+    isInNarrowList = false,
     listIndex,
     onProductClick,
     product,
@@ -51,6 +62,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
     const { t } = useTranslation();
     const { availabilityDescriptionId, priceDescriptionId, productLinkAriaDescribedBy } =
         useProductListItemLinkDescription(product, visibleItemsConfig);
+    const hasWideScreenColumns = !isInNarrowList;
 
     return (
         <li
@@ -70,11 +82,19 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                 </div>
             )}
 
-            <div className="xxl:w-full xxl:grid-cols-[88px_minmax(0,280px)_200px_minmax(240px,1fr)] grid min-w-0 grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto_0_auto_auto_auto] content-center gap-x-3 rounded-md has-[.product-list-reviews]:grid-rows-[auto_auto_auto_auto_auto_auto] min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content] xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,240px)]">
+            <div
+                className={twJoin(
+                    'grid min-w-0 grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto_0_auto_auto_auto] content-center gap-x-3 rounded-md has-[.product-list-reviews]:grid-rows-[auto_auto_auto_auto_auto_auto] min-[1380px]:grid-cols-[88px_minmax(0,280px)_max-content] xl:w-fit xl:grid-cols-[88px_minmax(0,280px)_minmax(0,240px)]',
+                    hasWideScreenColumns && wideScreenGridTwClass,
+                )}
+            >
                 <ExtendedNextLink
                     data-pagination-item-link
                     preventRedirectOnTextSelection
-                    className="group/product-link xxl:col-end-5 text-text-default hover:text-text-default col-start-1 col-end-3 row-start-1 row-end-7 grid min-w-0 grid-cols-subgrid grid-rows-subgrid rounded-md no-underline hover:no-underline focus-visible:outline-hidden xl:col-end-4"
+                    className={twJoin(
+                        'group/product-link text-text-default hover:text-text-default col-start-1 col-end-3 row-start-1 row-end-7 grid min-w-0 grid-cols-subgrid grid-rows-subgrid rounded-md no-underline hover:no-underline focus-visible:outline-hidden xl:col-end-4',
+                        hasWideScreenColumns && wideScreenLinkTwClass,
+                    )}
                     data-focus-color="preserve"
                     draggable={false}
                     href={product.slug}
@@ -126,7 +146,10 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                             availability={product.availability}
                             availableStoresCount={product.availableStoresCount}
                             isPersonalPickupOnly={product.isPersonalPickupOnly}
-                            className="xxl:col-start-4 col-span-2 row-start-6 mt-2 min-h-0 text-sm leading-5 min-[1380px]:max-w-none min-[1380px]:whitespace-nowrap xl:col-span-1 xl:col-start-3 xl:row-start-1 xl:row-end-6 xl:mt-0 xl:max-w-70 xl:self-center xl:justify-self-start"
+                            className={twJoin(
+                                'col-span-2 row-start-6 mt-2 min-h-0 text-sm leading-5 min-[1380px]:max-w-none min-[1380px]:whitespace-nowrap xl:col-span-1 xl:col-start-3 xl:row-start-1 xl:row-end-6 xl:mt-0 xl:max-w-70 xl:self-center xl:justify-self-start',
+                                hasWideScreenColumns && wideScreenAvailabilityTwClass,
+                            )}
                             isInquiryType={product.isInquiryType}
                         />
                     )}
@@ -142,7 +165,10 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                 {visibleItemsConfig.reviews && (
                     <ProductListReviewsSummaryLink
                         allowKeyboardFocus={allowKeyboardFocus}
-                        className="product-list-reviews z-above xxl:col-start-3 xxl:row-start-1 xxl:row-end-6 xxl:mt-0 xxl:self-center relative col-start-2 row-start-3 mt-1.5 min-w-0"
+                        className={twJoin(
+                            'product-list-reviews z-above relative col-start-2 row-start-3 mt-1.5 min-w-0',
+                            hasWideScreenColumns && wideScreenReviewsTwClass,
+                        )}
                         product={product}
                     />
                 )}

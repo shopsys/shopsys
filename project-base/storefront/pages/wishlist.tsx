@@ -1,9 +1,12 @@
 import { getEndCursor } from 'components/Blocks/Product/Filter/utils/getEndCursor';
+import { DeferredLastVisitedProducts } from 'components/Blocks/Product/LastVisitedProducts/DeferredLastVisitedProducts';
 import { CommonLayout } from 'components/Layout/CommonLayout';
+import { CustomerLayout } from 'components/Layout/CustomerLayout';
+import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
+import { Webline } from 'components/Layout/Webline/Webline';
 import { Wishlist } from 'components/Pages/Wishlist/Wishlist';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { DEFAULT_PAGE_SIZE } from 'config/constants';
-import { TypeBreadcrumbFragment } from 'graphql/requests/breadcrumbs/fragments/BreadcrumbFragment.generated';
 import {
     ProductListSummaryQueryDocument,
     TypeProductListSummaryQuery,
@@ -22,6 +25,7 @@ import { NextPage } from 'next';
 import { OperationResult } from 'urql';
 import { createClient } from 'urql/createClient';
 import { isUserLoggedInSSR } from 'utils/auth/isUserLoggedInSSR';
+import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getRedirectWithOffsetPage } from 'utils/loadMore/getRedirectWithOffsetPage';
 import { getWishlistPageRange } from 'utils/productLists/wishlist/getWishlistPageRange';
@@ -29,18 +33,35 @@ import { LOAD_MORE_QUERY_PARAMETER_NAME, PAGE_QUERY_PARAMETER_NAME } from 'utils
 import { getServerSidePropsWrapper } from 'utils/serverSide/getServerSidePropsWrapper';
 import { buildServerSideProps, prefetchLayoutQueries, ServerSidePropsType } from 'utils/serverSide/initServerSideProps';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
+import { useCustomerBreadcrumbs } from 'utils/user/useCustomerBreadcrumbs';
 
 const WishlistPage: NextPage<ServerSidePropsType> = () => {
     const { t } = useTranslation();
     const currentDomainConfig = useDomainConfig();
+    const isUserLoggedIn = useIsUserLoggedIn();
     const [wishlistUrl] = getInternationalizedStaticUrls(['/wishlist'], currentDomainConfig.url);
-    const breadcrumbs: TypeBreadcrumbFragment[] = [{ __typename: 'Link', name: t('Wishlist'), slug: wishlistUrl }];
+    // A logged-in user reaches the wishlist from the account menu, so the breadcrumbs lead through the account
+    const breadcrumbs = useCustomerBreadcrumbs([{ __typename: 'Link', name: t('Wishlist'), slug: wishlistUrl }]);
 
     useGtmPageReadyEvent(useGtmStaticPageReadyEvent(GtmPageType.wishlist, breadcrumbs));
 
+    if (isUserLoggedIn) {
+        return (
+            <CustomerLayout breadcrumbs={breadcrumbs} defaultTitle={t('Wishlist')}>
+                <Wishlist isInCustomerAccount />
+            </CustomerLayout>
+        );
+    }
+
     return (
         <CommonLayout breadcrumbs={breadcrumbs} defaultMetaRobots="noindex" defaultTitle={t('Wishlist')}>
-            <Wishlist />
+            <VerticalStack gap="md">
+                <Webline>
+                    <Wishlist />
+                </Webline>
+
+                <DeferredLastVisitedProducts />
+            </VerticalStack>
         </CommonLayout>
     );
 };
@@ -62,7 +83,13 @@ export const getServerSideProps = getServerSidePropsWrapper(
             if (redirect) return redirect;
 
             const client = createClient({ t, ssrExchange, domainConfig, redisClient, context });
-            const layoutResult = await prefetchLayoutQueries({ client, context, domainConfig });
+            // The full customer user data lets a logged-in user get the account layout already from the server
+            const layoutResult = await prefetchLayoutQueries({
+                client,
+                context,
+                domainConfig,
+                currentCustomerUserPrefetchMode: 'full',
+            });
             const pageQueryResults: OperationResult[] = [];
             if (isUserLoggedInSSR(client)) {
                 const summaryResult = await client

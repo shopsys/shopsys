@@ -163,6 +163,52 @@ class CartApiFacade
         return $notAddedProductNames;
     }
 
+    /**
+     * @param array<int, array{productUuid: string, quantity: int, isAbsoluteQuantity: bool|null}> $productsToAdd
+     * @return string[] names of the visible products that could not be added
+     */
+    public function addProductsToCart(array $productsToAdd, Cart $cart): array
+    {
+        $notAddedProductNames = [];
+
+        foreach ($productsToAdd as $productToAdd) {
+            try {
+                $this->addProductByUuidToCart(
+                    $productToAdd['productUuid'],
+                    $productToAdd['quantity'],
+                    $productToAdd['isAbsoluteQuantity'] ?? false,
+                    $cart,
+                );
+            } catch (InvalidCartItemUserError) {
+                $notAddedProductName = $this->findVisibleProductName($productToAdd['productUuid']);
+
+                if ($notAddedProductName !== null) {
+                    $notAddedProductNames[] = $notAddedProductName;
+                }
+            }
+        }
+
+        return $notAddedProductNames;
+    }
+
+    /**
+     * A product that is not visible is treated as unknown, so the caller cannot learn the name of a hidden product from its UUID
+     */
+    protected function findVisibleProductName(string $productUuid): ?string
+    {
+        try {
+            $product = $this->productFacade->getVisibleByUuid(
+                $productUuid,
+                $this->domain->getId(),
+                $this->currentCustomerUser->getPricingGroup(),
+            );
+        } catch (ProductNotFoundException) {
+            return null;
+        }
+
+        return $product->getFullName($this->domain->getLocale());
+    }
+
     public function restoreProductGiftToCart(
         string $giftProductUuid,
         string $mainProductUuid,

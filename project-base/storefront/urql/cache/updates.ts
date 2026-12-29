@@ -10,6 +10,10 @@ import {
     TypeAddOrderItemsToCartMutationVariables,
 } from 'graphql/requests/cart/mutations/AddOrderItemsToCartMutation.generated';
 import {
+    TypeAddProductsToCartMutation,
+    TypeAddProductsToCartMutationVariables,
+} from 'graphql/requests/cart/mutations/AddProductsToCartMutation.generated';
+import {
     TypeAddToCartMutation,
     TypeAddToCartMutationVariables,
 } from 'graphql/requests/cart/mutations/AddToCartMutation.generated';
@@ -143,6 +147,9 @@ export const cacheUpdates: UpdatesConfig = {
             cache,
         ) {
             manuallyUpdateCartQuery(cache, result.AddOrderItemsToCart, result.AddOrderItemsToCart.uuid);
+        },
+        AddProductsToCart(result: TypeAddProductsToCartMutation, _args: TypeAddProductsToCartMutationVariables, cache) {
+            manuallyUpdateCartQuery(cache, result.AddProductsToCart, result.AddProductsToCart.uuid);
         },
         // Because we use dedup on this mutation, if the mutation is cancelled
         // mid-flight, it calls this updater with the resulting object being null,

@@ -16,6 +16,8 @@ const mocks = vi.hoisted(() => ({
     isLoadingMoreProducts: false,
     hasProductListError: false,
     partialProductCount: undefined as number | undefined,
+    canCreateOrder: true,
+    addProductsToCart: vi.fn(),
 }));
 
 vi.mock('next/router', () => ({
@@ -40,8 +42,26 @@ vi.mock('components/Basic/Icon/TrashCanIcon', () => ({
     TrashCanIcon: () => null,
 }));
 
-vi.mock('components/Blocks/Product/LastVisitedProducts/DeferredLastVisitedProducts', () => ({
-    DeferredLastVisitedProducts: () => null,
+vi.mock('components/Basic/Icon/CartIcon', () => ({
+    CartIcon: () => null,
+}));
+
+vi.mock('components/providers/AuthorizationProvider', () => ({
+    useAuthorization: () => ({ canCreateOrder: mocks.canCreateOrder }),
+}));
+
+vi.mock('components/providers/ProductListsProvider', () => ({
+    useProductLists: () => ({
+        lists: {
+            WISHLIST: {
+                summary: { productUuids: Array.from({ length: mocks.productCount }, (_, i) => `product-${i}`) },
+            },
+        },
+    }),
+}));
+
+vi.mock('utils/cart/useAddProductsToCart', () => ({
+    useAddProductsToCart: () => ({ addProductsToCart: mocks.addProductsToCart, isAddingProductsToCart: false }),
 }));
 
 vi.mock('components/Blocks/Product/ProductsList/ProductListViewModeToggle', () => ({
@@ -53,14 +73,16 @@ vi.mock('components/Blocks/Product/ProductsList/ProductsList', () => ({
         products,
         isLoadingMoreProducts,
         totalCount,
+        gridVariant,
     }: {
         products: { uuid: string }[];
         isLoadingMoreProducts?: boolean;
         totalCount?: number;
+        gridVariant?: string;
     }) => {
         const listRef = usePaginatedListRef();
         return (
-            <ul data-testid="products-list" ref={listRef}>
+            <ul data-grid-variant={gridVariant} data-testid="products-list" ref={listRef}>
                 {products.map((product) => (
                     <li key={product.uuid}>
                         <a href={`/${product.uuid}`} data-pagination-item-link>
@@ -97,15 +119,17 @@ vi.mock('components/Forms/Button/Button', () => ({
 }));
 
 vi.mock('components/Layout/PageHero/PageHero', () => ({
-    PageHero: ({ description }: { description: string }) => <p>{description}</p>,
+    PageHero: ({ title, description, actions }: { title: string; description: string; actions?: ReactNode }) => (
+        <section data-testid="page-hero">
+            <h1>{title}</h1>
+            <p>{description}</p>
+            {actions}
+        </section>
+    ),
 }));
 
 vi.mock('components/Layout/VerticalStack/VerticalStack', () => ({
     VerticalStack: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-}));
-
-vi.mock('components/Layout/Webline/Webline', () => ({
-    Webline: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 
 vi.mock('next/dynamic', () => ({
@@ -157,6 +181,8 @@ describe('Wishlist', () => {
         mocks.isLoadingMoreProducts = false;
         mocks.hasProductListError = false;
         mocks.partialProductCount = undefined;
+        mocks.canCreateOrder = true;
+        mocks.addProductsToCart.mockReset();
     });
 
     test('renders the product list view mode toggle for a non-empty wishlist', () => {
@@ -172,8 +198,27 @@ describe('Wishlist', () => {
         const title = screen.getByRole('heading', { name: 'Wishlist' });
         const removeButton = screen.getByRole('button', { name: 'Remove all product from wishlist' });
 
-        expect(removeButton.parentElement).toBe(title.parentElement);
+        expect(title.parentElement).toContainElement(removeButton);
         expect(removeButton).toHaveTextContent('Remove all');
+    });
+
+    test('adds every product of the wishlist to the cart, not only the shown page', () => {
+        mocks.productCount = 65;
+
+        render(<Wishlist />);
+        fireEvent.click(screen.getByRole('button', { name: 'Add all to cart' }));
+
+        expect(mocks.addProductsToCart).toHaveBeenCalledExactlyOnceWith(
+            Array.from({ length: 65 }, (_, i) => `product-${i}`),
+        );
+    });
+
+    test('offers adding all products to the cart only to a customer who can create an order', () => {
+        mocks.canCreateOrder = false;
+
+        render(<Wishlist isInCustomerAccount />);
+
+        expect(screen.queryByRole('button', { name: 'Add all to cart' })).not.toBeInTheDocument();
     });
 
     test('renders the product count and view toggle in the controls row', () => {
@@ -183,6 +228,38 @@ describe('Wishlist', () => {
         const viewModeToggle = screen.getByTestId('product-list-view-mode-toggle');
 
         expect(viewModeToggle.parentElement).toBe(productCount.parentElement);
+    });
+
+    test('introduces the wishlist in the customer account like the other account pages', () => {
+        render(<Wishlist isInCustomerAccount />);
+
+        expect(screen.getByRole('heading', { name: 'Wishlist' })).toBeInTheDocument();
+        expect(screen.getByText('Products you have saved for later.')).toBeInTheDocument();
+    });
+
+    test('puts both list actions in the page hero and keeps the count and view toggle below it in the customer account', () => {
+        render(<Wishlist isInCustomerAccount />);
+
+        const pageHero = screen.getByTestId('page-hero');
+        const addAllButton = screen.getByRole('button', { name: 'Add all to cart' });
+        const removeAllButton = screen.getByRole('button', { name: 'Remove all product from wishlist' });
+        const controlsRow = screen.getByTestId('product-list-view-mode-toggle').parentElement;
+
+        expect(pageHero).toContainElement(addAllButton);
+        expect(pageHero).toContainElement(removeAllButton);
+        expect(addAllButton.compareDocumentPosition(removeAllButton)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+        expect(controlsRow).toContainElement(screen.getByText('12 products count'));
+        expect(controlsRow).not.toContainElement(removeAllButton);
+    });
+
+    test('lays the products out in the narrow grid in the customer account', () => {
+        const { rerender } = render(<Wishlist />);
+
+        expect(screen.getByTestId('products-list')).toHaveAttribute('data-grid-variant', 'default');
+
+        rerender(<Wishlist isInCustomerAccount />);
+
+        expect(screen.getByTestId('products-list')).toHaveAttribute('data-grid-variant', 'narrow');
     });
 
     test('renders only the first 30 products and keeps the full wishlist count', () => {

@@ -155,6 +155,18 @@ MutationDecorator:
                         validation: cascade
                 resolve: "@=mutation('addToCartMutation', args, validator)"
                 access: "@=(isGranted('ROLE_API_CART_AND_ORDER_CREATION') || not isAuthenticated())"
+            AddProductsToCart:
+                type: Cart!
+                description: "Add several products to cart at once, products that cannot be added are skipped and the ones visible on the domain are reported in modifications"
+                args:
+                    input:
+                        type: AddProductsToCartInput!
+                        validation: cascade
+                resolve: "@=mutation('addProductsToCartMutation', args, validator)"
+                # every item does its own product lookup and cart flush, so it is charged to the query complexity budget
+                # and aliased copies of the mutation cannot multiply the work of one request
+                complexity: "@=childrenComplexity + 10 * call('count', [args['input']['items']])"
+                access: "@=(isGranted('ROLE_API_CART_AND_ORDER_CREATION') || not isAuthenticated())"
             RemoveFromCart:
                 type: Cart!
                 description: "Remove product from cart"

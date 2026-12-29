@@ -15,7 +15,11 @@ import { useCurrentLoadMoreQuery } from 'utils/queryParams/useCurrentLoadMoreQue
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { ProductItemProps, ProductListViewModeType } from './ProductListItem';
 import { ProductsListContent } from './ProductsListContent';
-import { productListTwClass, productListViewModeListTwClass } from './productsListConstants';
+import {
+    getProductListGridTwClass,
+    ProductListGridVariant,
+    productListViewModeListTwClass,
+} from './productsListConstants';
 
 type ProductsListProps = {
     products: TypeListedProductFragment[] | undefined;
@@ -26,10 +30,11 @@ type ProductsListProps = {
     totalCount?: number;
     category?: TypeCategoryDetailFragment;
     productItemProps?: Partial<ProductItemProps>;
+    gridVariant?: ProductListGridVariant;
 };
 
-const getProductListTwClass = (productListViewMode: ProductListViewModeType) =>
-    productListViewMode === 'list' ? productListViewModeListTwClass : productListTwClass;
+const getProductListTwClass = (productListViewMode: ProductListViewModeType, gridVariant: ProductListGridVariant) =>
+    productListViewMode === 'list' ? productListViewModeListTwClass : getProductListGridTwClass(gridVariant);
 
 // Only as many skeletons as products remain to be loaded, so the page does not shrink after the load
 const getRemainingProductsCount = (
@@ -50,13 +55,14 @@ export const ProductsList: FC<ProductsListProps> = ({
     category,
     gtmMessageOrigin = GtmMessageOriginType.other,
     productItemProps,
+    gridVariant = 'default',
 }) => {
     const listRef = usePaginatedListRef();
     const { t } = useTranslation();
     const currentLoadMore = useCurrentLoadMoreQuery();
     const currentPage = useCurrentPageQuery();
     const productListViewMode = useCookiesStore((store) => store.productListViewMode);
-    const currentProductListTwClass = getProductListTwClass(productListViewMode);
+    const currentProductListTwClass = getProductListTwClass(productListViewMode, gridVariant);
     const loadingMoreProductsCount =
         totalCount === undefined
             ? DEFAULT_PAGE_SIZE
@@ -78,7 +84,7 @@ export const ProductsList: FC<ProductsListProps> = ({
                     gtmProductListName={gtmProductListName}
                     isWithImageGallery
                     productListViewMode={productListViewMode}
-                    productItemProps={productItemProps}
+                    productItemProps={{ isInNarrowList: gridVariant === 'narrow', ...productItemProps }}
                     products={products}
                 >
                     {category && (
