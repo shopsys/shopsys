@@ -455,6 +455,13 @@ class RouteConfigCustomization
                     ->setParameter('id', 2)
                     ->setExpectedStatusCode(302);
             })
+            ->customizeByRouteName('admin_superadmin_two_factor_authentication', function (RouteConfig $config): void {
+                $config->changeDefaultRequestDataSet('Requirement of two-factor authentication is available only to superadmin.')
+                    ->setExpectedStatusCode(308);
+                $config->addExtraRequestDataSet('Login as "superadmin" to see requirement of two-factor authentication')
+                    ->setAuth(new BasicHttpAuth('superadmin', 'admin123'))
+                    ->setExpectedStatusCode(200);
+            })
             ->customizeByRouteName('admin_cspheader_setting', function (RouteConfig $config): void {
                 $config->changeDefaultRequestDataSet('CSP setting is available only to superadmin.')
                     ->setExpectedStatusCode(308);

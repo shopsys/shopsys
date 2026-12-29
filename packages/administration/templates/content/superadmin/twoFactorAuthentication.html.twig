@@ -1,0 +1,10 @@
+{% extends '@ShopsysAdministration/layout/layout_with_panel.html.twig' %}
+
+{% block title %}- {{ 'Required two-factor authentication'|trans }}{% endblock %}
+
+{% block pre_title %}{{ 'Settings'|trans }}{% endblock %}
+{% block h1 %}{{ 'Required two-factor authentication'|trans }}{% endblock %}
+
+{% block main_content %}
+    {{ form(form) }}
+{% endblock %}

@@ -167,6 +167,7 @@ class SideMenuBuilder
     public const string MAIL_WHITELIST = 'mail_whitelist';
     public const string CLEAR_STOREFRONT_CACHE = 'clear_storefront_cache';
     public const string CSP_HEADER = 'cspHeader';
+    public const string REQUIRED_TWO_FACTOR_AUTHENTICATION = 'required_two_factor_authentication';
     public const string ROOT_INTEGRATIONS = 'integrations';
     public const string LIST_FEED = 'feeds';
     public const string HEUREKA_SETTINGS = 'heureka';
@@ -855,6 +856,10 @@ class SideMenuBuilder
         );
         $superadminMenu->addChild(static::CLEAR_STOREFRONT_CACHE, ['route' => 'admin_redis_show', 'label' => t('Clean Storefront cache')]);
         $superadminMenu->addChild(static::CSP_HEADER, ['route' => 'admin_cspheader_setting', 'label' => t('Content-Security-Policy header')]);
+        $superadminMenu->addChild(
+            static::REQUIRED_TWO_FACTOR_AUTHENTICATION,
+            ['route' => 'admin_superadmin_two_factor_authentication', 'label' => t('Required two-factor authentication')],
+        );
 
         $this->dispatchConfigureMenuEvent(ConfigureMenuEvent::SIDE_MENU_SETTINGS, $menu);
 

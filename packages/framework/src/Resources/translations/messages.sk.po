@@ -106,6 +106,9 @@ msgstr "<a href=\"%url%\">Nie súkrajiny, musíte nejaké vytvoriť.</a>"
 msgid "<a href=\"%url%\">There are no warehouses, you need to create some.</a>"
 msgstr "<a href=\"%url%\">Nie sú sklady, musíte nejaké vytvoriť.</a>"
 
+msgid "<a href=\"%url%\">Two-factor authentication will be required from %date%. Set it up in your account.</a>"
+msgstr "<a href=\"%url%\">Od %date% bude dvojfaktorové overovanie povinné. Nastavte si ho vo svojom účte.</a>"
+
 msgid "<a href=\"%url%\">User consent policy page for domain %domainName% is not set.</a>"
 msgstr "<a href=\"%url%\">Stránka správy osobných údajov pre doménu %domainName% nie je nastavená.</a>"
 
@@ -252,6 +255,9 @@ msgstr "Skupina práv administrátora <strong>{{ name }}</strong> zmazaná."
 
 msgid "Administrators"
 msgstr "Administrátori"
+
+msgid "Administrators without two-factor authentication are warned until this day. From this day on, they cannot do anything until they set it up. Leave empty to keep it optional."
+msgstr "Administrátori bez dvojfaktorového overovania vidia do tohto dňa upozornenie. Od tohto dňa nemôžu nič robiť, kým si ho nenastavia. Ak má zostať nepovinné, nechajte pole prázdne."
 
 msgid "All feeds successfully scheduled."
 msgstr "Všetky feedy boli úspešne naplánované."
@@ -1473,6 +1479,9 @@ msgstr "Na niektorých doménach je povolený whitelist e-mailov. Odošlú sa ib
 
 msgid "Enable two-factor authentication"
 msgstr "Povoliť dvojfaktorovú autentifikáciu"
+
+msgid "Enable two-factor authentication of your own account first, so that you do not lock yourself out."
+msgstr "Najprv si zapnite dvojfaktorové overovanie pri svojom účte, aby ste si nezablokovali prístup."
 
 msgid "Enable whitelist"
 msgstr "Povoliť whitelist"
@@ -3031,6 +3040,9 @@ msgstr "Nahradiť súbor"
 msgid "Requested at"
 msgstr "Vyžiadané dňa"
 
+msgid "Required two-factor authentication"
+msgstr "Povinné dvojfaktorové overovanie"
+
 msgid "Required when the photo is rejected."
 msgstr "Povinné pri zamietnutí fotografie."
 
@@ -3684,6 +3696,12 @@ msgstr "Dvojfaktorové overovanie bolo zapnuté"
 
 msgid "Two selected domains cannot have the same language"
 msgstr "Dve vybrané domény nemôžu mať rovnaký jazyk"
+
+msgid "Two-factor authentication required from"
+msgstr "Dvojfaktorové overovanie povinné od"
+
+msgid "Two-factor authentication settings modified"
+msgstr "Nastavenie dvojfaktorového overovania bolo upravené"
 
 msgid "Type"
 msgstr "Typ"

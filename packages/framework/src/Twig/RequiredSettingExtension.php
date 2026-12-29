@@ -10,7 +10,10 @@ use Psr\Clock\ClockInterface;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Html\EscapedMessageInterpolator;
+use Shopsys\FrameworkBundle\Component\Localization\DisplayTimeZoneProviderInterface;
 use Shopsys\FrameworkBundle\Component\Setting\Setting;
+use Shopsys\FrameworkBundle\Model\Administrator\Administrator;
+use Shopsys\FrameworkBundle\Model\Administrator\TwoFactorAuthentication\AdministratorTwoFactorAuthenticationRequirementFacade;
 use Shopsys\FrameworkBundle\Model\Country\CountryFacade;
 use Shopsys\FrameworkBundle\Model\Mail\MailTemplateFacade;
 use Shopsys\FrameworkBundle\Model\Payment\PaymentFacade;
@@ -21,6 +24,7 @@ use Shopsys\FrameworkBundle\Model\Stock\StockFacade;
 use Shopsys\FrameworkBundle\Model\Store\ClosedDay\ClosedDayFacade;
 use Shopsys\FrameworkBundle\Model\Transport\TransportFacade;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -50,6 +54,9 @@ class RequiredSettingExtension extends AbstractExtension
         protected readonly TransportFacade $transportFacade,
         protected readonly ProductReviewEnabledChecker $productReviewEnabledChecker,
         protected readonly EscapedMessageInterpolator $escapedMessageInterpolator,
+        protected readonly TokenStorageInterface $tokenStorage,
+        protected readonly AdministratorTwoFactorAuthenticationRequirementFacade $administratorTwoFactorAuthenticationRequirementFacade,
+        protected readonly DisplayTimeZoneProviderInterface $displayTimeZoneProvider,
     ) {
     }
 
@@ -84,6 +91,7 @@ class RequiredSettingExtension extends AbstractExtension
     {
         $this->requiredSettingsMessages = [];
 
+        $this->checkTwoFactorAuthenticationIsSetUpBeforeItIsRequired();
         $this->checkEnabledMailTemplatesHaveTheirBodyAndSubjectFilled();
         $this->checkAtLeastOneStockExists();
         $this->checkEveryDomainHasDefaultStock();
@@ -95,6 +103,28 @@ class RequiredSettingExtension extends AbstractExtension
         $this->checkPublicHolidaysAreSet();
         $this->checkTransportsAreSet();
         $this->checkPaymentsAreSet();
+    }
+
+    protected function checkTwoFactorAuthenticationIsSetUpBeforeItIsRequired(): void
+    {
+        $administrator = $this->tokenStorage->getToken()?->getUser();
+
+        if (
+            !$administrator instanceof Administrator
+            || !$this->administratorTwoFactorAuthenticationRequirementFacade->mustSetUpLater($administrator)
+        ) {
+            return;
+        }
+
+        $this->addRequiredSettingsMessage(
+            t('<a href="%url%">Two-factor authentication will be required from %date%. Set it up in your account.</a>'),
+            [
+                '%url%' => $this->router->generate('admin_administrator_myaccount'),
+                '%date%' => $this->administratorTwoFactorAuthenticationRequirementFacade->getRequiredFrom()
+                    ->setTimezone($this->displayTimeZoneProvider->getDisplayTimeZoneForAdmin())
+                    ->format('j. n. Y'),
+            ],
+        );
     }
 
     protected function checkTransportsAreSet(): void

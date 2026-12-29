@@ -1993,6 +1993,9 @@ msgstr ""
 msgid "Requested at"
 msgstr ""
 
+msgid "Required two-factor authentication"
+msgstr ""
+
 msgid "Reset administrator password"
 msgstr ""
 
@@ -2768,6 +2771,9 @@ msgid "You can also drop files and folders here. Drag items onto a folder to mov
 msgstr ""
 
 msgid "You can change the settings <a href=\"%linkUrl%\">here</a>."
+msgstr ""
+
+msgid "You can continue to the administration after you set up two-factor authentication. You will need a code sent to your email %email%. If you do not have access to this email, ask another administrator to change it."
 msgstr ""
 
 msgid "You can drag additional content here."

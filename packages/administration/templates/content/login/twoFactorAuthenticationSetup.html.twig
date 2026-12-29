@@ -1,0 +1,21 @@
+{% extends '@ShopsysAdministration/layout/layout_box_center.html.twig' %}
+
+{% block title %}- {{ 'Required two-factor authentication'|trans }}{% endblock %}
+
+{% block heading %}{{ 'Required two-factor authentication'|trans }}{% endblock %}
+
+{% block content %}
+    <p class="text-secondary mb-4">
+        {{ 'You can continue to the administration after you set up two-factor authentication. You will need a code sent to your email %email%. If you do not have access to this email, ask another administrator to change it.'|trans({'%email%': administrator.email}) }}
+    </p>
+
+    <div class="d-grid gap-2">
+        <a class="btn btn-primary" href="{{ path('admin_administrator_enable-two-factor-authentication', { id: administrator.id, twoFactorAuthenticationType: constant('Shopsys\\FrameworkBundle\\Model\\Administrator\\Administrator::TWO_FACTOR_AUTHENTICATION_TYPE_GOOGLE_AUTH') }) }}">
+            {{ 'Enable two factor authentication with Google Authenticator'|trans }}
+        </a>
+        <a class="btn btn-primary" href="{{ path('admin_administrator_enable-two-factor-authentication', { id: administrator.id, twoFactorAuthenticationType: constant('Shopsys\\FrameworkBundle\\Model\\Administrator\\Administrator::TWO_FACTOR_AUTHENTICATION_TYPE_EMAIL') }) }}">
+            {{ 'Enable two factor authentication via email'|trans }}
+        </a>
+        <a class="btn" href="{{ logout_url('administration') }}">{{ 'Log out'|trans }}</a>
+    </div>
+{% endblock %}
