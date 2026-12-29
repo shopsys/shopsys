@@ -154,35 +154,33 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
 
             <div
                 className={twMergeCustom(
-                    'vl:flex-row flex flex-col gap-5',
+                    'vl:grid-cols-2 vl:grid-rows-[auto_auto_1fr] vl:gap-x-5 grid grid-cols-1',
                     !isPickupSelectionVariant && 'min-h-0 flex-1',
                 )}
             >
-                <div className={twMergeCustom('vl:basis-1/2', !isPickupSelectionVariant && 'vl:min-h-0')}>
-                    <StoreSearchList
-                        displayedStores={displayedStoreList}
-                        isDistanceFromSearchText={isDistanceFromSearchText}
-                        isFetchingStores={isFetchingStores}
-                        isLoadingMoreStores={isLoadingMoreStores}
-                        itemMode={isPickupSelectionVariant ? 'selectOnItemClick' : 'default'}
-                        loadedStoresCount={loadedStoresCount}
-                        scrollableTargetId={scrollableTargetId}
-                        searchTextValue={searchTextValue}
-                        selectedStoreUuid={selectedStore}
-                        storeConnectionErrorMessage={storeConnectionErrorMessage}
-                        stores={stores}
-                        userLocation={userLocation}
-                        onLoadMoreStoresCallback={onLoadMoreStoresCallback}
-                        onSearchTextCallback={onSearchTextCallback}
-                        onSelectStoreCallback={shouldAllowStoreSelection ? selectStoreHandler : undefined}
-                        onToggleStoreCallback={selectStoreHandler}
-                    />
-                </div>
+                <StoreSearchList
+                    displayedStores={displayedStoreList}
+                    isDistanceFromSearchText={isDistanceFromSearchText}
+                    isFetchingStores={isFetchingStores}
+                    isLoadingMoreStores={isLoadingMoreStores}
+                    itemMode={isPickupSelectionVariant ? 'selectOnItemClick' : 'default'}
+                    loadedStoresCount={loadedStoresCount}
+                    scrollableTargetId={scrollableTargetId}
+                    searchTextValue={searchTextValue}
+                    selectedStoreUuid={selectedStore}
+                    storeConnectionErrorMessage={storeConnectionErrorMessage}
+                    stores={stores}
+                    userLocation={userLocation}
+                    onLoadMoreStoresCallback={onLoadMoreStoresCallback}
+                    onSearchTextCallback={onSearchTextCallback}
+                    onSelectStoreCallback={shouldAllowStoreSelection ? selectStoreHandler : undefined}
+                    onToggleStoreCallback={selectStoreHandler}
+                />
                 <div
                     className={twMergeCustom(
-                        'vl:basis-1/2',
-                        !isPickupSelectionVariant && 'vl:min-h-0',
-                        !isPickupSelectionVariant && 'max-vl:order-first',
+                        'vl:col-start-2 vl:row-span-3 vl:row-start-1',
+                        // on the stores page the map stands between the search and the list, in the pickup selection under them
+                        isPickupSelectionVariant ? 'max-vl:mt-5 row-start-4' : 'max-vl:mt-2.5 row-start-2',
                     )}
                     data-tid={TIDs.stores_map}
                 >
@@ -191,7 +189,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                             'vl:sticky flex overflow-hidden rounded-xl',
                             isPickupSelectionVariant
                                 ? 'vl:top-0 vl:h-[min(520px,calc(80dvh-180px))] h-72'
-                                : 'vl:top-[calc(var(--sticky-navigation-offset,0px)+var(--spacing-5))] aspect-square',
+                                : 'vl:top-[calc(var(--sticky-navigation-offset,0px)+var(--spacing-5))] vl:aspect-square vl:h-auto h-64',
                         )}
                     >
                         {shouldShowMap ? (

@@ -90,42 +90,52 @@ export const StoreSearchList: FC<StoreSearchListProps> = ({
     };
 
     return (
+        // the rows apply in the grid of StoresWrapper, where the map stands between the search and the list on mobile
         <>
-            <div className="@container">
-                <div className="flex items-center gap-2.5">
-                    <SearchInput
-                        ariaLabelForSearchButton={t('Search for a store', { ns: 'accessibility' })}
-                        label={t('City or postcode')}
-                        shouldShowSpinnerInInput={isFetchingStores}
-                        value={searchTextValue}
-                        onChange={(e) => onSearchTextCallback(e.currentTarget.value)}
-                        onClear={() => onSearchTextCallback('')}
-                    />
-
-                    {userLocation.isButtonVisible && (
-                        <UserLocationButton
-                            isLocating={userLocation.isLocating}
-                            onClick={handleUserLocationClick}
+            <div className="vl:col-start-1 row-start-1">
+                <div className="@container">
+                    <div className="flex items-center gap-2.5">
+                        <SearchInput
+                            ariaLabelForSearchButton={t('Search for a store', { ns: 'accessibility' })}
+                            label={t('City or postcode')}
+                            shouldShowSpinnerInInput={isFetchingStores}
+                            value={searchTextValue}
+                            onChange={(e) => onSearchTextCallback(e.currentTarget.value)}
+                            onClear={() => onSearchTextCallback('')}
                         />
+
+                        {userLocation.isButtonVisible && (
+                            <UserLocationButton
+                                isLocating={userLocation.isLocating}
+                                onClick={handleUserLocationClick}
+                            />
+                        )}
+                    </div>
+                </div>
+
+                <div role="status">
+                    {userLocation.hasFailed && userLocation.isButtonVisible && (
+                        <p className="text-text-less mt-2 text-sm">
+                            {t(
+                                'We could not find your location. Allow it in your browser, or enter a city or postcode.',
+                            )}
+                        </p>
+                    )}
+
+                    {shouldAnnounceNewOrder && (
+                        <span className="sr-only">
+                            {t('Stores are sorted by the distance from your location.', { ns: 'accessibility' })}
+                        </span>
                     )}
                 </div>
             </div>
 
-            <div role="status">
-                {userLocation.hasFailed && userLocation.isButtonVisible && (
-                    <p className="text-text-less mt-2 text-sm">
-                        {t('We could not find your location. Allow it in your browser, or enter a city or postcode.')}
-                    </p>
-                )}
-
-                {shouldAnnounceNewOrder && (
-                    <span className="sr-only">
-                        {t('Stores are sorted by the distance from your location.', { ns: 'accessibility' })}
-                    </span>
-                )}
-            </div>
-
-            <section aria-label={t('Stores')} className="outline-hidden" ref={storeListRef} tabIndex={-1}>
+            <section
+                aria-label={t('Stores')}
+                className="vl:col-start-1 row-start-3 outline-hidden"
+                ref={storeListRef}
+                tabIndex={-1}
+            >
                 {storeConnectionErrorMessage !== undefined && <StoreListError message={storeConnectionErrorMessage} />}
 
                 {shouldShowStoreListSkeleton && <SkeletonModuleStoreList />}
