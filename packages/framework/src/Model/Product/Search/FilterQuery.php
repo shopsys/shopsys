@@ -748,6 +748,18 @@ class FilterQuery
 
         $clone->match['multi_match']['operator'] = 'and';
 
+        // single-character words are shorter than the edge n-grams, so a partially typed last word
+        // (e.g. "hello k") is matched as a phrase prefix instead
+        $clone->match = [
+            'bool' => [
+                'should' => [
+                    $clone->match,
+                    $this->simpleSearch($text)->match,
+                ],
+                'minimum_should_match' => 1,
+            ],
+        ];
+
         return $clone;
     }
 
