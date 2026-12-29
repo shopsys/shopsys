@@ -392,4 +392,17 @@ class ProductRepository
 
         return array_column($queryBuilder->getQuery()->getArrayResult(), 'calculatedSellingDenied', 'domainId');
     }
+
+    /**
+     * @return \Shopsys\FrameworkBundle\Model\Product\Product[]
+     */
+    public function findAllByCatnumOrEan(string $identifier): array
+    {
+        return $this->getAllProductsQueryBuilder()
+            ->addSelect('pt')
+            ->leftJoin('p.translations', 'pt')
+            ->where('p.catnum = :identifier OR p.ean = :identifier')
+            ->setParameter('identifier', $identifier)
+            ->getQuery()->getResult();
+    }
 }

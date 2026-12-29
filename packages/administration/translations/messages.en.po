@@ -2149,9 +2149,6 @@ msgstr ""
 msgid "Search by order number, email, name, or UUID..."
 msgstr ""
 
-msgid "Search by section name…"
-msgstr ""
-
 msgid "Search by slug..."
 msgstr ""
 
@@ -2165,9 +2162,6 @@ msgid "Search in uploaded files by filename, extension or translated name. It is
 msgstr ""
 
 msgid "Search in: %fields%"
-msgstr ""
-
-msgid "Search navigation"
 msgstr ""
 
 msgid "Searching in all currencies"

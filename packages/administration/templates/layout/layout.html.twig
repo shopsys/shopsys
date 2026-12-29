@@ -26,9 +26,9 @@
                                     <span class="input-group-text">{{ ux_icon('search') }}</span>
                                     <input type="text"
                                            class="form-control js-search-input"
-                                           placeholder="{{ "Search by section name…"|trans }}"
+                                           placeholder="{{ "Search"|trans }}"
                                            data-search-callback-url="{{ url('admin_searchadmin_search') }}"
-                                           aria-label="{{ 'Search navigation'|trans }}"
+                                           aria-label="{{ 'Search'|trans }}"
                                     >
                                     <span class="input-group-text d-sm-none d-md-flex">{{ 'type&nbsp;%key%&nbsp;to search'|trans({'%key%': '<kbd>/</kbd>'})|raw }}</span>
                                 </div>
@@ -52,15 +52,15 @@
                                 aria-labelledby="mobileSearchMenuLabel"
                         >
                             <div class="offcanvas-header">
-                                <h2 class="offcanvas-title" id="mobileSearchMenuLabel">{{ 'Search by section name…'|trans }}</h2>
+                                <h2 class="offcanvas-title" id="mobileSearchMenuLabel">{{ 'Search'|trans }}</h2>
                                 <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="{{ 'Close'|trans }}"></button>
                             </div>
                             <div class="offcanvas-body">
                                 <input type="text"
-                                       placeholder="{{ 'Search by section name…'|trans }}"
+                                       placeholder="{{ 'Search'|trans }}"
                                        class="form-control js-search-input"
                                        data-search-callback-url="{{ url('admin_searchadmin_search') }}"
-                                       aria-label="{{ 'Search navigation'|trans }}"
+                                       aria-label="{{ 'Search'|trans }}"
                                 >
                                 <div class="js-search-results">
                                     <div class="list-group list-group-flush js-search-results__window"></div>
