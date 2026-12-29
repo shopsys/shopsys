@@ -6,13 +6,15 @@ type HtmlWithResponsiveImagesOptions = {
 };
 
 // matches all tags, so that a text looking like an image in an attribute of another tag is not changed
-const HTML_TAG_REGEX = /<[a-z](?:"[^"]*"|'[^']*'|[^'">])*>/gi;
+// a tag with another `<` outside of quotes is skipped, otherwise each unclosed tag would be searched up to the end
+const HTML_TAG_REGEX = /<[a-z](?:"[^"]*"|'[^']*'|[^'"<>])*>/gi;
 const IMAGE_TAG_START_REGEX = /^<img\b/i;
 // the size of an image in columns, next to a text or in a flex container depends on its natural size, a text with any of
 // them is treated as a whole, because the container of a particular image is not known without parsing the HTML
 const NATURAL_SIZE_LAYOUT_REGEX =
     /\s(?:class=["'](?:[^"']*\s)?(?:row|gjs-text-with-image)[\s"']|style=(?:"[^"]*|'[^']*)display\s*:\s*(?:inline-)?flex)/i;
-const RESIZABLE_IMAGE_PATH_REGEX = /\/content(?:-test)?\/(?:wysiwyg|images)\/.+\.(?:jpe?g|png|webp)$/i;
+const RESIZABLE_IMAGE_PATH_REGEX = /\/content(?:-test)?\/(?:wysiwyg|images)\//i;
+const RESIZABLE_IMAGE_EXTENSION_REGEX = /\.(?:jpe?g|png|webp)$/i;
 
 const CONTENT_MAX_WIDTH = 840;
 const FULL_WIDTH_CONTENT_MEDIA = '(max-width: 1239px)';
@@ -63,8 +65,10 @@ const isResizableImage = (src: string): boolean => {
 
     try {
         const { host, pathname, search } = new URL(src, storefrontUrls[0]);
+        const isResizableFile =
+            RESIZABLE_IMAGE_PATH_REGEX.test(pathname) && RESIZABLE_IMAGE_EXTENSION_REGEX.test(pathname);
 
-        return search === '' && ownHosts.includes(host) && RESIZABLE_IMAGE_PATH_REGEX.test(pathname);
+        return search === '' && ownHosts.includes(host) && isResizableFile;
     } catch {
         return false;
     }
