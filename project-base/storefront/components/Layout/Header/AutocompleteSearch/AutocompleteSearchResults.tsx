@@ -19,7 +19,6 @@ import {
     AUTOCOMPLETE_ARTICLE_LIMIT,
     AUTOCOMPLETE_BRAND_LIMIT,
     AUTOCOMPLETE_CATEGORY_LIMIT,
-    AUTOCOMPLETE_PRODUCT_LIMIT,
     AUTOCOMPLETE_REDUCED_TIPS_LIMIT,
 } from './constants';
 
@@ -46,7 +45,7 @@ export const AutocompleteSearchResults: FC<AutocompleteSearchResultsProps> = ({
     const categories = mapConnectionEdges(categoriesSearch.edges)?.slice(0, AUTOCOMPLETE_CATEGORY_LIMIT) ?? [];
     const brands = brandSearch.slice(0, AUTOCOMPLETE_BRAND_LIMIT);
     const articles = articlesSearch.slice(0, AUTOCOMPLETE_ARTICLE_LIMIT);
-    const products = mapConnectionEdges(productsSearch.edges)?.slice(0, AUTOCOMPLETE_PRODUCT_LIMIT) ?? [];
+    const products = mapConnectionEdges(productsSearch.edges) ?? [];
     const isWithResults = !!(categories.length || brands.length || articles.length || products.length);
 
     const {
@@ -73,7 +72,11 @@ export const AutocompleteSearchResults: FC<AutocompleteSearchResultsProps> = ({
 
     if (!isWithResults) {
         return (
-            <AutocompleteFavorites favoritesData={favoritesData} onClosePopupCallback={onClosePopupCallback}>
+            <AutocompleteFavorites
+                favoritesData={favoritesData}
+                isDesktop={isDesktop}
+                onClosePopupCallback={onClosePopupCallback}
+            >
                 <AutocompleteNoResults
                     description={noResultsDescription}
                     tid={TIDs.layout_header_search_autocomplete_popup_no_results}
@@ -99,6 +102,7 @@ export const AutocompleteSearchResults: FC<AutocompleteSearchResultsProps> = ({
                         <AutocompleteProducts
                             action={isDesktop && allResultsLink}
                             gtmProductListName={GtmProductListNameType.autocomplete_search_results}
+                            isDesktop={isDesktop}
                             products={products}
                             searchQuery={autocompleteSearchQueryValue}
                             tid={TIDs.layout_header_search_autocomplete_popup_products}
@@ -117,6 +121,7 @@ export const AutocompleteSearchResults: FC<AutocompleteSearchResultsProps> = ({
 
                             {isWithTips && (
                                 <AutocompleteTips
+                                    isDesktop={isDesktop}
                                     limit={AUTOCOMPLETE_REDUCED_TIPS_LIMIT}
                                     products={tips}
                                     onProductClick={onClosePopupCallback}

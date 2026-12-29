@@ -14,6 +14,7 @@ type AutocompleteFavoritesProps = {
      * Holds the place of the favorites, so the popup does not grow under the recent searches when they load
      */
     areFavoritesLoading?: boolean;
+    isDesktop: boolean;
     onClosePopupCallback: () => void;
 };
 
@@ -25,6 +26,7 @@ type AutocompleteFavoritesProps = {
 export const AutocompleteFavorites: FC<AutocompleteFavoritesProps> = ({
     favoritesData,
     areFavoritesLoading,
+    isDesktop,
     onClosePopupCallback,
     children,
 }) => {
@@ -42,6 +44,7 @@ export const AutocompleteFavorites: FC<AutocompleteFavoritesProps> = ({
                             <AutocompleteProductsSkeleton />
                         ) : (
                             <AutocompleteTips
+                                isDesktop={isDesktop}
                                 limit={children ? AUTOCOMPLETE_REDUCED_TIPS_LIMIT : undefined}
                                 products={products}
                                 onProductClick={onClosePopupCallback}

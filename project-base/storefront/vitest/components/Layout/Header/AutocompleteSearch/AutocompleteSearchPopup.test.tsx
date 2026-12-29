@@ -6,12 +6,13 @@ import { TIDs } from 'cypress/tids';
 import { type TypeAutocompleteFavoritesQuery } from 'graphql/requests/autocomplete/queries/AutocompleteFavoritesQuery.generated';
 import { type TypeAutocompleteSearchQuery } from 'graphql/requests/search/queries/AutocompleteSearchQuery.generated';
 import { GtmDeleteKeywordType } from 'gtm/enums/GtmDeleteKeywordType';
+import { GtmEventType } from 'gtm/enums/GtmEventType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { GtmSectionType } from 'gtm/enums/GtmSectionType';
 import { onGtmAutocompleteResultClickEventHandler } from 'gtm/handlers/onGtmAutocompleteResultClickEventHandler';
 import { onGtmDeleteKeywordEventHandler } from 'gtm/handlers/onGtmDeleteKeywordEventHandler';
 import { onGtmProductClickEventHandler } from 'gtm/handlers/onGtmProductClickEventHandler';
-import { useGtmSliderProductListViewEvent } from 'gtm/utils/pageReadyEvents/productList/useGtmSliderProductListViewEvent';
+import { gtmSafePushEvent } from 'gtm/utils/gtmSafePushEvent';
 import type { AnchorHTMLAttributes, MouseEvent } from 'react';
 import { createRecentSearchesSlice, type RecentSearchesSlice } from 'store/slices/createRecentSearchesSlice';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
@@ -36,8 +37,12 @@ vi.mock('gtm/handlers/onGtmProductClickEventHandler', () => ({
     onGtmProductClickEventHandler: vi.fn(),
 }));
 
-vi.mock('gtm/utils/pageReadyEvents/productList/useGtmSliderProductListViewEvent', () => ({
-    useGtmSliderProductListViewEvent: vi.fn(),
+vi.mock('gtm/context/GtmProvider', () => ({
+    useGtmContext: () => ({ didPageReadyRun: true, isScriptLoaded: true }),
+}));
+
+vi.mock('gtm/utils/gtmSafePushEvent', () => ({
+    gtmSafePushEvent: vi.fn(),
 }));
 
 // The link keeps the attributes that the components give it, so the tests see which links the arrow keys reach.
@@ -151,6 +156,22 @@ const getByTid = (tid: string) => {
     return element;
 };
 
+const createProducts = (count: number) =>
+    Array.from({ length: count }, (_, index) => createProduct(`product-${index + 1}`));
+
+const searchResultsWithSixProducts = {
+    ...searchResults,
+    productsSearch: {
+        __typename: 'ProductConnection',
+        totalCount: 13,
+        edges: createProducts(6).map((product) => ({ __typename: 'ProductEdge', node: product })),
+    },
+} as TypeAutocompleteSearchQuery;
+
+const favoritesDataWithSixTips = {
+    autocompleteFavorites: { ...favoritesData.autocompleteFavorites, products: createProducts(6) },
+} as TypeAutocompleteFavoritesQuery;
+
 type PopupProps = Partial<Parameters<typeof AutocompleteSearchPopup>[0]>;
 
 const renderPopup = (props: PopupProps = {}) =>
@@ -223,17 +244,35 @@ describe('AutocompleteSearchPopup', () => {
         expect(onClosePopupCallback).toHaveBeenCalledTimes(2);
     });
 
-    test('shows the first three products on a phone and tracks a product click', async () => {
+    test.each([
+        ['found products', 'phone', 3, {}, GtmProductListNameType.autocomplete_search_results],
+        ['found products', 'desktop', 5, {}, GtmProductListNameType.autocomplete_search_results],
+        ['tips', 'phone', 3, { showFavorites: true }, GtmProductListNameType.autocomplete_favorites],
+        ['tips', 'desktop', 5, { showFavorites: true }, GtmProductListNameType.autocomplete_favorites],
+    ])('shows and reports the same %s on a %s', (_, device, expectedProductCount, props, expectedListName) => {
+        renderPopup({
+            autocompleteSearchResults: searchResultsWithSixProducts,
+            favoritesData: favoritesDataWithSixTips,
+            isDesktop: device === 'desktop',
+            ...props,
+        });
+
+        const expectedProducts = createProducts(expectedProductCount).map(({ fullName }) =>
+            expect.objectContaining({ name: fullName }),
+        );
+        expect(screen.getAllByRole('link', { name: /product-/ })).toHaveLength(expectedProductCount);
+        expect(gtmSafePushEvent).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({
+                event: GtmEventType.product_list_view,
+                ecommerce: expect.objectContaining({ listName: expectedListName, products: expectedProducts }),
+            }),
+        );
+    });
+
+    test('tracks a product click', async () => {
         const user = userEvent.setup();
         const onClosePopupCallback = vi.fn();
         renderPopup({ onClosePopupCallback });
-
-        const productRows = within(getByTid(TIDs.layout_header_search_autocomplete_popup_products)).getAllByRole(
-            'listitem',
-        );
-        const rowsHiddenOnPhone = productRows.filter((row) => row.classList.contains('hidden'));
-        expect(productRows).toHaveLength(4);
-        expect(rowsHiddenOnPhone).toEqual([productRows[3]]);
 
         await user.click(screen.getByRole('link', { name: /second-product/ }));
 
@@ -348,7 +387,7 @@ describe('AutocompleteSearchPopup', () => {
 
         expect(screen.getByRole('status')).toHaveTextContent(/Take a look at the other results\.$/);
         expect(screen.queryByRole('heading', { name: 'Our tips' })).not.toBeInTheDocument();
-        expect(useGtmSliderProductListViewEvent).not.toHaveBeenCalled();
+        expect(gtmSafePushEvent).not.toHaveBeenCalled();
     });
 
     test('does not promise the tips when the administrator set none', () => {

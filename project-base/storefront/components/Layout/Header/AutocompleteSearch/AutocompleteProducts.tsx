@@ -3,11 +3,13 @@ import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { useGtmSliderProductListViewEvent } from 'gtm/utils/pageReadyEvents/productList/useGtmSliderProductListViewEvent';
 import { AutocompleteProductLink } from './AutocompleteProductLink';
 import { AutocompleteSection } from './AutocompleteSection';
+import { AUTOCOMPLETE_MOBILE_PRODUCT_LIMIT, AUTOCOMPLETE_PRODUCT_LIMIT } from './constants';
 
 type AutocompleteProductsProps = {
     title: string;
     products: TypeCompactProductFragment[];
     gtmProductListName: GtmProductListNameType;
+    isDesktop: boolean;
     /**
      * The badge makes the first product stand out from the others, so a single product goes without it.
      */
@@ -25,23 +27,28 @@ export const AutocompleteProducts: FC<AutocompleteProductsProps> = ({
     title,
     products,
     gtmProductListName,
+    isDesktop,
     highlightFirstItemBadgeText,
     tid,
     searchQuery,
     action,
     onProductClick,
 }) => {
-    useGtmSliderProductListViewEvent(products, gtmProductListName);
+    // the analytics report the same products as the customer sees
+    const productLimit = isDesktop ? AUTOCOMPLETE_PRODUCT_LIMIT : AUTOCOMPLETE_MOBILE_PRODUCT_LIMIT;
+    const visibleProducts = products.slice(0, productLimit);
 
-    if (!products.length) {
+    useGtmSliderProductListViewEvent(visibleProducts, gtmProductListName);
+
+    if (!visibleProducts.length) {
         return null;
     }
 
-    const firstItemBadgeText = products.length > 1 ? highlightFirstItemBadgeText : undefined;
+    const firstItemBadgeText = visibleProducts.length > 1 ? highlightFirstItemBadgeText : undefined;
 
     return (
         <AutocompleteSection action={action} tid={tid} title={title} variant="products">
-            {products.map((product, index) => (
+            {visibleProducts.map((product, index) => (
                 <AutocompleteProductLink
                     key={product.uuid}
                     gtmProductListName={gtmProductListName}

@@ -82,6 +82,7 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
                     <AutocompleteFavorites
                         areFavoritesLoading={areFavoritesLoading}
                         favoritesData={showFavorites ? favoritesData : undefined}
+                        isDesktop={isDesktop}
                         onClosePopupCallback={onClosePopupCallback}
                     >
                         {isWithRecentSearches && (

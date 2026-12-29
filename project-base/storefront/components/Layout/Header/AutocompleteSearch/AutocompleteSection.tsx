@@ -2,7 +2,6 @@ import { useId } from 'react';
 import { twJoin } from 'tailwind-merge';
 
 const LIST_TW_CLASS = {
-    // the line is above a product, the last products are hidden on a phone
     products: 'vl:[&>li+li]:border-t-0 [&>li+li]:border-border-less flex flex-col [&>li+li]:border-t',
     chips: 'hide-scrollbar vl:-mx-2 vl:flex-col vl:gap-0 vl:overflow-visible vl:px-0 -mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5',
 };

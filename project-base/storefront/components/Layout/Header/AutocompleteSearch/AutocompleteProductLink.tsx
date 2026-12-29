@@ -10,11 +10,10 @@ import { TypeCompactProductFragment } from 'graphql/requests/products/fragments/
 import { TypeProductTypeEnum } from 'graphql/types';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { onGtmProductClickEventHandler } from 'gtm/handlers/onGtmProductClickEventHandler';
-import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
 import { AutocompleteHighlightedText } from './AutocompleteHighlightedText';
-import { AUTOCOMPLETE_MOBILE_PRODUCT_LIMIT, AUTOCOMPLETE_ROW_TW_CLASS } from './constants';
+import { AUTOCOMPLETE_ROW_TW_CLASS } from './constants';
 
 type AutocompleteProductLinkProps = {
     product: TypeCompactProductFragment;
@@ -41,7 +40,6 @@ export const AutocompleteProductLink: FC<AutocompleteProductLinkProps> = ({
     const { t } = useTranslation();
     const { url } = useDomainConfig();
     const { canSeePrices } = useAuthorization();
-    const isHiddenOnMobile = listIndex >= AUTOCOMPLETE_MOBILE_PRODUCT_LIMIT;
     const isPriceShown = !(product.isMainVariant && product.isSellingDenied);
 
     const handleProductClick = () => {
@@ -50,7 +48,7 @@ export const AutocompleteProductLink: FC<AutocompleteProductLinkProps> = ({
     };
 
     return (
-        <li className={twJoin(isHiddenOnMobile && 'vl:block hidden')}>
+        <li>
             <ExtendedNextLink
                 data-autocomplete-item
                 href={product.slug}
