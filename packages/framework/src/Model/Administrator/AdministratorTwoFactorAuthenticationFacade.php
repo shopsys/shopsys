@@ -43,6 +43,14 @@ class AdministratorTwoFactorAuthenticationFacade
         $this->em->flush();
     }
 
+    public function resetTwoFactorAuthentication(Administrator $administrator): void
+    {
+        $administrator->resetTwoFactorAuthentication();
+        // ends current sessions of the administrator
+        $administrator->setLoginToken(uniqid('', true));
+        $this->em->flush();
+    }
+
     public function renewGoogleAuthSecret(Administrator $administrator): void
     {
         $administrator->setGoogleAuthenticatorSecret($this->googleAuthenticator->generateSecret());

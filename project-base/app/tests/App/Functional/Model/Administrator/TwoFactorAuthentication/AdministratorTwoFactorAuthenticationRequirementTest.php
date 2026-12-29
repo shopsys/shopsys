@@ -185,6 +185,20 @@ final class AdministratorTwoFactorAuthenticationRequirementTest extends Applicat
         $this->assertNull($this->administratorTwoFactorAuthenticationRequirementFacade->getRequiredFrom());
     }
 
+    public function testResetCommandForgetsTheApplicationAndEndsTheSession(): void
+    {
+        $client = $this->logIn('admin');
+        $this->enableApplication($this->getAdministrator('admin'));
+        $originalSecret = $this->getAdministrator('admin')->getGoogleAuthenticatorSecret();
+        $this->assertSame(200, $this->getStatusCode($client, self::DASHBOARD_URL));
+
+        $this->runCommand('shopsys:administrator:reset-two-factor-authentication', ['username' => 'admin']);
+
+        $this->assertFalse($this->getAdministrator('admin')->isEnabledTwoFactorAuth());
+        $this->assertStringNotContainsString($originalSecret, serialize($this->em->getConnection()->fetchAllAssociative('SELECT * FROM administrators')));
+        $this->assertRedirectedTo(self::LOGIN_URL, $client, self::DASHBOARD_URL);
+    }
+
     public function testRequirementCanBeTurnedOffByCommand(): void
     {
         $this->requireSinceNow();

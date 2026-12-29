@@ -750,6 +750,17 @@ class Administrator implements UserInterface, UniqueLoginInterface, TimelimitLog
         $this->twoFactorAuthenticationType = null;
     }
 
+    public function resetTwoFactorAuthentication(): void
+    {
+        $this->disableTwoFactorAuth();
+        // the lost device must not generate valid codes when two-factor authentication is set up again
+        $this->googleAuthenticatorSecret = null;
+        $this->emailAuthenticationCode = null;
+        $this->emailAuthenticationCodeValidThrough = null;
+        $this->failedTwoFactorAuthenticationAttempts = 0;
+        $this->failedTwoFactorAuthenticationAttemptsSince = null;
+    }
+
     /**
      * @return \Shopsys\FrameworkBundle\Model\Administrator\RoleGroup\AdministratorRoleGroup|null
      */
