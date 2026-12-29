@@ -2,8 +2,8 @@ import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { Button } from 'components/Forms/Button/Button';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { getStaticRewritePathKeyType } from 'config/staticRewritePaths';
+import { TypeGoPayCreatePaymentSetupFragment } from 'graphql/requests/orders/fragments/GoPayCreatePaymentSetupFragment.generated';
 import { usePayOrderMutation } from 'graphql/requests/orders/mutations/PayOrderMutation.generated';
-import { TypeGoPayCreatePaymentSetup } from 'graphql/types';
 import { useRouter } from 'next/router';
 import Script from 'next/script';
 import { startTransition, useEffect, useEffectEvent, useRef, useState } from 'react';
@@ -37,7 +37,9 @@ export const GoPayGateway: FC<GoPayGatewayProps> = ({
 
     const [initiatedPaymentGate, setInitiatedPaymentGate] = useState(false);
     const [isMaxTransactionCountReached, setIsMaxTransactionCountReached] = useState(false);
-    const [goPayPaymentSetup, setGoPayPaymentSetup] = useState<TypeGoPayCreatePaymentSetup | undefined>(undefined);
+    const [goPayPaymentSetup, setGoPayPaymentSetup] = useState<TypeGoPayCreatePaymentSetupFragment | undefined>(
+        undefined,
+    );
 
     const autoTriggeredOrderRef = useRef<string | null>(null);
 

@@ -19,7 +19,7 @@ const address: DeliveryAddressType = {
     street: 'Delivery street 2',
     city: 'Brno',
     postcode: '60200',
-    country: { code: 'CZ', name: 'Czech Republic' },
+    country: { __typename: 'Country', code: 'CZ', name: 'Czech Republic' },
     telephone: '+420123456789',
     telephonePrefix: '+420',
     telephonePrefixCountryCode: 'CZ',

@@ -71,6 +71,7 @@ const props: FilterPanelProps = {
                 uuid: 'material',
                 name: 'Material',
                 isCollapsed: false,
+                unit: null,
                 values: [
                     {
                         __typename: 'ParameterValueFilterOption',
@@ -88,6 +89,7 @@ const props: FilterPanelProps = {
                 uuid: 'color',
                 name: 'Color',
                 isCollapsed: false,
+                unit: null,
                 values: [
                     {
                         __typename: 'ParameterValueColorFilterOption',
@@ -120,6 +122,7 @@ const props: FilterPanelProps = {
                 uuid: 'connection',
                 name: 'Connection',
                 isCollapsed: false,
+                unit: null,
                 values: [],
             },
             {
@@ -128,6 +131,7 @@ const props: FilterPanelProps = {
                 uuid: 'warranty',
                 name: 'Warranty',
                 isCollapsed: false,
+                unit: null,
                 values: [],
             },
             {
@@ -136,6 +140,7 @@ const props: FilterPanelProps = {
                 uuid: 'advanced',
                 name: 'Advanced',
                 isCollapsed: false,
+                unit: null,
                 values: [],
             },
         ],

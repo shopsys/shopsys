@@ -71,6 +71,7 @@ const props: FilterPanelProps = {
             uuid: `parameter-${index}`,
             name: `Parameter ${index}`,
             isCollapsed: false,
+            unit: null,
             values: [
                 {
                     __typename: 'ParameterValueFilterOption',

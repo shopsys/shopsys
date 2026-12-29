@@ -1,8 +1,8 @@
 import { RouteTitle } from 'components/Layout/RouteAnnouncer';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
+import { TypeHreflangLinksFragment } from 'graphql/requests/hreflangLinks/fragments/HreflangLinksFragment.generated';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
 import { TypeSeoAttributesFragment } from 'graphql/requests/seo/fragments/SeoAttributesFragment.generated';
-import { TypeHreflangLink } from 'graphql/types';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -19,7 +19,7 @@ type SeoMetaProps = {
     defaultDescription?: string | null;
     defaultMetaRobots?: MetaRobotsContent;
     canonicalQueryParams?: CanonicalQueryParameters;
-    defaultHreflangLinks?: TypeHreflangLink[];
+    defaultHreflangLinks?: TypeHreflangLinksFragment[];
     paginationTotalCount?: number;
     paginationPageSize?: number;
     ogType?: OgTypeEnum | undefined;

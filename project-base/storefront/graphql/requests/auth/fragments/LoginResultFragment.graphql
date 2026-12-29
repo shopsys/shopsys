@@ -1,0 +1,6 @@
+fragment LoginResultFragment on LoginResult {
+    tokens {
+        ...TokenFragments
+    }
+    showCartMergeInfo
+}

@@ -1,11 +1,11 @@
 import { DomainConfig } from 'envConfig';
 import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
-import { TypeHreflangLink } from 'graphql/types';
+import { TypeHreflangLinksFragment } from 'graphql/requests/hreflangLinks/fragments/HreflangLinksFragment.generated';
 
 type LanguageSwitcherItemProps = {
     domain: DomainConfig;
     isCurrent: boolean;
-    hreflangLinks?: TypeHreflangLink[];
+    hreflangLinks?: TypeHreflangLinksFragment[];
 };
 
 export const LanguageSwitcherItem: FC<LanguageSwitcherItemProps> = ({ domain, isCurrent, hreflangLinks }) => {

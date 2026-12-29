@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { ProductAvailability } from 'components/Blocks/Product/ProductAvailability';
-import { TypeAvailability, TypeAvailabilityStatusEnum } from 'graphql/types';
+import { TypeAvailabilityFragment } from 'graphql/requests/availabilities/fragments/AvailabilityFragment.generated';
+import { TypeAvailabilityStatusEnum } from 'graphql/types';
 import { describe, expect, test, vi } from 'vitest';
 
 vi.mock('utils/i18n/useTranslationWrapper', () => ({
@@ -15,7 +16,7 @@ vi.mock('utils/i18n/useTranslationWrapper', () => ({
 const inStockAvailability = {
     name: 'In stock',
     status: TypeAvailabilityStatusEnum.InStock,
-} as TypeAvailability;
+} as TypeAvailabilityFragment;
 
 describe('ProductAvailability', () => {
     test.each(['default', 'inline'] as const)(
