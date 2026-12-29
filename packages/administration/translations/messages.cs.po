@@ -241,6 +241,9 @@ msgstr "Základní informace"
 msgid "Basic price"
 msgstr "Základní cena"
 
+msgid "Before you set up the application, confirm that this account belongs to you by a code sent to your email."
+msgstr "Než nastavíte aplikaci, potvrďte kódem zaslaným na váš e-mail, že vám tento účet patří."
+
 msgid "Bestsellers"
 msgstr "Nejprodávanější produkty"
 

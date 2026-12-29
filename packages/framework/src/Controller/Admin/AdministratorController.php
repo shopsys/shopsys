@@ -50,6 +50,8 @@ class AdministratorController extends AdminBaseController
 {
     protected const int MAX_ADMINISTRATOR_ACTIVITIES_COUNT = 10;
 
+    protected const string SESSION_LOGIN_TOKEN_WITH_VERIFIED_EMAIL = 'administrator_login_token_with_verified_email';
+
     public function __construct(
         protected readonly AdministratorFacade $administratorFacade,
         protected readonly GridFactory $gridFactory,
@@ -339,25 +341,64 @@ class AdministratorController extends AdminBaseController
         Request $request,
         Administrator $administrator,
     ): Response {
+        // the password itself must not be enough to protect the account with someone else's application
+        if ($request->getSession()->get(static::SESSION_LOGIN_TOKEN_WITH_VERIFIED_EMAIL) !== $administrator->getLoginToken()) {
+            return $this->verifyEmailBeforeGoogleAuthTwoFactorAuthentication($request, $administrator);
+        }
+
         $form = $this->createVerificationForm($this->validateGoogleAuthCode(...), $administrator);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $this->administratorTwoFactorAuthenticationFacade->enableTwoFactorAuthenticationByGoogleAuthenticator($administrator);
+            $request->getSession()->remove(static::SESSION_LOGIN_TOKEN_WITH_VERIFIED_EMAIL);
             $this->addSuccessFlashTwig(t('Two factor authentication was enabled'));
 
             return $this->redirectToRoute('admin_administrator_edit', ['id' => $administrator->getId()]);
         }
 
-        if (!$administrator->hasGeneratedGoogleAuthenticatorSecret()) {
-            $this->administratorTwoFactorAuthenticationFacade->renewGoogleAuthSecret($administrator);
-        }
         $qrCodeDataUri = $this->administratorTwoFactorAuthenticationFacade->getQrCodeDataUri($administrator);
 
         return $this->render('@ShopsysAdministration/content/administrator/enableTwoFactorAuthenticationByGoogleAuth.html.twig', [
             'form' => $form->createView(),
             'qrCodeDataUri' => $qrCodeDataUri,
             'googleAuthenticatorSecret' => $administrator->getGoogleAuthenticatorSecret(),
+        ]);
+    }
+
+    protected function verifyEmailBeforeGoogleAuthTwoFactorAuthentication(
+        Request $request,
+        Administrator $administrator,
+    ): Response {
+        $formSendEmail = $this->createSendEmailForm();
+        $formVerification = $this->createVerificationForm($this->validateEmailCode(...), $administrator);
+
+        $formSendEmail->handleRequest($request);
+
+        if ($formSendEmail->isSubmitted() && $formSendEmail->isValid()) {
+            $this->administratorTwoFactorAuthenticationFacade->generateAndSendEmail($administrator);
+            $this->addSuccessFlashTwig(t('An email with 6 digit code was sent to your email address.'));
+        } else {
+            $formVerification->handleRequest($request);
+
+            if ($formVerification->isSubmitted() && $formVerification->isValid()) {
+                // whoever has seen the previous secret must not be able to generate valid codes
+                $this->administratorTwoFactorAuthenticationFacade->renewGoogleAuthSecret($administrator);
+                $request->getSession()->set(static::SESSION_LOGIN_TOKEN_WITH_VERIFIED_EMAIL, $administrator->getLoginToken());
+
+                return $this->redirectToRoute('admin_administrator_enable-two-factor-authentication', [
+                    'id' => $administrator->getId(),
+                    'twoFactorAuthenticationType' => Administrator::TWO_FACTOR_AUTHENTICATION_TYPE_GOOGLE_AUTH,
+                ]);
+            }
+        }
+
+        $formVerificationView = $formVerification->createView();
+        $formVerificationView['verify']->vars['label'] = t('Confirm code and continue');
+
+        return $this->render('@ShopsysAdministration/content/administrator/verifyEmailBeforeGoogleAuthTwoFactorAuthentication.html.twig', [
+            'formVerification' => $formVerificationView,
+            'formSendEmail' => $formSendEmail->createView(),
         ]);
     }
 

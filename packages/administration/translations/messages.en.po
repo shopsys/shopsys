@@ -241,6 +241,9 @@ msgstr ""
 msgid "Basic price"
 msgstr ""
 
+msgid "Before you set up the application, confirm that this account belongs to you by a code sent to your email."
+msgstr ""
+
 msgid "Bestsellers"
 msgstr ""
 

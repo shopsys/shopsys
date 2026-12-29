@@ -104,6 +104,10 @@ final class AdministratorFormType extends AbstractType
                     ),
                 ],
                 'label' => 'Email',
+                'disabled' => $this->isEmailLocked($adminToEdit),
+                'help' => $this->isEmailLocked($adminToEdit)
+                    ? t('To change your own email, enable two-factor authentication first. Your email can also be changed by another administrator.')
+                    : null,
             ]);
 
         if ($options['scenario'] === self::SCENARIO_EDIT) {
@@ -200,6 +204,16 @@ final class AdministratorFormType extends AbstractType
         }
 
         return $this->accessChecker->canEdit(AdminRoleConstant::ROLE_ADMINISTRATOR);
+    }
+
+    /**
+     * Two-factor authentication is enabled by a code sent to the email, so someone who knows only the password must not be able to replace the email
+     */
+    private function isEmailLocked(?Administrator $adminToEdit): bool
+    {
+        return $adminToEdit !== null
+            && $adminToEdit->getId() === $this->getCurrentAdministrator()->getId()
+            && !$adminToEdit->isEnabledTwoFactorAuth();
     }
 
     private function getCurrentAdministrator(): Administrator

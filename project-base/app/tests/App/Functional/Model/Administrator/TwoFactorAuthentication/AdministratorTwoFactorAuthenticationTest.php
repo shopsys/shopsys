@@ -9,8 +9,11 @@ use App\Model\Administrator\AdministratorTwoFactorAuthenticationFacade;
 use OTPHP\TOTP;
 use Override;
 use Shopsys\FrameworkBundle\Model\Administrator\AdministratorPasswordFacade;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Clock\DatePoint;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
+use Symfony\Component\Console\Tester\CommandTester;
+use Symfony\Component\DomCrawler\Crawler;
 use Tests\App\Test\ApplicationTestCase;
 use Tests\App\Test\Client;
 
@@ -182,6 +185,89 @@ final class AdministratorTwoFactorAuthenticationTest extends ApplicationTestCase
         $this->assertResponseRedirects();
     }
 
+    public function testApplicationCanBeSetUpOnlyAfterEmailIsVerified(): void
+    {
+        self::mockTime();
+        $administrator = $this->getAdministrator();
+        $this->administratorTwoFactorAuthenticationFacade->renewGoogleAuthSecret($administrator);
+        $originalSecret = $administrator->getGoogleAuthenticatorSecret();
+        $client = $this->submitPassword();
+
+        $crawler = $client->request('GET', $this->getEnableApplicationUrl());
+        $this->assertStringNotContainsString($originalSecret, $crawler->html());
+
+        $this->submitVerificationForm($client, $crawler, $this->getApplicationCode());
+        $this->assertFalse($this->getAdministrator()->isEnabledTwoFactorAuth());
+
+        $crawler = $client->submit($client->getCrawler()->filter('form[name="formSendEmail"]')->form());
+        $this->submitVerificationForm($client, $crawler, $this->getEmailCode());
+        $this->assertResponseRedirects();
+        $crawler = $client->followRedirect();
+
+        $newSecret = $this->getAdministrator()->getGoogleAuthenticatorSecret();
+        $this->assertNotSame($originalSecret, $newSecret);
+        $this->assertStringContainsString($newSecret, $crawler->html());
+
+        $this->submitVerificationForm($client, $crawler, $this->getApplicationCode());
+        $this->assertTrue($this->getAdministrator()->isGoogleAuthenticatorEnabled());
+    }
+
+    public function testVerifiedEmailIsNotSharedWithNextLogin(): void
+    {
+        $client = $this->submitPassword();
+        $crawler = $client->request('GET', $this->getEnableApplicationUrl());
+        $crawler = $client->submit($crawler->filter('form[name="formSendEmail"]')->form());
+        $this->submitVerificationForm($client, $crawler, $this->getEmailCode());
+        $this->assertStringContainsString($this->getAdministrator()->getGoogleAuthenticatorSecret(), $client->followRedirect()->html());
+
+        $this->logOut($client);
+        $this->submitPassword();
+
+        $crawler = $client->request('GET', $this->getEnableApplicationUrl());
+        $this->assertCount(1, $crawler->filter('form[name="formSendEmail"]'));
+    }
+
+    public function testFailedAttemptsAreLimitedInSetUp(): void
+    {
+        self::mockTime();
+        $client = $this->submitPassword();
+        $crawler = $client->request('GET', $this->getEnableApplicationUrl());
+        $crawler = $client->submit($crawler->filter('form[name="formSendEmail"]')->form());
+
+        for ($i = 0; $i < self::MAX_FAILED_ATTEMPTS; $i++) {
+            $crawler = $this->submitVerificationForm($client, $crawler, 'invalid');
+            $this->assertStringNotContainsString('Too many invalid', $crawler->html());
+        }
+
+        $crawler = $this->submitVerificationForm($client, $crawler, $this->getEmailCode());
+        $this->assertStringContainsString('Too many invalid', $crawler->html());
+    }
+
+    public function testAdministratorCanChangeOwnEmailOnlyWithTwoFactorAuthentication(): void
+    {
+        self::mockTime();
+        $originalEmail = $this->getAdministrator()->getEmail();
+        $client = $this->submitPassword();
+
+        $this->submitOwnEmail($client, 'changed@example.com');
+        $this->assertSame($originalEmail, $this->getAdministrator()->getEmail());
+
+        $this->administratorTwoFactorAuthenticationFacade->enableTwoFactorAuthenticationByEmail($this->getAdministrator());
+        $this->submitOwnEmail($client, 'changed@example.com');
+        $this->assertSame('changed@example.com', $this->getAdministrator()->getEmail());
+    }
+
+    public function testEmailCanBeChangedByCommand(): void
+    {
+        $command = (new Application(self::getCurrentClient()->getKernel()))->find('shopsys:administrator:change-email');
+        $commandTester = new CommandTester($command);
+
+        $this->assertSame(1, $commandTester->execute(['username' => self::USERNAME, 'email' => 'invalid']));
+        $this->assertSame(0, $commandTester->execute(['username' => self::USERNAME, 'email' => 'changed@example.com']));
+
+        $this->assertSame('changed@example.com', $this->getAdministrator()->getEmail());
+    }
+
     private function submitPassword(): Client
     {
         $client = $this->configureCurrentClient(null, null);
@@ -212,6 +298,21 @@ final class AdministratorTwoFactorAuthenticationTest extends ApplicationTestCase
         return $client->request('GET', self::CODE_FORM_URL)->filter('.alert-danger')->text();
     }
 
+    private function submitVerificationForm(Client $client, Crawler $crawler, string $code): Crawler
+    {
+        return $client->submit($crawler->filter('form[name="form"]')->form(), ['form[code]' => $code]);
+    }
+
+    private function submitOwnEmail(Client $client, string $email): void
+    {
+        $crawler = $client->request('GET', '/admin/administrator/edit/' . $this->getAdministrator()->getId());
+        $form = $crawler->filter('form[name="administrator_form"]')->form();
+        $values = $form->getPhpValues();
+        $values['administrator_form']['settings']['email'] = $email;
+        $client->request('POST', $form->getUri(), $values);
+        $this->assertResponseRedirects();
+    }
+
     private function logOut(Client $client): void
     {
         // the client does not reboot the kernel, so clearing cookies alone would keep the same session
@@ -240,6 +341,15 @@ final class AdministratorTwoFactorAuthenticationTest extends ApplicationTestCase
         $administrator = $this->getAdministrator();
         $this->administratorTwoFactorAuthenticationFacade->renewGoogleAuthSecret($administrator);
         $this->administratorTwoFactorAuthenticationFacade->enableTwoFactorAuthenticationByGoogleAuthenticator($administrator);
+    }
+
+    private function getEnableApplicationUrl(): string
+    {
+        return sprintf(
+            '/admin/administrator/enable-two-factor-authentication/%d/%s',
+            $this->getAdministrator()->getId(),
+            Administrator::TWO_FACTOR_AUTHENTICATION_TYPE_GOOGLE_AUTH,
+        );
     }
 
     private function getApplicationCode(): string

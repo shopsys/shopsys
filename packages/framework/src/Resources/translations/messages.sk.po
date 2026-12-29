@@ -742,6 +742,9 @@ msgstr "Doplnok k titulku bude nastavený ako prípona ku všetkým titulkom, na
 msgid "Conditions"
 msgstr "Podmienky"
 
+msgid "Confirm code and continue"
+msgstr "Potvrdiť kód a pokračovať"
+
 msgid "Confirm code and disable two-factor authentication"
 msgstr "Potvrdiť kód a vypnúť dvojfaktorové overovanie"
 
@@ -3600,6 +3603,9 @@ msgstr "TikTok URL"
 
 msgid "Title, description and image shown when this page is shared on social networks. If the Open Graph title or description is empty, the page title or meta description is used. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\" target=\"_blank\">SEO and Open Graph</a> is used."
 msgstr "Názov, popis a obrázok zobrazené pri zdieľaní tejto stránky na sociálnych sieťach. Ak je Open Graph názov alebo popis prázdny, použije sa nadpis stránky alebo meta popis. Bez Open Graph obrázka sa použije logo firmy z <a href=\"%seoSettingsUrl%\" target=\"_blank\">nastavenia SEO a Open Graph</a>."
+
+msgid "To change your own email, enable two-factor authentication first. Your email can also be changed by another administrator."
+msgstr "Ak chcete zmeniť svoj e-mail, najprv si zapnite dvojfaktorové overovanie. Váš e-mail môže zmeniť aj iný administrátor."
 
 msgid "To display the QR code to the customer, insert the <code>%placeholder%</code> placeholder into the payment instructions."
 msgstr "Aby sa zákazníkovi zobrazil QR kód, vložte do pokynov k platbe premennú <code>%placeholder%</code>."

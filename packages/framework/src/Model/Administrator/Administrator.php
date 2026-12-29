@@ -730,11 +730,6 @@ class Administrator implements UserInterface, UniqueLoginInterface, TimelimitLog
         $this->googleAuthenticatorSecret = $googleAuthenticatorSecret;
     }
 
-    public function hasGeneratedGoogleAuthenticatorSecret(): bool
-    {
-        return $this->googleAuthenticatorSecret !== null;
-    }
-
     public function isEnabledTwoFactorAuth(): bool
     {
         return in_array($this->twoFactorAuthenticationType, self::TWO_FACTOR_AUTHENTICATION_TYPES, true);
