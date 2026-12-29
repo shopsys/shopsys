@@ -14,6 +14,7 @@ use Shopsys\FrameworkBundle\Model\Administrator\AdministratorTwoFactorAuthentica
  * @method string getQrCodeDataUri(\App\Model\Administrator\Administrator $administrator)
  * @method bool isGoogleAuthenticatorCodeValid(\App\Model\Administrator\Administrator $administrator, string $code)
  * @method void generateAndSendEmail(\App\Model\Administrator\Administrator $administrator)
+ * @method bool isEmailCodeValid(\App\Model\Administrator\Administrator $administrator, string $code)
  */
 class AdministratorTwoFactorAuthenticationFacade extends BaseAdministratorTwoFactorAuthenticationFacade
 {

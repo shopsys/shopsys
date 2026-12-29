@@ -742,6 +742,9 @@ msgstr ""
 msgid "Conditions"
 msgstr ""
 
+msgid "Confirm code and continue"
+msgstr ""
+
 msgid "Confirm code and disable two-factor authentication"
 msgstr ""
 
@@ -3601,6 +3604,9 @@ msgstr ""
 msgid "Title, description and image shown when this page is shared on social networks. If the Open Graph title or description is empty, the page title or meta description is used. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\" target=\"_blank\">SEO and Open Graph</a> is used."
 msgstr ""
 
+msgid "To change your own email, enable two-factor authentication first. Your email can also be changed by another administrator."
+msgstr ""
+
 msgid "To display the QR code to the customer, insert the <code>%placeholder%</code> placeholder into the payment instructions."
 msgstr ""
 
@@ -3617,6 +3623,9 @@ msgid "To whole numbers"
 msgstr ""
 
 msgid "To whole numbers (1.00)"
+msgstr ""
+
+msgid "Too many invalid authentication codes. Please try again in an hour."
 msgstr ""
 
 msgid "Too many login attempts. Please try again later."

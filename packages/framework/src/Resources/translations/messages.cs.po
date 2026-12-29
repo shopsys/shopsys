@@ -742,6 +742,9 @@ msgstr "Doplněk k názvu bude nastaven jako přípona ke všem titulkům, např
 msgid "Conditions"
 msgstr "Podmínky"
 
+msgid "Confirm code and continue"
+msgstr "Potvrdit kód a pokračovat"
+
 msgid "Confirm code and disable two-factor authentication"
 msgstr "Potvrdit kód a zakázat dvoufaktorovou autentizaci"
 
@@ -3601,6 +3604,9 @@ msgstr "TikTok URL"
 msgid "Title, description and image shown when this page is shared on social networks. If the Open Graph title or description is empty, the page title or meta description is used. Without an Open Graph image, the Organization logo from <a href=\"%seoSettingsUrl%\" target=\"_blank\">SEO and Open Graph</a> is used."
 msgstr "Titulek, popis a obrázek zobrazené při sdílení této stránky na sociálních sítích. Pokud je Open Graph titulek nebo popis prázdný, použije se titulek stránky nebo meta description. Bez Open Graph obrázku se použije logo firmy z <a href=\"%seoSettingsUrl%\" target=\"_blank\">nastavení SEO a Open Graph</a>."
 
+msgid "To change your own email, enable two-factor authentication first. Your email can also be changed by another administrator."
+msgstr "Chcete-li změnit svůj e-mail, nejprve si zapněte dvoufaktorové ověřování. Váš e-mail může změnit také jiný administrátor."
+
 msgid "To display the QR code to the customer, insert the <code>%placeholder%</code> placeholder into the payment instructions."
 msgstr "Aby se zákazníkovi zobrazil QR kód, vložte do pokynů k platbě proměnnou <code>%placeholder%</code>."
 
@@ -3618,6 +3624,9 @@ msgstr "Na celá čísla (koruny)"
 
 msgid "To whole numbers (1.00)"
 msgstr "Na celá čísla (1,00)"
+
+msgid "Too many invalid authentication codes. Please try again in an hour."
+msgstr "Příliš mnoho neplatných ověřovacích kódů. Zkuste to prosím znovu za hodinu."
 
 msgid "Too many login attempts. Please try again later."
 msgstr "Příliš mnoho pokusů o přihlášení. Zkuste to prosím později."

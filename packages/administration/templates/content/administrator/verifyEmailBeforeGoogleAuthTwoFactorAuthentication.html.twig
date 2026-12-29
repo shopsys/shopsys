@@ -1,0 +1,13 @@
+{% extends '@ShopsysAdministration/content/administrator/enableTwoFactorAuthenticationByEmail.html.twig' %}
+
+{% block title %}
+    - {{ 'Enable two factor authentication with Google Authenticator'|trans }}
+{% endblock %}
+
+{% block h1 %}{{ 'Enable two factor authentication with Google Authenticator'|trans }}{% endblock %}
+
+{% block main_content %}
+    <p>{{ 'Before you set up the application, confirm that this account belongs to you by a code sent to your email.'|trans }}</p>
+
+    {{ parent() }}
+{% endblock %}

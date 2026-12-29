@@ -12,6 +12,7 @@ use Endroid\QrCode\RoundBlockSizeMode;
 use Endroid\QrCode\Writer\PngWriter;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Email\Generator\CodeGeneratorInterface;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Google\GoogleAuthenticatorInterface;
+use Shopsys\FrameworkBundle\Model\Administrator\TwoFactorAuthentication\AdministratorTwoFactorAuthenticationAttemptFacade;
 
 class AdministratorTwoFactorAuthenticationFacade
 {
@@ -20,6 +21,7 @@ class AdministratorTwoFactorAuthenticationFacade
         protected readonly CodeGeneratorInterface $emailCodeGenerator,
         protected readonly GoogleAuthenticatorInterface $googleAuthenticator,
         protected readonly PngWriter $pngWriter,
+        protected readonly AdministratorTwoFactorAuthenticationAttemptFacade $administratorTwoFactorAuthenticationAttemptFacade,
     ) {
     }
 
@@ -67,7 +69,21 @@ class AdministratorTwoFactorAuthenticationFacade
 
     public function isGoogleAuthenticatorCodeValid(Administrator $administrator, string $code): bool
     {
-        return $this->googleAuthenticator->checkCode($administrator, $code);
+        $this->administratorTwoFactorAuthenticationAttemptFacade->registerAttempt($administrator);
+
+        return $this->googleAuthenticator->checkCode($administrator, $code)
+            && $this->administratorTwoFactorAuthenticationAttemptFacade->acceptValidCode($administrator, $code);
+    }
+
+    public function isEmailCodeValid(Administrator $administrator, string $code): bool
+    {
+        $this->administratorTwoFactorAuthenticationAttemptFacade->registerAttempt($administrator);
+
+        $emailAuthCode = $administrator->getEmailAuthCode();
+
+        return $emailAuthCode !== null
+            && hash_equals($emailAuthCode, $code)
+            && $this->administratorTwoFactorAuthenticationAttemptFacade->acceptValidCode($administrator, $code);
     }
 
     public function generateAndSendEmail(Administrator $administrator): void
