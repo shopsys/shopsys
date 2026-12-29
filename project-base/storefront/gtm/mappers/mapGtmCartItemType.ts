@@ -21,7 +21,7 @@ export const mapGtmCartItemType = (
         mappedCartItem.productType = 'gift';
         mappedCartItem.priceWithoutVat = getGtmPriceBasedOnVisibility(cartItem.product.giftPrice.priceWithoutVat);
         mappedCartItem.priceWithVat = getGtmPriceBasedOnVisibility(cartItem.product.giftPrice.priceWithVat);
-        mappedCartItem.vatAmount = parseFloat(cartItem.product.giftPrice.vatAmount);
+        mappedCartItem.vatAmount = getGtmPriceBasedOnVisibility(cartItem.product.giftPrice.vatAmount);
     }
 
     if (listIndex !== undefined) {

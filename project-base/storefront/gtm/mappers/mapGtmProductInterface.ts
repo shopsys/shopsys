@@ -38,7 +38,7 @@ export const mapGtmProductInterface = (
         flags: productInterface.flags.map((simpleFlagType) => simpleFlagType.name),
         priceWithoutVat: getGtmPriceBasedOnVisibility(productInterface.price.priceWithoutVat),
         priceWithVat: getGtmPriceBasedOnVisibility(productInterface.price.priceWithVat),
-        vatAmount: parseFloat(productInterface.price.vatAmount),
+        vatAmount: getGtmPriceBasedOnVisibility(productInterface.price.vatAmount),
         sku: productInterface.catalogNumber,
         url: productUrl,
         brand: 'brand' in productInterface ? productInterface.brand?.name : undefined,

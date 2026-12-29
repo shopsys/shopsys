@@ -315,7 +315,7 @@ export type GtmCreateOrderEventOrderPartType = {
     id: string;
     valueWithoutVat: number | null;
     valueWithVat: number | null;
-    vatAmount: number;
+    vatAmount: number | null;
     paymentPriceWithoutVat: number | null;
     paymentPriceWithVat: number | null;
     transportPriceWithoutVat: number | null;

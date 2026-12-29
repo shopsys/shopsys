@@ -212,6 +212,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
 
         expect(result.valueWithoutVat).toBeNull();
         expect(result.valueWithVat).toBeNull();
+        expect(result.vatAmount).toBeNull();
         expect(result.paymentPriceWithoutVat).toBeNull();
         expect(result.paymentPriceWithVat).toBeNull();
         expect(result.transportPriceWithoutVat).toBeNull();

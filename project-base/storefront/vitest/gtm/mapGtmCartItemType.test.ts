@@ -159,6 +159,21 @@ describe('mapGtmCartItemType', () => {
         });
     });
 
+    test('should send null for all prices of a product gift including the VAT amount when prices are hidden', () => {
+        const productGiftCartItem = {
+            ...cartItem,
+            type: TypeCartItemTypeEnum.ProductGift,
+            product: {
+                ...cartItem.product,
+                giftPrice: { priceWithoutVat: '***', priceWithVat: '***', vatAmount: '***' },
+            },
+        } as unknown as TypeCartItemFragment;
+
+        const result = mapGtmCartItemType(productGiftCartItem, 'https://example.com');
+
+        expect(result).toMatchObject({ priceWithoutVat: null, priceWithVat: null, vatAmount: null });
+    });
+
     test.each([
         { productType: TypeProductTypeEnum.Basic, expectedType: 'product' },
         { productType: TypeProductTypeEnum.ElectronicGiftVoucher, expectedType: 'voucher' },

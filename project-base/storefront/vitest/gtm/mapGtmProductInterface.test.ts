@@ -62,6 +62,18 @@ describe('mapGtmProductInterface', () => {
         expect(result).toHaveProperty('brand', undefined);
     });
 
+    test('sends null for all prices including the VAT amount when prices are hidden', () => {
+        const result = mapGtmProductInterface(
+            {
+                ...listedProduct,
+                price: { ...listedProduct.price, priceWithoutVat: '***', priceWithVat: '***', vatAmount: '***' },
+            },
+            'https://example.com',
+        );
+
+        expect(result).toMatchObject({ priceWithoutVat: null, priceWithVat: null, vatAmount: null });
+    });
+
     test('maps the product family reviews summary for a listed variant', () => {
         const result = mapGtmProductInterface(
             {

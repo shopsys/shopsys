@@ -118,7 +118,7 @@ export type GtmProductInterface = {
     flags: string[];
     priceWithoutVat: number | null;
     priceWithVat: number | null;
-    vatAmount: number;
+    vatAmount: number | null;
     sku: string;
     url: string;
     brand: string | undefined;

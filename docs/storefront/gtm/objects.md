@@ -114,8 +114,8 @@ Object representing information about a user's cart.
 export type GtmCartInfoType = {
   abandonedCartUrl: string | undefined; // URL of the cart which can be used for recovery of an abandoned cart, optional
   currencyCode: string; // the code of the currency used on the domain
-  valueWithoutVat: number; // total value of the cart without VAT
-  valueWithVat: number; // total value of the cart with VAT
+  valueWithoutVat: number | null; // total value of the cart without VAT, null when prices are hidden for the user
+  valueWithVat: number | null; // total value of the cart with VAT, null when prices are hidden for the user
   products: GtmCartProductOrServiceType[] | undefined; // array of products and additional services in the cart, if available
   promoCodes?: string[]; // array of promo codes applied to the cart, optional
 };
@@ -184,9 +184,9 @@ export type GtmProductInterface = {
   name: string; // product name
   availability: string; // product availability status
   flags: string[]; // array of product flags
-  priceWithoutVat: number; // product price without VAT
-  priceWithVat: number; // product price with VAT
-  vatAmount: number; // VAT amount
+  priceWithoutVat: number | null; // product price without VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
+  priceWithVat: number | null; // product price with VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
+  vatAmount: number | null; // VAT amount, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
   sku: string; // product catalog number
   url: string; // product URL
   brand: string | undefined; // product brand name, undefined for a product without a brand

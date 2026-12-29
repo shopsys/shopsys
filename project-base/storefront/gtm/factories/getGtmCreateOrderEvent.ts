@@ -51,7 +51,7 @@ export const getGtmCreateOrderEventOrderPart = (
         id: orderNumber,
         valueWithoutVat: getGtmPriceBasedOnVisibility(cart.totalItemsPrice.priceWithoutVat),
         valueWithVat: getGtmPriceBasedOnVisibility(cart.totalItemsPrice.priceWithVat),
-        vatAmount: parseFloat(cart.totalItemsPrice.vatAmount),
+        vatAmount: getGtmPriceBasedOnVisibility(cart.totalItemsPrice.vatAmount),
         paymentPriceWithoutVat: getGtmPriceBasedOnVisibility(payment.price.priceWithoutVat),
         paymentPriceWithVat: getGtmPriceBasedOnVisibility(payment.price.priceWithVat),
         transportPriceWithoutVat: cart.transport
