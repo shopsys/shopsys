@@ -19,6 +19,12 @@ msgstr "31 dní"
 msgid "7 days"
 msgstr "7 dní"
 
+msgid "<strong>“%name%”</strong> from <strong>%host%</strong> is requesting access to the Shopsys MCP server with your administrator account."
+msgstr "<strong>„%name%“</strong> z <strong>%host%</strong> požaduje přístup k Shopsys MCP serveru pod vaším administrátorským účtem."
+
+msgid "<strong>“%name%”</strong> on your computer is requesting access to the Shopsys MCP server with your administrator account."
+msgstr "<strong>„%name%“</strong> na vašem počítači požaduje přístup k Shopsys MCP serveru pod vaším administrátorským účtem."
+
 msgid "Active"
 msgstr "Aktivní"
 
@@ -27,6 +33,9 @@ msgstr "Přidejte server jednou a poté jej v Claude Code na vyzvání ověřte.
 
 msgid "Allow access"
 msgstr "Povolit přístup"
+
+msgid "Allow access only if you started connecting the client yourself in <strong>%host%</strong>. Never allow access from a link that someone sent you in an e-mail or a message."
+msgstr "Povolte přístup, jen pokud jste připojení klienta sami zahájili v <strong>%host%</strong>. Nikdy nepovolujte přístup z odkazu, který vám někdo poslal e-mailem nebo zprávou."
 
 msgid "Approve"
 msgstr "Schválit"
@@ -52,9 +61,6 @@ msgstr "Kategorie (%domainName%)"
 msgid "Claude Code client setup"
 msgstr "Nastavení klienta Claude Code"
 
-msgid "Client"
-msgstr "Klient"
-
 msgid "Close"
 msgstr "Zavřít"
 
@@ -78,6 +84,9 @@ msgstr "Vytvořeno dne"
 
 msgid "Custom"
 msgstr "Vlastní"
+
+msgid "Customers can connect their AI assistants"
+msgstr "Zákazníci mohou připojit své AI asistenty"
 
 msgid "Deny access"
 msgstr "Odepřít přístup"
@@ -124,6 +133,9 @@ msgstr "Vygenerován ručně"
 msgid "Generated tokens are shown only once. Copy a new manual token immediately after generation."
 msgstr "Vygenerované tokeny se zobrazují pouze jednou. Nový manuální token si zkopírujte ihned po vygenerování."
 
+msgid "Integrations"
+msgstr "Integrace"
+
 msgid "Label"
 msgstr "Popisek"
 
@@ -132,6 +144,9 @@ msgstr "Naposledy použito"
 
 msgid "MCP change requests"
 msgstr "Požadavky MCP ke schválení"
+
+msgid "MCP for customers"
+msgstr "MCP pro zákazníky"
 
 msgid "MCP server"
 msgstr "MCP server"
@@ -190,11 +205,17 @@ msgstr "SEO meta popis (%domainName%)"
 msgid "SEO title (%domainName%)"
 msgstr "SEO titulek (%domainName%)"
 
+msgid "Save changes"
+msgstr "Uložit změny"
+
 msgid "Select Authenticate for the Shopsys MCP server."
 msgstr "U Shopsys MCP serveru zvolte Authenticate."
 
 msgid "Settings"
 msgstr "Nastavení"
+
+msgid "Settings modified."
+msgstr "Nastavení bylo upraveno."
 
 msgid "Show change"
 msgstr "Zobrazit změnu"
@@ -247,8 +268,8 @@ msgstr "Požadovaný aktivní MCP token nebyl nalezen."
 msgid "There are no MCP change requests waiting for your approval."
 msgstr "Žádné požadavky MCP nečekají na vaše schválení."
 
-msgid "This client is requesting access to the Shopsys MCP server with your administrator account."
-msgstr "Tento klient požaduje přístup k Shopsys MCP serveru pod vaším administrátorským účtem."
+msgid "This client cannot be verified"
+msgstr "Tohoto klienta nelze ověřit"
 
 msgid "Type"
 msgstr "Typ"

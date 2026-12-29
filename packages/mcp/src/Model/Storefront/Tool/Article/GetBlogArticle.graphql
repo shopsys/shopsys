@@ -1,0 +1,10 @@
+query GetBlogArticle($uuid: Uuid!) {
+    blogArticle(uuid: $uuid) {
+        uuid
+        name
+        link
+        publishDate
+        perex
+        text
+    }
+}

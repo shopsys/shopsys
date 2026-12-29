@@ -202,6 +202,7 @@ class GoPayDataFixture extends AbstractReferenceFixture implements DependentFixt
     {
         return [
             CurrencyDataFixture::class,
+            SettingValueDataFixture::class,
         ];
     }
 }

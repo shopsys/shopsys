@@ -1,0 +1,50 @@
+query GetProductLists {
+    wishlist: productListsByType(productListType: WISHLIST) {
+        uuid
+        products(first: 50) {
+            edges {
+                node {
+                    uuid
+                    fullName
+                    catalogNumber
+                    link
+                    isMainVariant
+                    isSellingDenied
+                    price {
+                        priceWithVat
+                        priceWithoutVat
+                        isPriceFrom
+                    }
+                    availability {
+                        name
+                        status
+                    }
+                }
+            }
+        }
+    }
+    comparison: productListsByType(productListType: COMPARISON) {
+        uuid
+        products(first: 50) {
+            edges {
+                node {
+                    uuid
+                    fullName
+                    catalogNumber
+                    link
+                    isMainVariant
+                    isSellingDenied
+                    price {
+                        priceWithVat
+                        priceWithoutVat
+                        isPriceFrom
+                    }
+                    availability {
+                        name
+                        status
+                    }
+                }
+            }
+        }
+    }
+}

@@ -5,3 +5,4 @@ Mutation:
         - 'CustomerUserMutation'
         - 'PersonalDataMutation'
         - 'CustomerMutation'
+        - 'StorefrontMcpMutationDecorator'

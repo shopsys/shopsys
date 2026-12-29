@@ -1,0 +1,14 @@
+query ListCategories {
+    categories {
+        uuid
+        name
+        children {
+            uuid
+            name
+            children {
+                uuid
+                name
+            }
+        }
+    }
+}

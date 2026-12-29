@@ -1,0 +1,8 @@
+query GetShopPolicies {
+    settings {
+        termsAndConditionsArticleUrl
+        privacyPolicyArticleUrl
+        userConsentPolicyArticleUrl
+        productReviewPolicyArticleUrl
+    }
+}

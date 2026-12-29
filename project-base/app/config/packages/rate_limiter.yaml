@@ -54,9 +54,31 @@ framework:
             limit: 300
             interval: '1 minute'
             cache_pool: mcp_rate_limiter_cache
+        # tool calls of one customer through all connected agents
+        storefront_mcp_tool_call_per_day:
+            policy: fixed_window
+            limit: 1000
+            interval: '1 day'
+            cache_pool: mcp_rate_limiter_cache
+        storefront_mcp_tool_call_per_minute:
+            policy: sliding_window
+            limit: 60
+            interval: '1 minute'
+            cache_pool: mcp_rate_limiter_cache
+        storefront_mcp_write_tool_call_per_minute:
+            policy: sliding_window
+            limit: 20
+            interval: '1 minute'
+            cache_pool: mcp_rate_limiter_cache
 
 when@test:
     framework:
         rate_limiter:
             apply_code_to_cart:
+                policy: no_limit
+            storefront_mcp_tool_call_per_minute:
+                policy: no_limit
+            storefront_mcp_tool_call_per_day:
+                policy: no_limit
+            storefront_mcp_write_tool_call_per_minute:
                 policy: no_limit

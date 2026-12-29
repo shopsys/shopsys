@@ -1,0 +1,3 @@
+mutation RevokeMcpConnectionMutation($uuid: Uuid!) {
+    RevokeMcpConnection(input: { uuid: $uuid })
+}

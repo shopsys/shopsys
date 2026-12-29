@@ -1,0 +1,9 @@
+StorefrontMcpSettingsDecorator:
+    type: object
+    decorator: true
+    config:
+        fields:
+            storefrontMcpEnabled:
+                type: Boolean!
+                resolve: "@=query('storefrontMcpEnabledQuery')"
+                description: "Returns true if customers can connect AI agents (MCP clients) to their account on the current domain"

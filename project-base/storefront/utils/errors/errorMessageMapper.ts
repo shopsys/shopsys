@@ -16,6 +16,9 @@ const getErrorMessageTranslationString = (errorCode: FlashMessageKeys, t: Transl
         'invalid-refresh-token': t('Invalid refresh token.'),
         'max-allowed-limit': t('Max allowed limit reached.'),
         'max-transaction-count-reached': t('Max transaction count reached.'),
+        'mcp-authorization-by-administrator-not-allowed': t(
+            'An administrator logged in as the customer cannot connect an AI assistant. The customer has to do it in their account.',
+        ),
         'order-cancelled': t('Order is cancelled.'),
         'order-emails-not-sent': t('Automatic order emails was not sent.'),
         'order-empty-cart': t('Cart is empty.'),

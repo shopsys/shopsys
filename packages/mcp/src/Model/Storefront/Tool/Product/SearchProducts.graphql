@@ -1,0 +1,45 @@
+query SearchProducts(
+    $search: String!
+    $filter: ProductFilter
+    $orderingMode: ProductOrderingModeEnum
+    $first: Int = 10
+    $after: String
+    $userIdentifier: Uuid!
+) {
+    productsSearch(
+        searchInput: { search: $search, userIdentifier: $userIdentifier }
+        filter: $filter
+        orderingMode: $orderingMode
+        first: $first
+        after: $after
+    ) {
+        totalCount
+        pageInfo {
+            hasNextPage
+            endCursor
+        }
+        edges {
+            node {
+                uuid
+                fullName
+                catalogNumber
+                link
+                isMainVariant
+                isSellingDenied
+                isInquiryType
+                brand {
+                    name
+                }
+                price {
+                    priceWithVat
+                    priceWithoutVat
+                    isPriceFrom
+                }
+                availability {
+                    name
+                    status
+                }
+            }
+        }
+    }
+}

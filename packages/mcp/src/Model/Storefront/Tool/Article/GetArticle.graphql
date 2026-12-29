@@ -1,0 +1,14 @@
+query GetArticle($uuid: Uuid, $urlSlug: String) {
+    article(uuid: $uuid, urlSlug: $urlSlug) {
+        __typename
+        uuid
+        name
+        ... on ArticleSite {
+            slug
+            text
+        }
+        ... on ArticleLink {
+            url
+        }
+    }
+}

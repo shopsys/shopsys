@@ -50,6 +50,7 @@ Think: "Can other Shopsys projects reuse this?" → Yes = `/packages/`, No = `/p
 - **Package-first** (above): new business logic → `/packages/`; only config and rare extensions → `/project-base/`.
 - **Commands run in Docker**: PHP/Composer/Phing and storefront/pnpm run **inside containers**; git/`make`/system commands on the **host**. **Never start or stop containers yourself** — if they aren't running, ask the user. → `.agents/skills/shopsys-commands/SKILL.md`
 - **After GraphQL changes, run `make generate-schema`** to sync backend and storefront (CI fails if they drift).
+  When you add or change a field of a type that a storefront MCP tool returns, decide right away whether the tool's document in `packages/mcp/src/Model/Storefront/Tool/` should select it.
 - **Test coverage decision**: for every implementation change, follow `.agents/skills/test-writing/SKILL.md` to name the changed behavior, inspect existing coverage and choose which tests to add, extend or reuse, or why none are needed. For storefront changes apply the scenario ownership rules in `storefront-tests`; include actual verification and remaining gaps in the handoff. Use test-first for reproducible bugs and well-defined logic when practical; this does not authorize running Cypress or preflight.
 - **Coding conventions** — reuse-first (DRY/KISS), comments explain _why_, docblocks for non-obvious types, and per-folder visibility/typing:
     - `project-base/` and `utils/`: `final`, `private`, typehints & return types everywhere.

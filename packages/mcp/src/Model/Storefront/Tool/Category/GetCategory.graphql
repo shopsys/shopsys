@@ -1,0 +1,79 @@
+query GetCategory(
+    $uuid: Uuid!
+    $onlyInStock: Boolean
+    $minimalPrice: Money
+    $maximalPrice: Money
+    $brands: [Uuid!]
+    $parameters: [ParameterFilter!]
+    $withParameterOptions: Boolean! = false
+    $orderingMode: ProductOrderingModeEnum
+    $first: Int = 10
+    $after: String
+) {
+    category(uuid: $uuid) {
+        uuid
+        name
+        description
+        children {
+            uuid
+            name
+        }
+        products(
+            filter: { onlyInStock: $onlyInStock, minimalPrice: $minimalPrice, maximalPrice: $maximalPrice, brands: $brands, parameters: $parameters }
+            orderingMode: $orderingMode
+            first: $first
+            after: $after
+        ) {
+            totalCount
+            productFilterOptions @include(if: $withParameterOptions) {
+                parameters {
+                    uuid
+                    name
+                    unit {
+                        name
+                    }
+                    ... on ParameterCheckboxFilterOption {
+                        values {
+                            uuid
+                            text
+                        }
+                    }
+                    ... on ParameterColorFilterOption {
+                        values {
+                            uuid
+                            text
+                        }
+                    }
+                    ... on ParameterSliderFilterOption {
+                        minimalValue
+                        maximalValue
+                    }
+                }
+            }
+            pageInfo {
+                hasNextPage
+                endCursor
+            }
+            edges {
+                node {
+                    uuid
+                    fullName
+                    catalogNumber
+                    link
+                    isMainVariant
+                    isSellingDenied
+                    isInquiryType
+                    price {
+                        priceWithVat
+                        priceWithoutVat
+                        isPriceFrom
+                    }
+                    availability {
+                        name
+                        status
+                    }
+                }
+            }
+        }
+    }
+}

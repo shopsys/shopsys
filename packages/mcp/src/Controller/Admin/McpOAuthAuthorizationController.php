@@ -74,6 +74,7 @@ class McpOAuthAuthorizationController extends AdminBaseController
                 $clientRegistrationData->clientId,
                 $authorizationRequestData->redirectUri,
                 $authorizationRequestData->codeChallenge,
+                McpOAuthAuthorizationCodeFacade::AUDIENCE_ADMINISTRATION,
             );
 
             return $this->redirectToOauthClient($authorizationRequestData->redirectUri, [
@@ -84,6 +85,8 @@ class McpOAuthAuthorizationController extends AdminBaseController
 
         return $this->render('@ShopsysMcp/content/superadmin/mcpOauthAuthorize.html.twig', [
             'clientRegistration' => $clientRegistrationData,
+            'redirectHost' => parse_url($authorizationRequestData->redirectUri, PHP_URL_HOST),
+            'isLoopbackRedirectUri' => $this->mcpOauthClientRegistrationFacade->isLoopbackRedirectUri($authorizationRequestData->redirectUri),
             'form' => $form->createView(),
         ]);
     }
@@ -110,9 +113,6 @@ class McpOAuthAuthorizationController extends AdminBaseController
      */
     protected function redirectToOauthClient(string $redirectUri, array $query): RedirectResponse
     {
-        $filteredQuery = array_filter($query, static fn (?string $value): bool => $value !== null);
-        $separator = str_contains($redirectUri, '?') ? '&' : '?';
-
-        return new RedirectResponse($redirectUri . $separator . http_build_query($filteredQuery));
+        return new RedirectResponse($this->mcpOauthClientRegistrationFacade->createClientRedirectUri($redirectUri, $query));
     }
 }

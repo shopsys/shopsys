@@ -27,6 +27,10 @@ class McpOAuthClientRegistrationStorage
 
     public function findByClientId(string $clientId): ?McpOAuthClientRegistrationData
     {
+        if (preg_match('/^[a-f0-9]{32}$/', $clientId) !== 1) {
+            return null;
+        }
+
         $cacheItem = $this->cacheItemPool->getItem($this->getCacheKey($clientId));
 
         if (!$cacheItem->isHit()) {

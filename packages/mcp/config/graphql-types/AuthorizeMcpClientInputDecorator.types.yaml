@@ -1,0 +1,25 @@
+AuthorizeMcpClientInputDecorator:
+    type: input-object
+    decorator: true
+    config:
+        fields:
+            responseType:
+                type: String!
+                description: "The response_type parameter of the authorization request"
+            clientId:
+                type: String!
+                description: "The client_id parameter of the authorization request"
+            redirectUri:
+                type: String!
+                description: "The redirect_uri parameter of the authorization request"
+            codeChallenge:
+                type: String!
+                description: "The code_challenge parameter of the authorization request"
+                validation:
+                    -   NotBlank: ~
+            codeChallengeMethod:
+                type: String!
+                description: "The code_challenge_method parameter of the authorization request"
+            state:
+                type: String
+                description: "The state parameter of the authorization request"

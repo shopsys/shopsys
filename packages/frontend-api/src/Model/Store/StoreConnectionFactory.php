@@ -10,7 +10,7 @@ use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Model\Product\Product;
 use Shopsys\FrameworkBundle\Model\Transport\DeliveryDate\TransportExpectedDeliveryDateCalculation;
 use Shopsys\FrameworkBundle\Model\Transport\Transport;
-use Shopsys\FrontendApiBundle\Component\HttpFoundation\ClientIpProvider;
+use Shopsys\FrontendApiBundle\Component\HttpFoundation\RateLimiterKeyProvider;
 use Shopsys\FrontendApiBundle\Component\Validation\PageSizeValidator;
 use Shopsys\FrontendApiBundle\Model\Resolver\Store\Exception\TooManyStoreSearchAttemptsUserError;
 use Shopsys\FrontendApiBundle\Model\Transport\ProductDeliveryStore;
@@ -23,7 +23,7 @@ class StoreConnectionFactory
         protected readonly Domain $domain,
         protected readonly StoreSearchTextCoordinatesProvider $storeSearchTextCoordinatesProvider,
         protected readonly RateLimiterFactoryInterface $storesSearchRateLimiter,
-        protected readonly ClientIpProvider $clientIpProvider,
+        protected readonly RateLimiterKeyProvider $rateLimiterKeyProvider,
         protected readonly PageSizeValidator $pageSizeValidator,
         protected readonly TransportExpectedDeliveryDateCalculation $transportExpectedDeliveryDateCalculation,
     ) {
@@ -109,7 +109,7 @@ class StoreConnectionFactory
     protected function checkStoresSearchRateLimit(): void
     {
         $limit = $this->storesSearchRateLimiter
-            ->create('stores-search:' . $this->clientIpProvider->getClientIp())
+            ->create('stores-search:' . $this->rateLimiterKeyProvider->getKey())
             ->consume();
 
         if (!$limit->isAccepted()) {

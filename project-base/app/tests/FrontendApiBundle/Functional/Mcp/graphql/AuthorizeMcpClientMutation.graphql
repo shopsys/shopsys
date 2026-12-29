@@ -1,0 +1,10 @@
+mutation AuthorizeMcpClientMutation($clientId: String!, $redirectUri: String!, $codeChallenge: String!, $codeChallengeMethod: String!, $state: String) {
+    AuthorizeMcpClient(input: {
+        responseType: "code"
+        clientId: $clientId
+        redirectUri: $redirectUri
+        codeChallenge: $codeChallenge
+        codeChallengeMethod: $codeChallengeMethod
+        state: $state
+    })
+}

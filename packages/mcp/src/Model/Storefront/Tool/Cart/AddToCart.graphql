@@ -1,0 +1,99 @@
+mutation AddToCart($productUuid: Uuid!, $quantity: Int!, $isAbsoluteQuantity: Boolean = false) {
+    AddToCart(input: { productUuid: $productUuid, quantity: $quantity, isAbsoluteQuantity: $isAbsoluteQuantity }) {
+        addProductResult {
+            addedQuantity
+            notOnStockQuantity
+            cartItem {
+                uuid
+                product {
+                    uuid
+                    fullName
+                    price {
+                        priceWithVat
+                        priceWithoutVat
+                    }
+                }
+                relatedItems {
+                    uuid
+                    quantity
+                    product {
+                        uuid
+                        fullName
+                        giftPrice {
+                            priceWithVat
+                            priceWithoutVat
+                        }
+                    }
+                }
+            }
+        }
+        cart {
+            promoCodes {
+                code
+            }
+            totalItemsPrice {
+                priceWithVat
+                priceWithoutVat
+            }
+            totalPrice {
+                priceWithVat
+                priceWithoutVat
+            }
+            modifications {
+                itemModifications {
+                    noLongerListableCartItems {
+                        uuid
+                        product {
+                            uuid
+                            fullName
+                        }
+                    }
+                    cartItemsWithModifiedPrice {
+                        uuid
+                        product {
+                            uuid
+                            fullName
+                        }
+                    }
+                    cartItemsWithChangedQuantity {
+                        uuid
+                        product {
+                            uuid
+                            fullName
+                        }
+                    }
+                    cartItemsWithRemovedAdditionalServices {
+                        uuid
+                        product {
+                            uuid
+                            fullName
+                        }
+                    }
+                    cartItemsWithModifiedAdditionalServicePrices {
+                        uuid
+                        product {
+                            uuid
+                            fullName
+                        }
+                    }
+                }
+                someProductWasRemovedFromEshop
+                transportModifications {
+                    transportPriceChanged
+                    transportUnavailable
+                    transportWeightLimitExceeded
+                }
+                paymentModifications {
+                    paymentPriceChanged
+                    paymentUnavailable
+                }
+                promoCodeModifications {
+                    noLongerApplicablePromoCode
+                }
+                giftVoucherModifications {
+                    noLongerApplicableGiftVouchers
+                }
+            }
+        }
+    }
+}

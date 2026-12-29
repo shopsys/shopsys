@@ -1,0 +1,14 @@
+mutation AddToProductList($productUuid: Uuid!, $type: ProductListTypeEnum!) {
+    AddProductToList(input: { productUuid: $productUuid, productListInput: { type: $type } }) {
+        uuid
+        type
+        products(first: 50) {
+            edges {
+                node {
+                    uuid
+                    fullName
+                }
+            }
+        }
+    }
+}
