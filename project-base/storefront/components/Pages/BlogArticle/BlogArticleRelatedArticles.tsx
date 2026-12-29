@@ -21,6 +21,7 @@ type BlogArticleRelatedArticlesProps = {
 /**
  * Recommends the newer and the older article next to this one with the same main blog category, loaded only when
  * the reader gets close to the end of the article. A missing one is replaced by a link to all blog articles.
+ * The section is hidden when the request fails or the current article is not found.
  */
 export const BlogArticleRelatedArticles: FC<BlogArticleRelatedArticlesProps> = ({ blogArticleUuid }) => {
     const { t } = useTranslation();
@@ -30,7 +31,7 @@ export const BlogArticleRelatedArticles: FC<BlogArticleRelatedArticlesProps> = (
         rootMargin: PRELOAD_ROOT_MARGIN,
         observeOnce: true,
     });
-    const [{ data: adjacentBlogArticlesData }] = useAdjacentBlogArticlesQuery({
+    const [{ data: adjacentBlogArticlesData, fetching: areRelatedArticlesFetching }] = useAdjacentBlogArticlesQuery({
         variables: { uuid: blogArticleUuid },
         pause: !hasApproachedViewport,
     });
@@ -43,8 +44,10 @@ export const BlogArticleRelatedArticles: FC<BlogArticleRelatedArticlesProps> = (
           )
         : undefined;
     const isBlogLinkShown = !!blogUrl && !!relatedBlogArticles && relatedBlogArticles.length < RELATED_ARTICLES_COUNT;
+    const hasLoadedWithoutArticle = hasApproachedViewport && !areRelatedArticlesFetching && !relatedBlogArticles;
+    const hasNothingToRecommend = relatedBlogArticles?.length === 0 && !isBlogLinkShown;
 
-    if (relatedBlogArticles?.length === 0 && !isBlogLinkShown) {
+    if (hasLoadedWithoutArticle || hasNothingToRecommend) {
         return null;
     }
 
@@ -74,7 +77,7 @@ export const BlogArticleRelatedArticles: FC<BlogArticleRelatedArticlesProps> = (
                     )}
                 </ul>
             ) : (
-                hasApproachedViewport && <SkeletonModuleRelatedBlogArticles count={RELATED_ARTICLES_COUNT} />
+                areRelatedArticlesFetching && <SkeletonModuleRelatedBlogArticles count={RELATED_ARTICLES_COUNT} />
             )}
         </section>
     );

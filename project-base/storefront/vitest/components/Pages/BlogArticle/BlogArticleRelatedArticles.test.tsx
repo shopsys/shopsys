@@ -15,7 +15,7 @@ const adjacentBlogArticleUuids: Record<string, { previous: string | null; next: 
 
 const mockAdjacentBlogArticlesQuery = vi.fn();
 let mockBlogUrl: string | null = BLOG_URL;
-let isAdjacentBlogArticlesQueryLoading = false;
+let adjacentBlogArticlesQueryState: 'success' | 'loading' | 'error' | 'articleNotFound' = 'success';
 
 const createBlogArticle = (uuid: string | null) =>
     uuid === null
@@ -36,17 +36,26 @@ const createBlogArticle = (uuid: string | null) =>
 vi.mock('graphql/requests/articlesInterface/blogArticles/queries/AdjacentBlogArticlesQuery.generated', () => ({
     useAdjacentBlogArticlesQuery: ({ variables, pause }: QueryOptions) => {
         if (pause) {
-            return [{ data: undefined }];
+            return [{ data: undefined, fetching: false }];
         }
 
         mockAdjacentBlogArticlesQuery(variables.uuid);
 
-        if (isAdjacentBlogArticlesQueryLoading) {
-            return [{ data: undefined }];
+        if (adjacentBlogArticlesQueryState === 'loading') {
+            return [{ data: undefined, fetching: true }];
+        }
+
+        if (adjacentBlogArticlesQueryState === 'error') {
+            return [{ data: undefined, fetching: false, error: new Error('Request failed') }];
+        }
+
+        if (adjacentBlogArticlesQueryState === 'articleNotFound') {
+            return [{ data: { blogArticle: null }, fetching: false }];
         }
 
         return [
             {
+                fetching: false,
                 data: {
                     blogArticle: {
                         previousBlogArticle: createBlogArticle(adjacentBlogArticleUuids[variables.uuid].previous),
@@ -101,7 +110,7 @@ describe('BlogArticleRelatedArticles', () => {
         vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
         mockAdjacentBlogArticlesQuery.mockClear();
         mockBlogUrl = BLOG_URL;
-        isAdjacentBlogArticlesQueryLoading = false;
+        adjacentBlogArticlesQueryState = 'success';
     });
 
     afterEach(() => {
@@ -117,7 +126,7 @@ describe('BlogArticleRelatedArticles', () => {
     });
 
     test('shows a skeleton while the articles are loading', () => {
-        isAdjacentBlogArticlesQueryLoading = true;
+        adjacentBlogArticlesQueryState = 'loading';
         render(<BlogArticleRelatedArticles blogArticleUuid="current" />);
         scrollNearRelatedArticles();
 
@@ -154,6 +163,24 @@ describe('BlogArticleRelatedArticles', () => {
         const { container } = render(<BlogArticleRelatedArticles blogArticleUuid="lonely" />);
         scrollNearRelatedArticles();
 
+        expect(container).toBeEmptyDOMElement();
+    });
+
+    test('hides the section when the request fails', () => {
+        adjacentBlogArticlesQueryState = 'error';
+        const { container } = render(<BlogArticleRelatedArticles blogArticleUuid="current" />);
+        scrollNearRelatedArticles();
+
+        expect(mockAdjacentBlogArticlesQuery).toHaveBeenCalledWith('current');
+        expect(container).toBeEmptyDOMElement();
+    });
+
+    test('hides the section when the request returns no article', () => {
+        adjacentBlogArticlesQueryState = 'articleNotFound';
+        const { container } = render(<BlogArticleRelatedArticles blogArticleUuid="current" />);
+        scrollNearRelatedArticles();
+
+        expect(mockAdjacentBlogArticlesQuery).toHaveBeenCalledWith('current');
         expect(container).toBeEmptyDOMElement();
     });
 });
