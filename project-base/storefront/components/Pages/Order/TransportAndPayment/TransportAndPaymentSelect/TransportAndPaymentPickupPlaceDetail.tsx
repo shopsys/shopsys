@@ -1,7 +1,7 @@
 import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { ExpectedDeliveryDateInfo } from 'components/Blocks/ExpectedDeliveryDateInfo/ExpectedDeliveryDateInfo';
-import { OpeningHours } from 'components/Blocks/OpeningHours/OpeningHours';
+import { SelectedPickupPlaceOpeningHours } from 'components/Blocks/OpeningHours/SelectedPickupPlaceOpeningHours';
 import { AnimatePresence } from 'framer-motion';
 import { ButtonHTMLAttributes, MouseEvent, ReactNode, useId, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
@@ -115,7 +115,7 @@ export const TransportAndPaymentPickupPlaceDetail: FC<TransportAndPaymentPickupP
                                     id={openingHoursId}
                                     keyName="store-opening-hours"
                                 >
-                                    <OpeningHours
+                                    <SelectedPickupPlaceOpeningHours
                                         className="w-full"
                                         openingHours={pickupPlace.openingHours}
                                         variant="compact"
@@ -137,7 +137,9 @@ export const TransportAndPaymentPickupPlaceDetail: FC<TransportAndPaymentPickupP
                 )}
             </div>
 
-            {isActive && openingHoursDisplay === 'expanded' && <OpeningHours openingHours={pickupPlace.openingHours} />}
+            {isActive && openingHoursDisplay === 'expanded' && (
+                <SelectedPickupPlaceOpeningHours openingHours={pickupPlace.openingHours} />
+            )}
         </div>
     );
 };

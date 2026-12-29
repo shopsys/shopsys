@@ -44,6 +44,24 @@ describe('OpeningHours', () => {
         expect(screen.getByText('Current opening status')).toBeInTheDocument();
     });
 
+    test('labels Monday as tomorrow on Sunday', () => {
+        const sundayOpeningHours = {
+            ...openingHours,
+            dayOfWeek: 7,
+            openingHoursOfDays: [7, 1, 2, 3, 4, 5, 6].map((dayOfWeek, index) => ({
+                date: `2026-07-${19 + index}T00:00:00`,
+                dayOfWeek,
+                openingHoursRanges: [],
+            })),
+        };
+
+        render(<OpeningHours openingHours={sundayOpeningHours} />);
+
+        expect(getRenderedDayNames()[0]).toContain('Today');
+        expect(getRenderedDayNames()[1]).toContain('Tomorrow');
+        expect(getRenderedDayNames()[2]).toContain('Tuesday');
+    });
+
     test('renders a standard Monday-Sunday week without dates when a pickup date is given', () => {
         // 2026-07-17 is the Friday of the provided week
         render(<OpeningHours openingHours={openingHours} pickupDate={new Date('2026-07-17T00:00:00')} />);

@@ -1,10 +1,11 @@
 import { createIntlDateTimeFormatter } from 'utils/formaters/createIntlDateTimeFormatter';
-import { StoreOrPacketeryPoint } from './types';
+import { PacketeryExceptionDay, StoreOrPacketeryPoint } from './types';
 
-export type PickupPlaceOpeningHours = Pick<
-    StoreOrPacketeryPoint['openingHours'],
-    'openingHoursOfDays' | 'exceptionDays'
->;
+type StoredOpeningHours = StoreOrPacketeryPoint['openingHours'];
+
+export type PickupPlaceOpeningHours = Pick<StoredOpeningHours, 'exceptionDays'> & {
+    openingHoursOfDays: Omit<StoredOpeningHours['openingHoursOfDays'][number], 'date'>[];
+};
 
 type OpeningHoursRange = PickupPlaceOpeningHours['openingHoursOfDays'][number]['openingHoursRanges'][number];
 
@@ -36,25 +37,37 @@ export const getDateAndTimeInTimezone = (moment: Date, timezone: string): { date
 export const getIsoDayOfWeekOfDate = (date: string): number => new Date(`${date}T00:00:00Z`).getUTCDay() || 7;
 
 /**
+ * Returns the first and the last YYYY-MM-DD date of the exception day,
+ * the widget reports them as date-times like 2026-12-24T00:00:00 and only their dates matter
+ */
+export const getExceptionDayDates = ({ from, to }: PacketeryExceptionDay): { firstDate: string; lastDate: string } => ({
+    firstDate: from.split('T')[0],
+    lastDate: (to ?? from).split('T')[0],
+});
+
+/**
  * Returns the opening hours ranges of the YYYY-MM-DD date, an exception day takes precedence over the regular day
  * of the week.
  * The closing time 23:59 is returned as 24:00, because nonstop places are stored as 00:00–23:59 and the end of a range
  * is exclusive.
  */
 export const getOpeningHoursRangesOnDate = (openingHours: PickupPlaceOpeningHours, date: string): OpeningHoursRange[] =>
-    getReportedOpeningHoursRangesOnDate(openingHours, date).map(({ openingTime, closingTime }) => ({
+    getStoredOpeningHoursRangesOnDate(openingHours, date).map(({ openingTime, closingTime }) => ({
         openingTime,
         closingTime: closingTime === LAST_MINUTE_OF_DAY ? END_OF_DAY : closingTime,
     }));
 
-const getReportedOpeningHoursRangesOnDate = (
+const getStoredOpeningHoursRangesOnDate = (
     openingHours: PickupPlaceOpeningHours,
     date: string,
 ): OpeningHoursRange[] => {
-    // the widget reports the exception days as date-times like 2026-12-24T00:00:00, only their dates matter
-    const exceptionDay = openingHours.exceptionDays?.find(
-        ({ from, to }) => from.split('T')[0] <= date && date <= (to ?? from).split('T')[0],
-    );
+    const isExceptionDayOnDate = (exceptionDay: PacketeryExceptionDay): boolean => {
+        const { firstDate, lastDate } = getExceptionDayDates(exceptionDay);
+
+        return firstDate <= date && date <= lastDate;
+    };
+
+    const exceptionDay = openingHours.exceptionDays?.find(isExceptionDayOnDate);
 
     if (exceptionDay) {
         return exceptionDay.times.map(({ open, close }) => ({ openingTime: open, closingTime: close }));

@@ -1,5 +1,5 @@
-import { getPickupPlaceOpeningStatus } from './getPickupPlaceOpeningStatus';
-import { getDateAndTimeInTimezone, getIsoDayOfWeekOfDate } from './pickupPlaceOpeningTimes';
+import { getCurrentPickupPlaceOpeningHours } from './getCurrentPickupPlaceOpeningHours';
+import { PickupPlaceOpeningHours } from './pickupPlaceOpeningTimes';
 import { PacketeryExtendedPoint, PacketeryPickFunction, StoreOrPacketeryPoint } from './types';
 
 /**
@@ -60,11 +60,7 @@ const mapPacketeryOpeningHoursToInternalOpeningHours = (
         sunday: 7,
     };
 
-    const now = new Date();
-    // today is the date in the display timezone, the same one the opening status is evaluated in
-    const { date: today } = getDateAndTimeInTimezone(now, timezone);
-    const currentDayOfWeek = getIsoDayOfWeekOfDate(today);
-    const openingHoursOfDays: StoreOrPacketeryPoint['openingHours']['openingHoursOfDays'] = [];
+    const openingHoursOfDays: PickupPlaceOpeningHours['openingHoursOfDays'] = [];
 
     const parseTimeRange = (range: string) => {
         const [openingTime, closingTime] = range.split('–');
@@ -88,33 +84,18 @@ const mapPacketeryOpeningHoursToInternalOpeningHours = (
         return hours.split(', ').map(parseTimeRange);
     };
 
-    // Process regular hours and fill internalOpeningHours
+    // Process regular hours and fill openingHoursOfDays
     for (const [day, hours] of Object.entries(packeteryExtendedPoint.openingHours.regular)) {
         const openingHoursRanges = parseOpeningHours(hours as string);
         const dayOfWeek = daysMap[day as keyof typeof daysMap];
-        // noon UTC keeps the date when formatted in a display timezone less than 12 hours ahead of UTC
-        const date = new Date(`${today}T12:00:00Z`);
-        date.setUTCDate(date.getUTCDate() + ((dayOfWeek - currentDayOfWeek + 7) % 7));
 
-        openingHoursOfDays.push({
-            date: date.toISOString(),
-            dayOfWeek,
-            openingHoursRanges,
-        });
+        openingHoursOfDays.push({ dayOfWeek, openingHoursRanges });
     }
 
-    // Sort the days so that the current day is first and the rest follow sequentially
-    openingHoursOfDays.sort((a, b) => {
-        return ((a.dayOfWeek - currentDayOfWeek + 7) % 7) - ((b.dayOfWeek - currentDayOfWeek + 7) % 7);
-    });
-
-    const { exceptionDays } = packeteryExtendedPoint;
-
-    return {
-        status: getPickupPlaceOpeningStatus({ openingHoursOfDays, exceptionDays }, now, timezone),
-        dayOfWeek: currentDayOfWeek,
-        openingHoursOfDays,
-        exceptionDays,
-    };
+    return getCurrentPickupPlaceOpeningHours(
+        { openingHoursOfDays, exceptionDays: packeteryExtendedPoint.exceptionDays },
+        new Date(),
+        timezone,
+    );
 };
 export const isEmailTransport = (transportTypeCode: string | undefined) => transportTypeCode === 'email';

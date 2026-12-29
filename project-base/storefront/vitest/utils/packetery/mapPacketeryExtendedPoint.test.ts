@@ -104,6 +104,6 @@ describe('mapPacketeryExtendedPoint', () => {
         expect(packeteryPoint.openingHours.dayOfWeek).toBe(7);
         expect(
             packeteryPoint.openingHours.openingHoursOfDays.map(({ date }) => dateFormatter.format(new Date(date))),
-        ).toEqual(['2026-11-29', '2026-12-05']);
+        ).toEqual(['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05']);
     });
 });
