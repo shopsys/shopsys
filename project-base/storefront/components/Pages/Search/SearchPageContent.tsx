@@ -7,7 +7,6 @@ import { SearchContent } from 'components/Pages/Search/SearchContent';
 import { TIDs } from 'cypress/tids';
 import { useRouter } from 'next/router';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { isClient } from 'utils/isClient';
 import { getStringFromUrlQuery } from 'utils/parsing/getStringFromUrlQuery';
 import { useCurrentSearchStringQuery } from 'utils/queryParams/useCurrentSearchStringQuery';
 import { SearchProducts } from './SearchProducts';
@@ -25,7 +24,7 @@ export const SearchPageContent: FC<SearchPageContentProps> = ({ searchData, isSe
 
     const searchHeading = `${t('Search results for')} "${getStringFromUrlQuery(router.query.q)}"`;
 
-    if ((isSearchPageFetching || !isClient) && searchString) {
+    if (isSearchPageFetching && searchString) {
         return <SkeletonPageSearch />;
     }
 
@@ -44,7 +43,7 @@ export const SearchPageContent: FC<SearchPageContentProps> = ({ searchData, isSe
 
             {!!searchData && !isSearchPageFetching && searchString && <SearchContent searchResults={searchData} />}
 
-            {!isSearchPageFetching && isClient && searchString && (
+            {!isSearchPageFetching && searchString && (
                 <SearchProducts searchProductsDataFromMainQuery={searchData?.productsSearch} />
             )}
 

@@ -41,6 +41,7 @@ The storefront sends a random `sessionId` in the search input of product searche
 It groups the autocomplete queries with the search that follows, so that it is possible to tell which queries belong to one search.
 
 The session ID lives only in the browser memory until the next full page load (client-side navigation keeps it).
+When the search page itself is opened by a full page load, the storefront server generates the ID, because it sends the first search, and the browser continues with it.
 It is not stored in cookies or any other storage and it is not linked to the customer.
 
 ## Reading the data over MCP

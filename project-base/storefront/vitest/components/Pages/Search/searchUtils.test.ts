@@ -97,6 +97,7 @@ describe('useSearchQuery', () => {
         testState.currentLoadMore = 0;
         testState.requestResolvers = [];
         testState.query.mockReset();
+        testState.readQuery.mockReset();
         testState.query.mockImplementation(
             () =>
                 new Promise<SearchResponse>((resolve) => {
@@ -160,6 +161,32 @@ describe('useSearchQuery', () => {
 
         expect(result.current.searchData).toBe(currentSearchData);
         expect(result.current.isSearchPageFetching).toBe(false);
+    });
+
+    test('renders the search prefetched on the server without sending it again', async () => {
+        const prefetchedSearchData = createSearchData('prefetched');
+        testState.readQuery.mockReturnValue({ data: prefetchedSearchData });
+
+        const { result, rerender } = renderHook(() => useSearchQuery('phone', 'server-session-id'));
+
+        expect(result.current).toEqual({ searchData: prefetchedSearchData, isSearchPageFetching: false });
+        expect(testState.query).not.toHaveBeenCalled();
+
+        testState.currentFilter = { brands: ['brand-uuid'] };
+        rerender();
+
+        await waitFor(() => expect(testState.query).toHaveBeenCalledTimes(1));
+        expect(testState.query.mock.calls[0][1]).toMatchObject({
+            filter: { brands: ['brand-uuid'] },
+            sessionId: 'server-session-id',
+        });
+    });
+
+    test('sends the search when the server prefetched none', async () => {
+        renderHook(() => useSearchQuery('phone'));
+
+        await waitFor(() => expect(testState.query).toHaveBeenCalledTimes(1));
+        expect(testState.readQuery).not.toHaveBeenCalled();
     });
 });
 
