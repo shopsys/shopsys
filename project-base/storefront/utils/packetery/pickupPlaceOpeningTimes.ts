@@ -1,13 +1,14 @@
 import { createIntlDateTimeFormatter } from 'utils/formaters/createIntlDateTimeFormatter';
-import { PacketeryExceptionDay, StoreOrPacketeryPoint } from './types';
+import { PacketeryExceptionDay, RegularOpeningHoursOfDay, StoreOrPacketeryPoint } from './types';
 
-type StoredOpeningHours = StoreOrPacketeryPoint['openingHours'];
-
-export type PickupPlaceOpeningHours = Pick<StoredOpeningHours, 'exceptionDays'> & {
-    openingHoursOfDays: Omit<StoredOpeningHours['openingHoursOfDays'][number], 'date'>[];
+export type PickupPlaceOpeningHours = Pick<
+    StoreOrPacketeryPoint['openingHours'],
+    'exceptionDays' | 'regularOpeningHoursOfDays'
+> & {
+    openingHoursOfDays: RegularOpeningHoursOfDay[];
 };
 
-type OpeningHoursRange = PickupPlaceOpeningHours['openingHoursOfDays'][number]['openingHoursRanges'][number];
+type OpeningHoursRange = RegularOpeningHoursOfDay['openingHoursRanges'][number];
 
 const LAST_MINUTE_OF_DAY = '23:59';
 const END_OF_DAY = '24:00';
@@ -37,6 +38,16 @@ export const getDateAndTimeInTimezone = (moment: Date, timezone: string): { date
 export const getIsoDayOfWeekOfDate = (date: string): number => new Date(`${date}T00:00:00Z`).getUTCDay() || 7;
 
 /**
+ * Returns the YYYY-MM-DD date the given number of days after the YYYY-MM-DD date
+ */
+export const addDaysToDate = (date: string, days: number): string => {
+    const shiftedDate = new Date(`${date}T00:00:00Z`);
+    shiftedDate.setUTCDate(shiftedDate.getUTCDate() + days);
+
+    return shiftedDate.toISOString().split('T')[0];
+};
+
+/**
  * Returns the first and the last YYYY-MM-DD date of the exception day,
  * the widget reports them as date-times like 2026-12-24T00:00:00 and only their dates matter
  */
@@ -46,18 +57,28 @@ export const getExceptionDayDates = ({ from, to }: PacketeryExceptionDay): { fir
 });
 
 /**
- * Returns the opening hours ranges of the YYYY-MM-DD date, an exception day takes precedence over the regular day
- * of the week.
+ * Returns the opening hours of the days of the week without the exception days. The days themselves are regular
+ * for a point just reported by the widget and for one stored before the regular hours were kept separately.
+ */
+export const getRegularOpeningHoursOfDays = (openingHours: PickupPlaceOpeningHours): RegularOpeningHoursOfDay[] =>
+    openingHours.regularOpeningHoursOfDays ?? openingHours.openingHoursOfDays;
+
+/**
+ * Returns the opening hours ranges of the YYYY-MM-DD date for comparing with a time.
  * The closing time 23:59 is returned as 24:00, because nonstop places are stored as 00:00–23:59 and the end of a range
  * is exclusive.
  */
 export const getOpeningHoursRangesOnDate = (openingHours: PickupPlaceOpeningHours, date: string): OpeningHoursRange[] =>
-    getStoredOpeningHoursRangesOnDate(openingHours, date).map(({ openingTime, closingTime }) => ({
+    getDisplayedOpeningHoursRangesOnDate(openingHours, date).map(({ openingTime, closingTime }) => ({
         openingTime,
         closingTime: closingTime === LAST_MINUTE_OF_DAY ? END_OF_DAY : closingTime,
     }));
 
-const getStoredOpeningHoursRangesOnDate = (
+/**
+ * Returns the opening hours ranges of the YYYY-MM-DD date as the customer sees them, an exception day takes precedence
+ * over the regular day of the week and the days the widget leaves out are closed
+ */
+export const getDisplayedOpeningHoursRangesOnDate = (
     openingHours: PickupPlaceOpeningHours,
     date: string,
 ): OpeningHoursRange[] => {
@@ -74,9 +95,9 @@ const getStoredOpeningHoursRangesOnDate = (
     }
 
     const dayOfWeek = getIsoDayOfWeekOfDate(date);
-
-    return (
-        openingHours.openingHoursOfDays.find((openingHoursOfDay) => openingHoursOfDay.dayOfWeek === dayOfWeek)
-            ?.openingHoursRanges ?? []
+    const regularOpeningHoursOfDay = getRegularOpeningHoursOfDays(openingHours).find(
+        (openingHoursOfDay) => openingHoursOfDay.dayOfWeek === dayOfWeek,
     );
+
+    return regularOpeningHoursOfDay?.openingHoursRanges ?? [];
 };

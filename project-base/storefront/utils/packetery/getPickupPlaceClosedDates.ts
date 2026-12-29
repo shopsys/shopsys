@@ -1,4 +1,4 @@
-import { getDateAndTimeInTimezone, getOpeningHoursRangesOnDate } from './pickupPlaceOpeningTimes';
+import { addDaysToDate, getDateAndTimeInTimezone, getOpeningHoursRangesOnDate } from './pickupPlaceOpeningTimes';
 import { StoreOrPacketeryPoint } from './types';
 
 /**
@@ -26,10 +26,8 @@ export const getPickupPlaceClosedDates = (
     const { date: today, time: currentTime } = getDateAndTimeInTimezone(now, timezone);
 
     for (let daysAhead = 0; daysAhead < CLOSED_DATES_DAYS_AHEAD; daysAhead++) {
-        const date = new Date(`${today}T00:00:00Z`);
-        date.setUTCDate(date.getUTCDate() + daysAhead);
-        const formattedDate = date.toISOString().split('T')[0];
-        const closingTimes = getOpeningHoursRangesOnDate(pickupPlace.openingHours, formattedDate).map(
+        const date = addDaysToDate(today, daysAhead);
+        const closingTimes = getOpeningHoursRangesOnDate(pickupPlace.openingHours, date).map(
             ({ closingTime }) => closingTime,
         );
 
@@ -38,7 +36,7 @@ export const getPickupPlaceClosedDates = (
             daysAhead === 0 ? closingTimes.some((closingTime) => closingTime > currentTime) : closingTimes.length > 0;
 
         if (!isOpen) {
-            closedDates.push(formattedDate);
+            closedDates.push(date);
         }
     }
 

@@ -1,7 +1,7 @@
 import { mapPacketeryExtendedPoint } from 'utils/packetery';
 import { getPickupPlaceClosedDates } from 'utils/packetery/getPickupPlaceClosedDates';
 import { PacketeryExtendedPoint, StoreOrPacketeryPoint } from 'utils/packetery/types';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const TIMEZONE = 'Europe/Prague';
 
@@ -23,6 +23,10 @@ const pickupPlace = {
 } as unknown as StoreOrPacketeryPoint;
 
 describe('getPickupPlaceClosedDates', () => {
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
     it('returns the regularly closed days and the exception days within the following 60 days', () => {
         // Friday 11:00 in Prague, the place is still open today
         const closedDates = getPickupPlaceClosedDates(pickupPlace, new Date('2026-11-27T10:00:00Z'), TIMEZONE);
@@ -142,5 +146,39 @@ describe('getPickupPlaceClosedDates', () => {
         const closedDates = getPickupPlaceClosedDates(packeteryPoint, new Date('2026-11-27T10:00:00Z'), TIMEZONE);
 
         expect(closedDates.slice(0, 2)).toEqual(['2026-11-28', '2026-11-29']);
+    });
+
+    it('considers a selected Packeta point closed only on the dates of its exception days, not every week', () => {
+        const now = new Date('2026-11-27T10:00:00Z');
+        const everyDay = '08:00–18:00';
+
+        // the point is mapped at the time of the selection
+        vi.useFakeTimers();
+        vi.setSystemTime(now);
+
+        const packeteryPoint = mapPacketeryExtendedPoint(
+            {
+                id: 13789,
+                zip: '102 00',
+                country: 'cz',
+                openingHours: {
+                    regular: {
+                        monday: everyDay,
+                        tuesday: everyDay,
+                        wednesday: everyDay,
+                        thursday: everyDay,
+                        friday: everyDay,
+                        saturday: everyDay,
+                        sunday: everyDay,
+                    },
+                },
+                exceptionDays: [{ from: '2026-11-28T00:00:00', to: '2026-11-29T00:00:00', times: [] }],
+            } as unknown as PacketeryExtendedPoint,
+            TIMEZONE,
+        );
+
+        const closedDates = getPickupPlaceClosedDates(packeteryPoint, now, TIMEZONE);
+
+        expect(closedDates).toEqual(['2026-11-28', '2026-11-29']);
     });
 });
