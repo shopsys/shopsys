@@ -18,8 +18,8 @@ vi.mock('components/Blocks/OpeningHours/OpeningHours', () => ({
     OpeningHours: () => <div>Store opening hours detail</div>,
 }));
 
-vi.mock('components/Blocks/OpeningHours/OpeningHoursToday', () => ({
-    default: () => <div>7 AM - 5 PM</div>,
+vi.mock('components/Blocks/OpeningHours/NearestOpeningHours', () => ({
+    NearestOpeningHours: () => <div>7 AM - 5 PM</div>,
 }));
 
 vi.mock('components/Blocks/OpeningHours/OpeningStatus', () => ({

@@ -52,7 +52,7 @@ const getOverviewPoints = (origin: MapPoint | null, nearestStore: StoreOrPackete
     return nearestStorePoint === null ? [origin] : [origin, nearestStorePoint];
 };
 
-const getStorePoint = (store: StoreOrPacketeryPoint | null): MapPoint | null => {
+export const getStorePoint = (store: StoreOrPacketeryPoint | null): MapPoint | null => {
     const latitude = parseFloat(store?.latitude ?? '');
     const longitude = parseFloat(store?.longitude ?? '');
 

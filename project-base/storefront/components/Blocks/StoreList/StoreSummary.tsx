@@ -1,7 +1,7 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { ExpectedDeliveryDateInfo } from 'components/Blocks/ExpectedDeliveryDateInfo/ExpectedDeliveryDateInfo';
+import { NearestOpeningHours } from 'components/Blocks/OpeningHours/NearestOpeningHours';
 import { OpeningHoursOfPickupDay } from 'components/Blocks/OpeningHours/OpeningHoursOfPickupDay';
-import OpeningHoursToday from 'components/Blocks/OpeningHours/OpeningHoursToday';
 import { OpeningStatus } from 'components/Blocks/OpeningHours/OpeningStatus';
 import { TIDs } from 'cypress/tids';
 import { type KeyboardEvent, type MouseEvent } from 'react';
@@ -16,7 +16,6 @@ type StoreSummaryProps = {
     formattedDistance: string | null;
     isExpanded: boolean;
     isSelected: boolean;
-    hasTodayOpeningHours: boolean;
     isSelectionMode: boolean;
     unknownDeliveryDateExplanation?: string;
     onClick: (event: MouseEvent<HTMLDivElement>) => void;
@@ -29,7 +28,6 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
     formattedDistance,
     isExpanded,
     isSelected,
-    hasTodayOpeningHours,
     isSelectionMode,
     unknownDeliveryDateExplanation,
     onClick,
@@ -100,12 +98,10 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
                                 <OpeningStatus status={store.openingHours.status} />
                             </span>
 
-                            {hasTodayOpeningHours && (
-                                <OpeningHoursToday
-                                    className="ml-0 shrink-0 text-xs whitespace-nowrap"
-                                    openingHours={store.openingHours}
-                                />
-                            )}
+                            <NearestOpeningHours
+                                className="md:shrink-0 md:whitespace-nowrap"
+                                openingHours={store.openingHours}
+                            />
                         </>
                     )}
 

@@ -14,6 +14,7 @@ vi.mock('utils/i18n/useTranslationWrapper', () => ({
 vi.mock('utils/formatting/useFormatDate', () => ({
     useFormatDate: () => ({
         formatDate: (date: string) => `formatted(${date})`,
+        formatDayAndMonth: (date: string) => `short(${date})`,
     }),
 }));
 
@@ -72,5 +73,31 @@ describe('OpeningHours', () => {
         screen.getAllByRole('listitem').forEach((listItem) => {
             expect(listItem.className).not.toContain('bg-background-accent-less');
         });
+    });
+
+    test('renders a dense table with short dates and without the current status', () => {
+        render(<OpeningHours openingHours={openingHours} variant="table" />);
+
+        expect(getRenderedDayNames().slice(0, 3)).toEqual([
+            'Today short(2026-07-15T00:00:00)',
+            'Tomorrow short(2026-07-16T00:00:00)',
+            'Friday short(2026-07-17T00:00:00)',
+        ]);
+        expect(screen.queryByText('Current opening status')).not.toBeInTheDocument();
+    });
+
+    test('names Monday as tomorrow on Sunday', () => {
+        const [wednesday, thursday] = openingHours.openingHoursOfDays;
+        const openingHoursOnSunday = {
+            ...openingHours,
+            dayOfWeek: 7,
+            openingHoursOfDays: [
+                { ...wednesday, dayOfWeek: 7 },
+                { ...thursday, dayOfWeek: 1 },
+            ],
+        };
+        render(<OpeningHours openingHours={openingHoursOnSunday} />);
+
+        expect(getRenderedDayNames()[1]).toContain('Tomorrow');
     });
 });

@@ -10,6 +10,27 @@ export const isSameLocalDay = (first: Date, second: Date): boolean =>
 export const getIsoDayOfWeek = (date: Date): number => ((date.getDay() + 6) % 7) + 1;
 
 /**
+ * Finds today until the last closing time, then the next day with any opening hours;
+ * the time is compared in the 24-hour format of the API, e.g. "07:00"
+ */
+export const findNearestOpeningDay = (
+    [today, ...nextDays]: OpeningHoursOfDay[],
+    currentTime: string,
+): OpeningHoursOfDay | null => {
+    const isOpenLaterToday = today?.openingHoursRanges.some(({ openingTime, closingTime }) => {
+        const isClosingAfterMidnight = closingTime <= openingTime;
+
+        return isClosingAfterMidnight || closingTime > currentTime;
+    });
+
+    if (isOpenLaterToday) {
+        return today;
+    }
+
+    return nextDays.find(({ openingHoursRanges }) => openingHoursRanges.length > 0) ?? null;
+};
+
+/**
  * Finds the opening hours of the given date; the API provides only the following 7 days,
  * so a farther date falls back to the same day of the week (without the closed days
  * of that specific date)

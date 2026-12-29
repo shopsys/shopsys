@@ -33,7 +33,6 @@ export const StoreListItem: FC<StoreListItemProps> = ({
     const itemRef = useRef<HTMLDivElement>(null);
     const storeInfoId = `store-info-${store.slug.replace(/\//g, '-')}`;
     const distance = store.distance;
-    const hasTodayOpeningHours = store.openingHours.openingHoursOfDays[0].openingHoursRanges.length > 0;
 
     useEffect(() => {
         if (!isSelectionMode) {
@@ -103,7 +102,6 @@ export const StoreListItem: FC<StoreListItemProps> = ({
                 <StoreSummary
                     formattedDistance={formattedDistance}
                     unknownDeliveryDateExplanation={unknownDeliveryDateExplanation}
-                    hasTodayOpeningHours={hasTodayOpeningHours}
                     isExpanded={isExpanded}
                     isSelected={isSelected}
                     isSelectionMode={isSelectionMode}

@@ -16,6 +16,7 @@ describe.each(Object.entries(translationsByLocale))('accessible names in %s', (_
     test.each([
         ['Clear all', 'Clear all active filters'],
         ['Empty', '0 items. Empty cart. Show cart popup'],
+        ['Navigate', 'Navigate to {{storeName}}'],
         ['Only goods in stock', 'Remove filter Availability only goods in stock'],
         ['Remove', 'Remove gift voucher {{ giftVoucherCode }}'],
         ['Remove', 'Remove promo code {{ promoCode }}'],

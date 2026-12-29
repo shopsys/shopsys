@@ -1,4 +1,5 @@
 import { OpeningStatus } from 'components/Blocks/OpeningHours/OpeningStatus';
+import { useOpeningDayName } from 'components/Blocks/OpeningHours/useOpeningDayName';
 import { TIDs } from 'cypress/tids';
 import { TypeOpeningHoursFragment } from 'graphql/requests/stores/fragments/OpeningHoursFragment.generated';
 import { Fragment } from 'react';
@@ -12,7 +13,8 @@ import { twMergeCustom } from 'utils/twMerge';
 export const OpeningHours: FC<{
     openingHours: StoreOrPacketeryPoint['openingHours'] | TypeOpeningHoursFragment;
     className?: string;
-    variant?: 'default' | 'compact';
+    /** The table is dense and leaves out the status, for places where it is already shown */
+    variant?: 'default' | 'compact' | 'table';
     /**
      * When set (even to null), the days are shown as a standard Monday-Sunday week without dates
      * and the day of the pickup is highlighted instead of today
@@ -20,7 +22,12 @@ export const OpeningHours: FC<{
     pickupDate?: Date | null;
 }> = ({ openingHours, className, variant = 'default', pickupDate }) => {
     const { t, lang } = useTranslation();
-    const { formatDate } = useFormatDate();
+    const { formatDate, formatDayAndMonth } = useFormatDate();
+    const getOpeningDayName = useOpeningDayName();
+    const isCompact = variant === 'compact';
+    const isTable = variant === 'table';
+    const isDefault = variant === 'default';
+    const formatDayDate = isTable ? formatDayAndMonth : formatDate;
     const isStandardWeek = pickupDate !== undefined;
     const highlightedDayOfWeek = isStandardWeek
         ? pickupDate !== null
@@ -30,33 +37,6 @@ export const OpeningHours: FC<{
     const openingHoursOfDays = isStandardWeek
         ? [...openingHours.openingHoursOfDays].sort((firstDay, secondDay) => firstDay.dayOfWeek - secondDay.dayOfWeek)
         : openingHours.openingHoursOfDays;
-
-    const dayNames = [
-        t('Monday'),
-        t('Tuesday'),
-        t('Wednesday'),
-        t('Thursday'),
-        t('Friday'),
-        t('Saturday'),
-        t('Sunday'),
-    ];
-
-    const getDayName = (currentDayOfWeek: number, requestedDayOfWeek: number): string => {
-        const dayName = dayNames[requestedDayOfWeek - 1];
-
-        if (isStandardWeek) {
-            return dayName;
-        }
-
-        switch (requestedDayOfWeek - currentDayOfWeek) {
-            case 0:
-                return t('Today');
-            case 1:
-                return t('Tomorrow');
-            default:
-                return dayName;
-        }
-    };
 
     const formatExceptionDayText = (exceptionDay: {
         from: string;
@@ -92,17 +72,21 @@ export const OpeningHours: FC<{
 
             <ul
                 aria-label={t('Opening hours', { ns: 'accessibility' })}
-                className={twMergeCustom('text-text-default flex flex-col gap-1 self-baseline text-xs', className)}
+                className={twMergeCustom(
+                    'text-text-default text-xs',
+                    isTable
+                        ? 'grid grid-cols-[max-content_1fr] gap-x-5 gap-y-1.5'
+                        : 'flex flex-col gap-1 self-baseline',
+                    className,
+                )}
                 data-tid={TIDs.opening_hours}
             >
                 {openingHoursOfDays.map(({ date, dayOfWeek, openingHoursRanges }) => {
                     const isHighlighted = highlightedDayOfWeek === dayOfWeek;
                     const isToday = !isStandardWeek && isHighlighted;
                     const isClosedWholeDay = openingHoursRanges.length === 0;
-                    const isCompact = variant === 'compact';
-                    const dayLabel = isStandardWeek
-                        ? getDayName(openingHours.dayOfWeek, dayOfWeek)
-                        : `${getDayName(openingHours.dayOfWeek, dayOfWeek)} ${formatDate(date)}`;
+                    const dayName = getOpeningDayName(dayOfWeek, isStandardWeek ? null : openingHours.dayOfWeek);
+                    const dayLabel = isStandardWeek ? dayName : `${dayName} ${formatDayDate(date)}`;
 
                     const ariaClosedText = `${dayLabel}, ${t('Closed')}`;
                     const ariaOpenText = `${dayLabel}, ${t('Open')} ${openingHoursRanges
@@ -122,18 +106,24 @@ export const OpeningHours: FC<{
                             aria-current={isToday ? 'date' : undefined}
                             aria-label={dayAriaText}
                             className={twMergeCustom(
-                                'flex list-none flex-col flex-wrap gap-x-5 gap-y-2 rounded-lg sm:flex-row sm:items-center',
-                                isCompact ? 'px-3 py-2' : 'p-2',
-                                isHighlighted && !isCompact && 'bg-background-accent-less',
-                                isHighlighted && isCompact && 'bg-background-default',
-                                !isHighlighted && 'hover:bg-background-more',
+                                'list-none',
+                                isTable
+                                    ? 'col-span-2 grid grid-cols-subgrid'
+                                    : 'flex flex-col flex-wrap gap-x-5 gap-y-2 rounded-lg sm:flex-row sm:items-center',
+                                isTable && isHighlighted && 'font-semibold',
+                                isCompact && 'px-3 py-2',
+                                isCompact && isHighlighted && 'bg-background-default',
+                                isDefault && 'p-2',
+                                isDefault && isHighlighted && 'bg-background-accent-less',
+                                !isTable && !isHighlighted && 'hover:bg-background-more',
                             )}
                         >
                             <span
                                 aria-hidden="true"
                                 className={twMergeCustom(
-                                    'font-secondary font-semibold',
-                                    isCompact ? 'w-36 text-xs' : 'h6 w-44',
+                                    !isTable && 'font-secondary font-semibold',
+                                    isCompact && 'w-36 text-xs',
+                                    isDefault && 'h6 w-44',
                                 )}
                             >
                                 {dayLabel}
@@ -154,7 +144,7 @@ export const OpeningHours: FC<{
                                       })}
                             </span>
 
-                            {isToday && (
+                            {isToday && !isTable && (
                                 <OpeningStatus
                                     className={twMergeCustom('self-baseline sm:self-auto', isCompact && 'text-xs')}
                                     status={openingHours.status}

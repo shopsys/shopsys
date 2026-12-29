@@ -1,4 +1,5 @@
 import {
+    findNearestOpeningDay,
     findOpeningHoursOfDayForDate,
     getIsoDayOfWeek,
     isSameLocalDay,
@@ -10,6 +11,39 @@ const createOpeningHoursOfDay = (date: string, dayOfWeek: number): OpeningHoursO
     date,
     dayOfWeek,
     openingHoursRanges: [{ openingTime: '08:00', closingTime: '18:00' }],
+});
+
+describe('findNearestOpeningDay', () => {
+    const today: OpeningHoursOfDay = {
+        date: '2026-07-18T00:00:00',
+        dayOfWeek: 6,
+        openingHoursRanges: [
+            { openingTime: '07:00', closingTime: '11:00' },
+            { openingTime: '13:00', closingTime: '17:00' },
+        ],
+    };
+    const closedSunday: OpeningHoursOfDay = { date: '2026-07-19T00:00:00', dayOfWeek: 7, openingHoursRanges: [] };
+    const monday = createOpeningHoursOfDay('2026-07-20T00:00:00', 1);
+    const week = [today, closedSunday, monday];
+
+    test.each(['06:30', '09:00', '11:30', '16:59'])('stays on today until the last closing time, at %s', (time) => {
+        expect(findNearestOpeningDay(week, time)).toBe(today);
+    });
+
+    test.each(['17:00', '23:30'])('skips the closed days after the last closing time, at %s', (time) => {
+        expect(findNearestOpeningDay(week, time)).toBe(monday);
+    });
+
+    test('stays on today when the store closes at midnight', () => {
+        const todayUntilMidnight = { ...today, openingHoursRanges: [{ openingTime: '18:00', closingTime: '00:00' }] };
+
+        expect(findNearestOpeningDay([todayUntilMidnight, monday], '20:00')).toBe(todayUntilMidnight);
+    });
+
+    test('finds nothing when the store does not open in the following week', () => {
+        expect(findNearestOpeningDay([closedSunday, closedSunday], '09:00')).toBeNull();
+        expect(findNearestOpeningDay([], '09:00')).toBeNull();
+    });
 });
 
 describe('getIsoDayOfWeek', () => {

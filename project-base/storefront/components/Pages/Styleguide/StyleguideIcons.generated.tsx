@@ -50,6 +50,7 @@ import { LockIcon } from 'components/Basic/Icon/LockIcon';
 import { MailIcon } from 'components/Basic/Icon/MailIcon';
 import { MenuIcon } from 'components/Basic/Icon/MenuIcon';
 import { MinusIcon } from 'components/Basic/Icon/MinusIcon';
+import { NavigationIcon } from 'components/Basic/Icon/NavigationIcon';
 import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { PackageDeliveredIcon } from 'components/Basic/Icon/PackageDeliveredIcon';
 import { PackageUnavailableIcon } from 'components/Basic/Icon/PackageUnavailableIcon';
@@ -270,6 +271,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <MinusIcon className="size-10" />
                 <span className="text-center text-xs break-all">MinusIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <NavigationIcon className="size-10" />
+                <span className="text-center text-xs break-all">NavigationIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <OrderIcon className="size-10" />

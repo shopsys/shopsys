@@ -29,6 +29,9 @@ const setStaticStoreOpeningHours = (data: Partial<TypeStoresQuery & TypeStoreDet
 };
 
 export const useStaticStoreOpeningHours = () => {
+    // The list shows the opening hours of the nearest open day, which depends on the current time.
+    cy.clock(new Date(getStaticOpeningHoursOfDays()[0].date).getTime(), ['Date']);
+
     cy.intercept('POST', /\/graphql\/(StoresQuery|StoreDetailQuery)$/, (req) => {
         req.reply((response) => {
             setStaticStoreOpeningHours(response.body.data);
