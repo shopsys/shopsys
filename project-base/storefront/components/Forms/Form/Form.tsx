@@ -57,6 +57,8 @@ export const Form: FC<FormProps> = ({
     return (
         /* biome-ignore lint/a11y/noNoninteractiveElementInteractions: Form submission belongs on the form element. */
         <form
+            // Submitted natively before the scripts load, the default GET would put the values, passwords included, into the URL.
+            method="post"
             noValidate
             className={className}
             data-tid={tid}
