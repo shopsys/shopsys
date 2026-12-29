@@ -56,7 +56,7 @@ export const ContactInformationSendOrderButton: FC = () => {
             <FormBlockAgreements className="pb-0">
                 <div className="font-secondary text-sm font-semibold">
                     <Trans
-                        defaultTrans="By clicking on the Send order button, you agree with <lnk1>terms and conditions</lnk1> of the e-shop and with the <lnk2>processing of personal data</lnk2>."
+                        defaultTrans="By clicking on the Submit order button, you agree with <lnk1>terms and conditions</lnk1> of the e-shop and with the <lnk2>processing of personal data</lnk2>."
                         i18nKey="ContactInformationInfo"
                         components={{
                             lnk1: termsAndConditionsArticleUrl ? (
