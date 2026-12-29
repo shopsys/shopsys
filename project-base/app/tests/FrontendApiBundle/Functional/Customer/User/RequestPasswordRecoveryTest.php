@@ -8,6 +8,7 @@ use App\DataFixtures\Demo\CustomerUserDataFixture;
 use App\FrontendApi\Model\Component\Constraints\ExistingEmail;
 use App\Model\Customer\User\CustomerUser;
 use Override;
+use Symfony\Component\Validator\Constraints\NotBlank;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
 class RequestPasswordRecoveryTest extends GraphQlTestCase
@@ -45,6 +46,15 @@ class RequestPasswordRecoveryTest extends GraphQlTestCase
     public function testRequestPasswordRecoveryForNotExistingUser(): void
     {
         $this->assertValidationErrorForNotExistingEmail($this->getPasswordRecoveryResponse(self::NOT_EXISTING_EMAIL));
+    }
+
+    public function testRequestPasswordRecoveryForBlankEmail(): void
+    {
+        $response = $this->getPasswordRecoveryResponse('');
+
+        $this->assertResponseContainsArrayOfErrors($response);
+        $validationErrors = $this->getErrorsExtensionValidationFromResponse($response);
+        $this->assertSame(NotBlank::IS_BLANK_ERROR, $validationErrors['email'][0]['code']);
     }
 
     public function testSuccessfulRequestsAreRateLimitedPerNormalizedEmail(): void
