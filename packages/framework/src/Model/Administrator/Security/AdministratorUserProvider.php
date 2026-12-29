@@ -76,6 +76,11 @@ class AdministratorUserProvider implements UserProviderInterface
             throw new AuthenticationExpiredException();
         }
 
+        // Symfony does not compare passwords while the login waits for the two-factor authentication code
+        if ($freshAdministrator !== null && $freshAdministrator->getPassword() !== $administrator->getPassword()) {
+            throw new AuthenticationExpiredException('Password of the admin was changed.');
+        }
+
         if ($administrator instanceof TimelimitLoginInterface) {
             if ($this->clock->now()->getTimestamp() - $administrator->getLastActivity()->getTimestamp() > 3600 * 5) {
                 throw new AuthenticationExpiredException('Admin was too long inactive.');

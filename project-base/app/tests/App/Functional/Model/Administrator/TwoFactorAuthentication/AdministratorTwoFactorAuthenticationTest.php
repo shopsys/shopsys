@@ -8,6 +8,7 @@ use App\Model\Administrator\Administrator;
 use App\Model\Administrator\AdministratorTwoFactorAuthenticationFacade;
 use OTPHP\TOTP;
 use Override;
+use Shopsys\FrameworkBundle\Model\Administrator\AdministratorPasswordFacade;
 use Symfony\Component\Clock\DatePoint;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Tests\App\Test\ApplicationTestCase;
@@ -30,6 +31,11 @@ final class AdministratorTwoFactorAuthenticationTest extends ApplicationTestCase
      * @inject
      */
     private AdministratorTwoFactorAuthenticationFacade $administratorTwoFactorAuthenticationFacade;
+
+    /**
+     * @inject
+     */
+    private AdministratorPasswordFacade $administratorPasswordFacade;
 
     private int $lastIpAddressPart = 0;
 
@@ -160,6 +166,20 @@ final class AdministratorTwoFactorAuthenticationTest extends ApplicationTestCase
 
         $this->submitCode($client, $this->getApplicationCode());
         $this->assertTrue($this->isLoggedIn($client));
+    }
+
+    public function testPasswordChangeEndsUnfinishedLogin(): void
+    {
+        self::mockTime();
+        $this->enableApplication();
+        $client = $this->submitPassword();
+        $client->request('GET', self::CODE_FORM_URL);
+        $this->assertResponseStatusCodeSame(200);
+
+        $this->administratorPasswordFacade->setPassword($this->getAdministrator(), 'another-password');
+
+        $client->request('GET', self::CODE_FORM_URL);
+        $this->assertResponseRedirects();
     }
 
     private function submitPassword(): Client
