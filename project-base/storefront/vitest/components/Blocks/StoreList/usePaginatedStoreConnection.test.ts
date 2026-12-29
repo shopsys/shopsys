@@ -40,8 +40,9 @@ vi.mock('utils/useDebounce', () => ({
 }));
 
 const renderStoreConnectionHook = () =>
-    renderHook(() =>
+    renderHook(({ pageSize }: { pageSize?: number | null } = {}) =>
         usePaginatedStoreConnection<{ stores: TypeListedStoreConnectionFragment | null }>({
+            pageSize,
             queryDocument: {} as DocumentNode,
             getStoreConnectionFromData: (data) => data?.stores,
         }),
@@ -72,6 +73,14 @@ describe('usePaginatedStoreConnection', () => {
 
     afterEach(() => {
         vi.unstubAllGlobals();
+    });
+
+    test('loads all stores at once without the page size', () => {
+        const { rerender } = renderStoreConnectionHook();
+        expect(getLatestQueryVariables()).toMatchObject({ first: 10 });
+
+        rerender({ pageSize: null });
+        expect(getLatestQueryVariables()).toMatchObject({ first: null });
     });
 
     test('uses default user coordinates when there is no search text', () => {

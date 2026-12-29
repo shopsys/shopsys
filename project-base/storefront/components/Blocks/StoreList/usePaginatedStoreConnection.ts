@@ -30,6 +30,8 @@ type UsePaginatedStoreConnectionProps<TData, TAdditionalQueryVariables extends R
     additionalQueryVariables?: TAdditionalQueryVariables;
     getStoreConnectionFromData: (data: TData | undefined) => TypeListedStoreConnectionFragment | null | undefined;
     requestPolicy?: RequestPolicy;
+    /** Null loads all stores at once */
+    pageSize?: number | null;
 };
 
 export const usePaginatedStoreConnection = <
@@ -40,6 +42,7 @@ export const usePaginatedStoreConnection = <
     additionalQueryVariables,
     getStoreConnectionFromData,
     requestPolicy,
+    pageSize = STORE_LIST_PAGE_SIZE,
 }: UsePaginatedStoreConnectionProps<TData, TAdditionalQueryVariables>) => {
     type QueryVariables = StoreConnectionQueryVariables & TAdditionalQueryVariables;
 
@@ -83,10 +86,10 @@ export const usePaginatedStoreConnection = <
                 ...additionalQueryVariables,
                 searchText: normalizedSearchTextValue || null,
                 coordinates: isDistanceFromSearchText ? null : userCoordinates,
-                first: STORE_LIST_PAGE_SIZE,
+                first: pageSize,
                 after: null,
             }) as QueryVariables,
-        [additionalQueryVariables, isDistanceFromSearchText, normalizedSearchTextValue, userCoordinates],
+        [additionalQueryVariables, isDistanceFromSearchText, normalizedSearchTextValue, pageSize, userCoordinates],
     );
     const queryKey = JSON.stringify(queryVariables);
     const queryKeyRef = useRef(queryKey);
@@ -228,6 +231,7 @@ export const usePaginatedStoreConnection = <
     };
 
     return {
+        data,
         appliedSearchTextValue: normalizedSearchTextValue,
         isDistanceFromSearchText,
         isFetchingStores: isStoreConnectionFetching || isSearchTextDebouncing,

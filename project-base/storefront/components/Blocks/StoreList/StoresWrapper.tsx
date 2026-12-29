@@ -1,5 +1,6 @@
 import { GoogleMap } from 'components/Basic/GoogleMap/GoogleMap';
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
+import { StoreListToolbar } from 'components/Blocks/StoreList/StoreListToolbar';
 import { StoreSearchList } from 'components/Blocks/StoreList/StoreSearchList';
 import { Webline } from 'components/Layout/Webline/Webline';
 import { TIDs } from 'cypress/tids';
@@ -10,6 +11,7 @@ import { useSessionStore } from 'store/useSessionStore';
 import { MapMarker } from 'types/map';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { mapConnectionEdges } from 'utils/mappers/connection';
+import { isOpenNow } from 'utils/openingHours/openingHoursOfDay';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { twMergeCustom } from 'utils/twMerge';
 import type { StoreListUserLocation } from './usePaginatedStoreConnection';
@@ -29,7 +31,11 @@ type StoresWrapperProps = {
     userLocation: StoreListUserLocation;
     scrollableTargetId?: string;
     storeConnectionErrorMessage?: string;
+    totalStoresCount?: number;
+    isOpenNowFilterActive?: boolean;
     onLoadMoreStoresCallback?: () => void;
+    /** The filter is offered only with this callback, it expects all stores to be loaded while it is active */
+    onOpenNowFilterChange?: (isOpenNowFilterActive: boolean) => void;
     onSearchTextCallback: (searchText: string) => void;
     onUserCoordinatesCallback?: (coordinates: TypeCoordinates | null) => void;
     onSelectStoreCallback?: (storeUuid: string | null) => void;
@@ -49,7 +55,10 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
     userLocation,
     scrollableTargetId,
     storeConnectionErrorMessage,
+    totalStoresCount,
+    isOpenNowFilterActive = false,
     onLoadMoreStoresCallback,
+    onOpenNowFilterChange,
     onSearchTextCallback,
     onUserCoordinatesCallback,
     onSelectStoreCallback,
@@ -62,7 +71,17 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
     const selectedStore = isControlledSelection ? (selectedStoreUuid ?? null) : internalSelectedStoreUuid;
     const shouldAllowStoreSelection = onSelectStoreCallback !== undefined;
 
-    const mappedStores = useMemo(() => (stores === null ? null : mapConnectionEdges(stores.edges || [])), [stores]);
+    const loadedStores = useMemo(
+        () => (stores === null ? null : mapConnectionEdges<StoreOrPacketeryPoint>(stores.edges || [])),
+        [stores],
+    );
+    const mappedStores = useMemo(
+        () =>
+            isOpenNowFilterActive
+                ? loadedStores?.filter(({ openingHours }) => isOpenNow(openingHours.status))
+                : loadedStores,
+        [isOpenNowFilterActive, loadedStores],
+    );
     const displayedStores = useMemo(() => {
         if (mappedStores === null || mappedStores === undefined || priorityStore === null) {
             return mappedStores;
@@ -75,7 +94,9 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
     }, [mappedStores, priorityStore]);
     const displayedStoreList = displayedStores ?? [];
     const loadedStoresCount = mappedStores?.length ?? 0;
-    const nearestStore = mappedStores?.[0] ?? null;
+    // the filter must not move the map, so the nearest store may be a closed one
+    const nearestStore = loadedStores?.[0] ?? null;
+    const nearestListedStore = mappedStores?.[0] ?? null;
     const searchCoordinates = isDistanceFromSearchText ? (stores?.searchCoordinates ?? null) : null;
     const isSortedByClickedStore =
         !isDistanceFromSearchText && !!userCoordinates && userCoordinates !== defaultUserCoordinates;
@@ -86,6 +107,12 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
         // the visitor already sees the clicked store on the map, so there is no reason to move it
         isOverviewKept: !isStoreListSettled || isSortedByClickedStore,
     });
+    const areAllStoresLoaded = stores?.pageInfo.hasNextPage === false;
+    const areClosedStoresHiddenOnMap = isOpenNowFilterActive && areAllStoresLoaded;
+    const visibleMarkerIdentifiers = useMemo(
+        () => (areClosedStoresHiddenOnMap ? mappedStores?.map(({ identifier }) => identifier) : undefined),
+        [areClosedStoresHiddenOnMap, mappedStores],
+    );
     const isStoreDisplayed = (uuid: string) => displayedStoreList.some((store) => store.identifier === uuid);
     const isOpenedStoreGone =
         isStoreListSettled &&
@@ -101,7 +128,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
     }, [isOpenedStoreGone]);
 
     const shouldShowSearchMarker =
-        searchCoordinates !== null && nearestStore !== null && !isStoreAtPoint(nearestStore, searchCoordinates);
+        searchCoordinates !== null && nearestStore !== null && !isStoreAtPoint(nearestListedStore, searchCoordinates);
     const searchMapMarker = shouldShowSearchMarker
         ? {
               name: appliedSearchTextValue.trim(),
@@ -148,6 +175,17 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
 
     const shouldShowMap = stores !== null;
 
+    const openStoresCount = isStoreListSettled && areAllStoresLoaded ? loadedStoresCount : null;
+    const isSortedByDistance = typeof nearestStore?.distance === 'number';
+    const toolbar = onOpenNowFilterChange !== undefined && stores !== null && (
+        <StoreListToolbar
+            isOpenNowFilterActive={isOpenNowFilterActive}
+            isSortedByDistance={isSortedByDistance}
+            storesCount={isOpenNowFilterActive ? openStoresCount : (totalStoresCount ?? null)}
+            onOpenNowFilterChange={onOpenNowFilterChange}
+        />
+    );
+
     const content = (
         <div className={twMergeCustom('flex flex-col', isPickupSelectionVariant ? 'min-h-full' : 'min-h-0')}>
             {!isPickupSelectionVariant && <h1 className="mb-4">{t('Stores')}</h1>}
@@ -163,6 +201,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                     isDistanceFromSearchText={isDistanceFromSearchText}
                     isFetchingStores={isFetchingStores}
                     isLoadingMoreStores={isLoadingMoreStores}
+                    isOpenNowFilterActive={isOpenNowFilterActive}
                     itemMode={isPickupSelectionVariant ? 'selectOnItemClick' : 'default'}
                     loadedStoresCount={loadedStoresCount}
                     scrollableTargetId={scrollableTargetId}
@@ -170,6 +209,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                     selectedStoreUuid={selectedStore}
                     storeConnectionErrorMessage={storeConnectionErrorMessage}
                     stores={stores}
+                    toolbar={toolbar}
                     userLocation={userLocation}
                     onLoadMoreStoresCallback={onLoadMoreStoresCallback}
                     onSearchTextCallback={onSearchTextCallback}
@@ -201,6 +241,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                                 gestureHandling={isPickupSelectionVariant ? 'cooperative' : undefined}
                                 markers={isPickupSelectionVariant ? displayedStoreList : undefined}
                                 userCoordinates={defaultUserCoordinates}
+                                visibleMarkerIdentifiers={visibleMarkerIdentifiers}
                             />
                         ) : (
                             <Skeleton className="bg-skeleton-less size-full" />

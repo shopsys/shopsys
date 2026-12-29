@@ -36,6 +36,8 @@ type GoogleMapProps = {
     focusPoints?: MapPoint[];
     userCoordinates?: MapPoint | null;
     additionalMarker?: MapMarkerNullable | null;
+    /** Hides the other markers without moving the map */
+    visibleMarkerIdentifiers?: string[];
     gestureHandling?: 'auto' | 'cooperative' | 'greedy' | 'none';
 };
 
@@ -87,6 +89,7 @@ export const GoogleMap: FC<GoogleMapProps> = ({
     focusPoints,
     userCoordinates = null,
     additionalMarker = null,
+    visibleMarkerIdentifiers,
     gestureHandling,
 }) => {
     const googleMapApiKey = getPublicConfigProperty('googleMapApiKey');
@@ -112,12 +115,20 @@ export const GoogleMap: FC<GoogleMapProps> = ({
             ) ?? []) as MapMarker[],
         [effectiveMarkers],
     );
-    const activeMarker = validMarkers.find((marker) => getMarkerIdentifier(marker) === activeMarkerIdentifier) ?? null;
+    const visibleMarkers = useMemo(
+        () =>
+            visibleMarkerIdentifiers === undefined
+                ? validMarkers
+                : validMarkers.filter((marker) => visibleMarkerIdentifiers.includes(getMarkerIdentifier(marker))),
+        [validMarkers, visibleMarkerIdentifiers],
+    );
+    const activeMarker =
+        visibleMarkers.find((marker) => getMarkerIdentifier(marker) === activeMarkerIdentifier) ?? null;
     const activeMarkerLatitude = parseCoordinate(activeMarker?.latitude);
     const activeMarkerLongitude = parseCoordinate(activeMarker?.longitude);
     const markersClusterConfig: PointFeature<MarkerProperties>[] = useMemo(
-        () => validMarkers.map(markerMapper),
-        [validMarkers],
+        () => visibleMarkers.map(markerMapper),
+        [visibleMarkers],
     );
     const pointsToFit = useMemo(
         () => (focusPoints !== undefined && focusPoints.length > 0 ? focusPoints : validMarkers.map(mapMarkerToPoint)),

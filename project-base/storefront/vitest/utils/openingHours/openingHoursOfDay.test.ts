@@ -1,7 +1,9 @@
+import { TypeStoreOpeningStatusEnum } from 'graphql/types';
 import {
     findNearestOpeningDay,
     findOpeningHoursOfDayForDate,
     getIsoDayOfWeek,
+    isOpenNow,
     isSameLocalDay,
     OpeningHoursOfDay,
 } from 'utils/openingHours/openingHoursOfDay';
@@ -11,6 +13,17 @@ const createOpeningHoursOfDay = (date: string, dayOfWeek: number): OpeningHoursO
     date,
     dayOfWeek,
     openingHoursRanges: [{ openingTime: '08:00', closingTime: '18:00' }],
+});
+
+describe('isOpenNow', () => {
+    test.each([
+        [TypeStoreOpeningStatusEnum.Open, true],
+        [TypeStoreOpeningStatusEnum.ClosedSoon, true],
+        [TypeStoreOpeningStatusEnum.OpenSoon, false],
+        [TypeStoreOpeningStatusEnum.Closed, false],
+    ])('takes a store with the status %s as open: %s', (status, isOpen) => {
+        expect(isOpenNow(status)).toBe(isOpen);
+    });
 });
 
 describe('findNearestOpeningDay', () => {

@@ -11,7 +11,14 @@ export const SkeletonPageStores: FC = () => (
             <Skeleton className="mb-4 h-8 w-40 lg:h-10" />
 
             <div className="vl:grid-cols-2 vl:grid-rows-[auto_1fr] vl:gap-x-5 grid grid-cols-1 gap-y-2.5">
-                <Skeleton className="h-12" />
+                <div>
+                    <Skeleton className="h-12" />
+
+                    <div className="mt-4 mb-1.5 flex justify-between">
+                        <Skeleton className="h-6 w-32" />
+                        <Skeleton className="h-6 w-28" />
+                    </div>
+                </div>
 
                 <Skeleton className="vl:col-start-2 vl:row-span-2 vl:row-start-1 vl:aspect-square vl:h-auto h-64 w-full rounded-xl" />
 

@@ -8,7 +8,7 @@ import { GtmPageType } from 'gtm/enums/GtmPageType';
 import { useGtmStaticPageReadyEvent } from 'gtm/factories/useGtmStaticPageReadyEvent';
 import { useGtmPageReadyEvent } from 'gtm/utils/pageReadyEvents/useGtmPageReadyEvent';
 import dynamic from 'next/dynamic';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getServerSidePropsWrapper } from 'utils/serverSide/getServerSidePropsWrapper';
 import { initServerSideProps, ServerSidePropsType } from 'utils/serverSide/initServerSideProps';
@@ -20,8 +20,11 @@ const StoresWrapper = dynamic(() =>
 const StoresPage: FC<ServerSidePropsType> = () => {
     const { t } = useTranslation();
     const getStoreConnectionFromData = useCallback((data: TypeStoresQuery | undefined) => data?.stores, []);
+    const [isOpenNowFilterActive, setIsOpenNowFilterActive] = useState(false);
+    const [shouldLoadAllStores, setShouldLoadAllStores] = useState(false);
     const {
         appliedSearchTextValue,
+        data: storesData,
         isDistanceFromSearchText,
         isFetchingStores,
         isInitialStoresFetching,
@@ -38,9 +41,17 @@ const StoresPage: FC<ServerSidePropsType> = () => {
         queryDocument: StoresQueryDocument,
         requestPolicy: 'cache-and-network',
         getStoreConnectionFromData,
+        pageSize: shouldLoadAllStores ? null : STORE_LIST_PAGE_SIZE,
     });
     const breadcrumbs: TypeBreadcrumbFragment[] = [{ __typename: 'Link', name: t('Department stores'), slug: '' }];
     const storeConnectionErrorMessage = t('Stores could not be loaded. Please try again later.');
+
+    const changeOpenNowFilter = (isActive: boolean) => {
+        setIsOpenNowFilterActive(isActive);
+        // The API does not filter by the opening hours, so all stores are needed to find the open ones. They stay loaded
+        // after the filter is turned off, so a store opened in the meantime does not disappear from the list.
+        setShouldLoadAllStores(isActive || !storeConnectionError);
+    };
 
     const gtmStaticPageReadyEvent = useGtmStaticPageReadyEvent(GtmPageType.stores, breadcrumbs);
     useGtmPageReadyEvent(gtmStaticPageReadyEvent);
@@ -52,12 +63,15 @@ const StoresPage: FC<ServerSidePropsType> = () => {
                 isDistanceFromSearchText={isDistanceFromSearchText}
                 isFetchingStores={isFetchingStores}
                 isLoadingMoreStores={isLoadingMoreStores}
+                isOpenNowFilterActive={isOpenNowFilterActive}
                 searchTextValue={searchTextValue}
                 storeConnectionErrorMessage={storeConnectionError ? storeConnectionErrorMessage : undefined}
                 stores={stores}
+                totalStoresCount={storesData?.stores.totalCount}
                 userCoordinates={userCoordinates}
                 userLocation={userLocation}
                 onLoadMoreStoresCallback={loadMoreStores}
+                onOpenNowFilterChange={changeOpenNowFilter}
                 onSearchTextCallback={setSearchTextValue}
                 onUserCoordinatesCallback={setUserCoordinates}
             />

@@ -140,6 +140,18 @@ describe('GoogleMap', () => {
         expect(map.panTo).not.toHaveBeenCalled();
     });
 
+    test('hides the markers left out by a filter and stays in place', () => {
+        const { rerender } = render(<GoogleMap markers={markers} />);
+        map.fitBounds.mockClear();
+
+        rerender(<GoogleMap markers={markers} visibleMarkerIdentifiers={['plzen']} />);
+
+        expect(screen.getByRole('button', { name: 'Plzeň' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Ostrava' })).not.toBeInTheDocument();
+        expect(map.fitBounds).not.toHaveBeenCalled();
+        expect(map.panTo).not.toHaveBeenCalled();
+    });
+
     test('zooms out to an active marker out of the view', () => {
         const focusPoints = [visitor, ostravaPoint];
         map.getBounds.mockReturnValue(createBounds({ lat: 49.6, lng: 18 }, { lat: 49.9, lng: 18.4 }));

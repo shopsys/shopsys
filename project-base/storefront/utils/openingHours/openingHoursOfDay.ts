@@ -1,4 +1,5 @@
 import { TypeListedStoreFragment } from 'graphql/requests/stores/fragments/ListedStoreFragment.generated';
+import { TypeStoreOpeningStatusEnum } from 'graphql/types';
 
 export type OpeningHoursOfDay = TypeListedStoreFragment['openingHours']['openingHoursOfDays'][number];
 
@@ -8,6 +9,9 @@ export const isSameLocalDay = (first: Date, second: Date): boolean =>
     first.getDate() === second.getDate();
 
 export const getIsoDayOfWeek = (date: Date): number => ((date.getDay() + 6) % 7) + 1;
+
+export const isOpenNow = (status: TypeStoreOpeningStatusEnum): boolean =>
+    status === TypeStoreOpeningStatusEnum.Open || status === TypeStoreOpeningStatusEnum.ClosedSoon;
 
 /**
  * Finds today until the last closing time, then the next day with any opening hours;

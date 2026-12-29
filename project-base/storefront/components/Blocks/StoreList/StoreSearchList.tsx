@@ -7,7 +7,7 @@ import { UserLocationButton } from 'components/Blocks/StoreList/UserLocationButt
 import type { StoreListUserLocation } from 'components/Blocks/StoreList/usePaginatedStoreConnection';
 import { SearchInput } from 'components/Forms/TextInput/SearchInput';
 import { TypeListedStoreConnectionFragment } from 'graphql/requests/stores/fragments/ListedStoreConnectionFragment.generated';
-import { type MouseEvent, useRef, useState } from 'react';
+import { type MouseEvent, type ReactNode, useRef, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
@@ -26,6 +26,8 @@ type StoreSearchListProps = {
     selectedStoreUuid?: string | null;
     unknownDeliveryDateExplanation?: string;
     userLocation: StoreListUserLocation;
+    toolbar?: ReactNode;
+    isOpenNowFilterActive?: boolean;
     onLoadMoreStoresCallback?: () => void;
     onSearchTextCallback: (searchText: string) => void;
     onSelectStoreCallback?: (storeUuid: string | null) => void;
@@ -46,6 +48,8 @@ export const StoreSearchList: FC<StoreSearchListProps> = ({
     selectedStoreUuid = null,
     unknownDeliveryDateExplanation,
     userLocation,
+    toolbar,
+    isOpenNowFilterActive = false,
     onLoadMoreStoresCallback,
     onSearchTextCallback,
     onSelectStoreCallback,
@@ -128,6 +132,8 @@ export const StoreSearchList: FC<StoreSearchListProps> = ({
                         </span>
                     )}
                 </div>
+
+                {toolbar}
             </div>
 
             <section
@@ -142,8 +148,12 @@ export const StoreSearchList: FC<StoreSearchListProps> = ({
 
                 {isStoreListEmpty && (
                     <StoreListEmpty
-                        description={t('Try changing the city or postcode.')}
-                        message={t('No stores found')}
+                        message={isOpenNowFilterActive ? t('No store is open now') : t('No stores found')}
+                        description={
+                            isOpenNowFilterActive
+                                ? t('Turn off the “Open now” switch to see all stores.')
+                                : t('Try changing the city or postcode.')
+                        }
                     />
                 )}
 
