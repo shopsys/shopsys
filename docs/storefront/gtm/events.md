@@ -70,7 +70,7 @@ export type GtmAddToCartEventType = GtmEventInterface<
       currencyCode: string; // the code of the currency used on the domain
       valueWithoutVat: number; // the value of the added products without VAT (value of the event)
       valueWithVat: number; // the value of the added products with VAT (value of the event)
-      products: GtmCartItemType[] | undefined; // information about the products added to the cart, if available
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services added to the cart, if available
     };
     cart?: GtmCartInfoType | null; // information about the user's cart, if available
   }
@@ -90,7 +90,7 @@ export type GtmRemoveFromCartEventType = GtmEventInterface<
       currencyCode: string; // the code of the currency used on the domain
       valueWithoutVat: number; // the value of the removed products without VAT (value of the event)
       valueWithVat: number; // the value of the removed products with VAT (value of the event)
-      products: GtmCartItemType[] | undefined; // information about the products removed from the cart, if available
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services removed from the cart, if available
     };
     cart?: GtmCartInfoType | null; // information about the user's cart, if available
   }
@@ -210,7 +210,7 @@ export type GtmCartViewEventType = GtmEventInterface<
       currencyCode: string; // the code of the currency used on the domain
       valueWithoutVat: number; // the value of the products in the cart without VAT
       valueWithVat: number; // the value of the products in the cart with VAT
-      products: GtmCartItemType[] | undefined; // information about the products in the cart, if available
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services in the cart, if available
     };
   }
 >;
@@ -279,7 +279,7 @@ export type GtmPaymentAndTransportViewEventType = GtmEventInterface<
       currencyCode: string; // the code of the currency used on the domain
       valueWithoutVat: number; // the total value of the products in the cart without VAT
       valueWithVat: number; // the total value of the products in the cart with VAT
-      products: GtmCartItemType[] | undefined; // an array of product information objects for the products in the cart, if available
+      products: GtmCartProductOrServiceType[] | undefined; // an array of product information objects for the products and additional services in the cart, if available
     };
   }
 >;
@@ -338,7 +338,7 @@ export type GtmTransportChangeEventType = GtmEventInterface<
       transportType: string; // the type of transport selected by the user
       transportDetail: string | undefined; // the name and address of the selected pickup place, undefined for a transport without a pickup place
       transportExtra: string[]; // an array of any extra transport-related information provided by the user
-      products: GtmCartItemType[]; // information about the products in the cart
+      products: GtmCartProductOrServiceType[]; // information about the products and additional services in the cart
     };
   }
 >;
@@ -357,7 +357,7 @@ export type GtmContactInformationViewEventType = GtmEventInterface<
       valueWithoutVat: number; // the value of the products in the cart without VAT
       valueWithVat: number; // the value of the products in the cart with VAT
       promoCodes: string[] | undefined; // an array of promo codes applied to the order, if any
-      products: GtmCartItemType[] | undefined; // information about the products in the cart, if available
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services in the cart, if available
     };
   }
 >;
@@ -379,7 +379,7 @@ export type GtmPaymentChangeEventType = GtmEventInterface<
       paymentType: string; // the payment type selected by the user
       paymentPriceWithoutVat: number; // the price of the payment without VAT
       paymentPriceWithVat: number; // the price of the payment with VAT
-      products: GtmCartItemType[] | undefined; // information about the products in the cart, if available
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services in the cart, if available
     };
   }
 >;
@@ -430,9 +430,9 @@ This type represents the order part of the GtmCreateOrderEventType. It is stored
 export type GtmCreateOrderEventOrderPartType = {
   currencyCode: string; // the code of the currency used on the domain
   id: string; // the ID of the order
-  valueWithoutVat: number | null; // the value of the order without VAT, null when prices are hidden for the user
-  valueWithVat: number | null; // the value of the order with VAT, null when prices are hidden for the user
-  vatAmount: number; // the total amount of VAT paid for the order
+  valueWithoutVat: number | null; // the value of the products and additional services in the order without VAT, see below, null when prices are hidden for the user
+  valueWithVat: number | null; // the value of the products and additional services in the order with VAT, see below, null when prices are hidden for the user
+  vatAmount: number; // the VAT of the order value, the difference between `valueWithVat` and `valueWithoutVat`
   paymentPriceWithoutVat: number | null; // the price of the payment without VAT, null when prices are hidden for the user
   paymentPriceWithVat: number | null; // the price of the payment with VAT, null when prices are hidden for the user
   transportPriceWithoutVat: number | null; // the price of the transport without VAT, null when no transport is selected or prices are hidden for the user
@@ -442,16 +442,22 @@ export type GtmCreateOrderEventOrderPartType = {
   transportExtra: string[]; // an array of extra transport details
   promoCodes?: string[]; // any promo codes used for the order, if available
   coupons?: string[]; // the same promo codes as in `promoCodes`, provided under the name expected by GA4
-  voucherAmount: number | null; // the total value of the gift vouchers applied to the order without VAT, null when prices are hidden for the user
-  voucherAmountWithVat: number | null; // the total value of the gift vouchers applied to the order with VAT, null when prices are hidden for the user
+  voucherAmountWithoutVat: number | null; // the total value of the gift vouchers applied to the order without VAT, 0 without an applied voucher, null when a voucher is applied and prices are hidden for the user
+  voucherAmountWithVat: number | null; // the total value of the gift vouchers applied to the order with VAT, 0 without an applied voucher, null when a voucher is applied and prices are hidden for the user
   voucherName: string[]; // names of the purchased gift voucher products the applied vouchers were generated from, the voucher code is used as a fallback
   discountAmountWithoutVat: number | null; // the total amount of discounts applied to the order without VAT, null when prices are hidden for the user
   discountAmountWithVat: number | null; // the total amount of discounts applied to the order with VAT, null when prices are hidden for the user
   paymentType: string; // the type of payment used for the order
   reviewConsents?: GtmReviewConsentsType; // user's review consents, if available
-  products: GtmCartItemType[] | undefined; // information about the products in the order, if available
+  products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services in the order, if available
 };
 ```
+
+The order value (`valueWithoutVat`, `valueWithVat` and `vatAmount`) is calculated the same way as the cart value in the other events, so it can be compared with them:
+
+- It does not contain the price of the transport and payment, which have their own fields, nor the rounding of a cash payment.
+- It is already reduced by the discounts reported in `discountAmountWithoutVat` and `discountAmountWithVat`.
+- It is not reduced by the applied gift vouchers, because they are a way to pay for the order. Their value is reported in `voucherAmountWithoutVat` and `voucherAmountWithVat` and it can be higher than the order value, because the vouchers also pay for the transport and payment.
 
 ## GtmPurchaseEventPaymentPartType
 

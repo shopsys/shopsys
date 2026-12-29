@@ -19,6 +19,11 @@ const payment = {
 
 const cart = {
     totalPrice: {
+        priceWithoutVat: '114.00',
+        priceWithVat: '137.94',
+        vatAmount: '23.94',
+    },
+    totalItemsPrice: {
         priceWithoutVat: '100.00',
         priceWithVat: '121.00',
         vatAmount: '21.00',
@@ -132,7 +137,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
         ]);
     });
 
-    test('should include payment, transport and discount order values', () => {
+    test('should report transport and payment prices separately from the order value', () => {
         const result = getGtmCreateOrderEventOrderPart(
             cart,
             payment,
@@ -173,10 +178,10 @@ describe('getGtmCreateOrderEventOrderPart', () => {
         const result = getGtmCreateOrderEventOrderPart(
             {
                 ...cart,
-                totalPrice: {
+                totalItemsPrice: {
                     priceWithoutVat: '***',
                     priceWithVat: '***',
-                    vatAmount: '0',
+                    vatAmount: '***',
                 },
                 totalDiscountPrice: {
                     priceWithoutVat: '***',
@@ -189,6 +194,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
                         priceWithVat: '***',
                     },
                 },
+                giftVouchers: [{ code: 'VOUCHER-1', valueWithoutVat: '***', valueWithVat: '***', productName: null }],
             },
             {
                 ...payment,
@@ -212,6 +218,8 @@ describe('getGtmCreateOrderEventOrderPart', () => {
         expect(result.transportPriceWithVat).toBeNull();
         expect(result.discountAmountWithoutVat).toBeNull();
         expect(result.discountAmountWithVat).toBeNull();
+        expect(result.voucherAmountWithoutVat).toBeNull();
+        expect(result.voucherAmountWithVat).toBeNull();
         expect(result.reviewConsents).toEqual({
             google: false,
             seznam: false,
@@ -228,7 +236,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
     test('should report zero voucher values and no voucher names without applied vouchers', () => {
         const result = getGtmCreateOrderEventOrderPart(cart, payment, [], '202600001', undefined, domainConfig, null);
 
-        expect(result.voucherAmount).toBe(0);
+        expect(result.voucherAmountWithoutVat).toBe(0);
         expect(result.voucherAmountWithVat).toBe(0);
         expect(result.voucherName).toEqual([]);
     });
@@ -262,7 +270,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
             null,
         );
 
-        expect(result.voucherAmount).toBe(50.5);
+        expect(result.voucherAmountWithoutVat).toBe(50.5);
         expect(result.voucherAmountWithVat).toBe(56.8);
         expect(result.voucherName).toEqual(['Electronic gift voucher 1000 CZK', 'VOUCHER-2']);
     });

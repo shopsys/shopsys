@@ -325,7 +325,7 @@ export type GtmCreateOrderEventOrderPartType = {
     transportExtra: string[];
     promoCodes?: string[];
     coupons?: string[];
-    voucherAmount: number | null;
+    voucherAmountWithoutVat: number | null;
     voucherAmountWithVat: number | null;
     voucherName: string[];
     discountAmountWithoutVat: number | null;

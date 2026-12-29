@@ -116,7 +116,7 @@ export type GtmCartInfoType = {
   currencyCode: string; // the code of the currency used on the domain
   valueWithoutVat: number; // total value of the cart without VAT
   valueWithVat: number; // total value of the cart with VAT
-  products: GtmCartItemType[] | undefined; // array of products in the cart, if available
+  products: GtmCartProductOrServiceType[] | undefined; // array of products and additional services in the cart, if available
   promoCodes?: string[]; // array of promo codes applied to the cart, optional
 };
 ```
@@ -221,7 +221,33 @@ Type that extends GtmListedProductType and adds a required quantity property, re
 ```ts
 export type GtmCartItemType = GtmListedProductType & {
   quantity: number; // product quantity in the cart
+  variant?: string; // parameters of the variant (e.g. Color: red; Size: 60 cm), not filled for other products
 };
+```
+
+## GtmServiceCartItemType
+
+Type that represents an additional service of the products in the cart. It does not extend GtmProductInterface, so it contains only the properties below.
+
+```ts
+export type GtmServiceCartItemType = {
+  id: number; // ID of the additional service
+  sku: string; // catalog number of the additional service
+  productType: 'service'; // distinguishes the additional service from the products
+  name: string; // name of the additional service
+  sourceProductIds: number[]; // IDs of the products the additional service was ordered with
+  priceWithoutVat: number | null; // price of the additional service without VAT, null when prices are hidden for the user
+  priceWithVat: number | null; // price of the additional service with VAT, null when prices are hidden for the user
+  quantity: number; // quantity of the additional service
+};
+```
+
+## GtmCartProductOrServiceType
+
+One item of the `products` array in the events related to the cart and order, either a product or an additional service.
+
+```ts
+export type GtmCartProductOrServiceType = GtmCartItemType | GtmServiceCartItemType;
 ```
 
 ## GtmShippingInfoType

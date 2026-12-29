@@ -40,16 +40,18 @@ export const getGtmCreateOrderEventOrderPart = (
     domainConfig: DomainConfigType,
     pickupPlace: StoreOrPacketeryPoint | null,
 ): GtmCreateOrderEventOrderPartType => {
-    const voucherAmount = sumVisiblePrices(cart.giftVouchers.map((giftVoucher) => giftVoucher.valueWithoutVat));
+    const voucherAmountWithoutVat = sumVisiblePrices(
+        cart.giftVouchers.map((giftVoucher) => giftVoucher.valueWithoutVat),
+    );
     const voucherAmountWithVat = sumVisiblePrices(cart.giftVouchers.map((giftVoucher) => giftVoucher.valueWithVat));
     const { transportDetail, transportExtra } = mapGtmShippingInfo(pickupPlace);
 
     return {
         currencyCode: domainConfig.currencyCode,
         id: orderNumber,
-        valueWithoutVat: getGtmPriceBasedOnVisibility(cart.totalPrice.priceWithoutVat),
-        valueWithVat: getGtmPriceBasedOnVisibility(cart.totalPrice.priceWithVat),
-        vatAmount: parseFloat(cart.totalPrice.vatAmount),
+        valueWithoutVat: getGtmPriceBasedOnVisibility(cart.totalItemsPrice.priceWithoutVat),
+        valueWithVat: getGtmPriceBasedOnVisibility(cart.totalItemsPrice.priceWithVat),
+        vatAmount: parseFloat(cart.totalItemsPrice.vatAmount),
         paymentPriceWithoutVat: getGtmPriceBasedOnVisibility(payment.price.priceWithoutVat),
         paymentPriceWithVat: getGtmPriceBasedOnVisibility(payment.price.priceWithVat),
         transportPriceWithoutVat: cart.transport
@@ -63,7 +65,7 @@ export const getGtmCreateOrderEventOrderPart = (
         discountAmountWithVat: getGtmPriceBasedOnVisibility(cart.totalDiscountPrice.priceWithVat),
         promoCodes: promoCodes.map(({ code }) => code),
         coupons: promoCodes.map(({ code }) => code),
-        voucherAmount,
+        voucherAmountWithoutVat,
         voucherAmountWithVat,
         voucherName: cart.giftVouchers.map((giftVoucher) => giftVoucher.productName ?? giftVoucher.code),
         paymentType: payment.name,

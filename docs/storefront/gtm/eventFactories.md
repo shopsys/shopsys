@@ -64,9 +64,9 @@ export const getGtmCreateOrderEvent = (
 export const getGtmCreateOrderEventOrderPart = (
   cart: CartFragment, // the cart of the current user in the shape of basic CartFragment object
   payment: SimplePaymentFragment, // the payment method chosen by the user that will be used to pay for the order
-  promoCode: string | null, // promo code used for the order, if applicable
+  promoCodes: PromoCodeFragment[], // promo codes used for the order, an empty array if there are none
   orderNumber: string, // identifying number of the order
-  reviewConsents: GtmReviewConsentsType, // information about consents previously given by the user
+  reviewConsents: GtmReviewConsentsType | undefined, // information about consents previously given by the user, undefined if they are not available on the domain
   domainConfig: DomainConfigType, // configuration for the current domain
   pickupPlace: StoreOrPacketeryPoint | null // pickup place selected for the order, if any
 ): GtmCreateOrderEventOrderPartType => {
