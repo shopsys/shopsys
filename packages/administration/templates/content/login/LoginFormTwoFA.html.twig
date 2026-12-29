@@ -43,6 +43,10 @@
             />
         </div>
 
+        {% if isCsrfProtectionEnabled %}
+            <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}" />
+        {% endif %}
+
         <div class="form-footer">
             <div class="btn-list flex-nowrap">
                 {# The logout link gives the user a way out if they can't complete two-factor authentication #}

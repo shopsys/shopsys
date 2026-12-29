@@ -22,6 +22,7 @@ final class AdministratorTwoFactorAuthenticationTest extends ApplicationTestCase
     private const string LOGIN_URL = '/admin/';
     private const string DASHBOARD_URL = '/admin/dashboard/';
     private const string CODE_FORM_URL = '/admin/2fa';
+    private const string CODE_CHECK_URL = '/admin/2fa_check';
     private const int MAX_FAILED_ATTEMPTS = 6;
     private const array FORM_HEADERS = ['CONTENT_TYPE' => 'application/x-www-form-urlencoded'];
 
@@ -142,6 +143,23 @@ final class AdministratorTwoFactorAuthenticationTest extends ApplicationTestCase
             $this->logOut($client);
             $this->submitPassword();
         }
+    }
+
+    public function testCodeWithoutCsrfTokenIsRefusedAndNotCounted(): void
+    {
+        self::mockTime();
+        $this->enableApplication();
+        $client = $this->submitPassword();
+        $client->request('GET', self::CODE_FORM_URL);
+
+        for ($i = 0; $i <= self::MAX_FAILED_ATTEMPTS; $i++) {
+            $this->changeIpAddress($client);
+            $client->request('POST', self::CODE_CHECK_URL, ['_auth_code' => $this->getApplicationCode()], [], self::FORM_HEADERS);
+            $this->assertFalse($this->isLoggedIn($client));
+        }
+
+        $this->submitCode($client, $this->getApplicationCode());
+        $this->assertTrue($this->isLoggedIn($client));
     }
 
     private function submitPassword(): Client
