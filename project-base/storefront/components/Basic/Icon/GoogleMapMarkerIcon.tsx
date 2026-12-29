@@ -1,8 +1,24 @@
-export const GoogleMapMarkerIcon: SvgFC<{ isSingle?: boolean }> = ({ isSingle = false, ...props }) => (
-    <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+import { twJoin } from 'tailwind-merge';
+import { StoreIcon } from './StoreIcon';
+
+export const GoogleMapMarkerIcon: SvgFC<{ isActive?: boolean }> = ({ isActive = false, ...props }) => (
+    <svg {...props} viewBox="0 0 40 50" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
-            d="M12 3C15.796 3.00003 18.873 6.07707 18.873 9.87305V10.0449C18.873 13.5059 14.4906 18.7158 12.7246 20.6758C12.3356 21.1077 11.6644 21.1077 11.2754 20.6758C9.5094 18.7158 5.12695 13.5059 5.12695 10.0449V9.87305C5.12695 6.07705 8.20401 3 12 3ZM12 7.5C10.6193 7.5 9.5 8.61929 9.5 10C9.5 11.3807 10.6193 12.5 12 12.5C13.3807 12.5 14.5 11.3807 14.5 10C14.5 8.61929 13.3807 7.5 12 7.5Z"
-            fill="currentColor"
+            className={twJoin(
+                'stroke-background-default stroke-2 transition-colors',
+                isActive ? 'fill-map-marker-bg-active' : 'fill-map-marker-bg-default',
+            )}
+            d="M20 48C16.5 42 3 32.5 3 19A17 17 0 1 1 37 19C37 32.5 23.5 42 20 48Z"
+        />
+        <StoreIcon
+            className={twJoin(
+                '[&_path]:stroke-2',
+                isActive ? 'text-map-marker-icon-active' : 'text-map-marker-icon-default',
+            )}
+            height="19"
+            width="19"
+            x="10.5"
+            y="8.5"
         />
     </svg>
 );

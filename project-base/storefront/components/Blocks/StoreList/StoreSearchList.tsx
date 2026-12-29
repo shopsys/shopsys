@@ -29,6 +29,7 @@ type StoreSearchListProps = {
     onLoadMoreStoresCallback?: () => void;
     onSearchTextCallback: (searchText: string) => void;
     onSelectStoreCallback?: (storeUuid: string | null) => void;
+    onToggleStoreCallback?: (storeUuid: string | null) => void;
 };
 
 export const StoreSearchList: FC<StoreSearchListProps> = ({
@@ -48,6 +49,7 @@ export const StoreSearchList: FC<StoreSearchListProps> = ({
     onLoadMoreStoresCallback,
     onSearchTextCallback,
     onSelectStoreCallback,
+    onToggleStoreCallback,
 }) => {
     const { t } = useTranslation();
     const storeListRef = useRef<HTMLElement>(null);
@@ -151,6 +153,7 @@ export const StoreSearchList: FC<StoreSearchListProps> = ({
                             selectedStoreUuid={selectedStoreUuid}
                             stores={displayedStores}
                             onSelectStoreCallback={onSelectStoreCallback}
+                            onToggleStoreCallback={onToggleStoreCallback}
                         />
                     </InfiniteScroll>
                 )}

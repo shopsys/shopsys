@@ -15,6 +15,7 @@ type StoreListItemProps = {
     mode?: 'default' | 'selectOnItemClick';
     unknownDeliveryDateExplanation?: string;
     onSelectStoreCallback?: (storeUuid: string | null) => void;
+    onToggleStoreCallback?: (storeUuid: string | null) => void;
 };
 
 export const StoreListItem: FC<StoreListItemProps> = ({
@@ -24,6 +25,7 @@ export const StoreListItem: FC<StoreListItemProps> = ({
     mode = 'default',
     unknownDeliveryDateExplanation,
     onSelectStoreCallback,
+    onToggleStoreCallback,
 }) => {
     const isSelectionMode = mode === 'selectOnItemClick' && onSelectStoreCallback !== undefined;
     const [isExpanded, setIsExpanded] = useState(!isSelectionMode && isSelected);
@@ -55,7 +57,11 @@ export const StoreListItem: FC<StoreListItemProps> = ({
     }, [isExpanded]);
 
     const toggleStoreInfoHandler = () => {
-        setIsExpanded((currentIsExpanded) => !currentIsExpanded);
+        setIsExpanded(!isExpanded);
+
+        if (!isSelectionMode) {
+            onToggleStoreCallback?.(isExpanded ? null : store.identifier);
+        }
     };
 
     const selectStoreHandler = () => {

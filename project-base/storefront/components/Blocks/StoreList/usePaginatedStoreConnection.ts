@@ -60,6 +60,22 @@ export const usePaginatedStoreConnection = <
     const isSearchTextDebouncing = searchTextValue !== debouncedSearchTextValue;
     const normalizedSearchTextValue = debouncedSearchTextValue.trim();
     const isDistanceFromSearchText = normalizedSearchTextValue !== '';
+    const [appliedSearchTextValue, setAppliedSearchTextValue] = useState(normalizedSearchTextValue);
+
+    // Set during the render and not in an effect, so the new coordinates never meet the stores sorted by the old ones.
+    // The shared coordinates only fill the gap, a local override made in the meantime has to survive them.
+    if (userCoordinates === null && defaultUserCoordinates !== null) {
+        setUserCoordinates(defaultUserCoordinates);
+    }
+
+    if (normalizedSearchTextValue !== appliedSearchTextValue) {
+        setAppliedSearchTextValue(normalizedSearchTextValue);
+
+        if (isDistanceFromSearchText) {
+            // a searched place replaces the one clicked on the map, which must not come back once the search is cleared
+            setUserCoordinates(defaultUserCoordinates);
+        }
+    }
 
     const queryVariables = useMemo(
         () =>
@@ -80,15 +96,23 @@ export const usePaginatedStoreConnection = <
         requestPolicy,
     });
     const isStoreConnectionFetching = fetching || stale;
-    const initialStoreConnection = getStoreConnectionFromData(data);
-    const [stores, setStores] = useState<TypeListedStoreConnectionFragment | null>(initialStoreConnection ?? null);
+    const [appliedData, setAppliedData] = useState(data);
+    const [stores, setStores] = useState<TypeListedStoreConnectionFragment | null>(
+        () => getStoreConnectionFromData(data) ?? null,
+    );
 
-    useEffect(() => {
-        if (defaultUserCoordinates !== null) {
-            // the shared coordinates only fill the gap — a local override made in the meantime has to survive them
-            setUserCoordinates((currentUserCoordinates) => currentUserCoordinates ?? defaultUserCoordinates);
+    // Set during the render, so the stores are never one render behind the end of the fetching. The data are compared
+    // instead of the store connection, because the callback may return a new object on every call.
+    if (data !== appliedData) {
+        const firstPageOfStores = getStoreConnectionFromData(data);
+
+        setAppliedData(data);
+
+        if (firstPageOfStores) {
+            setStores(firstPageOfStores);
+            setLoadMoreStoresError(undefined);
         }
-    }, [defaultUserCoordinates]);
+    }
 
     useEffect(() => {
         queryKeyRef.current = queryKey;
@@ -96,18 +120,10 @@ export const usePaginatedStoreConnection = <
         setLoadMoreStoresError(undefined);
     }, [queryKey]);
 
-    useEffect(() => {
-        const storeConnection = getStoreConnectionFromData(data);
-
-        if (storeConnection) {
-            setStores(storeConnection);
-            setLoadMoreStoresError(undefined);
-        }
-    }, [data, getStoreConnectionFromData]);
-
     const searchStoresByText = (searchText: string) => {
         latestSearchTextValueRef.current = searchText;
         setSearchTextValue(searchText);
+
         // the visitor has followed the advice from the failure message, so it can go away
         setUserLocationStatus((currentStatus) => (currentStatus === 'failed' ? 'idle' : currentStatus));
     };

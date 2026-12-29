@@ -5,15 +5,15 @@ import { Webline } from 'components/Layout/Webline/Webline';
 import { TIDs } from 'cypress/tids';
 import { TypeListedStoreConnectionFragment } from 'graphql/requests/stores/fragments/ListedStoreConnectionFragment.generated';
 import { TypeCoordinates } from 'graphql/types';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSessionStore } from 'store/useSessionStore';
 import { MapMarker } from 'types/map';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { mapConnectionEdges } from 'utils/mappers/connection';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { twMergeCustom } from 'utils/twMerge';
-import { getStoreListMapFocus } from './getStoreListMapFocus';
 import type { StoreListUserLocation } from './usePaginatedStoreConnection';
+import { isStoreAtPoint, useStoreListMapFocus } from './useStoreListMapFocus';
 
 type StoresWrapperProps = {
     stores: TypeListedStoreConnectionFragment | null;
@@ -75,26 +75,40 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
     }, [mappedStores, priorityStore]);
     const displayedStoreList = displayedStores ?? [];
     const loadedStoresCount = mappedStores?.length ?? 0;
-    const resolvedUserCoordinates = userCoordinates ?? defaultUserCoordinates;
-    const firstStore = displayedStores?.[0] ?? null;
-    const searchCoordinatesForMapFocus =
-        stores !== null && isDistanceFromSearchText && stores.searchCoordinates !== null
-            ? {
-                  latitude: stores.searchCoordinates.latitude,
-                  longitude: stores.searchCoordinates.longitude,
-              }
-            : null;
-    const mapFocus = getStoreListMapFocus(searchCoordinatesForMapFocus, firstStore);
-    const additionalMapMarker = mapFocus?.searchCoordinatesMarker
+    const nearestStore = mappedStores?.[0] ?? null;
+    const searchCoordinates = isDistanceFromSearchText ? (stores?.searchCoordinates ?? null) : null;
+    const isSortedByClickedStore =
+        !isDistanceFromSearchText && !!userCoordinates && userCoordinates !== defaultUserCoordinates;
+    const isStoreListSettled = !isFetchingStores && storeConnectionErrorMessage === undefined;
+    const focusPoints = useStoreListMapFocus({
+        origin: isDistanceFromSearchText ? searchCoordinates : defaultUserCoordinates,
+        nearestStore,
+        // the visitor already sees the clicked store on the map, so there is no reason to move it
+        isOverviewKept: !isStoreListSettled || isSortedByClickedStore,
+    });
+    const isStoreDisplayed = (uuid: string) => displayedStoreList.some((store) => store.identifier === uuid);
+    const isOpenedStoreGone =
+        isStoreListSettled &&
+        stores !== null &&
+        internalSelectedStoreUuid !== null &&
+        !isStoreDisplayed(internalSelectedStoreUuid);
+
+    // A store left out by a new search is closed, otherwise it would scroll the page to itself once it is listed again
+    useEffect(() => {
+        if (isOpenedStoreGone) {
+            setInternalSelectedStoreUuid(null);
+        }
+    }, [isOpenedStoreGone]);
+
+    const shouldShowSearchMarker =
+        searchCoordinates !== null && nearestStore !== null && !isStoreAtPoint(nearestStore, searchCoordinates);
+    const searchMapMarker = shouldShowSearchMarker
         ? {
               name: appliedSearchTextValue.trim(),
-              latitude: String(mapFocus.searchCoordinatesMarker.latitude),
-              longitude: String(mapFocus.searchCoordinatesMarker.longitude),
+              latitude: String(searchCoordinates.latitude),
+              longitude: String(searchCoordinates.longitude),
           }
         : null;
-    const mapLatitude = mapFocus !== null ? String(mapFocus.latitude) : null;
-    const mapLongitude = mapFocus !== null ? String(mapFocus.longitude) : null;
-    const shouldCenterMapToUserCoordinates = mapFocus === null && searchTextValue === '';
 
     const selectStoreHandler = (uuid: string | null) => {
         if (!isControlledSelection) {
@@ -116,7 +130,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
 
         if (
             selectedStoreUuid === null ||
-            (displayedStores?.some((store) => store.identifier === selectedStoreUuid) ?? false) ||
+            isStoreDisplayed(selectedStoreUuid) ||
             onUserCoordinatesCallback === undefined
         ) {
             return;
@@ -161,6 +175,7 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                         onLoadMoreStoresCallback={onLoadMoreStoresCallback}
                         onSearchTextCallback={onSearchTextCallback}
                         onSelectStoreCallback={shouldAllowStoreSelection ? selectStoreHandler : undefined}
+                        onToggleStoreCallback={selectStoreHandler}
                     />
                 </div>
                 <div
@@ -182,14 +197,12 @@ export const StoresWrapper: FC<StoresWrapperProps> = ({
                         {shouldShowMap ? (
                             <GoogleMap
                                 activeMarkerHandler={clickOnMarkerHandler}
-                                additionalMarker={additionalMapMarker}
-                                defaultZoom={mapFocus?.defaultZoom}
+                                activeMarkerIdentifier={selectedStore}
+                                additionalMarker={searchMapMarker}
+                                focusPoints={focusPoints}
                                 gestureHandling={isPickupSelectionVariant ? 'cooperative' : undefined}
-                                latitude={mapLatitude}
-                                longitude={mapLongitude}
                                 markers={isPickupSelectionVariant ? displayedStoreList : undefined}
-                                shouldCenterToUserCoordinates={shouldCenterMapToUserCoordinates}
-                                userCoordinates={resolvedUserCoordinates}
+                                userCoordinates={defaultUserCoordinates}
                             />
                         ) : (
                             <Skeleton className="bg-skeleton-less size-full" />

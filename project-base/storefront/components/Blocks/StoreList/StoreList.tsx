@@ -9,6 +9,7 @@ type StoreListProps = {
     itemMode?: 'default' | 'selectOnItemClick';
     unknownDeliveryDateExplanation?: string;
     onSelectStoreCallback?: (storeUuid: string | null) => void;
+    onToggleStoreCallback?: (storeUuid: string | null) => void;
 };
 
 export const StoreList: FC<StoreListProps> = ({
@@ -18,6 +19,7 @@ export const StoreList: FC<StoreListProps> = ({
     itemMode,
     unknownDeliveryDateExplanation,
     onSelectStoreCallback,
+    onToggleStoreCallback,
 }) => {
     return (
         <div className="mt-2.5 flex flex-col gap-2.5" data-tid={TIDs.store_list}>
@@ -30,6 +32,7 @@ export const StoreList: FC<StoreListProps> = ({
                     mode={itemMode}
                     store={store}
                     onSelectStoreCallback={onSelectStoreCallback}
+                    onToggleStoreCallback={onToggleStoreCallback}
                 />
             ))}
         </div>
