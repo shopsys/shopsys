@@ -222,7 +222,7 @@ describe('AutocompleteSearchPopup', () => {
         renderPopup({ onClosePopupCallback });
 
         const sectionNames = screen.getAllByRole('heading').map((heading) => heading.textContent);
-        expect(sectionNames).toEqual(['Products', 'Categories', 'Brands', 'Articles']);
+        expect(sectionNames).toEqual(['Products (12)', 'Categories', 'Brands', 'Articles']);
         expect(screen.getByRole('link', { name: 'Shopping guide' })).toHaveAttribute('data-page-type', 'article');
         expect(screen.getByRole('link', { name: 'Shopping tips' })).toHaveAttribute('data-page-type', 'blogArticle');
 
@@ -242,6 +242,17 @@ describe('AutocompleteSearchPopup', () => {
             'Phones',
         );
         expect(onClosePopupCallback).toHaveBeenCalledTimes(2);
+    });
+
+    test('names the products without the total when the search does not know it', () => {
+        renderPopup({
+            autocompleteSearchResults: {
+                ...searchResults,
+                productsSearch: { ...searchResults.productsSearch, totalCount: -1 },
+            },
+        });
+
+        expect(screen.getByRole('heading', { name: 'Products' })).toBeInTheDocument();
     });
 
     test.each([

@@ -46,6 +46,9 @@ export const AutocompleteSearchResults: FC<AutocompleteSearchResultsProps> = ({
     const brands = brandSearch.slice(0, AUTOCOMPLETE_BRAND_LIMIT);
     const articles = articlesSearch.slice(0, AUTOCOMPLETE_ARTICLE_LIMIT);
     const products = mapConnectionEdges(productsSearch.edges) ?? [];
+    // the search service may not know the total, then it is negative
+    const isWithTotalProductCount = productsSearch.totalCount >= 0;
+    const productsTitle = isWithTotalProductCount ? `${t('Products')} (${productsSearch.totalCount})` : t('Products');
     const isWithResults = !!(categories.length || brands.length || articles.length || products.length);
 
     const {
@@ -106,7 +109,7 @@ export const AutocompleteSearchResults: FC<AutocompleteSearchResultsProps> = ({
                             products={products}
                             searchQuery={autocompleteSearchQueryValue}
                             tid={TIDs.layout_header_search_autocomplete_popup_products}
-                            title={t('Products')}
+                            title={productsTitle}
                             onProductClick={(product) => handleResultClick(GtmSectionType.product, product.fullName)}
                         />
                     ) : (
