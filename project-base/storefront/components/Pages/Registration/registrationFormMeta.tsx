@@ -119,7 +119,7 @@ export const useRegistrationFormMeta = (): FormMeta<RegistrationFormType, { erro
             country: t('Country'),
             gdprAgreement: (
                 <Trans
-                    defaultTrans="I agree with <lnk1>processing of privacy policy</lnk1>."
+                    defaultTrans="I agree with the <lnk1>processing of personal data</lnk1>."
                     i18nKey="GdprAgreementCheckbox"
                     components={{
                         lnk1: privacyPolicyArticleUrl ? (
