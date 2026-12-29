@@ -163,8 +163,10 @@ const renderPopup = (props: PopupProps = {}) =>
             favoritesData={favoritesData}
             isDesktop
             recentSearches={[]}
+            shouldFocusFirstResult={false}
             showFavorites={false}
             onClosePopupCallback={vi.fn()}
+            onFocusFirstResult={vi.fn()}
             onRecentSearch={vi.fn()}
             onRecentSearchesRemoved={vi.fn()}
             onSearch={vi.fn()}

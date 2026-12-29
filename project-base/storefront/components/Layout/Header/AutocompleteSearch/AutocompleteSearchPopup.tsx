@@ -1,6 +1,7 @@
 import { m } from 'framer-motion';
 import { TypeAutocompleteFavoritesQuery } from 'graphql/requests/autocomplete/queries/AutocompleteFavoritesQuery.generated';
 import { TypeAutocompleteSearchQuery } from 'graphql/requests/search/queries/AutocompleteSearchQuery.generated';
+import { useEffect } from 'react';
 import { RemoveScroll } from 'react-remove-scroll';
 import { fadeAnimation } from 'utils/animations/animationVariants';
 import { twMergeCustom } from 'utils/twMerge';
@@ -20,7 +21,12 @@ type AutocompleteProps = {
     isDesktop: boolean;
     popupClassName?: string;
     recentSearches: string[];
+    /**
+     * The popup was opened with the arrow key, so its first result gets the focus as soon as it renders
+     */
+    shouldFocusFirstResult: boolean;
     showFavorites: boolean;
+    onFocusFirstResult: () => void;
     onSearch: (query: string) => void;
     onRecentSearch: (query: string) => void;
     onRecentSearchesRemoved: () => void;
@@ -36,7 +42,9 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
     isDesktop,
     popupClassName,
     recentSearches,
+    shouldFocusFirstResult,
     showFavorites,
+    onFocusFirstResult,
     onSearch,
     onRecentSearch,
     onRecentSearchesRemoved,
@@ -46,6 +54,12 @@ export const AutocompleteSearchPopup: FC<AutocompleteProps> = ({
     const isSearchLoading = isSearchShown && (areAutocompleteSearchDataFetching || !autocompleteSearchResults);
 
     useKeypress('Escape', () => onClosePopupCallback());
+
+    useEffect(() => {
+        if (shouldFocusFirstResult && !isSearchLoading) {
+            onFocusFirstResult();
+        }
+    }, [shouldFocusFirstResult, isSearchLoading, onFocusFirstResult]);
 
     return (
         <RemoveScroll>

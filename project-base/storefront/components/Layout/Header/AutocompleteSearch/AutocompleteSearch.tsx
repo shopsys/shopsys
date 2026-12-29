@@ -68,6 +68,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
     const [isSearchResultsPopupOpen, setIsSearchResultsPopupOpen] = useState(!!shouldOpenPopupOnMount);
     const [searchQueryValue, setSearchQueryValue] = useState('');
     const [isResultFocused, setIsResultFocused] = useState(false);
+    const [shouldFocusFirstResult, setShouldFocusFirstResult] = useState(false);
     // read here, where it is known before the popup opens, so the popup does not change right after it shows
     const isDesktop = useMediaMin('vl') === true;
 
@@ -113,6 +114,12 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
     const showFavorites = !isWithValidSearchQuery && isWithFavorites;
     const enterHintLabel = isResultFocused ? t('Enter key: open') : t('Enter key: search');
 
+    // the customer goes on with the field, so a result that renders later must not take the focus
+    const changeSearchQuery = (query: string) => {
+        setSearchQueryValue(query);
+        setShouldFocusFirstResult(false);
+    };
+
     const navigateToSearchResults = (query: string, source?: typeof RECENT_SEARCH_SOURCE) => {
         addRecentSearch(query);
         setIsSearchResultsPopupOpen(false);
@@ -125,7 +132,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                 ...(source ? { [SEARCH_SOURCE_QUERY_PARAMETER_NAME]: source } : {}),
             },
         });
-        setSearchQueryValue('');
+        changeSearchQuery('');
         onSearchSubmit?.();
     };
 
@@ -145,6 +152,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
 
     const handleClosePopup = () => {
         setIsSearchResultsPopupOpen(false);
+        setShouldFocusFirstResult(false);
         focusSearchInput();
     };
 
@@ -158,17 +166,37 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
         setIsResultFocused(event.target.matches(AUTOCOMPLETE_ITEM_SELECTOR));
     };
 
+    const getVisibleResults = () =>
+        Array.from(searchSectionRef.current?.querySelectorAll<HTMLElement>(AUTOCOMPLETE_ITEM_SELECTOR) ?? []).filter(
+            (result) => result.offsetParent !== null,
+        );
+
+    const focusResult = (result: HTMLElement) => {
+        result.focus({ preventScroll: true });
+        // unlike the focus, this scrolls the popup only as far as needed to show the result
+        result.scrollIntoView({ block: 'nearest' });
+    };
+
+    const focusFirstResult = () => {
+        const firstResult = getVisibleResults().at(0);
+        // the customer may have moved on from the field while the results were loading
+        const isFieldFocused = document.activeElement === searchInputRef.current;
+
+        setShouldFocusFirstResult(false);
+
+        if (firstResult && isFieldFocused) {
+            focusResult(firstResult);
+        }
+    };
+
     /**
      * The arrow keys move through the results in the order of the document, the recent searches and the products first,
      * then the categories, brands and articles; up from the first result returns to the field.
      */
     const moveFocusBetweenResults = (event: KeyboardEvent<HTMLElement>) => {
-        const isArrowKey = event.key === 'ArrowDown' || event.key === 'ArrowUp';
-        const visibleResults = Array.from(
-            searchSectionRef.current?.querySelectorAll<HTMLElement>(AUTOCOMPLETE_ITEM_SELECTOR) ?? [],
-        ).filter((result) => result.offsetParent !== null);
+        const visibleResults = getVisibleResults();
 
-        if (!isArrowKey || !isSearchResultsPopupVisible || !visibleResults.length) {
+        if (!visibleResults.length) {
             return;
         }
 
@@ -180,15 +208,30 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                 : focusedResultIndex - 1;
 
         if (nextResultIndex < 0) {
-            searchInputRef.current?.focus();
+            focusSearchInput();
 
             return;
         }
 
-        const nextResult = visibleResults[nextResultIndex];
-        nextResult.focus({ preventScroll: true });
-        // unlike the focus, this scrolls the popup only as far as needed to show the result
-        nextResult.scrollIntoView({ block: 'nearest' });
+        focusResult(visibleResults[nextResultIndex]);
+    };
+
+    // the popup loads on demand, so its first result gets the focus only when the popup asks for it
+    const openPopupOnFirstResult = (event: KeyboardEvent<HTMLElement>) => {
+        event.preventDefault();
+        setShouldFocusFirstResult(true);
+        setIsSearchResultsPopupOpen(true);
+    };
+
+    const handleArrowKeys = (event: KeyboardEvent<HTMLElement>) => {
+        const isArrowKey = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+        const isArrowDownInField = event.key === 'ArrowDown' && event.target === searchInputRef.current;
+
+        if (isArrowKey && isSearchResultsPopupVisible) {
+            moveFocusBetweenResults(event);
+        } else if (isArrowDownInField && shouldShowPopup) {
+            openPopupOnFirstResult(event);
+        }
     };
 
     useGtmAutocompleteResultsViewEvent(searchData, debouncedSearchQuery);
@@ -218,7 +261,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                     isSearchResultsPopupVisible && 'z-aboveOverlay',
                 )}
                 onFocus={trackFocusedResult}
-                onKeyDown={moveFocusBetweenResults}
+                onKeyDown={handleArrowKeys}
             >
                 <SearchInput
                     aria-haspopup="listbox"
@@ -230,8 +273,8 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                     label={t('Write what you are looking for...')}
                     shouldShowSpinnerInInput={areAutocompleteSearchDataFetching}
                     value={searchQueryValue}
-                    onChange={(e) => setSearchQueryValue(e.currentTarget.value)}
-                    onClear={() => setSearchQueryValue('')}
+                    onChange={(e) => changeSearchQuery(e.currentTarget.value)}
+                    onClear={() => changeSearchQuery('')}
                     onClearEmpty={onClearEmpty}
                     onOpenPopup={handleOpenPopup}
                     onSearch={handleSearch}
@@ -248,8 +291,10 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
                             isDesktop={isDesktop}
                             popupClassName={popupClassName}
                             recentSearches={visibleRecentSearches}
+                            shouldFocusFirstResult={shouldFocusFirstResult}
                             showFavorites={showFavorites}
                             onClosePopupCallback={handleClosePopup}
+                            onFocusFirstResult={focusFirstResult}
                             onRecentSearch={searchRecentQueryAgain}
                             onRecentSearchesRemoved={focusSearchInput}
                             onSearch={navigateToSearchResults}
