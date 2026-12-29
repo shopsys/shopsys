@@ -40,7 +40,7 @@ final class TermsAndConditionsSettingFormType extends AbstractType
                 'choice_value' => 'id',
                 'placeholder' => '-- Choose page --',
                 'label' => 'Terms and conditions',
-                'help' => t('Choose page, which will serve as terms and conditions with which the customer has to agree when creating order.'),
+                'help' => t('Choose page, which will serve as terms and conditions with which the customer has to agree when creating order or registering user.'),
             ]);
 
         $builderWithdrawalGroup = $builder->create('withdrawal', GroupType::class, [

@@ -1,8 +1,6 @@
-import { Link, linkPlaceholderTwClass } from 'components/Basic/Link/Link';
+import { PrivacyPolicyAgreement } from 'components/Forms/Checkbox/PrivacyPolicyAgreement';
 import { validateEmail, validatePrivacyPolicy } from 'components/Forms/validationRules';
 import { useCurrentCustomerData } from 'connectors/customer/CurrentCustomer';
-import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
-import Trans from 'next-translate/Trans';
 import { UseFormReturn } from 'react-hook-form';
 import { ContactFormType } from 'types/form';
 import { FormMeta } from 'types/formMeta';
@@ -40,8 +38,7 @@ export const useContactForm = (): [UseFormReturn<ContactFormType>, ContactFormTy
 
 export const useContactFormMeta = (): FormMeta<ContactFormType, { error: string; success: string }> => {
     const { t } = useTranslation();
-    const [{ data: settingsData }] = useSettingsQuery();
-    const privacyPolicyUrl = settingsData?.settings?.privacyPolicyArticleUrl;
+
     return {
         formName: 'contact-form',
         messages: {
@@ -52,19 +49,7 @@ export const useContactFormMeta = (): FormMeta<ContactFormType, { error: string;
             email: t('Your email'),
             name: t('Your name'),
             message: t('Message'),
-            privacyPolicy: (
-                <Trans
-                    defaultTrans="I agree with <lnk1>processing of privacy policy</lnk1>."
-                    i18nKey="GdprAgreementCheckbox"
-                    components={{
-                        lnk1: privacyPolicyUrl ? (
-                            <Link className="inline text-sm" href={privacyPolicyUrl} target="_blank" />
-                        ) : (
-                            <span className={linkPlaceholderTwClass} />
-                        ),
-                    }}
-                />
-            ),
+            privacyPolicy: <PrivacyPolicyAgreement />,
         }),
     };
 };
