@@ -58,10 +58,12 @@ export const ProductListReviewsSummaryLink: FC<ProductListReviewsSummaryLinkProp
             </span>
         </>
     );
-    const rootClassName = twMergeCustom(
+    const linkClassName = twMergeCustom(
+        // the padding makes the link tall enough to tap, the negative margin keeps the layout of the card
+        // and is important because articles reset the bottom margin of nested elements
+        '-my-1! py-1',
         'group/reviews-link flex w-fit items-center gap-1.5 text-xs whitespace-nowrap no-underline hover:no-underline focus-visible:outline-hidden',
         isReviewCountWrappedOnMobile && 'flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-1.5',
-        className,
     );
     const ariaLabel = t('Average rating {{ averageRating }} out of 5, go to reviews', {
         ns: 'accessibility',
@@ -69,17 +71,19 @@ export const ProductListReviewsSummaryLink: FC<ProductListReviewsSummaryLinkProp
     });
 
     return (
-        <ExtendedNextLink
-            preventRedirectOnTextSelection
-            data-focus-color="preserve"
-            href={`${productUrl ?? product.slug}#${PRODUCT_DETAIL_SECTIONS_IDS.reviews}`}
-            tabIndex={allowKeyboardFocus ? 0 : -1}
-            tid={TIDs.blocks_product_list_reviews}
-            type={linkType ?? (product.isMainVariant ? 'productMainVariant' : 'product')}
-            aria-label={ariaLabel}
-            className={rootClassName}
-        >
-            {content}
-        </ExtendedNextLink>
+        <div className={twMergeCustom('flex w-fit', className)}>
+            <ExtendedNextLink
+                preventRedirectOnTextSelection
+                data-focus-color="preserve"
+                href={`${productUrl ?? product.slug}#${PRODUCT_DETAIL_SECTIONS_IDS.reviews}`}
+                tabIndex={allowKeyboardFocus ? 0 : -1}
+                tid={TIDs.blocks_product_list_reviews}
+                type={linkType ?? (product.isMainVariant ? 'productMainVariant' : 'product')}
+                aria-label={ariaLabel}
+                className={linkClassName}
+            >
+                {content}
+            </ExtendedNextLink>
+        </div>
     );
 };

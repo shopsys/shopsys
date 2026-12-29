@@ -118,7 +118,7 @@ export const getServerSideProps = getServerSidePropsWrapper(
                         destination: `${getBasePathWithLocale(productResponse.data.product.mainVariant.slug, context)}${
                             queryString ? `?${queryString}` : ''
                         }`,
-                        permanent: false,
+                        permanent: true,
                     },
                 };
             }

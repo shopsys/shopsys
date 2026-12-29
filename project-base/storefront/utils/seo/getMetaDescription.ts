@@ -1,13 +1,6 @@
-export const META_DESCRIPTION_MAX_LENGTH = 160;
+import { HTML_ENTITIES } from 'utils/seo/htmlEntities';
 
-const HTML_ENTITIES: Record<string, string> = {
-    amp: '&',
-    lt: '<',
-    gt: '>',
-    quot: '"',
-    apos: "'",
-    nbsp: ' ',
-};
+export const META_DESCRIPTION_MAX_LENGTH = 160;
 
 const MAX_CODE_POINT = 0x10ffff;
 
@@ -21,7 +14,7 @@ const safeFromCodePoint = (codePoint: number, entity: string): string =>
         : entity;
 
 const decodeHtmlEntities = (text: string): string =>
-    text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, code: string) => {
+    text.replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi, (entity, code: string) => {
         if (code.startsWith('#x') || code.startsWith('#X')) {
             return safeFromCodePoint(Number.parseInt(code.slice(2), 16), entity);
         }
@@ -30,7 +23,7 @@ const decodeHtmlEntities = (text: string): string =>
             return safeFromCodePoint(Number.parseInt(code.slice(1), 10), entity);
         }
 
-        return HTML_ENTITIES[code.toLowerCase()] ?? entity;
+        return HTML_ENTITIES.get(code) ?? entity;
     });
 
 const stripTags = (html: string): string => html.replace(/<[^>]*>/g, ' ');

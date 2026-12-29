@@ -20,6 +20,8 @@ type ProductDetailGallerySlideProps = {
 };
 
 const SWIPE_THRESHOLD = 20;
+// below the desktop layout the image fills the page width without its side spacing (56 px in total)
+const GALLERY_IMAGE_SIZES = '(max-width: 1023px) calc(100vw - 56px), 500px';
 
 export const ProductDetailGallerySlide: FC<ProductDetailGallerySlideProps> = ({
     galleryItem,
@@ -89,7 +91,7 @@ export const ProductDetailGallerySlide: FC<ProductDetailGallerySlideProps> = ({
                     className="vl:size-125 h-80 w-full object-contain mix-blend-multiply lg:h-125"
                     draggable={false}
                     height={500}
-                    sizes="(max-width: 1023px) 100vw, 500px"
+                    sizes={GALLERY_IMAGE_SIZES}
                     src={galleryItem.url}
                     width={500}
                 />
@@ -102,7 +104,7 @@ export const ProductDetailGallerySlide: FC<ProductDetailGallerySlideProps> = ({
                         className="vl:size-125 h-80 w-full object-contain lg:h-125"
                         draggable={false}
                         height={500}
-                        sizes="(max-width: 1023px) 100vw, 500px"
+                        sizes={GALLERY_IMAGE_SIZES}
                         videoId={galleryItem.token}
                         width={500}
                     />

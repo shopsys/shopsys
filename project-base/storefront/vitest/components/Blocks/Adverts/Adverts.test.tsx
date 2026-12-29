@@ -1,7 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Adverts } from 'components/Blocks/Adverts/Adverts';
+import { AdvertSeedProvider } from 'components/providers/AdvertSeedProvider';
 import { useGtmPromotionListViewEvent } from 'gtm/utils/pageReadyEvents/useGtmPromotionListViewEvent';
 import { ReactNode } from 'react';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, test, vi } from 'vitest';
 
 const { onGtmPromotionClickEventHandlerMock } = vi.hoisted(() => ({
@@ -26,6 +28,15 @@ vi.mock('graphql/requests/adverts/queries/AdvertsQuery.generated', () => ({
                         categories: [],
                         code: '<a href="/summer-sale/">Summer sale</a>',
                     },
+                    ...['First list advert', 'Second list advert'].map((name) => ({
+                        __typename: 'AdvertCode',
+                        uuid: name,
+                        name,
+                        positionName: 'productListSecondRow',
+                        type: 'code',
+                        categories: [],
+                        code: `<p>${name}</p>`,
+                    })),
                 ],
             },
         },
@@ -65,5 +76,20 @@ describe('Adverts', () => {
             },
             '/summer-sale/',
         );
+    });
+
+    test.each([
+        [0.1, 'First list advert'],
+        [0.9, 'Second list advert'],
+    ])('renders the same single advert on the server and in the browser for the seed %s', (advertSeed, advertName) => {
+        const advert = (
+            <AdvertSeedProvider advertSeed={advertSeed}>
+                <Adverts isSingle positionName="productListSecondRow" />
+            </AdvertSeedProvider>
+        );
+        const { container } = render(advert);
+
+        expect(container).toHaveTextContent(new RegExp(`^${advertName}$`));
+        expect(renderToString(advert)).toBe(container.innerHTML);
     });
 });

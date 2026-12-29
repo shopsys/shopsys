@@ -93,7 +93,7 @@ describe('ProductDetailGallery', () => {
 
         expect(mainImageButton.querySelector('[data-src="/front.jpg"]')).toHaveAttribute('data-priority', 'true');
         expect(firstThumbnailButton).toHaveAttribute('aria-current', 'true');
-        expect(screen.getByLabelText('Test product, slide 1 of 3')).toHaveTextContent('1 / 3');
+        expect(screen.getByText('Test product, slide 1 of 3').parentElement).toHaveTextContent('1 / 3');
 
         await user.click(thirdThumbnailButton);
 
@@ -165,7 +165,7 @@ describe('ProductDetailGallery', () => {
         try {
             renderGallery();
             const galleryTrack = screen.getByRole('list', { name: 'Product media gallery' });
-            const positionCounter = screen.getByLabelText('Test product, slide 1 of 3');
+            const positionCounter = screen.getByText('Test product, slide 1 of 3').parentElement;
             Object.defineProperty(galleryTrack, 'clientWidth', { configurable: true, value: 500 });
 
             expect(positionCounter).toHaveClass('opacity-0');

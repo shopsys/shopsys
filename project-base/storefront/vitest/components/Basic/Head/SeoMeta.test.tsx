@@ -175,3 +175,34 @@ describe('Open Graph and Twitter tags', () => {
         expect(tag('meta[name="twitter:card"]')).toBe('summary');
     });
 });
+
+describe('hreflang links', () => {
+    const hreflangLinks = [
+        { __typename: 'HreflangLink' as const, hreflang: 'cs', href: 'https://shop.example/kategorie/' },
+        { __typename: 'HreflangLink' as const, hreflang: 'en', href: 'https://en.shop.example/category/' },
+    ];
+
+    const getRenderedHreflangs = () => {
+        const container = document.createElement('div');
+        container.innerHTML = renderToStaticMarkup(
+            <SeoMeta defaultHreflangLinks={hreflangLinks} defaultTitle="Title" />,
+        );
+
+        return Array.from(container.querySelectorAll('link[rel="alternate"]'), (link) => link.getAttribute('hreflang'));
+    };
+
+    test.each([
+        ['without a page', {}],
+        ['with the first page', { page: '1' }],
+    ])('are output on a URL %s', (_, query: Record<string, string>) => {
+        mocks.router = { asPath: '/kategorie/', query };
+
+        expect(getRenderedHreflangs()).toEqual(['cs', 'en', 'x-default']);
+    });
+
+    test('are omitted on the next pages of a list', () => {
+        mocks.router = { asPath: '/kategorie/?page=2', query: { page: '2' } };
+
+        expect(getRenderedHreflangs()).toEqual([]);
+    });
+});

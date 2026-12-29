@@ -39,6 +39,19 @@ describe('htmlToPlainText tests', () => {
         );
     });
 
+    test('entities written by the administration editor are decoded', () => {
+        expect(
+            htmlToPlainText(
+                '<p>&bdquo;10&nbsp;&ndash;&nbsp;20&nbsp;&deg;C&ldquo;, 5&thinsp;&times;&thinsp;3&hellip;</p>',
+            ),
+        ).toBe('„10 – 20 °C“, 5 × 3…');
+        expect(htmlToPlainText('m&sup2; &frac12; &prime; &Prime; ultra&shy;book')).toBe('m² ½ ′ ″ ultrabook');
+    });
+
+    test('unknown named entity is kept as it is', () => {
+        expect(htmlToPlainText('&unknown; &constructor;')).toBe('&unknown; &constructor;');
+    });
+
     test('numeric entity outside the Unicode range is kept as it is', () => {
         expect(htmlToPlainText('<p>&#1114112; &#x110000; &#x41;</p>')).toBe('&#1114112; &#x110000; A');
     });

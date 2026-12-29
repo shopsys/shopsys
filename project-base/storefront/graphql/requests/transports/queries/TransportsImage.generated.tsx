@@ -15,7 +15,7 @@ export type TypeTransportsImage = { transports: Array<{ name: string, mainImage:
 
 
 export const TransportsImageDocument = gql`
-    query TransportsImage {
+    query TransportsImage @redisCachePerPricingGroup(ttl: 3600) {
   transports {
     name
     mainImage {

@@ -1,7 +1,6 @@
-import { getEndCursor } from 'components/Blocks/Product/Filter/utils/getEndCursor';
 import { CommonLayout } from 'components/Layout/CommonLayout';
 import { BlogCategoryContent } from 'components/Pages/BlogCategory/BlogCategoryContent';
-import { DEFAULT_BLOG_PAGE_SIZE, DEFAULT_PAGE_SIZE } from 'config/constants';
+import { DEFAULT_BLOG_PAGE_SIZE } from 'config/constants';
 import { BlogCategoriesDocument } from 'graphql/requests/blogCategories/queries/BlogCategoriesQuery.generated';
 import { BlogCategoryArticlesDocument } from 'graphql/requests/blogCategories/queries/BlogCategoryArticlesQuery.generated';
 import {
@@ -15,10 +14,11 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { createClient } from 'urql/createClient';
 import { handleServerSideErrorResponseForFriendlyUrls } from 'utils/errors/handleServerSideErrorResponseForFriendlyUrls';
+import { getInitialBlogCategoryArticlesVariables } from 'utils/loadMore/getInitialBlogCategoryArticlesVariables';
 import { getNumberFromUrlQuery } from 'utils/parsing/getNumberFromUrlQuery';
 import { getSlugFromServerSideUrl } from 'utils/parsing/getSlugFromServerSideUrl';
 import { getSlugFromUrl } from 'utils/parsing/getSlugFromUrl';
-import { PAGE_QUERY_PARAMETER_NAME } from 'utils/queryParamNames';
+import { LOAD_MORE_QUERY_PARAMETER_NAME, PAGE_QUERY_PARAMETER_NAME } from 'utils/queryParamNames';
 import { getServerSidePropsWrapper } from 'utils/serverSide/getServerSidePropsWrapper';
 import { buildServerSideProps, prefetchLayoutQueries, ServerSidePropsType } from 'utils/serverSide/initServerSideProps';
 
@@ -69,6 +69,7 @@ export const getServerSideProps = getServerSidePropsWrapper(
                 context,
             });
             const page = getNumberFromUrlQuery(context.query[PAGE_QUERY_PARAMETER_NAME], 1);
+            const loadMore = getNumberFromUrlQuery(context.query[LOAD_MORE_QUERY_PARAMETER_NAME], 0);
 
             const blogCategoryPromise = client
                 .query(BlogCategoryQueryDocument, {
@@ -100,11 +101,10 @@ export const getServerSideProps = getServerSidePropsWrapper(
             const blogCategoryUuid = blogCategoryResponse.data?.blogCategory?.uuid;
             if (blogCategoryUuid) {
                 await client
-                    .query(BlogCategoryArticlesDocument, {
-                        uuid: blogCategoryUuid,
-                        endCursor: getEndCursor(page),
-                        pageSize: DEFAULT_PAGE_SIZE,
-                    })
+                    .query(
+                        BlogCategoryArticlesDocument,
+                        getInitialBlogCategoryArticlesVariables(blogCategoryUuid, page, loadMore),
+                    )
                     .toPromise();
             }
 

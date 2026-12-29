@@ -69,10 +69,10 @@ const product = {
     __typename: 'RegularProduct',
     fullName: 'Product',
     images: [{ url: 'https://shop.example/1.jpg' }, { url: 'https://shop.example/2.jpg' }],
-    description: '<p>First</p><p><strong>Second</strong></p>',
+    description: '<p>First&nbsp;&amp;</p><p><strong>Second</strong></p>',
     catalogNumber: 'SKU',
     ean: '1234567890123',
-    price: { priceWithVat: '120' },
+    price: { priceWithVat: '120.456000' },
     availability: { status: TypeAvailabilityStatusEnum.InStock },
     isInquiryType: false,
     isSellingDenied: false,
@@ -104,20 +104,34 @@ describe('server-rendered JSON-LD', () => {
     test('outputs all product images, plain text, EAN and an absolute offer URL', () => {
         const metadata = readMetadata(<ProductMetadata product={product} />);
         expect(metadata.image).toEqual(['https://shop.example/1.jpg', 'https://shop.example/2.jpg']);
-        expect(metadata.description).toBe('First Second');
+        expect(metadata.description).toBe('First & Second');
         expect(metadata.gtin13).toBe('1234567890123');
         expect(metadata).not.toHaveProperty('mpn');
         expect(metadata.offers).toMatchObject({
             '@type': 'Offer',
             url: 'https://shop.example/product/',
-            price: '120',
+            price: 120.46,
             itemCondition: 'https://schema.org/NewCondition',
             availability: 'https://schema.org/InStock',
         });
     });
 
-    test.each([{ isInquiryType: true }, { isSellingDenied: true }])('omits non-purchasable offers: %o', (flags) => {
-        expect(readMetadata(<ProductMetadata product={{ ...product, ...flags }} />)).not.toHaveProperty('offers');
+    test.each([
+        { isInquiryType: true },
+        { isSellingDenied: true },
+        { price: { ...product.price, priceWithVat: '***' } },
+    ])('omits offers that are not purchasable or have a hidden price: %o', (overrides) => {
+        expect(readMetadata(<ProductMetadata product={{ ...product, ...overrides }} />)).not.toHaveProperty('offers');
+    });
+
+    test('outputs the brand only for a product that has one', () => {
+        const brand = { __typename: 'Brand', name: 'LG', slug: '/lg' } as TypeProductDetailFragment['brand'];
+
+        expect(readMetadata(<ProductMetadata product={{ ...product, brand }} />).brand).toEqual({
+            '@type': 'Brand',
+            name: 'LG',
+        });
+        expect(readMetadata(<ProductMetadata product={product} />)).not.toHaveProperty('brand');
     });
 
     test('aggregates only purchasable variant prices', () => {
@@ -132,7 +146,7 @@ describe('server-rendered JSON-LD', () => {
             ],
         } as unknown as TypeMainVariantDetailFragment;
         const offer = readMetadata(<ProductMetadata product={mainVariant} />).offers;
-        expect(offer).toMatchObject({ '@type': 'AggregateOffer', lowPrice: 90, highPrice: 150 });
+        expect(offer).toMatchObject({ '@type': 'AggregateOffer', lowPrice: 90, highPrice: 150, offerCount: 2 });
         expect(offer).not.toHaveProperty('price');
         expect(readMetadata(<ProductMetadata product={{ ...mainVariant, variants: [] }} />)).not.toHaveProperty(
             'offers',

@@ -100,7 +100,7 @@ describe('ModalGallery', () => {
         expect(dialog.querySelector('section')).toHaveClass('min-w-0');
         expect(dialog.querySelector('footer')).toHaveClass('min-w-0');
         expect(within(galleryTrack).getByRole('img', { name: 'Back view' })).toHaveAttribute('data-src', '/back.jpg');
-        expect(screen.getByLabelText('Test gallery, slide 3 of 3')).toHaveTextContent('3 / 3');
+        expect(screen.getByText('Test gallery, slide 3 of 3').parentElement).toHaveTextContent('3 / 3');
         expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus();
         expect(screen.getByRole('toolbar', { name: 'Gallery navigation' })).toHaveClass('hidden', 'vl:block');
         const thumbnailTablist = screen.getByRole('tablist', { name: 'Gallery thumbnails' });

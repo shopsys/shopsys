@@ -7,10 +7,11 @@ import {
     TypeBlogCategoryArticlesVariables,
 } from 'graphql/requests/blogCategories/queries/BlogCategoryArticlesQuery.generated';
 import { useEffect, useRef, useState } from 'react';
-import { useClient } from 'urql';
+import { useClient, useQuery } from 'urql';
 import { useCurrentLoadMoreQuery } from 'utils/queryParams/useCurrentLoadMoreQuery';
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { calculatePageSize } from './calculatePageSize';
+import { getInitialBlogCategoryArticlesVariables } from './getInitialBlogCategoryArticlesVariables';
 import { getPageSizeInfo } from './getPageSizeInfo';
 import { getPreviousBlogCategoryArticlesFromCache } from './getPreviousBlogCategoryArticlesFromCache';
 import { hasReadAllItemsFromCache } from './hasReadAllItemsFromCache';
@@ -24,18 +25,24 @@ export const useBlogCategoryArticlesData = (queryDocument: DocumentNode, uuid: s
 
     const previousLoadMoreRef = useRef(currentLoadMore);
     const previousPageRef = useRef(currentPage);
-    const initialPageSize = calculatePageSize(currentLoadMore, DEFAULT_BLOG_PAGE_SIZE);
-    const initialPageSizeRef = useRef(initialPageSize);
+    const initialPageSizeRef = useRef(calculatePageSize(currentLoadMore, DEFAULT_BLOG_PAGE_SIZE));
 
-    const [blogCategoryArticlesData, setBlogCategoryArticlesData] = useState(() =>
-        readBlogCategoryArticlesFromCache(
-            queryDocument,
-            client,
-            uuid,
-            getEndCursor(currentPage, 0, DEFAULT_BLOG_PAGE_SIZE),
-            initialPageSize,
-        ),
+    const [initialVariables] = useState(() =>
+        getInitialBlogCategoryArticlesVariables(uuid, currentPage, currentLoadMore),
     );
+    // The React query hook safely consumes SSR data even when shared entities update other subscribers.
+    const [{ data: initialArticlesData }] = useQuery<TypeBlogCategoryArticles, TypeBlogCategoryArticlesVariables>({
+        query: queryDocument,
+        variables: initialVariables,
+    });
+    const initialArticles = initialArticlesData?.blogCategory?.blogArticles;
+    const [blogCategoryArticlesData, setBlogCategoryArticlesData] = useState<
+        ReturnType<typeof readBlogCategoryArticlesFromCache>
+    >(() => ({
+        blogCategoryArticles: initialArticles?.edges,
+        hasNextPage: !!initialArticles?.pageInfo.hasNextPage,
+    }));
+    const shouldKeepInitialArticlesRef = useRef(!!initialArticles);
 
     const [areBlogCategoryArticlesFetching, setAreBlogCategoryArticlesFetching] = useState(
         !blogCategoryArticlesData.blogCategoryArticles,
@@ -43,6 +50,12 @@ export const useBlogCategoryArticlesData = (queryDocument: DocumentNode, uuid: s
     const [isLoadingMoreBlogCategoryArticles, setIsLoadingMoreBlogCategoryArticles] = useState(false);
 
     useEffect(() => {
+        if (shouldKeepInitialArticlesRef.current) {
+            shouldKeepInitialArticlesRef.current = false;
+
+            return;
+        }
+
         const fetchBlogCategoryArticles = async (
             variables: TypeBlogCategoryArticlesVariables,
             previouslyQueriedProductsFromCache: TypeBlogArticleConnectionFragment['edges'] | undefined,
