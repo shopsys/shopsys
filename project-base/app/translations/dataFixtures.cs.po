@@ -2531,7 +2531,7 @@ msgid "To track your package, click on this link: <a href=\"{tracking_url}\" tab
 msgstr "Chcete-li sledovat svůj balíček, klikněte na tento odkaz: <a href=\"{tracking_url}\">{tracking_number}</a>."
 
 msgid "To track your package, click on this link: <a href=\"{tracking_url}\" tabindex=\"0\">{tracking_url}</a>."
-msgstr "Pro sledování Vaši zásilky klikněte na tento odkaz: <a href=\"{tracking_url}\">{tracking_url}</a>."
+msgstr "Chcete-li sledovat svou zásilku, klikněte na tento odkaz: <a href=\"{tracking_url}\">{tracking_url}</a>."
 
 msgid "Toilet paper with Euro pictures. Even you can feel rich now!"
 msgstr "toaleťák s potiskem bankovek EURO, pocit z použití tohoto toaletního papíru dá zapomenout na jakékoliv trable spojené s finanční krizí"
