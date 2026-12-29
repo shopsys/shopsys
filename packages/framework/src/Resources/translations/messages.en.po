@@ -106,6 +106,9 @@ msgstr ""
 msgid "<a href=\"%url%\">There are no warehouses, you need to create some.</a>"
 msgstr ""
 
+msgid "<a href=\"%url%\">Two-factor authentication will be required from %date%. Set it up in your account.</a>"
+msgstr ""
+
 msgid "<a href=\"%url%\">User consent policy page for domain %domainName% is not set.</a>"
 msgstr ""
 
@@ -251,6 +254,9 @@ msgid "Administrator role group <strong>{{ name }}</strong> deleted."
 msgstr ""
 
 msgid "Administrators"
+msgstr ""
+
+msgid "Administrators without two-factor authentication are warned until this day. From this day on, they cannot do anything until they set it up. Leave empty to keep it optional."
 msgstr ""
 
 msgid "All feeds successfully scheduled."
@@ -1472,6 +1478,9 @@ msgid "Email whitelist is enabled on some domains. Only emails matching the whit
 msgstr ""
 
 msgid "Enable two-factor authentication"
+msgstr ""
+
+msgid "Enable two-factor authentication of your own account first, so that you do not lock yourself out."
 msgstr ""
 
 msgid "Enable whitelist"
@@ -3031,6 +3040,9 @@ msgstr ""
 msgid "Requested at"
 msgstr ""
 
+msgid "Required two-factor authentication"
+msgstr ""
+
 msgid "Required when the photo is rejected."
 msgstr ""
 
@@ -3683,6 +3695,12 @@ msgid "Two factor authentication was enabled"
 msgstr ""
 
 msgid "Two selected domains cannot have the same language"
+msgstr ""
+
+msgid "Two-factor authentication required from"
+msgstr ""
+
+msgid "Two-factor authentication settings modified"
 msgstr ""
 
 msgid "Type"

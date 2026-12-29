@@ -30,6 +30,7 @@ class Setting
     public const string FEED_DELIVERY_DAYS_FOR_OUT_OF_STOCK_PRODUCTS = 'feedDeliveryDaysForOutOfStockProducts';
     public const string CUSTOMER_USER_DEFAULT_GROUP_ROLE_ID = 'customerUserDefaultGroupRoleId';
     public const string CSP_HEADER = 'cspHeader';
+    public const string ADMINISTRATOR_TWO_FACTOR_AUTHENTICATION_REQUIRED_FROM = 'administratorTwoFactorAuthenticationRequiredFrom';
 
     /**
      * @var \Shopsys\FrameworkBundle\Component\Setting\SettingValue[][]

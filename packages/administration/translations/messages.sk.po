@@ -1993,6 +1993,9 @@ msgstr "Vyžiadajte si overovací kód"
 msgid "Requested at"
 msgstr "Vyžiadané dňa"
 
+msgid "Required two-factor authentication"
+msgstr "Povinné dvojfaktorové overovanie"
+
 msgid "Reset administrator password"
 msgstr "Resetovať heslo administrátora"
 
@@ -2769,6 +2772,9 @@ msgstr "Súbory a priečinky sem môžete aj pretiahnuť. Položky presuniete pr
 
 msgid "You can change the settings <a href=\"%linkUrl%\">here</a>."
 msgstr "Nastavenia môžete zmeniť <a href=\"%linkUrl%\">tu</a>."
+
+msgid "You can continue to the administration after you set up two-factor authentication. You will need a code sent to your email %email%. If you do not have access to this email, ask another administrator to change it."
+msgstr "Do administrácie budete môcť pokračovať po nastavení dvojfaktorového overovania. Budete potrebovať kód zaslaný na váš e-mail %email%. Ak k tomuto e-mailu nemáte prístup, požiadajte iného administrátora o jeho zmenu."
 
 msgid "You can drag additional content here."
 msgstr "Môžete sem potiahnuť dodatočný obsah."

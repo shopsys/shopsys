@@ -15,6 +15,7 @@ use Shopsys\FrameworkBundle\Model\Administrator\AdministratorTwoFactorAuthentica
  * @method bool isGoogleAuthenticatorCodeValid(\App\Model\Administrator\Administrator $administrator, string $code)
  * @method void generateAndSendEmail(\App\Model\Administrator\Administrator $administrator)
  * @method bool isEmailCodeValid(\App\Model\Administrator\Administrator $administrator, string $code)
+ * @method void resetTwoFactorAuthentication(\App\Model\Administrator\Administrator $administrator)
  */
 class AdministratorTwoFactorAuthenticationFacade extends BaseAdministratorTwoFactorAuthenticationFacade
 {
