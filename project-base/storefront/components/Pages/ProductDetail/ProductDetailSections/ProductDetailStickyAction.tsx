@@ -38,7 +38,7 @@ export const ProductDetailStickyAction = ({ isVisible, placement, product, ref }
         >
             <Image
                 alt={generateProductImageAlt(product.fullName, product.mainCategory?.name, product.images[0]?.name)}
-                className="xs:size-10 size-9 shrink-0 object-contain"
+                className="hidden size-10 shrink-0 object-contain sm:block"
                 height={40}
                 src={product.images[0]?.url}
                 width={40}
@@ -57,7 +57,7 @@ export const ProductDetailStickyAction = ({ isVisible, placement, product, ref }
                     />
                 </div>
 
-                <div className="vl:hidden flex min-w-0 items-center gap-1.5">
+                <div className="vl:hidden flex min-w-0 flex-wrap items-center gap-x-1.5 sm:flex-nowrap">
                     <ProductPrice
                         className="shrink-0 [&>*:not(:last-child)]:hidden"
                         productPrice={product.price}
@@ -68,7 +68,7 @@ export const ProductDetailStickyAction = ({ isVisible, placement, product, ref }
                         <ProductAvailability
                             availability={product.availability}
                             availableStoresCount={null}
-                            className="min-w-0 text-xs [&>span]:truncate"
+                            className="min-w-0 text-xs sm:[&>span]:truncate"
                             displayMode="compact"
                             isInquiryType={product.isInquiryType}
                         />
