@@ -9,6 +9,8 @@
     {% if authenticationError %}
         {% if authenticationError == 'code_invalid' %}
             {% set authenticationErrorMessage = 'Invalid two-factor authentication code.'|trans %}
+        {% elseif authenticationError == constant('Shopsys\\FrameworkBundle\\Model\\Administrator\\Exception\\TooManyTwoFactorAuthenticationAttemptsException::MESSAGE_KEY') %}
+            {% set authenticationErrorMessage = 'Too many invalid authentication codes. Please try again in an hour.'|trans %}
         {% else %}
             {% set authenticationErrorMessage = 'An authentication exception occurred.'|trans %}
         {% endif %}
@@ -22,6 +24,10 @@
 {% block content %}
     <form action="{{ checkPathUrl ? checkPathUrl: path(checkPathRoute) }}" method="post">
         <p class="text-secondary mb-4">{{ 'Enter one-time passcode.'|trans }}</p>
+
+        {% if twoFactorProvider == 'email' %}
+            <p class="text-secondary mb-4">{{ 'The code from the email is valid only for a short time and can be used only once. To get a new one, cancel and log in again.'|trans }}</p>
+        {% endif %}
 
         {# Display current two-factor provider #}
         <div class="mb-3">

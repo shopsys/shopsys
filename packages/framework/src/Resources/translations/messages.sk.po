@@ -3619,6 +3619,9 @@ msgstr "Na celé čísla"
 msgid "To whole numbers (1.00)"
 msgstr "Na celé čísla (1,00)"
 
+msgid "Too many invalid authentication codes. Please try again in an hour."
+msgstr "Príliš veľa neplatných overovacích kódov. Skúste to, prosím, znova o hodinu."
+
 msgid "Too many login attempts. Please try again later."
 msgstr "Príliš veľa pokusov o prihlásenie. Skúste to znovu neskôr."
 

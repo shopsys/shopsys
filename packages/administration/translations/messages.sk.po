@@ -2398,6 +2398,9 @@ msgstr "Text"
 msgid "Text review"
 msgstr "Textová recenzia"
 
+msgid "The code from the email is valid only for a short time and can be used only once. To get a new one, cancel and log in again."
+msgstr "Kód z e-mailu platí len krátky čas a možno ho použiť iba raz. Na zaslanie nového kódu prihlásenie zrušte a prihláste sa znova."
+
 msgid "The current list of URL addresses can be found in the project's repository in the \"storefront/config/routes.ts\" file."
 msgstr "Aktuálny zoznam URL adries sa nachádza v repozitári projektu v súbore \"storefront/config/routes.ts\"."
 
@@ -2514,6 +2517,9 @@ msgstr "Zobraziť/skryť chybu"
 
 msgid "Toggle navigation"
 msgstr "Zobraziť/skryť navigáciu"
+
+msgid "Too many invalid authentication codes. Please try again in an hour."
+msgstr "Príliš veľa neplatných overovacích kódov. Skúste to, prosím, znova o hodinu."
 
 msgid "Total"
 msgstr "Celkom"

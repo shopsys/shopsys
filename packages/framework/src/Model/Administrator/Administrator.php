@@ -45,6 +45,17 @@ class Administrator implements UserInterface, UniqueLoginInterface, TimelimitLog
 
     protected const int RESET_PASSWORD_HASH_VALID_HOURS = 24;
 
+    protected const int EMAIL_AUTHENTICATION_CODE_VALID_MINUTES = 10;
+
+    protected const int MAX_FAILED_TWO_FACTOR_AUTHENTICATION_ATTEMPTS = 6;
+
+    protected const int FAILED_TWO_FACTOR_AUTHENTICATION_ATTEMPTS_PERIOD_MINUTES = 60;
+
+    /**
+     * The application code is valid also shortly before and after its time period, so up to three codes may be valid at the same time
+     */
+    protected const int REMEMBERED_TWO_FACTOR_AUTHENTICATION_CODES_COUNT = 3;
+
     /**
      * @var int
      */
@@ -158,6 +169,38 @@ class Administrator implements UserInterface, UniqueLoginInterface, TimelimitLog
     protected $emailAuthenticationCode;
 
     /**
+     * @var \DateTimeImmutable|null
+     */
+    #[AsMcpColumn(exposed: false)]
+    #[ExcludeLog]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    protected $emailAuthenticationCodeValidThrough;
+
+    /**
+     * @var string[]|null
+     */
+    #[AsMcpColumn(exposed: false)]
+    #[ExcludeLog]
+    #[ORM\Column(type: 'json', nullable: true)]
+    protected $lastUsedTwoFactorAuthenticationCodes;
+
+    /**
+     * @var int
+     */
+    #[AsMcpColumn(exposed: false)]
+    #[ExcludeLog]
+    #[ORM\Column(type: 'integer')]
+    protected $failedTwoFactorAuthenticationAttempts;
+
+    /**
+     * @var \DateTimeImmutable|null
+     */
+    #[AsMcpColumn(exposed: false)]
+    #[ExcludeLog]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    protected $failedTwoFactorAuthenticationAttemptsSince;
+
+    /**
      * @var string|null
      */
     #[AsMcpColumn(exposed: false)]
@@ -212,6 +255,7 @@ class Administrator implements UserInterface, UniqueLoginInterface, TimelimitLog
         $this->pinnedMenuItems = new ArrayCollection();
         $this->loginToken = '';
         $this->roles = new ArrayCollection();
+        $this->failedTwoFactorAuthenticationAttempts = 0;
         $this->transferIssuesLastSeenDateTime = $administratorData->transferIssuesLastSeenDateTime;
         $this->uuid = Uuid::uuid4()->toString();
         $this->selectedLocale = $administratorData->selectedLocale;
@@ -595,6 +639,10 @@ class Administrator implements UserInterface, UniqueLoginInterface, TimelimitLog
     #[Override]
     public function getEmailAuthCode(): ?string
     {
+        if ($this->emailAuthenticationCodeValidThrough === null || $this->emailAuthenticationCodeValidThrough < new DatePoint()) {
+            return null;
+        }
+
         return $this->emailAuthenticationCode;
     }
 
@@ -602,6 +650,51 @@ class Administrator implements UserInterface, UniqueLoginInterface, TimelimitLog
     public function setEmailAuthCode(string $authCode): void
     {
         $this->emailAuthenticationCode = $authCode;
+        $this->emailAuthenticationCodeValidThrough = (new DatePoint())->modify('+' . static::EMAIL_AUTHENTICATION_CODE_VALID_MINUTES . ' minutes');
+    }
+
+    /**
+     * Logging in with the password again does not reset the count, so someone who knows only the password cannot get more attempts
+     *
+     * @return bool false when there were too many failed attempts
+     */
+    public function registerTwoFactorAuthenticationAttempt(): bool
+    {
+        $now = new DatePoint();
+        $periodStart = $now->modify('-' . static::FAILED_TWO_FACTOR_AUTHENTICATION_ATTEMPTS_PERIOD_MINUTES . ' minutes');
+
+        if ($this->failedTwoFactorAuthenticationAttemptsSince === null || $this->failedTwoFactorAuthenticationAttemptsSince <= $periodStart) {
+            $this->failedTwoFactorAuthenticationAttempts = 0;
+            $this->failedTwoFactorAuthenticationAttemptsSince = $now;
+        }
+
+        if ($this->failedTwoFactorAuthenticationAttempts >= static::MAX_FAILED_TWO_FACTOR_AUTHENTICATION_ATTEMPTS) {
+            return false;
+        }
+
+        // every attempt counts as failed until its code is accepted
+        $this->failedTwoFactorAuthenticationAttempts++;
+
+        return true;
+    }
+
+    /**
+     * @return bool false when the code has already been used
+     */
+    public function acceptTwoFactorAuthenticationCode(string $code): bool
+    {
+        $lastUsedCodes = $this->lastUsedTwoFactorAuthenticationCodes ?? [];
+
+        if (in_array($code, $lastUsedCodes, true)) {
+            return false;
+        }
+
+        $this->lastUsedTwoFactorAuthenticationCodes = array_slice([$code, ...$lastUsedCodes], 0, static::REMEMBERED_TWO_FACTOR_AUTHENTICATION_CODES_COUNT);
+        $this->emailAuthenticationCode = null;
+        $this->emailAuthenticationCodeValidThrough = null;
+        $this->failedTwoFactorAuthenticationAttempts--;
+
+        return true;
     }
 
     #[Override]

@@ -3619,6 +3619,9 @@ msgstr ""
 msgid "To whole numbers (1.00)"
 msgstr ""
 
+msgid "Too many invalid authentication codes. Please try again in an hour."
+msgstr ""
+
 msgid "Too many login attempts. Please try again later."
 msgstr ""
 

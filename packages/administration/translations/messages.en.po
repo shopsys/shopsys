@@ -2398,6 +2398,9 @@ msgstr ""
 msgid "Text review"
 msgstr ""
 
+msgid "The code from the email is valid only for a short time and can be used only once. To get a new one, cancel and log in again."
+msgstr ""
+
 msgid "The current list of URL addresses can be found in the project's repository in the \"storefront/config/routes.ts\" file."
 msgstr ""
 
@@ -2513,6 +2516,9 @@ msgid "Toggle error"
 msgstr ""
 
 msgid "Toggle navigation"
+msgstr ""
+
+msgid "Too many invalid authentication codes. Please try again in an hour."
 msgstr ""
 
 msgid "Total"

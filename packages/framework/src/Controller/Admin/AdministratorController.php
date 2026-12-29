@@ -28,6 +28,7 @@ use Shopsys\FrameworkBundle\Model\Administrator\Exception\AdministratorNotFoundE
 use Shopsys\FrameworkBundle\Model\Administrator\Exception\DeletingLastAdministratorException;
 use Shopsys\FrameworkBundle\Model\Administrator\Exception\DeletingSelfException;
 use Shopsys\FrameworkBundle\Model\Administrator\Exception\DeletingSuperadminException;
+use Shopsys\FrameworkBundle\Model\Administrator\Exception\TooManyTwoFactorAuthenticationAttemptsException;
 use Shopsys\FrameworkBundle\Model\Administrator\Security\AdministratorRolesChangedFacade;
 use Shopsys\FrameworkBundle\Model\AdminNavigation\BreadcrumbOverrider;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -362,15 +363,25 @@ class AdministratorController extends AdminBaseController
 
     protected function validateEmailCode(string $code, ExecutionContextInterface $context): void
     {
-        if ($this->getCurrentAdministrator()->getEmailAuthCode() === null || $code !== $this->getCurrentAdministrator()->getEmailAuthCode()) {
-            $context->addViolation(t('Entered code is not valid'));
-        }
+        $this->validateCode($this->administratorTwoFactorAuthenticationFacade->isEmailCodeValid(...), $code, $context);
     }
 
     protected function validateGoogleAuthCode(string $code, ExecutionContextInterface $context): void
     {
-        if (!$this->administratorTwoFactorAuthenticationFacade->isGoogleAuthenticatorCodeValid($this->getCurrentAdministrator(), $code)) {
-            $context->addViolation(t('Entered code is not valid'));
+        $this->validateCode($this->administratorTwoFactorAuthenticationFacade->isGoogleAuthenticatorCodeValid(...), $code, $context);
+    }
+
+    /**
+     * @param callable(\Shopsys\FrameworkBundle\Model\Administrator\Administrator, string): bool $isCodeValid
+     */
+    protected function validateCode(callable $isCodeValid, string $code, ExecutionContextInterface $context): void
+    {
+        try {
+            if (!$isCodeValid($this->getCurrentAdministrator(), $code)) {
+                $context->addViolation(t('Entered code is not valid'));
+            }
+        } catch (TooManyTwoFactorAuthenticationAttemptsException) {
+            $context->addViolation(t('Too many invalid authentication codes. Please try again in an hour.'));
         }
     }
 
