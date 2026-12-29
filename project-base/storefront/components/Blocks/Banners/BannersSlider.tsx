@@ -5,7 +5,7 @@ import { onGtmPromotionClickEventHandler } from 'gtm/handlers/onGtmPromotionClic
 import { mapGtmBannerPromotion } from 'gtm/mappers/mapGtmBannerPromotion';
 import { GtmPromotionType } from 'gtm/types/events';
 import { useGtmPromotionListViewEvent } from 'gtm/utils/pageReadyEvents/useGtmPromotionListViewEvent';
-import { type TouchEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type TouchEvent, type UIEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSwipeable } from 'react-swipeable';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { clamp } from 'utils/numbers/clamp';
@@ -19,6 +19,9 @@ import { BannersRotationButton } from './BannersRotationButton';
 
 const SLIDE_DURATION_MS = 500;
 const SLIDER_AUTOMATIC_SLIDE_INTERVAL = 5000 as const;
+
+const getScrolledIndex = (track: HTMLElement) =>
+    clamp(Math.round(track.scrollLeft / track.clientWidth), 0, track.children.length - 1);
 
 type BannersSliderProps = {
     sliderItems: TypeSliderItemFragment[];
@@ -41,6 +44,9 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
 
     const slideAnimations = useRef<Animation[]>([]);
     const trackRef = useRef<HTMLDivElement>(null);
+    const trackWidthRef = useRef(0);
+    // A scroll event can come before React renders the new state, so the scroll handler needs the current index right away.
+    const activeIndexRef = useRef(0);
     const focusActiveBanner = () => {
         trackRef.current?.querySelector<HTMLAnchorElement>('a[tabindex="0"]')?.focus({ preventScroll: true });
     };
@@ -51,6 +57,11 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
             focusActiveBanner();
         }
     }, [activeIndex]);
+
+    const updateActiveIndex = useCallback((index: number) => {
+        activeIndexRef.current = index;
+        setActiveIndex(index);
+    }, []);
 
     const moveToSlide = useCallback(
         (index: number, focusBanner = false, direction = Math.sign(index - activeIndex)) => {
@@ -88,10 +99,33 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                     incoming.animate([{ transform: `translateX(${direction * 100}%)` }, { transform: 'none' }], timing),
                 ];
             }
-            setActiveIndex(index);
+            updateActiveIndex(index);
         },
-        [activeIndex, prefersReducedMotion],
+        [activeIndex, prefersReducedMotion, updateActiveIndex],
     );
+
+    useEffect(() => {
+        const track = trackRef.current!;
+
+        const keepActiveBannerAfterResize = () => {
+            if (track.clientWidth !== trackWidthRef.current) {
+                trackWidthRef.current = track.clientWidth;
+                track.scrollLeft = activeIndexRef.current * track.clientWidth;
+            }
+        };
+
+        // The server-rendered banners can be scrolled before hydration. The rotation goes on, because the browser
+        // can also restore the position after a reload, and a pause must not outlive the page.
+        if (track.clientWidth > 0) {
+            trackWidthRef.current = track.clientWidth;
+            updateActiveIndex(getScrolledIndex(track));
+        }
+
+        const resizeObserver = new ResizeObserver(keepActiveBannerAfterResize);
+        resizeObserver.observe(track);
+
+        return () => resizeObserver.disconnect();
+    }, [updateActiveIndex]);
 
     useEffect(() => {
         if (!isRotating || numItems < 2) {
@@ -132,6 +166,26 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
     const moveByOne = (direction: 1 | -1) => {
         stopRotation();
         moveToSlide((activeIndex + direction + numItems) % numItems, false, direction);
+    };
+
+    const handleTrackScroll = (event: UIEvent<HTMLDivElement>) => {
+        const track = event.currentTarget;
+        const isTrackHidden = track.clientWidth === 0;
+        // Safari can snap to another banner after a resize; the resize observer then returns the track to the active one.
+        const isResizePending = track.clientWidth !== trackWidthRef.current;
+
+        if (isTrackHidden || isResizePending) {
+            return;
+        }
+
+        const scrolledIndex = getScrolledIndex(track);
+
+        // The rotation and the controls set the active banner before their scroll event comes, so only the customer's own
+        // scroll (a touchpad or an arrow key) gets to another one.
+        if (scrolledIndex !== activeIndexRef.current) {
+            stopRotation();
+            updateActiveIndex(scrolledIndex);
+        }
     };
 
     const handleSwipe = (direction: 1 | -1, eventType: string) => {
@@ -188,12 +242,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                 <div
                     ref={trackRef}
                     className="hide-scrollbar flex touch-pan-y touch-pinch-zoom snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
-                    onScroll={(event) => {
-                        const { scrollLeft, clientWidth } = event.currentTarget;
-                        if (clientWidth > 0) {
-                            setActiveIndex(clamp(Math.round(scrollLeft / clientWidth), 0, numItems - 1));
-                        }
-                    }}
+                    onScroll={handleTrackScroll}
                 >
                     {sliderItems.map((item, index) => {
                         const isActive = index === activeIndex;

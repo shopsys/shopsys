@@ -3,6 +3,7 @@ import { Banner } from 'components/Blocks/Banners/Banner';
 import { BannersSlider } from 'components/Blocks/Banners/BannersSlider';
 import { DomainConfigProvider } from 'components/providers/DomainConfigProvider';
 import type { TypeSliderItemFragment } from 'graphql/requests/sliderItems/fragments/SliderItemFragment.generated';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { defaultTestDomainConfig } from 'vitest/helpers/mockPublicConfig';
@@ -107,12 +108,13 @@ describe('Banner', () => {
 
 const secondBanner = { ...banner, uuid: 'second', name: 'Documentation', link: '/docs' };
 
-const renderSlider = (sliderItems: TypeSliderItemFragment[]) =>
-    render(
-        <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
-            <BannersSlider sliderItems={sliderItems} />
-        </DomainConfigProvider>,
-    );
+const getSlider = (sliderItems: TypeSliderItemFragment[]) => (
+    <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
+        <BannersSlider sliderItems={sliderItems} />
+    </DomainConfigProvider>
+);
+
+const renderSlider = (sliderItems: TypeSliderItemFragment[]) => render(getSlider(sliderItems));
 
 const stubReducedMotion = (prefersReducedMotion: boolean) => {
     const listeners = new Set<() => void>();
@@ -132,6 +134,21 @@ const stubReducedMotion = (prefersReducedMotion: boolean) => {
     return changeReducedMotion;
 };
 
+const resizeObserverCallbacks = new Set<() => void>();
+const getTrack = () => screen.getByRole('link').parentElement!;
+
+const setTrackWidth = (width: number) =>
+    Object.defineProperty(getTrack(), 'clientWidth', { value: width, configurable: true });
+
+const reportResize = () => act(() => resizeObserverCallbacks.forEach((callback) => callback()));
+
+const scrollToNextBanner = () => {
+    setTrackWidth(500);
+    reportResize();
+    getTrack().scrollLeft = 500;
+    fireEvent.scroll(getTrack());
+};
+
 const clickNextBannerName = () =>
     fireEvent.click(screen.getByRole('button', { name: /^Go to slide/, current: false }), { detail: 1 });
 
@@ -149,8 +166,11 @@ describe('BannersSlider', () => {
             'ResizeObserver',
             class ResizeObserver {
                 constructor(private readonly callback: () => void) {}
-                disconnect() {}
+                disconnect() {
+                    resizeObserverCallbacks.delete(this.callback);
+                }
                 observe() {
+                    resizeObserverCallbacks.add(this.callback);
                     this.callback();
                 }
             },
@@ -230,13 +250,10 @@ describe('BannersSlider', () => {
         renderSlider([banner, secondBanner]);
 
         const firstLink = screen.getByRole('link');
-        const track = firstLink.parentElement!;
         const [firstDot, secondDot] = screen.getAllByRole('button', { name: /^Go to slide/ });
         expect(firstDot).toHaveAttribute('aria-current', 'true');
         expect(firstLink).toHaveAttribute('href', banner.link);
-        Object.defineProperty(track, 'clientWidth', { value: 500 });
-        track.scrollLeft = 500;
-        fireEvent.scroll(track);
+        scrollToNextBanner();
 
         expect(secondDot).toHaveAttribute('aria-current', 'true');
         expect(firstLink).toHaveAttribute('tabindex', '-1');
@@ -372,6 +389,7 @@ describe('BannersSlider', () => {
         ['a banner name', clickNextBannerName],
         ['the next banner button', () => fireEvent.click(screen.getByRole('button', { name: 'Next banner' }))],
         ['a swipe', swipeToNextBanner],
+        ['a touchpad or arrow key scroll', scrollToNextBanner],
     ])('stays on the banner chosen by %s until the rotation is started again', (_control, chooseSecondBanner) => {
         vi.useFakeTimers();
         renderSlider([banner, secondBanner]);
@@ -384,6 +402,50 @@ describe('BannersSlider', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Start banner rotation' }), { detail: 1 });
         act(() => vi.advanceTimersByTime(5000));
         expect(screen.getByRole('link')).toHaveAttribute('href', banner.link);
+    });
+
+    test('keeps rotating after the scroll events caused by the rotation itself and by a resize', () => {
+        vi.useFakeTimers();
+        renderSlider([banner, secondBanner, { ...banner, uuid: 'third', link: '/third' }]);
+        const track = getTrack();
+        setTrackWidth(500);
+        reportResize();
+
+        // Inside one act(), the scroll event comes before React renders the banner chosen by the rotation.
+        act(() => {
+            vi.advanceTimersByTime(5000);
+            fireEvent.scroll(track);
+        });
+        expect(track.scrollLeft).toBe(500);
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
+        expect(screen.getByRole('button', { name: 'Pause banner rotation' })).toBeVisible();
+
+        // Safari snaps to another banner after a resize and fires the scroll event before the resize is observed.
+        setTrackWidth(250);
+        fireEvent.scroll(track);
+        reportResize();
+        fireEvent.scroll(track);
+        expect(track.scrollLeft).toBe(250);
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
+
+        act(() => vi.advanceTimersByTime(5000));
+        expect(screen.getByRole('link')).toHaveAttribute('href', '/third');
+    });
+
+    test('takes over the banner scrolled to before hydration and keeps rotating', () => {
+        const slider = getSlider([banner, secondBanner]);
+        const container = document.body.appendChild(document.createElement('div'));
+        container.innerHTML = renderToString(slider);
+        const track = getTrack();
+        setTrackWidth(500);
+        track.scrollLeft = 500;
+
+        render(slider, { container, hydrate: true });
+
+        expect(track).toBeInTheDocument();
+        expect(track.scrollLeft).toBe(500);
+        expect(screen.getByRole('link')).toHaveAttribute('href', secondBanner.link);
+        expect(screen.getByRole('button', { name: 'Pause banner rotation' })).toBeVisible();
     });
 
     test('pauses on the same banner even when the mouse slips to the side while pressing the button', () => {

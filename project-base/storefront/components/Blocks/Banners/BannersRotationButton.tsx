@@ -23,7 +23,8 @@ export const BannersRotationButton: FC<BannersRotationButtonProps> = ({ isRotati
             // A press that slips to the side is still a press, not a drag to another banner.
             onMouseDown={(event) => event.stopPropagation()}
         >
-            <span className="flex size-8 items-center justify-center rounded-full bg-black/45 text-white transition-colors group-hover/rotation:bg-black/65 group-focus-visible/rotation:bg-transparent motion-reduce:transition-none">
+            {/* The light outline keeps the circle visible on a dark image and disappears on a light one. */}
+            <span className="flex size-8 items-center justify-center rounded-full bg-black/45 text-white ring-1 ring-white/50 transition-colors group-hover/rotation:bg-black/65 group-focus-visible/rotation:bg-transparent group-focus-visible/rotation:ring-0 motion-reduce:transition-none">
                 <Icon aria-hidden="true" className="pointer-events-none size-4.5" />
             </span>
         </button>
