@@ -20,6 +20,15 @@ const openingHours = {
     exceptionDays: [{ from: '2026-12-04T00:00:00', to: null, times: [] }],
 } as unknown as PickupPlaceOpeningHours;
 
+// the way the mapping of the widget data represents a nonstop place
+const nonstopOpeningHours = {
+    openingHoursOfDays: [1, 2, 3, 4, 5, 6, 7].map((dayOfWeek) => ({
+        dayOfWeek,
+        openingHoursRanges: [{ openingTime: '00:00', closingTime: '23:59' }],
+    })),
+    exceptionDays: [{ from: '2026-12-04T00:00:00', to: null, times: [] }],
+} as unknown as PickupPlaceOpeningHours;
+
 describe('getPickupPlaceOpeningStatus', () => {
     // the times are in UTC, Prague is an hour ahead in winter
     it.each([
@@ -36,5 +45,13 @@ describe('getPickupPlaceOpeningStatus', () => {
         ['open by the time in the given timezone', '2026-11-27T07:30:00Z', TypeStoreOpeningStatusEnum.Open],
     ])('returns the status of a place %s', (_, now, expectedStatus) => {
         expect(getPickupPlaceOpeningStatus(openingHours, new Date(now), TIMEZONE)).toBe(expectedStatus);
+    });
+
+    it.each([
+        ['open an hour before the last minute of the day', '2026-11-27T21:59:00Z', TypeStoreOpeningStatusEnum.Open],
+        ['open in the last minute of the day', '2026-11-27T22:59:00Z', TypeStoreOpeningStatusEnum.Open],
+        ['closing at midnight before a closed day', '2026-12-03T22:59:00Z', TypeStoreOpeningStatusEnum.ClosedSoon],
+    ])('returns the status of a nonstop place %s', (_, now, expectedStatus) => {
+        expect(getPickupPlaceOpeningStatus(nonstopOpeningHours, new Date(now), TIMEZONE)).toBe(expectedStatus);
     });
 });

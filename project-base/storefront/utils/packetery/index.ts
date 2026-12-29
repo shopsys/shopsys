@@ -92,7 +92,7 @@ const mapPacketeryOpeningHoursToInternalOpeningHours = (
     for (const [day, hours] of Object.entries(packeteryExtendedPoint.openingHours.regular)) {
         const openingHoursRanges = parseOpeningHours(hours as string);
         const dayOfWeek = daysMap[day as keyof typeof daysMap];
-        // noon UTC keeps the date when formatted in the display timezone, which is less than 12 hours off UTC
+        // noon UTC keeps the date when formatted in a display timezone less than 12 hours ahead of UTC
         const date = new Date(`${today}T12:00:00Z`);
         date.setUTCDate(date.getUTCDate() + ((dayOfWeek - currentDayOfWeek + 7) % 7));
 

@@ -8,6 +8,9 @@ export type PickupPlaceOpeningHours = Pick<
 
 type OpeningHoursRange = PickupPlaceOpeningHours['openingHoursOfDays'][number]['openingHoursRanges'][number];
 
+const LAST_MINUTE_OF_DAY = '23:59';
+const END_OF_DAY = '24:00';
+
 /**
  * Returns the YYYY-MM-DD date and the HH:MM time of the moment in the timezone
  */
@@ -34,9 +37,17 @@ export const getIsoDayOfWeekOfDate = (date: string): number => new Date(`${date}
 
 /**
  * Returns the opening hours ranges of the YYYY-MM-DD date, an exception day takes precedence over the regular day
- * of the week
+ * of the week.
+ * The closing time 23:59 is returned as 24:00, because nonstop places are stored as 00:00–23:59 and the end of a range
+ * is exclusive.
  */
-export const getOpeningHoursRangesOnDate = (
+export const getOpeningHoursRangesOnDate = (openingHours: PickupPlaceOpeningHours, date: string): OpeningHoursRange[] =>
+    getReportedOpeningHoursRangesOnDate(openingHours, date).map(({ openingTime, closingTime }) => ({
+        openingTime,
+        closingTime: closingTime === LAST_MINUTE_OF_DAY ? END_OF_DAY : closingTime,
+    }));
+
+const getReportedOpeningHoursRangesOnDate = (
     openingHours: PickupPlaceOpeningHours,
     date: string,
 ): OpeningHoursRange[] => {

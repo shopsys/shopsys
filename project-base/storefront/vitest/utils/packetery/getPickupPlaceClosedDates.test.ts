@@ -86,6 +86,38 @@ describe('getPickupPlaceClosedDates', () => {
         ).toEqual([]);
     });
 
+    it('does not consider a nonstop place closed in the last minute of the day', () => {
+        const nonstopPacketeryPoint = mapPacketeryExtendedPoint(
+            {
+                id: 13789,
+                zip: '102 00',
+                country: 'cz',
+                openingHours: {
+                    regular: {
+                        monday: 'nonstop',
+                        tuesday: 'nonstop',
+                        wednesday: 'nonstop',
+                        thursday: 'nonstop',
+                        friday: 'nonstop',
+                        saturday: 'nonstop',
+                        sunday: 'nonstop',
+                    },
+                },
+                exceptionDays: [],
+            } as unknown as PacketeryExtendedPoint,
+            TIMEZONE,
+        );
+
+        // Friday 23:59 in Prague
+        const closedDates = getPickupPlaceClosedDates(
+            nonstopPacketeryPoint,
+            new Date('2026-11-27T22:59:00Z'),
+            TIMEZONE,
+        );
+
+        expect(closedDates).toEqual([]);
+    });
+
     it('considers the days missing in the opening hours reported by the widget as closed', () => {
         const packeteryPoint = mapPacketeryExtendedPoint(
             {
