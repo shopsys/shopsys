@@ -336,7 +336,7 @@ export type GtmTransportChangeEventType = GtmEventInterface<
       transportPriceWithoutVat: number | null; // the price of the transport without VAT, null when prices are hidden for the user
       transportPriceWithVat: number | null; // the price of the transport with VAT, null when prices are hidden for the user
       transportType: string; // the type of transport selected by the user
-      transportDetail: string | undefined; // the name and address of the selected pickup place, undefined for a transport without a pickup place
+      transportDetail: string | undefined; // the name and address of the selected pickup place with the country code (e.g. CZ), undefined for a transport without a pickup place
       transportExtra: string[]; // an array of any extra transport-related information provided by the user
       products: GtmCartProductOrServiceType[]; // information about the products and additional services in the cart
     };
@@ -438,7 +438,7 @@ export type GtmCreateOrderEventOrderPartType = {
   transportPriceWithoutVat: number | null; // the price of the transport without VAT, null when no transport is selected or prices are hidden for the user
   transportPriceWithVat: number | null; // the price of the transport with VAT, null when no transport is selected or prices are hidden for the user
   transportType: string | undefined; // the name of the transport used for the order, undefined for an order without transport
-  transportDetail: string | undefined; // the name and address of the selected pickup place, undefined for a transport without a pickup place
+  transportDetail: string | undefined; // the name and address of the selected pickup place with the country code (e.g. CZ), undefined for a transport without a pickup place
   transportExtra: string[]; // an array of extra transport details
   promoCodes?: string[]; // any promo codes used for the order, if available
   coupons?: string[]; // the same promo codes as in `promoCodes`, provided under the name expected by GA4

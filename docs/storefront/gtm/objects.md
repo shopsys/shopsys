@@ -266,7 +266,7 @@ Type that represents extra transport details.
 
 ```ts
 export type GtmShippingInfoType = {
-  transportDetail: string | undefined; // the name and address of the selected pickup place, undefined for a transport without a pickup place
+  transportDetail: string | undefined; // the name and address of the selected pickup place with the country code (e.g. CZ), undefined for a transport without a pickup place
   transportExtra: string[]; // array of extra transport details
 };
 ```

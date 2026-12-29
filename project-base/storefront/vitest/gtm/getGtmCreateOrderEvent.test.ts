@@ -278,11 +278,11 @@ describe('getGtmCreateOrderEventOrderPart', () => {
 
     test('should describe the selected pickup place as the transport detail', () => {
         const pickupPlace = {
-            name: 'Packeta Ostrava',
+            name: 'Store Ostrava',
             street: 'Hlavni 1',
             city: 'Ostrava',
             postcode: '70200',
-            country: { name: 'Czech Republic' },
+            country: { name: 'Czech Republic', code: 'CZ' },
         } as any;
 
         const result = getGtmCreateOrderEventOrderPart(
@@ -295,7 +295,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
             pickupPlace,
         );
 
-        expect(result.transportDetail).toBe('Packeta Ostrava, Hlavni 1, Ostrava, Czech Republic, 70200');
+        expect(result.transportDetail).toBe('Store Ostrava, Hlavni 1, Ostrava, CZ, 70200');
         expect(result.transportExtra).toEqual([]);
     });
 
