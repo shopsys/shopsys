@@ -19,8 +19,11 @@ const FULL_WIDTH_CONTENT_MEDIA = '(max-width: 1239px)';
 const SMALL_IMAGE_MAX_WIDTH = 480;
 const SINGLE_VARIANT_MAX_WIDTH = 1440;
 
+// skips the values in quotes as a whole, so that an attribute is not read from a text in the value of another one
 const getAttribute = (imageTag: string, name: string): string | undefined => {
-    const match = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i').exec(imageTag);
+    const precedingAttributes = `(?:"[^"]*"|'[^']*'|[^'"])*?`;
+    const attributeRegex = new RegExp(`^${precedingAttributes}\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i');
+    const match = attributeRegex.exec(imageTag);
 
     return match?.[1] ?? match?.[2];
 };

@@ -118,6 +118,15 @@ describe('getHtmlWithResponsiveImages', () => {
         expect(image).toHaveAttribute('srcset', `${IMAGE_URL}?width=1440`);
     });
 
+    test('does not read attributes from a text in the value of another attribute', () => {
+        const alt = "Example src='/content/images/other.jpg' width='100' srcset='other.jpg 2x' loading='eager'";
+        const image = getImage(`<img alt="${alt}" src="${IMAGE_URL}">`, { areImagesLazy: true });
+
+        expect(image).toHaveAttribute('alt', alt);
+        expect(image).toHaveAttribute('srcset', `${IMAGE_URL}?width=1440`);
+        expect(image).toHaveAttribute('loading', 'lazy');
+    });
+
     test('loads all images lazily on request and respects the value from the editor', () => {
         const html = [
             `<img src="${IMAGE_URL}" alt="own > other">`,
