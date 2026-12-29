@@ -13,9 +13,12 @@ class ResolveContextHelper
     ) {
     }
 
+    /**
+     * The router matches the decoded path, so the context is resolved from the decoded path as well.
+     */
     public function requestPathMatchesPattern(string $keyword, string $requestPath): bool
     {
-        return preg_match($this->getPathPatternWithDomainPostfixes($keyword), $requestPath) === 1;
+        return preg_match($this->getPathPatternWithDomainPostfixes($keyword), rawurldecode($requestPath)) === 1;
     }
 
     protected function getPathPatternWithDomainPostfixes(string $keyword): string
