@@ -57,6 +57,8 @@ security:
                 username_parameter: "admin_login_form[username]"
                 password_parameter: "admin_login_form[password]"
                 csrf_parameter: "admin_login_form[_token]"
+                csrf_token_id: admin_login_form # name of the form, see LoginFormType
+                enable_csrf: true
             logout:
                 path: admin_logout
                 csrf_parameter: _csrf_token
