@@ -69,7 +69,7 @@ export const AutocompleteRecentSearchesResult: FC<AutocompleteRecentSearchesResu
             }
         >
             {recentSearches.map((recentSearch) => (
-                <li key={recentSearch} className="group/recent-search flex shrink-0">
+                <li key={recentSearch} className="group/recent-search flex max-w-full shrink-0">
                     <button
                         data-autocomplete-item
                         type="button"
@@ -77,12 +77,12 @@ export const AutocompleteRecentSearchesResult: FC<AutocompleteRecentSearchesResu
                             AUTOCOMPLETE_ROW_TW_CLASS,
                             AUTOCOMPLETE_CHIP_TW_CLASS,
                             RECENT_SEARCH_HOVER_TW_CLASS,
-                            'vl:min-w-0 vl:flex-1 vl:rounded-r-none cursor-pointer rounded-r-none pr-1.5 pl-3',
+                            'vl:flex-1 vl:rounded-r-none min-w-0 cursor-pointer rounded-r-none pr-1.5 pl-3',
                         )}
                         onClick={() => searchAgain(recentSearch)}
                     >
                         <ClockIcon aria-hidden="true" className="text-icon-less size-4.5 shrink-0" />
-                        <span className="vl:truncate">{recentSearch}</span>
+                        <span className="truncate">{recentSearch}</span>
                     </button>
 
                     <button
@@ -95,7 +95,7 @@ export const AutocompleteRecentSearchesResult: FC<AutocompleteRecentSearchesResu
                             AUTOCOMPLETE_ROW_TW_CLASS,
                             AUTOCOMPLETE_CHIP_TW_CLASS,
                             RECENT_SEARCH_HOVER_TW_CLASS,
-                            'text-icon-less hover:text-text-error vl:rounded-l-none cursor-pointer rounded-l-none pr-3.5 pl-2',
+                            'text-icon-less hover:text-text-error vl:rounded-l-none shrink-0 cursor-pointer rounded-l-none pr-3.5 pl-2',
                         )}
                         onClick={() => removeFromRecentSearches(recentSearch)}
                     >
