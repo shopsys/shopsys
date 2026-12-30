@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\App\Functional\Model\ImageSitemap;
 
+use App\DataFixtures\Demo\ProductDataFixture;
+use App\Model\Product\Product;
 use Shopsys\FrameworkBundle\Component\Domain\Config\DomainConfig;
+use Shopsys\FrameworkBundle\Component\Image\ImageFacade;
+use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlFacade;
 use Shopsys\FrameworkBundle\Component\String\TransformStringHelper;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\ImageSitemap\ImageSitemapFacade;
@@ -27,6 +31,36 @@ class ImageSitemapTest extends ApplicationTestCase
      * @inject
      */
     private TransformStringHelper $transformStringHelper;
+
+    /**
+     * @inject
+     */
+    private ImageFacade $imageFacade;
+
+    /**
+     * @inject
+     */
+    private FriendlyUrlFacade $friendlyUrlFacade;
+
+    public function testVariantImageLinksToMainVariant(): void
+    {
+        $domainConfig = $this->domain->getCurrentDomainConfig();
+        $variant = $this->getReference(ProductDataFixture::PRODUCT_ELECTRONIC_GIFT_VOUCHER_VARIANT_500, Product::class);
+        $imageUrl = $this->imageFacade->getImageUrl($domainConfig, $variant);
+        $mainVariantUrl = $this->friendlyUrlFacade->getAbsoluteUrlByRouteNameAndEntityId($domainConfig->getId(), 'front_product_detail', $variant->getMainVariant()->getId());
+
+        $items = $this->imageSitemapFacade->getImageSitemapItemsForVisibleProducts($domainConfig);
+
+        $matchingUrls = [];
+
+        foreach ($items as $item) {
+            if (in_array($imageUrl, array_column($item->images, 'loc'), true)) {
+                $matchingUrls[] = $item->loc;
+            }
+        }
+
+        self::assertSame([$mainVariantUrl], $matchingUrls);
+    }
 
     public function testCreateImageSitemapXml(): void
     {

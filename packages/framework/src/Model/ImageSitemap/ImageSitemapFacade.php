@@ -70,8 +70,9 @@ class ImageSitemapFacade
             foreach ($products as $product) {
                 try {
                     $imageUrl = $this->imageFacade->getImageUrl($domainConfig, $product);
+                    $productId = $product->isVariant() ? $product->getMainVariant()->getId() : $product->getId();
                     $imageSitemapItem = new ImageSitemapItem();
-                    $imageSitemapItem->loc = $this->friendlyUrlFacade->getAbsoluteUrlByRouteNameAndEntityId($domainConfig->getId(), FriendlyUrlRouteNameEnum::FRONT_PRODUCT_DETAIL, $product->getId());
+                    $imageSitemapItem->loc = $this->friendlyUrlFacade->getAbsoluteUrlByRouteNameAndEntityId($domainId, FriendlyUrlRouteNameEnum::FRONT_PRODUCT_DETAIL, $productId);
 
                     $sitemapImage = new ImageSitemapItemImage();
                     $sitemapImage->loc = $imageUrl;
