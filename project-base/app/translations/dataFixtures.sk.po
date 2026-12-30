@@ -2129,7 +2129,7 @@ msgid "Size and weight"
 msgstr "Rozmery a hmotnosť"
 
 msgid "Sleek and compact stereo speakers in combination of black and metallic surface."
-msgstr "Jednopásmové stereo reproduktory SP-M120 s celkovým hudobným výkonom 2 W, čierným lesklým povrchom a elegantným kovovým krytom."
+msgstr "Jednopásmové stereo reproduktory SP-M120 s celkovým hudobným výkonom 2 W, čiernym lesklým povrchom a elegantným kovovým krytom."
 
 msgid "Slicer Pizza ETV-2860"
 msgstr "Krájač na pizzu ETV-2860"
