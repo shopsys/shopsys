@@ -11,6 +11,10 @@ services:
         labels:
             - sablier.enable=true
             - sablier.group=${BRANCH_NAME_ESCAPED}
+        healthcheck:
+            test: ["CMD", "curl", "-f", "http://127.0.0.1:3000/health"]
+            start_period: 60s
+            start_interval: 1s
 
     webserver:
         restart: unless-stopped
@@ -144,6 +148,10 @@ services:
             - traefik.enable=false
             - sablier.enable=true
             - sablier.group=${BRANCH_NAME_ESCAPED}
+        healthcheck:
+            test: ["CMD", "pgrep", "-f", "messenger:consume"]
+            start_period: 60s
+            start_interval: 1s
         deploy:
             resources:
                 limits:
@@ -185,6 +193,10 @@ services:
         labels:
             - sablier.enable=true
             - sablier.group=${BRANCH_NAME_ESCAPED}
+        healthcheck:
+            test: ["CMD", "imgproxy", "health"]
+            start_period: 60s
+            start_interval: 1s
 
     mailpit:
         restart: unless-stopped
@@ -221,6 +233,10 @@ services:
             - traefik.enable=false
             - sablier.enable=true
             - sablier.group=${BRANCH_NAME_ESCAPED}
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            start_period: 60s
+            start_interval: 1s
         deploy:
             resources:
                 limits:
