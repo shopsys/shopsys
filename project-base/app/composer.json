@@ -207,6 +207,10 @@
                     "nette/utils": {
                         "constraint": "4.1.7",
                         "reason": "security release fixing PKSA-n1cr-865k-z8y6, removable after 2027-01-02"
+                    },
+                    "giggsey/locale": {
+                        "constraint": "2.11.0",
+                        "reason": "security release fixing PKSA-h2sc-n6q2-pzhz, removable after 2027-01-06"
                     }
                 }
             }

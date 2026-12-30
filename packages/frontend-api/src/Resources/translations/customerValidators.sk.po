@@ -49,6 +49,9 @@ msgstr "E-mail nie je vyplnený"
 msgid "Email is not valid"
 msgstr "E-mail nie je platný"
 
+msgid "File name cannot be longer than {{ filename_max_length }} characters"
+msgstr "Názov súboru nemôže byť dlhší ako {{ filename_max_length }} znakov"
+
 msgid "First name cannot be longer than {{ limit }} characters"
 msgstr "Meno nemôže byť dlhšie ako {{ limit }} znakov"
 
