@@ -395,6 +395,56 @@ describe('getErrorExchange', () => {
         });
     });
 
+    test.each([false, true])('leaves product query failures to the server page (debugging: %s)', async (debugging) => {
+        runtime.isClient = false;
+        errorDebugging.enabled = debugging;
+        const operation = {
+            kind: 'query',
+            query: parse('query CategoryProductsQuery { products { totalCount } }'),
+        } as Operation;
+        const error = new CombinedError({
+            networkError: new Error('Failed'),
+            response: new Response(null, { status: 500 }),
+        });
+        const exchange = getErrorExchange(
+            ((value: string) => value) as never,
+            { url: 'http://example.com' } as never,
+        )({ forward: () => fromValue({ operation, error, data: null } as never) } as never);
+
+        const result = await toPromise(exchange(fromValue(operation)));
+
+        expect(result.error).toBe(error);
+        expect(logExceptionMock).not.toHaveBeenCalled();
+    });
+
+    test.each(['CategoryProductsQuery', 'BrandProductsQuery', 'FlagProductsQuery'])(
+        'reports a failed %s once without a generic toast',
+        async (name) => {
+            const operation = {
+                kind: 'query',
+                query: parse(`query ${name} { products { totalCount } }`),
+            } as Operation;
+            const error = new CombinedError({
+                graphQLErrors: [{ message: 'Internal Server Error', extensions: { code: 500 } }],
+            });
+            const exchange = getErrorExchange(
+                ((value: string) => value) as never,
+                { url: 'http://example.com' } as never,
+            )({ forward: () => fromValue({ operation, error, data: null } as never) } as never);
+
+            const result = await toPromise(exchange(fromValue(operation)));
+
+            expect(result.error).toBe(error);
+            expect(logExceptionMock).toHaveBeenCalledExactlyOnceWith(
+                error,
+                expect.objectContaining({
+                    location: `getErrorExchange.${name}`,
+                }),
+            );
+            expect(showErrorMessageMock).not.toHaveBeenCalled();
+        },
+    );
+
     test.each([false, true])(
         'returns a failed friendly URL query to the page without reporting it (debugging: %s)',
         async (isDebugging) => {

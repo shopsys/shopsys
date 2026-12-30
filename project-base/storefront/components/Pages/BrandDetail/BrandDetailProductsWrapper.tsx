@@ -1,5 +1,6 @@
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { ProductsList } from 'components/Blocks/Product/ProductsList/ProductsList';
+import { ProductsListError } from 'components/Blocks/Product/ProductsList/ProductsListError';
 import { TypeBrandDetailFragment } from 'graphql/requests/brands/fragments/BrandDetailFragment.generated';
 import { BrandProductsQueryDocument } from 'graphql/requests/products/queries/BrandProductsQuery.generated';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
@@ -18,10 +19,16 @@ export const BrandDetailProductsWrapper: FC<BrandDetailProductsWrapperProps> = (
         areProductsFetching,
         isLoadingMoreProducts,
         hasNextPage,
+        hasProductsError,
+        retryLoadMore,
     } = useProductsData(BrandProductsQueryDocument, brand.products.totalCount);
     const listedBrandProducts = getMappedProducts(brandProductsData);
 
     useGtmPaginatedProductListViewEvent(listedBrandProducts, GtmProductListNameType.brand_detail);
+
+    if (hasProductsError && !retryLoadMore) {
+        return <ProductsListError />;
+    }
 
     return (
         <>
@@ -33,7 +40,14 @@ export const BrandDetailProductsWrapper: FC<BrandDetailProductsWrapperProps> = (
                 products={listedBrandProducts}
                 totalCount={brand.products.totalCount}
             />
-            <Pagination isWithLoadMore hasNextPage={hasNextPage} totalCount={brand.products.totalCount} />
+            {retryLoadMore && <ProductsListError />}
+            <Pagination
+                isWithLoadMore
+                isLoadingMore={isLoadingMoreProducts}
+                retryLoadMore={retryLoadMore}
+                hasNextPage={hasNextPage}
+                totalCount={brand.products.totalCount}
+            />
         </>
     );
 };

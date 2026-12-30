@@ -1,3 +1,4 @@
+import { ProductsListError } from 'components/Blocks/Product/ProductsList/ProductsListError';
 import { CategoryProductsQueryDocument } from 'graphql/requests/products/queries/CategoryProductsQuery.generated';
 import { useSessionStore } from 'store/useSessionStore';
 import { useProductsData } from 'utils/loadMore/useProductsData';
@@ -11,16 +12,17 @@ type DeferredCategoryDetailProductsWrapperProps = Pick<CategoryDetailProductsWra
 export const DeferredCategoryDetailProductsWrapper: FC<DeferredCategoryDetailProductsWrapperProps> = ({ category }) => {
     const wasRedirectedToSeoCategory = useSessionStore((s) => s.wasRedirectedToSeoCategory);
     const setWasRedirectedToSeoCategory = useSessionStore((s) => s.setWasRedirectedToSeoCategory);
-    const { products, areProductsFetching, hasNextPage, isLoadingMoreProducts } = useProductsData(
-        CategoryProductsQueryDocument,
-        category.products.totalCount,
-        {
+    const { products, areProductsFetching, hasNextPage, isLoadingMoreProducts, hasProductsError, retryLoadMore } =
+        useProductsData(CategoryProductsQueryDocument, category.products.totalCount, {
             shouldAbortFetchingProducts: wasRedirectedToSeoCategory,
             abortedFetchCallback: () => setWasRedirectedToSeoCategory(false),
-        },
-    );
+        });
     const mappedProducts = getMappedProducts(products);
     const shouldRender = useDeferredRender('product_list');
+
+    if (hasProductsError && !retryLoadMore) {
+        return <ProductsListError />;
+    }
 
     return shouldRender ? (
         <CategoryDetailProductsWrapper
@@ -29,6 +31,7 @@ export const DeferredCategoryDetailProductsWrapper: FC<DeferredCategoryDetailPro
             hasNextPage={hasNextPage}
             isLoadingMoreProducts={isLoadingMoreProducts}
             products={mappedProducts}
+            retryLoadMore={retryLoadMore}
         />
     ) : (
         <CategoryDetailProductsWrapperPlaceholder category={category} products={mappedProducts} />

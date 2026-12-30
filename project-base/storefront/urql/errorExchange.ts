@@ -96,7 +96,7 @@ export const getErrorExchange =
 
                     return fromValue(result);
                 }),
-                tap(({ error, operation }) => {
+                tap(({ data, error, operation }) => {
                     if ((operation.kind !== 'query' && operation.kind !== 'mutation') || !error) {
                         return;
                     }
@@ -123,6 +123,20 @@ export const getErrorExchange =
 
                     // The page throws this error during render, so its error boundary shows the 500 page and reports it.
                     if (isClient && hasFriendlyUrlQueryFailedWith500(operation, error)) {
+                        return;
+                    }
+
+                    if (!data?.products && isProductListQuery(operation) && !isExpectedPriceFilterError(error)) {
+                        if (!isClient) {
+                            return;
+                        }
+
+                        logException(error, {
+                            graphQLErrors: JSON.stringify(error.graphQLErrors),
+                            networkError: error.networkError,
+                            location: `getErrorExchange.${getOperationName(operation)}`,
+                        });
+
                         return;
                     }
 
@@ -159,18 +173,21 @@ const handleErrorMessagesForDevelopment = (error: CombinedError, t: Translate) =
     }
 };
 
-const getMutationName = (operation: Operation): string => {
+const getOperationName = (operation: Operation): string => {
     const query = operation.query as DocumentNode;
     const operationDefinition = query.definitions.find((definition) => definition.kind === 'OperationDefinition') as
         | OperationDefinitionNode
         | undefined;
 
-    return operationDefinition?.name?.value ?? 'UnknownMutation';
+    return operationDefinition?.name?.value ?? 'UnknownOperation';
 };
+
+const isProductListQuery = (operation: Operation) =>
+    ['CategoryProductsQuery', 'BrandProductsQuery', 'FlagProductsQuery'].includes(getOperationName(operation));
 
 const handleErrorMessagesForMutation = (error: CombinedError, t: Translate, operation: Operation) => {
     const parsedErrors = getUserFriendlyErrors(error, t);
-    const mutationName = getMutationName(operation);
+    const mutationName = getOperationName(operation);
     const config = MUTATION_ERROR_CONFIG[mutationName];
     const isExpectedLoginError =
         mutationName === 'LoginMutation' &&
