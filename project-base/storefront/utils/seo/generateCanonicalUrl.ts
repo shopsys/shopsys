@@ -7,6 +7,7 @@ import {
     SEARCH_QUERY_PARAMETER_NAME,
     SORT_QUERY_PARAMETER_NAME,
 } from 'utils/queryParamNames';
+import { getHomepageUrl } from 'utils/seo/getHomepageUrl';
 
 const DEFAULT_CANONICAL_QUERY_PARAMS = [
     PAGE_QUERY_PARAMETER_NAME,
@@ -21,7 +22,7 @@ export const generateCanonicalUrl = (
     router: NextRouter,
     url: string,
     canonicalQueryParams?: CanonicalQueryParameters,
-): string | null => {
+): string => {
     const newQueryOverwrite: Record<string, string> = {};
     const queries = router.query;
 
@@ -35,16 +36,14 @@ export const generateCanonicalUrl = (
         }
     }
 
+    const path = getUrlWithoutGetParameters(router.asPath);
+    const canonicalUrl = path === '/' ? getHomepageUrl(url) : getStringWithoutTrailingSlash(url) + path;
+
     if (JSON.stringify(newQueryOverwrite) === JSON.stringify(queries)) {
-        return null;
+        return canonicalUrl + router.asPath.slice(path.length);
     }
 
     const queryParams = new URLSearchParams(newQueryOverwrite).toString();
-    const canonicalUrl = `${getStringWithoutTrailingSlash(url)}${getUrlWithoutGetParameters(router.asPath)}`;
 
-    if (!queryParams.length) {
-        return canonicalUrl;
-    }
-
-    return `${canonicalUrl}?${queryParams}`;
+    return queryParams ? `${canonicalUrl}?${queryParams}` : canonicalUrl;
 };

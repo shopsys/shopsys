@@ -1,5 +1,6 @@
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
+import { getHomepageUrl } from 'utils/seo/getHomepageUrl';
 
 export const useOrganizationMetadata = () => {
     const { url } = useDomainConfig();
@@ -14,7 +15,7 @@ export const useOrganizationMetadata = () => {
 
     return {
         '@type': 'Organization',
-        url,
+        url: getHomepageUrl(url),
         name: organization?.name || undefined,
         taxID: organization?.companyTaxNumber || undefined,
         vatID: organization?.companyVatNumber || undefined,

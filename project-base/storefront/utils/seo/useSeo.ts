@@ -5,7 +5,6 @@ import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuer
 import { useRouter } from 'next/router';
 import { MetaRobotsContent } from 'types/seo';
 import { getImageAlt } from 'utils/imageAltText';
-import { getStringWithoutTrailingSlash } from 'utils/parsing/stringWIthoutSlash';
 import { SEARCH_QUERY_PARAMETER_NAME } from 'utils/queryParamNames';
 import { CanonicalQueryParameters, generateCanonicalUrl } from 'utils/seo/generateCanonicalUrl';
 import { getMetaDescription } from 'utils/seo/getMetaDescription';
@@ -62,13 +61,9 @@ export const useSeo = ({
     );
 
     const metaRobots = resolveMetaRobots(seoPage?.seo.metaRobots, seo?.metaRobots, defaultMetaRobots);
-    const canonicalUrl =
-        seoPage?.seo.canonicalUrl || seo?.canonicalUrl || generateCanonicalUrl(router, url, canonicalQueryParams);
-    const ogUrl =
-        seoPage?.seo.canonicalUrl ||
-        seo?.canonicalUrl ||
-        generateCanonicalUrl(router, url, [SEARCH_QUERY_PARAMETER_NAME]) ||
-        getStringWithoutTrailingSlash(url) + router.asPath;
+    const configuredCanonicalUrl = seoPage?.seo.canonicalUrl || seo?.canonicalUrl;
+    const canonicalUrl = configuredCanonicalUrl || generateCanonicalUrl(router, url, canonicalQueryParams);
+    const ogUrl = configuredCanonicalUrl || generateCanonicalUrl(router, url, [SEARCH_QUERY_PARAMETER_NAME]);
     // only these formats are processed by the image resizer, social networks do not support SVG anyway
     const ogImageSource = [seoPage?.ogImage, ogImage, organization?.logo].find(
         (image) => image && /\.(jpe?g|png)$/.test(image.url),

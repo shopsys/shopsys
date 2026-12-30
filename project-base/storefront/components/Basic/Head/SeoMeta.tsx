@@ -70,7 +70,6 @@ export const SeoMeta: FC<SeoMetaProps> = ({
 
     const currentUri = useRouter().asPath;
     const { url, defaultLocale } = useDomainConfig();
-    const currentUrlWithDomain = url.substring(0, url.length - 1) + currentUri;
 
     const hreflangLinks = hreflangLinksSeoPage || defaultHreflangLinks;
 
@@ -102,13 +101,13 @@ export const SeoMeta: FC<SeoMetaProps> = ({
 
             {!isNoindex && (
                 <>
-                    <link href={canonicalUrl || currentUrlWithDomain} rel="canonical" />
+                    <link href={canonicalUrl} rel="canonical" />
 
                     {hreflangLinks?.map(({ hreflang, href }) => (
                         <link key={hreflang} href={href} hrefLang={hreflang} rel="alternate" />
                     ))}
                     {hreflangLinks && hreflangLinks.length > 0 && (
-                        <link href={canonicalUrl || currentUrlWithDomain} hrefLang="x-default" rel="alternate" />
+                        <link href={canonicalUrl} hrefLang="x-default" rel="alternate" />
                     )}
                 </>
             )}

@@ -1,6 +1,7 @@
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import Head from 'next/head';
 import { getStringWithoutTrailingSlash } from 'utils/parsing/stringWIthoutSlash';
+import { getHomepageUrl } from 'utils/seo/getHomepageUrl';
 import { serializeJsonForScriptTag } from 'utils/serialization/serializeJsonForScriptTag';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 
@@ -18,7 +19,7 @@ export const SearchMetadata: FC = () => {
                     __html: serializeJsonForScriptTag({
                         '@context': 'https://schema.org',
                         '@type': 'WebSite',
-                        url,
+                        url: getHomepageUrl(url),
                         potentialAction: {
                             '@type': 'SearchAction',
                             target: {
