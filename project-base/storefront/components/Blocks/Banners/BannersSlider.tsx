@@ -5,18 +5,23 @@ import { onGtmPromotionClickEventHandler } from 'gtm/handlers/onGtmPromotionClic
 import { mapGtmBannerPromotion } from 'gtm/mappers/mapGtmBannerPromotion';
 import { GtmPromotionType } from 'gtm/types/events';
 import { useGtmPromotionListViewEvent } from 'gtm/utils/pageReadyEvents/useGtmPromotionListViewEvent';
-import { type TouchEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type TouchEvent, type UIEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSwipeable } from 'react-swipeable';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { clamp } from 'utils/numbers/clamp';
 import { getPageTypeKey } from 'utils/page/getPageTypeKey';
 import { getSkeletonTypeFromLink } from 'utils/skeleton/getSkeletonTypeFromLink';
 import { isTextSelected } from 'utils/ui/isTextSelected';
+import { usePrefersReducedMotion } from 'utils/usePrefersReducedMotion';
 import { Banner } from './Banner';
-import { BannersDot } from './BannersDot';
+import { BannersNavigation } from './BannersNavigation';
+import { BannersRotationButton } from './BannersRotationButton';
 
 const SLIDE_DURATION_MS = 500;
 const SLIDER_AUTOMATIC_SLIDE_INTERVAL = 5000 as const;
+
+const getScrolledIndex = (track: HTMLElement) =>
+    clamp(Math.round(track.scrollLeft / track.clientWidth), 0, track.children.length - 1);
 
 type BannersSliderProps = {
     sliderItems: TypeSliderItemFragment[];
@@ -25,16 +30,23 @@ type BannersSliderProps = {
 export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
     const { t } = useTranslation();
     const numItems = sliderItems.length;
+    const prefersReducedMotion = usePrefersReducedMotion();
     const [activeIndex, setActiveIndex] = useState(0);
+    const [rotationChoice, setRotationChoice] = useState<boolean | null>(null);
     const [focused, setFocused] = useState(false);
     const [hovered, setHovered] = useState(false);
     const [touching, setTouching] = useState(false);
-    const paused = focused || hovered || touching;
+    // The customer's explicit choice wins; until then the slider rotates only when the system allows motion.
+    const isRotationOn = rotationChoice ?? !prefersReducedMotion;
+    const isRotating = isRotationOn && !(focused || hovered || touching);
     const focusAfterMove = useRef(false);
     const suppressDragClick = useRef(false);
 
     const slideAnimations = useRef<Animation[]>([]);
     const trackRef = useRef<HTMLDivElement>(null);
+    const trackWidthRef = useRef(0);
+    // A scroll event can come before React renders the new state, so the scroll handler needs the current index right away.
+    const activeIndexRef = useRef(0);
     const focusActiveBanner = () => {
         trackRef.current?.querySelector<HTMLAnchorElement>('a[tabindex="0"]')?.focus({ preventScroll: true });
     };
@@ -45,6 +57,11 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
             focusActiveBanner();
         }
     }, [activeIndex]);
+
+    const updateActiveIndex = useCallback((index: number) => {
+        activeIndexRef.current = index;
+        setActiveIndex(index);
+    }, []);
 
     const moveToSlide = useCallback(
         (index: number, focusBanner = false, direction = Math.sign(index - activeIndex)) => {
@@ -65,7 +82,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
             slideAnimations.current.forEach((animation) => animation.cancel());
             track.scrollLeft = index * track.clientWidth;
 
-            if (!interrupted && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (!interrupted && !prefersReducedMotion) {
                 // Animate the banner content while its link stays at its native scroll snap position.
                 const outgoing = track.children[activeIndex].firstElementChild!;
                 const incoming = track.children[index].firstElementChild!;
@@ -82,13 +99,36 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                     incoming.animate([{ transform: `translateX(${direction * 100}%)` }, { transform: 'none' }], timing),
                 ];
             }
-            setActiveIndex(index);
+            updateActiveIndex(index);
         },
-        [activeIndex],
+        [activeIndex, prefersReducedMotion, updateActiveIndex],
     );
 
     useEffect(() => {
-        if (paused || numItems < 2) {
+        const track = trackRef.current!;
+
+        const keepActiveBannerAfterResize = () => {
+            if (track.clientWidth !== trackWidthRef.current) {
+                trackWidthRef.current = track.clientWidth;
+                track.scrollLeft = activeIndexRef.current * track.clientWidth;
+            }
+        };
+
+        // The server-rendered banners can be scrolled before hydration. The rotation goes on, because the browser
+        // can also restore the position after a reload, and a pause must not outlive the page.
+        if (track.clientWidth > 0) {
+            trackWidthRef.current = track.clientWidth;
+            updateActiveIndex(getScrolledIndex(track));
+        }
+
+        const resizeObserver = new ResizeObserver(keepActiveBannerAfterResize);
+        resizeObserver.observe(track);
+
+        return () => resizeObserver.disconnect();
+    }, [updateActiveIndex]);
+
+    useEffect(() => {
+        if (!isRotating || numItems < 2) {
             return;
         }
 
@@ -98,7 +138,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
         );
 
         return () => clearTimeout(timeout);
-    }, [activeIndex, moveToSlide, numItems, paused]);
+    }, [activeIndex, isRotating, moveToSlide, numItems]);
 
     const handleTouchChange = (event: TouchEvent<HTMLDivElement>) => {
         setTouching(
@@ -108,13 +148,53 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
         );
     };
 
+    const toggleRotation = () => {
+        // The button is focused or hovered when activated, so its own temporary pause must not hold back the rotation.
+        setFocused(false);
+        setHovered(false);
+        setRotationChoice(!isRotationOn);
+    };
+
+    // Must not rely on the focus pause: Safari does not focus a clicked button, so the chosen banner would rotate away.
+    const stopRotation = () => setRotationChoice(false);
+
+    const selectSlide = (index: number, focusBanner: boolean) => {
+        stopRotation();
+        moveToSlide(index, focusBanner);
+    };
+
+    const moveByOne = (direction: 1 | -1) => {
+        stopRotation();
+        moveToSlide((activeIndex + direction + numItems) % numItems, false, direction);
+    };
+
+    const handleTrackScroll = (event: UIEvent<HTMLDivElement>) => {
+        const track = event.currentTarget;
+        const isTrackHidden = track.clientWidth === 0;
+        // Safari can snap to another banner after a resize; the resize observer then returns the track to the active one.
+        const isResizePending = track.clientWidth !== trackWidthRef.current;
+
+        if (isTrackHidden || isResizePending) {
+            return;
+        }
+
+        const scrolledIndex = getScrolledIndex(track);
+
+        // The rotation and the controls set the active banner before their scroll event comes, so only the customer's own
+        // scroll (a touchpad or an arrow key) gets to another one.
+        if (scrolledIndex !== activeIndexRef.current) {
+            stopRotation();
+            updateActiveIndex(scrolledIndex);
+        }
+    };
+
     const handleSwipe = (direction: 1 | -1, eventType: string) => {
         if (isTextSelected()) {
             return;
         }
 
         suppressDragClick.current = eventType === 'mouseup';
-        moveToSlide((activeIndex + direction + numItems) % numItems, false, direction);
+        moveByOne(direction);
     };
 
     const handlers = useSwipeable({
@@ -143,7 +223,8 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                     setFocused(false);
                 }
             }}
-            onPointerEnter={(event) => {
+            // Unlike pointerenter, pointerover fires again on the next element, so hover pauses a started rotation.
+            onPointerOver={(event) => {
                 if (event.pointerType === 'mouse') {
                     setHovered(true);
                 }
@@ -156,17 +237,12 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
         >
             <div
                 {...handlers}
-                className="vl:hover:shadow-lg vl:motion-safe:transition-shadow vl:motion-safe:duration-300 overflow-clip rounded-xl"
+                className="vl:hover:shadow-lg vl:motion-safe:transition-shadow vl:motion-safe:duration-300 relative overflow-clip rounded-xl"
             >
                 <div
                     ref={trackRef}
                     className="hide-scrollbar flex touch-pan-y touch-pinch-zoom snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
-                    onScroll={(event) => {
-                        const { scrollLeft, clientWidth } = event.currentTarget;
-                        if (clientWidth > 0) {
-                            setActiveIndex(clamp(Math.round(scrollLeft / clientWidth), 0, numItems - 1));
-                        }
-                    }}
+                    onScroll={handleTrackScroll}
                 >
                     {sliderItems.map((item, index) => {
                         const isActive = index === activeIndex;
@@ -206,19 +282,16 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                         );
                     })}
                 </div>
+                {numItems > 1 && <BannersRotationButton isRotationOn={isRotationOn} onClick={toggleRotation} />}
             </div>
             {numItems > 1 && (
-                <div className="mt-1 flex flex-wrap items-center justify-center lg:gap-x-5">
-                    {sliderItems.map((sliderItem, index) => (
-                        <BannersDot
-                            key={sliderItem.uuid}
-                            index={index}
-                            isActive={index === activeIndex}
-                            moveToSlide={moveToSlide}
-                            sliderItem={sliderItem}
-                        />
-                    ))}
-                </div>
+                <BannersNavigation
+                    activeIndex={activeIndex}
+                    isRotating={isRotating}
+                    sliderItems={sliderItems}
+                    onMove={moveByOne}
+                    onSelect={selectSlide}
+                />
             )}
         </div>
     );

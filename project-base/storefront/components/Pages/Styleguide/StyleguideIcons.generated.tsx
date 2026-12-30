@@ -52,8 +52,10 @@ import { MinusIcon } from 'components/Basic/Icon/MinusIcon';
 import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { PackageDeliveredIcon } from 'components/Basic/Icon/PackageDeliveredIcon';
 import { PackageUnavailableIcon } from 'components/Basic/Icon/PackageUnavailableIcon';
+import { PauseSimpleIcon } from 'components/Basic/Icon/PauseSimpleIcon';
 import { PhoneIcon } from 'components/Basic/Icon/PhoneIcon';
 import { PlayIcon } from 'components/Basic/Icon/PlayIcon';
+import { PlaySimpleIcon } from 'components/Basic/Icon/PlaySimpleIcon';
 import { PlusIcon } from 'components/Basic/Icon/PlusIcon';
 import { RejectedIcon } from 'components/Basic/Icon/RejectedIcon';
 import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
@@ -279,12 +281,20 @@ export const StyleguideIcons = () => (
                 <span className="text-center text-xs break-all">PackageUnavailableIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <PauseSimpleIcon className="size-10" />
+                <span className="text-center text-xs break-all">PauseSimpleIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <PhoneIcon className="size-10" />
                 <span className="text-center text-xs break-all">PhoneIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <PlayIcon className="size-10" />
                 <span className="text-center text-xs break-all">PlayIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <PlaySimpleIcon className="size-10" />
+                <span className="text-center text-xs break-all">PlaySimpleIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <PlusIcon className="size-10" />
