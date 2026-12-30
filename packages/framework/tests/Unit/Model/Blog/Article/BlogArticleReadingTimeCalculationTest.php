@@ -34,6 +34,16 @@ class BlogArticleReadingTimeCalculationTest extends TestCase
             '<p>' . str_repeat('příliš žluťoučký kůň ', 100) . '</p>',
             2,
         ];
+
+        yield 'text after an escaped less-than sign before a number is counted' => [
+            '<p>teplota &lt;5 °C</p>' . self::createParagraphWithWords(450),
+            3,
+        ];
+
+        yield 'text after an escaped less-than sign before a letter is counted' => [
+            '<p>a&lt;b</p>' . self::createParagraphWithWords(450),
+            3,
+        ];
     }
 
     #[DataProvider('getReadingTimeData')]

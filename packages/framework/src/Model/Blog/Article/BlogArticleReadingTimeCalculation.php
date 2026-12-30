@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Model\Blog\Article;
 
-use Shopsys\FrameworkBundle\Component\ClassExtension\ExtendedClassNameResolver;
-use Shopsys\FrameworkBundle\Component\String\TransformStringHelper;
-
 class BlogArticleReadingTimeCalculation
 {
     protected const int WORDS_PER_MINUTE = 200;
@@ -16,9 +13,17 @@ class BlogArticleReadingTimeCalculation
      */
     public function calculateReadingTimeInMinutes(?string $htmlText): int
     {
-        $plainText = ExtendedClassNameResolver::resolve(TransformStringHelper::class)::convertHtmlToPlainText($htmlText) ?? '';
-        $wordCount = (int)preg_match_all('/\S+/u', $plainText);
+        $wordCount = (int)preg_match_all('/\S+/u', $this->getPlainText($htmlText ?? ''));
 
         return (int)ceil($wordCount / static::WORDS_PER_MINUTE);
+    }
+
+    protected function getPlainText(string $htmlText): string
+    {
+        // tags have to be stripped before entities are decoded, otherwise "&lt;5" would turn into an unclosed tag and the rest of the text would be lost
+        return $htmlText
+            |> (fn ($v) => str_replace('<', ' <', $v))
+            |> strip_tags(...)
+            |> html_entity_decode(...);
     }
 }
