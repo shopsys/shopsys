@@ -24,7 +24,7 @@ class OrderWithPersonalPickupStoreTest extends GraphQlTestCase
         $expected = [
             'deliveryFirstName' => 'firstName',
             'deliveryLastName' => 'lastName',
-            'deliveryCompanyName' => 'Shopsys',
+            'deliveryCompanyName' => null,
             'deliveryTelephone' => '+53 123456789',
             'deliveryTelephoneData' => [
                 'countryCode' => 'CU',
