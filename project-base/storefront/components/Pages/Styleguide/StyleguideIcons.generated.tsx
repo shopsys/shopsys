@@ -60,6 +60,7 @@ import { PlusIcon } from 'components/Basic/Icon/PlusIcon';
 import { RejectedIcon } from 'components/Basic/Icon/RejectedIcon';
 import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { SeznamIcon } from 'components/Basic/Icon/SeznamIcon';
+import { SignpostIcon } from 'components/Basic/Icon/SignpostIcon';
 import { SortIcon } from 'components/Basic/Icon/SortIcon';
 import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { StarIcon } from 'components/Basic/Icon/StarIcon';
@@ -311,6 +312,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <SeznamIcon className="size-10" />
                 <span className="text-center text-xs break-all">SeznamIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <SignpostIcon className="size-10" />
+                <span className="text-center text-xs break-all">SignpostIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <SortIcon className="size-10" />

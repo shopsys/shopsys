@@ -31,7 +31,7 @@ vi.mock('components/Basic/GoogleMap/GoogleMap', () => ({
 }));
 
 vi.mock('components/Blocks/StoreList/StoreExpandedInfo', () => ({ StoreExpandedInfo: () => null }));
-vi.mock('components/Blocks/OpeningHours/NearestOpeningHours', () => ({ NearestOpeningHours: () => null }));
+vi.mock('components/Blocks/OpeningHours/OpeningStatusRow', () => ({ OpeningStatusRow: () => null }));
 vi.mock('components/Blocks/OpeningHours/OpeningStatus', () => ({ OpeningStatus: () => null }));
 
 vi.mock('react-infinite-scroll-component', () => ({
@@ -88,7 +88,9 @@ const StoresPage = (props: Partial<ComponentProps<typeof StoresWrapper>>) => {
 
 const getSwitch = () => screen.getByRole('switch', { name: 'Open now' });
 const getStoreNames = () =>
-    screen.queryAllByRole('button', { expanded: false }).map((store) => store.querySelector('.h5')?.textContent);
+    screen
+        .queryAllByRole('button', { expanded: false })
+        .map((store) => store.querySelector('.font-secondary')?.textContent);
 
 describe('open now filter of StoresWrapper', () => {
     beforeEach(() => {

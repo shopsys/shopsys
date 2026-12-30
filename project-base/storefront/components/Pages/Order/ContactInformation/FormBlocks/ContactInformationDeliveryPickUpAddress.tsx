@@ -1,36 +1,33 @@
-import { OpeningHours } from 'components/Blocks/OpeningHours/OpeningHours';
+import { TransportAndPaymentItemLabel } from 'components/Pages/Order/TransportAndPayment/TransportAndPaymentSelect/TransportAndPaymentItemLabel';
+import { TransportAndPaymentPickupPlaceDetail } from 'components/Pages/Order/TransportAndPayment/TransportAndPaymentSelect/TransportAndPaymentPickupPlaceDetail';
 import { TIDs } from 'cypress/tids';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
-import useTranslation from 'utils/i18n/useTranslationWrapper';
 
 export const ContactInformationDeliveryPickUpAddress: FC = () => {
-    const { t } = useTranslation();
-    const { pickupPlace } = useCurrentCart();
+    const { transport, pickupPlace } = useCurrentCart();
 
-    if (!pickupPlace) {
+    if (!transport || !pickupPlace) {
         return null;
     }
 
     return (
-        <div className="flex flex-col gap-5 md:flex-row">
-            <div className="flex flex-col gap-2.5">
-                <p className="font-secondary font-semibold">{t('Address')}</p>
-
-                <p className="text-sm">
-                    {pickupPlace.street}
-                    <br />
-                    {pickupPlace.postcode}
-                    <br />
-                    {pickupPlace.city}
-                    <br />
-                    {pickupPlace.country.name}
-                </p>
+        <div className="vl:gap-4 flex flex-col">
+            <div className="font-secondary text-sm font-semibold">
+                <TransportAndPaymentItemLabel
+                    isImageOnWhiteBackground
+                    isPersonalPickup
+                    expectedDeliveryDate={transport.expectedDeliveryDate}
+                    image={transport.mainImage}
+                    name={transport.name}
+                    pickupPlace={pickupPlace}
+                />
             </div>
 
-            <div className="flex flex-1 flex-col gap-2.5" data-tid={TIDs.opening_hours_in_contact_information}>
-                <p className="font-secondary font-semibold">{t('Opening hours')}</p>
-
-                <OpeningHours className="text-sm" openingHours={pickupPlace.openingHours} />
+            <div data-tid={TIDs.opening_hours_in_contact_information}>
+                <TransportAndPaymentPickupPlaceDetail
+                    expectedDeliveryDate={transport.expectedDeliveryDate}
+                    pickupPlace={pickupPlace}
+                />
             </div>
         </div>
     );

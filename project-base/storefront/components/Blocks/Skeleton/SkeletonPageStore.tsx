@@ -8,55 +8,33 @@ export const SkeletonPageStore: FC = () => (
     <>
         <SkeletonModuleBreadcrumbs count={3} />
 
-        <Webline>
-            <div className="mb-5 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:gap-5">
-                <Skeleton className="h-8 w-40 lg:h-10" />
-                <Skeleton className="h-5 w-20 rounded-sm" />
-            </div>
+        <VerticalStack gap="sm">
+            <Webline>
+                <Skeleton className="h-8 w-60 lg:h-10" />
+                <Skeleton className="vl:h-6 mt-1 h-5 w-52" />
+            </Webline>
 
-            <div className="flex w-full flex-col gap-5 lg:flex-row">
-                <div className="w-full lg:basis-1/2">
-                    <VerticalStack gap="md">
-                        <Skeleton className="h-11" />
-
-                        <div className="flex flex-col gap-2">
-                            <Skeleton className="h-6 w-40" />
-                            <Skeleton className="h-6 w-60" />
-                        </div>
+            <Webline>
+                <div className="vl:grid vl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] vl:items-start vl:gap-8 flex flex-col gap-7">
+                    <div className="flex flex-col gap-4">
+                        <Skeleton className="mt-2 h-6 w-72 max-w-full" />
 
                         <div className="flex flex-col gap-2">
-                            <Skeleton className="h-6 w-44" />
-                            <Skeleton className="h-6 w-40" />
-                            <Skeleton className="h-6 w-32" />
-                            <Skeleton className="h-6 w-40" />
+                            {createEmptyArray(7).map((_, index) => (
+                                <Skeleton key={index} className="h-5" />
+                            ))}
                         </div>
 
-                        <div className="flex flex-col gap-2">
-                            <Skeleton className="h-6" />
-                            <Skeleton className="h-6" />
-                            <Skeleton className="h-6 w-5/6" />
-                            <Skeleton className="h-6 w-4/6" />
+                        <div className="border-border-less flex flex-col gap-3 border-t pt-4">
+                            <Skeleton className="h-5 w-40" />
+                            <Skeleton className="h-5 w-48" />
+                            <Skeleton className="h-5 w-44" />
                         </div>
+                    </div>
 
-                        <div className="flex flex-col gap-2">
-                            <Skeleton className="h-6 w-40" />
-                            <Skeleton className="h-6 w-60" />
-                        </div>
-
-                        <Skeleton className="h-80" />
-                    </VerticalStack>
+                    <Skeleton className="vl:h-110 h-56 w-full rounded-xl" />
                 </div>
-
-                <div className="basis-1/2">
-                    <Skeleton className="aspect-square w-full rounded-xl" />
-                </div>
-            </div>
-
-            <div className="vl:gap-8 max-vl:grid-flow-col mt-8 grid snap-x snap-mandatory gap-4 overflow-y-hidden overscroll-x-contain max-lg:overflow-x-auto lg:flex lg:flex-wrap">
-                {createEmptyArray(3).map((_, index) => (
-                    <Skeleton key={index} className="m-0.5 flex h-47.5 w-70 rounded-xl" />
-                ))}
-            </div>
-        </Webline>
+            </Webline>
+        </VerticalStack>
     </>
 );

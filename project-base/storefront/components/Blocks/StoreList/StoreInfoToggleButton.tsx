@@ -23,7 +23,8 @@ export const StoreInfoToggleButton: FC<StoreInfoToggleButtonProps> = ({ store, s
                     ? t('Collapse store info {{storeName}}', { ns: 'accessibility', storeName: store.name })
                     : t('Expand store info {{storeName}}', { ns: 'accessibility', storeName: store.name })
             }
-            iconClassName={isExpanded ? 'rotate-180' : undefined}
+            className="vl:right-2.5 absolute top-0.5 right-1.5 size-11"
+            iconClassName={isExpanded ? 'text-icon-less rotate-180' : 'text-icon-less'}
             shape="rounded"
             size="small"
             title={isExpanded ? t('Collapse store info') : t('Expand store info')}

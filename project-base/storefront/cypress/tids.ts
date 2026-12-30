@@ -247,6 +247,7 @@ export enum TIDs {
     opening_hours = 'opening_hours',
     store_gallery_images = 'store_gallery_images',
     opening_hours_in_contact_information = 'opening_hours_in_contact_information',
+    pickup_place_opening_hours = 'pickup_place_opening_hours',
 
     // Page
     page_title = 'page_title',

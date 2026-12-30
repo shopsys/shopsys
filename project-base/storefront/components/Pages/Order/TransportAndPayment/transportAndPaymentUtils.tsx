@@ -27,6 +27,7 @@ import { getLastOrderPickupPlace, PICKUP_POINT_NOT_SET_ERROR_MESSAGE } from 'uti
 import { ChangePaymentInCart } from 'utils/cart/useChangePaymentInCart';
 import { ChangeTransportInCart } from 'utils/cart/useChangeTransportInCart';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
+import { getStartOfDayInTimezone } from 'utils/dates/startOfDayInTimezone';
 import { hasValidationErrors } from 'utils/errors/hasValidationErrors';
 import { logException } from 'utils/errors/logException';
 import { createIntlDateTimeFormatter } from 'utils/formaters/createIntlDateTimeFormatter';
@@ -543,15 +544,4 @@ const getPersonalPickupOnDayOfWeekMessage = (dayOfWeek: number, date: string, t:
         default:
             return t('Personal pickup on Sunday {{ date }}', { date });
     }
-};
-
-const getStartOfDayInTimezone = (date: Date, timezone: string): Date => {
-    // en-CA formats the date as YYYY-MM-DD
-    const dateString = createIntlDateTimeFormatter(
-        { year: 'numeric', month: '2-digit', day: '2-digit' },
-        timezone,
-        'en-CA',
-    ).format(date);
-
-    return new Date(`${dateString}T00:00:00Z`);
 };

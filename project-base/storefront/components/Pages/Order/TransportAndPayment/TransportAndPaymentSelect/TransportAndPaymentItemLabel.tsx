@@ -1,10 +1,5 @@
 import { Image } from 'components/Basic/Image/Image';
 import { ExpectedDeliveryDateInfo } from 'components/Blocks/ExpectedDeliveryDateInfo/ExpectedDeliveryDateInfo';
-import {
-    TransportAndPaymentPickupPlaceDetail,
-    TransportAndPaymentPickupPlaceDetailLayout,
-    TransportAndPaymentPickupPlaceOpeningHoursDisplay,
-} from 'components/Pages/Order/TransportAndPayment/TransportAndPaymentSelect/TransportAndPaymentPickupPlaceDetail';
 import { TIDs } from 'cypress/tids';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
 import { twJoin } from 'tailwind-merge';
@@ -20,16 +15,12 @@ type TransportAndPaymentItemLabelProps = {
     isPersonalPickup?: boolean;
     description?: string | null;
     image?: TypeImageFragment | null;
-    pickupPlaceDetail?: StoreOrPacketeryPoint;
-    isActive?: boolean;
+    /** The chosen pickup place, shown together with the date of the pickup instead of the description */
+    pickupPlace?: StoreOrPacketeryPoint;
     isImageOnWhiteBackground?: boolean;
     disabled?: boolean;
     isPriceNextToDeliveryDateOnSmallScreen?: boolean;
-    showChangeButton?: boolean;
-    openingHoursDisplay?: TransportAndPaymentPickupPlaceOpeningHoursDisplay;
-    pickupPlaceDetailLayout?: TransportAndPaymentPickupPlaceDetailLayout;
     unknownDeliveryDateExplanation?: string;
-    openPickupPlacePopup?: () => void;
 };
 
 export const TransportAndPaymentItemLabel: FC<TransportAndPaymentItemLabelProps> = ({
@@ -39,18 +30,18 @@ export const TransportAndPaymentItemLabel: FC<TransportAndPaymentItemLabelProps>
     isPersonalPickup = false,
     description,
     image,
-    pickupPlaceDetail,
-    isActive,
+    pickupPlace,
     isImageOnWhiteBackground,
     disabled,
     isPriceNextToDeliveryDateOnSmallScreen = false,
-    showChangeButton,
-    openingHoursDisplay = 'accordion',
-    pickupPlaceDetailLayout = 'default',
     unknownDeliveryDateExplanation,
-    openPickupPlacePopup,
 }) => {
     const formatPrice = useFormatPrice();
+    const isPriceOnSecondLineOnSmallScreen = isPriceNextToDeliveryDateOnSmallScreen && !pickupPlace;
+    const secondaryText = pickupPlace
+        ? `${pickupPlace.street}, ${pickupPlace.postcode} ${pickupPlace.city}`
+        : description;
+    const isExpectedDeliveryDateVisible = expectedDeliveryDate !== undefined && (!disabled || !!pickupPlace);
 
     const imageElement = (
         <div
@@ -58,12 +49,16 @@ export const TransportAndPaymentItemLabel: FC<TransportAndPaymentItemLabelProps>
             className={twJoin(
                 'isolate flex h-12 w-20 min-w-20 shrink-0 items-center justify-center rounded-xl',
                 isImageOnWhiteBackground ? 'bg-background-default' : 'bg-background-more',
+                !!pickupPlace && 'max-vl:w-12 max-vl:min-w-12',
                 !image && 'hidden',
             )}
         >
             <Image
                 alt={getImageAlt(image?.name, name)}
-                className="aspect-video h-7 object-contain object-center mix-blend-multiply"
+                className={twJoin(
+                    'aspect-video h-7 object-contain object-center mix-blend-multiply',
+                    !!pickupPlace && 'max-vl:h-6 max-vl:w-10',
+                )}
                 height={28}
                 src={image?.url}
                 width={60}
@@ -76,8 +71,7 @@ export const TransportAndPaymentItemLabel: FC<TransportAndPaymentItemLabelProps>
             data-tid={TIDs.transport_and_payment_price}
             className={twJoin(
                 'font-secondary text-text-default ml-auto text-sm font-semibold',
-                isPriceNextToDeliveryDateOnSmallScreen &&
-                    'max-sm:col-start-3 max-sm:row-start-2 max-sm:whitespace-nowrap',
+                isPriceOnSecondLineOnSmallScreen && 'max-sm:col-start-3 max-sm:row-start-2 max-sm:whitespace-nowrap',
             )}
         >
             {formatPrice(price.priceWithVat)}
@@ -88,8 +82,8 @@ export const TransportAndPaymentItemLabel: FC<TransportAndPaymentItemLabelProps>
         <div className="flex w-full flex-col">
             <div
                 className={twJoin(
-                    'items-center',
-                    isPriceNextToDeliveryDateOnSmallScreen
+                    pickupPlace ? 'vl:items-center items-start' : 'items-center',
+                    isPriceOnSecondLineOnSmallScreen
                         ? 'grid grid-cols-[auto_1fr_auto] gap-x-3 gap-y-2 sm:flex sm:flex-row sm:gap-3'
                         : 'flex flex-row gap-3',
                 )}
@@ -98,36 +92,46 @@ export const TransportAndPaymentItemLabel: FC<TransportAndPaymentItemLabelProps>
 
                 <div
                     className={twJoin(
-                        'flex min-w-0 flex-col gap-1',
-                        isPriceNextToDeliveryDateOnSmallScreen && 'max-sm:contents',
+                        'flex min-w-0 flex-col',
+                        pickupPlace ? 'gap-0.5' : 'gap-1',
+                        isPriceOnSecondLineOnSmallScreen && 'max-sm:contents',
                     )}
                 >
                     <div
                         className={twJoin(
-                            'flex min-w-0 flex-col gap-1',
-                            isPriceNextToDeliveryDateOnSmallScreen &&
+                            'flex min-w-0 flex-col',
+                            pickupPlace ? 'gap-0.5' : 'gap-1',
+                            isPriceOnSecondLineOnSmallScreen &&
                                 'max-sm:col-span-2 max-sm:col-start-2 max-sm:row-start-1',
-                            isPriceNextToDeliveryDateOnSmallScreen && !image && 'max-sm:col-span-3 max-sm:col-start-1',
+                            isPriceOnSecondLineOnSmallScreen && !image && 'max-sm:col-span-3 max-sm:col-start-1',
                         )}
                     >
-                        <div
-                            className="text-text-default"
-                            data-tid={TIDs.pages_order_selectitem_label_name}
-                            id={`${pickupPlaceDetail?.identifier}-${pickupPlaceDetail?.name}`}
-                        >
-                            {name}
+                        <div className="text-text-default" data-tid={TIDs.pages_order_selectitem_label_name}>
+                            {pickupPlace ? `${name}: ${pickupPlace.name}` : name}
                         </div>
 
-                        {description && <div className="text-text-less text-xs">{description}</div>}
+                        {secondaryText && (
+                            <div
+                                className={twJoin(
+                                    'text-xs',
+                                    pickupPlace
+                                        ? 'text-text-default font-(family-name:--font-body) font-normal'
+                                        : 'text-text-less',
+                                )}
+                            >
+                                {secondaryText}
+                            </div>
+                        )}
                     </div>
 
-                    {!pickupPlaceDetail && expectedDeliveryDate !== undefined && !disabled && (
+                    {isExpectedDeliveryDateVisible && (
                         <div
                             className={twJoin(
-                                isPriceNextToDeliveryDateOnSmallScreen && 'max-sm:col-span-2 max-sm:row-start-2',
+                                isPriceOnSecondLineOnSmallScreen && 'max-sm:col-span-2 max-sm:row-start-2',
                             )}
                         >
                             <ExpectedDeliveryDateInfo
+                                className={pickupPlace && 'font-(family-name:--font-body) text-xs'}
                                 expectedDeliveryDate={expectedDeliveryDate}
                                 isPersonalPickup={isPersonalPickup}
                                 unknownDeliveryDateExplanation={unknownDeliveryDateExplanation}
@@ -138,19 +142,6 @@ export const TransportAndPaymentItemLabel: FC<TransportAndPaymentItemLabelProps>
 
                 {priceElement}
             </div>
-
-            {pickupPlaceDetail && (
-                <TransportAndPaymentPickupPlaceDetail
-                    disabled={disabled}
-                    expectedDeliveryDate={expectedDeliveryDate}
-                    isActive={isActive}
-                    layout={pickupPlaceDetailLayout}
-                    openingHoursDisplay={openingHoursDisplay}
-                    openPickupPlacePopup={openPickupPlacePopup}
-                    pickupPlace={pickupPlaceDetail}
-                    showChangeButton={showChangeButton}
-                />
-            )}
         </div>
     );
 };

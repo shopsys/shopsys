@@ -1,57 +1,54 @@
 import { TypeListedStoreFragment } from 'graphql/requests/stores/fragments/ListedStoreFragment.generated';
 import { TypeStoreOpeningStatusEnum } from 'graphql/types';
+import { getIsoDayOfWeekInTimezone, isSameDayInTimezone } from 'utils/dates/startOfDayInTimezone';
 
 export type OpeningHoursOfDay = TypeListedStoreFragment['openingHours']['openingHoursOfDays'][number];
 
-export const isSameLocalDay = (first: Date, second: Date): boolean =>
-    first.getFullYear() === second.getFullYear() &&
-    first.getMonth() === second.getMonth() &&
-    first.getDate() === second.getDate();
-
-export const getIsoDayOfWeek = (date: Date): number => ((date.getDay() + 6) % 7) + 1;
+export type OpeningHoursRange = OpeningHoursOfDay['openingHoursRanges'][number];
 
 export const isOpenNow = (status: TypeStoreOpeningStatusEnum): boolean =>
     status === TypeStoreOpeningStatusEnum.Open || status === TypeStoreOpeningStatusEnum.ClosedSoon;
 
+const isClosingAfterMidnight = ({ openingTime, closingTime }: OpeningHoursRange): boolean => closingTime <= openingTime;
+
 /**
- * Finds today until the last closing time, then the next day with any opening hours;
+ * Finds today with the ranges that have not ended yet, after the last of them the next day with any opening hours;
  * the time is compared in the 24-hour format of the API, e.g. "07:00"
  */
 export const findNearestOpeningDay = (
     [today, ...nextDays]: OpeningHoursOfDay[],
     currentTime: string,
 ): OpeningHoursOfDay | null => {
-    const isOpenLaterToday = today?.openingHoursRanges.some(({ openingTime, closingTime }) => {
-        const isClosingAfterMidnight = closingTime <= openingTime;
+    const remainingRanges =
+        today?.openingHoursRanges.filter((range) => isClosingAfterMidnight(range) || range.closingTime > currentTime) ??
+        [];
 
-        return isClosingAfterMidnight || closingTime > currentTime;
-    });
-
-    if (isOpenLaterToday) {
-        return today;
+    if (remainingRanges.length > 0) {
+        return { ...today, openingHoursRanges: remainingRanges };
     }
 
     return nextDays.find(({ openingHoursRanges }) => openingHoursRanges.length > 0) ?? null;
 };
 
-/**
- * Finds the opening hours of the given date; the API provides only the following 7 days,
- * so a farther date falls back to the same day of the week (without the closed days
- * of that specific date)
- */
-export const findOpeningHoursOfDayForDate = (
+export const findOpeningHoursOfDate = (
     openingHoursOfDays: OpeningHoursOfDay[],
     date: Date,
+    timezone: string,
+): OpeningHoursOfDay | null =>
+    openingHoursOfDays.find((openingHoursOfDay) =>
+        isSameDayInTimezone(new Date(openingHoursOfDay.date), date, timezone),
+    ) ?? null;
+
+/**
+ * The API provides only the following 7 days, so a farther date has the regular opening hours of the same day of the week
+ * (without the closed days of that specific date)
+ */
+export const findRegularOpeningHoursOfDate = (
+    openingHoursOfDays: OpeningHoursOfDay[],
+    date: Date,
+    timezone: string,
 ): OpeningHoursOfDay | null => {
-    const exactDay = openingHoursOfDays.find((openingHoursOfDay) =>
-        isSameLocalDay(new Date(openingHoursOfDay.date), date),
-    );
-
-    if (exactDay !== undefined) {
-        return exactDay;
-    }
-
-    const dayOfWeek = getIsoDayOfWeek(date);
+    const dayOfWeek = getIsoDayOfWeekInTimezone(date, timezone);
 
     return openingHoursOfDays.find((openingHoursOfDay) => openingHoursOfDay.dayOfWeek === dayOfWeek) ?? null;
 };

@@ -1,18 +1,16 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { ExpectedDeliveryDateInfo } from 'components/Blocks/ExpectedDeliveryDateInfo/ExpectedDeliveryDateInfo';
-import { NearestOpeningHours } from 'components/Blocks/OpeningHours/NearestOpeningHours';
-import { OpeningHoursOfPickupDay } from 'components/Blocks/OpeningHours/OpeningHoursOfPickupDay';
-import { OpeningStatus } from 'components/Blocks/OpeningHours/OpeningStatus';
+import { OpeningStatusRow } from 'components/Blocks/OpeningHours/OpeningStatusRow';
 import { TIDs } from 'cypress/tids';
 import { type KeyboardEvent, type MouseEvent } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { findOpeningHoursOfDayForDate, isSameLocalDay } from 'utils/openingHours/openingHoursOfDay';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { twMergeCustom } from 'utils/twMerge';
 
 type StoreSummaryProps = {
     store: StoreOrPacketeryPoint;
     storeInfoId: string;
+    pickupDate: Date | null | undefined;
     formattedDistance: string | null;
     isExpanded: boolean;
     isSelected: boolean;
@@ -25,6 +23,7 @@ type StoreSummaryProps = {
 export const StoreSummary: FC<StoreSummaryProps> = ({
     store,
     storeInfoId,
+    pickupDate,
     formattedDistance,
     isExpanded,
     isSelected,
@@ -34,19 +33,6 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
     onKeyDown,
 }) => {
     const { t } = useTranslation();
-    // a store listing showing the pickup date makes the current opening status irrelevant unless the pickup
-    // is today — for another day the opening hours of that day are shown instead, for an unknown date nothing
-    const isPickupDateShown = store.expectedDeliveryDate !== undefined;
-    const pickupDate =
-        store.expectedDeliveryDate !== undefined && store.expectedDeliveryDate !== null
-            ? new Date(store.expectedDeliveryDate)
-            : null;
-    const isPickupToday = pickupDate !== null && isSameLocalDay(pickupDate, new Date());
-    const shouldShowCurrentOpeningStatus = !isPickupDateShown || isPickupToday;
-    const openingHoursOfPickupDay =
-        isPickupDateShown && !isPickupToday && pickupDate !== null
-            ? findOpeningHoursOfDayForDate(store.openingHours.openingHoursOfDays, pickupDate)
-            : null;
     const title = isSelectionMode ? t('Select store') : isExpanded ? t('Collapse store info') : t('Expand store info');
 
     return (
@@ -55,11 +41,7 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
             aria-checked={isSelectionMode ? isSelected : undefined}
             aria-controls={storeInfoId}
             aria-expanded={isSelectionMode ? undefined : isExpanded}
-            className={twMergeCustom(
-                'group flex cursor-pointer items-center text-left outline-hidden',
-                isSelectionMode ? 'w-full gap-2.5 pr-4' : 'flex-1 gap-4',
-                !isExpanded && '-my-2.5 -ml-5 py-2.5 pl-5',
-            )}
+            className="vl:px-5 relative flex cursor-pointer items-start gap-3 px-4 py-3 text-left outline-hidden"
             data-tid={isSelectionMode ? TIDs.store_select_button : undefined}
             role={isSelectionMode ? 'radio' : 'button'}
             tabIndex={0}
@@ -69,57 +51,39 @@ export const StoreSummary: FC<StoreSummaryProps> = ({
         >
             {isSelectionMode && <StoreSelectionIndicator isSelected={isSelected} />}
 
-            <div className="flex flex-1 flex-col justify-between gap-1 md:flex-row md:gap-4">
-                <div className="flex flex-col gap-1">
-                    <span className="h5">{store.name}</span>
-
-                    <p className="text-xs">
-                        {store.street}, {store.postcode} {store.city}
-                    </p>
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex justify-between gap-3 pr-9">
+                    <span className="font-secondary text-md/5 font-semibold">{store.name}</span>
 
                     {formattedDistance !== null && (
-                        <p className="text-input-placeholder-default text-xs whitespace-nowrap">{formattedDistance}</p>
-                    )}
-
-                    {store.expectedDeliveryDate !== undefined && (
-                        <ExpectedDeliveryDateInfo
-                            isPersonalPickup
-                            className="text-xs"
-                            expectedDeliveryDate={store.expectedDeliveryDate}
-                            unknownDeliveryDateExplanation={unknownDeliveryDateExplanation}
-                        />
+                        <span className="text-text-less text-xs/5 whitespace-nowrap">{formattedDistance}</span>
                     )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1 md:flex-col md:items-end">
-                    {shouldShowCurrentOpeningStatus && (
-                        <>
-                            <span className="shrink-0" data-tid={TIDs.store_opening_status}>
-                                <OpeningStatus status={store.openingHours.status} />
-                            </span>
+                <p className="pr-8 text-xs/4">
+                    {store.street}, {store.postcode} {store.city}
+                </p>
 
-                            <NearestOpeningHours
-                                className="md:shrink-0 md:whitespace-nowrap"
-                                openingHours={store.openingHours}
-                            />
-                        </>
-                    )}
+                {store.expectedDeliveryDate !== undefined && (
+                    <ExpectedDeliveryDateInfo
+                        isPersonalPickup
+                        className="font-default text-xs/4"
+                        expectedDeliveryDate={store.expectedDeliveryDate}
+                        unknownDeliveryDateExplanation={unknownDeliveryDateExplanation}
+                    />
+                )}
 
-                    {openingHoursOfPickupDay !== null && (
-                        <OpeningHoursOfPickupDay
-                            className="shrink-0 whitespace-nowrap"
-                            openingHoursOfPickupDay={openingHoursOfPickupDay}
-                        />
-                    )}
-                </div>
+                <OpeningStatusRow className="mt-1" openingHours={store.openingHours} pickupDate={pickupDate} />
             </div>
 
             {!isSelectionMode && (
-                <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center">
-                    <ArrowIcon
-                        className={twMergeCustom('text-icon-less size-6 transition', isExpanded && 'rotate-180')}
-                    />
-                </span>
+                <ArrowIcon
+                    aria-hidden="true"
+                    className={twMergeCustom(
+                        'vl:right-5 text-icon-less absolute top-3 right-4 size-6 transition motion-reduce:transition-none',
+                        isExpanded && 'rotate-180',
+                    )}
+                />
             )}
         </div>
     );
@@ -129,7 +93,7 @@ const StoreSelectionIndicator: FC<{ isSelected: boolean }> = ({ isSelected }) =>
     <span
         aria-hidden="true"
         className={twMergeCustom(
-            'bg-input-bg-default flex size-5 min-w-5 rounded-full border-2 p-1.25 transition xl:mt-0',
+            'bg-input-bg-default flex size-5 min-w-5 rounded-full border-2 p-1.25 transition',
             isSelected ? 'border-input-border-active bg-input-fill' : 'border-input-border-default',
         )}
     >

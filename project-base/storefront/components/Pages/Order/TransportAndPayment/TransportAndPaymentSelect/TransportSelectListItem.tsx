@@ -11,6 +11,7 @@ import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { isPickupPlaceTransport } from 'utils/transport';
 import { TransportAndPaymentItemLabel } from './TransportAndPaymentItemLabel';
 import { TransportAndPaymentListItem } from './TransportAndPaymentListItem';
+import { TransportAndPaymentPickupPlaceDetail } from './TransportAndPaymentPickupPlaceDetail';
 import { TransportUnavailabilityInfo } from './TransportUnavailabilityInfo';
 
 type ChangeTransport = (
@@ -41,6 +42,7 @@ export const TransportListItem: FC<TransportListItemProps> = ({
 }) => {
     const { t } = useTranslation();
     const formatPrice = useFormatPrice();
+    const chosenPickupPlace = isActive && pickupPlace ? pickupPlace : undefined;
     const isUnavailable = transport.productsBlockingSelectionInCart.length > 0;
 
     const ariaLabel = isPriceVisible(transport.price.priceWithVat)
@@ -77,22 +79,30 @@ export const TransportListItem: FC<TransportListItemProps> = ({
                         expectedDeliveryDate={transport.expectedDeliveryDate}
                         disabled={isUnavailable}
                         image={transport.mainImage}
-                        isActive={isActive}
                         isImageOnWhiteBackground={hasGreyBackground || isActive}
                         isPersonalPickup={isPickupPlaceTransport(transport.transportTypeCode)}
                         isPriceNextToDeliveryDateOnSmallScreen
                         name={transport.name}
-                        openPickupPlacePopup={() => openPickupPlacePopup?.()}
-                        pickupPlaceDetail={isActive && pickupPlace ? pickupPlace : undefined}
+                        pickupPlace={chosenPickupPlace}
                         price={transport.price}
-                        showChangeButton={isActive}
                     />
                 }
                 labelWrapperClassName={twJoin(
                     'vl:px-5 rounded-xl px-4 py-4 transition peer-focus-visible:bg-orange-500 peer-focus-visible:outline-hidden [&>span:first-child]:hidden',
+                    !!chosenPickupPlace && 'vl:pt-5 max-vl:pb-0',
                 )}
                 onClick={changeTransport}
             />
+
+            {chosenPickupPlace !== undefined && (
+                <TransportAndPaymentPickupPlaceDetail
+                    className="vl:px-5 vl:pb-5 px-4"
+                    disabled={disabled}
+                    expectedDeliveryDate={transport.expectedDeliveryDate}
+                    openPickupPlacePopup={openPickupPlacePopup}
+                    pickupPlace={chosenPickupPlace}
+                />
+            )}
 
             {isUnavailable &&
                 transport.productsBlockingSelectionInCart.map((productsGroup) => (

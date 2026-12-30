@@ -75,6 +75,7 @@ describe('Last Order Transport And Payment Select Tests', { retries: { runMode: 
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(2), 'after second change and refresh', {
             blackout: [
                 { tid: TIDs.transport_and_payment_list_item_image },
+                { tid: TIDs.pickup_place_opening_hours },
                 { tid: TIDs.order_summary_cart_item_image },
                 { tid: TIDs.footer_copyright },
             ],

@@ -432,7 +432,7 @@ type ResetButtonProps = { text: string; onClick: () => void; tid: string; disabl
 
 const ResetButton: FC<ResetButtonProps> = ({ text, onClick, tid, disabled }) => (
     <button
-        className="font-secondary cursor-pointer text-sm font-semibold underline hover:no-underline"
+        className="font-secondary max-vl:-my-3 max-vl:min-h-11 vl:text-xs cursor-pointer text-sm font-semibold underline hover:no-underline"
         data-tid={tid}
         disabled={disabled}
         tabIndex={0}

@@ -33,7 +33,7 @@ vi.mock('components/Blocks/StoreList/StoreExpandedInfo', () => ({
     StoreExpandedInfo: ({ store }: { store: { name: string } }) => <div>{`Detail of ${store.name}`}</div>,
 }));
 
-vi.mock('components/Blocks/OpeningHours/NearestOpeningHours', () => ({ NearestOpeningHours: () => null }));
+vi.mock('components/Blocks/OpeningHours/OpeningStatusRow', () => ({ OpeningStatusRow: () => null }));
 
 vi.mock('components/Blocks/OpeningHours/OpeningStatus', () => ({ OpeningStatus: () => null }));
 
