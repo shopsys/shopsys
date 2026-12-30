@@ -21,6 +21,28 @@ use Tests\FrameworkBundle\Unit\Model\Product\TestProductProvider;
 
 class OrderItemTest extends TestCase
 {
+    public function testCheckoutPricesSurviveRenamingAndAreClearedWhenTheProductIsRepriced(): void
+    {
+        $item = $this->createOrderProduct();
+        $original = new Price(Money::create(15), Money::create(18));
+        $item->setTotalPriceBeforeDiscount($original);
+        $item->setCheckoutTotalPrice($item->getPrice());
+
+        $data = new OrderItemData();
+        $data->name = 'Renamed';
+        $data->quantity = $item->getQuantity();
+        $data->vatPercent = '0.2';
+        $data->setUnitPrice($item->getPrice());
+        $item->edit($data);
+        $this->assertEquals($original, $item->getTotalPriceBeforeDiscount());
+        $this->assertEquals($item->getPrice(), $item->getCheckoutTotalPrice());
+
+        $data->setUnitPrice(Price::zero());
+        $item->edit($data);
+        $this->assertNull($item->getTotalPriceBeforeDiscount());
+        $this->assertNull($item->getCheckoutTotalPrice());
+    }
+
     public function testTransportCannotBeSetForWrongType(): void
     {
         $orderItem = $this->createOrderPayment();

@@ -225,7 +225,7 @@ class PlaceOrderFacade
         OrderItemData $orderItemData,
         Order $order,
     ): OrderItem {
-        return match ($orderItemData->type) {
+        $orderItem = match ($orderItemData->type) {
             OrderItemTypeEnum::TYPE_PRODUCT => $this->orderItemFactory->createProduct(
                 $orderItemData,
                 $order,
@@ -261,5 +261,11 @@ class PlaceOrderFacade
             ),
             default => $this->orderItemFactory->createOrderItem($orderItemData, $order),
         };
+
+        if ($orderItemData->totalPriceWithVat !== null && $orderItemData->totalPriceWithoutVat !== null) {
+            $orderItem->setCheckoutTotalPrice($orderItemData->getTotalPrice());
+        }
+
+        return $orderItem;
     }
 }

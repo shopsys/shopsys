@@ -1,9 +1,12 @@
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import { isPriceVisible, mapPriceForCalculations } from 'utils/mappers/price';
 
+import { OrderItemTotalPrice } from './OrderItemTotalPrice';
+
 type OrderItemPriceProps = {
     unitPrice: string;
     totalPrice: string;
+    totalPriceBeforeDiscount?: string;
     unit: string | null;
     hideFreeUnitPrice?: boolean;
 };
@@ -11,6 +14,7 @@ type OrderItemPriceProps = {
 export const OrderItemPrice: FC<OrderItemPriceProps> = ({
     unitPrice,
     totalPrice,
+    totalPriceBeforeDiscount,
     unit,
     hideFreeUnitPrice = false,
     children,
@@ -27,11 +31,7 @@ export const OrderItemPrice: FC<OrderItemPriceProps> = ({
                         {unit && <span className="text-text-less text-sm"> / {unit}</span>}
                     </div>
                 ))}
-            {isPriceVisible(totalPrice) && (
-                <span className="font-secondary text-price-default ml-auto font-bold whitespace-nowrap">
-                    {formatPrice(totalPrice)}
-                </span>
-            )}
+            <OrderItemTotalPrice totalPrice={totalPrice} totalPriceBeforeDiscount={totalPriceBeforeDiscount} />
         </div>
     );
 };

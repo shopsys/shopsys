@@ -1,0 +1,11 @@
+OrderDiscountSummaryDecorator:
+    type: object
+    decorator: true
+    config:
+        fields:
+            totalItemsPriceBeforeDiscount:
+                type: "Price!"
+                description: "Total price of the items before discounts"
+            totalDiscountPrice:
+                type: "Price!"
+                description: "Total savings from product prices, promotions and discount coupons"

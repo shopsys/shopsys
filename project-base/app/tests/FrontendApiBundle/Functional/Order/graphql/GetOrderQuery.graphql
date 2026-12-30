@@ -1,5 +1,15 @@
 query GetOrder($uuid: Uuid, $orderNumber: String, $urlHash: String) {
     order(uuid: $uuid, orderNumber: $orderNumber, urlHash: $urlHash) {
+        discountSummary {
+            totalItemsPriceBeforeDiscount {
+                priceWithVat
+                priceWithoutVat
+            }
+            totalDiscountPrice {
+                priceWithVat
+                priceWithoutVat
+            }
+        }
         status
         totalPrice {
             priceWithVat

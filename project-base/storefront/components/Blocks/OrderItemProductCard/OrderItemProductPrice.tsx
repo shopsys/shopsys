@@ -1,12 +1,15 @@
 import { TypeOrderDetailItemFragment } from 'graphql/requests/orders/fragments/OrderDetailItemFragment.generated';
 import { TypeProductPriceFragment } from 'graphql/requests/products/fragments/ProductPriceFragment.generated';
 import { useFormatPrice } from 'utils/formatting/useFormatPrice';
+import { getOrderProductDisplayPrices } from 'utils/mappers/order';
 import { isPriceVisible, mapPriceForCalculations } from 'utils/mappers/price';
 import { twMergeCustom } from 'utils/twMerge';
 import { OrderItemPrice } from './OrderItemPrice';
 
 type OrderItemProductPriceProps = {
-    productPrice: TypeProductPriceFragment | Pick<TypeOrderDetailItemFragment, 'unitPrice' | 'totalPrice'>;
+    productPrice:
+        | TypeProductPriceFragment
+        | Pick<TypeOrderDetailItemFragment, 'relatedItems' | 'unitPrice' | 'totalPrice' | 'totalPriceBeforeDiscount'>;
     quantity: number;
     freeQuantity: number | null;
     unit: string | null;
@@ -22,7 +25,7 @@ export const OrderItemProductPrice: FC<OrderItemProductPriceProps> = ({
     if ('unitPrice' in productPrice) {
         return (
             <OrderItemPrice
-                totalPrice={productPrice.totalPrice.priceWithVat}
+                {...getOrderProductDisplayPrices(productPrice)}
                 unit={unit}
                 unitPrice={productPrice.unitPrice.priceWithVat}
             />
