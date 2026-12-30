@@ -76,7 +76,8 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
 
         activateHeading(headingId);
         setIsMobileListOpen(false);
-        window.history.replaceState(null, '', `#${headingId}`);
+        // the state has to stay, Next.js restores the page from it when the reader returns with the browser Back button
+        window.history.replaceState(window.history.state, '', `#${headingId}`);
         // the collapsed list moves the article up, so the scroll starts once the new layout is rendered
         window.requestAnimationFrame(() => headingElement.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 
@@ -91,7 +92,7 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
 
     const handleBackToTopClick = () => {
         activateHeading(ARTICLE_INTRODUCTION_ANCHOR_ID);
-        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
