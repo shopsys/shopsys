@@ -1,6 +1,10 @@
 query ProductDetailReviews($productUuid: Uuid!, $first: Int, $after: String, $orderingMode: ProductReviewOrderingModeEnum) {
     product(uuid: $productUuid) {
         uuid
+        reviewsSummary {
+            averageRating
+            totalCount
+        }
         reviews(first: $first, after: $after, orderingMode: $orderingMode) {
             totalCount
             orderingMode

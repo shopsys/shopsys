@@ -6,6 +6,7 @@ namespace Shopsys\FrameworkBundle\Model\ProductReview\Elasticsearch;
 
 use Shopsys\FrameworkBundle\Component\CustomerUploadedFile\CustomerUploadedFileFacade;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
+use Shopsys\FrameworkBundle\Model\Product\Elasticsearch\Scope\ProductExportFieldProvider;
 use Shopsys\FrameworkBundle\Model\ProductReview\Image\ProductReviewImagePublisher;
 use Shopsys\FrameworkBundle\Model\ProductReview\ProductReview;
 use Shopsys\FrameworkBundle\Model\ProductReview\ProductReviewStatusEnum;
@@ -108,6 +109,15 @@ class ProductReviewDocumentMapper
                 $ratingCounts,
             ),
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $productArray
+     * @return array{average_rating: float|null, total_count: int, rating_counts: array<int, array{rating: int, count: int}>}
+     */
+    public function getSummaryFromProductArray(array $productArray): array
+    {
+        return $productArray[ProductExportFieldProvider::REVIEW_SUMMARY] ?? $this->mapSummary([]);
     }
 
     protected function getPublicReviewerName(ProductReview $productReview): ?string

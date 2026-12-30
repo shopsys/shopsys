@@ -97,7 +97,7 @@ class ProductElasticsearchConverter
         $result[ProductExportFieldProvider::SEARCHING_SEO_META_DESCRIPTIONS] = $product[ProductExportFieldProvider::SEARCHING_SEO_META_DESCRIPTIONS] ?? '';
 
         $result[ProductExportFieldProvider::REVIEWS] = $product[ProductExportFieldProvider::REVIEWS] ?? [];
-        $result[ProductExportFieldProvider::REVIEW_SUMMARY] = $product[ProductExportFieldProvider::REVIEW_SUMMARY] ?? $this->productReviewDocumentMapper->mapSummary([]);
+        $result[ProductExportFieldProvider::REVIEW_SUMMARY] = $this->productReviewDocumentMapper->getSummaryFromProductArray($product);
 
         $result[ProductExportFieldProvider::IS_PROMOTED] = $product[ProductExportFieldProvider::IS_PROMOTED] ?? false;
         $result[ProductExportFieldProvider::TOP_PRODUCT_POSITION] = $product[ProductExportFieldProvider::TOP_PRODUCT_POSITION] ?? null;
