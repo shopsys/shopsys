@@ -57,7 +57,7 @@
     "Filter {{ filterName }} by minimum value": "Filter {{ filterName }} by minimum value",
     "Filter by brands": "Filter by brands",
     "Filter by flags": "Filter by flags",
-    "Filter by in stock": "Filter by in stock",
+    "Filter by in stock": "Filter by stock availability",
     "Filter by parameter {{ parameterName }}": "Filter by parameter {{ parameterName }}",
     "Filter by price": "Filter by price",
     "Footer navigation": "Footer navigation",
@@ -100,9 +100,9 @@
     "Go to stores page": "Go to stores page",
     "Go to terms and conditions article": "Go to terms and conditions article",
     "Go to top of the page": "Go to top of the page",
-    "Go to tracking package {{ trackingNumber }}": "Go to tracking package {{ trackingNumber }}",
+    "Go to tracking package {{ trackingNumber }}": "Go to tracking of package {{ trackingNumber }}",
     "Go to wishlist page": "Go to wishlist page",
-    "Go to Youtube": "Go to Youtube",
+    "Go to Youtube": "Go to YouTube",
     "Great choice! We have added your item to the cart. You can now proceed to checkout or continue shopping.": "Great choice! We have added your item to the cart. You can now proceed to checkout or continue shopping.",
     "Hide password": "Hide password",
     "Increase quantity": "Increase quantity",
@@ -214,7 +214,7 @@
     "This form contains validation errors that must be corrected before you can continue.": "This form contains validation errors that must be corrected before you can continue.",
     "This is your default delivery address:": "This is your default delivery address:",
     "This product is available on inquiry. Please fill in your information below to submit your inquiry request.": "This product is available on inquiry. Please fill in your information below to submit your inquiry request.",
-    "To sign up for newsletter, enter": "To sign up for the newsletter, enter",
+    "To sign up for newsletter, enter": "To sign up for the newsletter, enter your email",
     "Today opening hours": "Today's opening hours",
     "Toggle marketing consent": "Toggle marketing consent",
     "Toggle preferences consent": "Toggle preferences consent",
@@ -231,5 +231,5 @@
     "Visit Shopsys.com": "Visit Shopsys.com",
     "Write a review for product {{ productName }}": "Write a review for product {{ productName }}",
     "Write to us at {{ email }}. {{ emailSubtitle }}": "Write to us at {{ email }}. {{ emailSubtitle }}",
-    "You are on {{pageTitle}} page": "You are on {{pageTitle}} page"
+    "You are on {{pageTitle}} page": "You are on the {{pageTitle}} page"
 }
