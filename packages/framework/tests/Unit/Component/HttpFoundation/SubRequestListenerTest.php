@@ -26,13 +26,13 @@ class SubRequestListenerTest extends TestCase
         return $responseMock;
     }
 
-    public function getRedirectResponseMock(bool $send = false): RedirectResponse
+    public function getRedirectResponseMock(): RedirectResponse
     {
         $responseMock = $this->getMockBuilder(RedirectResponse::class)
             ->onlyMethods(['send'])
-            ->disableOriginalConstructor()
+            ->setConstructorArgs(['/admin/currency/list/'])
             ->getMock();
-        $responseMock->expects($send ? $this->once() : $this->never())->method('send');
+        $responseMock->expects($this->never())->method('send');
 
         return $responseMock;
     }
@@ -82,33 +82,24 @@ class SubRequestListenerTest extends TestCase
         $subRequestListener->onKernelResponse($event3);
     }
 
-    public function testOnKernelResponse(): void
+    public function testSubRequestRedirectBecomesTheMainResponseOnlyOnce(): void
     {
-        $event1 = new ResponseEvent(
-            $this->createStub(HttpKernelInterface::class),
-            new Request(),
-            HttpKernelInterface::SUB_REQUEST,
-            $this->getRedirectResponseMock(true),
-        );
-
-        $event2 = new ResponseEvent(
-            $this->createStub(HttpKernelInterface::class),
-            new Request(),
-            HttpKernelInterface::SUB_REQUEST,
-            $this->getResponseMock(),
-        );
-
-        $event3 = new ResponseEvent(
-            $this->createStub(HttpKernelInterface::class),
-            new Request(),
-            HttpKernelInterface::MAIN_REQUEST,
-            new Response(),
-        );
-
+        $kernel = $this->createStub(HttpKernelInterface::class);
+        $redirect = $this->getRedirectResponseMock();
         $subRequestListener = new SubRequestListener();
-        $subRequestListener->onKernelResponse($event1);
-        $subRequestListener->onKernelResponse($event2);
-        $subRequestListener->onKernelResponse($event3);
+        $subRequestListener->onKernelResponse(new ResponseEvent($kernel, new Request(), HttpKernelInterface::SUB_REQUEST, $redirect));
+        $subRequestListener->onKernelResponse(new ResponseEvent($kernel, new Request(), HttpKernelInterface::SUB_REQUEST, new Response()));
+
+        $mainEvent = new ResponseEvent($kernel, new Request(), HttpKernelInterface::MAIN_REQUEST, new Response());
+        $subRequestListener->onKernelResponse($mainEvent);
+
+        $this->assertSame($redirect, $mainEvent->getResponse());
+
+        $nextResponse = new Response();
+        $nextEvent = new ResponseEvent($kernel, new Request(), HttpKernelInterface::MAIN_REQUEST, $nextResponse);
+        $subRequestListener->onKernelResponse($nextEvent);
+
+        $this->assertSame($nextResponse, $nextEvent->getResponse());
     }
 
     public function testOnKernelController(): void
