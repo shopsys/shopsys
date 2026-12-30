@@ -174,11 +174,18 @@ class SitemapListener implements EventSubscriberInterface
 
             $multilingualUrl = new GoogleMultilangUrlDecorator($urlConcrete);
 
+            $hasAlternative = false;
+
             foreach ($alternativeDomainIds as $alternativeDomainId) {
                 if (in_array($sitemapItem->id, $alternativesByDomainId[$alternativeDomainId], true)) {
+                    $hasAlternative = true;
                     $hrefLangLink = $this->hreflangLinksFacade->createHreflangLink($alternativeDomainId, $routeName, $sitemapItem->id);
                     $multilingualUrl->addLink($hrefLangLink->href, $hrefLangLink->hreflang);
                 }
+            }
+
+            if ($hasAlternative) {
+                $multilingualUrl->addLink($absoluteUrl, $domainConfig->getLocale());
             }
 
             $generator->addUrl($multilingualUrl, $this->sitemapFacade->getSectionNameForDomainConfig($section, $domainConfig));
@@ -193,6 +200,10 @@ class SitemapListener implements EventSubscriberInterface
         $multilingualUrl = new GoogleMultilangUrlDecorator($urlConcrete);
 
         $alternativeDomainIds = $this->seoSettingFacade->getAlternativeDomainsForDomain($domainConfig->getId());
+
+        if ($alternativeDomainIds !== []) {
+            $multilingualUrl->addLink($domainConfig->getUrl(), $domainConfig->getLocale());
+        }
 
         foreach ($alternativeDomainIds as $alternativeDomainId) {
             $domain = $this->domain->getDomainConfigById($alternativeDomainId);
@@ -219,7 +230,13 @@ class SitemapListener implements EventSubscriberInterface
         $urlConcrete = new UrlConcrete($url);
         $multilingualUrl = new GoogleMultilangUrlDecorator($urlConcrete);
 
-        foreach ($this->seoSettingFacade->getAlternativeDomainsForDomain($domainConfig->getId()) as $altDomainId) {
+        $alternativeDomainIds = $this->seoSettingFacade->getAlternativeDomainsForDomain($domainConfig->getId());
+
+        if ($alternativeDomainIds !== []) {
+            $multilingualUrl->addLink($url, $domainConfig->getLocale());
+        }
+
+        foreach ($alternativeDomainIds as $altDomainId) {
             $altDomainRouter = $this->domainRouterFactory->getRouter($altDomainId);
             $altUrl = $altDomainRouter->generate($routeName, [], UrlGeneratorInterface::ABSOLUTE_URL);
             $altDomain = $this->domain->getDomainConfigById($altDomainId);

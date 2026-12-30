@@ -9,11 +9,13 @@ use App\DataFixtures\Demo\BrandDataFixture;
 use App\DataFixtures\Demo\CategoryDataFixture;
 use App\DataFixtures\Demo\FlagDataFixture;
 use App\DataFixtures\Demo\ProductDataFixture;
+use App\DataFixtures\Demo\ReadyCategorySeoDataFixture;
 use App\DataFixtures\Demo\SeoPageDataFixture;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlFacade;
+use Shopsys\FrameworkBundle\Model\CategorySeo\ReadyCategorySeoMix;
 use Shopsys\FrameworkBundle\Model\Seo\Page\SeoPage;
 use Shopsys\FrameworkBundle\Model\Seo\SeoSettingFacade;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
@@ -29,6 +31,18 @@ class HreflangLinksTest extends GraphQlTestCase
      * @inject
      */
     private SeoSettingFacade $seoSettingFacade;
+
+    public function testSeoCategoryHasNoHreflangLinks(): void
+    {
+        $seoCategory = $this->getReferenceForDomain(ReadyCategorySeoDataFixture::READY_CATEGORY_SEO_TV_IN_SALE, Domain::FIRST_DOMAIN_ID, ReadyCategorySeoMix::class);
+
+        $response = $this->getResponseContentForGql(
+            __DIR__ . '/graphql/CategoryHreflangLinksQuery.graphql',
+            ['urlSlug' => $this->getFriendlyUrlSlug('front_category_seo', $seoCategory)],
+        );
+
+        self::assertSame(['hreflangLinks' => []], $this->getResponseDataForGraphQlType($response, 'category'));
+    }
 
     public static function getHreflangEntitiesDataProvider(): iterable
     {

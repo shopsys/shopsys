@@ -56,7 +56,6 @@ class CategoryResolverMap extends ResolverMap
             'readyCategorySeoMixLinks' => $this->readyCategorySeoMixesBatchLoader->load($category->getId()),
             'breadcrumb' => $this->categoryBreadcrumbBatchLoader->load($category),
             'categoryHierarchy' => $this->categoriesInPathFromRootBatchLoader->load($category),
-            'hreflangLinks' => $this->hreflangLinksFacade->getForCategory($category, $this->domain->getId()),
             'automatedFilters' => $category->getAutomatedFilters(),
             default => throw new InvalidArgumentException(sprintf('Unknown field name "%s".', $fieldName)),
         };
@@ -69,6 +68,7 @@ class CategoryResolverMap extends ResolverMap
             'description' => $category->getDescription($this->domain->getId()),
             'seo' => $category->getSeoAttributes($this->domain->getId()),
             'slug' => $this->categorySlugBatchLoader->load($category->getId()),
+            'hreflangLinks' => $this->hreflangLinksFacade->getForCategory($category, $this->domain->getId()),
             'originalCategorySlug' => null,
             default => $this->mapCommonFields($fieldName, $category),
         };
@@ -83,6 +83,7 @@ class CategoryResolverMap extends ResolverMap
             'description' => $readyCategorySeoMix->getDescription() ?? '',
             'seo' => $readyCategorySeoMix->getSeoAttributes(),
             'slug' => $this->categorySeoSlugBatchLoader->load($readyCategorySeoMix->getId()),
+            'hreflangLinks' => [],
             'originalCategorySlug' => $this->categorySlugBatchLoader->load($category->getId()),
             default => $this->mapCommonFields($fieldName, $category),
         };
