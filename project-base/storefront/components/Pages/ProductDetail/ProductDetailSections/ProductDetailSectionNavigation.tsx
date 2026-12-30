@@ -33,6 +33,16 @@ const getFloatingActionBottomOffset = (floatingActionElement: HTMLElement | null
     floatingActionElement ? Number.parseFloat(window.getComputedStyle(floatingActionElement).bottom) || 0 : 0;
 
 /**
+ * The end of the page cannot be scrolled any higher, so the floating action would cover it for good.
+ */
+const getPageEndBoundaryTop = (floatingActionElement: HTMLElement | null) => {
+    const pageBottom = document.documentElement.scrollHeight - window.scrollY;
+    const floatingActionHeight = floatingActionElement?.offsetHeight ?? 0;
+
+    return pageBottom - getFloatingActionBottomOffset(floatingActionElement) - floatingActionHeight;
+};
+
+/**
  * Once the boundary was passed, it must move further away before the floating action returns, so it does not flicker.
  */
 const getIsBeforeStickyActionBoundary = (
@@ -61,9 +71,10 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
     const [isPurchaseActionScrolledPast, setIsPurchaseActionScrolledPast] = useState(false);
     const [isBeforeStickyActionBoundary, setIsBeforeStickyActionBoundary] = useState(true);
     const isDesktop = useMediaMin('vl');
+    const hasSections = sections.length > 0;
     const isSectionNavigationVisible = sections.length > 1;
     // The desktop sticky action belongs to the section navigation, so a product without sections has none.
-    const hasDesktopStickyAction = product?.__typename === 'RegularProduct' && sections.length > 0;
+    const hasDesktopStickyAction = product?.__typename === 'RegularProduct' && hasSections;
 
     useEffect(() => {
         let animationFrameId: number | null = null;
@@ -101,7 +112,10 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                 }
 
                 if (stickyActionBoundaryElement) {
-                    const stickyActionBoundaryTop = stickyActionBoundaryElement.getBoundingClientRect().top;
+                    // Without sections their end lies right under the buy box, so the floating action stays until the end of the page.
+                    const stickyActionBoundaryTop = hasSections
+                        ? stickyActionBoundaryElement.getBoundingClientRect().top
+                        : getPageEndBoundaryTop(floatingActionRef.current);
 
                     setIsBeforeStickyActionBoundary((wasBeforeStickyActionBoundary) =>
                         getIsBeforeStickyActionBoundary(
@@ -131,7 +145,7 @@ export const ProductDetailSectionNavigation: FC<ProductDetailSectionNavigationPr
                 window.cancelAnimationFrame(animationFrameId);
             }
         };
-    }, [isDesktop, purchaseActionRef, stickyActionBoundaryRef]);
+    }, [hasSections, isDesktop, purchaseActionRef, stickyActionBoundaryRef]);
 
     useEffect(() => {
         const button = activeSection ? buttonRefs.current.get(activeSection) : null;

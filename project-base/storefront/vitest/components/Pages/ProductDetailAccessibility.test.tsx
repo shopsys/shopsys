@@ -23,7 +23,9 @@ vi.mock('components/Blocks/Product/ProductAvailability', () => ({
 }));
 
 vi.mock('components/Blocks/Product/ProductPrice', () => ({
-    ProductPrice: () => <span>€139.96</span>,
+    ProductPrice: ({ isPriceFromVisible }: { isPriceFromVisible?: boolean }) => (
+        <span>{isPriceFromVisible ? 'From €139.96' : '€139.96'}</span>
+    ),
 }));
 
 vi.mock('components/Pages/ProductDetail/ProductDetailAddToCart/DeferredProductDetailAddToCart', () => ({
@@ -183,11 +185,12 @@ describe('Product detail accessibility', () => {
         expect(stickyAction).not.toHaveAttribute('inert');
     });
 
-    test('offers the variant choice instead of adding a main variant to the cart', () => {
+    test('offers the variant choice with a starting price instead of adding a main variant to the cart', () => {
         const mainVariant = { ...product, __typename: 'MainVariant' } as unknown as TypeMainVariantDetailFragment;
 
         render(<ProductDetailStickyAction isVisible placement="floating" product={mainVariant} />);
 
+        expect(screen.getByText('From €139.96')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Choose a variant' })).toHaveAttribute('href', '#product-variants');
         expect(screen.queryByRole('button', { name: 'Add to cart' })).not.toBeInTheDocument();
     });

@@ -59,6 +59,7 @@ export const ProductDetailStickyAction = ({ isVisible, placement, product, ref }
 
                 <div className="vl:hidden flex min-w-0 flex-wrap items-center gap-x-1.5 sm:flex-nowrap">
                     <ProductPrice
+                        isPriceFromVisible
                         className="shrink-0 [&>*:not(:last-child)]:hidden"
                         productPrice={product.price}
                         textPriceSize="base"
