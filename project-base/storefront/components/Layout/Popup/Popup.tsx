@@ -11,6 +11,7 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
 import { useFocusTrap } from 'utils/useFocusTrap';
 import { useKeypress } from 'utils/useKeyPress';
+import { useVisualViewport } from 'utils/useVisualViewport';
 import useWindowDimensions from 'utils/useWindowDimensions';
 
 const Overlay = dynamic(() => import('components/Basic/Overlay/Overlay').then((component) => component.Overlay));
@@ -29,6 +30,7 @@ type PopupProps = {
     hideCloseButton?: boolean;
     isTitleHidden?: boolean;
     isDrawer?: boolean;
+    isFullScreenOnMobile?: boolean;
     contentClassName?: string;
     headerClassName?: string;
     focusFallbackSelector?: string;
@@ -47,6 +49,7 @@ export const Popup: React.FC<PopupProps> = ({
     hideCloseButton,
     isTitleHidden,
     isDrawer = false,
+    isFullScreenOnMobile = false,
     className,
     contentClassName,
     headerClassName,
@@ -59,6 +62,7 @@ export const Popup: React.FC<PopupProps> = ({
     const { t } = useTranslation();
     const closePortalContent = useSessionStore((s) => s.closePortalContent);
     const windowDimensions = useWindowDimensions();
+    const visualViewport = useVisualViewport(isFullScreenOnMobile);
     const [popupPositions, setPopupPositions] = useState({ left: 0, top: 0 });
     const [isPopupVisible, setIsPopupVisible] = useState(true);
     const popupRef = useRef<HTMLDivElement>(null);
@@ -156,6 +160,8 @@ export const Popup: React.FC<PopupProps> = ({
                                 popupWidthClassNameBySize[size],
                                 isDrawer && 'mx-0 h-dvh max-h-none rounded-none',
                                 isDrawer && DRAWER_WIDTH_CLASS_NAME,
+                                isFullScreenOnMobile &&
+                                    'max-vl:top-(--visual-viewport-top,0px)! max-vl:left-0! max-vl:mx-0 max-vl:h-(--visual-viewport-height,100dvh) max-vl:max-h-none max-vl:w-full max-vl:rounded-none max-vl:p-0',
                                 className,
                             )}
                             initial={isDrawer ? { x: '100%' } : { opacity: 0, scale: 0.8 }}
@@ -163,6 +169,10 @@ export const Popup: React.FC<PopupProps> = ({
                                 left: isDrawer ? undefined : popupPositions.left,
                                 right: isDrawer ? 0 : undefined,
                                 top: isDrawer ? 0 : popupPositions.top,
+                                ...(visualViewport !== null && {
+                                    '--visual-viewport-height': `${visualViewport.height}px`,
+                                    '--visual-viewport-top': `${visualViewport.offsetTop}px`,
+                                }),
                             }}
                             onMouseDown={(event) => {
                                 event.stopPropagation();
@@ -171,7 +181,14 @@ export const Popup: React.FC<PopupProps> = ({
                                 event.stopPropagation();
                             }}
                         >
-                            <div className={twMergeCustom('mb-3 flex justify-between', headerClassName)}>
+                            <div
+                                className={twMergeCustom(
+                                    'mb-3 flex justify-between',
+                                    isFullScreenOnMobile &&
+                                        'max-vl:mb-0 max-vl:shrink-0 max-vl:items-center max-vl:pt-3 max-vl:pr-2 max-vl:pb-2 max-vl:pl-5',
+                                    headerClassName,
+                                )}
+                            >
                                 <h2
                                     aria-describedby={descriptionId}
                                     className={twMergeCustom('h3 outline-hidden', isTitleHidden && 'sr-only')}
@@ -186,7 +203,7 @@ export const Popup: React.FC<PopupProps> = ({
                                     <IconButton
                                         Icon={CloseIcon}
                                         ariaLabel={t('Close popup', { ns: 'accessibility' })}
-                                        className="ml-auto"
+                                        className={twMergeCustom('ml-auto', isFullScreenOnMobile && 'max-vl:size-11')}
                                         ref={closeButtonRef}
                                         shape="rounded"
                                         size="small"
