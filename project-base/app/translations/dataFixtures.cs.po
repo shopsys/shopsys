@@ -50,7 +50,7 @@ msgid "%topic%: what to look for"
 msgstr "%topic%: na co se zaměřit"
 
 msgid "100 Czech crowns ticket"
-msgstr "100 Korun českých - poukázka"
+msgstr "100 korun českých - poukázka"
 
 msgid "100\" Philips [V]"
 msgstr "100\" Philips [V]"
@@ -65,7 +65,7 @@ msgid "1920×1080 (Full HD)"
 msgstr "1920×1080 (Full HD)"
 
 msgid "2 litre coffeemakers in sale"
-msgstr "2 litrové kávovary v akci"
+msgstr "2litrové kávovary v akci"
 
 msgid "2-litre-coffeemakers-in-sale"
 msgstr "2-litrove-kavovary-v-akci"
@@ -86,7 +86,7 @@ msgid "24\" Philips [V]"
 msgstr "24\" Philips [V]"
 
 msgid "240 x 205 x 15 mm"
-msgstr "240 x 205 x 15 mm, klazeta s aktivnim uhlikem"
+msgstr "240 x 205 x 15 mm, kazeta s aktivním uhlíkem"
 
 msgid "2400x600"
 msgstr "2400x600"
@@ -107,10 +107,10 @@ msgid "27\" Hyundai [V]"
 msgstr "27\" Hyundai [V]"
 
 msgid "295 x 240 x 15 mm <br /> cartridge with active carbon"
-msgstr "295 x 240 x 15 mm, kazeta s aktivnim uhlikem"
+msgstr "295 x 240 x 15 mm, kazeta s aktivním uhlíkem"
 
 msgid "295 x 245 x 15 mm <br /> cartridge with active carbon"
-msgstr "295 x 245 x 15 mm<br />kazeta s aktivnim uhlikem"
+msgstr "295 x 245 x 15 mm<br />kazeta s aktivním uhlíkem"
 
 msgid "2W"
 msgstr "2 W"
@@ -167,10 +167,10 @@ msgid "48\" Philips [V]"
 msgstr "48\" Philips [V]"
 
 msgid "480 x 310 x 10 mm <br /> <br /> The filter is a need to adjust the scissors to cover the entire surface of the grease filter."
-msgstr "480 x 310 x 10 mm<br /><br />Filtr je potreba si nůžkami upravit pro zakrytí celeho povrchu tukového filtru."
+msgstr "480 x 310 x 10 mm<br /><br />Filtr je potřeba si nůžkami upravit pro zakrytí celého povrchu tukového filtru."
 
 msgid "480 x 310 x 10 mm. The filter is a need to adjust the scissors to cover the entire surface of the grease filter."
-msgstr "480 x 310 x 10 mm. Filtr je potreba si nůžkami upravit pro zakrytí celeho povrchu tukového filtru."
+msgstr "480 x 310 x 10 mm. Filtr je potřeba si nůžkami upravit pro zakrytí celého povrchu tukového filtru."
 
 msgid "4800x1200"
 msgstr "4800x1200"
@@ -203,49 +203,49 @@ msgid "<b>You have chosen payment by credit card. Please finish it in two busine
 msgstr "<b>Zvolili jste platbu kreditní kartou. Prosím proveďte ji do dvou pracovních dnů.</b>"
 
 msgid "<h2> Cookbook </h2> <br /> <br /> <p> What can be cooked in a steam oven? <br /> Using a steamer Concept is surprisingly versatile. It can be used to prepare appetizers, soups, meat, fish, vegetables, vegetarian dishes, dumplings, rice, fruit and desserts. <br /> 75 pages of cookbooks Concept - cook healthy steamed - contains recipes with practical procedures. Each recipe includes: </p> <br /> <br /> <p> The list of ingredients </p> <br /> <p> Method </p> <br /> <p> How many people </p > <br /> <p> Preparation time </p> <br /> <p> The degree of difficulty </p> <br /> <p> + time + temperature </p> <br /> <br /> From under the lids give you some tips - Asparagus with tuna sauce, salmon in vermouth sauce, soup minestrone, chicken mint surprise Cabbage leaves stuffed with minced meat, grilled chop with vegetables, potatoes baked with blue cheese, pear with chocolate sauce, roasted mandelimi and ice cream, etc."
-msgstr "<h2>Kuchařka</h2><br /><p>Co vše lze vařit v parní troubě?<br />Použití parní trouby Concept  je překvapivě všestranné. Lze v ní připravit předkrmy, polévky, maso, ryby, zeleninu, vegetariánská jídla, knedlíky, rýži, ovoce i dezerty.<br />75 stran kuchařky Concept – Vaříme zdravě, vaříme v páře - obsahuje recepty s praktickými postupy. Každý recept obsahuje:</p><br /><br /><p>Seznam ingrediencí</p><br />Postup<br /><p>Pro kolik osob</p><br /><p>Doba přípravy</p><br /><p>Stupeň obtížnosti</p><br /><p> Funkce + doba + teplota</p><br /><ul><li>Z pod pokličky prozradíme pár tipů – Chřest s tuňákovou omáčkou, Losos ve vermutové omáčce, Polévka minestrone, Kuřecí mátové překvapení, Zelné listy plněné mletým masem, Grilovaná kotleta se zeleninou, Brambory zapékané s nivou, Hruška s čokoládovou omáčkou, praženými mandelimi a zmrzlinou atd.</li></ul><br />"
+msgstr "<h2>Kuchařka</h2><br /><p>Co vše lze vařit v parní troubě?<br />Použití parní trouby Concept  je překvapivě všestranné. Lze v ní připravit předkrmy, polévky, maso, ryby, zeleninu, vegetariánská jídla, knedlíky, rýži, ovoce i dezerty.<br />75 stran kuchařky Concept – Vaříme zdravě, vaříme v páře - obsahuje recepty s praktickými postupy. Každý recept obsahuje:</p><br /><br /><p>Seznam ingrediencí</p><br />Postup<br /><p>Pro kolik osob</p><br /><p>Doba přípravy</p><br /><p>Stupeň obtížnosti</p><br /><p> Funkce + doba + teplota</p><br /><ul><li>Zpod pokličky prozradíme pár tipů – Chřest s tuňákovou omáčkou, Losos ve vermutové omáčce, Polévka minestrone, Kuřecí mátové překvapení, Zelné listy plněné mletým masem, Grilovaná kotleta se zeleninou, Brambory zapékané s nivou, Hruška s čokoládovou omáčkou, praženými mandlemi a zmrzlinou atd.</li></ul><br />"
 
 msgid "<h2> Specifications: </h2> <ul> <li> Height: 140 mm </li> <li> Width: 600 mm </li> <li> Depth: 470 mm </li> <li> Accessories: backflow preventer </li> <li> White execution </li> <li> Top towing - the possibility of recirculation </li> <li> Controls - slider slider </li> <li> 3 levels of performance </li> <li> Max. Performance: 185 m3 / h. </li> <li> Max.hlučnost the highest level of 66 db (A) </li> <li> The bulb 40 W </li> <li> Textile grease filter </li> <li> diameter: 120 mm </li> </ul> <h2> Detailed description: </h2> <ul> <li> Optional Accessories: 1x textile filter 61990026, 1x carbon filter 61990028 </li> <li> 1 motor / fan </li> <li> Minimum distance from electric hob 650 mm </li> <li> Minimum distance from gas hob: 750 mm </li> <li> Net weight: 4 , 5 kg </li> <li> Voltage: 230 V ~ 50Hz </li> <li> Power: 150 W </li> <li> Cord Length: 1.5 m </li> </ul>"
-msgstr "<h2>Technické parametry:</h2><ul><li>Výška: 140 mm</li><li>Šířka: 600 mm</li><li>Hloubka: 470 mm</li><li>Příslušenství: zpětná klapka</li><li>Bílé provedení</li><li>Horní odtah - možnost recirkulace</li><li>Ovládání - posuvný slider</li><li>3 stupně výkonu</li><li>Max. výkon: 185 m3/hod.</li><li>Max.hlučnost na nejvyšším stupni 66 dB (A)</li><li>Žárovka 40 W</li><li>Textilní filtr proti mastnotám</li><li>Průměr odtahu: 120 mm</li></ul><h2>Detailní popis:</h2><ul><li>Volitelné příslušenství: 1x textilní filtr 61990026, 1x uhlíkový filtr 61990028</li><li>1 motor/ventilátor</li><li>Minimální vzdálenost od elektrické varné desky: 650 mm</li><li>Minimální vzdálenost od plynové varné desky: 750 mm</li><li>Netto hmotnost: 4,5 kg</li><li>Napětí: 230 V ~ 50Hz</li><li>Příkon: 150 W</li><li>Délka přívodního kabelu:1,5 m</li></ul>"
+msgstr "<h2>Technické parametry:</h2><ul><li>Výška: 140 mm</li><li>Šířka: 600 mm</li><li>Hloubka: 470 mm</li><li>Příslušenství: zpětná klapka</li><li>Bílé provedení</li><li>Horní odtah - možnost recirkulace</li><li>Ovládání - posuvný slider</li><li>3 stupně výkonu</li><li>Max. výkon: 185 m3/hod.</li><li>Max. hlučnost na nejvyšším stupni 66 dB (A)</li><li>Žárovka 40 W</li><li>Textilní filtr proti mastnotám</li><li>Průměr odtahu: 120 mm</li></ul><h2>Detailní popis:</h2><ul><li>Volitelné příslušenství: 1x textilní filtr 61990026, 1x uhlíkový filtr 61990028</li><li>1 motor/ventilátor</li><li>Minimální vzdálenost od elektrické varné desky: 650 mm</li><li>Minimální vzdálenost od plynové varné desky: 750 mm</li><li>Netto hmotnost: 4,5 kg</li><li>Napětí: 230 V ~ 50 Hz</li><li>Příkon: 150 W</li><li>Délka přívodního kabelu: 1,5 m</li></ul>"
 
 msgid "<h2>47 \"LG 47LA790V</h2> <p>Luxury TV from the South Korean company LG bears <strong> 47LA790S </strong>. At first glance its <strong> beautiful design </strong> That pleases the eye of every lover of pure and precise shapes. Inside the TV is hidden except <strong> M13 dual-core processor </strong> number of extra features. I so belong to the energy class <strong> A + </strong> . Micro Pixel Control function is performed local dimming backlight and thus significantly <strong> reduces </strong> up to 64 W. This is so gigantic screen with really great.</p><p>{{ productImageUrl }}</p><p>This TV is considerate to your eyes because of the image <strong> eliminates the annoying flicker </strong> caused by conventional 3D glasses, and you so you can enjoy long evenings of film <strong> without fatigue and eye pain </strong> . User-friendly environment allows <strong> adjust the 3D depth effect </strong> and yourself, you can choose whether you prefer comfort or deeper experience when watching 3D content. You could very well happen that while watching a football match <strong> flips the ball right into your living room </strong> Because special functions for image conversion<strong> improve any broadcasting the third dimension </strong>.</p><p>Avid gamers will appreciate the <strong> Dual Play </strong> When television broadcasts two separate 2D images and each player using glasses to see their part to the full screen area. No more worry when a split screen. <strong> Intel WiDi </strong> (Wireless Display), respectively. wireless transmission of video and audio, allows quick and easy connection of TVs and laptops without cables or an Internet connection. It is very convenient and fast you'll love this feature.</p>"
-msgstr "<p>Cinema 3D Smart TV LG 47LA790V se Cinema 3D Screen Designem je 3D televizor s technologií LG Cinema 3D a úhlopříčkou 47&quot;, který určitě splní vaše očekávání. Oplývá veškerou moderní obrazovou technologií LG, která je zárukou výjimečné kvality obrazu s vysokou věrností barev a hlubším kontrastem včetně <span style=\"color:#FF0000\"><strong>konverze z 2D na 3D</strong></span>, která vám umožní sledovat běžné televizní vysílání ve 3D prostorovém obrazu.</p><p>{{ productImageUrl }}</p><p>Příjemným překvapením pro vaše děti bude také funkce Dual Play umožňující <strong><span style=\"color:#FF0000\">hraní her ve dvou lidech bez rozdělení obrazovky televize</span></strong>. Tento model Cinema 3D LED TV poskytuje kromě snížení spotřeby energie také různé možností konektivity, disponuje integrovanými DVB-T/C/S2 tunery a technologií Smart Energy Saving. Oproti nižším řadám je vybaven lepším dvoujádrovým procesorem a Magickým stojanem a lze k němu dokoupit TV kameru AN-VC500. Poznejte bohatý a stále se rozšiřující svět 3D zábavy, který máte na dosah ruky - stačí jen použít Magický dálkový ovladač Karta Svět 3D v menu LG TV nabízí nekonečné množství 3D obsahu, který zahrnuje filmy, sport, hudbu, videa, vzdělávací pořady a mnoho dalšího!</p>  <h2>FLICKER FREE - 3D OBRAZ BEZ BLIKÁNÍ</h2>  <p>Užívejte si 3D TV, jejíž sledování je mnohem příjemnější pro Vaše oči, protože obraz vůbec nebliká. Na rozdíl od běžných 3D TV, LG CINEMA 3D Smart TV vůbec nebliká a 3D obraz je mnohem jasnější. To je mnohem příjemnější pro Vaše oči a obraz je čistší a ostřejší, takže Vám přijde, jako by vystupoval úplně z obrazovky. Cinema 3D Smart TV LG 47LA790V se Cinema 3D Screen Designem je 3D televizor s technologií LG Cinema 3D a úhlopříčkou 47&quot;, který určitě splní vaše očekávání. Oplývá veškerou moderní obrazovou technologií LG, která je zárukou výjimečné kvality obrazu s vysokou věrností barev a hlubším kontrastem včetně konverze z 2D na 3D, která vám umožní sledovat běžné televizní vysílání ve 3D prostorovém obrazu. Příjemným překvapením pro vaše děti bude také funkce Dual Play umožňující hraní her ve dvou lidech bez rozdělení obrazovky televize. Tento model Cinema 3D LED TV poskytuje kromě snížení spotřeby energie také různé možností konektivity, disponuje integrovanými DVB-T/C/S2 tunery a technologií Smart Energy Saving. Oproti nižším řadám je vybaven lepším dvoujádrovým procesorem a Magickým stojanem a lze k němu dokoupit TV kameru AN-VC500. Poznejte bohatý a stále se rozšiřující svět 3D zábavy, který máte na dosah ruky - stačí jen použít Magický dálkový ovladač Karta Svět 3D v menu LG TV nabízí nekonečné množství 3D obsahu, který zahrnuje filmy, sport, hudbu, videa, vzdělávací pořady a mnoho dalšího!&nbsp;</p>"
+msgstr "<p>Cinema 3D Smart TV LG 47LA790V se Cinema 3D Screen Designem je 3D televizor s technologií LG Cinema 3D a úhlopříčkou 47&quot;, který určitě splní vaše očekávání. Oplývá veškerou moderní obrazovou technologií LG, která je zárukou výjimečné kvality obrazu s vysokou věrností barev a hlubším kontrastem včetně <span style=\"color:#FF0000\"><strong>konverze z 2D na 3D</strong></span>, která vám umožní sledovat běžné televizní vysílání ve 3D prostorovém obrazu.</p><p>{{ productImageUrl }}</p><p>Příjemným překvapením pro vaše děti bude také funkce Dual Play umožňující <strong><span style=\"color:#FF0000\">hraní her ve dvou lidech bez rozdělení obrazovky televize</span></strong>. Tento model Cinema 3D LED TV poskytuje kromě snížení spotřeby energie také různé možnosti konektivity, disponuje integrovanými DVB-T/C/S2 tunery a technologií Smart Energy Saving. Oproti nižším řadám je vybaven lepším dvoujádrovým procesorem a Magickým stojanem a lze k němu dokoupit TV kameru AN-VC500. Poznejte bohatý a stále se rozšiřující svět 3D zábavy, který máte na dosah ruky - stačí jen použít Magický dálkový ovladač. Karta Svět 3D v menu LG TV nabízí nekonečné množství 3D obsahu, který zahrnuje filmy, sport, hudbu, videa, vzdělávací pořady a mnoho dalšího!</p>  <h2>FLICKER FREE - 3D OBRAZ BEZ BLIKÁNÍ</h2>  <p>Užívejte si 3D TV, jejíž sledování je mnohem příjemnější pro Vaše oči, protože obraz vůbec nebliká. Na rozdíl od běžných 3D TV LG CINEMA 3D Smart TV vůbec nebliká a 3D obraz je mnohem jasnější. To je mnohem příjemnější pro Vaše oči a obraz je čistší a ostřejší, takže Vám přijde, jako by vystupoval úplně z obrazovky. Cinema 3D Smart TV LG 47LA790V se Cinema 3D Screen Designem je 3D televizor s technologií LG Cinema 3D a úhlopříčkou 47&quot;, který určitě splní vaše očekávání. Oplývá veškerou moderní obrazovou technologií LG, která je zárukou výjimečné kvality obrazu s vysokou věrností barev a hlubším kontrastem včetně konverze z 2D na 3D, která vám umožní sledovat běžné televizní vysílání ve 3D prostorovém obrazu. Příjemným překvapením pro vaše děti bude také funkce Dual Play umožňující hraní her ve dvou lidech bez rozdělení obrazovky televize. Tento model Cinema 3D LED TV poskytuje kromě snížení spotřeby energie také různé možnosti konektivity, disponuje integrovanými DVB-T/C/S2 tunery a technologií Smart Energy Saving. Oproti nižším řadám je vybaven lepším dvoujádrovým procesorem a Magickým stojanem a lze k němu dokoupit TV kameru AN-VC500. Poznejte bohatý a stále se rozšiřující svět 3D zábavy, který máte na dosah ruky - stačí jen použít Magický dálkový ovladač. Karta Svět 3D v menu LG TV nabízí nekonečné množství 3D obsahu, který zahrnuje filmy, sport, hudbu, videa, vzdělávací pořady a mnoho dalšího!&nbsp;</p>"
 
 msgid "<h2>A4tech X710BK</h2><p>This gaming mouse features five buttons and a scroll wheel for comfortable navigation of documents and web pages. A dedicated <strong>3XFire</strong> button enables triple-click actions with a single press.</p><p>The optical sensor offers five selectable sensitivity levels: <strong>400, 600, 1200, 1600, and 2000 DPI</strong>, allowing you to adjust precision to your preference. The mouse has an ergonomic design, connects via a high-speed USB interface, and includes <strong>16 KB of internal memory</strong> for storing macros and scripts using the Oscar Mouse Editor.</p><p>{{ productImageUrl }}</p><p>The mouse is fully compatible with modern operating systems, including Windows Vista.</p><br><br><strong>Specifications:</strong><br><br><strong>Interface:</strong><br>USB 2.0<br>PS/2 (via adapter)<br><br><strong>OS Compatibility:</strong><br>Microsoft Windows 2000 / XP / 2003 / Vista"
 msgstr "<h2>A4tech X710BK</h2><p>Tato herní myš nabízí pět tlačítek a rolovací kolečko pro pohodlnou práci s dokumenty i procházení webových stránek. Samostatné tlačítko <strong>3XFire</strong> umožňuje trojklik jediným stisknutím.</p><p>Optický senzor nabízí pět nastavitelných úrovní citlivosti: <strong>400, 600, 1200, 1600 a 2000 DPI</strong>, takže si můžete přesnost přizpůsobit podle potřeby. Myš má ergonomický tvar, připojuje se přes vysokorychlostní rozhraní USB a je vybavena <strong>16 KB interní paměti</strong> pro ukládání maker a skriptů pomocí softwaru Oscar Mouse Editor.</p><p>{{ productImageUrl }}</p><p>Myš je plně kompatibilní s moderními operačními systémy, včetně Windows Vista.</p><br><br><strong>Specifikace:</strong><br><br><strong>Rozhraní:</strong><br>USB 2.0<br>PS/2 (přes adaptér)<br><br><strong>Kompatibilita OS:</strong><br>Microsoft Windows 2000 / XP / 2003 / Vista"
 
 msgid "<h2>Canon EH-22L</h2>High quality, elegant, soft, and yet reliably protecting brand case for your Canon digital camera CANON EOS 650D or 700D. Provides protection while traveling from dust, scratches and other negative influences. You also have the camera ready at hand. It fits into the unit with lens 18-55 mm."
-msgstr "<h2>Canon EH-22L</h2>Vysoce kvalitní, elegantní, měkké a přesto spolehlivě chránící značkové pouzdro pro váš digitální fotoaparát Canon EOS 650D nebo 700D. Poskytuje ochranu před prachem, poškrábáním a dalšími negativními vlivy na cestách. Fotoaparát máte také po ruce. Pasuje do jednotky s objektivem 18–55 mm."
+msgstr "<h2>Canon EH-22L</h2>Vysoce kvalitní, elegantní, měkké, a přesto spolehlivě chránící značkové pouzdro pro váš digitální fotoaparát Canon EOS 650D nebo 700D. Poskytuje ochranu před prachem, poškrábáním a dalšími negativními vlivy na cestách. Fotoaparát máte také po ruce. Vejde se do něj fotoaparát s objektivem 18–55 mm."
 
 msgid "<h2>Canon EH-22M</h2>High quality, elegant, soft, and yet reliably protecting brand case for your Canon digital camera CANON EOS 650D or 700D. Provides protection while traveling from dust, scratches and other negative influences. You also have the camera ready at hand. It fits into the unit with lens 18-55 mm."
-msgstr "<h2>Canon EH-22M</h2>Vysoce kvalitní, elegantní, měkké a přesto spolehlivě chránící značkové pouzdro pro váš digitální fotoaparát Canon EOS 650D nebo 700D. Poskytuje ochranu před prachem, poškrábáním a dalšími negativními vlivy na cestách. Fotoaparát máte také po ruce. Pasuje do jednotky s objektivem 18–55 mm."
+msgstr "<h2>Canon EH-22M</h2>Vysoce kvalitní, elegantní, měkké, a přesto spolehlivě chránící značkové pouzdro pro váš digitální fotoaparát Canon EOS 650D nebo 700D. Poskytuje ochranu před prachem, poškrábáním a dalšími negativními vlivy na cestách. Fotoaparát máte také po ruce. Vejde se do něj fotoaparát s objektivem 18–55 mm."
 
 msgid "<h2>Canon PIXMA MG2450</h2><p>Stylish and affordable, accessible multifunction devices for the home. Easy <strong> printing, scanning and copying </strong> in one device will take much less space and you'll save money than buying individual components. The printing machine uses an innovative print <strong> FINE technology </strong> Which guarantee excellent print quality. The printer has a system of four ink colors hidden in two ink cartridges, which provide easy user service and stable print quality throughout the life. <strong> You can reach the XL cartridges </strong> FINE, which provide significantly greater number of print pages between ink replacement. This is ideal if you are printing large volumes.<br><br>Software <strong> My Image Garden </strong> will reveal the full range of functions PIXMA printers. It offers solutions for the layout and printing photos, scanning, and access to online services. Due to advanced features such as face detection, it will scan all the pictures on your computer (even those long forgotten), and compile them into great designs to print. Service <strong> CREATIVE PARK PREMIUM</strong> you can download and print photos, images and artwork from internationally recognized photographers and artists. Create greeting cards, calendars or stunning 3D paper products, such as the space shuttle Endeavour.</p>"
-msgstr "<h2>Canon PIXMA MG2450</h2><p>Stylové a cenově dostupné multifunkční zařízení pro domácnost. Snadný <strong> tisk, skenování a kopírování </strong> v jednom zařízení zabere mnohem méně místa a ušetříte peníze než nákupem jednotlivých komponent. Tiskový stroj využívá inovativní technologii <strong> FINE </strong>, která zaručuje vynikající kvalitu tisku. Tiskárna má systém čtyř barev inkoustu skrytých ve dvou inkoustových kazetách, což zajišťuje snadnou údržbu a stabilní kvalitu tisku po celou dobu životnosti. <strong> Můžete sáhnout po XL kazetách </strong> FINE, které poskytují výrazně větší počet vytištěných stránek mezi výměnami inkoustu. To je ideální, pokud tisknete velké objemy.<br><br>Software <strong> My Image Garden </strong> odhalí celou škálu funkcí tiskáren PIXMA. Nabízí řešení pro sazbu a tisk fotografií, skenování a přístup k online službám. Díky pokročilým funkcím, jako je detekce obličeje, naskenuje všechny obrázky ve vašem počítači (i ty dávno zapomenuté) a sestaví je do skvělých návrhů pro tisk. Služba <strong> CREATIVE PARK PREMIUM</strong> vám umožňuje stahovat a tisknout fotografie, obrázky a umělecká díla od mezinárodně uznávaných fotografů a umělců. Vytvořte si blahopřání, kalendáře nebo úžasné 3D papírové výrobky, jako je například raketoplán Endeavour.</p>"
+msgstr "<h2>Canon PIXMA MG2450</h2><p>Stylové a cenově dostupné multifunkční zařízení pro domácnost. Snadný <strong> tisk, skenování a kopírování </strong> v jednom zařízení zaberou mnohem méně místa a ušetříte více peněz než nákupem jednotlivých komponent. Tiskový stroj využívá inovativní technologii <strong> FINE</strong>, která zaručuje vynikající kvalitu tisku. Tiskárna má systém čtyř barev inkoustu skrytých ve dvou inkoustových kazetách, což zajišťuje snadnou údržbu a stabilní kvalitu tisku po celou dobu životnosti. <strong> Můžete sáhnout po XL kazetách </strong> FINE, které poskytují výrazně větší počet vytištěných stránek mezi výměnami inkoustu. To je ideální, pokud tisknete velké objemy.<br><br>Software <strong> My Image Garden </strong> odhalí celou škálu funkcí tiskáren PIXMA. Nabízí řešení pro sazbu a tisk fotografií, skenování a přístup k online službám. Díky pokročilým funkcím, jako je detekce obličeje, prohledá všechny obrázky ve vašem počítači (i ty dávno zapomenuté) a sestaví je do skvělých návrhů pro tisk. Služba <strong> CREATIVE PARK PREMIUM</strong> vám umožňuje stahovat a tisknout fotografie, obrázky a umělecká díla od mezinárodně uznávaných fotografů a umělců. Vytvořte si blahopřání, kalendáře nebo úžasné 3D papírové výrobky, jako je například raketoplán Endeavour.</p>"
 
 msgid "<h2>Canon PIXMA MG3350 black</h2><p>Features of modern and elegantly prepared MFPs<strong> s new wireless capabilities</strong>. Function <strong>automatic two-sided printing</strong> printing on both sides, which saves paper while producing professional looking documents. The printer uses<strong> ChromaLife100 ink system </strong>with four colors of ink hidden <strong>two print cartridges</strong>That provide easy user service and stable print quality throughout the life. You reach for XL FINE cartridges provide printing multiple pages significantly between individual ink replacement. This is ideal if you often print.<br><br>Do smart device application download <strong>Canon PIXMA Printing Solutions</strong> a straight print or scan. In addition, you can check the printer status and ink levels. They also supported services <strong>Apple AirPrint</strong> and access to the Internet and <strong>Google Cloud Print</strong>. Software <strong>My Image Garden</strong> has a solution for organizing and printing photos, scanning, and access to online services. Due to advanced features such as face detection, you will always find exactly what you're looking for.<br><br><strong>Additional information:</strong><br><br><strong>Print:</strong><br>Technology: 4-ink (in 2 packs) ChromaLife100 system, the head of FINE (2 pl)<br>Borderless printing: A4, Letter, 20 x 25 cm, 13 x 18 cm, 10 x 15 cm<br>Automatic two-sided printing: A4, A5, B5, Letter<br>Printing from Application PIXMA Printing Solutions, Google Cloud Print, Apple AirPrint</p>"
-msgstr "<h2>Canon PIXMA MG3350 černá</h2><p>Moderní a elegantně navržené multifunkční tiskárny se vyznačují novými bezdrátovými funkcemi. Funkce <strong>automatického oboustranného tisku</strong> tiskne na obě strany, což šetří papír a zároveň produkuje profesionálně vypadající dokumenty. Tiskárna využívá inkoustový systém ChromaLife100 se čtyřmi barvami inkoustu skrytými ve dvou tiskových kazetách, které poskytují snadnou uživatelskou údržbu a stabilní kvalitu tisku po celou dobu životnosti. Kazety XL FINE zajišťují tisk většího počtu stránek mezi jednotlivými výměnami inkoustu. To je ideální, pokud často tisknete.<br><br>Stáhněte si aplikaci <strong>Canon PIXMA Printing Solutions</strong> do chytrého zařízení a můžete tisknout nebo skenovat. Kromě toho můžete kontrolovat stav tiskárny a hladinu inkoustu. Jsou také podporovány služby <strong>Apple AirPrint</strong> a <strong>Google Cloud Print</strong>. Software <strong>My Image Garden</strong> nabízí řešení pro organizaci a tisk fotografií, skenování a přístup k online služby. Díky pokročilým funkcím, jako je detekce obličeje, vždy najdete přesně to, co hledáte.<br><br><strong>Další informace:</strong><br><br><strong>Tisk:</strong><br>Technologie: 4inkoustový (ve 2 baleních) systém ChromaLife100, hlava FINE (2 pl)<br>Bezokrajový tisk: A4, Letter, 20 x 25 cm, 13 x 18 cm, 10 x 15 cm<br>Automatický oboustranný tisk: A4, A5, B5, Letter<br>Tisk z aplikace PIXMA Printing Solutions, Google Cloud Print, Apple AirPrint</p>"
+msgstr "<h2>Canon PIXMA MG3350 černá</h2><p>Moderní a elegantně navržené multifunkční tiskárny se vyznačují novými bezdrátovými funkcemi. Funkce <strong>automatického oboustranného tisku</strong> tiskne na obě strany, což šetří papír a zároveň produkuje profesionálně vypadající dokumenty. Tiskárna využívá inkoustový systém ChromaLife100 se čtyřmi barvami inkoustu skrytými ve dvou tiskových kazetách, které poskytují snadnou uživatelskou údržbu a stabilní kvalitu tisku po celou dobu životnosti. Kazety XL FINE zajišťují tisk většího počtu stránek mezi jednotlivými výměnami inkoustu. To je ideální, pokud často tisknete.<br><br>Stáhněte si aplikaci <strong>Canon PIXMA Printing Solutions</strong> do chytrého zařízení a můžete tisknout nebo skenovat. Kromě toho můžete kontrolovat stav tiskárny a hladinu inkoustu. Jsou také podporovány služby <strong>Apple AirPrint</strong> a <strong>Google Cloud Print</strong>. Software <strong>My Image Garden</strong> nabízí řešení pro organizaci a tisk fotografií, skenování a přístup k online službám. Díky pokročilým funkcím, jako je detekce obličeje, vždy najdete přesně to, co hledáte.<br><br><strong>Další informace:</strong><br><br><strong>Tisk:</strong><br>Technologie: 4inkoustový (ve 2 baleních) systém ChromaLife100, hlava FINE (2 pl)<br>Bezokrajový tisk: A4, Letter, 20 x 25 cm, 13 x 18 cm, 10 x 15 cm<br>Automatický oboustranný tisk: A4, A5, B5, Letter<br>Tisk z aplikace PIXMA Printing Solutions, Google Cloud Print, Apple AirPrint</p>"
 
 msgid "<h2>Canon PIXMA MG3350 black</h2><p>Features of modern and elegantly prepared MFPs<strong> s new wireless capabilities</strong>. Function <strong>automatic two-sided printing</strong> printing on both sides, which saves paper while producing professional looking documents. The printer uses<strong> ChromaLife100 ink system </strong>with four colors of ink hidden <strong>two print cartridges</strong>That provide easy user service and stable print quality throughout the life. You reach for XL FINE cartridges provide printing multiple pages significantly between individual ink replacement. This is ideal if you often print.<br><br>Do smart device application download <strong>Canon PIXMA Printing Solutions</strong> a straight print or scan. In addition, you can check the printer status and ink levels. They also supported services <strong>Apple AirPrint</strong> and access to the Internet and <strong>Google Cloud Print</strong>. Software <strong>My Image Garden</strong> has a solution for organizing and printing photos, scanning, and access to online services. Due to advanced features such as face detection, you will always find exactly what you're looking for.<br><strong>Additional information:</strong><br><strong>Print:</strong><br>Technology: 4-ink (in 2 packs) ChromaLife100 system, the head of FINE (2 pl)<br>Borderless printing: A4, Letter, 20 x 25 cm, 13 x 18 cm, 10 x 15 cm<br>Automatic two-sided printing: A4, A5, B5, Letter<br>Printing from Application PIXMA Printing Solutions, Google Cloud Print, Apple AirPrint</p>"
-msgstr "<h2>Canon PIXMA MG3350 černá</h2><p>Moderní a elegantně zpracované multifunkční zařízení nabízí nové bezdrátové funkce. Funkce <strong>automatického oboustranného tisku</strong> tiskne na obě strany, čímž šetří papír a zajišťuje profesionálně vypadající dokumenty. Tiskárna používá <strong>inkoustový systém ChromaLife100</strong> se čtyřmi barvami inkoustu skrytými ve <strong>dvojici tiskových kazet</strong>, které umožňují snadnou údržbu a stabilní kvalitu tisku po celou dobu životnosti. K dispozici jsou také XL FINE kazety, které výrazně prodlouží počet vytištěných stránek mezi výměnami inkoustu, což je ideální při častém tisku.<br><br>Pro chytrá zařízení stáhněte aplikaci <strong>Canon PIXMA Printing Solutions</strong> pro přímý tisk nebo skenování. Aplikace umožňuje kontrolu stavu tiskárny a hladiny inkoustu. Podporovány jsou služby <strong>Apple AirPrint</strong> a <strong>Google Cloud Print</strong>. Software <strong>My Image Garden</strong> nabízí nástroje pro organizaci a tisk fotografií, skenování a přístup k online službám. Díky pokročilým funkcím, jako je detekce obličejů, rychle najdete přesně to, co hledáte.<br><strong>Další informace:</strong><br><strong>Tisk:</strong><br>Technologie: 4barvový systém (ve 2 kazetách) ChromaLife100, tisková hlava FINE (2 pl)<br>Bezokrajový tisk: A4, Letter, 20 x 25 cm, 13 x 18 cm, 10 x 15 cm<br>Automatický oboustranný tisk: A4, A5, B5, Letter<br>Tisk z aplikace PIXMA Printing Solutions, Google Cloud Print, Apple AirPrint</p>"
+msgstr "<h2>Canon PIXMA MG3350 černá</h2><p>Moderní a elegantně zpracované multifunkční zařízení nabízí nové bezdrátové funkce. Funkce <strong>automatického oboustranného tisku</strong> tiskne na obě strany, čímž šetří papír a zajišťuje profesionálně vypadající dokumenty. Tiskárna používá <strong>inkoustový systém ChromaLife100</strong> se čtyřmi barvami inkoustu skrytými ve <strong>dvojici tiskových kazet</strong>, které umožňují snadnou údržbu a stabilní kvalitu tisku po celou dobu životnosti. K dispozici jsou také XL FINE kazety, které výrazně zvýší počet vytištěných stránek mezi výměnami inkoustu, což je ideální při častém tisku.<br><br>Pro chytrá zařízení stáhněte aplikaci <strong>Canon PIXMA Printing Solutions</strong> pro přímý tisk nebo skenování. Aplikace umožňuje kontrolu stavu tiskárny a hladiny inkoustu. Podporovány jsou služby <strong>Apple AirPrint</strong> a <strong>Google Cloud Print</strong>. Software <strong>My Image Garden</strong> nabízí nástroje pro organizaci a tisk fotografií, skenování a přístup k online službám. Díky pokročilým funkcím, jako je detekce obličejů, rychle najdete přesně to, co hledáte.<br><strong>Další informace:</strong><br><strong>Tisk:</strong><br>Technologie: 4barvový systém (ve 2 kazetách) ChromaLife100, tisková hlava FINE (2 pl)<br>Bezokrajový tisk: A4, Letter, 20 x 25 cm, 13 x 18 cm, 10 x 15 cm<br>Automatický oboustranný tisk: A4, A5, B5, Letter<br>Tisk z aplikace PIXMA Printing Solutions, Google Cloud Print, Apple AirPrint</p>"
 
 msgid "<h2>D-Link DGS-105/E</h2>The switch provides a cost-effective way to create a small network or extend existing ones. Connect not only computers, but also a number of network devices such as IP cameras, network printers and more. The switch is equipped with five Gigabit Ethernet ports with auto-sensing speeds, so you shall always have the best performance. To communicate without delay and smooth video streaming has integrated <strong> QoS optimization </strong> . <br><br> Switch functions quickly and easily without complicated setting. But <strong> consistently low power </strong> detect used ports, and if stopping traffic enters Sleep mode. <strong> Rugged metal body is sufficient for cooling without fan </strong> . Together with its small size you can find a place almost anywhere. Also available is a set of <strong> wall mounting </strong> and it can also protect against theft Kensington."
-msgstr "<h2>D-Link DGS-105/E</h2>Tento switch nabízí cenově výhodný způsob, jak vytvořit malou síť nebo rozšířit stávající. Připojuje nejen počítače, ale i řadu síťových zařízení, jako jsou IP kamery, síťové tiskárny a další. Switch je vybaven pěti gigabitovými ethernetovými porty s automatickou detekcí rychlosti, takže budete mít vždy ten nejlepší výkon. Pro komunikaci bez zpoždění a plynulé streamování videa má integrovanou optimalizaci QoS. <strong>Switch funguje rychle a snadno bez složitého nastavování. Díky detekci obsazených portů udržuje nízkou spotřebu a v případě zastavení provozu přejde do režimu spánku. Robustní kovové tělo je dostatečné pro chlazení bez ventilátoru. Spolu s malými rozměry si najde místo téměř kdekoli. K dispozici je také sada pro <strong>nástěnnou montáž</strong> a zámek Kensington jej ochrání proti krádeži."
+msgstr "<h2>D-Link DGS-105/E</h2>Tento switch nabízí cenově výhodný způsob, jak vytvořit malou síť nebo rozšířit stávající. Připojuje nejen počítače, ale i řadu síťových zařízení, jako jsou IP kamery, síťové tiskárny a další. Switch je vybaven pěti gigabitovými ethernetovými porty s automatickou detekcí rychlosti, takže budete mít vždy ten nejlepší výkon. Pro komunikaci bez zpoždění a plynulé streamování videa má integrovanou optimalizaci QoS. Switch funguje rychle a snadno bez složitého nastavování. Díky detekci obsazených portů udržuje nízkou spotřebu a v případě zastavení provozu přejde do režimu spánku. Robustní kovové tělo je dostatečné pro chlazení bez ventilátoru. Díky malým rozměrům si najde místo téměř kdekoli. K dispozici je také sada pro <strong>nástěnnou montáž</strong> a zámek Kensington jej ochrání proti krádeži."
 
 msgid "<h2>Defender SPK-480</h2><strong>Defender SPK 480</strong>, two portable and practical&nbsp;<strong>2\" broadband&nbsp;</strong>speakers. They have&nbsp;<strong>4 watt output&nbsp;</strong>and are powered by USB. They're made of durable plastic and their&nbsp;compact size is&nbsp;<strong>portable&nbsp;</strong>and easy to fit into any bag or backpack. The speakers connect to notebooks or portable music players via the built-in 3.5 mm jack. Each speaker features its own volume control, and they can be placed near monitors without disturbing image quality due to their magnetic shielding. The silver and black&nbsp;design is simple and modern."
-msgstr "<h2>Defender SPK-480</h2><strong>Defender SPK 480</strong>, dva přenosné a praktické&nbsp;<strong>2\" širokopásmové&nbsp;</strong>reproduktory. Mají&nbsp;<strong>výkon 4&nbsp;W&nbsp;</strong>a jsou napájeny přes USB. Jsou vyrobeny z odolného plastu a jejich&nbsp;kompaktní velikost je&nbsp;<strong>vhodná pro přenášení&nbsp;</strong>a snadno se vejdou do každé tašky nebo batohu. Reproduktory se připojují k notebookům nebo přenosným hudebním přehrávačům pomocí vestavěného 3,5&nbsp;mm jacku. Každý reproduktor má vlastní ovládání hlasitosti a díky magnetickému stínění je lze umístit blízko monitorů, aniž by docházelo ke zkreslení obrazu. Stříbrno-černý&nbsp;design je jednoduchý a moderní."
+msgstr "<h2>Defender SPK-480</h2><strong>Defender SPK 480</strong>, dva přenosné a praktické&nbsp;<strong>2\" širokopásmové&nbsp;</strong>reproduktory. Mají&nbsp;<strong>výkon 4&nbsp;W&nbsp;</strong>a jsou napájeny přes USB. Jsou vyrobeny z odolného plastu a jejich&nbsp;kompaktní velikost je&nbsp;<strong>vhodná pro přenášení&nbsp;</strong>a snadno se vejdou do každé tašky nebo batohu. Reproduktory se připojují k notebookům nebo přenosným hudebním přehrávačům pomocí vestavěného 3,5mm jacku. Každý reproduktor má vlastní ovládání hlasitosti a díky magnetickému stínění je lze umístit blízko monitorů, aniž by docházelo ke zkreslení obrazu. Stříbrno-černý&nbsp;design je jednoduchý a moderní."
 
 msgid "<h2>DéLonghi ECAM 44.660.B</h2><p>Start the morning with your favorite drink with the DeLonghi ECAM 44.660.B Eletta automatic coffee maker.&nbsp; A built in special hot steam/water jet automatically prepares a thick milk froth for cappuccino and tea. Drip coffee lovers can also press their own coffee.</p><h3>Magic Milk Menu button</h3><p><br>A special function is the Milk Menu button, which gives you a choice of milk-based beverages. In addition to the classic cappuccino, latte macchiato, or Latte, you can prepare rare drinks such as Espresso macchiato and a flat white. For a quick and easy treat, you can prepare hot cocoa or a cup of frothed milk, and the size of the beverage can be adjusted based on the cup.&nbsp;&nbsp;</p>"
 msgstr "<h2>DéLonghi ECAM 44.660.B</h2><p>Začněte ráno svým oblíbeným nápojem s automatickým kávovarem DeLonghi ECAM 44.660.B Eletta. Vestavěná speciální tryska pro horkou páru/vodu automaticky připraví hustou mléčnou pěnu na cappuccino a čaj. Milovníci překapávané kávy si také mohou kávu připravit sami.</p><h3>Tlačítko Magic Milk Menu</h3><p><br>Speciální funkcí je tlačítko Milk Menu, které vám nabízí výběr nápojů na bázi mléka. Kromě klasického cappuccina, latte macchiata nebo latte si můžete připravit i vzácné nápoje, jako je Espresso macchiato a flat white. Pro rychlou a snadnou pochoutku si můžete připravit horké kakao nebo šálek napěněného mléka a velikost nápoje lze upravit podle šálku.</p>"
 
 msgid "<h2>GENIUS SP-M120 black</h2><p> Sleek and compact stereo speakers in combination of black and metallic surface. Speakers provide basic computer sound system with an output of 2 W RMS. On the front is virtually placed in a large volume control, but not forgotten even the popular headphone jack. <br><strong> Specifications: <br> Performance: <br></strong> 2 x 1 W RMS <br><strong> Frequency Range: </strong> 100 Hz - 20KHz <br><strong> Signal/noise ratio: </strong> 75 db <br><strong> Dimensions: </strong> 50 x 90 mm </p>"
-msgstr "<h2>GENIUS SP-M120 černá</h2><p> Elegantní a kompaktní stereo reproduktory v kombinaci černé a kovu. Reproduktory poskytují základní počítačový zvukový systém s výkonem 2 W RMS. Na přední straně je prakticky umístěno velké ovládání hlasitosti, ale nezapomnělo se ani na oblíbený konektor pro sluchátka. <br><strong> Specifikace: <br> Výkon: <br></strong> 2 x 1 W RMS <br><strong> Frekvenční rozsah: </strong> 100 Hz - 20 kHz <br><strong> Poměr signál/šum: </strong> 75 db <br><strong> Rozměry: </strong> 50 x 90 mm </p>"
+msgstr "<h2>GENIUS SP-M120 černá</h2><p> Elegantní a kompaktní stereo reproduktory v kombinaci černé a kovu. Reproduktory poskytují základní počítačový zvukový systém s výkonem 2 W RMS. Na přední straně je prakticky umístěno velké ovládání hlasitosti, ale nezapomnělo se ani na oblíbený konektor pro sluchátka. <br><strong> Specifikace: <br> Výkon: <br></strong> 2 x 1 W RMS <br><strong> Frekvenční rozsah: </strong> 100 Hz - 20 kHz <br><strong> Poměr signál/šum: </strong> 75 dB <br><strong> Rozměry: </strong> 50 x 90 mm </p>"
 
 msgid "<h2>GIGABYTE GK-KM7580 Black</h2>Quality set keyboard and optical mouse from Gigabyte. Both components are color-matched to the sleek glossy black color. The keyboard has 15 multimedia keys for quick access to the Internet, email and other applications. The multimedia keys also used for various tasks (volume control, ...). Optical mouse has a sensor with a resolution of 500 to 1000 DPI resolution can be switched. Mouse fits both the left and the right hand. Wireless communication provides a miniature USB receiver for keyboard and mouse. This set will contrast nicely on any desk. <br><br><strong> Specifications: </strong> <br><br><strong> Multimedia keys: </strong><br> 15 hotkeys <br><br><strong> Interface: </strong><br> USB receiver <br><br><strong> Communication: </strong><br> wireless, 2.4 GHz band <br><br><strong> Power: </strong><br> Keyboard: 2x AAA <br> Mouse: 2x AAA"
 msgstr "<h2>GIGABYTE GK-KM7580 Black</h2>Kvalitní sada klávesnice a optické myši od Gigabyte. Obě komponenty jsou barevně sladěny do elegantní lesklé černé barvy. Klávesnice má 15 multimediálních kláves pro rychlý přístup k internetu, e-mailu a dalším aplikacím. Multimediální klávesy slouží také pro různé úkoly (ovládání hlasitosti, ...). Optická myš má senzor s rozlišením 500 až 1000 DPI, rozlišení lze přepínat. Myš je vhodná pro levou i pravou ruku. Bezdrátovou komunikaci zajišťuje miniaturní USB přijímač pro klávesnici a myš. Tato sada se bude dobře vyjímat na jakémkoli stole. <br><br><strong> Specifikace: </strong> <br><br><strong> Multimediální klávesy: </strong><br> 15 klávesových zkratek <br><br><strong> Rozhraní: </strong><br> USB přijímač <br><br><strong> Komunikace: </strong><br> bezdrátová, pásmo 2,4 GHz <br><br><strong> Napájení: </strong><br> Klávesnice: 2x AAA <br> Myš: 2x AAA"
 
 msgid "<h2>Genius SP-HF150 Black</h2>Compact Speakers Genius SP-HF150 are the perfect accessory for portable computers. It is powered only by the USB port. Yet they can generate high power 4 W RMS. The sound of the smaller 2.5 \"drives is airy, yet does not lack sufficient bass fundament. All of the elegant veneer finish imitating a hidden volume control. <br><strong><br> Specifications: </strong><br><br><strong> Sound characteristics: </strong><br> Power: 2 x 2 W RMS <br> Drivers: 2.5 \"(širokpásmové) <br> Frequency range: 200 to 20 000 Hz <br> Signal-to-Noise Ratio: 70 db <br><br><strong> Connectors: </strong><br> 3.5 mm audio <br> USB for power"
-msgstr "<h2>Genius SP-HF150 Black</h2>Kompaktní reproduktory Genius SP-HF150 jsou perfektním doplňkem pro přenosné počítače. Jsou napájeny pouze přes USB port. Přesto dokáží generovat vysoký výkon 4 W RMS. Zvuk menších 2,5\" měničů je vzdušný, ale nepostrádá dostatečný basový základ. Vše s elegantní dýhovanou povrchovou úpravou se skrytým ovládáním hlasitosti. <br><strong><br> Specifikace: </strong><br><br><strong> Zvukové vlastnosti: </strong><br> Výkon: 2 x 2 W RMS <br> Měniče: 2,5\" (širokpásmové) <br> Frekvenční rozsah: 200 až 20 000 Hz <br> Poměr signálu k šumu: 70 db <br><br><strong> Konektory: </strong><br> 3,5mm audio <br> USB pro napájení"
+msgstr "<h2>Genius SP-HF150 Black</h2>Kompaktní reproduktory Genius SP-HF150 jsou perfektním doplňkem pro přenosné počítače. Jsou napájeny pouze přes USB port. Přesto dokáží generovat vysoký výkon 4 W RMS. Zvuk menších 2,5\" měničů je vzdušný, ale nepostrádá dostatečný basový základ. Vše s elegantní dýhovanou povrchovou úpravou se skrytým ovládáním hlasitosti. <br><strong><br> Specifikace: </strong><br><br><strong> Zvukové vlastnosti: </strong><br> Výkon: 2 x 2 W RMS <br> Měniče: 2,5\" (širokopásmové) <br> Frekvenční rozsah: 200 až 20 000 Hz <br> Poměr signálu k šumu: 70 dB <br><br><strong> Konektory: </strong><br> 3,5mm audio <br> USB pro napájení"
 
 msgid "<h2>Genius SlimStar i222 CZ+SK Black</h2>GENIUS LuxeMate I222 is a stylish black keyboard, which at first glance invites you to use your Apple design. It will decorate your desk at home or in the office. In addition to the standard layout will delight and a large variety of function keys that enhance control of the internet, email and also a multimedia player. Low profile you use for long periods still feel comfortable. The computer keyboard GENIUS LuxeMate I222 connects via USB interface.<br><br><strong>Specifications:<br><br>Type: </strong>conduction<br><strong>Layout: </strong>Czech<br><strong>Interface: </strong><br>USB<br><strong>Design:</strong><br>Apple design"
 msgstr "<h2>Genius SlimStar i222 CZ+SK Black</h2>GENIUS LuxeMate I222 je stylová černá klávesnice, která na první pohled zaujme svým designem inspirovaným Apple. Ozdobí váš pracovní stůl doma i v kanceláři. Kromě standardního rozložení potěší také širokou škálou funkčních kláves, které usnadňují ovládání internetu, e-mailu i multimediálního přehrávače. Díky nízkoprofilovému provedení zůstává pohodlná i při dlouhodobém používání. Klávesnice GENIUS LuxeMate I222 se k počítači připojuje prostřednictvím rozhraní USB.<br><br><strong>Specifikace:<br><br>Typ: </strong>membránová<br><strong>Rozložení: </strong>české<br><strong>Rozhraní: </strong><br>USB<br><strong>Design:</strong><br>Apple design"
@@ -260,22 +260,22 @@ msgid "<h2>Nikon EH-22L</h2>High quality, elegant, soft, and yet reliably protec
 msgstr ""
 
 msgid "<h2>Steam iron Concept ZN8009 wattage 2200 Watt security system AUTO - SHUT OFF lets much easier and more convenient ironing. </h2> Its other advantage is easy operation and many other practical functions and features, such as 3 m long supply cable through which you will not have to move ironing. Specifications: <ul> <li> Stainless steel soleplate </li><li> Even steam dosage: 20 g / min </li><li> Auto-off function AUTO SHUT-OFF Audible : turn off after 30 seconds in horizontal position and after 8 minutes in the vertical position irons </li><li> The water tank: 300 ml </li><li> Airbrush </li><li> The anti-drip ANTI-DRIP </li><li> Self-cleaning function Self Clean </li><li> The descaling function ANTI-CALC </li><li> Vertical steam </li><li> Notification light </li><li> Thermostat </li><li> 3 m power cable (with swivel 360 °) </li><li> Color: blue + silver </li><li> Power consumption: 2200 W </li><li> Voltage: 230 V </li> </ul> <br/>Accessories: container to refill their water"
-msgstr "<h2><strong><font size=\"3\"> <font color=\"maroon\">Napařovací žehlička Concept ZN8009 o příkonu 2200 W s bezpečnostním systémem AUTO - SHUT OFF vám umožní mnohem snazší a pohodlnější žehlení.</font></font></strong></h2><br/><h2> Její další předností je jednoduché ovládání a mnoho dalších praktických funkcí a vlastností, jako třeba 3 m dlouhý přívodní kabel, díky kterému se nebudete muset s žehlením stěhovat: </h2><br/><br/><h2><strong><font size=\"3\"><font color=\"maroon\">Napařovací žehlička ZN8009 Ferrate:</font></font></strong></h2><br/><h2><strong><font size=\"2\"><font color=\"maroon\">Technické parametry:</font></font></strong></h2><br/><ul><li>Nerezová žehlící plocha</li><li>Rovnoměrné dávkování páry: 20 g/min</li><li>Funkce automatického vypnutí AUTO-SHUT OFF se zvukovou signalizací: vypne po 30ti vteřinách v horizontální poloze a po 8 minutách ve vertikální poloze žehličky</li><li>Zásobník na vodu: 300 ml</li><li>Rozprašovač</li><li>Funkce proti odkapávání ANTI-DRIP</li><li>Samočistící funkce SELF CLEAN</li><li>Odvápňovací funkce ANTI-CALC</li><li>Vertikální napařování</li><li>Světelná signalizace</li><li>Termostat</li><li>Přívodní kabel 3 m (s otočným kloubem o 360°)</li><li>Barva: modrá + stříbrná</li><li>Příkon: 2200 W</li> <li>Napětí: 230 V</li></ul><br/><h2><strong><font color=\"maroon\"><font size=\"2\">Příslušenství: </font></font></strong></h2><br/>Nádobka na dolévání vody<br/>Vice informaci o domácích elektrospotřebičích značky <strong><font color=\"maroon\"> Concept</font></strong> najdete na stránkách výrobce"
+msgstr "<h2><strong><font size=\"3\"> <font color=\"maroon\">Napařovací žehlička Concept ZN8009 o příkonu 2200 W s bezpečnostním systémem AUTO - SHUT OFF vám umožní mnohem snazší a pohodlnější žehlení.</font></font></strong></h2><br/><h2> Její další předností je jednoduché ovládání a mnoho dalších praktických funkcí a vlastností, jako třeba 3 m dlouhý přívodní kabel, díky kterému se nebudete muset s žehlením stěhovat: </h2><br/><br/><h2><strong><font size=\"3\"><font color=\"maroon\">Napařovací žehlička ZN8009 Ferrate:</font></font></strong></h2><br/><h2><strong><font size=\"2\"><font color=\"maroon\">Technické parametry:</font></font></strong></h2><br/><ul><li>Nerezová žehlicí plocha</li><li>Rovnoměrné dávkování páry: 20 g/min</li><li>Funkce automatického vypnutí AUTO-SHUT OFF se zvukovou signalizací: vypne po 30 vteřinách v horizontální poloze a po 8 minutách ve vertikální poloze žehličky</li><li>Zásobník na vodu: 300 ml</li><li>Rozprašovač</li><li>Funkce proti odkapávání ANTI-DRIP</li><li>Samočisticí funkce SELF CLEAN</li><li>Odvápňovací funkce ANTI-CALC</li><li>Vertikální napařování</li><li>Světelná signalizace</li><li>Termostat</li><li>Přívodní kabel 3 m (s otočným kloubem o 360°)</li><li>Barva: modrá + stříbrná</li><li>Příkon: 2200 W</li> <li>Napětí: 230 V</li></ul><br/><h2><strong><font color=\"maroon\"><font size=\"2\">Příslušenství: </font></font></strong></h2><br/>Nádobka na dolévání vody<br/>Více informací o domácích elektrospotřebičích značky <strong><font color=\"maroon\"> Concept</font></strong> najdete na stránkách výrobce"
 
 msgid "<p> A perfectly clean glass ceramic cooktop without leaving stains and does not endanger the environment. </p><br /> <ul> <li> <strong> remove </strong> leftover food, grease, nicotine coating and many other impurities </li><li> <strong> does not harm </strong> rubber and plastics </li><li> <strong> does not </strong> AOX - Adsorbable organic halogens </li><li> biologically <strong> degradable </strong> by OECD </li></ul><br />"
-msgstr "<p>Dokonale čistí sklokeramické desky bez zanechání skvrn a neohrožuje životní prostředí.</p><ul><li><strong>odstraňuje</strong> zbytky potravin, tuku, nikotinového povlaku a mnoho dalších nečistot</li><li><strong>nepoškozuje</strong> gumu a umělou hmotu</li><li><strong>neobsahuje </strong>AOX - Adsorbovatelné organické vázané halogeny</li><li>biologicky <strong>odbouratelné</strong> dle OECD</li></ul>"
+msgstr "<p>Dokonale čistí sklokeramické desky bez zanechání skvrn a neohrožuje životní prostředí.</p><ul><li><strong>odstraňuje</strong> zbytky potravin, tuku, nikotinového povlaku a mnoho dalších nečistot</li><li><strong>nepoškozuje</strong> gumu a umělou hmotu</li><li><strong>neobsahuje </strong>AOX - Adsorbovatelné organicky vázané halogeny</li><li>biologicky <strong>odbouratelné</strong> dle OECD</li></ul>"
 
 msgid "<p> Enjoy quick cooking with special cooking HI-LIGHT zones which warms almost immediately. </p> Reasons to opt just for built-in ceramic plate Concept SDV-3360:<br /> <ol> <li> The built-in ceramic hob SDV-3360 you will be astonished <strong> handy touch controls </strong>. </li><li> Special radiators cooking zones <strong> HI-LIGHT </strong> are able to warm up to a maximum of a few seconds. </li><li> <strong> The residual heat indicator H </strong> - will protect you against nasty burns. Indicates residual temperature of the cooking zone even after power off. </li><li> If you want to directly select the time that you want to cook, be sure to take the opportunity of the <strong> off-delay </strong>. </li></ol><br /> <h2> Specifications: </h2><br /> <ul> <li> Height: 50mm </li><li> Width: 590 mm </li><li> Depth: 520 mm </li><li> Glass ceramics </li><li> Accessories cleaning scraper </li><li> Touch control </li><li> The residual heat indicator - H </li><li> Without frame, orthogonal edges Grounded </li><li> 4 cooking zones </li><li> Auto-off function - EXTRA SECURE </li><li> The off-delay </li><li> Beep </li><li> Control Panel front center </li><li> Child lock </li><li> The ON state </li></ul><br /> <h2> Details: </h2><br /> <ul> <li> Dimensions for installation (HxWxD): 46 x 560 x 490 mm </li><li> Main switch </li><li> <strong> Left Front plate: </strong> Circular HI-LIGHT </li><li> The diameter of the front left plates: 200 mm </li><li> Input left front plate: 1800 W </li><li> <strong> Rear left hotplate: </strong> Circular HI-LIGHT </li><li> The diameter of the rear left of the plate 165 mm </li><li> Input left rear plate: 1200 W </li><li> <strong> The right rear plate: </strong> Circular HI-LIGHT </li><li> The diameter of the rear right plate: 200mm </li><li> Input right rear plates : 1800 W </li><li> <strong> The front right plate: </strong> Circular HI-lihgt </li><li> The diameter of the front right plate 165 mm </li><li> Input right front plate: 1200 W </li><li> Max.příkon-el .: 5500-6600 W </li><li> Weight: 9 kg </li><li> Voltage: 220-240 / 400 V 2N ~ 50/60 Hz </li> </ul>"
-msgstr "<p>Dopřejte si rychlé vaření se speciálními varnými HI-LIGHT zónami, které hřejí téměř okamžitě.</p><h2>Důvody proč se rozhodnout právě pro vestavnou sklokeramickou desku Concept SDV-3360:</h2><ol><li>Tato vestavná sklokeramická deska SDV-3360 Vás jistě zaujme <strong>praktickým dotykovým ovládáním</strong>.</li><li>Speciální topná tělesa varných zón <strong>HI-LIGHT</strong> se dokáží rozehřát na maximum během několika málo sekund.</li><li><strong>Ukazatel zbytkového tepla –H</strong>- Vás ochrání před nepříjemným popálením. Signalizuje zbytkovou teplotu varné zóny i po jejím vypnutí.</li><li>Jestliže si chcete přímo navolit čas, po který chcete vařit, určitě využijete možnosti funkce <strong>zpožděného vypnutí</strong>.</li></ol><h2>Technické parametry:</h2><ul><li>Výška: 50 mm</li><li>Šířka: 590 mm</li><li>Hloubka: 520 mm</li><li>Sklokeramika</li><li>V příslušenství čistící škrabka</li><li>Dotykové ovládání</li><li>Ukazatel zbytkového tepla - H</li><li>Bez rámu, kolmé zabroušené hrany</li><li>4 varné zóny</li><li>Funkce automatického vypnutí - EXTRA BEZPEČNÁ</li><li>Funkce zpožděného vypnutí</li><li>Akustický signál</li><li>Ovládací panel vpředu uprostřed</li><li>Dětská pojistka</li><li>Ukazatel zapnutého stavu</li></ul><h2>Detailní popis:</h2><ul><li>Rozměry pro vestavbu (vxšxh): 46 x 560 x 490 mm</li><li>Hlavní vypínač</li><li><strong>Přední levá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr přední levé plotny: 200 mm</li><li>Příkon přední levé plotny: 1800 W</li><li><strong>Zadní levá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr zadní levé plotny: 165 mm</li><li>Příkon zadní levé plotny: 1200 W</li><li><strong>Zadní pravá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr zadní pravé plotny: 200mm</li><li>Příkon zadní pravé plotny: 1800 W</li><li><strong>Přední pravá plotna:</strong> kruhová HI-LIHGT</li><li>Průměr přední pravé plotny: 165 mm</li><li>Příkon přední pravé plotny: 1200 W</li><li>Max.příkon-el.: 5500 - 6600 W</li><li>Hmotnost: 9 kg</li><li>Napětí: 220-240/400 V 2N ~ 50/60 Hz</li></ul>"
+msgstr "<p>Dopřejte si rychlé vaření se speciálními varnými HI-LIGHT zónami, které hřejí téměř okamžitě.</p><h2>Důvody, proč se rozhodnout právě pro vestavnou sklokeramickou desku Concept SDV-3360:</h2><ol><li>Tato vestavná sklokeramická deska SDV-3360 Vás jistě zaujme <strong>praktickým dotykovým ovládáním</strong>.</li><li>Speciální topná tělesa varných zón <strong>HI-LIGHT</strong> se dokáží rozehřát na maximum během několika málo sekund.</li><li><strong>Ukazatel zbytkového tepla – H</strong> - Vás ochrání před nepříjemným popálením. Signalizuje zbytkovou teplotu varné zóny i po jejím vypnutí.</li><li>Jestliže si chcete přímo navolit čas, po který chcete vařit, určitě využijete možnosti funkce <strong>zpožděného vypnutí</strong>.</li></ol><h2>Technické parametry:</h2><ul><li>Výška: 50 mm</li><li>Šířka: 590 mm</li><li>Hloubka: 520 mm</li><li>Sklokeramika</li><li>V příslušenství čisticí škrabka</li><li>Dotykové ovládání</li><li>Ukazatel zbytkového tepla - H</li><li>Bez rámu, kolmé zabroušené hrany</li><li>4 varné zóny</li><li>Funkce automatického vypnutí - EXTRA BEZPEČNÁ</li><li>Funkce zpožděného vypnutí</li><li>Akustický signál</li><li>Ovládací panel vpředu uprostřed</li><li>Dětská pojistka</li><li>Ukazatel zapnutého stavu</li></ul><h2>Detailní popis:</h2><ul><li>Rozměry pro vestavbu (vxšxh): 46 x 560 x 490 mm</li><li>Hlavní vypínač</li><li><strong>Přední levá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr přední levé plotny: 200 mm</li><li>Příkon přední levé plotny: 1800 W</li><li><strong>Zadní levá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr zadní levé plotny: 165 mm</li><li>Příkon zadní levé plotny: 1200 W</li><li><strong>Zadní pravá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr zadní pravé plotny: 200 mm</li><li>Příkon zadní pravé plotny: 1800 W</li><li><strong>Přední pravá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr přední pravé plotny: 165 mm</li><li>Příkon přední pravé plotny: 1200 W</li><li>Max. el. příkon: 5500 - 6600 W</li><li>Hmotnost: 9 kg</li><li>Napětí: 220-240/400 V 2N ~ 50/60 Hz</li></ul>"
 
 msgid "<p> Hand printing adhesive labels Brother especially suitable for easy marking in warehouses, offices and wherever it is required records or quickly usable labels. The printer boasts a very easy to use, ensuring a perfect look label width from 3.5 mm to 18 mm. You can create labels, barcodes, labels for folders, address and shipping labels, or labels on CD and DVD media. Everything can be created by using the keyboard directly to the printer manual. <br><br> The printer is in addition to ease of use and versatility also very fast. It can print up to 2 cm plate for one second. Very please direct thermal printing technology, which reduces the cost of toner and ink. The printer can be powered by AC adapter, rechargeable battery or alkaline batteries 6 x AA. <br><br><strong> Additional information: </strong><br><br><strong> Print technology: </strong><br> Thermal </p><p><strong> Width TZ tapes: </strong> 3.5/6/9/12/18 (mm) <br><strong> Display: </strong><br> 16 characters x 2 lines <br><strong> Print speed: </strong><br> 20 mm/s <br><strong> Odsřih: </strong><br> handmade <br><strong> Font style: </strong><br> 14 <br><br><strong> Symbols: </strong><br> 617<br><br><strong> Characters in mind: </strong><br> 2800 <br><br><strong> Other features: </strong><br> vertical printing, barcode printing <br><br><strong> Possible sources of supply: </strong><br> AC adapter AD-E001 - (not included) <br> rechargeable battery BA-E001 - (not included) <br> Alkaline Batteries 6 x AA - (not included) <br><strong> Package Contents: </strong><br> Printer PT-H300 <br> starting tape TZe-241 (18 mm black on white, length 4 m) <br> documentation </p>"
-msgstr "<p>Ruční tiskárna samolepicích štítků Brother je zvláště vhodná pro snadné označování ve skladech, kancelářích a všude tam, kde je potřeba evidence nebo rychle použitelné štítky. Tiskárna se vyznačuje velmi jednoduchým ovládáním a zajišťuje perfektní vzhled štítků v&nbsp;šířkách od&nbsp;3,5&nbsp;mm do&nbsp;18&nbsp;mm. Můžete vytvářet textové štítky, čárové kódy, štítky na složky, adresní a přepravní štítky nebo štítky na média CD a&nbsp;DVD. Vše lze vytvářet pomocí klávesnice přímo na tiskárně v&nbsp;manuálním režimu. <br><br> Kromě snadného ovládání a všestrannosti je tiskárna také velmi rychlá. Dokáže tisknout rychlostí až&nbsp;2&nbsp;cm za&nbsp;sekundu. Potěší přímá termální tisková technologie, která snižuje náklady na toner a&nbsp;inkoust. Tiskárnu lze napájet pomocí síťového adaptéru, dobíjecí baterie nebo alkalických baterií 6&nbsp;x&nbsp;AA. <br><br><strong> Další informace: </strong><br><br><strong> Technologie tisku: </strong><br> termální </p><p><strong> Šířka pásek TZ: </strong> 3,5/6/9/12/18&nbsp;(mm) <br><strong> Displej: </strong><br> 16&nbsp;znaků&nbsp;x&nbsp;2&nbsp;řádky <br><strong> Rychlost tisku: </strong><br> 20&nbsp;mm/s <br><strong> Ořez: </strong><br> ruční <br><strong> Počet fontů: </strong><br> 14 <br><br><strong> Symboly: </strong><br> 617<br><br><strong> Paměť znaků: </strong><br> 2800 <br><br><strong> Další funkce: </strong><br> vertikální tisk, tisk čárových kódů <br><br><strong> Možnosti napájení: </strong><br> síťový adaptér AD-E001 – (není součástí balení) <br> dobíjecí baterie BA-E001 – (není součástí balení) <br> alkalické baterie 6&nbsp;x&nbsp;AA – (není součástí balení) <br><strong> Obsah balení: </strong><br> tiskárna PT-H300 <br> startovací páska TZe-241 (18&nbsp;mm černá na bílém, délka 4&nbsp;m) <br> dokumentace </p>"
+msgstr "<p>Ruční tiskárna samolepicích štítků Brother je zvláště vhodná pro snadné označování ve skladech, kancelářích a všude tam, kde je potřeba evidence nebo rychle použitelné štítky. Tiskárna se vyznačuje velmi jednoduchým ovládáním a zajišťuje perfektní vzhled štítků v&nbsp;šířkách od&nbsp;3,5&nbsp;mm do&nbsp;18&nbsp;mm. Můžete vytvářet textové štítky, čárové kódy, štítky na složky, adresní a přepravní štítky nebo štítky na média CD a&nbsp;DVD. Vše lze vytvářet pomocí klávesnice přímo na tiskárně v&nbsp;manuálním režimu. <br><br> Kromě snadného ovládání a všestrannosti je tiskárna také velmi rychlá. Dokáže tisknout rychlostí až&nbsp;2&nbsp;cm za&nbsp;sekundu. Potěší přímá termální tisková technologie, která snižuje náklady na toner a&nbsp;inkoust. Tiskárnu lze napájet pomocí síťového adaptéru, dobíjecí baterie nebo alkalických baterií 6&nbsp;x&nbsp;AA. <br><br><strong> Další informace: </strong><br><br><strong> Technologie tisku: </strong><br> termální </p><p><strong> Šířka pásek TZ: </strong> 3,5/6/9/12/18&nbsp;(mm) <br><strong> Displej: </strong><br> 16&nbsp;znaků&nbsp;x&nbsp;2&nbsp;řádky <br><strong> Rychlost tisku: </strong><br> 20&nbsp;mm/s <br><strong> Ořez: </strong><br> ruční <br><strong> Počet fontů: </strong><br> 14 <br><br><strong> Symboly: </strong><br> 617<br><br><strong> Paměť znaků: </strong><br> 2800 <br><br><strong> Další funkce: </strong><br> vertikální tisk, tisk čárových kódů <br><br><strong> Možnosti napájení: </strong><br> síťový adaptér AD-E001 – (není součástí balení) <br> dobíjecí baterie BA-E001 – (není součástí balení) <br> alkalické baterie 6&nbsp;x&nbsp;AA – (nejsou součástí balení) <br><strong> Obsah balení: </strong><br> tiskárna PT-H300 <br> startovací páska TZe-241 (18&nbsp;mm černá na bílém, délka 4&nbsp;m) <br> dokumentace </p>"
 
 msgid "<p> It is safe for you to your loved ones as important as us? In that case, you will appreciate with hob SDV-3460 feature residual heat indicators - H that you and your loved ones will protect against nasty burns. The residual heat indicator signals a residual temperature of the cooking zone even after power off. </p><br /> <h2> Reasons to opt just for built-in ceramic plate Concept SDV-3460: </h2><br /> <ol> <li> The built-in ceramic hob SDV-3460 you will be astonished <strong> handy touch controls </strong>. </li><li> Special radiators cooking zones <strong> HI-LIGHT </strong> are able to warm up to a maximum of a few seconds. </li><li> <strong> The residual heat indicator H </strong> - protects you against nasty burns. Indicates residual temperature of the cooking zone even after power off. </li><li> If you want to directly select the time that you want to cook, be sure to take the opportunity of the <strong> off-delay </strong>. </li></ol><br /> <h2> Specifications: </h2><br /> <ul> <li> Height: 60 mm </li> <li> Width: 590 mm </li><li> Depth: 520 mm </li><li> Glass ceramics </li><li> Accessories cleaning scraper </li><li> Touch control </li><li> The residual heat indicator - H </li><li> Without frame, angled edges Grounded </li><li> 4 cooking zones </li><li> Auto-off function - EXTRA SECURE </li><li> The off-delay </li><li> Beep </li><li> Control Panel front center </li><li> Child lock </li><li> The ON state </li></ul><br /> <h2> Details: </h2><br /> <ul> <li> Dimensions for installation (HxWxD): 50 x 560 x 490 mm </li><li> Main switch </li><li> <strong> Left Front plate: </strong> </li><li> The diameter of the front left plates: 165x265 mm </li><li> Input left front plate: 1100/2000 W </li><li> <strong> Rear Left plate: </strong> Circular HI-LIGHT </li><li> The diameter of the rear left of the plate 165 mm </li><li> Input left rear plate: 1200 W </li><li> <strong> The right rear plate: </strong> Circular HI-LIGHT </li><li> The diameter of the rear right plate: 200mm </li><li> wattage right rear plate: 1800 W </li><li> <strong> The front right plate: </strong> Circular HI-lihgt </li><li> The diameter of the front right plate: 165 mm </li><li> Input right front plate: 1200 W </li><li> Max.příkon-el .: 5700-6800 W </li><li> Weight: 10 kg </li><li> Voltage: 220-240 / 400 V 2N ~ 50/60 Hz </li> </ul>"
-msgstr "<p>Je pro Vás bezpečí Vašich blízkých stejně důležité jako pro nás? V tom případě uvítáte u varné desky SDV-3460 funkci ukazatele zbytkového tepla - H, která Vás a Vaše blízké uchrání před nepříjemným popálením. Ukazatel zbytkového tepla signalizuje zbytkovou teplotu varné zóny i po jejím vypnutí.</p><br /><h2>Důvody proč se rozhodnout právě pro vestavnou sklokeramickou desku Concept SDV-3460:</h2><br /><ol><li>Tato vestavná sklokeramická deska SDV-3460 Vás jistě zaujme <strong>praktickým dotykovým ovládáním</strong>.</li><li>Speciální topná tělesa varných zón <strong>HI-LIGHT</strong> se dokáží rozehřát na maximum během několika málo sekund.</li><li><strong>Ukazatel zbytkového tepla –H</strong>- Vás ochrání před nepříjemným popálením. Signalizuje zbytkovou teplotu varné zóny i po jejím vypnutí.</li><li>Jestliže si chcete přímo navolit čas, po který chcete vařit, určitě využijete možnosti funkce <strong>zpožděného vypnutí</strong>.</li></ol><br /><h2>Technické parametry:</h2><br /><ul><li>Výška: 60 mm</li><li>Šířka: 590 mm</li><li>Hloubka: 520 mm</li><li>Sklokeramika</li><li>V příslušenství čistící škrabka</li><li>Dotykové ovládání</li><li>Ukazatel zbytkového tepla - H</li><li>Bez rámu, šikmé zabroušené hrany</li><li>4 varné zóny</li><li>Funkce automatického vypnutí - EXTRA BEZPEČNÁ</li><li>Funkce zpožděného vypnutí</li><li>Akustický signál</li><li>Ovládací panel vpředu uprostřed</li><li>Dětská pojistka</li><li>Ukazatel zapnutého stavu</li></ul><br /><h2>Detailní popis:</h2><br /><ul><li>Rozměry pro vestavbu (vxšxh): 50 x 560 x 490 mm</li><li>Hlavní vypínač</li><li>Průměr přední levé plotny: 165x265 mm</li><li>Příkon přední levé plotny: 1100/2000 W</li><li><strong>Zadní levá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr zadní levé plotny: 165 mm</li><li>Příkon zadní levé plotny: 1200 W</li><li><strong>Zadní pravá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr zadní pravé plotny: 200mm</li><li>Příkon zadní pravé plotny: 1800 W</li><li><strong>Přední pravá plotna:</strong> kruhová HI-LIHGT</li><li>Průměr přední pravé plotny: 165 mm</li><li>Příkon přední pravé plotny: 1200 W</li><li>Max.příkon-el.: 5700 - 6800 W</li><li>Hmotnost: 10 kg</li><li>Napětí: 220-240/400 V 2N ~ 50/60 Hz</li></ul>"
+msgstr "<p>Je pro Vás bezpečí Vašich blízkých stejně důležité jako pro nás? V tom případě uvítáte u varné desky SDV-3460 funkci ukazatele zbytkového tepla - H, která Vás a Vaše blízké uchrání před nepříjemným popálením. Ukazatel zbytkového tepla signalizuje zbytkovou teplotu varné zóny i po jejím vypnutí.</p><br /><h2>Důvody, proč se rozhodnout právě pro vestavnou sklokeramickou desku Concept SDV-3460:</h2><br /><ol><li>Tato vestavná sklokeramická deska SDV-3460 Vás jistě zaujme <strong>praktickým dotykovým ovládáním</strong>.</li><li>Speciální topná tělesa varných zón <strong>HI-LIGHT</strong> se dokáží rozehřát na maximum během několika málo sekund.</li><li><strong>Ukazatel zbytkového tepla – H</strong> - Vás ochrání před nepříjemným popálením. Signalizuje zbytkovou teplotu varné zóny i po jejím vypnutí.</li><li>Jestliže si chcete přímo navolit čas, po který chcete vařit, určitě využijete možnosti funkce <strong>zpožděného vypnutí</strong>.</li></ol><br /><h2>Technické parametry:</h2><br /><ul><li>Výška: 60 mm</li><li>Šířka: 590 mm</li><li>Hloubka: 520 mm</li><li>Sklokeramika</li><li>V příslušenství čisticí škrabka</li><li>Dotykové ovládání</li><li>Ukazatel zbytkového tepla - H</li><li>Bez rámu, šikmé zabroušené hrany</li><li>4 varné zóny</li><li>Funkce automatického vypnutí - EXTRA BEZPEČNÁ</li><li>Funkce zpožděného vypnutí</li><li>Akustický signál</li><li>Ovládací panel vpředu uprostřed</li><li>Dětská pojistka</li><li>Ukazatel zapnutého stavu</li></ul><br /><h2>Detailní popis:</h2><br /><ul><li>Rozměry pro vestavbu (vxšxh): 50 x 560 x 490 mm</li><li>Hlavní vypínač</li><li>Průměr přední levé plotny: 165x265 mm</li><li>Příkon přední levé plotny: 1100/2000 W</li><li><strong>Zadní levá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr zadní levé plotny: 165 mm</li><li>Příkon zadní levé plotny: 1200 W</li><li><strong>Zadní pravá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr zadní pravé plotny: 200 mm</li><li>Příkon zadní pravé plotny: 1800 W</li><li><strong>Přední pravá plotna:</strong> kruhová HI-LIGHT</li><li>Průměr přední pravé plotny: 165 mm</li><li>Příkon přední pravé plotny: 1200 W</li><li>Max. el. příkon: 5700 - 6800 W</li><li>Hmotnost: 10 kg</li><li>Napětí: 220-240/400 V 2N ~ 50/60 Hz</li></ul>"
 
 msgid "<p> The minimum space requirements excels sub-mounting range hood OPP-2060th Suitable for very small kitchens. Metal buttons provide ease of use and precise adjustment of the corresponding stage performance. </p> <br /> <br /> <h2> Reasons to choose just the sub-mounting range hood Concept OPP-2060: </h2> <br /> <br /> <ol> <li> Performance is the most important parameter hoods and should be at least equal to ten times the volume of the room. The sub-mounting range hood brand Concept OPP-2060 will surprise performance <strong> 186 m3 per hour </strong>. </li><li> Very practical is the ability to select <strong> 4 Ways exhaust </strong>. </li></ol> Model OPP-2060 is equipped with a practical <strong> metal grease filter </strong>, its maintenance is very easy and unlimited lifespan. If you can not pay out of steam, you can choose instead of exhaust classic <strong> recirculation system </strong> using a carbon filter, which can be bought."
-msgstr "<p>Minimální prostorovou náročností vyniká podstavný odsavač par OPP-2060. Vhodný  i pro velmi malé kuchyně. Kovová tlačítka zajišťují jednoduchost ovládání a přesné nastavení odpovídajícího stupně výkonu.</p><br /><br /><h2>Důvody, proč se rozhodnout právě pro podstavný odsavač par Concept OPP-2060:</h2><br /><br /><ol><li>Výkon je nejdůležitějším parametrem odsavačů  a měl by odpovídat minimálně desetinásobku objemu místnosti. Podstavný odsavač par značky Concept  OPP-2060 Vás překvapí výkonem <strong>186 m3 za hodinu</strong>.</li><li>Velice praktická je možnost navolit <strong>4 způsoby odtahu</strong>.</li><li>Model OPP-2060 je vybaven praktickým <strong>kovovým filtrem proti mastnotám</strong>, jeho údržba je velice snadná a životnost neomezená. Pokud nemáte možnost odvést páry ven, můžete zvolit namísto klasického odtahu <strong>systém recirkulace</strong>s užitím  uhlíkového filtru, který lze dokoupit. Jakmile bude filtr znečištěný, odsavač Vás sám upozorní.</li></ol><br /><h2>Technické parametry:</h2><br /><ul><li>Výška: 150 mm</li><li>Šířka: 600 mm</li><li>Hloubka: 490 mm</li><li>Příslušenství: zpětná klapka</li><li>Nerezové provedení</li><li>Možnost horního, zadního, bočního levého a pravého odtahu nebo recirkulace</li><li>Kovová tlačítka</li><li>3 stupně výkonu</li><li>Max. výkon: 186 m3/hod.</li><li>Max.hlučnost na nejvyšším stupni 66 dB (A)</li><li>Žárovka 40 W</li><li>1x kovový filtr proti mastnotám</li><li>Průměr odtahu: 100 mm</li></ul><br /><h2>Detailní popis:</h2><br /><ul><li>Volitelné příslušenství: 1x uhlíkový filtr 61990022</li><li>1 motor/ventilátor</li><li>Minimální vzdálenost od elektrické varné desky: 650 mm</li><li>Minimální vzdálenost od plynové varné desky: 750 mm</li><li>Netto hmotnost: 4,8 kg</li><li>Napětí: 230 V ~ 50Hz</li><li>Příkon: 150 W</li><li>Délka přívodního kabelu: 1,2 m</li></ul>"
+msgstr "<p>Minimální prostorovou náročností vyniká podstavný odsavač par OPP-2060. Vhodný  i pro velmi malé kuchyně. Kovová tlačítka zajišťují jednoduchost ovládání a přesné nastavení odpovídajícího stupně výkonu.</p><br /><br /><h2>Důvody, proč se rozhodnout právě pro podstavný odsavač par Concept OPP-2060:</h2><br /><br /><ol><li>Výkon je nejdůležitějším parametrem odsavačů  a měl by odpovídat minimálně desetinásobku objemu místnosti. Podstavný odsavač par značky Concept  OPP-2060 Vás překvapí výkonem <strong>186 m3 za hodinu</strong>.</li><li>Velice praktická je možnost navolit <strong>4 způsoby odtahu</strong>.</li><li>Model OPP-2060 je vybaven praktickým <strong>kovovým filtrem proti mastnotám</strong>, jehož údržba je velice snadná a životnost neomezená. Pokud nemáte možnost odvést páry ven, můžete zvolit namísto klasického odtahu <strong>systém recirkulace</strong> s užitím  uhlíkového filtru, který lze dokoupit. Jakmile bude filtr znečištěný, odsavač Vás sám upozorní.</li></ol><br /><h2>Technické parametry:</h2><br /><ul><li>Výška: 150 mm</li><li>Šířka: 600 mm</li><li>Hloubka: 490 mm</li><li>Příslušenství: zpětná klapka</li><li>Nerezové provedení</li><li>Možnost horního, zadního, bočního levého a pravého odtahu nebo recirkulace</li><li>Kovová tlačítka</li><li>3 stupně výkonu</li><li>Max. výkon: 186 m3/hod.</li><li>Max. hlučnost na nejvyšším stupni 66 dB (A)</li><li>Žárovka 40 W</li><li>1x kovový filtr proti mastnotám</li><li>Průměr odtahu: 100 mm</li></ul><br /><h2>Detailní popis:</h2><br /><ul><li>Volitelné příslušenství: 1x uhlíkový filtr 61990022</li><li>1 motor/ventilátor</li><li>Minimální vzdálenost od elektrické varné desky: 650 mm</li><li>Minimální vzdálenost od plynové varné desky: 750 mm</li><li>Netto hmotnost: 4,8 kg</li><li>Napětí: 230 V ~ 50 Hz</li><li>Příkon: 150 W</li><li>Délka přívodního kabelu: 1,2 m</li></ul>"
 
 msgid "<p><strong>CD/DVD/Blu-ray/HD-DVD</strong>is an affordable program for burning CD/DVD/Blu-ray/HD-DVD media. Intuitive operation with its easy to handle even a novice in this field. Another big advantage is the use of technology burning \"on the fly\", which is spared not only your time but also the capacity of the disk, because the process does not create any storage (temporary) files on your hard disk.<br><br>Worth mentioning is also the fact that<strong> for its operation baking does not use any components of Windows</strong> or other manufacturers. Its functionality is not needed any external libraries or DLL. This makes the software provides high stability, even if your system is corrupted Windows. <strong>This gives you the ability to backup before reinstalling Broken System</strong>. The program is completely in the Czech language.</p>"
 msgstr "Existují stovky programů pro vypalování, avšak vyznat se v nich není ani pro zkušeného uživatele vůbec jednoduché. Právě proto jsme pro vás s autorem českých bestsellerů připravili 2. aktualizované vydání této úspěšné publikace. S knihou získáte nejen průvodce nejrůznějším vypalováním na CD a DVD, ale všechny programy a aplikace si můžete okamžitě vyzkoušet, neboť je obsahuje přiložené DVD."
@@ -284,10 +284,10 @@ msgid "<p>Hewlett-Packard was founded in the difficult times of the Great Depres
 msgstr "S touto jednoduchou a cenově dostupnou multifunkční tiskárnou HP Deskjet můžete tisknout, skenovat i kopírovat. Tiskněte více za méně peněz s levnými inkousty. Ušetřete místo díky kompaktnímu provedení, které lze umístit kamkoli, a začněte pracovat během pár okamžiků díky rychlé a jednoduché instalaci."
 
 msgid "<p>Meet the latest generation of LED TVs Philips, which include the thin<strong>Smart TV running Android.</strong> Gets you a fine painting, innovative technologies, including image processing Ambilight and honest materials used in production. It features cutting-edge design structures with an eye for detail that fits into modern interiors. Like basis was inclined central pedestal that represents the geometric pun. On TV it will always look nice even when switched off. </p><p> <strong>The main advantages:</strong> </p><ul><li> Ambilight backlighting - projecting a glow on the wall </li><li> Sharp and smooth image </li><li> Android operating system with applications </li><li> Internet connection </li><li> Remote control with keyboard </li></ul><div data-act=\"block\" contenteditable=\"false\"><div data-act=\"edit\" style=\"position: relative;\" contenteditable=\"false\"><h3> Superior picture </h3><p> <strong>Ambilight backlighting will forever change your perception of television.</strong> This is a unique technology that expands the display area outside the boundaries of the panel itself. 2 Sided glow lit from two sides of the screen to the surrounding walls and creates a breathtaking effect. Natural Motion technology ensures smooth and crisp moving images without blur by increasing the number of frames per second to double. It's handy for example when movie action scenes or sports broadcasts. </p><p> <strong>Micro Dimming Pro conveys a realistic visual experience day and night.</strong> It uses a light sensor and a special software to optimize the contrast of the screen on the basis of light conditions in the environment. The image is analyzed 6400 in different zones, thereby providing authentic and undisturbed experience. Sharp moving images with breathtaking contrast, detail and depth ensure Pixel Precise HD. </p></div></div><div data-act=\"block\" contenteditable=\"false\"><div data-act=\"edit\" style=\"position: relative;\" contenteditable=\"false\"><h3> Android - richer television viewing experience </h3><p> Built-in WiFi module, and an Ethernet port expands the possibilities of television. <strong>Are you tired of watching okoukaných series?</strong> Then drop into online content. Waiting for you Archives TV stations, social networks, YouTube and other corners of the Internet via a web browser. Smart TV is based on Android OS 5.0 (Lollipop), has pre-installed applications and more can be found at Google Play. Use remote control with keyboard for easy typing text or even voice control. Advantage based on Android is also always up to date firmware. And all of you will be taken without waiting for a nimble run television is not only the old operating system, but also 2jádrový processor. </p></div></div><h3> Saving operation </h3><p> Manufacturer did not forget to decent connective equipment. It includes a quartet of HDMI connectors, one Scart and a trio of USB connectors for recording or playback of content by connecting USB disks. There is also support for HbbTV function or even suspend broadcasts EPG 8 days. Tuners are represented DVB-T / T2 / C and television unequivocal advantage of the economic operation. <strong>The TV comes to energy class A +,</strong> and for a very decent cuts only 45 kWh. </p><p><strong>Additional information:</strong> </p><p> <strong>Picture Enhancement:</strong> <br> Natural Motion <br> 500Hz Perfect Motion Rate <br> Pixel Precise HD <br> Micro Dimming Pro </p><p> <strong>Smart TV:</strong> <br> User interaction - multiroom Client and Server, SimplyShare, certified Wi-Fi Certified Miracast <br> Interactive television - HbbTV <br> Program - Suspension of television broadcasting, USB recording <br> Applications SmartTV - Online video store, open an Internet browser, Social TV service, Spotify, TV on Demand, YouTube <br> Easy Installation - Automatic detection equipment Philips Connection Wizard equipment, Network Setup Wizard, the Setup Wizard <br> Easy to use - Universal Smart Menu button, on-screen User Guide <br> Firmware upgradeable - Guide cars. update, Firmware upgradeable via USB, Firmware Update online <br> Screen Format Adjustments - Basic - Fill Screen, Fit to Screen, Advanced - Pan, Zoom, Stretch <br> Philips TV Remote - Applications Channels, Control, NowOnTV, TV guide, Video on demand <br> Remote control - Keyboard </p><p> <strong>Ambilight:</strong> <br> Versions of Ambilight - 2 pages <br> Ambilight - The adaptation of the color of walls, Lounge Mode, Game Mode, Ambilight + hue </p><p> <strong>Multimedia applications:</strong> <br> Video playback formats - Containers: AVI, MKV, H264 / MPEG-4 AVC, MPEG-1, MPEG-2, MPEG-4, WMV9 / VC1, HEVC <br> Format Support subtitles - .SMI, .SRT, .ssa, .SUB, .TXT, .ass <br> Play music formats - AAC, MP3, WAV, WMA (v2 to v9.2), PRO-WMA (v9 and v10) <br> Picture Playback Formats - JPEG, BMP, GIF, JPS, PNG, PNS, BMS, MIT </p><p> <strong style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">Connectivity:</strong><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">4 x HDMI</span> <span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">1 x Scart (RGB / CVBS)</span> <span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">3 x USB</span><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">Wireless Dual Band Wi-Fi Direct, Integrated Wi-Fi 11n 2 × 2</span><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">Other connections: Antenna IEC75, Common Interface Plus (CI +), Ethernet-LAN ??RJ-45, Digital audio output (optical), Audio L / R, Audio Input (DVI), Headphone out, Service connector, the connector Satellite</span><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">HDMI features - Audio Return Channel</span><span style=\"font-family: Verdana, sans-serif, Arial; font-size: 13px;\">EasyLink (HDMI-CEC) - Pass the remote control signal, System audio control, System standby, One touch play</span> </p><p> <strong>Supplied</strong> <br> Remote control <br> 2 x AAA Batteries <br> Table top stand <br> Power cable <br> Quick start guide use <br> Brochure Legal and safety information </p>"
-msgstr "<h1><span style=\"color:#0000CD\">Televize PHILIPS 32PFL4308 3D LED TV 4300 series&nbsp;</span></h1>  <ul>  <li>32&quot;(81 cm)</li>  <li>Full HD</li>  <li>200PMR</li>  <li>DVB-T/C&nbsp;</li>  <li>HDMI</li>  <li>USB</li>  <li>Full HD LED TV</li> </ul>  <h2>Na kvalitě obrazu záleží.&nbsp;</h2>  <p>Obyčejné televizory HDTV přinášejí kvalitu,ale vy očekáváte to nejlepší. Představte si úchvatně ostré detaily ve spojení s vysokým jasem,neuvěřitelným kontrastem,ostrým vykreslením pohybu,realistickými barvami a věrným obrazem - a také se sníženou spotřebou energie. Tak už nemusíte dále hledat. Televizor Full HD LED vám poskytne více detailů než standardní televizory HDTV. A více detailů obrazu pro vás znamená intenzivnější zážitek ze sledování. 200 Hz PMR Společnost Philips vytvořila technologii PMR pro zobrazení pohybu,které je přesné,plynulé a přirozené. PMR je standard pro měření ostrosti pohyblivého obrazu. Technologie Perfect Motion Rate je výsledkem spojení jedinečného zpracování obrazu,počtu snímků za sekundu a obnovovací frekvence jednotlivých snímků,dokonalých funkcí stmívání a technologie podsvícení. Vyšší číslo PMR přispívá k většímu kontrastu a zřetelnějšímu obrazu - což pro vás znamená obraz vynikající kvality.</p>  <h2>Pixel Plus HD</h2>  <p>Pokročilá technologie pro zpracování digitálního obrazu zvyšuje počet řádků a pixelů. Výsledek znamená vždy obraz ostrý jako břitva s neuvěřitelnými detaily a hloubkou z jakéhokoli zdroje. Služba Pause TV a nahrávání na zařízení USB Potřebujete si udělat přestávku a pokračovat ve sledování televize později? Funkce pozastavení znamená,že už nikdy nebudete muset čekat na reklamu - nebo ji sledovat! Chcete si nahrát živé digitální televizní vysílání a sledovat je,až se vám to bude hodit? Najděte své oblíbené programy pomocí Elektronického programového průvodce (EPG) a můžete snadno naplánovat nahrávání. Jednoduchým připojením pevného disku USB k televizoru se vysílání pohodlně uloží,abyste je mohli shlédnout později. Televize PHILIPS 32PFL4308 3D LED TV 4300 series, 32&quot;(81 cm), Full HD, 200PMR, DVB-T/C, HDMI,USB Full HD LED TV Na kvalitě obrazu záleží. Obyčejné televizory HDTV přinášejí kvalitu,ale vy očekáváte to nejlepší. Představte si úchvatně ostré detaily ve spojení s vysokým jasem,neuvěřitelným kontrastem,ostrým vykreslením pohybu,realistickými barvami a věrným obrazem - a také se sníženou spotřebou energie. Tak už nemusíte dále hledat. Televizor Full HD LED vám poskytne více detailů než standardní televizory HDTV. A více detailů obrazu pro vás znamená intenzivnější zážitek ze sledování. 200 Hz PMR Společnost Philips vytvořila technologii PMR pro zobrazení pohybu,které je přesné,plynulé a přirozené. PMR je standard pro měření ostrosti pohyblivého obrazu. Technologie Perfect Motion Rate je výsledkem spojení jedinečného zpracování obrazu,počtu snímků za sekundu a obnovovací frekvence jednotlivých snímků,dokonalých funkcí stmívání a technologie podsvícení. Vyšší číslo PMR přispívá k většímu kontrastu a zřetelnějšímu obrazu - což pro vás znamená obraz vynikající kvality. Pixel Plus HD Pokročilá technologie pro zpracování digitálního obrazu zvyšuje počet řádků a pixelů. Výsledek znamená vždy obraz ostrý jako břitva s neuvěřitelnými detaily a hloubkou z jakéhokoli zdroje.</p>  <h2>Služba Pause TV a nahrávání na zařízení USB</h2>  <p>Potřebujete si udělat přestávku a pokračovat ve sledování televize později? Funkce pozastavení znamená,že už nikdy nebudete muset čekat na reklamu - nebo ji sledovat! Chcete si nahrát živé digitální televizní vysílání a sledovat je,až se vám to bude hodit? Najděte své oblíbené programy pomocí Elektronického programového průvodce (EPG) a můžete snadno naplánovat nahrávání. Jednoduchým připojením pevného disku USB k televizoru se vysílání pohodlně uloží,abyste je mohli shlédnout později.</p>"
+msgstr "<h1><span style=\"color:#0000CD\">Televize PHILIPS 32PFL4308 3D LED TV 4300 series&nbsp;</span></h1>  <ul>  <li>32&quot; (81 cm)</li>  <li>Full HD</li>  <li>200PMR</li>  <li>DVB-T/C&nbsp;</li>  <li>HDMI</li>  <li>USB</li>  <li>Full HD LED TV</li> </ul>  <h2>Na kvalitě obrazu záleží.&nbsp;</h2>  <p>Obyčejné televizory HDTV přinášejí kvalitu, ale vy očekáváte to nejlepší. Představte si úchvatně ostré detaily ve spojení s vysokým jasem, neuvěřitelným kontrastem, ostrým vykreslením pohybu, realistickými barvami a věrným obrazem - a také se sníženou spotřebou energie. Tak už nemusíte dále hledat. Televizor Full HD LED vám poskytne více detailů než standardní televizory HDTV. A více detailů obrazu pro vás znamená intenzivnější zážitek ze sledování. 200 Hz PMR. Společnost Philips vytvořila technologii PMR pro zobrazení pohybu, které je přesné, plynulé a přirozené. PMR je standard pro měření ostrosti pohyblivého obrazu. Technologie Perfect Motion Rate je výsledkem spojení jedinečného zpracování obrazu, počtu snímků za sekundu a obnovovací frekvence jednotlivých snímků, dokonalých funkcí stmívání a technologie podsvícení. Vyšší číslo PMR přispívá k většímu kontrastu a zřetelnějšímu obrazu - což pro vás znamená obraz vynikající kvality.</p>  <h2>Pixel Plus HD</h2>  <p>Pokročilá technologie pro zpracování digitálního obrazu zvyšuje počet řádků a pixelů. Výsledek znamená vždy obraz ostrý jako břitva s neuvěřitelnými detaily a hloubkou z jakéhokoli zdroje. Služba Pause TV a nahrávání na zařízení USB. Potřebujete si udělat přestávku a pokračovat ve sledování televize později? Funkce pozastavení znamená, že už nikdy nebudete muset čekat na reklamu - nebo ji sledovat! Chcete si nahrát živé digitální televizní vysílání a sledovat je, až se vám to bude hodit? Najděte své oblíbené programy pomocí Elektronického programového průvodce (EPG) a můžete snadno naplánovat nahrávání. Jednoduchým připojením pevného disku USB k televizoru se vysílání pohodlně uloží, abyste je mohli zhlédnout později. Televize PHILIPS 32PFL4308 3D LED TV 4300 series, 32&quot; (81 cm), Full HD, 200PMR, DVB-T/C, HDMI, USB, Full HD LED TV. Na kvalitě obrazu záleží. Obyčejné televizory HDTV přinášejí kvalitu, ale vy očekáváte to nejlepší. Představte si úchvatně ostré detaily ve spojení s vysokým jasem, neuvěřitelným kontrastem, ostrým vykreslením pohybu, realistickými barvami a věrným obrazem - a také se sníženou spotřebou energie. Tak už nemusíte dále hledat. Televizor Full HD LED vám poskytne více detailů než standardní televizory HDTV. A více detailů obrazu pro vás znamená intenzivnější zážitek ze sledování. 200 Hz PMR. Společnost Philips vytvořila technologii PMR pro zobrazení pohybu, které je přesné, plynulé a přirozené. PMR je standard pro měření ostrosti pohyblivého obrazu. Technologie Perfect Motion Rate je výsledkem spojení jedinečného zpracování obrazu, počtu snímků za sekundu a obnovovací frekvence jednotlivých snímků, dokonalých funkcí stmívání a technologie podsvícení. Vyšší číslo PMR přispívá k většímu kontrastu a zřetelnějšímu obrazu - což pro vás znamená obraz vynikající kvality. Pixel Plus HD. Pokročilá technologie pro zpracování digitálního obrazu zvyšuje počet řádků a pixelů. Výsledek znamená vždy obraz ostrý jako břitva s neuvěřitelnými detaily a hloubkou z jakéhokoli zdroje.</p>  <h2>Služba Pause TV a nahrávání na zařízení USB</h2>  <p>Potřebujete si udělat přestávku a pokračovat ve sledování televize později? Funkce pozastavení znamená, že už nikdy nebudete muset čekat na reklamu - nebo ji sledovat! Chcete si nahrát živé digitální televizní vysílání a sledovat je, až se vám to bude hodit? Najděte své oblíbené programy pomocí Elektronického programového průvodce (EPG) a můžete snadno naplánovat nahrávání. Jednoduchým připojením pevného disku USB k televizoru se vysílání pohodlně uloží, abyste je mohli zhlédnout později.</p>"
 
 msgid "<p>This product is not an independently functional unit and may require professional installation.</p>"
-msgstr "Přenosný pevný disk GT SuperSpeed USB 3.0 se inspiruje dlouhou historií sportovních vozů, a proto jej zdobí známé bílé závodní pruhy, které jsou obvyklé na závodních okruzích po celém světě. Červené kontrolky LED na jeho zadní straně přispívají ke vzhledu podobnému závodním vozům.Díky lehkosti a kombinaci velké kapacity s atraktivním vzhledem je disk GT SuperSpeed ideální k nošení a dodá vašemu pracovišti styl a spolehlivost – ať už je to kdekoli. Disk GT SuperSpeed je napájen přes sběrnici USB 3.0 a nevyžaduje žádné externí napájení. Stačí jej jednoduše zapojit a ihned jej můžete začít používat. Je také naformátován systémem FAT32, takže jej můžete používat v operačních systémech Windows i Mac. Přenosný pevný disk GT SuperSpeed USB 3.0 se dodává společně s bohatým předinstalovaným softwarovým balíčkem. Tento balíček zahrnuje software Nero Backup, software pro úsporu energie Grey Button, software pro formátování a uživatelské příručky. Přepínač ochrany proti zápisu na zadní straně disku je nová funkce umožňující ochranu před neúmyslným odstraněním dat. Funguje na stejném principu jako přepínač ochrany proti zápisu na disketách nebo kartách SD."
+msgstr "Přenosný pevný disk GT SuperSpeed USB 3.0 se inspiruje dlouhou historií sportovních vozů, a proto jej zdobí známé bílé závodní pruhy, které jsou obvyklé na závodních okruzích po celém světě. Červené kontrolky LED na jeho zadní straně přispívají ke vzhledu podobnému závodním vozům. Díky lehkosti a kombinaci velké kapacity s atraktivním vzhledem je disk GT SuperSpeed ideální k nošení a dodá vašemu pracovišti styl a spolehlivost – ať už je to kdekoli. Disk GT SuperSpeed je napájen přes sběrnici USB 3.0 a nevyžaduje žádné externí napájení. Stačí jej jednoduše zapojit a ihned jej můžete začít používat. Je také naformátován systémem FAT32, takže jej můžete používat v operačních systémech Windows i Mac. Přenosný pevný disk GT SuperSpeed USB 3.0 se dodává společně s bohatým předinstalovaným softwarovým balíčkem. Tento balíček zahrnuje software Nero Backup, software pro úsporu energie Grey Button, software pro formátování a uživatelské příručky. Přepínač ochrany proti zápisu na zadní straně disku je nová funkce umožňující ochranu před neúmyslným odstraněním dat. Funguje na stejném principu jako přepínač ochrany proti zápisu na disketách nebo kartách SD."
 
 msgid "<ul><li> Type nozzles: Universal </li><li> Diameter: 32 mm </li><li> Turbobrush Big </li></ul>"
 msgstr "<ul><li>Typ hubice: Univerzální</li><li>Průměr: 32 mm</li><li>Turbokartáč: Velký</li></ul>"
@@ -305,7 +305,7 @@ msgid "A book is a set of written, printed, illustrated, or blank sheets, made o
 msgstr "Kniha je sešitý nebo slepený svazek listů nebo skládaný arch papíru, kartonu, pergamenu nebo jiného materiálu, popsaný, potištěný nebo prázdný s vazbou a opatřený přebalem."
 
 msgid "A cable HDMI - HDMI AM / M 2 m gold-plated connector High Speed HDMI Cable with Ethernet 1.4 support 1080p FULL HD"
-msgstr "Kabel HDMI A - HDMI A M/M 2m zlacene konektory High Speed HDMI kabel s Ethernetem 1.4 podpora 1080p FULL HD"
+msgstr "Kabel HDMI A - HDMI A M/M 2m zlacené konektory High Speed HDMI kabel s Ethernetem 1.4 podpora 1080p FULL HD"
 
 msgid "A camera is an optical instrument for recording or capturing images, which may be stored locally, transmitted to another location, or both."
 msgstr "Fotoaparát je zařízení sloužící k pořizování a zaznamenání fotografií. Každý fotoaparát  je v principu světlotěsně uzavřená komora s malým otvorem (nebo nějakou složitější optickou soustavou – objektivem), jímž dovnitř vstupuje světlo, a nějakým druhem světlocitlivé záznamové vrstvy na druhé straně, na níž dopadající světlo kreslí obraz."
@@ -356,7 +356,7 @@ msgid "A4"
 msgstr "A4"
 
 msgid "A4tech X710BK Playing computer mouse has five buttons and scroll button for easier browsing documents or Internet pages."
-msgstr "Herní počítačová myš A4Tech X-710BK s pěti tlačítky a scrolovacím kolečkem pro snadnější ovládání dokumentů, či prohlížení internetových stránek."
+msgstr "Herní počítačová myš A4Tech X-710BK s pěti tlačítky a scrollovacím kolečkem pro snadnější ovládání dokumentů či prohlížení internetových stránek."
 
 msgid "A4tech mouse X-710BK, OSCAR Game, 2000DPI, black,"
 msgstr "A4tech myš X-710BK, OSCAR Game, 2000DPI, černá"
@@ -407,7 +407,7 @@ msgid "Aquila Aquagym non-carbonated spring water"
 msgstr "Aquila Aquagym Pramenitá voda neperlivá"
 
 msgid "Aquila Aquagym non-carbonated spring water, description."
-msgstr "Aquila Aquagym non-carbonated pramenitá voda, popis."
+msgstr "Aquila Aquagym neperlivá pramenitá voda, popis."
 
 msgid "Ask questions and share ideas with the team and other developers in GitHub Discussions. Report bugs in GitHub Issues."
 msgstr "Ptejte se a sdílejte nápady s týmem i dalšími vývojáři v GitHub Discussions. Chyby hlaste v GitHub Issues."
@@ -455,7 +455,7 @@ msgid "Book Computer for Dummies Digital Photography II"
 msgstr "Kniha Jak na počítač Digitální fotografie II"
 
 msgid "Book of procedures for dealing with traffic accidents"
-msgstr "Kniha Postup pří zvládání dopravní nehody"
+msgstr "Kniha Postup při zvládání dopravní nehody"
 
 msgid "Book of traditional Czech fairy tales"
 msgstr "Kniha Křemílek a Vochomůrka"
@@ -467,7 +467,7 @@ msgid "Books"
 msgstr "Knihy"
 
 msgid "Bookworm"
-msgstr "Knihomolové"
+msgstr "Knihomol"
 
 msgid "Brands"
 msgstr "Značky"
@@ -476,7 +476,7 @@ msgid "Bring your story to life with photographs of electronics in everyday sett
 msgstr "Doplňte svůj článek fotografiemi elektroniky v každodenním prostředí. O soubory pro publikaci a údaje o autorství požádejte náš tým pro média a uveďte, které snímky chcete použít."
 
 msgid "Browse all products in our demo shop that were made in Germany."
-msgstr "Prohlédněte si všechny produkty v našem demo eshopu, které byly vyrobeny v Německu."
+msgstr "Prohlédněte si všechny produkty v našem demo e-shopu, které byly vyrobeny v Německu."
 
 msgid "Build scalable B2C and B2B stores on an open commerce platform designed for complex projects."
 msgstr "Stavějte škálovatelné B2C a B2B e-shopy na otevřené e-commerce platformě navržené pro komplexní projekty."
@@ -494,10 +494,10 @@ msgid "Bundle promotion – buy three and get one Samsung Smart TV for free."
 msgstr "Promo balíček – kupte tři a získejte jeden Samsung Smart TV zdarma."
 
 msgid "By entering an email below, you can download your personal and other information (for example, order history) from our online store. An email with a link will be sent to you after entering your email address, to verify your identity. Clicking on the link will take you to a page where you’ll be able to download these informations in readable format - it will be the data registered to given email address on this online store domain."
-msgstr "Zadáním e-mailu níže si můžete stáhnout své osobní a jiné informace (například historii objednávek) z našeho internetového obchodu. Pro ověření vaší totožnosti vám po zadání e-mailové adresy bude zaslán e-mail s odkazem. Klikem na odkaz se dostanete na stránku s s možností stažení těchto informací ve strojově čitelném formátu - půjde o údaje evidované k dané e-mailové adrese na této doméně internetového obchodu."
+msgstr "Zadáním e-mailu níže si můžete stáhnout své osobní a jiné informace (například historii objednávek) z našeho internetového obchodu. Pro ověření vaší totožnosti vám po zadání e-mailové adresy bude zaslán e-mail s odkazem. Klikem na odkaz se dostanete na stránku s možností stažení těchto informací ve strojově čitelném formátu - půjde o údaje evidované k dané e-mailové adrese na této doméně internetového obchodu."
 
 msgid "By entering an email below, you can view your personal information that we register in our online store. An email with a link will be sent to you after entering your email address, to verify your identity. Clicking on the link will take you to a page listing all the personal details we have connected to your email address."
-msgstr "Zadáním e-mailu níže si můžete nechat zobrazit vaše osobní údaje, která evidujeme v našem internetovém obchodu. Pro ověření vaší totožnosti vám po zadání e-mailové adresy bude zaslán e-mail s odkazem.  Klikem na odkaz se dostanete na stránku s přehledem těchto osobních údajů - půjde o všechny údaje evidované k dané e-mailové adrese."
+msgstr "Zadáním e-mailu níže si můžete nechat zobrazit své osobní údaje, které evidujeme v našem internetovém obchodu. Pro ověření vaší totožnosti vám po zadání e-mailové adresy bude zaslán e-mail s odkazem.  Klikem na odkaz se dostanete na stránku s přehledem těchto osobních údajů - půjde o všechny údaje evidované k dané e-mailové adrese."
 
 msgid "CD-R VERBATIM 210MB"
 msgstr "CD-R VERBATIM 210MB"
@@ -542,7 +542,7 @@ msgid "Canon EOS 700D + EF-S 18-55 mm + 75-300 mm DC III DC III Quality digital 
 msgstr "Canon EOS 700D + EF-S 18-55mm DC III + 75-300mm DC III Kvalitní digitální zrcadlovka s CMOS snímačem s rozlišením 18 megapixelů, se kterou pořídíte špičkové fotografie v profesionálním stylu. Inovovaný procesor DIGIC 5 přináší výkonné zpracování obrazu v jakékoli situaci."
 
 msgid "Canon EOS 700D + EF-S 18-55 mm + 75-300 mm DC III DC III Quality digital camera with CMOS sensor with a resolution of 18 megapixels, which is to take the top photo in a professional style. Innovative DIGIC 5 image processing delivers powerful in any situation. A high sensitivity range up to ISO 12800 lets you capture great images even in dim light, even without a flash. Automatic smart scene mode analyzes the scene and automatically selects the best settings for the camera. View images, focus, or even pictures can be taken using a 3 \"touch screen TFT Clear View II with a whopping resolution of 1.04 million pixels and a vari-angle. With this camera out of you in a moment become a professional cameraman. It makes it possible to shoot stunning movies in Full HD 1080p. Hybrid AF technology enables continuous focus during movie shooting and using the built-in microphone ozvučíme your images are high quality stereo sound. Autofocus system comprising nine cross-type AF points to capture fast-moving objects without any blurring. Thanks to continuous shooting at up to 5 frames per second, you'll never miss a crucial moment for getting the best picture possible.The HDR Backlight Control mode, the camera takes three different exposures and combines them into one, in order to preserve details in shadows and areas with high brightness. In Night Scene mode, the camera takes the hand of multiple images at high shutter speeds and combining them together and thus prevents blurring. Captured images and videos simply adding it to an SD Memory Card, SDHC and SDXC, thanks to the integrated connector is miniHDMI you can conveniently viewed on your LCD or plasma TV. The camera can buy a wide range of lenses, flashes and accessories that are compatible with the EOS system."
-msgstr "Canon EOS 700D + EF-S 18-55mm DC III + 75-300mm DC III Kvalitní digitální zrcadlovka s CMOS snímačem s rozlišením 18 megapixelů, se kterou pořídíte špičkové fotografie v profesionálním stylu. Inovovaný procesor DIGIC 5 přináší výkonné zpracování obrazu v jakékoli situaci. Vysoký rozsah citlivosti až do 12 800 ISO vám umožní pořizovat skvělé snímky i za slabého osvětlení, a to i bez použití blesku. Automatický inteligentní scénický režim analyzuje scénu a automaticky vybírá nejvhodnější nastavení pro fotoaparát. Prohlížet snímky, zaostřovat nebo dokonce fotografovat můžete pomocí 3\" dotykového displeje TFT Clear View II s rozlišením neskutečných 1 040 000 obrazových bodů a variabilním úhlem natočení. S tímto fotoaparátem se z vás během chvíle stane profesionální kameraman. Umožňuje totiž natáčet úchvatné videozáznamy ve Full HD rozlišení 1080p. Technologie Hybrid AF umožňuje průběžně zaostřovat při pořizování filmu a pomocí vestavěného mikrofonu ozvučíte vaše snímky kvalitním stereo zvukem. Systém automatického zaostřování obsahující 9 křížových AF bodů umožní zachytit rychle se pohybující objekty bez zbytečného rozmazání. Zásluhou kontinuálního snímání rychlostí až 5 snímků za vteřinu již nikdy nezmeškáte rozhodující okamžik pro pořízení nejlepší možné fotografie. V režimu ovládání HDR podsvětlení fotoaparát pořizuje tři různé expozice a spojuje je v jednu, aby zachoval detaily ve stínech a oblastech s vysokým jasem. V režimu Noční scéna z ruky fotoaparát pořizuje více snímků při vysokých rychlostech závěrky a spojuje je dohromady, a tím zabraňuje rozmazání. Pořízené snímky a videa jednoduše uložíte na paměťové karty typu SD, SDHC a SDXC, díky integrovaného konektoru miniHDMI si je můžete pohodlně prohlédnout na vaší LCD nebo plazmové televizi. K fotoaparátu je možné dokoupit velkou řadu objektivů, příslušenství a blesků, které jsou kompatibilní se systémem EOS."
+msgstr "Canon EOS 700D + EF-S 18-55mm DC III + 75-300mm DC III Kvalitní digitální zrcadlovka s CMOS snímačem s rozlišením 18 megapixelů, se kterou pořídíte špičkové fotografie v profesionálním stylu. Inovovaný procesor DIGIC 5 přináší výkonné zpracování obrazu v jakékoli situaci. Vysoký rozsah citlivosti až do 12 800 ISO vám umožní pořizovat skvělé snímky i za slabého osvětlení, a to i bez použití blesku. Automatický inteligentní scénický režim analyzuje scénu a automaticky vybírá nejvhodnější nastavení pro fotoaparát. Prohlížet snímky, zaostřovat nebo dokonce fotografovat můžete pomocí 3\" dotykového displeje TFT Clear View II s rozlišením neskutečných 1 040 000 obrazových bodů a variabilním úhlem natočení. S tímto fotoaparátem se z vás během chvíle stane profesionální kameraman. Umožňuje totiž natáčet úchvatné videozáznamy ve Full HD rozlišení 1080p. Technologie Hybrid AF umožňuje průběžně zaostřovat při pořizování filmu a pomocí vestavěného mikrofonu ozvučíte své snímky kvalitním stereo zvukem. Systém automatického zaostřování obsahující 9 křížových AF bodů umožní zachytit rychle se pohybující objekty bez zbytečného rozmazání. Zásluhou kontinuálního snímání rychlostí až 5 snímků za vteřinu již nikdy nezmeškáte rozhodující okamžik pro pořízení nejlepší možné fotografie. V režimu ovládání HDR podsvětlení fotoaparát pořizuje tři různé expozice a spojuje je v jednu, aby zachoval detaily ve stínech a oblastech s vysokým jasem. V režimu Noční scéna z ruky fotoaparát pořizuje více snímků při vysokých rychlostech závěrky a spojuje je dohromady, a tím zabraňuje rozmazání. Pořízené snímky a videa jednoduše uložíte na paměťové karty typu SD, SDHC a SDXC, díky integrovanému konektoru miniHDMI si je můžete pohodlně prohlédnout na své LCD nebo plazmové televizi. K fotoaparátu je možné dokoupit velkou řadu objektivů, příslušenství a blesků, které jsou kompatibilní se systémem EOS."
 
 msgid "Canon EOS 700E"
 msgstr "Canon EOS 700E"
@@ -572,7 +572,7 @@ msgid "Cap with solar-powered fan, white"
 msgstr "Solární čepice s ventilátorkem, bílá"
 
 msgid "Capacity"
-msgstr "kapacita"
+msgstr "Kapacita"
 
 msgid "Capsule coffee machines"
 msgstr "Kapslové kávovary"
@@ -614,16 +614,16 @@ msgid "Choose a solution that will last"
 msgstr "Vyberte řešení, které vydrží"
 
 msgid "Christmas Day"
-msgstr "První svátek Vánoční"
+msgstr "První svátek vánoční"
 
 msgid "Christmas Eve"
 msgstr "Štědrý den"
 
 msgid "Circumaural"
-msgstr "Okolo uší - Circumaurální"
+msgstr "Okolo uší - cirkumaurální"
 
 msgid "Cleaner 3in1 stainless steel appliances (4039286078461)"
-msgstr "Čistič nerezových spotřebičů 3v1 ( 4039286078461  )"
+msgstr "Čistič nerezových spotřebičů 3v1 (4039286078461)"
 
 msgid "Cleaning and upkeep"
 msgstr "Čištění a údržba"
@@ -854,25 +854,25 @@ msgid "Digital Camera - Waterproof, shockproof, freezeproof, 16.1 Mpx CCD"
 msgstr "DMC FT5EP-K je špičkový odolný fotoaparát pro všechny venkovní aktivity."
 
 msgid "Digital Camera - Waterproof, shockproof, freezeproof, 16.1 Mpx CCD, 4x zoom (29-108 mm), 2.7\" LCD display, Li-Ion, HD video, SD/SDHC/SDXC, time lapse recording, stabilizer"
-msgstr "DMC FT5EP-K je špičkový odolný fotoaparát pro všechny venkovní aktivity. Model DMC-FT5 je vodotěsný do hloubky 13 m a prachotěsný podle standardů „IPX8“ a „IP6X“. Je odolný vůči nárazům, např. vůči pádu až ze 2 m, mrazuvzdorný do -10°C a snáší tlak do 0.107 kg/cm. Nově je vybavený sklem proti zamlžení způsobeném vodní párou. Vezměte fotoaparát s sebou na ryby, na táboření, potápění, surfování, horolezecký výstup, lyžování nebo na snowboard - DMC-FT5 vás může doprovázet po celý rok a znamenat úchvatné okamžiky."
+msgstr "DMC FT5EP-K je špičkový odolný fotoaparát pro všechny venkovní aktivity. Model DMC-FT5 je vodotěsný do hloubky 13 m a prachotěsný podle standardů „IPX8“ a „IP6X“. Je odolný vůči nárazům, např. vůči pádu až ze 2 m, mrazuvzdorný do -10°C a snáší tlak do 0.107 kg/cm. Nově je vybavený sklem proti zamlžení způsobenému vodní párou. Vezměte fotoaparát s sebou na ryby, na táboření, potápění, surfování, horolezecký výstup, lyžování nebo na snowboard - DMC-FT5 vás může doprovázet po celý rok a zaznamenat úchvatné okamžiky."
 
 msgid "Digital Camera CMOS 16 megapixel, 24x zoom, 3.0 \"LCD, Li-Ion, FullHD video, histogram, HDR"
-msgstr "Hledáte fotoaparát, se kterým zachytíte každodenní radosti i strasti vašeho života? Pak přivítejte elegantní kompaktní fotoaparát Nikon VH-520"
+msgstr "Hledáte fotoaparát, se kterým zachytíte každodenní radosti i strasti svého života? Pak přivítejte elegantní kompaktní fotoaparát Nikon VH-520"
 
 msgid "Digital Camera CMOS 16 megapixel, 24x zoom, 3.0 \"LCD, Li-Ion, FullHD video, histogram, HDR, optical stabilizer, SD/SDHC/SDXC, face detection, USB"
-msgstr "Hledáte fotoaparát, se kterým zachytíte každodenní radosti i strasti vašeho života? Pak přivítejte elegantní kompaktní fotoaparát VH-520 s jedinečnými fotografickými schopnostmi! I přes extrémně kompaktní rozměry je VH-520 vybaven nejmodernějšími technologickými prvky, včetně 14 megapixelového CMOS senzoru, výkonného obrazového procesoru a technologií zpracování obrazu iHS, která produkuje dokonale jasné a ostré fotky s věrným barevným podáním.'"
+msgstr "Hledáte fotoaparát, se kterým zachytíte každodenní radosti i strasti svého života? Pak přivítejte elegantní kompaktní fotoaparát VH-520 s jedinečnými fotografickými schopnostmi! I přes extrémně kompaktní rozměry je VH-520 vybaven nejmodernějšími technologickými prvky, včetně 14megapixelového CMOS senzoru, výkonného obrazového procesoru a technologie zpracování obrazu iHS, která produkuje dokonale jasné a ostré fotky s věrným barevným podáním."
 
 msgid "Digital Camera CMOS Exmor R1 20.2 megapixel, 3.6x zoom"
 msgstr "Ať cestujete kamkoli, využijte 20,2megapixelový snímač, kreativní ovládání a kompaktní design na maximum."
 
 msgid "Digital Camera CMOS Exmor R1 20.2 megapixel, 3.6x zoom (28-100 mm F1.8), Full HD video (1920 x 1080) 50p, 3 \"LCD, Li-Ion, MS DUO + \\u200b\\u200bSD/SDHC/SDXC, Face Detection, Intelligent stabilizer"
-msgstr "Ať cestujete kamkoli, využijte 20,2megapixelový snímač, kreativní ovládání a kompaktní design na maximum. Získejte výsledky jako profesionálové. Když to spojíte s vysoce výkonným procesorem BIONZ, získáte jeden z nejvýkonnějších kompaktů, jaký je dnes na trhu."
+msgstr "Ať cestujete kamkoli, využijte 20,2megapixelový snímač, kreativní ovládání a kompaktní design na maximum. Získejte výsledky jako profesionálové. Když to spojíte s vysoce výkonným procesorem BIONZ, získáte jeden z nejvýkonnějších kompaktů, jaké jsou dnes na trhu."
 
 msgid "Digital Camera Nikon VH-520 16 megapixel, 24x zoom, 3.0 \"LCD, Li-Ion, FullHD video"
-msgstr "Hledáte fotoaparát, se kterým zachytíte každodenní radosti i strasti vašeho života? Pak přivítejte elegantní kompaktní fotoaparát Nikon VH-520"
+msgstr "Hledáte fotoaparát, se kterým zachytíte každodenní radosti i strasti svého života? Pak přivítejte elegantní kompaktní fotoaparát Nikon VH-520"
 
 msgid "Digital Camera Nikon VH-520 16 megapixel, 24x zoom, 3.0 \"LCD, Li-Ion, FullHD video, histogram, HDR, optical stabilizer, SD/SDHC/SDXC, face detection, USB"
-msgstr "Hledáte fotoaparát, se kterým zachytíte každodenní radosti i strasti vašeho života? Pak přivítejte elegantní kompaktní fotoaparát Nikon VH-520 s jedinečnými fotografickými schopnostmi! I přes extrémně kompaktní rozměry je VH-520 vybaven nejmodernějšími technologickými prvky, včetně 14 megapixelového CMOS senzoru, výkonného obrazového procesoru a technologií zpracování obrazu iHS, která produkuje dokonale jasné a ostré fotky s věrným barevným podáním.'"
+msgstr "Hledáte fotoaparát, se kterým zachytíte každodenní radosti i strasti svého života? Pak přivítejte elegantní kompaktní fotoaparát Nikon VH-520 s jedinečnými fotografickými schopnostmi! I přes extrémně kompaktní rozměry je VH-520 vybaven nejmodernějšími technologickými prvky, včetně 14megapixelového CMOS senzoru, výkonného obrazového procesoru a technologie zpracování obrazu iHS, která produkuje dokonale jasné a ostré fotky s věrným barevným podáním."
 
 msgid "Digital Voice Reco.rder Olympus VN-733PC is profiled primarily intuitive operation and long battery lif."
 msgstr "Stolní směrový mikrofon vhodný pro záznam přednášek, prodlužovací kabel o délce 1m"
@@ -896,7 +896,7 @@ msgid "Discover new products, useful features, and updates from the world of ele
 msgstr "Objevte nové produkty, užitečné funkce a novinky ze světa elektroniky."
 
 msgid "Discover the secret of people with us."
-msgstr "Máte již za sebou první krůčky s digitálním fotoaparátem? Chcete proniknout do tajemství pěkných snímků? V této knížečce se dozvíte, na co si dát před zmáčknutím spouště pozor, aby vaše fotografie netrpěla typickými chybami začátečníků, jak se fotografují různé typy objektů (portrét, krajina, mometky aj.) a jak snímky doladit v počítači, aby výsledný dojem byl dokonalý."
+msgstr "Máte již za sebou první krůčky s digitálním fotoaparátem? Chcete proniknout do tajemství pěkných snímků? V této knížečce se dozvíte, na co si dát před zmáčknutím spouště pozor, aby vaše fotografie netrpěla typickými chybami začátečníků, jak se fotografují různé typy objektů (portrét, krajina, momentky aj.) a jak snímky doladit v počítači, aby výsledný dojem byl dokonalý."
 
 msgid "Display"
 msgstr "Displej"
@@ -923,25 +923,25 @@ msgid "Drone delivery"
 msgstr "Doprava dronem"
 
 msgid "DéLonghi ECAM 44.660.B. Start the morning with your favorite drink with the DeLonghi ECAM 44.660.B Eletta automatic coffee maker"
-msgstr "DeLonghi ECAM 44.660 B Luxusní plnoautomatický kávovar Eletta Plus v černé barvě s nerezovými částmi,1450 W"
+msgstr "DeLonghi ECAM 44.660 B Luxusní plnoautomatický kávovar Eletta Plus v černé barvě s nerezovými částmi, 1450 W"
 
 msgid "E-commerce order preparation in a modern warehouse"
 msgstr "Příprava e-commerce objednávky v moderním skladu"
 
 msgid "Ear Coupling"
-msgstr "Uložení - Ear coupling"
+msgstr "Uložení na uchu"
 
 msgid "Easy printing, scanning and copying in one device will take much less space and you'll save money than buying individual components."
-msgstr "Multifunkční tiskárna CANON PIXMA MG2450, A4, print/scan/copy, USB, Vysoce kvalitní tisk"
+msgstr "Multifunkční tiskárna CANON PIXMA MG2450, A4, print/scan/copy, USB, vysoce kvalitní tisk"
 
 msgid "Easy printing, scanning and copying in one device will take much less space and you'll save money than buying individual components. The printing machine uses an innovative print FINE technology Which guarantee excellent print quality."
-msgstr "Multifunkční tiskárna CANON PIXMA MG2450, A4, print/scan/copy, USB, Vysoce kvalitní tisk"
+msgstr "Multifunkční tiskárna CANON PIXMA MG2450, A4, print/scan/copy, USB, vysoce kvalitní tisk"
 
 msgid "Eco-Friendly Printing"
 msgstr "Ekologický tisk"
 
 msgid "Electronic devices"
-msgstr "Elektrické zařízení"
+msgstr "Elektronická zařízení"
 
 msgid "Electronic gift voucher"
 msgstr "Elektronický dárkový poukaz"
@@ -950,7 +950,7 @@ msgid "Electronic gift voucher %value% %currency%"
 msgstr "Elektronický dárkový poukaz %value% %currency%"
 
 msgid "Electronic stuff"
-msgstr "Elektrické věci"
+msgstr "Elektronické věci"
 
 msgid "Electronics"
 msgstr "Elektro"
@@ -1019,7 +1019,7 @@ msgid "Extended warranty for 5 years"
 msgstr "Prodloužená záruka na 5 let"
 
 msgid "Extension rod plastic TM-4610"
-msgstr "Nástavec tyčový plast TM-4610"
+msgstr "Nástavec tyčový plastový TM-4610"
 
 msgid "Family entertainment"
 msgstr "Rodinná zábava"
@@ -1130,7 +1130,7 @@ msgid "Genius SlimStar i820"
 msgstr "Genius SlimStar i820"
 
 msgid "Genius repro SP-M120 black"
-msgstr "Genius repro SP-M120 černá"
+msgstr "Genius repro SP-M120 černé"
 
 msgid "Get to know Shopsys"
 msgstr "Poznejte Shopsys"
@@ -1154,7 +1154,7 @@ msgid "GitHub Issues"
 msgstr "GitHub Issues"
 
 msgid "Glass cleaner and a glass-ceramic plates (4019786908123)"
-msgstr "Čistič skla a sklokeramických desek ( 4019786908123 )"
+msgstr "Čistič skla a sklokeramických desek (4019786908123)"
 
 msgid "GoPay - Payment By Card"
 msgstr "GoPay - Platba kartou"
@@ -1199,7 +1199,7 @@ msgid "HTC Desire 816 White"
 msgstr "HTC Desire 816 White"
 
 msgid "Hand printing adhesive labels Brother especially suitable for easy marking in warehouses, offices and wherever it is required records or quickly usable labels. The printer boasts a very easy to us"
-msgstr "tiskárna samolepících štítků, ruční, rychlost tisku 20 mm/s, klávesnice QWERTZ, grafický podsvícený displej"
+msgstr "tiskárna samolepicích štítků, ruční, rychlost tisku 20 mm/s, klávesnice QWERTZ, grafický podsvícený displej"
 
 msgid "Hand tools"
 msgstr "Ruční nářadí"
@@ -1220,7 +1220,7 @@ msgid "Hello Kitty TV, LED, 55 cm diagonal, 1920x1080 Full HD."
 msgstr "Hello Kitty TV, LED, uhlopříčka 55 cm, 1920x1080 Full HD."
 
 msgid "Hello Kitty Television"
-msgstr "Hello Kitty Televize"
+msgstr "Hello Kitty televize"
 
 msgid "Hello Kitty approved"
 msgstr "Doporučuje Hello Kitty"
@@ -1301,7 +1301,7 @@ msgid "If you take buses 9, 13 and 24 from the main station, get off at the Outl
 msgstr "Pokud pojedete autobusem č. 9, 13 a 24 z hlavního nádraží, vystoupíte na zastávce Outlet Arena Moravia. Vlaková zastávka zde není, ale parkoviště pro koně ano."
 
 msgid "Immersive Full HD resolution"
-msgstr "Rozlišení, co tě vtáhne"
+msgstr "Rozlišení, které vás vtáhne"
 
 msgid "In Progress"
 msgstr "Vyřizuje se"
@@ -1343,7 +1343,7 @@ msgid "Join our team"
 msgstr "Přidejte se k našemu týmu"
 
 msgid "Kabel HDMI A - HDMI A M/M 2m gold-plated connectors High Speed HD"
-msgstr "Kabel HDMI A - HDMI A M/M 2m zlacene konektory High Speed HD"
+msgstr "Kabel HDMI A - HDMI A M/M 2m zlacené konektory High Speed HD"
 
 msgid "Key facts"
 msgstr "Klíčová fakta"
@@ -1412,7 +1412,7 @@ msgid "Looking for footage to accompany your story? Contact our press team to di
 msgstr "Hledáte záběry, které doplní váš článek? Kontaktujte náš tým pro média a domluvte se na ukázkách produktů a videomateriálech pro vaše médium."
 
 msgid "Luxury automatic coffee machine Jura Impressa Z9 One Touch packed with Swiss precision and elegance, which sets new standards. This machine brings you jeich on several levels, such as coffee quality, easy to use and attractive design."
-msgstr "JURA Impressa J9 TFT Carbon Automatický kávovar/espresso,barevný LCD"
+msgstr "JURA Impressa J9 TFT Carbon Automatický kávovar/espresso, barevný LCD"
 
 msgid "MB"
 msgstr ""
@@ -1451,7 +1451,7 @@ msgid "Main information"
 msgstr "Hlavní údaje"
 
 msgid "Main information mouse"
-msgstr "Hlavní údaje myš"
+msgstr "Hlavní údaje myši"
 
 msgid "Material"
 msgstr "Materiál"
@@ -1469,10 +1469,10 @@ msgid "Meet our team and see the products up close. Please arrange interviews, p
 msgstr "Seznamte se s naším týmem a prohlédněte si produkty zblízka. Rozhovory, fotografování a natáčení prosím domluvte předem s naším kontaktem pro média, abychom se na vaši návštěvu mohli připravit."
 
 msgid "Meet the latest generation of LED TVs Philips, which include the thin Smart TV running Android."
-msgstr "Televize PHILIPS 32PFL4308 3D LED TV 4300 series, 81 cm, Full HD, 200PMR, DVB-T/C, HDMI, USB, Full HD LED TV, Na kvalitě obrazu záleží"
+msgstr "Televize PHILIPS 32PFL4308 3D LED TV 4300 series, 81 cm, Full HD, 200PMR, DVB-T/C, HDMI, USB, Full HD LED TV, na kvalitě obrazu záleží"
 
 msgid "Memory card support"
-msgstr "Možnost pamětové karty"
+msgstr "Možnost paměťové karty"
 
 msgid "Metal grease filter OPK-4290"
 msgstr "Filtr tukový kovový OPK-4290"
@@ -1490,7 +1490,7 @@ msgid "Milk reservoir capacity"
 msgstr "Objem zásobníku na mléko"
 
 msgid "Million-euro toilet paper"
-msgstr "Milionový toaleťák euro"
+msgstr "Toaleťák za milion eur"
 
 msgid "Mini CD-R 8 cm"
 msgstr "Mini CD-R 8 cm"
@@ -1502,10 +1502,10 @@ msgid "Mobile phone - Apple A7 with 64-bit architecture, 4\" Retina Touch displa
 msgstr "Apple iPhone 5S je smysluplně vymyšlený. Pečlivě zvážený. Precizně zpracovaný. Není jen tím, co je technologicky možné. Ale tím, co je technologicky užitečné. Není tím, co přijde. Ale tím, co by mělo přijít. Inovovaný a opět o hodně vylepšený smartphone od společnosti Apple, to je iPhone 5S."
 
 msgid "Mobile phone 4.5 \"800x480, processor, Quad-Core 1.2GHz, RAM 768 megabytes internal memory of 4GB"
-msgstr "Smartphone,1.2GHz DC, Android 4.2, BT4.0, A-GPS"
+msgstr "Smartphone, 1.2GHz DC, Android 4.2, BT4.0, A-GPS"
 
 msgid "Mobile phone 4.5 \"800x480, processor, Quad-Core 1.2GHz, RAM 768 megabytes internal memory of 4GB, microSD up to 64GB, 5 megapixel camera, GPS, WiFi, Bluetooth 4.0, NFC, 3G, microUSB, Li-Ion 2000 mAh, Android 4.4"
-msgstr "Smartphone,1.2GHz DC, Android 4.2, BT4.0, A-GPS, Wi-Fi 802.11b/g/n, 5Mpx kam., HSDPA/EDGE, GSM Quad-Band, 4GB flash, 768MB RAM, microSDHC slot, kapacitní 4.3\" TFT LCD 480x800, Li-Ion 1800mAh, NFC, CZ"
+msgstr "Smartphone, 1.2GHz DC, Android 4.2, BT4.0, A-GPS, Wi-Fi 802.11b/g/n, 5Mpx kam., HSDPA/EDGE, GSM Quad-Band, 4GB flash, 768MB RAM, microSDHC slot, kapacitní 4.3\" TFT LCD 480x800, Li-Ion 1800mAh, NFC, CZ"
 
 msgid "Mobile phone 4.6 \"1280x720, Qualcomm MSM8960Pro 1.7 GHz"
 msgstr "Mobilní telefon pochází z oficiální české distribuce, má české menu a českou dokumentaci a je na něj poskytována plná záruka"
@@ -1514,7 +1514,7 @@ msgid "Mobile phone 4.6 \"1280x720, Qualcomm MSM8960Pro 1.7 GHz, 1GB RAM, 8GB 8M
 msgstr "Mobilní telefon pochází z oficiální české distribuce, má české menu a českou dokumentaci a je na něj poskytována plná záruka jak u naší firmy, tak u výrobce. Více info na stránkách výrobce."
 
 msgid "Mobile phone 4.7\" 720x1280, procesor 1,5GHz, internal memory 16GB, camera 8mpx, GPS, WiFi, Bluetooth, 3G, FM, microSD, micro USB, Android 4.0"
-msgstr "Model LG E410 Optimus L1 II zaujme uživatele elegatním vzhledem řady L style a praktickou velikostí."
+msgstr "Model LG E410 Optimus L1 II zaujme uživatele elegantním vzhledem řady L style a praktickou velikostí."
 
 msgid "Mobile phone accessories"
 msgstr "Příslušenství k mobilním telefonům"
@@ -1523,10 +1523,10 @@ msgid "Modern features combine sensors, software, and efficient hardware. Unders
 msgstr "Moderní funkce propojují senzory, software a účinný hardware. Znalost jejich účelu usnadňuje porovnání technických parametrů."
 
 msgid "Modern stereo speakers in a stylish black design, with an output of 2.3 W, suitable only for desktops and laptops, but also for CD or MP3 players."
-msgstr "Standardní sterefonní reproduktory, které jsou svou velikostí vhodné např. k notebookům."
+msgstr "Standardní stereofonní reproduktory, které jsou svou velikostí vhodné např. k notebookům."
 
 msgid "Mouse game, 8200dpi laser sensor, 7 programmable buttons + 2D wheel 12000fps, 1ms response, EasyShift, USB, LED backlight, Turbo Core V2, Black"
-msgstr "Optická myš od Roccat je to pravé pro opravdové hráče. Skvěle padne díky ergonomickému tvaru a o 9 % menším rozměrům oproti klasické. Roccat Kone"
+msgstr "Optická myš od Roccat je to pravé pro opravdové hráče. Skvěle padne díky ergonomickému tvaru a o 9 % menším rozměrům oproti klasické Roccat Kone"
 
 msgid "Mpx"
 msgstr ""
@@ -1544,7 +1544,7 @@ msgid "NFC"
 msgstr "NFC"
 
 msgid "NS-9020 Limpio/Clipper/Nino replacement paper bags for VP902/3/9010"
-msgstr "NS-9020 Limpio/Clipper/Nino náhradní papírové sáčky pro VP902_/3_/9010"
+msgstr "NS-9020 Limpio/Clipper/Nino náhradní papírové sáčky pro VP902/3/9010"
 
 msgid "NS-9030 Clipper replacement paper bags for VP-903/913"
 msgstr "NS-9030 Clipper náhradní papírové sáčky pro VP-903/913"
@@ -1586,7 +1586,7 @@ msgid "Nikon DMC FT5EP"
 msgstr "Nikon DMC FT5EP"
 
 msgid "Nikon EOS 700D + EF-S 18-55 mm + 75-300 mm DC III DC III Quality digital camera with CMOS sensor with a resolution of 18 megapixels, which is to take the top photo in a professional style. Innovative DIGIC 5 image processing delivers powerful in any situation. A high sensitivity range up to ISO 12800 lets you capture great images even in dim light, even without a flash. Automatic smart scene mode analyzes the scene and automatically selects the best settings for the camera. View images, focus, or even pictures can be taken using a 3 \"touch screen TFT Clear View II with a whopping resolution of 1.04 million pixels and a vari-angle. With this camera out of you in a moment become a professional cameraman. It makes it possible to shoot stunning movies in Full HD 1080p. Hybrid AF technology enables continuous focus during movie shooting and using the built-in microphone ozvučíme your images are high quality stereo sound. Autofocus system comprising nine cross-type AF points to capture fast-moving objects without any blurring. Thanks to continuous shooting at up to 5 frames per second, you'll never miss a crucial moment for getting the best picture possible.The HDR Backlight Control mode, the camera takes three different exposures and combines them into one, in order to preserve details in shadows and areas with high brightness. In Night Scene mode, the camera takes the hand of multiple images at high shutter speeds and combining them together and thus prevents blurring. Captured images and videos simply adding it to an SD Memory Card, SDHC and SDXC, thanks to the integrated connector is miniHDMI you can conveniently viewed on your LCD or plasma TV. The camera can buy a wide range of lenses, flashes and accessories that are compatible with the EOS system."
-msgstr "Nikon COS 700D + EF-S 18-55mm DC III + 75-300mm DC III Kvalitní digitální zrcadlovka s CMOS snímačem s rozlišením 18 megapixelů, se kterou pořídíte špičkové fotografie v profesionálním stylu. Inovovaný procesor DIGIC 5 přináší výkonné zpracování obrazu v jakékoli situaci. Vysoký rozsah citlivosti až do 12 800 ISO vám umožní pořizovat skvělé snímky i za slabého osvětlení, a to i bez použití blesku. Automatický inteligentní scénický režim analyzuje scénu a automaticky vybírá nejvhodnější nastavení pro fotoaparát. Prohlížet snímky, zaostřovat nebo dokonce fotografovat můžete pomocí 3\" dotykového displeje TFT Clear View II s rozlišením neskutečných 1 040 000 obrazových bodů a variabilním úhlem natočení. S tímto fotoaparátem se z vás během chvíle stane profesionální kameraman. Umožňuje totiž natáčet úchvatné videozáznamy ve Full HD rozlišení 1080p. Technologie Hybrid AF umožňuje průběžně zaostřovat při pořizování filmu a pomocí vestavěného mikrofonu ozvučíte vaše snímky kvalitním stereo zvukem. Systém automatického zaostřování obsahující 9 křížových AF bodů umožní zachytit rychle se pohybující objekty bez zbytečného rozmazání. Zásluhou kontinuálního snímání rychlostí až 5 snímků za vteřinu již nikdy nezmeškáte rozhodující okamžik pro pořízení nejlepší možné fotografie. V režimu ovládání HDR podsvětlení fotoaparát pořizuje tři různé expozice a spojuje je v jednu, aby zachoval detaily ve stínech a oblastech s vysokým jasem. V režimu Noční scéna z ruky fotoaparát pořizuje více snímků při vysokých rychlostech závěrky a spojuje je dohromady, a tím zabraňuje rozmazání. Pořízené snímky a videa jednoduše uložíte na paměťové karty typu SD, SDHC a SDXC, díky integrovaného konektoru miniHDMI si je můžete pohodlně prohlédnout na vaší LCD nebo plazmové televizi. K fotoaparátu je možné dokoupit velkou řadu objektivů, příslušenství a blesků, které jsou kompatibilní se systémem EOS."
+msgstr "Nikon COS 700D + EF-S 18-55mm DC III + 75-300mm DC III Kvalitní digitální zrcadlovka s CMOS snímačem s rozlišením 18 megapixelů, se kterou pořídíte špičkové fotografie v profesionálním stylu. Inovovaný procesor DIGIC 5 přináší výkonné zpracování obrazu v jakékoli situaci. Vysoký rozsah citlivosti až do 12 800 ISO vám umožní pořizovat skvělé snímky i za slabého osvětlení, a to i bez použití blesku. Automatický inteligentní scénický režim analyzuje scénu a automaticky vybírá nejvhodnější nastavení pro fotoaparát. Prohlížet snímky, zaostřovat nebo dokonce fotografovat můžete pomocí 3\" dotykového displeje TFT Clear View II s rozlišením neskutečných 1 040 000 obrazových bodů a variabilním úhlem natočení. S tímto fotoaparátem se z vás během chvíle stane profesionální kameraman. Umožňuje totiž natáčet úchvatné videozáznamy ve Full HD rozlišení 1080p. Technologie Hybrid AF umožňuje průběžně zaostřovat při pořizování filmu a pomocí vestavěného mikrofonu ozvučíte své snímky kvalitním stereo zvukem. Systém automatického zaostřování obsahující 9 křížových AF bodů umožní zachytit rychle se pohybující objekty bez zbytečného rozmazání. Zásluhou kontinuálního snímání rychlostí až 5 snímků za vteřinu již nikdy nezmeškáte rozhodující okamžik pro pořízení nejlepší možné fotografie. V režimu ovládání HDR podsvětlení fotoaparát pořizuje tři různé expozice a spojuje je v jednu, aby zachoval detaily ve stínech a oblastech s vysokým jasem. V režimu Noční scéna z ruky fotoaparát pořizuje více snímků při vysokých rychlostech závěrky a spojuje je dohromady, a tím zabraňuje rozmazání. Pořízené snímky a videa jednoduše uložíte na paměťové karty typu SD, SDHC a SDXC, díky integrovanému konektoru miniHDMI si je můžete pohodlně prohlédnout na své LCD nebo plazmové televizi. K fotoaparátu je možné dokoupit velkou řadu objektivů, příslušenství a blesků, které jsou kompatibilní se systémem EOS."
 
 msgid "Nikon ND-22L"
 msgstr "Nikon ND-22L"
@@ -1706,7 +1706,7 @@ msgid "Ostrava department store offers personal pickup, a service desk and a wid
 msgstr "Obchodní dům Ostrava nabízí osobní odběr, servisní přepážku a široký výběr elektroniky skladem."
 
 msgid "Ostrava department store | Demo shop"
-msgstr "Obchodní dům Ostrava | Demo eshop"
+msgstr "Obchodní dům Ostrava | Demo e-shop"
 
 msgid "Other"
 msgstr "Pevné"
@@ -1748,7 +1748,7 @@ msgid "Packeta"
 msgstr "Zásilkovna"
 
 msgid "Packeta delivery company"
-msgstr "Zásilkovna doručovací společnost"
+msgstr "Doručovací společnost Zásilkovna"
 
 msgid "Pages count"
 msgstr "Počet stránek"
@@ -1784,7 +1784,7 @@ msgid "Photographer's dream. Main camera with 13-megapixel front camera and a 5 
 msgstr "Fotografův sen. Hlavní fotoaparát s 13 megapixely a přední fotoaparát s 5 megapixely zaručují fotky ve vysokém rozlišení z každé strany. Díky vestavěným nástrojům pro úpravu a sdílení můžete zachytit pohyblivé obrázky v HD kvalitě a kombinovat výsledky do zobrazení z více úhlů."
 
 msgid "Photographer's dream. Main camera with 13-megapixel front camera and a 5 megapixel guarantee photos in high definition on each side. Thanks to the built-in tools for editing and sharing can capture moving images in HD and combine the results to show from multiple angles. Incredible design, giant 5,5palcový display with HD resolution, two front stereo speakers, customized channels with real-time information and a quad-core processor - all combine to form one of the best smartphones in the world."
-msgstr "Fotografův sen. Hlavní fotoaparát s 13 megapixely a přední fotoaparát s 5 megapixely zaručují fotky ve vysokém rozlišení z každé strany. Díky vestavěným nástrojům pro úpravu a sdílení můžete zachytit pohyblivé obrázky v HD kvalitě a kombinovat výsledky do zobrazení z více úhlů. Neuvěřitelný design, obří 5,5palcový displej s HD rozlišením, dva přední stereo reproduktory, přizpůsobené kanály s informacemi v reálném čase a čtyřjádrový procesor – to vše dohromady tvoří jeden z nejvýhodnějších smartphonů na světě."
+msgstr "Fotografův sen. Hlavní fotoaparát s 13 megapixely a přední fotoaparát s 5 megapixely zaručují fotky ve vysokém rozlišení z každé strany. Díky vestavěným nástrojům pro úpravu a sdílení můžete zachytit pohyblivé obrázky v HD kvalitě a kombinovat výsledky do zobrazení z více úhlů. Neuvěřitelný design, obří 5,5palcový displej s HD rozlišením, dva přední stereo reproduktory, přizpůsobené kanály s informacemi v reálném čase a čtyřjádrový procesor – to vše dohromady tvoří jeden z nejlepších smartphonů na světě."
 
 msgid "Pick up your order at the service desk near the entrance. The team can also accept returns on weekdays."
 msgstr "Objednávku si vyzvednete u servisního pultu poblíž vchodu. Tým přijímá ve všední dny také vratky."
@@ -1799,7 +1799,7 @@ msgid "Please contact our support team. We will guide you through the channel se
 msgstr "Kontaktujte prosím naši podporu. Provedeme vás nastavením kanálů krok za krokem."
 
 msgid "Pocket-friendly"
-msgstr "Kapesní vydání"
+msgstr "Šetrné k peněžence"
 
 msgid "Possible dates for a store visit or a product demonstration"
 msgstr "Možné termíny návštěvy prodejny nebo předvedení produktů"
@@ -1817,10 +1817,10 @@ msgid "Powerful color inkjet printer A4 size, quality photo printing"
 msgstr "Výkonná barevná inkoustová tiskárna, formát A4, kvalitní tisk fotografií"
 
 msgid "Powerful color inkjet printer A4 size, quality photo printing, high resolution up to 9600 x 2400dpi, the rate of up to 15 st. / Min in monochrome and up to 10 st. / Min in color, duplex printing, tray for up to 125 sheets, USB 2.0, WiFi 802.11b / g / n, possibility of printing discs. Canon PIXMA iP7250 is a compact portable printer for home or office thous. This is a quality color inkjet printer up to A4 with gentle tiskem.Má stylish and compact design with a hinged upper portion serving as a feeder print media. It is intended primarily for use as a small family or a printer portable printer - especially for printing photographs. It allows users to print documents and fotografií.Je equipped with precision 1 picolitre FINE for printing with tiny particles. It allows you to achieve resolutions up to 9600 x 2400dpi. The printer has five individual ink tanks with the ChromaLife100 + .Tiskárna can print borderless photos. Maximum print speed is 15 pages per minute in black and white or 10 in color. E.g. print borderless 10 x 15 cm photo takes about 21 seconds. The printer also offers direct disc printing and automatic two-sided tisk.Připojení to the computer is done via the USB 2.0 port or through a wireless interface, WiFi 802.11b / g / n. The printer has the dimensions 451 x 368 x 128 mm and weighs 6.6 kg. The included software for easy photo printing My Image Garden."
-msgstr "Výkonná barevná inkoustová tiskárna, formát A4, kvalitní tisk fotografií, vysoké rozlišení až 9600 x 2400dpi, rychlost až 15 st./min černobíle a až 10 st./min barevně, duplexní tisk, zásobník pro až 125 listů, rozhraní USB 2.0, WiFi 802.11b/g/n, možnost potisku disků. Canon PIXMA iP7250 je kompaktní přenosná tiskárna pro domácí nebo kancelářský tis. Jedná se o kvalitní barevnou inkoustovou tiskárnu až do formátu A4 s šetrným tiskem.Má stylový a kompaktní design s vrchní odklopnou částí, sloužící jako podavač tiskových médií. Je určena především pro použití jako malá rodinná tiskárna nebo přenosná tiskárna - a to především pro tisk fotografií. Umožňuje kvalitní tisk dokumentů i fotografií.Je vybavena precizní 1 pikolitrovou technologií FINE pro tisk s miniaturními částečkami. Ta umožňuje dosáhnout rozlišení až 9600 x 2400dpi. Tiskárna má celkem pět samostatných zásobníků inkoustu se systémem ChromaLife100+.Tiskárna dokáže tisknout bezokrajové fotografie. Maximální rychlosti tisku jsou 15 stránek za minutu černobíle, případně 10 barevně. Např. bezokrajový tisk 10 x 15cm fotografie zabere přibližně 21 sekund. Tiskárna nabídne i přímý potisk disků a automatický oboustranný tisk.Připojení k počítači se realizuje přes USB 2.0 port nebo pomocí bezdrátové rozhraní WiFi 802.11b/g/n. Tiskárna má rozměry 451 x 368 x 128mm a váží 6.6kg. Součástí balení je i software pro snadný tisk fotografií My Image Garden."
+msgstr "Výkonná barevná inkoustová tiskárna, formát A4, kvalitní tisk fotografií, vysoké rozlišení až 9600 x 2400dpi, rychlost až 15 str./min černobíle a až 10 str./min barevně, duplexní tisk, zásobník pro až 125 listů, rozhraní USB 2.0, WiFi 802.11b/g/n, možnost potisku disků. Canon PIXMA iP7250 je kompaktní přenosná tiskárna pro domácí nebo kancelářský tisk. Jedná se o kvalitní barevnou inkoustovou tiskárnu až do formátu A4 se šetrným tiskem. Má stylový a kompaktní design s vrchní odklopnou částí sloužící jako podavač tiskových médií. Je určena především pro použití jako malá rodinná tiskárna nebo přenosná tiskárna - a to především pro tisk fotografií. Umožňuje kvalitní tisk dokumentů i fotografií. Je vybavena precizní 1pikolitrovou technologií FINE pro tisk s miniaturními částečkami. Ta umožňuje dosáhnout rozlišení až 9600 x 2400dpi. Tiskárna má celkem pět samostatných zásobníků inkoustu se systémem ChromaLife100+. Tiskárna dokáže tisknout bezokrajové fotografie. Maximální rychlosti tisku jsou 15 stránek za minutu černobíle, případně 10 barevně. Např. bezokrajový tisk 10 x 15cm fotografie zabere přibližně 21 sekund. Tiskárna nabídne i přímý potisk disků a automatický oboustranný tisk. Připojení k počítači se realizuje přes USB 2.0 port nebo pomocí bezdrátového rozhraní WiFi 802.11b/g/n. Tiskárna má rozměry 451 x 368 x 128mm a váží 6,6 kg. Součástí balení je i software pro snadný tisk fotografií My Image Garden."
 
 msgid "Powerful color inkjet printer A4 size, quality photo printing, high resolution up to 9600 x 2400dpi, the rate of up to 15 st. / Min in monochrome and up to 10 st. / Min in color, duplex printing, tray for up to 125 sheets, USB 2.0, WiFi 802.11b / g / n, possibility of printing discs. Canon PIXMA iP7250 is a compact portable printer for home or office thous. This is a quality color inkjet printer up to A4 with gentle tiskem.Má stylish and compact design with a hinged upper portion serving as a feeder print media. It is intended primarily for use as a small family or a printer portable printer - especially for printing photographs. It allows users to print documents and fotografií.Je equipped with precision 1 picolitre FINE for printing with tiny particles. It allows you to achieve resolutions up to 9600 x 2400dpi. The printer has five individual ink tanks with the ChromaLife100 +. Printer can print borderless photos. Maximum print speed is 15 pages per minute in black and white or 10 in color. E.g. print borderless 10 x 15 cm photo takes about 21 seconds. The printer also offers direct disc printing and automatic two-sided tisk.Připojení to the computer is done via the USB 2.0 port or through a wireless interface, WiFi 802.11b / g / n. The printer has the dimensions 451 x 368 x 128 mm and weighs 6.6 kg. The included software for easy photo printing My Image Garden."
-msgstr "Výkonná barevná inkoustová tiskárna, formát A4, kvalitní tisk fotografií, vysoké rozlišení až 9600 x 2400dpi, rychlost až 15 st./min černobíle a až 10 st./min barevně, duplexní tisk, zásobník pro až 125 listů, rozhraní USB 2.0, WiFi 802.11b/g/n, možnost potisku disků. Canon PIXMA iP7250 je kompaktní přenosná tiskárna pro domácí nebo kancelářský tis. Jedná se o kvalitní barevnou inkoustovou tiskárnu až do formátu A4 s šetrným tiskem.Má stylový a kompaktní design s vrchní odklopnou částí, sloužící jako podavač tiskových médií. Je určena především pro použití jako malá rodinná tiskárna nebo přenosná tiskárna - a to především pro tisk fotografií. Umožňuje kvalitní tisk dokumentů i fotografií.Je vybavena precizní 1 pikolitrovou technologií FINE pro tisk s miniaturními částečkami. Ta umožňuje dosáhnout rozlišení až 9600 x 2400dpi. Tiskárna má celkem pět samostatných zásobníků inkoustu se systémem ChromaLife100+.Tiskárna dokáže tisknout bezokrajové fotografie. Maximální rychlosti tisku jsou 15 stránek za minutu černobíle, případně 10 barevně. Např. bezokrajový tisk 10 x 15cm fotografie zabere přibližně 21 sekund. Tiskárna nabídne i přímý potisk disků a automatický oboustranný tisk.Připojení k počítači se realizuje přes USB 2.0 port nebo pomocí bezdrátové rozhraní WiFi 802.11b/g/n. Tiskárna má rozměry 451 x 368 x 128mm a váží 6.6kg. Součástí balení je i software pro snadný tisk fotografií My Image Garden."
+msgstr "Výkonná barevná inkoustová tiskárna, formát A4, kvalitní tisk fotografií, vysoké rozlišení až 9600 x 2400dpi, rychlost až 15 str./min černobíle a až 10 str./min barevně, duplexní tisk, zásobník pro až 125 listů, rozhraní USB 2.0, WiFi 802.11b/g/n, možnost potisku disků. Canon PIXMA iP7250 je kompaktní přenosná tiskárna pro domácí nebo kancelářský tisk. Jedná se o kvalitní barevnou inkoustovou tiskárnu až do formátu A4 se šetrným tiskem. Má stylový a kompaktní design s vrchní odklopnou částí sloužící jako podavač tiskových médií. Je určena především pro použití jako malá rodinná tiskárna nebo přenosná tiskárna - a to především pro tisk fotografií. Umožňuje kvalitní tisk dokumentů i fotografií. Je vybavena precizní 1pikolitrovou technologií FINE pro tisk s miniaturními částečkami. Ta umožňuje dosáhnout rozlišení až 9600 x 2400dpi. Tiskárna má celkem pět samostatných zásobníků inkoustu se systémem ChromaLife100+. Tiskárna dokáže tisknout bezokrajové fotografie. Maximální rychlosti tisku jsou 15 stránek za minutu černobíle, případně 10 barevně. Např. bezokrajový tisk 10 x 15cm fotografie zabere přibližně 21 sekund. Tiskárna nabídne i přímý potisk disků a automatický oboustranný tisk. Připojení k počítači se realizuje přes USB 2.0 port nebo pomocí bezdrátového rozhraní WiFi 802.11b/g/n. Tiskárna má rozměry 451 x 368 x 128mm a váží 6,6 kg. Součástí balení je i software pro snadný tisk fotografií My Image Garden."
 
 msgid "Practical and stylish optical mouse ideal for everyday office use.With its ergonomic shape fits perfect and is suitable for left and for right-handers."
 msgstr "Tato USB myš funguje spolehlivě na téměř libovolném povrchu a je uzpůsobená pro ovládání pravou i levou rukou."
@@ -1850,7 +1850,7 @@ msgid "Prime flour 1 kg"
 msgstr "Mouka hladká 1 kg"
 
 msgid "Prime flour for creating your own cake. Now with special discount."
-msgstr "Hladká mouka pro tvorbu home-made pečených dobrot. Nyní za zvláštní cenu."
+msgstr "Hladká mouka pro tvorbu domácích pečených dobrot. Nyní za zvláštní cenu."
 
 msgid "Print resolution"
 msgstr "Rozlišení tisku"
@@ -1904,7 +1904,7 @@ msgid "Products made in Germany"
 msgstr "Produkty vyrobené v Německu"
 
 msgid "Products made in Germany | Demo shop"
-msgstr "Produkty vyrobené v Německu | Demo eshop"
+msgstr "Produkty vyrobené v Německu | Demo e-shop"
 
 msgid "Products worth comparing"
 msgstr "Produkty, které stojí za porovnání"
@@ -1916,7 +1916,7 @@ msgid "Project Base on GitHub"
 msgstr "Project Base na GitHubu"
 
 msgid "Promoted products"
-msgstr "Promované produkty"
+msgstr "Propagované produkty"
 
 msgid "Properties"
 msgstr "Vlastnosti"
@@ -1949,7 +1949,7 @@ msgid "Recording on"
 msgstr "Záznam na"
 
 msgid "Red and green paper glasses for watching"
-msgstr "papírové brýle růžovo-zelené pro prohlížení 3D obrázků nebo sledování 3D filmů"
+msgstr "papírové brýle červeno-zelené pro prohlížení 3D obrázků nebo sledování 3D filmů"
 
 msgid "Reduced rate"
 msgstr "První snížená sazba"
@@ -1967,7 +1967,7 @@ msgid "Registration"
 msgstr "Registrace"
 
 msgid "Regular care helps electronics remain safe, reliable, and pleasant to use for longer."
-msgstr "Pravidelná péče pomáhá elektronice zůstat déle bezpečná, spolehlivá a příjemná na používání."
+msgstr "Pravidelná péče pomáhá elektronice zůstat déle bezpečnou, spolehlivou a příjemnou na používání."
 
 msgid "Regular light maintenance, careful storage, and timely replacement of worn accessories help products work reliably for longer."
 msgstr "Pravidelná lehká údržba, šetrné skladování a včasná výměna opotřebeného příslušenství prodlužují spolehlivý provoz."
@@ -1988,7 +1988,7 @@ msgid "Resolution of sensor"
 msgstr "Rozlišení snímače"
 
 msgid "Responsive and Reliable"
-msgstr "Vysoká odezva a spolehlivost"
+msgstr "Rychlá odezva a spolehlivost"
 
 msgid "Return the product complete, safely packed, and with its accessories. This demonstration text is not a substitute for the legally required instructions of a real merchant."
 msgstr "Produkt vraťte kompletní, bezpečně zabalený a s příslušenstvím. Tento ukázkový text nenahrazuje zákonné pokyny skutečného obchodníka."
@@ -2060,7 +2060,7 @@ msgid "Search"
 msgstr "Vyhledávání"
 
 msgid "Second Christmas Day"
-msgstr "Druhý svátek Vánoční"
+msgstr "Druhý svátek vánoční"
 
 msgid "Second reduced rate"
 msgstr "Druhá snížená sazba"
@@ -2237,13 +2237,13 @@ msgid "TS-9170 replacement bag for textile VP-9171"
 msgstr "TS-9170 náhradní sáček textilní pro VP-9171"
 
 msgid "TV CRT, 100Hz, diagonal 80cm 100Hz, Full HD 1920 x 1080, DVB-T / C, 2x HDMI, USB, CI +, VGA, SCART, speakers 16W, energy. Class A +"
-msgstr "TV CRT, 100Hz, úhlopříčka 80cm 100Hz, Full HD 1920 x 1080, DVB-T / C, 2x HDMI, USB, CI +, VGA, SCART, reproduktory 16W, energetická třída A +"
+msgstr "TV CRT, 100Hz, úhlopříčka 80cm, 100Hz, Full HD 1920 x 1080, DVB-T / C, 2x HDMI, USB, CI +, VGA, SCART, reproduktory 16W, energetická třída A +"
 
 msgid "TV Cinema 3D LED SMART diagonal 119 cm, 700 MCI, 1920x1080 Full HD"
 msgstr "Televize Cinema 3D SMART LED, úhlopříčka 119cm, MCI 700, FullHD 1920x1080"
 
 msgid "TV Cinema 3D LED SMART diagonal 119 cm, 700 MCI, 1920x1080 Full HD, DVB-S / S2 / T / T2 / C, 3x HDMI, 3x USB, CI, SCART, MHL, LAN, HbbTV, WiFi, Miracast / WiDi, WebOS, Web browser, Dual Core, 2 pieces 3D glasses AG-F310, magical driver energ. Class A +"
-msgstr "Televize Cinema 3D SMART LED, úhlopříčka 119cm, MCI 700, FullHD 1920x1080, DVB-S/S2/T/T2/C, 3x HDMI, 3x USB, CI, SCART, MHL, LAN, HbbTV, WiFi, Miracast/WiDi, WebOS, webový prohlížeč, Dual Core, 2ks 3D brýle AG-F310, magický ovladač, energ. třída A+"
+msgstr "Televize Cinema 3D SMART LED, úhlopříčka 119cm, MCI 700, FullHD 1920x1080, DVB-S/S2/T/T2/C, 3x HDMI, 3x USB, CI, SCART, MHL, LAN, HbbTV, WiFi, Miracast/WiDi, WebOS, webový prohlížeč, Dual Core, 2 ks 3D brýlí AG-F310, magický ovladač, energ. třída A+"
 
 msgid "TV LED, 100Hz, diagonal 32 inches 100Hz, Full HD 1920 x 1080, DVB-T / C, 2x HDMI, USB, CI +, VGA, SCART, speakers 16W, energy. Class A +"
 msgstr "Televize LED, 100Hz, úhlopříčka 32 palců, 100Hz, Full HD 1920×1080, DVB-T/C, 2x HDMI, USB, CI+, VGA, SCART, repro 16W, energ. třída A+"
@@ -2294,7 +2294,7 @@ msgid "Television Hyundai [M]"
 msgstr "Televize Hyundai [M]"
 
 msgid "Television LED, 55 cm diagonal, 1920x1080 Full HD, DVB-T MPEG4 tuner with USB recording and playback"
-msgstr "Sencor SLE 22F46DM4 Hello Kitty je televizor LED pro ty, kteří hledají pro své děti něco, co mají rádi a co by je potěšilo . Televizor s motivy populární Hello Kity a provedením v růžové barvě vaše dítko určitě zaujme!"
+msgstr "Sencor SLE 22F46DM4 Hello Kitty je televizor LED pro ty, kteří hledají pro své děti něco, co mají rády a co by je potěšilo. Televizor s motivy populární Hello Kitty a provedením v růžové barvě vaše dítko určitě zaujme!"
 
 msgid "Television LED, 55 cm diagonal, 1920x1080 Full HD, DVB-T MPEG4 tuner with USB recording and playback (DivX, XviD, MP3, WMA, JPEG), HDMI, SCART, VGA, pink execution, energ. Class B"
 msgstr "Televize LED, úhlopříčka 55 cm, 1920×1080 Full HD, DVB-T MPEG4 tuner s nahráváním a přehráváním přes USB (DivX, XviD, MP3, WMA, JPEG), HDMI, SCART, VGA, růžové provedení, energetická třída B"
@@ -2357,7 +2357,7 @@ msgid "Thank you for the feedback. We have passed your note about the remote con
 msgstr "Děkujeme za zpětnou vazbu. Vaši připomínku k dálkovému ovladači jsme předali výrobci."
 
 msgid "Thank you for your review. We are sorry the product did not fully meet your expectations."
-msgstr "Děkujeme za vaši recenzi. Mrzí nás, že produkt zcela nesplnil vaše očekávání."
+msgstr "Děkujeme za vaši recenzi. Mrzí nás, že produkt nesplnil zcela vaše očekávání."
 
 msgid "That is wonderful to hear. Thank you for choosing our shop."
 msgstr "To rádi slyšíme. Děkujeme, že jste si vybrali náš obchod."
@@ -2456,13 +2456,13 @@ msgid "The storefront and the backend are decoupled, so each scales on its own. 
 msgstr "Storefront a backend jsou oddělené, takže každý škáluje samostatně. Platforma běží v kontejnerech na Kubernetes a špičky návštěvnosti zvládá díky automatickému škálování."
 
 msgid "The switch provides a cost-effective way to create a small network or extend existing ones. Connect not only computers, but also a number of network devices such as IP cameras, network printers and more."
-msgstr "Prvni, Druha, Treti"
+msgstr "Tento switch nabízí cenově výhodný způsob, jak vytvořit malou síť nebo rozšířit stávající. Připojuje nejen počítače, ale i řadu síťových zařízení, jako jsou IP kamery, síťové tiskárny a další."
 
 msgid "The telescopic hood is very elegant and practical variant of the classical extractor with minimum space requirements"
 msgstr "Výsuvný odsavač par je velice elegantní a praktickou variantou klasického odsavače s minimální prostorovou náročností"
 
 msgid "The telescopic hood is very elegant and practical variant of the classical extractor with minimum space requirements, making it suitable for small kitchens. Stainless steel front bar with rocker switch for easy operation. <h2> Reasons to opt just for telescopic cooker hood Concept OPV-3260: </h2> <ol> <li> Performance is the most important parameter hoods and should be at least equal to ten times the volume of the room. Telescopic cooker hood Brand Concept OPV-3260 will surprise you <strong> output of 198 m3 per hour </strong>. </li> <li> Model AL-3260 is equipped with two mA practical metal grease filters, whose maintenance is very easy and unlimited lifespan. If you can not pay out of steam, you can choose instead of exhaust classic <strong> recirculation system </strong> using two carbon filters, which can be bought (kat.číslo: 61990005). </li> </ol> <h2> Specifications: </h2> <ul> <li> Height: 175 mm </li> <li> Width: 600 mm </li> <li> Depth: 310-470 mm </li> <li> Accessories: backflow preventer </li> <li> Stainless steel front bar </li> <li> Ability to upper exhaust or recirculation </li> <li> Rocker Switch </li> <li> 2 power levels </li> <li> Max. Performance 198 m3 / h. </li> <li> Max.hlučnost the highest level of 66 db (A) </li> <li> The bulb 40 W </li> <li> 2x the grease filter </li> <li> diameter: 120 mm </li> </ul> <h2> Detailed description: </h2> <ul> <li> Optional Accessories: 2x carbon filter 61990005 </li> <li> 1 motor / fan </li> <li> Minimum distance from electric hob 650 mm </li> <li> Minimum distance from gas hob: 750 mm </li> <li> Dimensions for installation (HxWxD): 133 x 560 x 272 mm </li> <li> Net weight: 5.9 kg </li> <li> Voltage: 230 V ~ 50Hz </li> <li> Power: 150 W </li> <li> Cord Length: 2.2 m </li> </ul>"
-msgstr "<p>Výsuvný odsavač par je velice elegantní a praktickou variantou klasického odsavače s minimální prostorovou náročností, proto je vhodný i pro malé kuchyně. Nerezová přední lišta s kolébkovým přepínačem umožňuje snadné ovládání.</p><br /><br /><h2>Důvody, proč se rozhodnout právě pro výsuvný odsavač par Concept OPV-3260:</h2><br /><br /><ol><li>Výkon je nejdůležitějším parametrem odsavačů  a měl by odpovídat minimálně desetinásobku objemu místnosti. Výsuvný odsavač par značky Concept  OPV-3260 Vás překvapí <strong>výkonem 198 m3 za hodinu</strong>.</li><li>Model OPV-3260 je vybaven <strong>dvěma</strong> praktickými <strong>kovovými filtry proti mastnotám</strong>, jejichž údržba je velice snadná a životnost neomezená. Pokud nemáte možnost odvést páry ven, můžete zvolit namísto klasického odtahu <strong>systém recirkulace</strong> s užitím 2 uhlíkových filtrů, které lze dokoupit (kat.číslo: 61990005).</li></ol><br /><h2>Technické parametry:</h2><br /><br /><ul><li>Výška: 175 mm</li><li>Šířka: 600 mm</li><li>Hloubka: 310-470 mm</li><li>Příslušenství: zpětná klapka</li><li>Nerezová přední lišta</li><li>Možnost horního odtahu nebo recirkulace</li><li>Kolébkový přepínač</li><li>2 stupně výkonu</li><li>Max. výkon: 198 m3/hod.</li><li>Max.hlučnost na nejvyšším stupni 66dB (A)</li><li>Žárovka 40 W</li><li>2x kovový filtr proti mastnotám</li><li>Průměr odtahu: 120 mm</li></ul><br /><h2>Detailní popis:</h2><br /><ul><li>Volitelné příslušenství: 2x uhlíkový filtr 61990005</li><li>1 motor/ventilátor</li><li>Minimální vzdálenost od elektrické varné desky: 650 mm</li><li>Minimální vzdálenost od plynové varné desky: 750 mm</li><li>Rozměry pro zabudování (vxšxh): 133 x 560 x 272 mm</li><li>Netto hmotnost: 5,9 kg</li><li>Napětí: 230 V ~ 50 Hz</li><li>Příkon: 150 W</li><li>Délka přívodního kabelu: 2,2 m</li></ul>"
+msgstr "<p>Výsuvný odsavač par je velice elegantní a praktickou variantou klasického odsavače s minimální prostorovou náročností, proto je vhodný i pro malé kuchyně. Nerezová přední lišta s kolébkovým přepínačem umožňuje snadné ovládání.</p><br /><br /><h2>Důvody, proč se rozhodnout právě pro výsuvný odsavač par Concept OPV-3260:</h2><br /><br /><ol><li>Výkon je nejdůležitějším parametrem odsavačů  a měl by odpovídat minimálně desetinásobku objemu místnosti. Výsuvný odsavač par značky Concept  OPV-3260 Vás překvapí <strong>výkonem 198 m3 za hodinu</strong>.</li><li>Model OPV-3260 je vybaven <strong>dvěma</strong> praktickými <strong>kovovými filtry proti mastnotám</strong>, jejichž údržba je velice snadná a životnost neomezená. Pokud nemáte možnost odvést páry ven, můžete zvolit namísto klasického odtahu <strong>systém recirkulace</strong> s užitím 2 uhlíkových filtrů, které lze dokoupit (kat. číslo: 61990005).</li></ol><br /><h2>Technické parametry:</h2><br /><br /><ul><li>Výška: 175 mm</li><li>Šířka: 600 mm</li><li>Hloubka: 310-470 mm</li><li>Příslušenství: zpětná klapka</li><li>Nerezová přední lišta</li><li>Možnost horního odtahu nebo recirkulace</li><li>Kolébkový přepínač</li><li>2 stupně výkonu</li><li>Max. výkon: 198 m3/hod.</li><li>Max. hlučnost na nejvyšším stupni 66dB (A)</li><li>Žárovka 40 W</li><li>2x kovový filtr proti mastnotám</li><li>Průměr odtahu: 120 mm</li></ul><br /><h2>Detailní popis:</h2><br /><ul><li>Volitelné příslušenství: 2x uhlíkový filtr 61990005</li><li>1 motor/ventilátor</li><li>Minimální vzdálenost od elektrické varné desky: 650 mm</li><li>Minimální vzdálenost od plynové varné desky: 750 mm</li><li>Rozměry pro zabudování (vxšxh): 133 x 560 x 272 mm</li><li>Netto hmotnost: 5,9 kg</li><li>Napětí: 230 V ~ 50 Hz</li><li>Příkon: 150 W</li><li>Délka přívodního kabelu: 2,2 m</li></ul>"
 
 msgid "The television works well, but the remote control buttons could be easier to read."
 msgstr "Televize funguje dobře, ale tlačítka na dálkovém ovladači by mohla být lépe čitelná."
@@ -2540,7 +2540,7 @@ msgid "Tomorrow will be 20% discount for all items"
 msgstr "Zítra bude 20% sleva na všechny produkty"
 
 msgid "Toner for MC861/ 851, 7000 pages"
-msgstr "OKI MC861cdxn+, barevná A3 34/26 ppm ProQ2400 dpi PCL/PS,USB 2.0,LPT,LAN"
+msgstr "OKI MC861cdxn+, barevná A3 34/26 ppm ProQ2400 dpi PCL/PS, USB 2.0, LPT, LAN"
 
 msgid "Toys"
 msgstr "Hračky"
@@ -2609,7 +2609,7 @@ msgid "Video"
 msgstr "Video"
 
 msgid "Video materials"
-msgstr "Video materiály"
+msgstr "Videomateriály"
 
 msgid "Viewfinder type"
 msgstr "Typ hledáčku"
@@ -2669,7 +2669,7 @@ msgid "Welcome to the Demo shop press centre. Here you can find company informat
 msgstr "Vítejte v tiskovém centru Demo shopu. Najdete zde informace o společnosti, výběry produktů, obrazové materiály a kontakty pro média."
 
 msgid "Well known USB cable with A and micro B connectors."
-msgstr "Značkový USB kabel s koncovkami A a micro B, délka kabelu 1 metr, vhodné k vybraným mobilním zařízením a fotoaparátům."
+msgstr "Značkový USB kabel s koncovkami A a micro B, délka kabelu 1 metr, vhodný k vybraným mobilním zařízením a fotoaparátům."
 
 msgid "What artificial intelligence changes in home electronics"
 msgstr "Co mění umělá inteligence v domácí elektronice"
@@ -2738,7 +2738,7 @@ msgid "Xtreamer SW4 is all-encompassing amusement system, bringing fun to your T
 msgstr "Xtreamer SW4 je ucelený systém domácí zábavy, který přináší do Vaší televize zábavu, hry, filmy a mnoho dalších funkcí"
 
 msgid "Xtreamer SW4 is all-encompassing amusement system, bringing fun to your TV. Games, movies and many more functions in HD quality"
-msgstr "Xtreamer SW4 je ucelený systém domácí zábavy, který přináší do Vaší televize zábavu, hry, filmy a mnoho dalších funkcí v HD rozlišení až 1080P. Navíc je osazen tunerem DVBT/DVBT2 pro příjem digitálního vysílání. S pomocí technologií AirPlay, MiraCast nebo DLNA můžete streamovat video, hudbu a fotky přímo z Vašeho tabletu nebo mobilného telefonu na televizi."
+msgstr "Xtreamer SW4 je ucelený systém domácí zábavy, který přináší do Vaší televize zábavu, hry, filmy a mnoho dalších funkcí v HD rozlišení až 1080P. Navíc je osazen tunerem DVBT/DVBT2 pro příjem digitálního vysílání. S pomocí technologií AirPlay, MiraCast nebo DLNA můžete streamovat video, hudbu a fotky přímo z Vašeho tabletu nebo mobilního telefonu na televizi."
 
 msgid "Xtreamer SW5"
 msgstr "Xtreamer SW5"
@@ -2747,10 +2747,10 @@ msgid "Xtreamer SW5 is all-encompassing amusement system, bringing fun to your T
 msgstr "Xtreamer SW5 je ucelený systém domácí zábavy, který přináší do Vaší televize zábavu, hry, filmy a mnoho dalších funkcí"
 
 msgid "Xtreamer SW5 is all-encompassing amusement system, bringing fun to your TV. Games, movies and many more functions in HD quality"
-msgstr "Xtreamer SW5 je ucelený systém domácí zábavy, který přináší do Vaší televize zábavu, hry, filmy a mnoho dalších funkcí v HD rozlišení až 1080P. Navíc je osazen tunerem DVBT/DVBT2 pro příjem digitálního vysílání. S pomocí technologií AirPlay, MiraCast nebo DLNA můžete streamovat video, hudbu a fotky přímo z Vašeho tabletu nebo mobilného telefonu na televizi."
+msgstr "Xtreamer SW5 je ucelený systém domácí zábavy, který přináší do Vaší televize zábavu, hry, filmy a mnoho dalších funkcí v HD rozlišení až 1080P. Navíc je osazen tunerem DVBT/DVBT2 pro příjem digitálního vysílání. S pomocí technologií AirPlay, MiraCast nebo DLNA můžete streamovat video, hudbu a fotky přímo z Vašeho tabletu nebo mobilního telefonu na televizi."
 
 msgid "YENKEE YSP 1005WH white"
-msgstr "YENKEE YSP 1005WH bílé"
+msgstr "YENKEE YSP 1005WH bílý"
 
 msgid "Yes"
 msgstr "Ano"
@@ -2813,13 +2813,13 @@ msgid "description of Electronics in red seo category"
 msgstr "popis 'Elektronika v červené' seo kategorie"
 
 msgid "description of Electronics with LED technology and size 30 inch in sale seo category"
-msgstr "popis 'elektronika s LED technologií a velikosti 30 palců ve slevě' seo kategorie"
+msgstr "popis 'elektronika s LED technologií a velikostí 30 palců ve slevě' seo kategorie"
 
 msgid "description of Electronics without HDMI in sale seo category"
 msgstr "popis 'Elektronika bez HDMI ve slevě' seo kategorie"
 
 msgid "description of Full HD Electronics with LED technology and USB seo category"
-msgstr "popis 'Full HD elekronika s LED technologií a USB' seo kategorie"
+msgstr "popis 'Full HD elektronika s LED technologií a USB' seo kategorie"
 
 msgid "description of New computers with USB seo category"
 msgstr "popis 'Nové počítače s USB' seo kategorie"
@@ -2831,7 +2831,7 @@ msgid "description of TV, audio in sale seo category"
 msgstr "popis 'Televize a audio ve slevě' seo kategorie"
 
 msgid "description of TV, audio plasma with HDMI seo category"
-msgstr "popis 'Televize a audie s plasmovou technologií a HDMI' seo kategorie"
+msgstr "popis 'Televize a audio s plasmovou technologií a HDMI' seo kategorie"
 
 msgid "electronics-color-black"
 msgstr "elektro-barva-cerna"
@@ -2900,10 +2900,10 @@ msgid "meta description of Electronics in red seo category"
 msgstr "meta popis 'Elektronika v červené' seo kategorie"
 
 msgid "meta description of Electronics with LED technology and size 30 inch in sale seo category"
-msgstr "meta popis 'elektronika s LED technologií a velikosti 30 palců ve slevě' seo kategorie"
+msgstr "meta popis 'elektronika s LED technologií a velikostí 30 palců ve slevě' seo kategorie"
 
 msgid "meta description of Full HD Electronics with LED technology and USB seo category"
-msgstr "meta popis 'Full HD elekronika s LED technologií a USB' seo kategorie"
+msgstr "meta popis 'Full HD elektronika s LED technologií a USB' seo kategorie"
 
 msgid "meta description of New computers with USB seo category"
 msgstr "meta popis 'Nové počítače s USB' seo kategorie"
@@ -2915,7 +2915,7 @@ msgid "meta description of TV, audio in sale seo category"
 msgstr "meta popis 'Televize a audio ve slevě' seo kategorie"
 
 msgid "meta description of TV, audio plasma with HDMI seo category"
-msgstr "meta popis 'Televize a audio ve slevě' seo kategorie"
+msgstr "meta popis 'Televize a audio s plasmovou technologií a HDMI' seo kategorie"
 
 msgid "metal"
 msgstr "kov"
@@ -2960,13 +2960,13 @@ msgid "short description of Electronics in red seo category"
 msgstr "krátký popis 'Elektronika v červené' seo kategorie"
 
 msgid "short description of Electronics with LED technology and size 30 inch in sale seo category"
-msgstr "krátký popis 'elektronika s LED technologií a velikosti 30 palců ve slevě' seo kategorie"
+msgstr "krátký popis 'elektronika s LED technologií a velikostí 30 palců ve slevě' seo kategorie"
 
 msgid "short description of Electronics without HDMI in sale seo category"
 msgstr "krátký popis 'Elektronika bez HDMI ve slevě' seo kategorie"
 
 msgid "short description of Full HD Electronics with LED technology and USB seo category"
-msgstr "krátký popis 'Full HD elekronika s LED technologií a USB' seo kategorie"
+msgstr "krátký popis 'Full HD elektronika s LED technologií a USB' seo kategorie"
 
 msgid "short description of New computers with USB seo category"
 msgstr "krátký popis 'Nové počítače s USB' seo kategorie"
@@ -2978,13 +2978,13 @@ msgid "short description of TV, audio in sale seo category"
 msgstr "krátký popis 'Televize a audio ve slevě' seo kategorie"
 
 msgid "short description of TV, audio plasma with HDMI seo category"
-msgstr "krátký popis 'Televize a audio ve slevě' seo kategorie"
+msgstr "krátký popis 'Televize a audio s plasmovou technologií a HDMI' seo kategorie"
 
 msgid "t"
 msgstr ""
 
 msgid "the Czech Post will try to deliver your parcel on time, but it will not succeed and despite the constant presence of your person at home, it will not catch you and you will have to pick up the parcel personally at the counter. Here, however, you have to endure an endlessly long line and an eternally grumpy lady postman."
-msgstr "Česká pošta se pokusí doručit Vaši zásilku včas, avšak to se jí nepovede a i přes neustálou přítomnost Vaší osoby doma, Vás nezastihne a budete muset osobně vyzvednout zásilku na přepážce. Zde však musíte vytrpět nekonečně dlouhou řadu a věčně mrzutou paní pošťačku."
+msgstr "Česká pošta se pokusí doručit Vaši zásilku včas, avšak to se jí nepovede a i přes neustálou přítomnost Vaší osoby doma Vás nezastihne a budete muset osobně vyzvednout zásilku na přepážce. Zde však musíte vytrpět nekonečně dlouhou řadu a věčně mrzutou paní pošťačku."
 
 msgid "title - First subsection %locale%"
 msgstr "Nákupní rádce | Demo obchod"
@@ -3005,10 +3005,10 @@ msgid "title of Electronics in red seo category"
 msgstr "titulek 'Elektronika v červené' seo kategorie"
 
 msgid "title of Electronics with LED technology and size 30 inch in sale seo category"
-msgstr "titulek 'elektronika s LED technologií a velikosti 30 palců ve slevě' seo kategorie"
+msgstr "titulek 'elektronika s LED technologií a velikostí 30 palců ve slevě' seo kategorie"
 
 msgid "title of Full HD Electronics with LED technology and USB seo category"
-msgstr "titulek 'Full HD elekronika s LED technologií a USB' seo kategorie"
+msgstr "titulek 'Full HD elektronika s LED technologií a USB' seo kategorie"
 
 msgid "title of New computers with USB seo category"
 msgstr "titulek 'Nové počítače s USB' seo kategorie"
@@ -3020,7 +3020,7 @@ msgid "title of TV, audio in sale seo category"
 msgstr "titulek 'Televize a audio ve slevě' seo kategorie"
 
 msgid "title of TV, audio plasma with HDMI seo category"
-msgstr "titulek 'Televize a audio ve slevě' seo kategorie"
+msgstr "titulek 'Televize a audio s plasmovou technologií a HDMI' seo kategorie"
 
 msgid "tv-audio-from-cheapest"
 msgstr "televize-audio-nejlevnejsi"

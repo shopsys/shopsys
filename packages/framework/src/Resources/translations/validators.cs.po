@@ -20,10 +20,10 @@ msgid "Address {{ url }} already exists."
 msgstr "Adresa {{ url }} již existuje."
 
 msgid "Administrator with email \"{{ value }}\" is already registered"
-msgstr "Aministrátor s e-mailem \"{{ value }}\" je již registrován"
+msgstr "Administrátor s e-mailem \"{{ value }}\" je již registrován"
 
 msgid "Administrator with user name \"{{ value }}\" is already registered"
-msgstr "Aministrátor s uživatelským jménem \"{{ value }}\" je již registrován"
+msgstr "Administrátor s uživatelským jménem \"{{ value }}\" je již registrován"
 
 msgid "Amount of money should be greater than or equal to zero."
 msgstr "Tato částka musí být větší nebo rovna nule."
@@ -260,7 +260,7 @@ msgid "Please enter VAT in correct format."
 msgstr "Prosím zadejte DPH v platném formátu"
 
 msgid "Please enter VAT name"
-msgstr "Vyplňte prosím název dph"
+msgstr "Vyplňte prosím název DPH"
 
 msgid "Please enter VAT rate"
 msgstr "Vyplňte prosím výši DPH"
@@ -434,7 +434,7 @@ msgid "Please enter order status name in all languages"
 msgstr "Vyplňte prosím název stavu objednávky ve všech jazycích"
 
 msgid "Please enter page URL"
-msgstr "Odkaz musí být platnou URL adresou"
+msgstr "Vyplňte prosím URL stránky"
 
 msgid "Please enter page content"
 msgstr "Vyplňte prosím text stránky"
@@ -560,10 +560,10 @@ msgid "Please enter valid email"
 msgstr "Vyplňte prosím platný e-mail"
 
 msgid "Please enter valid from date"
-msgstr "Vyplňte prosím platné datum od"
+msgstr "Vyplňte prosím datum platnosti od"
 
 msgid "Please enter valid to date"
-msgstr "Vyplňte prosím platné datum do"
+msgstr "Vyplňte prosím datum platnosti do"
 
 msgid "Please enter video ID"
 msgstr "Prosím vyplňte ID videa"
@@ -674,13 +674,13 @@ msgid "Quantity of \"%itemName%\" item must not be greater than the ordered quan
 msgstr "Množství položky \"%itemName%\" nesmí být vyšší než objednané množství (%orderedQuantity%)"
 
 msgid "Redirect target must be relative path (with leading slash) or absolute path starting by protocol (http:// or https://)"
-msgstr "Cíl přesměrování musí být relativní cesta (začínající lomítkem) nebo absolutni cesta začínající protokolem (http:// nebo https://)"
+msgstr "Cíl přesměrování musí být relativní cesta (začínající lomítkem) nebo absolutní cesta začínající protokolem (http:// nebo https://)"
 
 msgid "Same title complement is used on another domain"
 msgstr "Stejný doplněk titulku už je používán na jiné doméně"
 
 msgid "Seo page with slug {{ pageSlug }} already exists"
-msgstr "Seo stránka se slugem {{ pageSlug }} již existuje"
+msgstr "SEO stránka se slugem {{ pageSlug }} již existuje"
 
 msgid "Shipping group name cannot be longer than {{ limit }} characters"
 msgstr "Název skupiny doprav nesmí být delší než {{ limit }} znaků"

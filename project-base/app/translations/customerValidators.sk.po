@@ -23,7 +23,7 @@ msgid "Please enter valid email"
 msgstr "Prosím, zadajte platný e-mail"
 
 msgid "Please enter your email address"
-msgstr "Prosím, zadajte vašu e-mailovú adresu"
+msgstr "Prosím, zadajte svoju e-mailovú adresu"
 
 msgid "Provided hash is not valid."
 msgstr "Poskytnutý hash nie je platný."

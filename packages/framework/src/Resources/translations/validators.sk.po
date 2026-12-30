@@ -41,19 +41,19 @@ msgid "BIC/Swift cannot be longer than {{ limit }} characters."
 msgstr "BIC/Swift nemôže byť dlhší ako {{ limit }} znakov."
 
 msgid "Bank account number can contain only letters, numbers, slashes and dashes"
-msgstr "Číslo bankového účtu môže obsahovať len písmená, čísla, lomítka a pomĺčky"
+msgstr "Číslo bankového účtu môže obsahovať len písmená, čísla, lomítka a pomlčky"
 
 msgid "Bank account number cannot be longer than {{ limit }} characters"
-msgstr "Číslo bankového účtu nemôže byť dlþhšie ako {{ limit }} znakov"
+msgstr "Číslo bankového účtu nemôže byť dlhšie ako {{ limit }} znakov"
 
 msgid "Billing address company number {{ company_number }} already exists for domain {{ domain_id }}."
-msgstr "Fakturačné číslo spoločnosti {{ company_number }} už existuje pre doménu {{ domain_id }}."
+msgstr "IČO spoločnosti {{ company_number }} už existuje pre doménu {{ domain_id }}."
 
 msgid "Canonical URL must be an absolute https:// URL"
 msgstr "Canonical URL musí byť absolútna adresa začínajúca https://"
 
 msgid "Catalog number cannot be longer than {{ limit }} characters"
-msgstr "Katalógové číslo nemôže byť dlþhšie ako {{ limit }} znakov"
+msgstr "Katalógové číslo nemôže byť dlhšie ako {{ limit }} znakov"
 
 msgid "Choose image"
 msgstr "Vyberte obrázok"
@@ -401,7 +401,7 @@ msgid "Please enter link URL"
 msgstr "Prosím, zadajte URL adresu odkazu"
 
 msgid "Please enter login"
-msgstr "Prosím, zadajte prihlásenie"
+msgstr "Prosím, zadajte prihlasovacie meno"
 
 msgid "Please enter name"
 msgstr "Prosím, zadajte názov"
@@ -578,7 +578,7 @@ msgid "Please enter withdrawal deadline."
 msgstr "Prosím, zadajte lehotu na odstúpenie od zmluvy"
 
 msgid "Please enter withdrawal instructions."
-msgstr "Prosím, zadajte pokyny po odstúpenie"
+msgstr "Prosím, zadajte pokyny po odstúpení."
 
 msgid "Please enter zip code"
 msgstr "Prosím, zadajte PSČ"

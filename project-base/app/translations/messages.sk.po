@@ -14,13 +14,13 @@ msgid "Insert variable"
 msgstr "Vložiť premennú"
 
 msgid "Insert your text here"
-msgstr "Sem vložte váš text"
+msgstr "Sem vložte svoj text"
 
 msgid "Mandatory variables"
 msgstr "Povinné premenné"
 
 msgid "No products are set. Please add some in the component settings."
-msgstr "Žiadne produkty nie sú nastavené. Prosím, pridajte niektoré v nastaveniach komponentu."
+msgstr "Žiadne produkty nie sú nastavené. Prosím, pridajte nejaké v nastaveniach komponentu."
 
 msgid "Optional variables"
 msgstr "Voliteľné premenné"
