@@ -154,7 +154,6 @@ class IntlCurrencyRepository extends BaseCurrencyRepository
         'UGX',
         'USD',
         'UYU',
-        'UYW',
         'UZS',
         'VED',
         'VES',
