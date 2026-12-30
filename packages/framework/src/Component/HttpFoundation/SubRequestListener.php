@@ -41,7 +41,8 @@ class SubRequestListener
     {
         if ($event->isMainRequest()) {
             if ($this->redirectResponse !== null) {
-                $this->redirectResponse->send();
+                $event->setResponse($this->redirectResponse);
+                $this->redirectResponse = null;
             }
         } else {
             $this->processSubResponse($event->getResponse());
