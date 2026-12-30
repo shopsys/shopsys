@@ -16,6 +16,11 @@
     <a href="{{ url('admin_administrator_edit', { id: row.a.id }) }}">{{ value }}</a>
 {% endblock %}
 
+{% block grid_value_cell_id_twoFactorAuthentication %}
+    {% set value = value is not null %}
+    {{ block('grid_value_cell_type_boolean') }}
+{% endblock %}
+
 {% block grid_value_cell_id_superadmin %}
     {% if value %}
         <span class="badge bg-red-lt text-red-lt-fg">{{ 'Yes'|trans }}</span>

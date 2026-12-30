@@ -67,6 +67,9 @@ msgstr "---"
 msgid "0"
 msgstr ""
 
+msgid "2FA"
+msgstr "2FA"
+
 msgid "301 (Permanent redirect)"
 msgstr "301 (Trvalé presmerovanie)"
 

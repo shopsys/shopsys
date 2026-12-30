@@ -67,6 +67,9 @@ msgstr ""
 msgid "0"
 msgstr ""
 
+msgid "2FA"
+msgstr ""
+
 msgid "301 (Permanent redirect)"
 msgstr ""
 
