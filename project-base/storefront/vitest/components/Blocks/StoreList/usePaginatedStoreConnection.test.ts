@@ -19,6 +19,9 @@ vi.mock('store/useSessionStore', () => ({
             updateCoordinates: (coordinates: { latitude: number; longitude: number } | null) => {
                 testState.defaultCoordinates = coordinates;
             },
+            turnOffLocation: () => {
+                testState.defaultCoordinates = null;
+            },
         }),
 }));
 
@@ -31,7 +34,7 @@ vi.mock('urql', () => ({
     useQuery: ({ variables }: { variables: Record<string, unknown> }) => {
         testState.queryVariables.push(variables);
 
-        return [{ data: undefined, fetching: false, error: undefined }];
+        return [{ data: undefined, fetching: false, error: undefined }, vi.fn()];
     },
 }));
 
@@ -143,8 +146,33 @@ describe('usePaginatedStoreConnection', () => {
         });
 
         expect(result.current.searchTextValue).toBe('');
-        expect(result.current.userLocation.isButtonVisible).toBe(false);
+        expect(result.current.userLocation.isSortedByUserLocation).toBe(true);
         expect(getLatestQueryVariables()).toMatchObject({ searchText: null, coordinates: browserCoordinates });
+    });
+
+    test('returns the stores to their original order once the location is turned off', () => {
+        const { result, rerender } = renderStoreConnectionHook();
+        expect(getLatestQueryVariables()).toMatchObject({ coordinates: KNOWN_COORDINATES });
+
+        act(() => result.current.userLocation.turnOffUserLocation());
+        rerender();
+
+        expect(result.current.userLocation.isSortedByUserLocation).toBe(false);
+        expect(getLatestQueryVariables()).toMatchObject({ coordinates: null });
+    });
+
+    test('follows the location turned off in another list, but keeps the place chosen on the map', () => {
+        const chosenPlace: TypeCoordinates = { latitude: 48.1, longitude: 17.1 };
+        const sortedByLocation = renderStoreConnectionHook();
+        const sortedByChosenPlace = renderStoreConnectionHook();
+        act(() => sortedByChosenPlace.result.current.setUserCoordinates(chosenPlace));
+
+        testState.defaultCoordinates = null;
+        sortedByLocation.rerender();
+        expect(getLatestQueryVariables()).toMatchObject({ coordinates: null });
+
+        sortedByChosenPlace.rerender();
+        expect(getLatestQueryVariables()).toMatchObject({ coordinates: chosenPlace });
     });
 
     test('keeps the searched text and its results when the location is not available', async () => {

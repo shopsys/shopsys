@@ -23,6 +23,8 @@ export type StoreListUserLocation = {
     isSortedByUserLocation: boolean;
     /** Resolves to false when the browser does not provide the location */
     sortStoresByUserLocation: () => Promise<boolean>;
+    /** Returns the stores to their original order */
+    turnOffUserLocation: () => void;
 };
 
 type UsePaginatedStoreConnectionProps<TData, TAdditionalQueryVariables extends Record<string, unknown>> = {
@@ -51,11 +53,13 @@ export const usePaginatedStoreConnection = <
         coordinates: defaultUserCoordinates,
         isGeolocationSupported,
         requestUserCoordinates,
+        turnOffLocation,
     } = useUserCoordinates();
     const [searchTextValue, setSearchTextValue] = useState<string>('');
     const latestSearchTextValueRef = useRef(searchTextValue);
     // the coordinates can be overridden locally (e.g. by clicking a map marker), the shared ones are just the default
     const [userCoordinates, setUserCoordinates] = useState<TypeCoordinates | null>(defaultUserCoordinates);
+    const [appliedDefaultCoordinates, setAppliedDefaultCoordinates] = useState(defaultUserCoordinates);
     const [userLocationStatus, setUserLocationStatus] = useState<'idle' | 'locating' | 'failed'>('idle');
     const [isLoadingMoreStores, setIsLoadingMoreStores] = useState(false);
     const [loadMoreStoresError, setLoadMoreStoresError] = useState<CombinedError | undefined>();
@@ -66,9 +70,13 @@ export const usePaginatedStoreConnection = <
     const [appliedSearchTextValue, setAppliedSearchTextValue] = useState(normalizedSearchTextValue);
 
     // Set during the render and not in an effect, so the new coordinates never meet the stores sorted by the old ones.
-    // The shared coordinates only fill the gap, a local override made in the meantime has to survive them.
-    if (userCoordinates === null && defaultUserCoordinates !== null) {
-        setUserCoordinates(defaultUserCoordinates);
+    // Another list may have changed or turned off the shared coordinates, but a local override has to survive that.
+    if (defaultUserCoordinates !== appliedDefaultCoordinates) {
+        setAppliedDefaultCoordinates(defaultUserCoordinates);
+
+        if (userCoordinates === null || userCoordinates === appliedDefaultCoordinates) {
+            setUserCoordinates(defaultUserCoordinates);
+        }
     }
 
     if (normalizedSearchTextValue !== appliedSearchTextValue) {
@@ -93,7 +101,10 @@ export const usePaginatedStoreConnection = <
     );
     const queryKey = JSON.stringify(queryVariables);
     const queryKeyRef = useRef(queryKey);
-    const [{ data, fetching, stale, error: storeConnectionQueryError }] = useQuery<TData, QueryVariables>({
+    const [{ data, fetching, stale, error: storeConnectionQueryError }, refetchStoreConnection] = useQuery<
+        TData,
+        QueryVariables
+    >({
         query: queryDocument,
         variables: queryVariables,
         requestPolicy,
@@ -103,6 +114,7 @@ export const usePaginatedStoreConnection = <
     const [stores, setStores] = useState<TypeListedStoreConnectionFragment | null>(
         () => getStoreConnectionFromData(data) ?? null,
     );
+    const [storesQueryKey, setStoresQueryKey] = useState(queryKey);
 
     // Set during the render, so the stores are never one render behind the end of the fetching. The data are compared
     // instead of the store connection, because the callback may return a new object on every call.
@@ -113,6 +125,7 @@ export const usePaginatedStoreConnection = <
 
         if (firstPageOfStores) {
             setStores(firstPageOfStores);
+            setStoresQueryKey(queryKey);
             setLoadMoreStoresError(undefined);
         }
     }
@@ -134,7 +147,7 @@ export const usePaginatedStoreConnection = <
     const sortStoresByUserLocation = async () => {
         setUserLocationStatus('locating');
 
-        const requestedUserCoordinates = await requestUserCoordinates();
+        const requestedUserCoordinates = (await requestUserCoordinates()) ?? defaultUserCoordinates;
         // a text typed while the browser was locating the visitor is newer than the click, so it stays and decides the order
         const hasSearchTextChanged = latestSearchTextValueRef.current !== searchTextValue;
 
@@ -219,16 +232,31 @@ export const usePaginatedStoreConnection = <
         stores,
     ]);
 
+    const retryLoadingStores = () => {
+        if (loadMoreStoresError !== undefined) {
+            void loadMoreStores();
+
+            return;
+        }
+
+        refetchStoreConnection({ requestPolicy: 'network-only' });
+    };
+
     const isSortedByUserLocation =
         defaultUserCoordinates !== null && userCoordinates === defaultUserCoordinates && !isDistanceFromSearchText;
 
     const userLocation: StoreListUserLocation = {
-        isButtonVisible: isGeolocationSupported && defaultUserCoordinates === null,
+        isButtonVisible: isGeolocationSupported,
         isLocating: userLocationStatus === 'locating',
         hasFailed: userLocationStatus === 'failed',
         isSortedByUserLocation,
         sortStoresByUserLocation,
+        turnOffUserLocation: turnOffLocation,
     };
+    // the failed attempt is over once the stores are being loaded again
+    const currentQueryError = isStoreConnectionFetching ? undefined : storeConnectionQueryError;
+    // the stores of the previous search would look like the result of the failed one
+    const areStoresOutdated = currentQueryError !== undefined && storesQueryKey !== queryKey;
 
     return {
         data,
@@ -238,11 +266,12 @@ export const usePaginatedStoreConnection = <
         isInitialStoresFetching: isStoreConnectionFetching && stores === null,
         isLoadingMoreStores,
         loadMoreStores,
+        retryLoadingStores,
         searchTextValue,
         setSearchTextValue: searchStoresByText,
         setUserCoordinates,
-        storeConnectionError: storeConnectionQueryError ?? loadMoreStoresError,
-        stores,
+        storeConnectionError: currentQueryError ?? loadMoreStoresError,
+        stores: areStoresOutdated ? null : stores,
         userCoordinates,
         userLocation,
     };

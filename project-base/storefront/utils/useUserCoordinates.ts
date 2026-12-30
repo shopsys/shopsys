@@ -36,11 +36,13 @@ const isGeolocationPermissionGranted = async () => {
  *
  * The browser is asked on its own only when the visitor has already granted the permission. Otherwise the
  * coordinates have to be requested by `requestUserCoordinates` from a click, so the page never opens
- * the permission prompt by itself.
+ * the permission prompt by itself. The coordinates turned off by the visitor also wait for the next click.
  */
 export const useUserCoordinates = () => {
     const coordinates = useSessionStore((s) => s.coordinates);
+    const isLocationTurnedOff = useSessionStore((s) => s.isLocationTurnedOff);
     const updateCoordinates = useSessionStore((s) => s.updateCoordinates);
+    const turnOffLocation = useSessionStore((s) => s.turnOffLocation);
     const [isGeolocationSupported, setIsGeolocationSupported] = useState(true);
     const areCoordinatesUnknown = coordinates === null;
 
@@ -65,6 +67,10 @@ export const useUserCoordinates = () => {
             return undefined;
         }
 
+        if (isLocationTurnedOff) {
+            return undefined;
+        }
+
         let isCancelled = false;
 
         const requestAlreadyPermittedCoordinates = async () => {
@@ -80,7 +86,7 @@ export const useUserCoordinates = () => {
         return () => {
             isCancelled = true;
         };
-    }, [areCoordinatesUnknown, requestUserCoordinates]);
+    }, [areCoordinatesUnknown, isLocationTurnedOff, requestUserCoordinates]);
 
-    return { coordinates, isGeolocationSupported, requestUserCoordinates };
+    return { coordinates, isGeolocationSupported, requestUserCoordinates, turnOffLocation };
 };

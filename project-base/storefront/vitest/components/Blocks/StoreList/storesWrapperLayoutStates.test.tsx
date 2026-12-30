@@ -3,7 +3,9 @@ import { StoresWrapper } from 'components/Blocks/StoreList/StoresWrapper';
 import type { StoreListUserLocation } from 'components/Blocks/StoreList/usePaginatedStoreConnection';
 import { TIDs } from 'cypress/tids';
 import { TypeListedStoreConnectionFragment } from 'graphql/requests/stores/fragments/ListedStoreConnectionFragment.generated';
+import { TypeStoreOpeningStatusEnum } from 'graphql/types';
 import { type ReactNode } from 'react';
+import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const testState = vi.hoisted(() => ({
@@ -26,9 +28,17 @@ vi.mock('store/useSessionStore', () => ({
         }),
 }));
 
+vi.mock('utils/formatting/useDisplayTimezone', () => ({ useDisplayTimezone: () => 'Europe/Prague' }));
+
+vi.mock('components/providers/DomainConfigProvider', () => ({
+    useDomainConfig: () => ({ defaultLocale: 'en' }),
+}));
+
 vi.mock('components/Basic/GoogleMap/GoogleMap', () => ({
     GoogleMap: () => <div data-testid="google-map" />,
 }));
+
+vi.mock('components/Blocks/OpeningHours/OpeningStatusRow', () => ({ OpeningStatusRow: () => null }));
 
 vi.mock('react-infinite-scroll-component', () => ({
     default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
@@ -50,6 +60,7 @@ const userLocation: StoreListUserLocation = {
     hasFailed: false,
     isSortedByUserLocation: false,
     sortStoresByUserLocation: vi.fn(),
+    turnOffUserLocation: vi.fn(),
 };
 
 describe('StoresWrapper layout states', () => {
@@ -64,7 +75,7 @@ describe('StoresWrapper layout states', () => {
                 appliedSearchTextValue=""
                 isDistanceFromSearchText={false}
                 searchTextValue=""
-                storeConnectionErrorMessage="Stores could not be loaded. Please try again later."
+                storeConnectionErrorMessage="Stores could not be loaded."
                 stores={null}
                 userLocation={userLocation}
                 onSearchTextCallback={vi.fn()}
@@ -72,7 +83,7 @@ describe('StoresWrapper layout states', () => {
         );
 
         expect(screen.getByRole('searchbox', { name: 'City or postcode' })).toBeInTheDocument();
-        expect(screen.getByRole('alert')).toHaveTextContent('Stores could not be loaded. Please try again later.');
+        expect(screen.getByRole('alert')).toHaveTextContent('Stores could not be loaded.');
         expect(container.querySelector(`[data-tid="${TIDs.stores_map}"]`)).toBeInTheDocument();
     });
 
@@ -89,8 +100,7 @@ describe('StoresWrapper layout states', () => {
         );
 
         expect(screen.getByRole('searchbox', { name: 'City or postcode' })).toBeInTheDocument();
-        expect(screen.getByText('No stores found')).toBeInTheDocument();
-        expect(screen.getByText('Try changing the city or postcode.')).toBeInTheDocument();
+        expect(screen.getByText('We found no store for “{{ searchText }}”')).toBeInTheDocument();
         expect(screen.getByTestId('google-map')).toBeInTheDocument();
     });
 
@@ -127,5 +137,63 @@ describe('StoresWrapper layout states', () => {
         expect(
             pickupSelectionContainer.querySelector(`[data-tid="${TIDs.stores_map}"]`)?.firstElementChild,
         ).toHaveClass('vl:top-0');
+    });
+
+    test('leaves the map out of the selection of a pickup place on mobile', () => {
+        vi.stubGlobal('innerWidth', 390);
+        render(
+            <StoresWrapper
+                appliedSearchTextValue=""
+                isDistanceFromSearchText={false}
+                searchTextValue=""
+                stores={storesWithoutResults}
+                userLocation={userLocation}
+                variant="pickupSelection"
+                onSearchTextCallback={vi.fn()}
+            />,
+        );
+
+        expect(screen.queryByTestId('google-map')).not.toBeInTheDocument();
+        vi.unstubAllGlobals();
+    });
+
+    test('lists the store of the last order first with its loaded distance', () => {
+        const createStore = (name: string, distance: number | null) =>
+            ({
+                identifier: name,
+                slug: `/${name}`,
+                name,
+                city: name,
+                postcode: '',
+                latitude: '49.85',
+                longitude: '18.29',
+                distance,
+                openingHours: { status: TypeStoreOpeningStatusEnum.Open, dayOfWeek: 1, openingHoursOfDays: [] },
+            }) as unknown as StoreOrPacketeryPoint;
+        const stores = {
+            ...storesWithoutResults,
+            edges: [{ node: createStore('Ostrava', 1000) }, { node: createStore('Brno', 2000) }],
+        } as TypeListedStoreConnectionFragment;
+
+        render(
+            <StoresWrapper
+                appliedSearchTextValue=""
+                isDistanceFromSearchText={false}
+                priorityStore={createStore('Brno', null)}
+                searchTextValue=""
+                stores={stores}
+                userLocation={userLocation}
+                variant="pickupSelection"
+                onSearchTextCallback={vi.fn()}
+                onSelectStoreCallback={vi.fn()}
+            />,
+        );
+
+        const storeOptions = screen.getAllByRole('radio');
+
+        expect(storeOptions).toHaveLength(2);
+        expect(storeOptions[0]).toHaveTextContent('Brno');
+        expect(storeOptions[0]).toHaveTextContent('{{ distance }} km from you');
+        expect(storeOptions[1]).toHaveTextContent('Ostrava');
     });
 });

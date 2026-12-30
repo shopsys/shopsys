@@ -41,7 +41,11 @@ vi.mock('components/Blocks/StoreList/StoreExpandedInfo', () => ({ StoreExpandedI
 
 vi.mock('components/Blocks/OpeningHours/OpeningStatusRow', () => ({ OpeningStatusRow: () => null }));
 
-vi.mock('components/Blocks/OpeningHours/OpeningStatus', () => ({ OpeningStatus: () => null }));
+vi.mock('utils/formatting/useDisplayTimezone', () => ({ useDisplayTimezone: () => 'Europe/Prague' }));
+
+vi.mock('components/providers/DomainConfigProvider', () => ({
+    useDomainConfig: () => ({ defaultLocale: 'en' }),
+}));
 
 vi.mock('react-infinite-scroll-component', () => ({
     default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
@@ -66,6 +70,8 @@ const createStoreEdge = (name: string, { latitude, longitude }: typeof visitor) 
         identifier: name,
         slug: `/${name}`,
         name,
+        city: name,
+        postcode: '',
         latitude: `${latitude}`,
         longitude: `${longitude}`,
         distance: null,
@@ -231,6 +237,7 @@ describe('store list map movement', () => {
         expect(await screen.findByRole('alert')).toBeInTheDocument();
 
         expect(mapMovements).toEqual([[]]);
+        expect(screen.queryByText('Plzeň')).not.toBeInTheDocument();
     });
 
     test('stays in place when the visitor clicks a store that is not in the list yet', async () => {

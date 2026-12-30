@@ -5,12 +5,14 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 const testState = vi.hoisted(() => ({
     coordinates: null as { latitude: number; longitude: number } | null,
     updateCoordinates: vi.fn(),
+    isLocationTurnedOff: false,
 }));
 
 vi.mock('store/useSessionStore', () => ({
     useSessionStore: (selector: (state: unknown) => unknown) =>
         selector({
             coordinates: testState.coordinates,
+            isLocationTurnedOff: testState.isLocationTurnedOff,
             updateCoordinates: testState.updateCoordinates,
         }),
 }));
@@ -33,6 +35,7 @@ const renderUserCoordinatesHook = async () => {
 describe('useUserCoordinates', () => {
     beforeEach(() => {
         testState.coordinates = null;
+        testState.isLocationTurnedOff = false;
         testState.updateCoordinates.mockClear();
         getCurrentPosition.mockReset();
         getCurrentPosition.mockImplementation((success) =>
@@ -55,6 +58,16 @@ describe('useUserCoordinates', () => {
             timeout: 10000,
         });
         expect(testState.updateCoordinates).toHaveBeenCalledWith(pragueCoordinates);
+    });
+
+    test('does not ask on its own for the location the visitor has turned off', async () => {
+        testState.isLocationTurnedOff = true;
+        mockBrowser({ query: async () => ({ state: 'granted' }) });
+
+        const { result } = await renderUserCoordinatesHook();
+        expect(getCurrentPosition).not.toHaveBeenCalled();
+
+        await expect(result.current.requestUserCoordinates()).resolves.toEqual(pragueCoordinates);
     });
 
     test.each([

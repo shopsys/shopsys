@@ -30,6 +30,7 @@ const StoresPage: FC<ServerSidePropsType> = () => {
         isInitialStoresFetching,
         isLoadingMoreStores,
         loadMoreStores,
+        retryLoadingStores,
         searchTextValue,
         setSearchTextValue,
         setUserCoordinates,
@@ -44,7 +45,7 @@ const StoresPage: FC<ServerSidePropsType> = () => {
         pageSize: shouldLoadAllStores ? null : STORE_LIST_PAGE_SIZE,
     });
     const breadcrumbs: TypeBreadcrumbFragment[] = [{ __typename: 'Link', name: t('Department stores'), slug: '' }];
-    const storeConnectionErrorMessage = t('Stores could not be loaded. Please try again later.');
+    const storeConnectionErrorMessage = t('Stores could not be loaded.');
 
     const changeOpenNowFilter = (isActive: boolean) => {
         setIsOpenNowFilterActive(isActive);
@@ -71,6 +72,7 @@ const StoresPage: FC<ServerSidePropsType> = () => {
                 userCoordinates={userCoordinates}
                 userLocation={userLocation}
                 onLoadMoreStoresCallback={loadMoreStores}
+                onRetryCallback={retryLoadingStores}
                 onOpenNowFilterChange={changeOpenNowFilter}
                 onSearchTextCallback={setSearchTextValue}
                 onUserCoordinatesCallback={setUserCoordinates}

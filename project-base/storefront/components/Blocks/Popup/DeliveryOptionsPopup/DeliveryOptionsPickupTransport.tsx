@@ -33,6 +33,7 @@ export const DeliveryOptionsPickupTransport: FC<DeliveryOptionsPickupTransportPr
         isFetchingStores,
         isLoadingMoreStores,
         loadMoreStores,
+        retryLoadingStores,
         searchTextValue,
         setSearchTextValue,
         storeConnectionError,
@@ -68,11 +69,10 @@ export const DeliveryOptionsPickupTransport: FC<DeliveryOptionsPickupTransportPr
                     'The product is out of stock and we do not know its restocking date yet',
                 )}
                 onLoadMoreStoresCallback={loadMoreStores}
+                onRetryCallback={retryLoadingStores}
                 onSearchTextCallback={setSearchTextValue}
                 storeConnectionErrorMessage={
-                    storeConnectionError !== undefined
-                        ? t('Stores could not be loaded. Please try again later.')
-                        : undefined
+                    storeConnectionError !== undefined ? t('Stores could not be loaded.') : undefined
                 }
             />
         </div>

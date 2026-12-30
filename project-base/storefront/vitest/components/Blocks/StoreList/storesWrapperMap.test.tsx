@@ -21,6 +21,12 @@ vi.mock('store/useSessionStore', () => ({
     useSessionStore: (selector: (state: unknown) => unknown) => selector({ coordinates: testState.coordinates }),
 }));
 
+vi.mock('utils/formatting/useDisplayTimezone', () => ({ useDisplayTimezone: () => 'Europe/Prague' }));
+
+vi.mock('components/providers/DomainConfigProvider', () => ({
+    useDomainConfig: () => ({ defaultLocale: 'en' }),
+}));
+
 vi.mock('components/Basic/GoogleMap/GoogleMap', () => ({
     GoogleMap: (props: Record<string, unknown>) => {
         testState.mapProps = props;
@@ -35,8 +41,6 @@ vi.mock('components/Blocks/StoreList/StoreExpandedInfo', () => ({
 
 vi.mock('components/Blocks/OpeningHours/OpeningStatusRow', () => ({ OpeningStatusRow: () => null }));
 
-vi.mock('components/Blocks/OpeningHours/OpeningStatus', () => ({ OpeningStatus: () => null }));
-
 vi.mock('react-infinite-scroll-component', () => ({
     default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
@@ -46,6 +50,8 @@ const createStoreEdge = (name: string, latitude: string, longitude: string) => (
         identifier: name,
         slug: `/${name}`,
         name,
+        city: name,
+        postcode: '',
         latitude,
         longitude,
         distance: null,
@@ -66,6 +72,7 @@ const userLocation: StoreListUserLocation = {
     hasFailed: false,
     isSortedByUserLocation: false,
     sortStoresByUserLocation: vi.fn(),
+    turnOffUserLocation: vi.fn(),
 };
 
 const renderStoresWrapper = (props: Partial<ComponentProps<typeof StoresWrapper>> = {}) =>
