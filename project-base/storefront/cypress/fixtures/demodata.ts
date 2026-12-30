@@ -116,7 +116,7 @@ export const staticData = {
         giftTicket100czk: {
             uuid: '7a1a818d-df2a-53e8-8c12-016fb4ca781e',
             catnum: '9176544MS',
-            name: '100 Czech crowns ticket',
+            name: '100 Czech crowns voucher',
         },
         electronicGiftVoucher1000: {
             uuid: '71985848-ec01-58db-ae90-542fd1908f37',
