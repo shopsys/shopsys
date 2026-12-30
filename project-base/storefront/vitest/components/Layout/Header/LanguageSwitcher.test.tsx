@@ -32,9 +32,31 @@ test('offers translated pages and falls back to the target homepage, including a
         'href',
         'https://test2.example.com/vyrobek/',
     );
-    expect(screen.getByRole('link', { name: /^slovenčina$/i })).toHaveAttribute('href', slovakDomain.url);
+    expect(screen.getByRole('link', { name: /^slovenčina$/i })).toHaveAttribute('href', 'https://test1.example.com/sk');
     expect(screen.getByText('English').closest('[aria-current="true"]')).toHaveTextContent(/^English$/);
     expect(screen.getAllByRole('link')).toHaveLength(2);
+});
+
+test('ignores similar locale paths and links to the homepage without a trailing slash', async () => {
+    useSettingsQuery.mockReturnValue([{ data: { settings: { seo: { alternativeDomainIds: [3] } } } }]);
+    const homepage = 'https://test1.example.com/sk';
+    vi.spyOn(envConfig, 'getPublicConfigProperty').mockReturnValue([
+        defaultTestDomainConfig,
+        { ...defaultTestConfig.domains[2], url: `${homepage}/` },
+    ]);
+    render(
+        <DomainConfigProvider domainConfig={defaultTestDomainConfig}>
+            <LanguageSwitcher
+                hreflangLinks={[
+                    { hreflang: 'sk', href: `${homepage}-extra` },
+                    { hreflang: 'sk', href: homepage },
+                ]}
+            />
+        </DomainConfigProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Change language: EN$/i }));
+    expect(await screen.findByRole('link', { name: /^slovenčina$/i })).toHaveAttribute('href', homepage);
 });
 
 test('hides the switcher when the current domain has no alternatives in its group', () => {
