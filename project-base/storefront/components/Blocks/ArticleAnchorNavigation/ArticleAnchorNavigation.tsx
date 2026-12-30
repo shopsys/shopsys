@@ -1,10 +1,11 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { ArticleAnchorNavigationIndicator } from 'components/Blocks/ArticleAnchorNavigation/ArticleAnchorNavigationIndicator';
 import { useActiveArticleHeading } from 'components/Blocks/ArticleAnchorNavigation/useActiveArticleHeading';
+import { useActiveArticleLinkInView } from 'components/Blocks/ArticleAnchorNavigation/useActiveArticleLinkInView';
 import { Button } from 'components/Forms/Button/Button';
 import { IconButton } from 'components/Forms/Button/IconButton';
 import { TIDs } from 'cypress/tids';
-import { type MouseEvent, useEffect, useId, useRef, useState } from 'react';
+import { type MouseEvent, type RefObject, useEffect, useId, useRef, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { type ArticleHeading } from 'types/articleHeading';
 import { ARTICLE_INTRODUCTION_ANCHOR_ID } from 'utils/articleHeadingAnchors';
@@ -13,6 +14,7 @@ import { twMergeCustom } from 'utils/twMerge';
 
 type ArticleAnchorNavigationProps = {
     headings: ArticleHeading[];
+    scrollContainerRef: RefObject<HTMLElement | null>;
 };
 
 type ArticleAnchorNavigationLinkProps = {
@@ -39,7 +41,7 @@ const ArticleAnchorNavigationLink: FC<ArticleAnchorNavigationLinkProps> = ({ hre
     </li>
 );
 
-export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ headings }) => {
+export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ headings, scrollContainerRef }) => {
     const { t } = useTranslation();
     const { activeHeadingId, activateHeading } = useActiveArticleHeading(headings.map((heading) => heading.id));
     const [isBackToTopVisible, setIsBackToTopVisible] = useState(false);
@@ -47,6 +49,8 @@ export const ArticleAnchorNavigation: FC<ArticleAnchorNavigationProps> = ({ head
     const [isMobileListOpen, setIsMobileListOpen] = useState(false);
     const headingListRef = useRef<HTMLUListElement>(null);
     const headingListId = useId();
+
+    useActiveArticleLinkInView({ activeHeadingId, listRef: headingListRef, scrollContainerRef });
 
     useEffect(() => {
         const handleScroll = () => {

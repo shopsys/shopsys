@@ -2,7 +2,7 @@ import { ArticleAnchorNavigation } from 'components/Blocks/ArticleAnchorNavigati
 import { BlogSignpost } from 'components/Blocks/BlogSignpost/BlogSignpost';
 import { TIDs } from 'cypress/tids';
 import { useBlogCategories } from 'graphql/requests/blogCategories/queries/BlogCategoriesQuery.generated';
-import { type ReactNode } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { type ArticleHeading } from 'types/articleHeading';
 import { Webline } from './Webline/Webline';
@@ -23,6 +23,7 @@ export const BlogLayout: FC<BlogLayoutProps> = ({
     isSignpostBelowContentOnMobile = false,
 }) => {
     const [{ data: blogCategoriesData }] = useBlogCategories();
+    const sidebarRef = useRef<HTMLDivElement>(null);
     const hasHeading = heading !== undefined && heading !== null;
 
     const blogSignpost = (
@@ -35,13 +36,14 @@ export const BlogLayout: FC<BlogLayoutProps> = ({
                 {hasHeading && <div className="xl:col-start-1 xl:row-start-1">{heading}</div>}
 
                 <div
+                    ref={sidebarRef}
                     className={twJoin(
-                        'flex w-full flex-col gap-4 md:gap-8 xl:sticky xl:top-[calc(var(--sticky-navigation-offset,0px)+0.625rem)] xl:col-start-2 xl:row-start-1 xl:max-h-[calc(100vh-var(--sticky-navigation-offset,0px)-var(--spacing-5))] xl:self-start xl:overflow-y-auto xl:overscroll-contain xl:pr-2',
+                        'flex w-full flex-col gap-4 md:gap-8 xl:sticky xl:top-[calc(var(--sticky-navigation-offset,0px)+0.625rem)] xl:col-start-2 xl:row-start-1 xl:max-h-[calc(100vh-var(--sticky-navigation-offset,0px)-var(--spacing-5))] xl:self-start xl:overflow-y-auto xl:overscroll-contain xl:pr-2 xl:motion-safe:scroll-smooth',
                         hasHeading && 'xl:row-span-2',
                     )}
                     data-tid={TIDs.blog_sidebar}
                 >
-                    <ArticleAnchorNavigation headings={headings} />
+                    <ArticleAnchorNavigation headings={headings} scrollContainerRef={sidebarRef} />
 
                     {isSignpostBelowContentOnMobile ? (
                         <div className="max-xl:hidden">{blogSignpost}</div>

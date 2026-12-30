@@ -1,3 +1,4 @@
+import { ACTIVE_ARTICLE_LINK_SELECTOR } from 'components/Blocks/ArticleAnchorNavigation/articleAnchorNavigationConstants';
 import { type RefObject, useEffect, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 
@@ -11,8 +12,6 @@ type IndicatorPosition = {
     top: number;
     height: number;
 };
-
-const ACTIVE_LINK_SELECTOR = 'a[aria-current="location"]';
 
 /**
  * The thick part of the navigation rail next to the active section. It slides to a newly active link instead of
@@ -33,7 +32,7 @@ export const ArticleAnchorNavigationIndicator: FC<ArticleAnchorNavigationIndicat
         }
 
         const measureActiveLink = () => {
-            const activeLink = list.querySelector<HTMLElement>(ACTIVE_LINK_SELECTOR);
+            const activeLink = list.querySelector<HTMLElement>(ACTIVE_ARTICLE_LINK_SELECTOR);
 
             // a list hidden at this breakpoint has no size: the line appears in place once it is shown
             if (!activeLink || activeLink.offsetHeight === 0) {
