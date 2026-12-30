@@ -13,6 +13,9 @@ type BlogSignpostProps = {
     blogCategoryItems?: ListedBlogCategoryRecursiveType[];
 };
 
+// from vl the overlay is hidden and the fixed header is shown, so the open menu stays below the header
+const OPEN_SIGNPOST_LAYER_CLASS_NAME = 'max-xl:z-floatingAction max-vl:z-aboveOverlay';
+
 export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeItem }) => {
     const { t } = useTranslation();
     const [isBlogSignpostOpen, setIsBlogSignpostOpen] = useState(false);
@@ -76,7 +79,7 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
                             'text-md! relative w-full justify-between',
                             'xl:text-text-default xl:pointer-events-none xl:bg-transparent xl:p-0 xl:font-semibold xl:outline-hidden',
                             'max-xl:font-default max-xl:py-2.5',
-                            isBlogSignpostOpen && 'max-xl:z-aboveOverlay',
+                            isBlogSignpostOpen && OPEN_SIGNPOST_LAYER_CLASS_NAME,
                         )}
                         onClick={() => setIsBlogSignpostOpen(!isBlogSignpostOpen)}
                     >
@@ -92,8 +95,9 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
                     id={navigationId}
                     className={twJoin(
                         'shadow-border-less w-full rounded-xl p-4 shadow-[inset_0_0_0_1px]',
+                        isBlogSignpostOpen && OPEN_SIGNPOST_LAYER_CLASS_NAME,
                         isBlogSignpostOpen
-                            ? 'max-xl:z-aboveOverlay max-xl:bg-background-default max-xl:absolute max-xl:top-full max-xl:mt-1 max-xl:max-h-[70dvh] max-xl:overflow-y-auto max-xl:rounded-2xl max-xl:p-5'
+                            ? 'max-xl:bg-background-default max-xl:absolute max-xl:top-full max-xl:mt-1 max-xl:max-h-[70dvh] max-xl:overflow-y-auto max-xl:rounded-2xl max-xl:p-5'
                             : 'max-xl:hidden',
                     )}
                 >
