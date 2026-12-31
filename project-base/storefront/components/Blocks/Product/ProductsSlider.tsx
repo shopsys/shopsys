@@ -110,11 +110,15 @@ export const ProductsSlider: FC<ProductsSliderProps> = (props) => {
         isVeryLargeDesktop,
     });
     const isWithControls = products.length > currentVisibleItems && isWithArrows;
+    const areControlsVisible = isWithControls && !isMobile;
 
-    const keyboardFocusableProductIndices = Array.from(
-        { length: Math.min(currentVisibleItems, products.length - activeIndex) },
-        (_, i) => activeIndex + i,
-    );
+    // Without the buttons, focusing a product is the only way to scroll the slider by keyboard.
+    const keyboardFocusableProductIndices = areControlsVisible
+        ? Array.from(
+              { length: Math.min(currentVisibleItems, products.length - activeIndex) },
+              (_, i) => activeIndex + i,
+          )
+        : undefined;
 
     const previousActiveIndex = useRef(activeIndex);
 
