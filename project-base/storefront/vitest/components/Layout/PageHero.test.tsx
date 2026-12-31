@@ -14,6 +14,16 @@ describe('PageHero', () => {
         expect(description).not.toHaveAttribute('aria-atomic');
     });
 
+    test('keeps the paragraph from the editor inside the description when the browser parses the server HTML', () => {
+        const editorText = <div dangerouslySetInnerHTML={{ __html: '<p>Text from the editor</p>' }} />;
+        const { container } = render(<PageHero description={editorText} icon={TestIcon} title="Page title" />);
+        const parsedServerHtml = document.createElement('div');
+        parsedServerHtml.innerHTML = container.innerHTML;
+
+        expect(screen.getByText('Text from the editor')).toBeInTheDocument();
+        expect(parsedServerHtml.innerHTML).toBe(container.innerHTML);
+    });
+
     test.each<PageHeroDescriptionRole>(['status', 'alert'])(
         'renders a dynamic description with the requested %s role',
         (descriptionRole) => {

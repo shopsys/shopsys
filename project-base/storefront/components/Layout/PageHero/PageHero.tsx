@@ -66,13 +66,13 @@ export const PageHero: FC<PageHeroProps> = ({
             </h1>
 
             {description && (
-                <p
-                    className="mx-auto max-w-130 text-center text-balance"
+                <div
+                    className="lg:text-md mx-auto max-w-130 text-center text-sm text-balance wrap-break-word"
                     data-tid={descriptionTid}
                     role={descriptionRole}
                 >
                     {description}
-                </p>
+                </div>
             )}
 
             {actionHref && actionTitle && (

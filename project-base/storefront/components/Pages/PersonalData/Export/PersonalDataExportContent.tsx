@@ -70,7 +70,7 @@ export const PersonalDataExportContent: FC<PersonalDataExportContentProps> = ({ 
                             title={t('Personal data export')}
                             description={
                                 contentSiteText ? (
-                                    <span dangerouslySetInnerHTML={{ __html: contentSiteText }} />
+                                    <div dangerouslySetInnerHTML={{ __html: contentSiteText }} />
                                 ) : undefined
                             }
                         />

@@ -78,7 +78,7 @@ export const ContactContent: FC = () => {
                             title={t('Write to us')}
                             description={
                                 settingsData?.settings?.contactFormMainText ? (
-                                    <span
+                                    <div
                                         dangerouslySetInnerHTML={{ __html: settingsData.settings.contactFormMainText }}
                                     />
                                 ) : undefined
