@@ -21,6 +21,7 @@ export const useLogout = () => {
     const [, logoutMutation] = useLogoutMutation();
 
     const resetContactInformation = usePersistStore((s) => s.resetContactInformation);
+    const clearRecentSearches = usePersistStore((s) => s.clearRecentSearches);
     const updateProductListUuids = usePersistStore((s) => s.updateProductListUuids);
 
     const domainConfig = useDomainConfig();
@@ -81,6 +82,7 @@ export const useLogout = () => {
                 invalidateSession();
                 dispatchBroadcastChannel('reloadPage', domainId);
                 resetContactInformation();
+                clearRecentSearches();
                 clearOrderConfirmationContext();
                 updateProductListUuids({});
                 storeAuthNotification(domainId, 'logout');

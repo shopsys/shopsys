@@ -1,42 +1,40 @@
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
-import { VISIBLE_SLIDER_ITEMS_AUTOCOMPLETE } from 'components/Blocks/Product/productsSliderConstants';
 import { createEmptyArray } from 'utils/arrays/createEmptyArray';
-import { SearchResultSectionGroup } from './AutocompleteSearchPopup';
+import { AutocompleteColumns } from './AutocompleteColumns';
+import { AUTOCOMPLETE_MOBILE_PRODUCT_LIMIT } from './constants';
 
-export const AutocompleteSkeleton: FC = () => {
-    return (
-        <div className="vl:gap-6 flex flex-col gap-5">
-            <div>
-                <Skeleton className="mb-2 h-7 w-24" />
+const AutocompleteChipsSkeleton: FC = () => (
+    <div className="flex flex-col gap-2">
+        <Skeleton className="h-5 w-24" />
 
-                <div className="flex gap-4 overflow-hidden lg:grid lg:grid-cols-5 lg:gap-5">
-                    {createEmptyArray(VISIBLE_SLIDER_ITEMS_AUTOCOMPLETE).map((_, index) => (
-                        <Skeleton key={index} className="h-full min-h-62.5 min-w-34.5" />
-                    ))}
-                </div>
-            </div>
-
-            <div>
-                <Skeleton className="mb-2 h-7 w-32" />
-
-                <SearchResultSectionGroup>
-                    {createEmptyArray(3).map((_, index) => (
-                        <Skeleton key={index} className="h-7 w-20 rounded-full" />
-                    ))}
-                </SearchResultSectionGroup>
-            </div>
-
-            <div>
-                <Skeleton className="mb-2 h-7 w-32" />
-
-                <SearchResultSectionGroup>
-                    {createEmptyArray(5).map((_, index) => (
-                        <Skeleton key={index} className="h-7 w-20 rounded-full" />
-                    ))}
-                </SearchResultSectionGroup>
-            </div>
-
-            <Skeleton className="mx-auto h-9 w-32" />
+        <div className="vl:flex-col flex gap-2 overflow-hidden">
+            {createEmptyArray(3).map((_, index) => (
+                <Skeleton key={index} className="vl:h-6 vl:w-full vl:rounded-lg h-11 w-32 shrink-0 rounded-full" />
+            ))}
         </div>
-    );
-};
+    </div>
+);
+
+export const AutocompleteProductsSkeleton: FC = () => (
+    <div className="flex flex-col gap-4 pb-2">
+        <Skeleton className="h-5 w-28" />
+
+        {createEmptyArray(AUTOCOMPLETE_MOBILE_PRODUCT_LIMIT).map((_, index) => (
+            <Skeleton key={index} className="h-14 w-full rounded-lg" />
+        ))}
+    </div>
+);
+
+export const AutocompleteSideColumnSkeleton: FC = () => (
+    <>
+        <AutocompleteChipsSkeleton />
+        <AutocompleteChipsSkeleton />
+    </>
+);
+
+export const AutocompleteSkeleton: FC = () => (
+    <AutocompleteColumns
+        mainColumn={<AutocompleteProductsSkeleton />}
+        sideColumn={<AutocompleteSideColumnSkeleton />}
+    />
+);

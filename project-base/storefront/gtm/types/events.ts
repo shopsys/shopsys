@@ -1,3 +1,4 @@
+import { GtmDeleteKeywordType } from 'gtm/enums/GtmDeleteKeywordType';
 import { GtmDeviceTypes } from 'gtm/enums/GtmDeviceTypes';
 import { GtmEventType } from 'gtm/enums/GtmEventType';
 import { GtmFormType } from 'gtm/enums/GtmFormType';
@@ -228,7 +229,8 @@ export type GtmAutocompleteResultsViewEventType = GtmEventInterface<
         autocompleteResults: {
             keyword: string;
             results: number;
-            sections: { [key in GtmSectionType]: number };
+            // Recent searches are the customer's own queries, not results of the current one, so they are not counted.
+            sections: { [key in Exclude<GtmSectionType, GtmSectionType.recentSearch>]: number };
         };
     }
 >;
@@ -239,6 +241,16 @@ export type GtmAutocompleteResultClickEventType = GtmEventInterface<
         autocompleteResultClick: {
             section: GtmSectionType;
             itemName: string;
+            keyword: string;
+        };
+    }
+>;
+
+export type GtmDeleteKeywordEventType = GtmEventInterface<
+    GtmEventType.delete_keyword,
+    {
+        eventParameters: {
+            type: GtmDeleteKeywordType;
             keyword: string;
         };
     }

@@ -11,6 +11,8 @@ import Trans from 'next-translate/Trans';
 import { createEmptyArray } from 'utils/arrays/createEmptyArray';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getMappedProducts } from 'utils/mappers/products';
+import { useCurrentSearchSourceQuery } from 'utils/queryParams/useCurrentSearchSourceQuery';
+import { RECENT_SEARCH_SOURCE } from 'utils/search/recentSearches';
 
 type SearchProductsContentProps = {
     areSearchProductsFetching: boolean;
@@ -25,8 +27,12 @@ export const SearchProductsContent: FC<SearchProductsContentProps> = ({
 }) => {
     const { t } = useTranslation();
     const searchResultProducts = getMappedProducts(searchProductsData.edges);
+    const isRecentSearch = useCurrentSearchSourceQuery() === RECENT_SEARCH_SOURCE;
+    const gtmProductListName = isRecentSearch
+        ? GtmProductListNameType.search_results_recent_search
+        : GtmProductListNameType.search_results;
 
-    useGtmPaginatedProductListViewEvent(searchResultProducts, GtmProductListNameType.search_results);
+    useGtmPaginatedProductListViewEvent(searchResultProducts, gtmProductListName);
 
     const isWithProductsShown = !!searchProductsData.totalCount;
     const noProductsFound = parseFloat(searchProductsData.productFilterOptions.maximalPrice) === 0;
@@ -47,7 +53,7 @@ export const SearchProductsContent: FC<SearchProductsContentProps> = ({
                         <ProductsList
                             areProductsFetching={areSearchProductsFetching}
                             gtmMessageOrigin={GtmMessageOriginType.other}
-                            gtmProductListName={GtmProductListNameType.search_results}
+                            gtmProductListName={gtmProductListName}
                             isLoadingMoreProducts={isLoadingMoreSearchProducts}
                             products={searchResultProducts}
                             totalCount={searchProductsData.totalCount}

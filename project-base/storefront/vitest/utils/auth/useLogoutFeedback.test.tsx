@@ -15,7 +15,7 @@ vi.mock('graphql/requests/auth/mutations/LogoutMutation.generated', () => ({
 }));
 vi.mock('store/usePersistStore', () => ({
     usePersistStore: (selector: (state: unknown) => unknown) =>
-        selector({ resetContactInformation: vi.fn(), updateProductListUuids: vi.fn() }),
+        selector({ resetContactInformation: vi.fn(), clearRecentSearches: vi.fn(), updateProductListUuids: vi.fn() }),
 }));
 vi.mock('utils/auth/performAuthHardNavigation', () => ({ performAuthHardNavigation: navigate }));
 vi.mock('utils/auth/authNotificationStorage', () => ({ storeAuthNotification: vi.fn() }));

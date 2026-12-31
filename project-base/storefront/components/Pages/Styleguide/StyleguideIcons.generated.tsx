@@ -31,6 +31,7 @@ import { FacebookIcon } from 'components/Basic/Icon/FacebookIcon';
 import { FacebookSimpleIcon } from 'components/Basic/Icon/FacebookSimpleIcon';
 import { FillIcon } from 'components/Basic/Icon/FillIcon';
 import { FilterIcon } from 'components/Basic/Icon/FilterIcon';
+import { FolderIcon } from 'components/Basic/Icon/FolderIcon';
 import { GiftIcon } from 'components/Basic/Icon/GiftIcon';
 import { GlobeIcon } from 'components/Basic/Icon/GlobeIcon';
 import { GoogleIcon } from 'components/Basic/Icon/GoogleIcon';
@@ -193,6 +194,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <FilterIcon className="size-10" />
                 <span className="text-center text-xs break-all">FilterIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <FolderIcon className="size-10" />
+                <span className="text-center text-xs break-all">FolderIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <GiftIcon className="size-10" />
