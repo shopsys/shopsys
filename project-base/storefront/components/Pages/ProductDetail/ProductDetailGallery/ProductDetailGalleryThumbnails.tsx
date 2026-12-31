@@ -62,7 +62,7 @@ export const ProductDetailGalleryThumbnails: FC<ProductDetailGalleryThumbnailsPr
                             data-focus-style="ring"
                             className={twJoin(
                                 'bg-background-more hover:border-border-default focus-visible:outline-border-default relative flex size-12 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 border-transparent outline-hidden transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:size-16',
-                                isSelected && 'border-border-accent',
+                                isSelected && 'border-border-active',
                             )}
                             ref={(element) => {
                                 thumbnailRefs.current[index] = element;

@@ -136,7 +136,7 @@ export const PickupPlacePopup: FC<PickupPlacePopupProps> = ({
             </div>
 
             <div className="border-border-less bg-background-default mt-3 flex shrink-0 justify-between border-t pt-3">
-                <Button variant="secondary" onClick={closePortalContent}>
+                <Button variant="outline" onClick={closePortalContent}>
                     {t('Close')}
                 </Button>
 

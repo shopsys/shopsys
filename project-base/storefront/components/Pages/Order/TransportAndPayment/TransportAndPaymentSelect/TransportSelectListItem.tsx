@@ -89,7 +89,7 @@ export const TransportListItem: FC<TransportListItemProps> = ({
                     />
                 }
                 labelWrapperClassName={twJoin(
-                    'vl:px-5 rounded-xl px-4 py-4 transition peer-focus-visible:bg-orange-500 peer-focus-visible:outline-hidden [&>span:first-child]:hidden',
+                    'vl:px-5 peer-focus-visible:bg-focus-background rounded-xl px-4 py-4 transition peer-focus-visible:outline-hidden [&>span:first-child]:hidden',
                 )}
                 onClick={changeTransport}
             />

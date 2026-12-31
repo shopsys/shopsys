@@ -15,7 +15,7 @@ export const HamburgerMenu: FC<HamburgerMenuProps> = ({ isOpen, onClick }) => {
         <IconButton
             Icon={MenuIcon}
             aria-expanded={isOpen}
-            className="text-header-foreground hover:bg-white-alpha-700 hover:text-header-hovered active:bg-white-alpha-500"
+            className="text-header-foreground hover:bg-button-inverted-bg-hovered hover:text-header-hovered active:bg-button-inverted-bg-active"
             shape="rounded"
             title={t('Open menu')}
             variant="ghost"

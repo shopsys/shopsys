@@ -137,7 +137,7 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
                                         aria-label={t('View complaint images in gallery', { ns: 'accessibility' })}
                                         title={t('Open gallery')}
                                         className={twJoin(
-                                            'bg-base-white hover:border-border-less flex size-16 cursor-pointer items-center justify-center rounded-xl border border-transparent p-2 transition-all',
+                                            'bg-background-default hover:border-border-less flex size-16 cursor-pointer items-center justify-center rounded-xl border border-transparent p-2 transition-all',
                                             isWithAdditionalImages && 'relative',
                                         )}
                                         type="button"
@@ -153,7 +153,7 @@ export const ComplaintDetailComplaintItem: FC<ComplaintDetailComplaintItemProps>
                                         />
 
                                         {isWithAdditionalImages && (
-                                            <span className="bg-image-overlay absolute top-0 left-0 flex size-full items-center justify-center rounded-xl text-lg font-bold">
+                                            <span className="bg-white-alpha-100 absolute top-0 left-0 flex size-full items-center justify-center rounded-xl text-lg font-bold">
                                                 +{galleryAdditionalItemsCount}
                                             </span>
                                         )}

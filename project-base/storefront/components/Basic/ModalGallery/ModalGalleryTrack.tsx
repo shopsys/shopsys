@@ -64,7 +64,7 @@ export const ModalGalleryTrack = forwardRef<MediaCarouselTrackHandle, ModalGalle
                             {isLoaded && !isMediaLoaded && (
                                 <SpinnerIcon
                                     aria-hidden="true"
-                                    className="z-above text-icon absolute size-12 opacity-50"
+                                    className="z-above text-icon-default absolute size-12 opacity-50"
                                 />
                             )}
 

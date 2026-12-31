@@ -140,7 +140,7 @@ export const SelectList = <T extends string | number | undefined | Record<any, a
                 'hover:bg-input-bg-hovered list-none font-semibold outline-hidden',
                 option.value === activeOption?.value && 'bg-fill-accent-less',
                 option.isDisabled && 'bg-input-bg-disabled text-input-text-disabled pointer-events-none cursor-no-drop',
-                'focus-visible:text-text-default focus-visible:bg-orange-500',
+                'focus-visible:bg-focus-background focus-visible:text-text-default',
             )}
             onClick={!option.isDisabled ? (e) => onSelectOption(option, e) : undefined}
             onFocus={() => setFocusedIndex(index)}

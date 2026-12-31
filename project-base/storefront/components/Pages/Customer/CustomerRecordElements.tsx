@@ -134,7 +134,7 @@ export const CustomerRecordProductImage: FC<CustomerRecordProductImageProps> = (
     const productImage = (
         <div
             className={twJoin(
-                'bg-base-white relative size-16 shrink-0 rounded-xl border border-transparent p-2 transition-all',
+                'bg-background-default relative size-16 shrink-0 rounded-xl border border-transparent p-2 transition-all',
                 isVisible && 'hover:border-border-less',
             )}
             data-tid={tid}
@@ -147,11 +147,7 @@ export const CustomerRecordProductImage: FC<CustomerRecordProductImageProps> = (
                 imageElement
             )}
 
-            {quantity > 1 && (
-                <CountBadge className="bg-icon-accent-brand-less text-text-inverted absolute -top-2 -right-2">
-                    {quantity}
-                </CountBadge>
-            )}
+            {quantity > 1 && <CountBadge className="absolute -top-2 -right-2" count={quantity} variant="accent" />}
         </div>
     );
 

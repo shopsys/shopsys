@@ -145,7 +145,7 @@ export function MultiSelect<T extends string | number = string>({
                                 )}
                             >
                                 {label}
-                                {isRequired && <span className="text-text-error ml-1">*</span>}
+                                {isRequired && <span className="text-input-required-star ml-1">*</span>}
                             </span>
                         </>
                     ) : (
@@ -166,7 +166,7 @@ export function MultiSelect<T extends string | number = string>({
                                 )}
                             >
                                 {label}
-                                {isRequired && <span className="text-text-error ml-1">*</span>}
+                                {isRequired && <span className="text-input-required-star ml-1">*</span>}
                             </span>
 
                             {selectedOptions.length > 0 && (

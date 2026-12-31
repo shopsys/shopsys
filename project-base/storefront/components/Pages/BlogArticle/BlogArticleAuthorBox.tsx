@@ -26,7 +26,7 @@ export const BlogArticleAuthorBox: FC<BlogArticleAuthorBoxProps> = ({ author }) 
                         width={64}
                     />
                 ) : (
-                    <UserIcon className="bg-background text-text-less size-16 shrink-0 rounded-full p-3" />
+                    <UserIcon className="bg-background-more text-text-less size-16 shrink-0 rounded-full p-3" />
                 )}
 
                 <div className="flex flex-col gap-1">
