@@ -24,6 +24,14 @@ describe('ExpectedDeliveryDateSummary', () => {
         expect(screen.getByText('The delivery date cannot be determined')).toBeInTheDocument();
     });
 
+    test.each([null, '2026-09-09T22:00:00+00:00'])('hides the delivery estimate for email shipping with %s', (date) => {
+        const { container } = render(
+            <ExpectedDeliveryDateSummary expectedDeliveryDate={date} transportTypeCode="email" />,
+        );
+
+        expect(container).toBeEmptyDOMElement();
+    });
+
     test('does not render before the delivery date is available', () => {
         const { container } = render(<ExpectedDeliveryDateSummary expectedDeliveryDate={undefined} />);
 

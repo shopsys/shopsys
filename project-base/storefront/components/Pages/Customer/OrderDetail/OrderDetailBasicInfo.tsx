@@ -124,7 +124,10 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
             </CustomerRecordCard>
 
             {order.expectedDeliveryDate !== null && order.statusType !== TypeOrderStatusEnum.Done && (
-                <ExpectedDeliveryDateSummary expectedDeliveryDate={order.expectedDeliveryDate} />
+                <ExpectedDeliveryDateSummary
+                    expectedDeliveryDate={order.expectedDeliveryDate}
+                    transportTypeCode={orderTransport?.transport?.transportTypeCode}
+                />
             )}
 
             {canCreateOrder && order.isAwaitingPayment && (

@@ -58,7 +58,7 @@ final class TransportFormType extends AbstractType
     #[Override]
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        /** @var \Shopsys\FrameworkBundle\Model\Transport\Transport $transport */
+        /** @var \Shopsys\FrameworkBundle\Model\Transport\Transport|null $transport */
         $transport = $options['transport'];
         $builderBasicInformationGroup = $builder->create('basicInformation', GroupType::class, [
             'label' => 'Basic information',
@@ -286,9 +286,13 @@ final class TransportFormType extends AbstractType
                 ],
             ]);
 
+        $builder->add($builderBasicInformationGroup);
+
+        if (!$transport?->isEmailType()) {
+            $builder->add($builderDeliveryGroup);
+        }
+
         $builder
-            ->add($builderBasicInformationGroup)
-            ->add($builderDeliveryGroup)
             ->add($builderPricesGroup)
             ->add($builderAdditionalInformationGroup)
             ->add($builderImageGroup)
@@ -309,8 +313,6 @@ final class TransportFormType extends AbstractType
                 'data_class' => TransportData::class,
                 'attr' => [
                     'novalidate' => 'novalidate',
-                    'data-controller' => 'transport-delivery-schedule',
-                    'data-transport-delivery-schedule-personal-pickup-type-value' => TransportTypeEnum::TYPE_PERSONAL_PICKUP,
                 ],
                 'constraints' => [
                     new Constraints\Callback(callback: [$this, 'validateTransportPricesOnDomain']),
