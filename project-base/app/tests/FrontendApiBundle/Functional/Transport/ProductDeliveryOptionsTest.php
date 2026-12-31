@@ -101,6 +101,7 @@ final class ProductDeliveryOptionsTest extends GraphQlTestCase
 
         $this->assertCount(1, $deliveryOptions);
         $this->assertSame(TransportTypeEnum::TYPE_EMAIL, $deliveryOptions[0]['transport']['transportTypeCode']);
+        $this->assertNull($deliveryOptions[0]['expectedDeliveryDate']);
     }
 
     public function testEmailTransportIsNotReturnedForRegularProduct(): void

@@ -156,6 +156,10 @@ class TransportExpectedDeliveryDateCalculation
         int $deliveryDaysExtension = 0,
         array $pickupPlaceClosedDates = [],
     ): ?DateTimeImmutable {
+        if ($transport->isEmailType()) {
+            return null;
+        }
+
         if ($store === null && $transport->isPersonalPickup()) {
             return $this->calculateBestPickupDeliveryDateAcrossStores(
                 $transport,

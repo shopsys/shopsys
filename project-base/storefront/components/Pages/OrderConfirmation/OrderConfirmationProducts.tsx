@@ -11,10 +11,15 @@ import { mapOrderItemAdditionalServiceSummaryLines } from 'utils/mappers/additio
 
 type OrderConfirmationProductsProps = {
     expectedDeliveryDate: string | null;
+    transportTypeCode?: string;
     items: TypeOrderDetailItemFragment[] | undefined;
 };
 
-export const OrderConfirmationProducts: FC<OrderConfirmationProductsProps> = ({ expectedDeliveryDate, items }) => {
+export const OrderConfirmationProducts: FC<OrderConfirmationProductsProps> = ({
+    expectedDeliveryDate,
+    items,
+    transportTypeCode,
+}) => {
     const { t } = useTranslation();
     const formatPrice = useFormatPrice();
 
@@ -26,7 +31,10 @@ export const OrderConfirmationProducts: FC<OrderConfirmationProductsProps> = ({ 
         <div className="flex flex-col gap-2">
             <span className="h4">{t('Your order')}</span>
 
-            <ExpectedDeliveryDateSummary expectedDeliveryDate={expectedDeliveryDate} />
+            <ExpectedDeliveryDateSummary
+                expectedDeliveryDate={expectedDeliveryDate}
+                transportTypeCode={transportTypeCode}
+            />
 
             <div className="relative">
                 <ul className={twJoin('flex max-h-125 flex-col gap-2 overflow-y-auto', items.length > 3 && 'pb-10')}>

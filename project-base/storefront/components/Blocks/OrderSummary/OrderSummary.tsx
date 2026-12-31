@@ -56,7 +56,10 @@ export const OrderSummary: FC<OrderSummaryProps> = ({ activeStep, isTransportOrP
             <span className="h4">{t('Your order')}</span>
 
             {activeStep >= 3 && (
-                <ExpectedDeliveryDateSummary expectedDeliveryDate={cart.transport?.expectedDeliveryDate} />
+                <ExpectedDeliveryDateSummary
+                    expectedDeliveryDate={cart.transport?.expectedDeliveryDate}
+                    transportTypeCode={cart.transport?.transportTypeCode}
+                />
             )}
 
             <div className="relative">

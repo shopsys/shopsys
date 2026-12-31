@@ -9,5 +9,12 @@
 {% endblock %}
 
 {% block main_content %}
-    {{ form(form) }}
+    {% set scheduleAttributes = form.delivery is defined ? {
+        'data-controller': 'transport-delivery-schedule',
+        'data-transport-delivery-schedule-personal-pickup-type-value': constant('Shopsys\\FrameworkBundle\\Model\\Transport\\TransportTypeEnum::TYPE_PERSONAL_PICKUP'),
+    } : {} %}
+
+    {{ form_start(form, {attr: form.vars.attr|merge(scheduleAttributes)}) }}
+    {{ form_widget(form) }}
+    {{ form_end(form) }}
 {% endblock %}

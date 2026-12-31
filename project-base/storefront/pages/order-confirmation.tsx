@@ -171,6 +171,7 @@ const OrderConfirmationPage: FC<ServerSidePropsType> = () => {
                         <OrderConfirmationProducts
                             expectedDeliveryDate={order.expectedDeliveryDate}
                             items={order.items}
+                            transportTypeCode={orderTransport?.transport?.transportTypeCode}
                         />
 
                         <OrderConfirmationSummary
