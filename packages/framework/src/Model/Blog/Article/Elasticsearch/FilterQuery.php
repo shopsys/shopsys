@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch;
 
+use Override;
 use Psr\Clock\ClockInterface;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\AbstractFilterQuery;
 use Shopsys\FrameworkBundle\Model\Blog\Article\BlogArticleStatusEnum;
@@ -11,6 +12,11 @@ use Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategory;
 
 class FilterQuery extends AbstractFilterQuery
 {
+    /**
+     * @var array<int, string>
+     */
+    protected array $searchAfter = [];
+
     public function __construct(
         string $indexName,
         protected readonly ClockInterface $clock,
@@ -54,6 +60,18 @@ class FilterQuery extends AbstractFilterQuery
         $clone->filters[] = [
             'term' => [
                 'categories' => $blogCategory->getId(),
+            ],
+        ];
+
+        return $clone;
+    }
+
+    public function filterByMainCategoryUuid(string $mainBlogCategoryUuid): static
+    {
+        $clone = clone $this;
+        $clone->filters[] = [
+            'term' => [
+                'mainBlogCategoryUuid' => $mainBlogCategoryUuid,
             ],
         ];
 
@@ -132,5 +150,39 @@ class FilterQuery extends AbstractFilterQuery
         ];
 
         return $clone;
+    }
+
+    /**
+     * Continues right after the given blog article in the order of the blog category listing ("desc" sort direction)
+     * or in the reversed order ("asc"). The uuid replaces the name as the last criterion, because the sort value
+     * of the collated name cannot be created from the name itself.
+     */
+    public function searchAfterBlogArticle(
+        string $publishDate,
+        string $createdAt,
+        string $uuid,
+        string $sortDirection,
+    ): static {
+        $clone = clone $this;
+        $clone->sorting = [
+            'publishDate' => $sortDirection,
+            'createdAt' => $sortDirection,
+            'uuid' => $sortDirection,
+        ];
+        $clone->searchAfter = [$publishDate, $createdAt, $uuid];
+
+        return $clone;
+    }
+
+    #[Override]
+    public function getQuery(): array
+    {
+        $query = parent::getQuery();
+
+        if ($this->searchAfter !== []) {
+            $query['body']['search_after'] = $this->searchAfter;
+        }
+
+        return $query;
     }
 }

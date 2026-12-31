@@ -1,7 +1,7 @@
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { Overlay } from 'components/Basic/Overlay/Overlay';
 import { Button } from 'components/Forms/Button/Button';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { ListedBlogCategoryRecursiveType } from 'types/blogCategory';
 import { findActiveBlogCategoryPath } from 'utils/blogCategory/findActiveBlogCategoryPath';
@@ -13,9 +13,13 @@ type BlogSignpostProps = {
     blogCategoryItems?: ListedBlogCategoryRecursiveType[];
 };
 
+// from vl the overlay is hidden and the fixed header is shown, so the open menu stays below the header
+const OPEN_SIGNPOST_LAYER_CLASS_NAME = 'max-xl:z-floatingAction max-vl:z-aboveOverlay';
+
 export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeItem }) => {
     const { t } = useTranslation();
     const [isBlogSignpostOpen, setIsBlogSignpostOpen] = useState(false);
+    const navigationId = useId();
     const activeArticleCategoryPathUuids = useMemo(
         () => findActiveBlogCategoryPath(blogCategoryItems, activeItem),
         [activeItem, blogCategoryItems],
@@ -68,14 +72,14 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
             <div className="relative flex flex-col gap-y-2.5">
                 <div className="cursor-pointer xl:cursor-text">
                     <Button
-                        aria-controls="blog-signpost-navigation"
+                        aria-controls={navigationId}
                         aria-expanded={isBlogSignpostOpen}
                         variant="secondary"
                         className={twJoin(
                             'text-md! relative w-full justify-between',
                             'xl:text-text-default xl:pointer-events-none xl:bg-transparent xl:p-0 xl:font-semibold xl:outline-hidden',
                             'max-xl:font-default max-xl:py-2.5',
-                            isBlogSignpostOpen && 'max-xl:z-aboveOverlay',
+                            isBlogSignpostOpen && OPEN_SIGNPOST_LAYER_CLASS_NAME,
                         )}
                         onClick={() => setIsBlogSignpostOpen(!isBlogSignpostOpen)}
                     >
@@ -88,11 +92,12 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
 
                 <nav
                     aria-label={t('Browse articles by topic')}
-                    id="blog-signpost-navigation"
+                    id={navigationId}
                     className={twJoin(
                         'shadow-border-less w-full rounded-xl p-4 shadow-[inset_0_0_0_1px]',
+                        isBlogSignpostOpen && OPEN_SIGNPOST_LAYER_CLASS_NAME,
                         isBlogSignpostOpen
-                            ? 'max-xl:z-aboveOverlay max-xl:bg-background-default max-xl:absolute max-xl:top-full max-xl:mt-1 max-xl:max-h-[70dvh] max-xl:overflow-y-auto max-xl:rounded-2xl max-xl:p-5'
+                            ? 'max-xl:bg-background-default max-xl:absolute max-xl:top-full max-xl:mt-1 max-xl:max-h-[70dvh] max-xl:overflow-y-auto max-xl:rounded-2xl max-xl:p-5'
                             : 'max-xl:hidden',
                     )}
                 >
@@ -104,6 +109,7 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
                             activePanelPathUuids={activePanelPathUuids}
                             activePanelUuid={activePanelUuid}
                             blogCategory={mainBlogCategory}
+                            panelIdPrefix={navigationId}
                             panelUuidToFocus={panelUuidToFocus}
                             previousPanelUuid={previousPanelUuid}
                             onPanelChange={handlePanelChange}

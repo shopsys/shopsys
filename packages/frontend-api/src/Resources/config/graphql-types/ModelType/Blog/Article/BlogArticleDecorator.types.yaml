@@ -39,6 +39,9 @@ BlogArticleDecorator:
             perex:
                 type: "String"
                 description: "The blog article perex"
+            readingTime:
+                type: "Int!"
+                description: "Estimated reading time of the blog article text in minutes (0 when the article has no text)"
             seo:
                 type: "SeoAttributes!"
                 description: "SEO attributes of the blog article page"
@@ -48,6 +51,12 @@ BlogArticleDecorator:
             mainBlogCategoryUuid:
                 type: "Uuid!"
                 description: "The UUID of the main blog category of the blog article"
+            previousBlogArticle:
+                type: "BlogArticle"
+                description: "The published blog article with the same main blog category right before this one by publish date (the older one)"
+            nextBlogArticle:
+                type: "BlogArticle"
+                description: "The published blog article with the same main blog category right after this one by publish date (the newer one)"
             link:
                 type: "String!"
                 description: "The blog article absolute URL"

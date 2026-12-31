@@ -188,6 +188,7 @@ class BlogArticleTest extends GraphQlTestCase
             'visibleOnHomepage' => true,
             'publishDate' => $this->blogArticle->getPublishDate(Domain::FIRST_DOMAIN_ID)->format(DATE_ATOM),
             'perex' => $this->blogArticle->getPerex($locale),
+            'readingTime' => 2,
             'seo' => [
                 'title' => $seoAttributes->getTitle(),
                 'metaDescription' => $seoAttributes->getMetaDescription(),

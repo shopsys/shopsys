@@ -8,6 +8,7 @@ fragment ListedBlogArticleFragment on BlogArticle {
     }
     publishDate
     perex
+    readingTime
     slug
     blogCategories {
         ...SimpleBlogCategoryFragment

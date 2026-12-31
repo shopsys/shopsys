@@ -119,7 +119,7 @@ export const SkeletonManager: FC<SkeletonManagerProps> = ({
     const isSkeletonVisible = !!SkeletonComponent && (isPageLoading || !!isFetchingData);
 
     return (
-        <div aria-busy={isSkeletonVisible} className="relative isolate">
+        <div aria-busy={isSkeletonVisible} className="relative">
             <AnimatePresence initial={false} mode="popLayout">
                 {isSkeletonVisible && (
                     <m.div

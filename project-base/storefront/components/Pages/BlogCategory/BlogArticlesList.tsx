@@ -1,4 +1,5 @@
 import { ArticleDate } from 'components/Basic/ArticleDate/ArticleDate';
+import { ArticleReadingTime } from 'components/Basic/ArticleReadingTime/ArticleReadingTime';
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { Flag } from 'components/Basic/Flag/Flag';
 import { Image } from 'components/Basic/Image/Image';
@@ -50,6 +51,8 @@ export const BlogArticlesList: FC<BlogArticlesListProps> = ({ blogArticles, isLo
                                     date={blogArticle.publishDate}
                                     tid={TIDs.blog_article_publication_date}
                                 />
+
+                                <ArticleReadingTime className="mr-3.5" readingTime={blogArticle.readingTime} />
 
                                 <div className="flex flex-wrap gap-2">
                                     {blogArticle.blogCategories.map(
