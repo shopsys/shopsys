@@ -9,6 +9,11 @@ use Shopsys\FrameworkBundle\Component\Elasticsearch\Exception\ElasticsearchInval
 
 class IndexDefinition
 {
+    /**
+     * @var array<string, mixed>|null
+     */
+    protected ?array $definition = null;
+
     public function __construct(
         protected readonly string $indexName,
         protected readonly string $definitionsDirectory,
@@ -18,8 +23,16 @@ class IndexDefinition
     ) {
     }
 
+    /**
+     * The definition is loaded only once, so a migration works with a single state of the data the definition depends on
+     * (e.g. search synonyms) even when the data change during the migration
+     */
     public function getDefinition(): array
     {
+        if ($this->definition !== null) {
+            return $this->definition;
+        }
+
         $decodedDefinition = json_decode($this->getDefinitionFileContent(), true);
 
         if ($decodedDefinition === null) {
@@ -29,7 +42,9 @@ class IndexDefinition
             );
         }
 
-        return $this->indexDefinitionModifier->modifyDefinition($decodedDefinition);
+        $this->definition = $this->indexDefinitionModifier->modifyDefinition($decodedDefinition, $this->getDomainId());
+
+        return $this->definition;
     }
 
     protected function getDefinitionFilepath(): string

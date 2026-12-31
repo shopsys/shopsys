@@ -45,6 +45,12 @@
     </div>
 {%- endblock -%}
 
+{# the asterisk of a required choice is displayed only at its label, not at each of its options #}
+{%- block radio_label -%}
+    {%- set required = false -%}
+    {{- parent() -}}
+{%- endblock -%}
+
 {%- block form_label -%}
     {% if label is not same as(false) %}
         {% if label is empty %}

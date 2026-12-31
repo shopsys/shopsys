@@ -68,20 +68,12 @@ class LiveComponentFlashMessageSubscriber implements EventSubscriberInterface
     }
 
     /**
-     * @return array{
-     *     errorMessages: string[],
-     *     infoMessages: string[],
-     *     successMessages: string[],
-     *     warningMessages: string[]
-     * }
+     * @return array{messages: \Shopsys\FrameworkBundle\Component\FlashMessage\FlashMessage[]}
      */
     protected function getMessages(): array
     {
         return [
-            'errorMessages' => $this->flashMessageService->getErrorMessages(),
-            'infoMessages' => $this->flashMessageService->getInfoMessages(),
-            'successMessages' => $this->flashMessageService->getSuccessMessages(),
-            'warningMessages' => $this->flashMessageService->getWarningMessages(),
+            'messages' => $this->flashMessageService->getAllMessages(),
         ];
     }
 }

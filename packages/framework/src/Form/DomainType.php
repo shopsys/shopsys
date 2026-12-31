@@ -11,7 +11,9 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints;
 
 final class DomainType extends AbstractType
 {
@@ -38,6 +40,9 @@ final class DomainType extends AbstractType
             ->setDefaults([
                 'displayUrl' => false,
                 'limit_domains_by_ids' => [],
+                'constraints' => static fn (Options $options): array => $options['limit_domains_by_ids'] === []
+                    ? []
+                    : [new Constraints\Choice(choices: $options['limit_domains_by_ids'], message: 'This domain is not available')],
             ])
             ->setAllowedTypes('limit_domains_by_ids', 'array');
     }

@@ -52,6 +52,29 @@ class IndexRepository
         }
     }
 
+    /**
+     * The alias is moved in a single atomic action, so it never points to both indexes,
+     * and the move fails when the alias is no longer on the source index (e.g. a concurrent migration has already moved it)
+     */
+    public function moveAlias(string $sourceIndexName, IndexDefinition $indexDefinition): void
+    {
+        $indexName = $indexDefinition->getVersionedIndexName();
+        $aliasName = $indexDefinition->getIndexAlias();
+
+        $result = $this->elasticsearchClient->indices()->updateAliases([
+            'body' => [
+                'actions' => [
+                    ['remove' => ['index' => $sourceIndexName, 'alias' => $aliasName, 'must_exist' => true]],
+                    ['add' => ['index' => $indexName, 'alias' => $aliasName]],
+                ],
+            ],
+        ]);
+
+        if (isset($result['error'])) {
+            throw new ElasticsearchCreateAliasException($indexName, $result['error']);
+        }
+    }
+
     public function deleteIndexByIndexDefinition(IndexDefinition $indexDefinition): void
     {
         $indexes = $this->elasticsearchClient->indices();
@@ -103,7 +126,7 @@ class IndexRepository
     public function deleteNotPresent(IndexDefinition $indexDefinition, array $keepIds): void
     {
         $this->elasticsearchClient->deleteByQuery([
-            'index' => $indexDefinition->getVersionedIndexName(),
+            'index' => $indexDefinition->getIndexAlias(),
             'body' => [
                 'query' => [
                     'bool' => [
@@ -181,7 +204,11 @@ class IndexRepository
 
     public function reindex(string $sourceIndexName, string $destinationIndexName): void
     {
+        // the reindex copies only the documents visible to a search, the latest ones are not until the refresh
+        $this->elasticsearchClient->indices()->refresh(['index' => $sourceIndexName]);
         $this->elasticsearchClient->reindex([
+            // the copied documents have to be visible to the delete by query of an export waiting for the migration
+            'refresh' => true,
             'body' => [
                 'source' => [
                     'index' => $sourceIndexName,

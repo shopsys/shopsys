@@ -2785,6 +2785,9 @@ msgstr "akumulátor"
 msgid "black"
 msgstr "černá"
 
+msgid "camera"
+msgstr "fotoaparát"
+
 msgid "classic"
 msgstr "klasické"
 
@@ -2832,6 +2835,9 @@ msgstr "popis 'Televize a audio ve slevě' seo kategorie"
 
 msgid "description of TV, audio plasma with HDMI seo category"
 msgstr "popis 'Televize a audie s plasmovou technologií a HDMI' seo kategorie"
+
+msgid "digital camera"
+msgstr "digitální fotoaparát"
 
 msgid "electronics-color-black"
 msgstr "elektro-barva-cerna"
@@ -2923,6 +2929,9 @@ msgstr "kov"
 msgid "ml"
 msgstr ""
 
+msgid "mobile phone"
+msgstr "mobilní telefon"
+
 msgid "m³"
 msgstr "m³"
 
@@ -2980,8 +2989,14 @@ msgstr "krátký popis 'Televize a audio ve slevě' seo kategorie"
 msgid "short description of TV, audio plasma with HDMI seo category"
 msgstr "krátký popis 'Televize a audio ve slevě' seo kategorie"
 
+msgid "smart phone"
+msgstr "chytrý telefon"
+
 msgid "t"
 msgstr ""
+
+msgid "television"
+msgstr "televize"
 
 msgid "the Czech Post will try to deliver your parcel on time, but it will not succeed and despite the constant presence of your person at home, it will not catch you and you will have to pick up the parcel personally at the counter. Here, however, you have to endure an endlessly long line and an eternally grumpy lady postman."
 msgstr "Česká pošta se pokusí doručit Vaši zásilku včas, avšak to se jí nepovede a i přes neustálou přítomnost Vaší osoby doma, Vás nezastihne a budete muset osobně vyzvednout zásilku na přepážce. Zde však musíte vytrpět nekonečně dlouhou řadu a věčně mrzutou paní pošťačku."
@@ -3021,6 +3036,9 @@ msgstr "titulek 'Televize a audio ve slevě' seo kategorie"
 
 msgid "title of TV, audio plasma with HDMI seo category"
 msgstr "titulek 'Televize a audio ve slevě' seo kategorie"
+
+msgid "tv set"
+msgstr "televizor"
 
 msgid "tv-audio-from-cheapest"
 msgstr "televize-audio-nejlevnejsi"

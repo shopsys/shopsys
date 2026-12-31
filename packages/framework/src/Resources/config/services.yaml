@@ -234,6 +234,12 @@ services:
             $environment: '%kernel.environment%'
             $forceElasticLimit: '%env(bool:FORCE_ELASTIC_LIMITS)%'
 
+    Shopsys\FrameworkBundle\Component\Elasticsearch\IndexFacade:
+        arguments:
+            $lockFactory: '@shopsys.component.elasticsearch.index_lock_factory'
+
+    Shopsys\FrameworkBundle\Component\Elasticsearch\IndexMigrationChecker: ~
+
     Shopsys\FrameworkBundle\Component\Elasticsearch\IndexRegistry:
         arguments:
             $indexes: !tagged_iterator elasticsearch.index
@@ -852,6 +858,10 @@ services:
 
     Shopsys\FrameworkBundle\Model\Product\Search\ProductElasticsearchConverter: ~
 
+    Shopsys\FrameworkBundle\Model\SearchSynonym\Import\SearchSynonymGroupCsvImporter: ~
+
+    Shopsys\FrameworkBundle\Model\SearchSynonym\SearchSynonymEnabledChecker: ~
+
     Shopsys\FrameworkBundle\Model\Security\AdministratorChecker:
         arguments:
             - '%kernel.environment%'
@@ -1002,6 +1012,14 @@ services:
 
     routing.loader.attribute:
         class: Shopsys\FrameworkBundle\Component\AttributeRouteControllerLoader
+
+    # the locks have to be shared by all the servers, the default store of `framework.lock` is local to one
+    shopsys.component.elasticsearch.index_lock_factory:
+        arguments:
+            - !service
+                class: Symfony\Component\Lock\Store\DoctrineDbalPostgreSqlStore
+                arguments: ['@doctrine.dbal.default_connection']
+        class: Symfony\Component\Lock\LockFactory
 
     shopsys.component.elasticsearch.tracer:
         class: Psr\Log\NullLogger
