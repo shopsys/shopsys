@@ -613,7 +613,7 @@ msgstr ""
 msgid "Choose page, which will serve as privacy policy with which the customer has to agree when creating order or registering user."
 msgstr ""
 
-msgid "Choose page, which will serve as terms and conditions with which the customer has to agree when creating order."
+msgid "Choose page, which will serve as terms and conditions with which the customer has to agree when creating order or registering user."
 msgstr ""
 
 msgid "Choose product"

@@ -1,4 +1,4 @@
-import { Link, linkPlaceholderTwClass } from 'components/Basic/Link/Link';
+import { PrivacyPolicyAgreement } from 'components/Forms/Checkbox/PrivacyPolicyAgreement';
 import {
     validateCity,
     validateCompanyNameRequired,
@@ -12,13 +12,11 @@ import {
     validatePassword,
     validatePasswordConfirm,
     validatePostcode,
-    validatePrivacyPolicy,
+    validateRegistrationAgreement,
     validateStreet,
     validateTelephonePrefix,
     validateTelephoneRequired,
 } from 'components/Forms/validationRules';
-import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
-import Trans from 'next-translate/Trans';
 import { UseFormReturn } from 'react-hook-form';
 import { CustomerTypeEnum } from 'types/customer';
 import { RegistrationFormType } from 'types/form';
@@ -61,7 +59,7 @@ export const useRegistrationForm = (): [UseFormReturn<RegistrationFormType>, Reg
                 then: () => validateCompanyTaxNumber(t),
                 otherwise: (schema) => schema,
             }),
-            gdprAgreement: validatePrivacyPolicy(t),
+            gdprAgreement: validateRegistrationAgreement(t),
             newsletterSubscription: Yup.boolean(),
         }),
     );
@@ -91,8 +89,6 @@ export const useRegistrationForm = (): [UseFormReturn<RegistrationFormType>, Reg
 
 export const useRegistrationFormMeta = (): FormMeta<RegistrationFormType, { error: string; success: string }> => {
     const { t } = useTranslation();
-    const [{ data: settingsData }] = useSettingsQuery();
-    const privacyPolicyArticleUrl = settingsData?.settings?.privacyPolicyArticleUrl;
 
     return {
         formName: 'registration-form',
@@ -117,24 +113,7 @@ export const useRegistrationFormMeta = (): FormMeta<RegistrationFormType, { erro
             city: t('City'),
             postcode: t('Postcode'),
             country: t('Country'),
-            gdprAgreement: (
-                <Trans
-                    defaultTrans="I agree with <lnk1>processing of privacy policy</lnk1>."
-                    i18nKey="GdprAgreementCheckbox"
-                    components={{
-                        lnk1: privacyPolicyArticleUrl ? (
-                            <Link
-                                aria-label={t('Go to privacy policy article', { ns: 'accessibility' })}
-                                className="inline text-sm"
-                                href={privacyPolicyArticleUrl}
-                                target="_blank"
-                            />
-                        ) : (
-                            <span className={linkPlaceholderTwClass} />
-                        ),
-                    }}
-                />
-            ),
+            gdprAgreement: <PrivacyPolicyAgreement includeTerms />,
             newsletterSubscription: t('I want to subscribe to the newsletter'),
         }),
     };

@@ -196,7 +196,11 @@ export const validateCompanyTaxNumber = (t: Translate): Schema => {
 };
 
 export const validatePrivacyPolicy = (t: Translate): Schema => {
-    return Yup.boolean().isTrue(t('You have to agree with our privacy policy'));
+    return Yup.boolean().isTrue(t('You have to agree to the processing of personal data'));
+};
+
+export const validateRegistrationAgreement = (t: Translate): Schema => {
+    return Yup.boolean().isTrue(t('You have to agree to the terms and conditions and the processing of personal data'));
 };
 
 const passwordValidationSchema = (t: Translate, requiredMessage: string) => {

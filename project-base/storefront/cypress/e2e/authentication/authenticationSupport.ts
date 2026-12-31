@@ -216,5 +216,5 @@ export const checkRegistrationValidationErrors = () => {
     checkFormLineError('Please enter street');
     checkFormLineError('Please enter city');
     checkFormLineError('Please enter zip code');
-    checkFormLineError('You have to agree with our privacy policy');
+    checkFormLineError('You have to agree to the terms and conditions and the processing of personal data');
 };

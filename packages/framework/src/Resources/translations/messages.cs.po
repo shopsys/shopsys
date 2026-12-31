@@ -613,8 +613,8 @@ msgstr "Vybrat autora"
 msgid "Choose page, which will serve as privacy policy with which the customer has to agree when creating order or registering user."
 msgstr "Vyberte stránku, která bude sloužit jako zásady ochrany osobních údajů, s nimiž musí zákazník souhlasit při vytváření objednávky nebo registraci uživatele."
 
-msgid "Choose page, which will serve as terms and conditions with which the customer has to agree when creating order."
-msgstr "Vyberte stránku, která bude sloužit jako obchodní podmínky, s nimiž musí zákazník souhlasit při vytváření objednávky."
+msgid "Choose page, which will serve as terms and conditions with which the customer has to agree when creating order or registering user."
+msgstr "Vyberte stránku, která bude sloužit jako obchodní podmínky, s nimiž musí zákazník souhlasit při vytváření objednávky nebo registraci uživatele."
 
 msgid "Choose product"
 msgstr "Vyberte produkt"
