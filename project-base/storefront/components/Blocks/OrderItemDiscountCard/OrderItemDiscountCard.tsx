@@ -10,12 +10,12 @@ export const OrderItemDiscountCard: FC<OrderItemDiscountCardProps> = ({ name, pr
     const formatPrice = useFormatPrice();
 
     return (
-        <li className="rounded-b-card bg-background-more font-secondary -mt-5 flex flex-col gap-1 px-4 pb-4">
+        <li className="rounded-b-card bg-background-more -mt-5 flex flex-col gap-1 px-4 pb-4">
             <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold">{name}</span>
 
                 {isPriceVisible(price) && (
-                    <div className="font-secondary text-price-discounted font-bold whitespace-nowrap">
+                    <div className="font-price text-price-discounted whitespace-nowrap tabular-nums">
                         {formatPrice(mapPriceForCalculations(price))}
                     </div>
                 )}

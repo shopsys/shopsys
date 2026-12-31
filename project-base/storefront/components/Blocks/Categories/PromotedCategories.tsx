@@ -36,7 +36,7 @@ export const PromotedCategories: FC = () => {
                 <ExtendedNextLink
                     className={twMergeCustom(
                         getLinkClassName({ variant: 'navigation', tone: 'accent' }),
-                        'group vl:flex font-secondary hidden shrink-0 items-center gap-2 text-sm font-semibold',
+                        'group vl:flex hidden shrink-0 items-center gap-2 text-sm font-semibold',
                     )}
                     href={catalogUrl}
                     type="catalog"

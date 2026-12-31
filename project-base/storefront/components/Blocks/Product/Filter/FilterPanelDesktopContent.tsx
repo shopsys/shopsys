@@ -93,7 +93,7 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
                             tabIndex={isSelected ? 0 : -1}
                             type="button"
                             className={twMergeCustom(
-                                'rounded-control font-secondary flex min-h-10 shrink-0 items-center justify-between gap-3 px-3 py-2.5 text-left text-sm font-semibold transition-colors',
+                                'rounded-control flex min-h-10 shrink-0 items-center justify-between gap-3 px-3 py-2.5 text-left text-sm font-semibold transition-colors',
                                 isAvailable
                                     ? 'hover:bg-background-more'
                                     : 'text-input-text-disabled cursor-not-allowed opacity-50',
@@ -131,7 +131,7 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
                     }}
                 >
                     <div className="mb-6 flex items-center gap-1">
-                        <h3 className="font-secondary text-xl font-semibold">{selectedGroup.title}</h3>
+                        <h3 className="font-heading font-secondary text-xl">{selectedGroup.title}</h3>
                         <ParameterExplanation explanation={selectedGroup.explanation} name={selectedGroup.title} />
                     </div>
                     {isSelectedGroupAvailable ? (

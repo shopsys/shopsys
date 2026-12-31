@@ -75,7 +75,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
 
                 {isPriceVisible(order.totalPrice.priceWithVat) && (
                     <CustomerRecordColumnInfo valueClassName="flex flex-col items-start gap-1" title={t('Price')}>
-                        <span>{formatPrice(order.totalPrice.priceWithVat)}</span>
+                        <span className="tabular-nums">{formatPrice(order.totalPrice.priceWithVat)}</span>
 
                         <OrderPaymentStatusBadge
                             orderHasExternalPayment={order.hasExternalPayment}
@@ -165,7 +165,9 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                         </div>
 
                         {isPriceVisible(order.totalPrice.priceWithVat) && (
-                            <span className="font-bold">{formatPrice(orderTransport.totalPrice.priceWithVat)}</span>
+                            <span className="font-price tabular-nums">
+                                {formatPrice(orderTransport.totalPrice.priceWithVat)}
+                            </span>
                         )}
                     </div>
                 </OrderDetailRowInfo>
@@ -185,7 +187,9 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                         />
 
                         {isPriceVisible(orderPayment.totalPrice.priceWithVat) && (
-                            <span className="font-bold">{formatPrice(orderPayment.totalPrice.priceWithVat)}</span>
+                            <span className="font-price tabular-nums">
+                                {formatPrice(orderPayment.totalPrice.priceWithVat)}
+                            </span>
                         )}
                     </div>
                 </OrderDetailRowInfo>
@@ -193,7 +197,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
 
             {orderRounding && isPriceVisible(orderRounding.totalPrice.priceWithVat) && (
                 <OrderDetailRowInfo title={t('Rounding')}>
-                    <span className="block w-full text-right font-bold">
+                    <span className="font-price block w-full text-right tabular-nums">
                         {formatPrice(orderRounding.totalPrice.priceWithVat)}
                     </span>
                 </OrderDetailRowInfo>
@@ -220,8 +224,8 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                     ))}
                 </div>
 
-                <div className="font-secondary mt-8 flex flex-col gap-2 text-sm font-semibold">
-                    <span className="text-lg">{t('Order summary')}</span>
+                <div className="mt-8 flex flex-col gap-2 text-sm tabular-nums">
+                    <span className="font-heading font-secondary text-lg">{t('Order summary')}</span>
 
                     {order.promoCode && (
                         <div
@@ -243,7 +247,7 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                                 {t('Total price')}
 
                                 <div className="flex flex-col items-end gap-2">
-                                    <strong className="text-price-default text-lg">
+                                    <strong className="font-price text-price-default text-lg">
                                         {formatPrice(order.totalPrice.priceWithVat)}
                                     </strong>
 
@@ -277,9 +281,9 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
 
                             {isPriceVisible(order.remainingAmountToPay) && (
                                 <div className="border-border-less flex items-baseline justify-between gap-2 border-t-[3px] pt-4">
-                                    <span className="text-lg">{t('Remaining to pay')}</span>
+                                    <span className="font-heading font-secondary text-lg">{t('Remaining to pay')}</span>
 
-                                    <strong className="text-price-default text-lg whitespace-nowrap">
+                                    <strong className="font-price text-price-default text-lg whitespace-nowrap">
                                         {formatPrice(order.remainingAmountToPay, { explicitZero: true })}
                                     </strong>
                                 </div>

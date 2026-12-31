@@ -32,7 +32,7 @@ export const NavigationPlaceholder: FC<NavigationPlaceholderProps> = ({ navigati
                               link !== null && (link.startsWith('http://') || link.startsWith('https://'));
                           const navigationItemClassName = twMergeCustom(
                               getLinkClassName({ variant: 'navigation' }),
-                              'font-secondary text-header-foreground vl:text-base hover:text-header-hovered active:text-header-hovered disabled:text-link-inverted-disabled group-hover:text-header-hovered relative m-0 flex items-center border-0 bg-transparent p-5 text-sm font-semibold whitespace-nowrap group-first-of-type:pl-0 group-last-of-type:pr-0',
+                              'text-header-foreground vl:text-base hover:text-header-hovered active:text-header-hovered disabled:text-link-inverted-disabled group-hover:text-header-hovered relative m-0 flex items-center border-0 bg-transparent p-5 text-sm font-semibold whitespace-nowrap group-first-of-type:pl-0 group-last-of-type:pr-0',
                               // The main menu signals hover by color only, without an underline.
                               'group-hover:no-underline hover:no-underline',
                           );

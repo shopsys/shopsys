@@ -27,7 +27,7 @@ export const SubMenu: FC<SubMenuProps> = ({ onNavigate }) => {
     return (
         <div className="mt-auto">
             <div className="border-border-less mx-5 mt-5 border-t pt-5 pb-5">
-                <p className="font-secondary text-text-less mb-3 text-xs font-semibold uppercase">{t('Quick links')}</p>
+                <p className="text-text-less mb-3 text-sm font-semibold">{t('Quick links')}</p>
 
                 <div className="flex flex-col gap-2">
                     <SubMenuItem
@@ -75,7 +75,7 @@ const SubMenuItem: FC<SubMenuItemProps> = ({ count, href, icon: Icon, label, onN
         <ExtendedNextLink
             passHref
             aria-label={count ? `${label} (${count})` : label}
-            className="rounded-control bg-background-more font-secondary text-text-default hover:bg-background-most hover:text-text-default active:bg-background-most flex min-h-12 items-center gap-3 px-3 py-3 text-left text-base font-semibold no-underline transition-colors hover:no-underline"
+            className="rounded-control bg-background-more text-text-default hover:bg-background-most hover:text-text-default active:bg-background-most flex min-h-12 items-center gap-3 px-3 py-3 text-left text-base font-semibold no-underline transition-colors hover:no-underline"
             href={href}
             type={type}
             onNavigate={onNavigate}

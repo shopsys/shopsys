@@ -33,7 +33,7 @@ export const BlogArticleAuthorBox: FC<BlogArticleAuthorBoxProps> = ({ author }) 
                 )}
 
                 <div className="flex flex-col gap-1">
-                    <span className="font-bold">{author.name}</span>
+                    <span className="font-semibold">{author.name}</span>
                     {!!author.jobTitle && <span className="text-text-less text-sm">{author.jobTitle}</span>}
                     {!!author.description && <p className="mt-1 text-sm whitespace-pre-line">{author.description}</p>}
                 </div>

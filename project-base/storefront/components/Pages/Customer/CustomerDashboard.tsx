@@ -208,7 +208,7 @@ const DashboardSection: FC<DashboardSectionProps> = ({
                     </span>
                     <div>
                         <h2 className="h4">{title}</h2>
-                        <p className="font-secondary text-text-less mt-1 flex items-center gap-2 text-sm font-semibold">
+                        <p className="text-text-less mt-1 flex items-center gap-2 text-sm">
                             {openLabel}{' '}
                             {!hasError && openCount !== undefined && <CountBadge count={openCount} variant="tag" />}
                         </p>

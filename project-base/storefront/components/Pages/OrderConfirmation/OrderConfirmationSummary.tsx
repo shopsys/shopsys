@@ -44,7 +44,7 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
         mapPriceForCalculations(totalDiscountPrice.priceWithVat) > 0;
 
     return (
-        <div className="rounded-surface bg-background-more font-secondary flex flex-col gap-4 p-8 text-sm font-semibold">
+        <div className="rounded-surface bg-background-more flex flex-col gap-4 p-8 text-sm tabular-nums">
             <div className="flex items-center justify-between gap-4">
                 {t('Transport')}
                 {transport.name ? (
@@ -105,9 +105,9 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
 
             {isPriceVisible(totalPrice.priceWithVat) && isPriceVisible(totalPrice.priceWithoutVat) && (
                 <div className="border-border-less flex items-center justify-between gap-4 border-t-3 pt-4">
-                    <span>{t('Total')}</span>
-                    <div className="flex flex-col gap-2">
-                        <span className="text-price-default text-lg font-bold">
+                    <span className="font-semibold">{t('Total')}</span>
+                    <div className="flex flex-col items-end gap-2">
+                        <span className="font-price text-price-default text-lg">
                             {formatPrice(totalPrice.priceWithVat)}
                         </span>
                         <span className="text-text-less text-sm font-semibold tracking-wide whitespace-nowrap">
@@ -140,9 +140,9 @@ export const OrderConfirmationSummary: FC<OrderConfirmationSummaryProps> = ({
 
                     {remainingAmountToPay !== undefined && isPriceVisible(remainingAmountToPay) && (
                         <div className="border-border-less flex items-baseline justify-between gap-4 border-t-[3px] pt-4">
-                            <span className="text-lg">{t('Remaining to pay')}</span>
+                            <span className="text-lg font-semibold">{t('Remaining to pay')}</span>
 
-                            <span className="text-price-default text-lg font-bold whitespace-nowrap">
+                            <span className="font-price text-price-default text-lg whitespace-nowrap">
                                 {formatPrice(remainingAmountToPay, { explicitZero: true })}
                             </span>
                         </div>

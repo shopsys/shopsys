@@ -351,7 +351,7 @@ export const Spinbox = forwardRef<HTMLInputElement, SpinboxProps>(
                     tid={TIDs.spinbox_input}
                     type="number"
                     className={twJoin(
-                        'font-secondary text-input-text-default focus-keyboard:bg-focus-background w-13 self-stretch text-center text-lg font-semibold outline-hidden',
+                        'text-input-text-default focus-keyboard:bg-focus-background w-13 self-stretch text-center text-lg outline-hidden',
                     )}
                     onBlur={handleBlur}
                     onInput={handleInput}

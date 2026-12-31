@@ -20,7 +20,7 @@ export const StatusBadge: FC<StatusBadgeProps> = ({ children, className, icon: I
     return (
         <span
             className={twMergeCustom(
-                'rounded-detail font-secondary inline-flex w-fit items-center gap-1 px-2 py-1 text-xs font-bold text-nowrap',
+                'rounded-detail inline-flex w-fit items-center gap-1 px-2 py-1 text-xs font-semibold text-nowrap',
                 variantClasses[variant],
                 className,
             )}

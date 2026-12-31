@@ -135,7 +135,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
 
                     <h3
                         className={twJoin(
-                            'font-secondary group-hover/product-link:text-text-default row-start-3 mt-2.5 overflow-hidden font-semibold wrap-break-word',
+                            'font-default font-product-name group-hover/product-link:text-text-default row-start-3 mt-2.5 overflow-hidden wrap-break-word',
                             textSize === 'xs' ? 'text-xs lg:text-xs' : 'text-sm lg:text-sm',
                         )}
                     >
@@ -145,7 +145,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="rounded-detail bg-background-default font-secondary group-hover:text-text-default row-start-4 mt-2.5 flex w-fit items-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
+                        <div className="rounded-detail bg-background-default group-hover:text-text-default row-start-4 mt-2.5 flex w-fit items-center gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
                             <VariantIcon className="text-text-accent size-4" fill="currentColor" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>

@@ -90,7 +90,7 @@ export const UserMenu: FC<UserMenuProps> = ({ className, hideFocusTrap, onMenuCl
                 <span className="h5">
                     {user?.firstName} {user?.lastName}
                 </span>
-                {user?.companyName && <span className="h6 text-text-less">{user.companyName}</span>}
+                {user?.companyName && <span className="text-text-less text-sm">{user.companyName}</span>}
                 <span
                     className={twJoin(
                         'thin-scrollbar max-w-64 overflow-x-auto text-sm font-semibold whitespace-nowrap',

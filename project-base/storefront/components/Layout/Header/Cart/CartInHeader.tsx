@@ -123,7 +123,14 @@ export const CartInHeader: FC<CartInHeaderProps> = ({ className, isCompact }) =>
                     </span>
 
                     {isPriceVisibleOrEmtpyCart && (
-                        <span className={twJoin('vl:block font-secondary hidden text-sm font-bold')}>
+                        <span
+                            className={twJoin(
+                                'vl:block hidden text-sm',
+                                cart?.items.length
+                                    ? 'font-default font-price tabular-nums'
+                                    : 'font-secondary font-semibold',
+                            )}
+                        >
                             {cart?.items.length
                                 ? formatPrice(cart.totalItemsPrice.priceWithVat, {
                                       explicitZero: true,
