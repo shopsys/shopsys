@@ -11,6 +11,7 @@ import dynamic from 'next/dynamic';
 import { useSessionStore } from 'store/useSessionStore';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getImageAlt } from 'utils/imageAltText';
+import { getHtmlWithResponsiveImages } from 'utils/parsing/getHtmlWithResponsiveImages';
 
 type StoreDetailContentProps = {
     store: TypeStoreDetailFragment;
@@ -71,7 +72,9 @@ export const StoreDetailContent: FC<StoreDetailContentProps> = ({ store }) => {
 
                         {!!store.description && (
                             <StoreSection title={t('Store description')}>
-                                <p dangerouslySetInnerHTML={{ __html: store.description }} />
+                                <p
+                                    dangerouslySetInnerHTML={{ __html: getHtmlWithResponsiveImages(store.description) }}
+                                />
                             </StoreSection>
                         )}
 
@@ -89,7 +92,9 @@ export const StoreDetailContent: FC<StoreDetailContentProps> = ({ store }) => {
 
                         {!!store.directions && (
                             <StoreSection title={t('How to reach us')}>
-                                <p dangerouslySetInnerHTML={{ __html: store.directions }} />
+                                <p
+                                    dangerouslySetInnerHTML={{ __html: getHtmlWithResponsiveImages(store.directions) }}
+                                />
                             </StoreSection>
                         )}
 

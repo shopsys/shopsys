@@ -15,6 +15,7 @@ import { useErrorHandler } from 'utils/errors/useErrorHandler';
 import { blurInput } from 'utils/forms/blurInput';
 import { clearForm } from 'utils/forms/clearForm';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { getHtmlWithResponsiveImages } from 'utils/parsing/getHtmlWithResponsiveImages';
 import { usePersonalDataOverviewForm, usePersonalDataOverviewFormMeta } from './personalDataOverviewFormMeta';
 
 type PersonalDataOverviewContentProps = {
@@ -70,7 +71,11 @@ export const PersonalDataOverviewContent: FC<PersonalDataOverviewContentProps> =
                             title={t('Personal data overview')}
                             description={
                                 contentSiteText ? (
-                                    <span dangerouslySetInnerHTML={{ __html: contentSiteText }} />
+                                    <span
+                                        dangerouslySetInnerHTML={{
+                                            __html: getHtmlWithResponsiveImages(contentSiteText),
+                                        }}
+                                    />
                                 ) : undefined
                             }
                         />

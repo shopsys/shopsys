@@ -1,6 +1,7 @@
 import { Image } from 'components/Basic/Image/Image';
 import { Webline } from 'components/Layout/Webline/Webline';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
+import { getHtmlWithResponsiveImages } from 'utils/parsing/getHtmlWithResponsiveImages';
 
 type BlogCategoryHeaderProps = {
     heading: string | null | undefined;
@@ -19,7 +20,9 @@ export const BlogCategoryHeader: FC<BlogCategoryHeaderProps> = ({ heading, descr
                     {description && (
                         <p
                             className="text-text-inverted **:text-text-inverted **:hover:text-text-inverted"
-                            dangerouslySetInnerHTML={{ __html: description }}
+                            dangerouslySetInnerHTML={{
+                                __html: getHtmlWithResponsiveImages(description, { isPageWideContent: true }),
+                            }}
                         />
                     )}
                 </Webline>

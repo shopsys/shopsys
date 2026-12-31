@@ -18,6 +18,7 @@ import { useErrorHandler } from 'utils/errors/useErrorHandler';
 import { clearForm } from 'utils/forms/clearForm';
 import { useHoneyPot } from 'utils/forms/honeyPot';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { getHtmlWithResponsiveImages } from 'utils/parsing/getHtmlWithResponsiveImages';
 import { showErrorMessage } from 'utils/toasts/showErrorMessage';
 import { useContactForm, useContactFormMeta } from './contactFormMeta';
 
@@ -79,7 +80,11 @@ export const ContactContent: FC = () => {
                             description={
                                 settingsData?.settings?.contactFormMainText ? (
                                     <span
-                                        dangerouslySetInnerHTML={{ __html: settingsData.settings.contactFormMainText }}
+                                        dangerouslySetInnerHTML={{
+                                            __html: getHtmlWithResponsiveImages(
+                                                settingsData.settings.contactFormMainText,
+                                            ),
+                                        }}
                                     />
                                 ) : undefined
                             }
