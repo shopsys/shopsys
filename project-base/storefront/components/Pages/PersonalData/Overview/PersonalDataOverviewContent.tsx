@@ -70,7 +70,7 @@ export const PersonalDataOverviewContent: FC<PersonalDataOverviewContentProps> =
                             title={t('Personal data overview')}
                             description={
                                 contentSiteText ? (
-                                    <span dangerouslySetInnerHTML={{ __html: contentSiteText }} />
+                                    <div dangerouslySetInnerHTML={{ __html: contentSiteText }} />
                                 ) : undefined
                             }
                         />

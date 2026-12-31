@@ -17,8 +17,8 @@ export const BlogCategoryHeader: FC<BlogCategoryHeaderProps> = ({ heading, descr
                 <Webline className="z-above relative px-10 py-14">
                     <h1 className="text-text-inverted mb-3">{heading}</h1>
                     {description && (
-                        <p
-                            className="text-text-inverted **:text-text-inverted **:hover:text-text-inverted"
+                        <div
+                            className="text-text-inverted lg:text-md **:text-text-inverted **:hover:text-text-inverted text-sm wrap-break-word"
                             dangerouslySetInnerHTML={{ __html: description }}
                         />
                     )}
