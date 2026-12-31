@@ -25,6 +25,13 @@
                         </div>
                     </div>
                     <div class="col-auto">
+                        <button type="button"
+                                class="btn btn-sm btn-icon btn-link"
+                                data-js-clipboard-copy="{{ absoluteUrl }}"
+                                aria-label="{{ 'Copy to clipboard'|trans }}"
+                        >
+                            {{ ux_icon('duplicate') }}
+                        </button>
                         <a href="{{ absoluteUrl }}"
                            title="{{ 'Open in a new tab'|trans }}"
                            target="_blank"
