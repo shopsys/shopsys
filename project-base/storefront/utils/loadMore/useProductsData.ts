@@ -15,7 +15,7 @@ import {
     TypeFlagProductsQueryVariables,
 } from 'graphql/requests/products/queries/FlagProductsQuery.generated';
 import { useRouter } from 'next/router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { useClient, useQuery } from 'urql';
 import { mapParametersFilter } from 'utils/filterOptions/mapParametersFilter';
 import { getSlugFromUrl } from 'utils/parsing/getSlugFromUrl';
@@ -53,7 +53,8 @@ export const useProductsData = (
     const currentFilterSerialized = JSON.stringify(currentFilter);
     const shouldAbortFetchingProducts = additionalParams?.shouldAbortFetchingProducts ?? false;
 
-    const previousLoadMoreRef = useRef(currentLoadMore);
+    const latestRequestIdRef = useRef(0);
+    const loadedMoreCountRef = useRef(currentLoadMore);
     const previousPageRef = useRef(currentPage);
     const initialPageSizeRef = useRef(calculatePageSize(currentLoadMore));
     const abortedFetchCallbackRef = useRef<(() => void) | undefined>(additionalParams?.abortedFetchCallback);
@@ -73,10 +74,12 @@ export const useProductsData = (
         },
     });
     const [productsData, setProductsData] = useState<ReturnType<typeof readProductsFromCache>>(() => ({
-        products: initialProductsData?.products.edges,
-        hasNextPage: !!initialProductsData?.products.pageInfo.hasNextPage,
+        products: initialProductsData?.products?.edges,
+        hasNextPage: !!initialProductsData?.products?.pageInfo.hasNextPage,
     }));
 
+    const [hasProductsError, setHasProductsError] = useState(false);
+    const [retryCount, retryLoadMore] = useReducer((count: number) => count + 1, 0);
     const [areProductsFetching, setAreProductsFetching] = useState(!productsData.products);
     const [isLoadingMoreProducts, setIsLoadingMoreProducts] = useState(false);
 
@@ -95,6 +98,9 @@ export const useProductsData = (
         }
 
         hasHandledAbortRef.current = false;
+        // An SEO redirect skips this effect's fetch and still needs the pending response.
+        const requestId = ++latestRequestIdRef.current;
+        setHasProductsError(false);
 
         if (previousPageRef.current !== currentPage) {
             previousPageRef.current = currentPage;
@@ -122,18 +128,23 @@ export const useProductsData = (
                 totalProductCountRef.current,
             )
         ) {
+            loadedMoreCountRef.current = currentLoadMore;
+            setProductsData({
+                products: previousProductsFromCache,
+                hasNextPage: (currentPage + currentLoadMore) * DEFAULT_PAGE_SIZE < totalProductCountRef.current,
+            });
+            setAreProductsFetching(false);
+            setIsLoadingMoreProducts(false);
+
             return;
         }
 
         const { pageSize, isMoreThanOnePage } = getPageSizeInfo(!!previousProductsFromCache, currentLoadMore);
         const endCursor = getEndCursor(currentPage, isMoreThanOnePage ? undefined : currentLoadMore);
 
-        if (previousLoadMoreRef.current === currentLoadMore || currentLoadMore === 0) {
-            setAreProductsFetching(true);
-        } else {
-            setIsLoadingMoreProducts(true);
-            previousLoadMoreRef.current = currentLoadMore;
-        }
+        const isLoadMore = currentLoadMore > loadedMoreCountRef.current;
+        setAreProductsFetching(!isLoadMore);
+        setIsLoadingMoreProducts(isLoadMore);
 
         const fetchProducts = async () => {
             const productsResponse = await client
@@ -146,12 +157,23 @@ export const useProductsData = (
                 })
                 .toPromise();
 
-            if (!productsResponse.data) {
-                setProductsData({ products: undefined, hasNextPage: false });
+            if (requestId !== latestRequestIdRef.current) {
+                return;
+            }
+
+            setAreProductsFetching(false);
+            setIsLoadingMoreProducts(false);
+
+            if (!productsResponse.data?.products) {
+                setHasProductsError(true);
+                if (!isLoadMore) {
+                    setProductsData({ products: undefined, hasNextPage: false });
+                }
 
                 return;
             }
 
+            loadedMoreCountRef.current = currentLoadMore;
             setProductsData({
                 products: mergeItemEdges(
                     previousProductsFromCache,
@@ -159,15 +181,29 @@ export const useProductsData = (
                 ) as TypeListedProductConnectionFragment['edges'],
                 hasNextPage: productsResponse.data.products.pageInfo.hasNextPage,
             });
-            setAreProductsFetching(false);
-            setIsLoadingMoreProducts(false);
         };
 
         fetchProducts();
+
         // The dependency array is carefully curated to prevent redundant re-fetches.
         // `mappedFilter` is intentionally excluded — it creates a new reference each render, so we track filter changes via `currentFilterSerialized` instead.
         // `totalProductCount` is tracked via ref for the same reason (category detail query updates the count without needing a re-fetch).
-    }, [urlSlug, currentSort, currentFilterSerialized, currentPage, currentLoadMore, queryDocument, client]);
+    }, [
+        urlSlug,
+        currentSort,
+        currentFilterSerialized,
+        currentPage,
+        currentLoadMore,
+        queryDocument,
+        client,
+        retryCount,
+    ]);
 
-    return { ...productsData, areProductsFetching, isLoadingMoreProducts };
+    return {
+        ...productsData,
+        areProductsFetching,
+        isLoadingMoreProducts,
+        hasProductsError,
+        retryLoadMore: hasProductsError && productsData.products ? retryLoadMore : undefined,
+    };
 };

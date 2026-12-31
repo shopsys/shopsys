@@ -18,6 +18,8 @@ type PaginationProps = {
     totalCount: number;
     hasNextPage?: boolean;
     isWithLoadMore?: boolean;
+    isLoadingMore?: boolean;
+    retryLoadMore?: () => void;
     pageSize?: number;
     type?: 'default' | 'blog';
 };
@@ -26,6 +28,8 @@ export const Pagination: FC<PaginationProps> = ({
     totalCount,
     hasNextPage,
     isWithLoadMore,
+    isLoadingMore,
+    retryLoadMore,
     pageSize = DEFAULT_PAGE_SIZE,
     type = 'default',
 }) => {
@@ -36,7 +40,7 @@ export const Pagination: FC<PaginationProps> = ({
     const router = useRouter();
     const isDesktop = useMediaMin('sm');
     const currentPage = useCurrentPageQuery();
-    const currentLoadMore = useCurrentLoadMoreQuery();
+    const currentLoadMore = useCurrentLoadMoreQuery() - (retryLoadMore ? 1 : 0);
     const updatePagination = useUpdatePaginationQuery();
     const loadMore = useUpdateLoadMoreQuery();
     const currentPageWithLoadMore = Math.min(currentPage + currentLoadMore, Math.ceil(totalCount / pageSize));
@@ -100,8 +104,14 @@ export const Pagination: FC<PaginationProps> = ({
         <div className="vl:flex-row mt-5 flex flex-col items-center justify-between gap-5">
             {isWithLoadMore && hasNextPage && loadMoreCount > 0 && (
                 <Button
+                    aria-disabled={isLoadingMore}
+                    hasDisabledLook={isLoadingMore}
                     variant="secondary"
                     onClick={(event) => {
+                        if (isLoadingMore) {
+                            return;
+                        }
+
                         if (document.activeElement === event.currentTarget && remainingProducts <= pageSize) {
                             pendingFocus.current = {
                                 button: event.currentTarget,
@@ -110,7 +120,7 @@ export const Pagination: FC<PaginationProps> = ({
                                 loadMore: currentLoadMore + 1,
                             };
                         }
-                        loadMore();
+                        (retryLoadMore ?? loadMore)();
                     }}
                 >
                     {t('Load {{ count }} more {{ items }}', { count: loadMoreCount, items: itemsLabel })}

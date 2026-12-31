@@ -1,5 +1,6 @@
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { ProductsList } from 'components/Blocks/Product/ProductsList/ProductsList';
+import { ProductsListError } from 'components/Blocks/Product/ProductsList/ProductsListError';
 import { TypeCategoryDetailFragment } from 'graphql/requests/categories/fragments/CategoryDetailFragment.generated';
 import { TypeListedProductFragment } from 'graphql/requests/products/fragments/ListedProductFragment.generated';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
@@ -13,6 +14,7 @@ export type CategoryDetailProductsWrapperProps = {
     areProductsFetching: boolean;
     isLoadingMoreProducts: boolean;
     hasNextPage: boolean;
+    retryLoadMore?: () => void;
 };
 
 export const CategoryDetailProductsWrapper: FC<CategoryDetailProductsWrapperProps> = ({
@@ -21,6 +23,7 @@ export const CategoryDetailProductsWrapper: FC<CategoryDetailProductsWrapperProp
     areProductsFetching,
     isLoadingMoreProducts,
     hasNextPage,
+    retryLoadMore,
 }) => {
     const { t } = useTranslation();
     const gtmProductListName = getCategoryOrSeoCategoryGtmProductListName(category.originalCategorySlug);
@@ -38,7 +41,14 @@ export const CategoryDetailProductsWrapper: FC<CategoryDetailProductsWrapperProp
                 products={products}
                 totalCount={category.products.totalCount}
             />
-            <Pagination isWithLoadMore hasNextPage={hasNextPage} totalCount={category.products.totalCount} />
+            {retryLoadMore && <ProductsListError />}
+            <Pagination
+                isWithLoadMore
+                isLoadingMore={isLoadingMoreProducts}
+                retryLoadMore={retryLoadMore}
+                hasNextPage={hasNextPage}
+                totalCount={category.products.totalCount}
+            />
         </>
     );
 };
