@@ -16,7 +16,10 @@ const organizationTaxIds = vi.hoisted(() => ({
     companyVatNumber: 'SK2120123456' as string | null,
 }));
 
+const domain = vi.hoisted(() => ({ url: 'https://shop.example/', currencyCode: 'CZK' }));
+
 beforeEach(() => {
+    domain.url = 'https://shop.example/';
     organizationTaxIds.companyTaxNumber = '2120123456';
     organizationTaxIds.companyVatNumber = 'SK2120123456';
 });
@@ -28,7 +31,7 @@ vi.mock('graphql/requests/productReviews/queries/ProductReviewsQuery.generated',
 vi.mock('next/head', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 vi.mock('next/router', () => ({ useRouter: () => ({ asPath: '/product/' }) }));
 vi.mock('components/providers/DomainConfigProvider', () => ({
-    useDomainConfig: () => ({ url: 'https://shop.example/', currencyCode: 'CZK' }),
+    useDomainConfig: () => domain,
 }));
 vi.mock('utils/i18n/useTranslationWrapper', () => ({ default: () => ({ t: (key: string) => key }) }));
 vi.mock('utils/staticUrls/getInternationalizedStaticUrls', () => ({
@@ -79,6 +82,17 @@ const product = {
 } as TypeProductDetailFragment;
 
 describe('server-rendered JSON-LD', () => {
+    test('uses the non-redirecting homepage URL in structured data on domains with a path', () => {
+        domain.url = 'https://shop.example/sk/';
+        const breadcrumbs = readMetadata(
+            <BreadcrumbsMetadata breadcrumbs={[{ __typename: 'Link', name: 'Category', slug: '/category/' }]} />,
+        );
+
+        expect(breadcrumbs.itemListElement[0].item).toBe('https://shop.example/sk');
+        expect(readMetadata(<SearchMetadata />).url).toBe('https://shop.example/sk');
+        expect(readMetadata(<LogoMetadata />).url).toBe('https://shop.example/sk');
+    });
+
     test('uses the current domain and localized search path without escaping the template variable', () => {
         expect(readMetadata(<SearchMetadata />).potentialAction.target.urlTemplate).toBe(
             'https://shop.example/hledat?q={q}',

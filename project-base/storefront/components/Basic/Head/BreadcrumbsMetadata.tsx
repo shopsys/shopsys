@@ -3,6 +3,7 @@ import { TypeBreadcrumbFragment } from 'graphql/requests/breadcrumbs/fragments/B
 import Head from 'next/head';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getStringWithoutLeadingSlash } from 'utils/parsing/stringWIthoutSlash';
+import { getHomepageUrl } from 'utils/seo/getHomepageUrl';
 import { serializeJsonForScriptTag } from 'utils/serialization/serializeJsonForScriptTag';
 
 type BreadcrumbsMetadataProps = {
@@ -25,7 +26,10 @@ export const BreadcrumbsMetadata: FC<BreadcrumbsMetadataProps> = ({ breadcrumbs 
                         '@context': 'https://schema.org',
                         '@type': 'BreadcrumbList',
                         itemListElement: items.map((breadcrumb, index) => {
-                            const breadcrumbAbsoluteUrl = url + getStringWithoutLeadingSlash(breadcrumb.slug);
+                            const breadcrumbAbsoluteUrl =
+                                breadcrumb.slug === '/'
+                                    ? getHomepageUrl(url)
+                                    : url + getStringWithoutLeadingSlash(breadcrumb.slug);
 
                             return {
                                 '@type': 'ListItem',

@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
+    url: 'https://shop.example/',
     defaultLocale: 'cs',
     organizationName: 'Example s.r.o.' as string | null,
     logo: null as { __typename: 'Image'; name: string | null; url: string } | null,
@@ -12,6 +13,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 beforeEach(() => {
+    mocks.url = 'https://shop.example/';
     mocks.defaultLocale = 'cs';
     mocks.organizationName = 'Example s.r.o.';
     mocks.logo = null;
@@ -22,7 +24,7 @@ beforeEach(() => {
 vi.mock('next/head', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 vi.mock('next/router', () => ({ useRouter: () => mocks.router }));
 vi.mock('components/providers/DomainConfigProvider', () => ({
-    useDomainConfig: () => ({ url: 'https://shop.example/', defaultLocale: mocks.defaultLocale }),
+    useDomainConfig: () => ({ url: mocks.url, defaultLocale: mocks.defaultLocale }),
 }));
 vi.mock('utils/i18n/useTranslationWrapper', () => ({ default: () => ({ t: (key: string) => key }) }));
 vi.mock('utils/seo/useSeoPage', () => ({ useSeoPage: () => ({ seoPage: mocks.seoPage, isSeoPageFetching: false }) }));
@@ -45,8 +47,30 @@ const renderTags = (element: ReactNode) => {
     const container = document.createElement('div');
     container.innerHTML = renderToStaticMarkup(element);
 
-    return (selector: string) => container.querySelector(selector)?.getAttribute('content');
+    return (selector: string, attribute = 'content') => container.querySelector(selector)?.getAttribute(attribute);
 };
+
+describe('Homepage SEO URLs', () => {
+    test.each([
+        ['https://shop.example/sk/', '/', 'https://shop.example/sk'],
+        ['https://shop.example/sk/', '/?utm_source=test', 'https://shop.example/sk'],
+        ['https://shop.example/', '/', 'https://shop.example/'],
+    ])('use the direct homepage URL for %s and %s', (url, asPath, expected) => {
+        mocks.url = url;
+        mocks.router = { asPath, query: asPath === '/' ? {} : { utm_source: 'test' } };
+
+        const tag = renderTags(
+            <SeoMeta
+                defaultHreflangLinks={[{ hreflang: 'sk', href: 'https://shop.example/sk' }]}
+                defaultTitle="Title"
+            />,
+        );
+
+        expect(tag('link[rel="canonical"]', 'href')).toBe(expected);
+        expect(tag('link[hreflang="x-default"]', 'href')).toBe(expected);
+        expect(tag('meta[property="og:url"]')).toBe(expected);
+    });
+});
 
 describe('Open Graph and Twitter tags', () => {
     test('use the organization name as the site name and omit it when empty', () => {
@@ -126,10 +150,6 @@ describe('Open Graph and Twitter tags', () => {
                 />,
             )('meta[property="og:url"]'),
         ).toBe('https://shop.example/seo-page-canonical/');
-    });
-
-    test('share the homepage URL', () => {
-        expect(renderTags(<SeoMeta defaultTitle="Title" />)('meta[property="og:url"]')).toBe('https://shop.example/');
     });
 
     test('output only the hostname as the Twitter domain and a summary card without an image', () => {
