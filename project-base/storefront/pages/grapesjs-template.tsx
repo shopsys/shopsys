@@ -2,7 +2,6 @@ import { ArticleDate } from 'components/Basic/ArticleDate/ArticleDate';
 import { GrapesJs } from 'components/Basic/UserText/GrapesJs';
 import { Footer } from 'components/Layout/Footer/Footer';
 import { useFooterArticles } from 'components/Layout/Footer/footerUtils';
-import { NewsletterForm } from 'components/Layout/Footer/NewsletterForm/NewsletterForm';
 import { AccessibilityNavigation } from 'components/Layout/Header/AccessibilityNavigation/AccessibilityNavigation';
 import { AutocompleteSearch } from 'components/Layout/Header/AutocompleteSearch/AutocompleteSearch';
 import { CartInHeader } from 'components/Layout/Header/Cart/CartInHeader';
@@ -65,9 +64,8 @@ const Index: FC = () => {
 
             <footer
                 data-footer-theme={FOOTER_THEME}
-                className="bg-footer-background-accent-less text-footer-foreground mt-auto h-fit"
+                className="bg-footer-background text-footer-foreground mt-auto h-fit"
             >
-                <NewsletterForm />
                 <Footer footerArticles={footerArticles} />
             </footer>
         </div>

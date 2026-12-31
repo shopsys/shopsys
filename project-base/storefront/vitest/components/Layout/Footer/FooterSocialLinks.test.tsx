@@ -1,41 +1,15 @@
 import { screen } from '@testing-library/react';
-import { FooterExtras } from 'components/Layout/Footer/FooterExtras';
+import { FooterSocialLinks } from 'components/Layout/Footer/FooterSocialLinks';
 import { describe, expect, test, vi } from 'vitest';
 import { renderWithTooltipProvider } from 'vitest/helpers/renderWithTooltipProvider';
-
-const transportImage = vi.hoisted(() => ({ name: 'dpd-logo' as string | null }));
-
-vi.mock('graphql/requests/transports/queries/TransportsImage.generated', () => ({
-    useTransportsImage: () => [
-        {
-            data: {
-                transports: [{ name: 'DPD', mainImage: { name: transportImage.name, url: '/dpd.png' } }],
-            },
-            fetching: false,
-        },
-    ],
-}));
 
 vi.mock('utils/i18n/useTranslationWrapper', () => ({
     default: () => ({ t: (key: string) => key }),
 }));
 
-describe('FooterExtras', () => {
-    test.each<[string | null, string]>([
-        ['dpd-logo', 'dpd-logo'],
-        [null, 'DPD'],
-        ['', 'DPD'],
-        ['   ', 'DPD'],
-    ])('uses the image ALT %j or falls back to the transport name', (name, expected) => {
-        transportImage.name = name;
-
-        renderWithTooltipProvider(<FooterExtras />);
-
-        expect(screen.getByRole('img', { name: expected })).toBeInTheDocument();
-    });
-
+describe('FooterSocialLinks', () => {
     test('uses distinct demo destinations for social links', () => {
-        renderWithTooltipProvider(<FooterExtras />);
+        renderWithTooltipProvider(<FooterSocialLinks />);
 
         const instagramLink = screen.getByRole('link', { name: 'Go to Instagram (Open in new tab)' });
         const facebookLink = screen.getByRole('link', { name: 'Go to Facebook (Open in new tab)' });

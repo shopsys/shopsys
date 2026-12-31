@@ -21,7 +21,6 @@ import { CanonicalQueryParameters } from 'utils/seo/generateCanonicalUrl';
 import { useSeo } from 'utils/seo/useSeo';
 import { Breadcrumbs } from './Breadcrumbs/Breadcrumbs';
 import { DeferredFooter } from './Footer/DeferredFooter';
-import { DeferredNewsletterForm } from './Footer/NewsletterForm/DeferredNewsletterForm';
 import { AccessibilityNavigation } from './Header/AccessibilityNavigation/AccessibilityNavigation';
 import { Header } from './Header/Header';
 import { DeferredNavigation } from './Header/Navigation/DeferredNavigation';
@@ -208,8 +207,6 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                     aria-label={t('Site information and navigation', { ns: 'accessibility' })}
                     className="bg-footer-background text-footer-foreground mt-auto h-fit"
                 >
-                    <DeferredNewsletterForm />
-
                     <DeferredFooter />
                 </footer>
             </div>
