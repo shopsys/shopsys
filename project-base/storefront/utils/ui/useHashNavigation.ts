@@ -23,7 +23,8 @@ export const useHashNavigation = (sections: SectionRef[]): UseHashNavigationRetu
     const updateHash = (sectionId: string | null) => {
         const url = new URL(window.location.href);
         url.hash = sectionId ?? '';
-        window.history.replaceState(null, '', url);
+        // the state has to stay, Next.js restores the page from it on browser Back and Forward
+        window.history.replaceState(window.history.state, '', url);
     };
 
     const scrollToSection = (sectionId: string) => {

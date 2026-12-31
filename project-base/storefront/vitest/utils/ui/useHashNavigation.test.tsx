@@ -57,4 +57,17 @@ describe('useHashNavigation', () => {
 
         expect(scrollIntoViewMock).toHaveBeenCalledWith({ block: 'start' });
     });
+
+    test('keeps the history state that Next.js restores the page from when scrolling changes the section', async () => {
+        const nextHistoryState = { __N: true, as: '/product', key: 'product-key', url: '/product' };
+        window.history.replaceState(nextHistoryState, '', '#parameters');
+
+        render(<HashNavigation />);
+        fireEvent.wheel(window);
+        fireEvent.scroll(window);
+
+        await waitFor(() => expect(window.location.hash).toBe('#reviews'));
+
+        expect(window.history.state).toEqual(nextHistoryState);
+    });
 });
