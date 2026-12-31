@@ -25,7 +25,7 @@ export const ProductDetailOverviewSection = ({ description, sectionRef }: Produc
             <Webline width="vl">
                 <ProductDetailSectionHeading>{t('Overview')}</ProductDetailSectionHeading>
 
-                {description && <UserText htmlContent={description} />}
+                {description && <UserText areImagesLazy htmlContent={description} />}
             </Webline>
         </div>
     );
