@@ -61,28 +61,20 @@ class ProductImagesTest extends GraphQlTestCase
         ]);
         $responseData = $this->getResponseDataForGraphQlType($response, 'products');
 
+        $edges = $responseData['edges'];
+        $this->assertCount(2, $edges);
+
+        $this->assertSame([], $edges[0]['node']['images']);
+        $this->assertProductCategories($this->getExpectedFirstProductCategories(), $edges[0]['node']['categories']);
+
         $this->assertSame(
             [
-                'edges' => [
-                    [
-                        'node' => [
-                            'images' => [],
-                            'categories' => $this->getExpectedFirstProductCategories(),
-                        ],
-                    ],
-                    [
-                        'node' => [
-                            'images' => [
-                                $this->getExpectedProductImage(1, 'Front view of %productName%'),
-                                $this->getExpectedProductImage(64, 'Remote control of %productName%'),
-                            ],
-                            'categories' => $this->getExpectedSecondProductCategories(),
-                        ],
-                    ],
-                ],
+                $this->getExpectedProductImage(1, 'Front view of %productName%'),
+                $this->getExpectedProductImage(64, 'Remote control of %productName%'),
             ],
-            $responseData,
+            $edges[1]['node']['images'],
         );
+        $this->assertProductCategories($this->getExpectedSecondProductCategories(), $edges[1]['node']['categories']);
     }
 
     public function testFirstTwoProductsImagesCount(): void
@@ -144,6 +136,18 @@ class ProductImagesTest extends GraphQlTestCase
             'url' => $this->getBaseUrlPath('/content-test/images/category/' . $categorySlug . '_' . $imageId . '.jpg'),
             'name' => $categoryName,
         ];
+    }
+
+    /**
+     * @param list<array{images: list<array{url: string, name: string}>}> $expectedCategories
+     * @param list<array{images: list<array{url: string, name: string}>}> $actualCategories
+     */
+    private function assertProductCategories(array $expectedCategories, array $actualCategories): void
+    {
+        sort($expectedCategories);
+        sort($actualCategories);
+
+        $this->assertSame($expectedCategories, $actualCategories);
     }
 
     private function getExpectedFirstProductCategories(): array

@@ -298,6 +298,12 @@ msgstr "A"
 msgid "A Next.js storefront that communicates with the application through a typed GraphQL API, which can also serve mobile apps"
 msgstr "Storefront v Next.js, ktorý s aplikáciou komunikuje cez typované GraphQL API, ktoré môže obsluhovať aj mobilné aplikácie"
 
+msgid "A and B"
+msgstr "A a B"
+
+msgid "A and C"
+msgstr "A a C"
+
 msgid "A and micro B"
 msgstr "A a micro B"
 
@@ -498,6 +504,9 @@ msgstr "Zadaním e-mailu nižšie si môžete stiahnuť svoje osobné a ostatné
 
 msgid "By entering an email below, you can view your personal information that we register in our online store. An email with a link will be sent to you after entering your email address, to verify your identity. Clicking on the link will take you to a page listing all the personal details we have connected to your email address."
 msgstr "Zadaním e-mailu nižšie si môžete zobraziť svoje osobné údaje, ktoré evidujeme v našom internetovom obchode. Po zadaní e-mailovej adresy vám bude zaslaný e-mail s odkazom na overenie vašej identity. Kliknutím na odkaz sa dostanete na stránku so zoznamom všetkých osobných údajov, ktoré máme spojené s vašou e-mailovou adresou."
+
+msgid "C and C"
+msgstr "C a C"
 
 msgid "CD-R VERBATIM 210MB"
 msgstr "CD-R VERBATIM 210MB"
