@@ -105,6 +105,22 @@ class PersonalDataExportXmlTest extends TransactionFunctionalTestCase
         $this->assertSame($expectedXml, $generatedXml);
     }
 
+    public function testOrderCompanyNumbersAreExportedWithoutCompanyName(): void
+    {
+        $currency = $this->getReference(CurrencyDataFixture::CURRENCY_CZK, Currency::class);
+        $status = $this->getReference(OrderStatusDataFixture::ORDER_STATUS_NEW, OrderStatus::class);
+        $country = $this->getReference(CountryDataFixture::COUNTRY_CZECH_REPUBLIC, Country::class);
+        $order = $this->createOrder($currency, $status, $country);
+        $order->setCompanyInfo(null, '12345678', 'CZ12345678');
+
+        $generatedXml = $this->twigEnvironment->render('@ShopsysFramework/Front/Content/PersonalData/orders.xml.twig', [
+            'orders' => [$order],
+        ]);
+
+        $this->assertStringContainsString('<company_registration_number><![CDATA[12345678]]></company_registration_number>', $generatedXml);
+        $this->assertStringContainsString('<company_vat_registration_number><![CDATA[CZ12345678]]></company_vat_registration_number>', $generatedXml);
+    }
+
     private function createBillingAddress(Country $country, Customer $customer): BillingAddress
     {
         $billingAddressData = new BillingAddressData();

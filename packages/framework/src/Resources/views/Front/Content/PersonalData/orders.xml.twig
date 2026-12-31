@@ -13,7 +13,7 @@
                     <postal_code><![CDATA[{{ order.postCode }}]]></postal_code>
                     <country_code><![CDATA[{{ order.country.code }}]]></country_code>
 
-                    {% if order.companyName is not null %}
+                    {% if order.companyName is not null or order.companyNumber is not null or order.companyTaxNumber is not null %}
                         <company>
                             {% if order.companyName is not null %}
                                 <company_name><![CDATA[{{ order.companyName }}]]></company_name>

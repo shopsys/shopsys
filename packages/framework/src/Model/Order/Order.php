@@ -497,6 +497,10 @@ class Order implements DomainSeparatedEntityInterface
     ) {
         $this->fillCommonFields($orderData);
 
+        if ($orderData->isCompanyCustomer === true) {
+            $this->setCompanyInfoFromOrderData($orderData);
+        }
+
         $this->items = new ArrayCollection();
 
         $this->number = $orderNumber;
@@ -748,6 +752,7 @@ class Order implements DomainSeparatedEntityInterface
     protected function editData(OrderData $orderData): void
     {
         $this->fillCommonFields($orderData);
+        $this->setCompanyInfoFromOrderData($orderData);
 
         $this->editOrderTransport($orderData);
         $this->editOrderPayment($orderData);
@@ -766,16 +771,6 @@ class Order implements DomainSeparatedEntityInterface
         $this->note = $orderData->note;
         $this->trackingNumber = $orderData->trackingNumber;
 
-        if ($orderData->isCompanyCustomer === true) {
-            $this->setCompanyInfo(
-                $orderData->companyName,
-                $orderData->companyNumber,
-                $orderData->companyTaxNumber,
-            );
-        } else {
-            $this->setCompanyInfo();
-        }
-
         $this->status = $orderData->status;
         $this->heurekaAgreement = $orderData->heurekaAgreement;
         $this->deliveredAt = $orderData->deliveredAt;
@@ -785,6 +780,15 @@ class Order implements DomainSeparatedEntityInterface
 
         $this->promoCode = $orderData->promoCode;
         $this->freeTransportAndPaymentApplied = $orderData->freeTransportAndPaymentApplied;
+    }
+
+    protected function setCompanyInfoFromOrderData(OrderData $orderData): void
+    {
+        $this->setCompanyInfo(
+            $orderData->companyName,
+            $orderData->companyNumber,
+            $orderData->companyTaxNumber,
+        );
     }
 
     protected function editOrderTransport(OrderData $orderData): void
