@@ -118,6 +118,9 @@ domains: [
 ],
 ```
 
+The static pages of the domains are defined in `config/routes.ts`, where every page maps the ID of a domain to the localized path of the page on that domain.
+When you add a domain, add its ID to the `DomainId` type in that file and to every page that should exist on the domain, otherwise the domain has no static pages and the links to them are empty.
+
 ## Cookie Isolation Strategy
 
 ### The Challenge

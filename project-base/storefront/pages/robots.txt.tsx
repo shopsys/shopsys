@@ -54,6 +54,9 @@ export const getServerSideProps = getServerSidePropsWrapper(({ redisClient, t, s
     return { props: {} };
 });
 
+// A page left out on a domain has an empty URL, its rule could disallow the whole domain
+const isPageOnDomain = (internationalizedUrl: string): boolean => internationalizedUrl !== '';
+
 const getRobotsTxtContent = (
     currentDomainConfig: DomainConfigType,
     robotsTxtContentFromAdmin: string | null | undefined,
@@ -91,15 +94,15 @@ const getRobotsTxtContent = (
         const internationalizedUrls = getInternationalizedStaticUrls(urlsToInternationalize, domainConfig.url);
         const localePrefixUrl = getLocalePrefix(domainConfig);
 
-        return internationalizedUrls.map((url) => `${localePrefixUrl}${url}`);
+        return internationalizedUrls.filter(isPageOnDomain).map((url) => `${localePrefixUrl}${url}`);
     });
 
     // Aggregate customer URLs from all domains with the same host
     const customerUrlsToNoIndex = domainsWithSameHost.flatMap((domainConfig) => {
-        const [customerUrl] = getInternationalizedStaticUrls(['/customer'], domainConfig.url);
+        const customerUrls = getInternationalizedStaticUrls(['/customer'], domainConfig.url);
         const localePrefixUrl = getLocalePrefix(domainConfig);
 
-        return `${localePrefixUrl}${customerUrl}/*`;
+        return customerUrls.filter(isPageOnDomain).map((customerUrl) => `${localePrefixUrl}${customerUrl}/*`);
     });
 
     return `User-Agent: *

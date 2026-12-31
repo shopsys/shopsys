@@ -21,8 +21,8 @@ type RoutesForSmokeTestsType = {
 
 context('Smoke tests', () => {
     const TEST_LOCALE = Cypress.expose('TEST_LOCALE');
-    const { routes } = require('/config/routes');
-    const translatedRoutes = routes[0];
+    const { getStaticRewritePaths } = require('/config/staticRewritePaths');
+    const translatedRoutes = getStaticRewritePaths(1);
     const projectPages = Cypress.expose('projectPages');
 
     const filteredRoutes: Record<string, RoutesForSmokeTestsType> = {

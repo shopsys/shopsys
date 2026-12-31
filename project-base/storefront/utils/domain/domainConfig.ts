@@ -5,6 +5,8 @@ import { DEFAULT_LOCALE, getBaseUrlWithLocale } from './domainUtils';
 const domainsConfig = getPublicConfigProperty('domains');
 const cdnDomain = getPublicConfigProperty('cdnDomain');
 
+const domainIdsByUrl = new Map(domainsConfig.map((domainConfig) => [domainConfig.url, domainConfig.domainId]));
+
 export type DomainConfigType = DomainConfig;
 
 type DomainConfigResolutionResult = {
@@ -29,6 +31,16 @@ const normalizeDomainHost = (domainUrl: string, protocol: string): string => {
         : new URL(`${protocol}://${normalizedDomain}`);
 
     return requestUrl.host;
+};
+
+export const getDomainIdByUrl = (domainUrl: string): number => {
+    const domainId = domainIdsByUrl.get(domainUrl);
+
+    if (domainId === undefined) {
+        throw new Error(`Domain URL "${domainUrl}" is not among the configured domains.`);
+    }
+
+    return domainId;
 };
 
 export const getFallbackTimezoneByDomainUrl = (domainUrl: string): string =>

@@ -164,16 +164,20 @@ domains: [
 
 - **`parameters_common.yaml`** - Set `locale` (cs) and correct language order in `shopsys.allowed_admin_locales` (['cs', 'en', 'sk'])
 
-- **`config/routes.ts`** - Keep only single layout in routes array:
+- **`config/routes.ts`** - Keep only the single domain in the `DomainId` type and in every route:
 
 ```typescript
-export const routes = [
-    {
-        '/': '/',
-        '/cart': '/cart',
-        // ... single locale routes only
+type DomainId = 1;
+
+export const routes = {
+    '/': {
+        1: '/',
     },
-];
+    '/cart': {
+        1: '/cart',
+    },
+    // ... the path of the single domain only
+} as const satisfies Record<`/${string}`, { readonly [Id in DomainId]?: `/${string}` }>;
 ```
 
 **Important**: All locale values must be synchronized across these files for tests to work correctly. Mismatched locales will cause translation and routing issues in Cypress tests.

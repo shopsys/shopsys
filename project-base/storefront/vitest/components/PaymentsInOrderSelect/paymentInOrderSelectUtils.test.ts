@@ -14,22 +14,22 @@ const { changePaymentMock, domainMock, loggedInMock, paymentEventMock, routerMoc
         successMock: vi.fn(),
     }));
 
-vi.mock('config/staticRewritePaths', () => ({
-    STATIC_REWRITE_PATHS: {
-        'https://test1.example.com/': {
-            '/customer/order-detail': '/customer/order-detail',
-            '/order-confirmation': '/order-confirmation',
-            '/order-detail/:urlHash': '/order-detail/:urlHash',
+vi.mock('config/routes', () => ({
+    routes: {
+        '/customer/order-detail': {
+            1: '/customer/order-detail',
+            2: '/zakaznik/detail-objednavky',
+            3: '/zakaznik/detail-objednavky',
         },
-        'https://test2.example.com/': {
-            '/customer/order-detail': '/zakaznik/detail-objednavky',
-            '/order-confirmation': '/potvrzeni-objednavky',
-            '/order-detail/:urlHash': '/detail-objednavky/:urlHash',
+        '/order-confirmation': {
+            1: '/order-confirmation',
+            2: '/potvrzeni-objednavky',
+            3: '/potvrdenie-objednavky',
         },
-        'https://test3.example.com/': {
-            '/customer/order-detail': '/zakaznik/detail-objednavky',
-            '/order-confirmation': '/potvrdenie-objednavky',
-            '/order-detail/:urlHash': '/detail-objednavky/:urlHash',
+        '/order-detail/:urlHash': {
+            1: '/order-detail/:urlHash',
+            2: '/detail-objednavky/:urlHash',
+            3: '/detail-objednavky/:urlHash',
         },
     },
 }));
