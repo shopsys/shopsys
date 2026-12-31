@@ -1,0 +1,10 @@
+FaqItemConnection:
+    type: relay-connection
+    config:
+        nodeType: FaqItem
+        connectionFields:
+            totalCount:
+                type: "Int!"
+                description: "Total number of visible FAQ items"
+    inherits:
+        - 'FaqItemConnectionDecorator'

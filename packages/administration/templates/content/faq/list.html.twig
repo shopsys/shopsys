@@ -1,0 +1,6 @@
+{% extends '@ShopsysAdministration/crud/list.html.twig' %}
+
+{% block before_grid %}
+    {% set url = findUrlByDomainId('front_faq', {}, domainId) %}
+    <p><a href="{{ url }}">{{ url }}</a></p>
+{% endblock %}

@@ -3,6 +3,7 @@ import { AdvertsQueryDocument } from 'graphql/requests/adverts/queries/AdvertsQu
 import { ArticlesQueryDocument } from 'graphql/requests/articlesInterface/articles/queries/ArticlesQuery.generated';
 import { CurrentCustomerUserAuthQueryDocument } from 'graphql/requests/customer/queries/CurrentCustomerUserAuthQuery.generated';
 import { CurrentCustomerUserQueryDocument } from 'graphql/requests/customer/queries/CurrentCustomerUserQuery.generated';
+import { FaqCountQueryDocument } from 'graphql/requests/faq/queries/FaqCountQuery.generated';
 import { NavigationQueryDocument } from 'graphql/requests/navigation/queries/NavigationQuery.generated';
 import { NotificationBarsDocument } from 'graphql/requests/notificationBars/queries/NotificationBarsQuery.generated';
 import { SeoPageQueryDocument } from 'graphql/requests/seoPage/queries/SeoPageQuery.generated';
@@ -15,6 +16,7 @@ import { LayoutQueryResult, PrefetchLayoutParams, QueriesArray } from './types';
 const getLayoutOnlyQueries = (seoPageSlug: string | null): QueriesArray<any> => [
     { query: NotificationBarsDocument },
     { query: NavigationQueryDocument },
+    { query: FaqCountQueryDocument },
     {
         query: ArticlesQueryDocument,
         variables: {
