@@ -11,12 +11,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { serializeJsonForScriptTag } from 'utils/serialization/serializeJsonForScriptTag';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
+const organizationName = vi.hoisted(() => ({ value: 'Example' as string | null }));
 const organizationTaxIds = vi.hoisted(() => ({
     companyTaxNumber: '2120123456' as string | null,
     companyVatNumber: 'SK2120123456' as string | null,
 }));
 
 beforeEach(() => {
+    organizationName.value = 'Example';
     organizationTaxIds.companyTaxNumber = '2120123456';
     organizationTaxIds.companyVatNumber = 'SK2120123456';
 });
@@ -41,7 +43,7 @@ vi.mock('graphql/requests/settings/queries/SettingsQuery.generated', () => ({
                 settings: {
                     seo: {
                         organization: {
-                            name: 'Example',
+                            name: organizationName.value,
                             ...organizationTaxIds,
                             companyNumber: '123',
                             description: 'Company',
@@ -195,6 +197,20 @@ describe('server-rendered JSON-LD', () => {
                 expect(metadata).not.toHaveProperty('vatID');
             }
         }
+    });
+
+    test('uses the shop operator as the author of an article without its own author', () => {
+        expect(readMetadata(<ArticleMetadata headline="Article" type="BlogPosting" />).author).toEqual({
+            '@type': 'Organization',
+            name: 'Example',
+            url: 'https://shop.example/',
+        });
+    });
+
+    test('omits the author when neither the author nor the shop operator has a name', () => {
+        organizationName.value = null;
+
+        expect(readMetadata(<ArticleMetadata headline="Article" type="BlogPosting" />)).not.toHaveProperty('author');
     });
 
     test('keeps regular articles and unknown historical dates unmodified', () => {

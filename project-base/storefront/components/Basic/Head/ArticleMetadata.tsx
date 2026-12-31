@@ -33,6 +33,18 @@ export const ArticleMetadata: FC<ArticleMetadataProps> = ({
     const router = useRouter();
     const currentUrl = getStringWithoutTrailingSlash(url) + router.asPath;
 
+    const publisherAsAuthor = publisher.name
+        ? { '@type': publisher['@type'], name: publisher.name, url: publisher.url }
+        : undefined;
+    const author = authorName
+        ? {
+              '@type': 'Person',
+              name: authorName,
+              jobTitle: authorJobTitle || undefined,
+              image: authorImage || undefined,
+          }
+        : publisherAsAuthor;
+
     return (
         <Head>
             <script
@@ -49,14 +61,7 @@ export const ArticleMetadata: FC<ArticleMetadataProps> = ({
                         ...(datePublished && { datePublished }),
                         ...(description && { description }),
                         ...(imageUrl && { image: imageUrl }),
-                        ...(authorName && {
-                            author: {
-                                '@type': 'Person',
-                                name: authorName,
-                                jobTitle: authorJobTitle || undefined,
-                                image: authorImage || undefined,
-                            },
-                        }),
+                        author,
                         url: currentUrl,
                     }),
                 }}
