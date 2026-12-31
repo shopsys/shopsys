@@ -138,6 +138,7 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
                 <ProductVariantsTable deliveryOptionsProducts={deliveryOptionsProducts} variants={product.variants} />
 
                 <ProductDetailSections
+                    categories={product.categories}
                     description={product.description}
                     files={product.files}
                     initialProductReviews={product.reviews}

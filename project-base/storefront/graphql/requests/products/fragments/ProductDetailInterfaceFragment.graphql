@@ -38,6 +38,7 @@ fragment ProductDetailInterfaceFragment on Product {
     zboziCategory
     categories {
         name
+        slug
     }
     promotionBuyQuantity
     promotionFreeQuantity

@@ -17,6 +17,7 @@ import { ProductDetailSectionNavigation } from './ProductDetailSectionNavigation
 import { PRODUCT_DETAIL_SECTIONS_IDS } from './productDetailSectionsConstants';
 
 type ProductDetailSectionsProps = {
+    categories: TypeProductDetailFragment['categories'];
     description: string | null;
     parameters: TypeProductDetailFragment['parameters'];
     relatedProducts: TypeListedProductFragment[];
@@ -30,6 +31,7 @@ type ProductDetailSectionsProps = {
 };
 
 export const ProductDetailSections: FC<ProductDetailSectionsProps> = ({
+    categories,
     description,
     parameters,
     relatedProducts,
@@ -44,7 +46,7 @@ export const ProductDetailSections: FC<ProductDetailSectionsProps> = ({
     const { t } = useTranslation();
     const [{ data: settingsData }] = useSettingsQuery({ requestPolicy: 'cache-only' });
     const areProductReviewsEnabled = settingsData?.settings?.productReviewsEnabled === true;
-    const isOverviewVisible = !!description?.trim();
+    const isOverviewVisible = !!description?.trim() || categories.length > 0;
 
     const overviewRef = useRef<HTMLDivElement>(null);
     const parametersRef = useRef<HTMLDivElement>(null);
@@ -100,7 +102,11 @@ export const ProductDetailSections: FC<ProductDetailSectionsProps> = ({
 
             <VerticalStack gap="lg">
                 {isOverviewVisible && (
-                    <ProductDetailOverviewSection description={description} sectionRef={overviewRef} />
+                    <ProductDetailOverviewSection
+                        categories={categories}
+                        description={description}
+                        sectionRef={overviewRef}
+                    />
                 )}
 
                 {!!parameters.length && (

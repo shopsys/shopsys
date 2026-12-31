@@ -143,6 +143,7 @@ export const ProductDetailContent: FC<ProductDetailContentProps> = ({ product, i
                 </Webline>
 
                 <ProductDetailSections
+                    categories={product.categories}
                     description={product.description}
                     files={product.files}
                     initialProductReviews={product.reviews}
