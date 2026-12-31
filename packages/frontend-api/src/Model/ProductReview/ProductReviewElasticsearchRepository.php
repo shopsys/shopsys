@@ -9,12 +9,14 @@ use Shopsys\FrameworkBundle\Model\Product\Elasticsearch\Scope\ProductExportField
 use Shopsys\FrameworkBundle\Model\Product\Exception\ProductNotFoundException;
 use Shopsys\FrameworkBundle\Model\Product\Search\FilterQuery;
 use Shopsys\FrameworkBundle\Model\Product\Search\FilterQueryFactory;
+use Shopsys\FrameworkBundle\Model\ProductReview\Elasticsearch\ProductReviewDocumentMapper;
 
 class ProductReviewElasticsearchRepository
 {
     public function __construct(
         protected readonly Client $client,
         protected readonly FilterQueryFactory $filterQueryFactory,
+        protected readonly ProductReviewDocumentMapper $productReviewDocumentMapper,
     ) {
     }
 
@@ -42,7 +44,7 @@ class ProductReviewElasticsearchRepository
         return new ProductReviewsPageResult(
             $this->extractReviewArrays($result),
             $this->extractTotalCount($result),
-            $productArray[ProductExportFieldProvider::REVIEW_SUMMARY],
+            $this->productReviewDocumentMapper->getSummaryFromProductArray($productArray),
         );
     }
 

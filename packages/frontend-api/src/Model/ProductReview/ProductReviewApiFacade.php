@@ -85,7 +85,7 @@ class ProductReviewApiFacade
             return null;
         }
 
-        return $productArray[ProductExportFieldProvider::REVIEW_SUMMARY];
+        return $this->productReviewDocumentMapper->getSummaryFromProductArray($productArray);
     }
 
     /**

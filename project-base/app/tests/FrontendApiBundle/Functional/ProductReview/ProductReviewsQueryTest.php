@@ -7,7 +7,10 @@ namespace Tests\FrontendApiBundle\Functional\ProductReview;
 use App\DataFixtures\Demo\ProductDataFixture;
 use App\DataFixtures\Demo\ProductReviewDataFixture;
 use App\Model\Product\Product;
+use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
+use Shopsys\FrameworkBundle\Model\Product\Elasticsearch\ProductIndex;
+use Shopsys\FrameworkBundle\Model\Product\Elasticsearch\Scope\ProductExportFieldProvider;
 use Shopsys\FrameworkBundle\Model\ProductReview\ProductReview;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
@@ -75,6 +78,44 @@ final class ProductReviewsQueryTest extends GraphQlTestCase
                 ['rating' => 1, 'count' => 1],
             ],
         ], $data['summary']);
+    }
+
+    public function testProductWithoutIndexedReviewSummaryReturnsEmptySummary(): void
+    {
+        $product = $this->getReference(ProductDataFixture::PRODUCT_PREFIX . '6', Product::class);
+        $index = $this->indexDefinitionLoader->getIndexDefinition(ProductIndex::getName(), Domain::FIRST_DOMAIN_ID)->getIndexAlias();
+        $this->productIndexBackupFacade->createSnapshot();
+        $result = $this->elasticsearchClient->update([
+            'index' => $index,
+            'id' => $product->getId(),
+            'body' => [
+                'script' => 'ctx._source.remove("review_summary")',
+                '_source' => true,
+            ],
+            'refresh' => true,
+        ]);
+        $this->assertArrayNotHasKey(ProductExportFieldProvider::REVIEW_SUMMARY, $result['get']['_source']);
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/ProductDetailReviewsQuery.graphql', [
+            'productUuid' => $product->getUuid(),
+        ]);
+
+        $data = $this->getResponseDataForGraphQlType($response, 'product');
+        $this->assertSame(['averageRating' => null, 'totalCount' => 0], $data['reviewsSummary']);
+        $reviews = $data['reviews'];
+        $this->assertSame(0, $reviews['totalCount']);
+        $this->assertSame([], $reviews['edges']);
+        $this->assertSame([
+            'averageRating' => null,
+            'totalCount' => 0,
+            'ratingCounts' => [
+                ['rating' => 5, 'count' => 0],
+                ['rating' => 4, 'count' => 0],
+                ['rating' => 3, 'count' => 0],
+                ['rating' => 2, 'count' => 0],
+                ['rating' => 1, 'count' => 0],
+            ],
+        ], $reviews['summary']);
     }
 
     public function testReviewsOfVariantFamilyAreReturnedForMainAndVariantUuid(): void
