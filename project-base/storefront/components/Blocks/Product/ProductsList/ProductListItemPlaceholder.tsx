@@ -16,6 +16,7 @@ type ProductListItemPlaceholderProps = {
     size?: ProductItemProps['size'];
     visibleItemsConfig?: ProductItemProps['visibleItemsConfig'];
     productListViewMode?: ProductItemProps['productListViewMode'];
+    imageLoadingProps?: ProductItemProps['imageLoadingProps'];
 } & FunctionComponentProps;
 
 export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = ({
@@ -24,6 +25,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
     visibleItemsConfig = PREDEFINED_VISIBLE_ITEMS_CONFIGS.largeItem,
     productListViewMode = 'grid',
     size = 'large',
+    imageLoadingProps,
 }) => {
     const { t } = useTranslation();
 
@@ -45,6 +47,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                 >
                     <div className="flex justify-center">
                         <ProductListItemImage
+                            imageLoadingProps={imageLoadingProps}
                             product={product}
                             size="extraSmall"
                             visibleItemsConfig={{ ...visibleItemsConfig, discount: false, flags: false }}
@@ -116,7 +119,12 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                 href={product.slug}
                 type={product.isMainVariant ? 'productMainVariant' : 'product'}
             >
-                <ProductListItemImage product={product} size={size} visibleItemsConfig={visibleItemsConfig} />
+                <ProductListItemImage
+                    imageLoadingProps={imageLoadingProps}
+                    product={product}
+                    size={size}
+                    visibleItemsConfig={visibleItemsConfig}
+                />
 
                 <div className="font-secondary group-hover:text-text-default line-clamp-3 min-h-15 text-sm font-semibold group-hover:underline">
                     {product.fullName}

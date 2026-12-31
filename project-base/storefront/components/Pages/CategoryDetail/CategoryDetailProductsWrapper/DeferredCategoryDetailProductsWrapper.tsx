@@ -1,3 +1,4 @@
+import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { CategoryProductsQueryDocument } from 'graphql/requests/products/queries/CategoryProductsQuery.generated';
 import { useSessionStore } from 'store/useSessionStore';
 import { useProductsData } from 'utils/loadMore/useProductsData';
@@ -22,15 +23,21 @@ export const DeferredCategoryDetailProductsWrapper: FC<DeferredCategoryDetailPro
     const mappedProducts = getMappedProducts(products);
     const shouldRender = useDeferredRender('product_list');
 
-    return shouldRender ? (
-        <CategoryDetailProductsWrapper
-            areProductsFetching={areProductsFetching}
-            category={category}
-            hasNextPage={hasNextPage}
-            isLoadingMoreProducts={isLoadingMoreProducts}
-            products={mappedProducts}
-        />
-    ) : (
-        <CategoryDetailProductsWrapperPlaceholder category={category} products={mappedProducts} />
+    return (
+        <>
+            {shouldRender ? (
+                <CategoryDetailProductsWrapper
+                    areProductsFetching={areProductsFetching}
+                    category={category}
+                    isLoadingMoreProducts={isLoadingMoreProducts}
+                    products={mappedProducts}
+                />
+            ) : (
+                <CategoryDetailProductsWrapperPlaceholder category={category} products={mappedProducts} />
+            )}
+
+            {/* outside of the deferred list, so the links to the next pages are already in the server HTML */}
+            <Pagination isWithLoadMore hasNextPage={hasNextPage} totalCount={category.products.totalCount} />
+        </>
     );
 };

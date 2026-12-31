@@ -109,7 +109,6 @@ const ProductVariantRow: FC<ProductVariantRowProps> = ({ variant, index, onAvail
                 >
                     <Image
                         fill
-                        priority
                         alt={generateProductImageAlt(
                             variant.fullName,
                             variant.mainCategory?.name,

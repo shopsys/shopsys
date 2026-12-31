@@ -1,6 +1,10 @@
 import { Image } from 'components/Basic/Image/Image';
 import { MediaCarouselPagination } from 'components/Basic/MediaCarousel/MediaCarouselPagination';
-import { MediaCarouselTrack, MediaCarouselTrackHandle } from 'components/Basic/MediaCarousel/MediaCarouselTrack';
+import {
+    MediaCarouselItem,
+    MediaCarouselTrack,
+    MediaCarouselTrackHandle,
+} from 'components/Basic/MediaCarousel/MediaCarouselTrack';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
 import { TypeCompactProductFragment } from 'graphql/requests/products/fragments/CompactProductFragment.generated';
 import { useProductListItemImagesQuery } from 'graphql/requests/products/queries/ProductListItemImagesQuery.generated';
@@ -8,10 +12,12 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRe
 import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getImageAlt } from 'utils/imageAltText';
+import type { ProductImageLoadingProps } from './getProductImageLoadingProps';
 
 type ProductListItemGalleryProps = {
     imageAlt: string;
     imageCount: number;
+    imageLoadingProps?: ProductImageLoadingProps;
     imageSize: number;
     product: TypeCompactProductFragment;
 };
@@ -26,7 +32,7 @@ const GALLERY_HOVER_DELAY_MS = 250;
 const SWIPE_THRESHOLD_PX = 20;
 
 export const ProductListItemGallery = forwardRef<ProductListItemGalleryHandle, ProductListItemGalleryProps>(
-    ({ imageAlt, imageCount, imageSize, product }, ref) => {
+    ({ imageAlt, imageCount, imageLoadingProps, imageSize, product }, ref) => {
         const { t } = useTranslation();
         const carouselTrackRef = useRef<MediaCarouselTrackHandle>(null);
         const galleryHoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -131,6 +137,27 @@ export const ProductListItemGallery = forwardRef<ProductListItemGalleryHandle, P
             }
         };
 
+        const renderGalleryItem = (galleryItem: MediaCarouselItem, index: number, isLoaded: boolean) => {
+            if (!isLoaded || galleryItem.__typename !== 'Image' || !galleryItem.url) {
+                return <span className="bg-skeleton-default size-full rounded-lg motion-safe:animate-pulse" />;
+            }
+
+            // the other images are loaded only after the customer moves the gallery
+            const isMainImage = index === 0;
+
+            return (
+                <Image
+                    alt={getImageAlt(galleryItem.name, imageAlt)}
+                    className="h-full w-full object-contain mix-blend-multiply"
+                    draggable={false}
+                    height={imageSize}
+                    src={galleryItem.url}
+                    width={imageSize}
+                    {...(isMainImage ? imageLoadingProps : undefined)}
+                />
+            );
+        };
+
         return (
             <div
                 className="flex w-full flex-col items-center gap-2"
@@ -173,20 +200,7 @@ export const ProductListItemGallery = forwardRef<ProductListItemGalleryHandle, P
                         hasGalleryMovedRef.current = true;
                         prepareGallery();
                     }}
-                    renderItem={(galleryItem, _index, isLoaded) =>
-                        isLoaded && galleryItem.__typename === 'Image' && galleryItem.url ? (
-                            <Image
-                                alt={getImageAlt(galleryItem.name, imageAlt)}
-                                className="h-full w-full object-contain mix-blend-multiply"
-                                draggable={false}
-                                height={imageSize}
-                                src={galleryItem.url}
-                                width={imageSize}
-                            />
-                        ) : (
-                            <span className="bg-skeleton-default size-full rounded-lg motion-safe:animate-pulse" />
-                        )
-                    }
+                    renderItem={renderGalleryItem}
                 />
 
                 <div

@@ -13,6 +13,7 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { calculatePageSize } from 'utils/loadMore/calculatePageSize';
 import { useCurrentLoadMoreQuery } from 'utils/queryParams/useCurrentLoadMoreQuery';
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
+import { getEagerProductImagesCount } from './getProductImageLoadingProps';
 import { ProductItemProps, ProductListViewModeType } from './ProductListItem';
 import { ProductsListContent } from './ProductsListContent';
 import { productListTwClass, productListViewModeListTwClass } from './productsListConstants';
@@ -74,6 +75,7 @@ export const ProductsList: FC<ProductsListProps> = ({
                 <ProductsListContent
                     ref={listRef}
                     className={currentProductListTwClass}
+                    eagerImagesCount={getEagerProductImagesCount(category)}
                     gtmMessageOrigin={gtmMessageOrigin}
                     gtmProductListName={gtmProductListName}
                     isWithImageGallery

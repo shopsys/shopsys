@@ -10,6 +10,7 @@ import { useComparison } from 'utils/productLists/comparison/useComparison';
 import { useWishlist } from 'utils/productLists/wishlist/useWishlist';
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
 import { CompactProductItemProps, CompactProductListItem } from './CompactProductListItem';
+import { getProductImageLoadingProps } from './getProductImageLoadingProps';
 import { ProductItemProps, ProductListItem, ProductListViewModeType } from './ProductListItem';
 
 type ProductListPresentationProps<T extends TypeCompactProductFragment> = {
@@ -47,26 +48,29 @@ const ProductListPresentation = <T extends TypeCompactProductFragment>({
     highlightFirstItemBadgeText,
     children,
     renderItem,
-}: ProductListPresentationProps<T> & { renderItem: (props: ItemPresentationProps<T>) => ReactNode }) => {
+}: ProductListPresentationProps<T> & { renderItem: (props: ItemPresentationProps<T>, index: number) => ReactNode }) => {
     const currentPage = useCurrentPageQuery();
 
     return (
         <ul className={className} ref={ref} {...swipeHandlers}>
             {products.map((product, index) => (
                 <Fragment key={product.uuid}>
-                    {renderItem({
-                        product,
-                        listIndex: (currentPage - 1) * DEFAULT_PAGE_SIZE + index,
-                        gtmProductListName,
-                        gtmMessageOrigin,
-                        ref: productRefs?.[index],
-                        allowKeyboardFocus:
-                            !keyboardFocusableProductIndices || keyboardFocusableProductIndices.includes(index),
-                        highlightBadgeText:
-                            highlightFirstItemBadgeText && index === 0 && products.length > 1
-                                ? highlightFirstItemBadgeText
-                                : undefined,
-                    })}
+                    {renderItem(
+                        {
+                            product,
+                            listIndex: (currentPage - 1) * DEFAULT_PAGE_SIZE + index,
+                            gtmProductListName,
+                            gtmMessageOrigin,
+                            ref: productRefs?.[index],
+                            allowKeyboardFocus:
+                                !keyboardFocusableProductIndices || keyboardFocusableProductIndices.includes(index),
+                            highlightBadgeText:
+                                highlightFirstItemBadgeText && index === 0 && products.length > 1
+                                    ? highlightFirstItemBadgeText
+                                    : undefined,
+                        },
+                        index,
+                    )}
                 </Fragment>
             ))}
             {children}
@@ -78,12 +82,14 @@ type ProductsListProps = ProductListPresentationProps<TypeListedProductFragment 
     productItemProps?: Partial<ProductItemProps>;
     productListViewMode?: ProductListViewModeType;
     isWithImageGallery?: boolean;
+    eagerImagesCount?: number;
 };
 
 export const ProductsListContent: FC<ProductsListProps> = ({
     productItemProps,
     productListViewMode = 'grid',
     isWithImageGallery,
+    eagerImagesCount = 0,
     ...props
 }) => {
     const { toggleProductInComparison, isProductInComparison, isProductOrItsVariantInComparison } = useComparison();
@@ -91,13 +97,17 @@ export const ProductsListContent: FC<ProductsListProps> = ({
     const { cart, isCartFetchingOrUnavailable } = useCurrentCart();
     const currentCart = { cart, isCartFetchingOrUnavailable };
 
-    const renderProductListItem = (item: ItemPresentationProps<ProductsListProps['products'][number]>) => {
+    const renderProductListItem = (
+        item: ItemPresentationProps<ProductsListProps['products'][number]>,
+        index: number,
+    ) => {
         const isMainVariant = item.product.__typename === 'MainVariant';
 
         return (
             <ProductListItem
                 {...item}
                 imageCount={item.product.imagesCount}
+                imageLoadingProps={getProductImageLoadingProps(index, eagerImagesCount)}
                 isWithImageGallery={isWithImageGallery}
                 productListViewMode={productListViewMode}
                 isProductInComparison={isProductOrItsVariantInComparison(item.product.uuid)}

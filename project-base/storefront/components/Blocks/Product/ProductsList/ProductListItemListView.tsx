@@ -10,6 +10,7 @@ import { TIDs } from 'cypress/tids';
 import type { MouseEvent, Ref } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
+import type { ProductImageLoadingProps } from './getProductImageLoadingProps';
 import type { ProductListItemLayoutProps } from './ProductListItemActions';
 import { ProductListItemAddToCart, ProductListItemButtons } from './ProductListItemActions';
 import { ProductListItemImage } from './ProductListItemImage';
@@ -17,6 +18,7 @@ import { useProductListItemLinkDescription } from './useProductListItemLinkDescr
 
 type ProductListItemListViewProps = ProductListItemLayoutProps & {
     forwardedRef: Ref<HTMLLIElement>;
+    imageLoadingProps?: ProductImageLoadingProps;
 };
 
 const preventProductActionTextSelection = (event: MouseEvent<HTMLDivElement>) => {
@@ -36,6 +38,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
     gtmMessageOrigin,
     gtmProductListName,
     highlightBadgeText,
+    imageLoadingProps,
     isProductInComparison,
     isProductInWishlist,
     isComparisonVariantSelection,
@@ -91,6 +94,7 @@ export const ProductListItemListView: FC<ProductListItemListViewProps> = ({
                     <div className="col-start-1 row-start-1 row-end-6 flex items-center justify-center xl:relative xl:block xl:min-h-0">
                         <div className="flex w-full items-center justify-center xl:absolute xl:inset-0">
                             <ProductListItemImage
+                                imageLoadingProps={imageLoadingProps}
                                 product={product}
                                 size="extraSmall"
                                 visibleItemsConfig={{ ...visibleItemsConfig, discount: false, flags: false }}

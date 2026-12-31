@@ -1,7 +1,7 @@
 import NextImage, { ImageLoader, ImageProps as NextImageProps } from 'next/image';
 import { SyntheticEvent, useEffect, useState } from 'react';
 
-type ImageProps = {
+export type ImageProps = {
     src: NextImageProps['src'] | undefined | null;
     hash?: string;
 } & Omit<NextImageProps, 'src'> &

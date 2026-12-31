@@ -1,4 +1,3 @@
-import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { ProductsList } from 'components/Blocks/Product/ProductsList/ProductsList';
 import { TypeCategoryDetailFragment } from 'graphql/requests/categories/fragments/CategoryDetailFragment.generated';
 import { TypeListedProductFragment } from 'graphql/requests/products/fragments/ListedProductFragment.generated';
@@ -12,7 +11,6 @@ export type CategoryDetailProductsWrapperProps = {
     products: TypeListedProductFragment[] | undefined;
     areProductsFetching: boolean;
     isLoadingMoreProducts: boolean;
-    hasNextPage: boolean;
 };
 
 export const CategoryDetailProductsWrapper: FC<CategoryDetailProductsWrapperProps> = ({
@@ -20,7 +18,6 @@ export const CategoryDetailProductsWrapper: FC<CategoryDetailProductsWrapperProp
     products,
     areProductsFetching,
     isLoadingMoreProducts,
-    hasNextPage,
 }) => {
     const { t } = useTranslation();
     const gtmProductListName = getCategoryOrSeoCategoryGtmProductListName(category.originalCategorySlug);
@@ -38,7 +35,6 @@ export const CategoryDetailProductsWrapper: FC<CategoryDetailProductsWrapperProp
                 products={products}
                 totalCount={category.products.totalCount}
             />
-            <Pagination isWithLoadMore hasNextPage={hasNextPage} totalCount={category.products.totalCount} />
         </>
     );
 };

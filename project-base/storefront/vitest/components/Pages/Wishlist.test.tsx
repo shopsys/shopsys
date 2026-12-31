@@ -28,6 +28,10 @@ vi.mock('next/router', () => ({
     }),
 }));
 
+vi.mock('components/providers/DomainConfigProvider', () => ({
+    useDomainConfig: () => ({ url: 'https://example.com/', defaultLocale: 'en' }),
+}));
+
 vi.mock('utils/ui/useScrollRestoration', () => ({
     useScrollRestoration: () => undefined,
 }));

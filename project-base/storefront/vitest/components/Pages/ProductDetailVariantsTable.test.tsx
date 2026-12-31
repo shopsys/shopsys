@@ -19,10 +19,6 @@ vi.mock('utils/productLists/wishlist/useWishlist', () => ({
 
 const openDeliveryOptionsPopupMock = vi.hoisted(() => vi.fn());
 
-vi.mock('components/Basic/Image/Image', () => ({
-    Image: () => null,
-}));
-
 vi.mock('components/Blocks/Popup/DeliveryOptionsPopup/useOpenDeliveryOptionsPopup', () => ({
     useOpenDeliveryOptionsPopup: () => openDeliveryOptionsPopupMock,
 }));
@@ -96,6 +92,19 @@ const variant = {
 } as unknown as TypeMainVariantDetailFragment['variants'][number];
 
 describe('ProductVariantsTable', () => {
+    test('loads variant images lazily, because eager ones slow down the first paint of the page', () => {
+        const variantWithImage = {
+            ...variant,
+            mainImage: { __typename: 'Image' as const, name: 'Test variant', url: 'https://cdn.test/variant.png' },
+        };
+
+        render(<ProductVariantsTable deliveryOptionsProducts={[]} variants={[variantWithImage]} />);
+
+        const variantImage = screen.getByRole('img', { name: /Test variant/ });
+        expect(variantImage).toHaveAttribute('loading', 'lazy');
+        expect(variantImage).not.toHaveAttribute('fetchpriority', 'high');
+    });
+
     test('opens delivery options with the clicked variant preselected', () => {
         render(<ProductVariantsTable deliveryOptionsProducts={[variant]} variants={[variant]} />);
 
