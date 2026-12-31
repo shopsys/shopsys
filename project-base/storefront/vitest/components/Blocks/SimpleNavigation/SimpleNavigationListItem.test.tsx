@@ -8,10 +8,7 @@ vi.mock('components/Basic/ExtendedNextLink/ExtendedNextLink', () => ({
 }));
 
 vi.mock('utils/i18n/useTranslationWrapper', () => ({
-    default: () => ({
-        t: (key: string, options?: Record<string, string>) =>
-            key.replace('{{ categoryName }}', options?.categoryName ?? ''),
-    }),
+    default: () => ({ t: (key: string) => key }),
 }));
 
 describe('SimpleNavigationListItem', () => {
@@ -26,7 +23,7 @@ describe('SimpleNavigationListItem', () => {
             />,
         );
 
-        const categoryLink = screen.getByRole('link', { name: 'Go to category Cameras & Photo' });
+        const categoryLink = screen.getByRole('link', { name: 'Cameras & Photo' });
 
         expect(categoryLink).not.toHaveClass('pointer-fine:hover:-translate-y-0.5');
         expect(categoryLink).not.toHaveClass('motion-reduce:pointer-fine:hover:translate-y-0');

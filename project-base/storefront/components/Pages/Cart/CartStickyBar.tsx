@@ -56,14 +56,7 @@ export const CartStickyBar: FC<CartStickyBarProps> = ({ originalButtonRef }) => 
                             </div>
                         )}
 
-                        <Button
-                            size="large"
-                            aria-label={t('Continue with order to {{ step }}', {
-                                ns: 'accessibility',
-                                step: t('Transport and payment'),
-                            })}
-                            onClick={goToNextStepFromCartPage}
-                        >
+                        <Button size="large" onClick={goToNextStepFromCartPage}>
                             <span className="hidden sm:inline">{t('Continue with order')}</span>
                             <span className="sm:hidden">{t('Continue')}</span>
 

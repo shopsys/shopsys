@@ -134,7 +134,6 @@ export const LoginForm: FC<LoginFormProps> = ({
                         >
                             <div className="whitespace-nowrap">
                                 <ExtendedNextLink
-                                    aria-label={t('Go to reset password page', { ns: 'accessibility' })}
                                     href={resetPasswordUrl}
                                     skeletonType="reset-password"
                                     className={isSingleColumn ? 'ml-auto block w-fit text-sm' : undefined}

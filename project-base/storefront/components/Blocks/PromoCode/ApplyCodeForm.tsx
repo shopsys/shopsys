@@ -50,7 +50,6 @@ export const ApplyCodeForm: FC<ApplyCodeFormProps> = ({ isContentVisible }) => {
                     </div>
 
                     <SubmitButton
-                        aria-label={t('Apply discount coupon or gift voucher code', { ns: 'accessibility' })}
                         className="h-12 w-full py-0 whitespace-nowrap sm:w-auto"
                         hasDisabledCursor={!formProviderMethods.formState.isValid}
                         size="medium"

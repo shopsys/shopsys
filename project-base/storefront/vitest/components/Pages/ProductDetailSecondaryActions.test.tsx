@@ -81,8 +81,8 @@ describe('ProductDetailSecondaryActions', () => {
         lists.wishlistFamilies.add('tv');
         render(<ProductDetailSecondaryActions product={mainVariant} />);
 
-        const compareButton = screen.getByRole('button', { name: 'Choose a variant of Television to compare' });
-        const wishlistButton = screen.getByRole('button', { name: 'Choose a variant of Television for wishlist' });
+        const compareButton = screen.getByRole('button', { name: 'In comparison: Television' });
+        const wishlistButton = screen.getByRole('button', { name: 'In wishlist: Television' });
         expect(compareButton).toHaveTextContent('In comparison');
         expect(wishlistButton).toHaveTextContent('In wishlist');
 
@@ -100,8 +100,8 @@ describe('ProductDetailSecondaryActions', () => {
         lists.wishlist.add('tv');
         render(<ProductDetailSecondaryActions product={mainVariant} />);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Remove from comparison product Television' }));
-        fireEvent.click(screen.getByRole('button', { name: 'Remove from wishlist product Television' }));
+        fireEvent.click(screen.getByRole('button', { name: 'In comparison: Television' }));
+        fireEvent.click(screen.getByRole('button', { name: 'In wishlist: Television' }));
 
         expect(lists.toggleComparison).toHaveBeenCalledWith(mainVariant, GtmProductListNameType.product_detail);
         expect(lists.toggleWishlist).toHaveBeenCalledWith(mainVariant, GtmProductListNameType.product_detail);
@@ -112,7 +112,7 @@ describe('ProductDetailSecondaryActions', () => {
         variantList.remove();
         render(<ProductDetailSecondaryActions product={mainVariant} />);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Choose a variant of Television to compare' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Compare: Television' }));
 
         expect(openVariantsPopup).toHaveBeenCalledWith(mainVariant, {
             gtmProductListName: GtmProductListNameType.product_detail,

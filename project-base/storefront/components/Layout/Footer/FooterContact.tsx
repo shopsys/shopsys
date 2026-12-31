@@ -3,13 +3,11 @@ type FooterContactProps = {
     title: string;
     subtitle: string;
     href: string;
-    ariaLabel?: string;
 };
 
-export const FooterContact: FC<FooterContactProps> = ({ icon, title, subtitle, href, ariaLabel }) => {
+export const FooterContact: FC<FooterContactProps> = ({ icon, title, subtitle, href }) => {
     return (
         <a
-            aria-label={ariaLabel}
             className="group bg-footer-surface font-secondary text-footer-link flex cursor-pointer gap-4 rounded-lg p-4 font-semibold text-nowrap no-underline"
             href={href}
             tabIndex={0}

@@ -57,3 +57,31 @@ export const formatDateAndTime = (date?: Date | string, timezone?: string, local
 
     return formatter.format(dateObj);
 };
+
+/**
+ * Formats a date without the year (e.g., "3/15" for English, "15. 3." for Czech).
+ */
+export const formatDayAndMonth = (date?: Date | string, timezone?: string, locale?: string): string => {
+    const dateObj = parseDate(date);
+    if (!dateObj) {
+        return '';
+    }
+
+    return createIntlDateTimeFormatter({ month: 'numeric', day: 'numeric' }, timezone, locale).format(dateObj);
+};
+
+/**
+ * Formats a time in the 24-hour format used by the API (e.g., "07:30"), so the times can be compared as strings.
+ */
+export const formatTimeOfDay = (date?: Date | string, timezone?: string): string => {
+    const dateObj = parseDate(date);
+    if (!dateObj) {
+        return '';
+    }
+
+    return createIntlDateTimeFormatter(
+        { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' },
+        timezone,
+        'en-GB',
+    ).format(dateObj);
+};

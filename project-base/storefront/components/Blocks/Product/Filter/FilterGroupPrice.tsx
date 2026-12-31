@@ -9,7 +9,6 @@ import { FilterGroupContent, FilterGroupTitle, FilterGroupWrapper } from './Filt
 
 type FilterGroupPriceProps = {
     title: string;
-    ariaLabel: string;
     initialMinPrice: string;
     initialMaxPrice: string;
     isActive: boolean;
@@ -19,7 +18,6 @@ type FilterGroupPriceProps = {
 
 export const FilterGroupPrice: FC<FilterGroupPriceProps> = ({
     title,
-    ariaLabel,
     initialMinPrice,
     initialMaxPrice,
     isActive,
@@ -52,7 +50,6 @@ export const FilterGroupPrice: FC<FilterGroupPriceProps> = ({
         <FilterGroupWrapper isStandalone={isStandalone}>
             {!isStandalone && (
                 <FilterGroupTitle
-                    ariaLabel={ariaLabel}
                     contentId={contentId}
                     isActive={isActive}
                     isOpen={isGroupOpen}

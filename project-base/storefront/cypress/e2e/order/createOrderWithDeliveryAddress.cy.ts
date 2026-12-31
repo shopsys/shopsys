@@ -20,6 +20,7 @@ import {
     clickAddNewAddressButton,
     fillAndSaveNewDeliveryAddressInPopup,
 } from './orderSupport';
+import { changeExpectedDeliveryDateMessagesToStaticDemodata } from 'e2e/transportAndPayment/transportAndPaymentSupport';
 import { staticData, url } from 'fixtures/demodata';
 import { generateCustomerRegistrationData } from 'fixtures/generators';
 import {
@@ -236,20 +237,24 @@ describe('Delivery Address In Order Tests (Pickup Point)', () => {
     it('[Preserve Pickup On Refresh] should prefill delivery address from selected pickup point and keep delivery contact after refresh', () => {
         clickOnLabel('contact-information-form-isDeliveryAddressDifferentFromBilling');
         loseFocus();
+        changeExpectedDeliveryDateMessagesToStaticDemodata();
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(10), 'contact information form before filling', {
             blackout: [
                 { tid: TIDs.order_summary_cart_item_image },
                 { tid: TIDs.footer_copyright },
+                { tid: TIDs.transport_and_payment_list_item_image },
                 { tid: TIDs.opening_hours_in_contact_information },
             ],
         });
 
         clearAndFillDeliveryContactInThirdStep(staticData.deliveryAddress);
         cy.reloadAndWaitForStableAndInteractiveDOM();
+        changeExpectedDeliveryDateMessagesToStaticDemodata();
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(11), 'contact information form after refresh', {
             blackout: [
                 { tid: TIDs.order_summary_cart_item_image },
                 { tid: TIDs.footer_copyright },
+                { tid: TIDs.transport_and_payment_list_item_image },
                 { tid: TIDs.opening_hours_in_contact_information },
             ],
         });
@@ -315,10 +320,12 @@ describe('Delivery Address in Order Tests (Pickup Point, Logged-in User)', { ret
 
         clickOnLabel('contact-information-form-isDeliveryAddressDifferentFromBilling');
         loseFocus();
+        changeExpectedDeliveryDateMessagesToStaticDemodata();
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(14), 'contact information form before filling', {
             blackout: [
                 { tid: TIDs.order_summary_cart_item_image },
                 { tid: TIDs.footer_copyright },
+                { tid: TIDs.transport_and_payment_list_item_image },
                 { tid: TIDs.opening_hours_in_contact_information },
             ],
         });
@@ -326,10 +333,12 @@ describe('Delivery Address in Order Tests (Pickup Point, Logged-in User)', { ret
         checkDeliveryContactInThirdStep({ firstName: '', lastName: '', phone: '' });
         clearAndFillDeliveryContactInThirdStep(staticData.deliveryAddress2);
         cy.reloadAndWaitForStableAndInteractiveDOM();
+        changeExpectedDeliveryDateMessagesToStaticDemodata();
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(15), 'contact information form after refresh', {
             blackout: [
                 { tid: TIDs.order_summary_cart_item_image },
                 { tid: TIDs.footer_copyright },
+                { tid: TIDs.transport_and_payment_list_item_image },
                 { tid: TIDs.opening_hours_in_contact_information },
             ],
         });

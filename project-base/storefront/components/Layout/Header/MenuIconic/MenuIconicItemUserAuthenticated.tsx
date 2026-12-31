@@ -75,7 +75,6 @@ export const MenuIconicItemUserAuthenticated: FC<MenuIconicItemUserAuthenticated
                     ariaControls={isDesktop && isUserMenuOpen ? panelId : undefined}
                     ariaExpanded={isUserMenuOpen}
                     ariaHaspopup={isDesktop ? undefined : 'dialog'}
-                    ariaLabel={t('Show logged in user popup')}
                     className="min-size-12 cursor-pointer text-nowrap focus-visible:outline-2 focus-visible:outline-offset-2"
                     tid={TIDs.my_account_link}
                     title={t('My account')}
@@ -88,7 +87,7 @@ export const MenuIconicItemUserAuthenticated: FC<MenuIconicItemUserAuthenticated
                         <UserIcon className="size-6" />
                         <div className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-green-400 shadow-sm" />
                     </div>
-                    {shouldShowLabel && <span className="hidden lg:inline-block">{t('Account')}</span>}
+                    <span className={shouldShowLabel ? 'max-lg:sr-only' : 'sr-only'}>{t('Account')}</span>
                 </MenuIconicItemLink>
 
                 <Drawer isActive={!isDesktop && isUserMenuOpen} setIsActive={setIsUserMenuOpen} title={t('Account')}>

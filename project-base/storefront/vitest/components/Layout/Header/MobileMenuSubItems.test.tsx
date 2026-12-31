@@ -53,15 +53,13 @@ describe('MobileMenuSubItems', () => {
         render(<SubMenu onNavigate={onNavigate} />);
 
         const storesLink = screen.getByRole('link', { name: 'Stores' });
-        const comparisonLink = screen.getByRole('link', { name: 'Comparison (2)' });
-        const wishlistLink = screen.getByRole('link', { name: 'Wishlist (1)' });
+        const comparisonLink = screen.getByRole('link', { name: '2 Comparison' });
+        const wishlistLink = screen.getByRole('link', { name: '1 Wishlist' });
 
         expect(screen.getByText('Quick links')).toBeInTheDocument();
         expect(storesLink).toHaveAttribute('href', '/stores');
         expect(comparisonLink).toHaveAttribute('href', '/product-comparison');
         expect(wishlistLink).toHaveAttribute('href', '/wishlist');
-        expect(screen.getByText('2')).toHaveAttribute('aria-hidden', 'true');
-        expect(screen.getByText('1')).toHaveAttribute('aria-hidden', 'true');
         expect(storesLink.querySelector('svg')).toBeInTheDocument();
         expect(comparisonLink.querySelector('svg')).toBeInTheDocument();
         expect(wishlistLink.querySelector('svg')).toBeInTheDocument();

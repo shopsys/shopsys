@@ -66,6 +66,7 @@ describe('Transport Select Tests', () => {
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(1), 'after selecting', {
             blackout: [
                 { tid: TIDs.transport_and_payment_list_item_image },
+                { tid: TIDs.pickup_place_opening_hours },
                 { tid: TIDs.order_summary_cart_item_image },
                 { tid: TIDs.footer_copyright },
             ],

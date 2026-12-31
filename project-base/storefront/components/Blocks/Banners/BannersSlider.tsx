@@ -176,7 +176,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                                 key={item.uuid}
                                 preventRedirectOnTextSelection
                                 aria-hidden={!isActive || undefined}
-                                className="group focus-visible:outline-focus-ring grid min-w-0 flex-[0_0_100%] snap-start rounded-xl no-underline! select-none focus-visible:outline-2 focus-visible:-outline-offset-2"
+                                className="group focus-visible:outline-focus-ring relative grid min-w-0 flex-[0_0_100%] snap-start rounded-xl no-underline! select-none focus-visible:outline-2 focus-visible:-outline-offset-2"
                                 data-focus-color="preserve"
                                 draggable={false}
                                 href={item.link}
@@ -184,14 +184,6 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                                     item.routeName ? getPageTypeKey(item.routeName) : getSkeletonTypeFromLink(item.link)
                                 }
                                 tabIndex={isActive ? 0 : -1}
-                                aria-label={t('{{ slideName }}, slide {{ current }} of {{ total }}', {
-                                    slideName:
-                                        item.description || item.buttonText
-                                            ? `${item.name}, ${item.buttonText || t('Show more')}`
-                                            : item.name,
-                                    current: index + 1,
-                                    total: numItems,
-                                })}
                                 onClick={() => onGtmPromotionClickEventHandler(promotions[index], item.link)}
                                 onClickCapture={(event) => {
                                     if (suppressDragClick.current && event.detail > 0) {
@@ -202,6 +194,13 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                                 }}
                             >
                                 <Banner banner={item} isFirst={index === 0} />
+                                <span className="sr-only">
+                                    {t('slide {{ current }} of {{ total }}', {
+                                        ns: 'accessibility',
+                                        current: index + 1,
+                                        total: numItems,
+                                    })}
+                                </span>
                             </ExtendedNextLink>
                         );
                     })}

@@ -28,7 +28,7 @@ describe('ProductReviewsSummaryBadge', () => {
 
         expect(
             screen.getByRole('link', {
-                name: 'Average rating 4.5 out of 5, review count 2, go to reviews',
+                name: '2 reviews. Average rating 4.5 out of 5',
             }),
         ).toBeInTheDocument();
         expect(screen.getByText('4.5')).toHaveAttribute('aria-hidden', 'true');

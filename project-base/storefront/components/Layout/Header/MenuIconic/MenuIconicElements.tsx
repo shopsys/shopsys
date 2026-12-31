@@ -78,7 +78,7 @@ export const MenuIconicSubItemLink: FC<MenuIconicItemLinkProps> = ({
 export const menuIconicItemLinkTwClass =
     'w-10 sm:w-12 lg:w-auto flex flex-col items-center justify-center gap-1 text-xs rounded-sm font-semibold text-header-foreground no-underline transition-colors hover:text-header-hovered hover:no-underline font-secondary';
 
-export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
+export const MenuIconicItemLink: FC<Omit<MenuIconicItemLinkProps, 'ariaLabel'>> = forwardRef(
     (
         {
             children,
@@ -91,7 +91,6 @@ export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
             tabIndex,
             onClick,
             onTouchEnd,
-            ariaLabel,
             ariaExpanded,
             ariaControls,
             ariaHaspopup,
@@ -104,7 +103,6 @@ export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
                     aria-controls={ariaControls}
                     aria-expanded={ariaExpanded}
                     aria-haspopup={ariaHaspopup}
-                    aria-label={ariaLabel}
                     className={twMergeCustom(menuIconicItemLinkTwClass, className)}
                     href={href}
                     tid={tid}
@@ -122,7 +120,6 @@ export const MenuIconicItemLink: FC<MenuIconicItemLinkProps> = forwardRef(
                 aria-controls={ariaControls}
                 aria-expanded={ariaExpanded}
                 aria-haspopup={ariaHaspopup}
-                aria-label={ariaLabel}
                 className={twMergeCustom(menuIconicItemLinkTwClass, className)}
                 data-tid={tid}
                 name={name}

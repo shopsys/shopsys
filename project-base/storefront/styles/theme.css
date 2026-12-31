@@ -231,6 +231,11 @@
     --color-alert-text-success: var(--color-text-default);
     --color-alert-text-warning: var(--color-text-default);
 
+    --color-map-marker-bg-active: var(--color-background-brand);
+    --color-map-marker-bg-default: var(--color-background-accent);
+    --color-map-marker-icon-active: var(--color-icon-inverted);
+    --color-map-marker-icon-default: var(--color-icon-inverted);
+
     --color-toast-bg-default: var(--color-brand-50);
     --color-toast-bg-error: var(--color-red-100);
     --color-toast-bg-success: var(--color-green-100);

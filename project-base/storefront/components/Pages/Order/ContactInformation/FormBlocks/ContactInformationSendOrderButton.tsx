@@ -71,7 +71,6 @@ export const ContactInformationSendOrderButton: FC = () => {
                             ),
                             lnk2: privacyPolicyArticleUrl ? (
                                 <Link
-                                    aria-label={t('Go to privacy policy article', { ns: 'accessibility' })}
                                     className="font-secondary inline text-sm font-semibold"
                                     href={privacyPolicyArticleUrl}
                                     target="_blank"

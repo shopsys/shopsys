@@ -24,7 +24,6 @@ export const SimpleNavigationListItem: FC<SimpleNavigationListItemProps> = ({ li
 
     return (
         <ExtendedNextLink
-            aria-label={t('Go to category {{ categoryName }}', { ns: 'accessibility', categoryName: listedItem.name })}
             data-tid={tid}
             href={href}
             title={t('Go to category')}
@@ -38,6 +37,7 @@ export const SimpleNavigationListItem: FC<SimpleNavigationListItemProps> = ({ li
         >
             {itemImage && (
                 <div
+                    aria-hidden="true"
                     className="flex size-15 shrink-0 items-center justify-center"
                     data-tid={TIDs.simple_navigation_image}
                 >

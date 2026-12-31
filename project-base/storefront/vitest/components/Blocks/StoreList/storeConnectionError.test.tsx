@@ -11,6 +11,8 @@ import { defaultTestDomainConfig } from 'vitest/helpers/mockPublicConfig';
 const { sessionStoreState, updatePortalContentMock } = vi.hoisted(() => ({
     sessionStoreState: {
         coordinates: null,
+        isLocationTurnedOff: false,
+        turnOffLocation: () => undefined,
     },
     updatePortalContentMock: vi.fn(),
 }));
@@ -63,16 +65,21 @@ vi.mock('next/dynamic', () => ({
             stores,
             isFetchingStores,
             onLoadMoreStoresCallback,
+            onRetryCallback,
         }: {
             storeConnectionErrorMessage?: string;
             isFetchingStores: boolean;
             onLoadMoreStoresCallback: () => void;
+            onRetryCallback: () => void;
             stores: TypeListedStoreConnectionFragment | null;
         }) => (
             <div data-testid="stores-wrapper">
                 <span aria-busy={isFetchingStores}>{stores?.edges?.map((edge) => edge?.node?.name).join(', ')}</span>
                 <button type="button" onClick={onLoadMoreStoresCallback}>
                     Load more
+                </button>
+                <button type="button" onClick={onRetryCallback}>
+                    Try again
                 </button>
                 {storeConnectionErrorMessage !== undefined && <div role="alert">{storeConnectionErrorMessage}</div>}
             </div>
@@ -93,7 +100,7 @@ vi.mock('utils/cart/useCurrentCart', () => ({
     }),
 }));
 
-const storeConnectionErrorMessage = 'Stores could not be loaded. Please try again later.';
+const storeConnectionErrorMessage = 'Stores could not be loaded.';
 const storesPageProps: ServerSidePropsType = {
     urqlState: {},
     isMaintenance: false,
@@ -130,6 +137,32 @@ describe('store connections', () => {
         expect(await screen.findByRole('alert')).toHaveTextContent(storeConnectionErrorMessage);
         expect(respond).toHaveBeenCalledWith('StoresQuery');
         expect(screen.getByTestId('stores-wrapper')).toBeInTheDocument();
+    });
+
+    test('loads the stores again on request after an error', async () => {
+        const respond = vi.fn<() => object>(queryError);
+        render(
+            <Provider value={createClientWithResponse(respond)}>
+                <StoresPage {...storesPageProps} />
+            </Provider>,
+        );
+        await screen.findByRole('alert');
+
+        respond.mockReturnValue({
+            data: {
+                stores: {
+                    __typename: 'StoreConnection',
+                    edges: [{ node: { __typename: 'Store', name: 'Ostrava' } }],
+                    pageInfo: { hasNextPage: false, endCursor: null },
+                    searchCoordinates: null,
+                },
+            },
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+        expect(await screen.findByText('Ostrava')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+        expect(respond).toHaveBeenCalledTimes(2);
     });
 
     test('shows an error state when the transport stores query fails', async () => {

@@ -52,10 +52,6 @@ export const CategoryCard: FC<CategoryCardProps> = ({
     const hasChildren = isCatalogVariant && showChildren && !!category.children?.length;
     const visibleChildren = category.children?.slice(0, MAX_VISIBLE_SUBCATEGORIES) ?? [];
     const hasHiddenChildren = (category.children?.length ?? 0) > MAX_VISIBLE_SUBCATEGORIES;
-    const primaryAriaLabel = t('Go to category {{ categoryName }}', {
-        ns: 'accessibility',
-        categoryName: category.name,
-    });
     const imageWrapperClassName = twJoin(
         'relative flex shrink-0 items-center justify-center',
         isCatalogVariant && 'size-31.25 lg:size-33.75 xl:size-36.25',
@@ -64,7 +60,7 @@ export const CategoryCard: FC<CategoryCardProps> = ({
     );
 
     const imageContent = itemImage ? (
-        <div data-tid={TIDs.simple_navigation_image} className={imageWrapperClassName}>
+        <div aria-hidden="true" data-tid={TIDs.simple_navigation_image} className={imageWrapperClassName}>
             <Image
                 alt={getImageAlt(itemImage.name, category.name)}
                 className="size-full object-contain mix-blend-multiply"
@@ -95,7 +91,6 @@ export const CategoryCard: FC<CategoryCardProps> = ({
     if (variant === 'homepage') {
         return (
             <ExtendedNextLink
-                aria-label={primaryAriaLabel}
                 href={href}
                 type={linkType}
                 onClick={() => promotion && onGtmPromotionClickEventHandler(promotion, href)}
@@ -116,7 +111,6 @@ export const CategoryCard: FC<CategoryCardProps> = ({
     if (!hasChildren) {
         return (
             <ExtendedNextLink
-                aria-label={primaryAriaLabel}
                 href={href}
                 type={linkType}
                 className={twMergeCustom(
@@ -140,7 +134,6 @@ export const CategoryCard: FC<CategoryCardProps> = ({
             )}
         >
             <ExtendedNextLink
-                aria-label={primaryAriaLabel}
                 className="text-text-default flex cursor-pointer flex-col items-center gap-4 rounded-lg text-center no-underline transition hover:no-underline"
                 href={href}
                 type={linkType}

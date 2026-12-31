@@ -53,6 +53,7 @@ export const SocialNetworkLoginLink: FC<SocialNetworkLoginLinkProps> = ({
         >
             <SocialNetworkIcon socialNetwork={socialNetwork} />
             <span className="min-w-0 truncate">{isCompact ? socialNetworkName : label}</span>
+            {/* separates the two texts for a check of the accessible name */}{' '}
             {isLastUsed && <LastUsedLoginMethodBadge />}
         </ExtendedNextLink>
     );

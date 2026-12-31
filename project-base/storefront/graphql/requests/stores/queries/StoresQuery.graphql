@@ -1,5 +1,6 @@
 query StoresQuery($searchText: String = null, $coordinates: Coordinates = null, $first: Int, $after: String) {
     stores(searchText: $searchText, coordinates: $coordinates, first: $first, after: $after) {
+        totalCount
         ...ListedStoreConnectionFragment
     }
 }

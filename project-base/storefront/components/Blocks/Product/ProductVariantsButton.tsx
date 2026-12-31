@@ -27,6 +27,7 @@ export const ProductVariantsButton: FC<ProductVariantsButtonProps> = ({
     skipKeyboardNavigation = false,
 }) => {
     const { t } = useTranslation();
+    const buttonText = t('Choose');
     const openProductVariantsPopup = useOpenProductVariantsPopup();
 
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -44,13 +45,10 @@ export const ProductVariantsButton: FC<ProductVariantsButtonProps> = ({
             size={buttonSize}
             tabIndex={skipKeyboardNavigation ? -1 : 0}
             tid={TIDs.product_variants_button}
-            aria-label={t('Choose a variant of {{ productName }}', {
-                ns: 'accessibility',
-                productName,
-            })}
+            aria-label={`${buttonText}: ${productName}`}
             onClick={handleClick}
         >
-            {t('Choose')}
+            {buttonText}
         </Button>
     );
 };

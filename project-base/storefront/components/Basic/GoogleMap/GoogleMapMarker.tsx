@@ -1,4 +1,3 @@
-import { CountBadge } from 'components/Basic/CountBadge/CountBadge';
 import { GoogleMapMarkerIcon } from 'components/Basic/Icon/GoogleMapMarkerIcon';
 import { GoogleMapSearchMarkerIcon } from 'components/Basic/Icon/GoogleMapSearchMarkerIcon';
 import { Tooltip } from 'components/Basic/Tooltip/Tooltip';
@@ -15,13 +14,11 @@ const ClusterMarker: FC<{ count: number; onClick: () => void }> = ({ count, onCl
         <Tooltip label={label}>
             <button
                 aria-label={label}
-                className="text-background-brand absolute size-11 -translate-x-1/2 -translate-y-full"
+                className="bg-map-marker-bg-default text-map-marker-icon-default border-background-default font-secondary absolute flex size-10 -translate-1/2 cursor-pointer items-center justify-center rounded-full border-2 text-sm font-bold lining-nums shadow-md transition-transform hover:scale-110"
                 type="button"
                 onClick={onClick}
             >
-                <GoogleMapMarkerIcon className="size-11" />
-
-                <CountBadge className="bg-icon-accent text-text-inverted absolute -top-1 right-0.5">{count}</CountBadge>
+                {count}
             </button>
         </Tooltip>
     );
@@ -38,16 +35,17 @@ const SingleMarker: FC<{ onClick: () => void; isActive: boolean; isDetail?: bool
             <button
                 aria-current={isActive ? 'true' : false}
                 aria-label={title}
-                className="absolute -translate-x-1/2 -translate-y-full"
+                className={twJoin('absolute -translate-x-1/2 -translate-y-full', isActive && 'z-above')}
                 tabIndex={0}
                 type="button"
                 onClick={onClick}
             >
                 <GoogleMapMarkerIcon
-                    isSingle
+                    isActive={isActive}
                     className={twJoin(
-                        'text-background-brand size-11',
-                        isActive && 'origin-bottom scale-125',
+                        'h-11 w-9 origin-bottom overflow-visible drop-shadow-md transition-transform',
+                        isActive && 'scale-150',
+                        !isActive && !isDetail && 'hover:scale-110',
                         isDetail ? 'cursor-default' : 'cursor-pointer',
                     )}
                 />
@@ -56,20 +54,31 @@ const SingleMarker: FC<{ onClick: () => void; isActive: boolean; isDetail?: bool
     );
 };
 
-type SearchMarkerProps = {
+type PlaceMarkerProps = {
     lat: number;
     lng: number;
     title: string;
 };
 
-export const GoogleMapSearchMarker: FC<SearchMarkerProps> = ({ title }) => (
+export const GoogleMapSearchMarker: FC<PlaceMarkerProps> = ({ title }) => (
     <div className="absolute -translate-x-1/2 -translate-y-full" title={title}>
         <GoogleMapSearchMarkerIcon className="text-price-discounted size-11" />
     </div>
 );
 
+export const GoogleMapUserMarker: FC<PlaceMarkerProps> = ({ title }) => (
+    <div
+        aria-label={title}
+        className="bg-background-accent/25 absolute flex size-10 -translate-1/2 items-center justify-center rounded-full"
+        role="img"
+        title={title}
+    >
+        <span className="bg-background-accent border-background-default size-5 rounded-full border-3 shadow-md" />
+    </div>
+);
+
 type GoogleMapMarkerProps = {
-    activeMarkerIdentifier: string;
+    activeMarkerIdentifier: string | null;
     cluster: PointFeature<AnyProps>;
     isDetail?: boolean;
     onMarkerClicked: (marker: MapMarker) => void;

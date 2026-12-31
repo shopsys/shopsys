@@ -96,10 +96,6 @@ export const FilterGroupParameters: FC<FilterGroupParametersProps> = ({
         <FilterGroupWrapper isStandalone={isStandalone}>
             {!isStandalone && (
                 <FilterGroupTitle
-                    ariaLabel={t('Filter by parameter {{ parameterName }}', {
-                        ns: 'accessibility',
-                        parameterName: title,
-                    })}
                     afterTitle={<ParameterExplanation explanation={parameter.explanation} name={title} />}
                     contentId={contentId}
                     isActive={isActive}

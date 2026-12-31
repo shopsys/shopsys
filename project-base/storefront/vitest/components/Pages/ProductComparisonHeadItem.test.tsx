@@ -118,7 +118,7 @@ describe('ProductComparisonHeadItem', () => {
         );
 
         const productLink = screen.getByRole('link', { name: 'Go to product page of 32" Philips TV' });
-        const reviewsLink = screen.getByRole('link', { name: 'Average rating 4.5 out of 5, go to reviews' });
+        const reviewsLink = screen.getByRole('link', { name: '4.5 2 reviews. Average rating 4.5 out of 5' });
 
         expect(reviewsLink).toHaveAttribute('href', '/32-philips-tv#reviews');
         expect(reviewsLink).toHaveTextContent('4.5');

@@ -19,6 +19,7 @@ import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { CompareFilledIcon } from 'components/Basic/Icon/CompareFilledIcon';
 import { CompareIcon } from 'components/Basic/Icon/CompareIcon';
 import { ContactInformationsIcon } from 'components/Basic/Icon/ContactInformationsIcon';
+import { CurrentLocationIcon } from 'components/Basic/Icon/CurrentLocationIcon';
 import { DeliveryAddressIcon } from 'components/Basic/Icon/DeliveryAddressIcon';
 import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
 import { DownloadIcon } from 'components/Basic/Icon/DownloadIcon';
@@ -49,6 +50,7 @@ import { LockIcon } from 'components/Basic/Icon/LockIcon';
 import { MailIcon } from 'components/Basic/Icon/MailIcon';
 import { MenuIcon } from 'components/Basic/Icon/MenuIcon';
 import { MinusIcon } from 'components/Basic/Icon/MinusIcon';
+import { NavigationIcon } from 'components/Basic/Icon/NavigationIcon';
 import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { PackageDeliveredIcon } from 'components/Basic/Icon/PackageDeliveredIcon';
 import { PackageUnavailableIcon } from 'components/Basic/Icon/PackageUnavailableIcon';
@@ -58,6 +60,7 @@ import { PlusIcon } from 'components/Basic/Icon/PlusIcon';
 import { RejectedIcon } from 'components/Basic/Icon/RejectedIcon';
 import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { SeznamIcon } from 'components/Basic/Icon/SeznamIcon';
+import { SignpostIcon } from 'components/Basic/Icon/SignpostIcon';
 import { SortIcon } from 'components/Basic/Icon/SortIcon';
 import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { StarIcon } from 'components/Basic/Icon/StarIcon';
@@ -145,6 +148,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <ContactInformationsIcon className="size-10" />
                 <span className="text-center text-xs break-all">ContactInformationsIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <CurrentLocationIcon className="size-10" />
+                <span className="text-center text-xs break-all">CurrentLocationIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <DeliveryAddressIcon className="size-10" />
@@ -267,6 +274,10 @@ export const StyleguideIcons = () => (
                 <span className="text-center text-xs break-all">MinusIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <NavigationIcon className="size-10" />
+                <span className="text-center text-xs break-all">NavigationIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <OrderIcon className="size-10" />
                 <span className="text-center text-xs break-all">OrderIcon</span>
             </div>
@@ -301,6 +312,10 @@ export const StyleguideIcons = () => (
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <SeznamIcon className="size-10" />
                 <span className="text-center text-xs break-all">SeznamIcon</span>
+            </div>
+            <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
+                <SignpostIcon className="size-10" />
+                <span className="text-center text-xs break-all">SignpostIcon</span>
             </div>
             <div className="border-border-less flex flex-col items-center gap-2 rounded-lg border p-4 transition-shadow hover:shadow-md">
                 <SortIcon className="size-10" />

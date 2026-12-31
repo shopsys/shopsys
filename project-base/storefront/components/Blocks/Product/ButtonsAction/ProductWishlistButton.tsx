@@ -77,7 +77,7 @@ export const ProductWishlistButton: FC<ProductCompareButtonProps & NativeProps> 
             data-tid={TIDs.product_wishlist_button}
             tabIndex={tabIndex}
             title={tooltipLabel}
-            aria-label={ariaLabel}
+            aria-label={`${buttonText}: ${productName}`}
             className={twMergeCustom(
                 'text-icon-less hover:text-icon-accent flex cursor-pointer items-center justify-center gap-2',
                 'rounded-sm outline-hidden transition-colors',

@@ -77,7 +77,6 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                 content: (
                     <FilterGroupPrice
                         idPrefix={idPrefix}
-                        ariaLabel={t('Filter by price', { ns: 'accessibility' })}
                         initialMaxPrice={filterOptions.maximalPrice}
                         initialMinPrice={filterOptions.minimalPrice}
                         isActive={isActive}
@@ -100,7 +99,6 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                 content: (
                     <FilterGroupGeneric
                         idPrefix={idPrefix}
-                        ariaLabel={t('Filter by flags', { ns: 'accessibility' })}
                         defaultNumberOfShownItems={
                             isStandalone ? filterOptions.flags.length : DEFAULT_NUMBER_OF_SHOWN_ITEMS
                         }
@@ -123,7 +121,6 @@ export const FilterPanel: FC<FilterPanelProps> = ({
                 content: (
                     <FilterGroupGeneric
                         idPrefix={idPrefix}
-                        ariaLabel={t('Filter by brands', { ns: 'accessibility' })}
                         defaultNumberOfShownItems={
                             isStandalone ? filterOptions.brands.length : DEFAULT_NUMBER_OF_SHOWN_ITEMS
                         }

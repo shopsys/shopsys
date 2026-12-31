@@ -37,7 +37,7 @@ describe('PromoCode', () => {
 
         render(<PromoCode />);
 
-        const toggle = screen.getByRole('button', { name: 'Toggle promo code' });
+        const toggle = screen.getByRole('button', { name: 'Discount coupon or gift voucher' });
         expect(screen.queryByRole('textbox', { name: 'Promo code' })).not.toBeInTheDocument();
 
         await user.click(toggle);

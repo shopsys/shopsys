@@ -124,7 +124,6 @@ export const MobileFilterAction: FC<MobileFilterActionProps> = ({
         <Button
             aria-controls="filter-panel"
             aria-expanded={isFilterPanelOpen}
-            aria-label={t('Open product filters', { ns: 'accessibility' })}
             className="z-floatingAction vl:hidden fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] flex h-12 items-center gap-1 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.24)]"
             title={t('Filter')}
             variant="secondary"

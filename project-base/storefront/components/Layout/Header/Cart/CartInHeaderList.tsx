@@ -101,13 +101,7 @@ export const CartInHeaderList: FC<CartInHeaderListProps> = ({ hideFocusTrap, isD
                     <FreeTransportRange />
                 </div>
 
-                <LinkButton
-                    aria-label={t('Go to cart page', { ns: 'accessibility' })}
-                    className="ml-auto whitespace-nowrap"
-                    href={cartUrl}
-                    size="small"
-                    skeletonType="cart"
-                >
+                <LinkButton className="ml-auto whitespace-nowrap" href={cartUrl} size="small" skeletonType="cart">
                     {t('Go to cart')}
                 </LinkButton>
             </div>

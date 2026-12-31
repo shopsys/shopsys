@@ -1,4 +1,10 @@
-import { formatDate, formatDateAndTime, initIntlDateTimeFormatterLocale } from 'utils/formaters/formatDate';
+import {
+    formatDate,
+    formatDateAndTime,
+    formatDayAndMonth,
+    formatTimeOfDay,
+    initIntlDateTimeFormatterLocale,
+} from 'utils/formaters/formatDate';
 import { beforeEach, describe, expect, test } from 'vitest';
 
 describe('formatDate', () => {
@@ -272,5 +278,16 @@ describe('formatDate', () => {
             expect(result).toBeDefined();
             expect(typeof result).toBe('string');
         });
+    });
+
+    test('formats a day without the year', () => {
+        expect(formatDayAndMonth('2024-03-15T10:30:00Z', 'UTC')).toBe('3/15');
+        expect(formatDayAndMonth('2024-03-15T10:30:00Z', 'UTC', 'cs')).toMatch(/^15\.\s3\.$/);
+    });
+
+    test('formats a time to be comparable with the opening hours of the API', () => {
+        expect(formatTimeOfDay('2024-03-15T06:05:00Z', 'Europe/Prague')).toBe('07:05');
+        expect(formatTimeOfDay('2024-03-15T23:30:00Z', 'Europe/Prague')).toBe('00:30');
+        expect(formatTimeOfDay('2024-03-15T13:00:00Z', 'UTC')).toBe('13:00');
     });
 });

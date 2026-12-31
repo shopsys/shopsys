@@ -61,7 +61,6 @@ export const ProductQuestionButton: FC<ProductQuestionButtonProps> = ({
     return (
         <button
             aria-haspopup="dialog"
-            aria-label={ariaLabel}
             tabIndex={tabIndex}
             title={title}
             className={twMergeCustom(
@@ -80,6 +79,8 @@ export const ProductQuestionButton: FC<ProductQuestionButtonProps> = ({
             ) : (
                 <span className="truncate text-sm">{t('Ask a question')}</span>
             )}
+            {/* the visible text depends on the screen width, so the name is composed here instead of in aria-label */}
+            <span className="sr-only">: {productName}</span>
         </button>
     );
 };

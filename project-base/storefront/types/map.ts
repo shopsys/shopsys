@@ -11,3 +11,8 @@ export type MapMarker = {
     latitude: string;
     longitude: string;
 };
+
+export type MapPoint = {
+    latitude: number;
+    longitude: number;
+};

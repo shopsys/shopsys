@@ -27,13 +27,6 @@ export const CategoryBestsellers: FC<CategoryBestsellersProps> = ({ products }) 
     const itemsLabel = t('products count', { count: showMoreCount });
     const showMoreLabel = t('Show {{ count }} more {{ items }}', { count: showMoreCount, items: itemsLabel });
     const showLessLabel = t('Show less');
-    const ariaLabel = isCollapsed
-        ? t('Show {{ count }} more bestseller {{ items }}', {
-              ns: 'accessibility',
-              count: showMoreCount,
-              items: itemsLabel,
-          })
-        : t('Show less', { ns: 'accessibility' });
 
     useEffect(() => {
         if (!shouldFocusNewItem || isCollapsed || !listRef.current) {
@@ -96,7 +89,6 @@ export const CategoryBestsellers: FC<CategoryBestsellersProps> = ({ products }) 
                     aria-controls="bestsellers-list"
                     aria-expanded={!isCollapsed}
                     className="group mx-auto flex"
-                    aria-label={ariaLabel}
                     variant="tertiary"
                     title={t('Toggle bestseller list')}
                     onClick={handleShowMoreClick}

@@ -18,6 +18,7 @@ import {
     checkOrderDetailFromOrderPageWithPromoCode,
 } from './orderSupport';
 import { waitForRegistrationRedirect } from 'e2e/authentication/authenticationSupport';
+import { changeExpectedDeliveryDateMessagesToStaticDemodata } from 'e2e/transportAndPayment/transportAndPaymentSupport';
 import { staticData, url } from 'fixtures/demodata';
 import { generateCustomerRegistrationData } from 'fixtures/generators';
 import { translationKeys } from 'fixtures/translationKeys';
@@ -141,10 +142,12 @@ describe('Create Order Tests', () => {
         );
         fillInNoteInThirdStep(staticData.orderNote);
         loseFocus();
+        changeExpectedDeliveryDateMessagesToStaticDemodata();
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(), 'filled contact information form', {
             blackout: [
                 { tid: TIDs.order_summary_cart_item_image },
                 { tid: TIDs.footer_copyright },
+                { tid: TIDs.transport_and_payment_list_item_image },
                 { tid: TIDs.opening_hours_in_contact_information },
             ],
         });

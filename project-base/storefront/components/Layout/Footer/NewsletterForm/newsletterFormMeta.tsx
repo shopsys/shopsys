@@ -43,7 +43,6 @@ export const useNewsletterFormMeta = (): FormMeta<NewsletterFormType, { error: s
 };
 
 export const useNewsletterSubscriptionAgreement = () => {
-    const { t } = useTranslation();
     const [{ data: settingsData }] = useSettingsQuery();
     const privacyPolicyArticleUrl = settingsData?.settings?.privacyPolicyArticleUrl;
 
@@ -53,12 +52,7 @@ export const useNewsletterSubscriptionAgreement = () => {
             i18nKey="NewsletterSubscriptionAgreement"
             components={{
                 lnk1: privacyPolicyArticleUrl ? (
-                    <Link
-                        aria-label={t('Go to privacy policy article', { ns: 'accessibility' })}
-                        className={newsletterAgreementLinkTwClass}
-                        href={privacyPolicyArticleUrl}
-                        target="_blank"
-                    />
+                    <Link className={newsletterAgreementLinkTwClass} href={privacyPolicyArticleUrl} target="_blank" />
                 ) : (
                     <span className={newsletterAgreementTextTwClass} />
                 ),

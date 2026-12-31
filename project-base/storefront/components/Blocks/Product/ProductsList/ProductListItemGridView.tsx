@@ -109,14 +109,10 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                     href={product.slug}
                     tabIndex={allowKeyboardFocus ? 0 : -1}
                     type={product.isMainVariant ? 'productMainVariant' : 'product'}
-                    aria-label={t('Go to product page of {{ productName }}', {
-                        ns: 'accessibility',
-                        productName: product.fullName,
-                    })}
                     aria-describedby={productLinkAriaDescribedBy}
                     onMouseUp={onProductClick}
                 >
-                    <div className="row-start-1">
+                    <div aria-hidden="true" className="row-start-1">
                         <ProductListItemImage
                             imageCount={imageCount}
                             isProductFlagsVisible={false}
@@ -140,7 +136,10 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
                     </h3>
 
                     {product.__typename === 'MainVariant' && (
-                        <div className="bg-background-default font-secondary group-hover:text-text-default row-start-4 mt-2.5 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap">
+                        <div
+                            aria-hidden="true"
+                            className="bg-background-default font-secondary group-hover:text-text-default row-start-4 mt-2.5 flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap"
+                        >
                             <VariantIcon className="text-text-accent size-4" fill="currentColor" />
                             {product.variantsCount} {t('variants count', { count: product.variantsCount })}
                         </div>
@@ -148,6 +147,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
 
                     {visibleItemsConfig.price && !(product.isMainVariant && product.isSellingDenied) && (
                         <ProductPrice
+                            ariaHidden
                             id={priceDescriptionId}
                             className="row-start-5 mt-2.5 min-h-6 sm:min-h-7"
                             isPriceFromVisible={visibleItemsConfig.priceFromWord}
@@ -158,6 +158,7 @@ export const ProductListItemGridView: FC<ProductListItemGridViewProps> = ({
 
                     {availability && (
                         <div
+                            aria-hidden="true"
                             id={availabilityDescriptionId}
                             className="xs:min-h-15 row-start-6 mt-2.5 min-h-10 sm:min-h-10"
                         >

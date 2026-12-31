@@ -18,6 +18,7 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
     const textColor = getYIQContrastTextColor(banner.rgbBackgroundColor);
 
     const lightText = textColor === 'text-text-inverted';
+    const hasTextPanel = !!(banner.description || banner.buttonText);
     const needsBackdrop = needsBannerTextBackdrop(banner.rgbBackgroundColor, banner.opacity, lightText);
 
     return (
@@ -30,6 +31,7 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
             }
         >
             <BannerImage
+                isDecorative={hasTextPanel}
                 desktopAlt={getImageAlt(banner.webMainImage.name, banner.name)}
                 desktopSrc={banner.webMainImage.url}
                 isFirst={isFirst}
@@ -37,7 +39,7 @@ export const Banner: FC<BannerProps> = ({ banner, isFirst }) => {
                 mobileSrc={banner.mobileMainImage.url}
             />
 
-            {(banner.description || banner.buttonText) && (
+            {hasTextPanel && (
                 <div className="relative col-start-1 row-start-1 flex flex-col justify-end bg-linear-to-t from-(--banner-color) via-(--banner-color) via-[calc(100%-var(--banner-image-space))] to-transparent pt-(--banner-image-space) [--banner-image-space:clamp(7rem,21svh,10rem)] lg:justify-center lg:bg-linear-to-l lg:via-40% lg:to-70% lg:py-12 lg:pr-[5%] lg:pl-[60%]">
                     <div className="mx-5 mb-4 flex min-w-0 flex-col items-start gap-2 lg:m-0 lg:gap-3">
                         <div

@@ -1,4 +1,5 @@
 import { createIntlDateTimeFormatter } from 'utils/formaters/createIntlDateTimeFormatter';
+import { findExceptionDay } from './findExceptionDay';
 import { StoreOrPacketeryPoint } from './types';
 
 /**
@@ -58,10 +59,7 @@ const getClosingTimesOnDate = (
     formattedDate: string,
     dayOfWeek: number,
 ): string[] => {
-    // the widget reports the exception days as date-times like 2026-12-24T00:00:00, only their dates matter
-    const exceptionDay = pickupPlace.openingHours.exceptionDays?.find(
-        ({ from, to }) => from.split('T')[0] <= formattedDate && formattedDate <= (to ?? from).split('T')[0],
-    );
+    const exceptionDay = findExceptionDay(pickupPlace.openingHours.exceptionDays, formattedDate);
 
     if (exceptionDay) {
         return exceptionDay.times.map(({ close }) => close);

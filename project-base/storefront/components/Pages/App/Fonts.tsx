@@ -43,6 +43,7 @@ export const Fonts = () => {
                 font-family: ${interFont.style.fontFamily};
             }
             :root {
+                --font-body: ${interFont.style.fontFamily};
                 --font-inter-fallback:
                     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui,
                     sans-serif;

@@ -8,6 +8,8 @@ import { isPriceVisible } from 'utils/mappers/price';
 import { twMergeCustom } from 'utils/twMerge';
 
 type ProductPriceProps = {
+    /** Hides the price inside a link which refers to it by aria-describedby instead */
+    ariaHidden?: boolean;
     id?: string;
     productPrice: TypeProductPriceFragment | TypeListedProductPriceFragment;
     isPriceFromVisible?: boolean;
@@ -16,6 +18,7 @@ type ProductPriceProps = {
 };
 
 export const ProductPrice: FC<ProductPriceProps> = ({
+    ariaHidden,
     id,
     productPrice,
     isPriceFromVisible,
@@ -36,6 +39,7 @@ export const ProductPrice: FC<ProductPriceProps> = ({
 
     return (
         <div
+            aria-hidden={ariaHidden}
             id={id}
             className={twMergeCustom('flex flex-wrap items-center gap-x-2 gap-y-0.5', className)}
             data-tid={TIDs.product_price}

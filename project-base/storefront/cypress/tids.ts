@@ -241,11 +241,13 @@ export enum TIDs {
     store_list_item_ = 'store_list_item_',
     store_select_button = 'store_select_button',
     store_detail_link = 'store_detail_link',
+    store_navigation_link = 'store_navigation_link',
     store_opening_hours = 'store_opening_hours',
     store_opening_status = 'store_opening_status',
     opening_hours = 'opening_hours',
     store_gallery_images = 'store_gallery_images',
     opening_hours_in_contact_information = 'opening_hours_in_contact_information',
+    pickup_place_opening_hours = 'pickup_place_opening_hours',
 
     // Page
     page_title = 'page_title',

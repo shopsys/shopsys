@@ -1,4 +1,5 @@
 import { TIDs } from 'cypress/tids';
+import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { StoreListItem } from './StoreListItem';
 
@@ -9,6 +10,7 @@ type StoreListProps = {
     itemMode?: 'default' | 'selectOnItemClick';
     unknownDeliveryDateExplanation?: string;
     onSelectStoreCallback?: (storeUuid: string | null) => void;
+    onToggleStoreCallback?: (storeUuid: string | null) => void;
 };
 
 export const StoreList: FC<StoreListProps> = ({
@@ -18,9 +20,18 @@ export const StoreList: FC<StoreListProps> = ({
     itemMode,
     unknownDeliveryDateExplanation,
     onSelectStoreCallback,
+    onToggleStoreCallback,
 }) => {
+    const { t } = useTranslation();
+    const isSelectionMode = itemMode === 'selectOnItemClick';
+
     return (
-        <div className="mt-2.5 flex flex-col gap-2.5" data-tid={TIDs.store_list}>
+        <div
+            aria-label={isSelectionMode ? t('Stores') : undefined}
+            className="mt-2 flex flex-col gap-2"
+            data-tid={TIDs.store_list}
+            role={isSelectionMode ? 'radiogroup' : undefined}
+        >
             {stores.map((store) => (
                 <StoreListItem
                     key={store.identifier}
@@ -30,6 +41,7 @@ export const StoreList: FC<StoreListProps> = ({
                     mode={itemMode}
                     store={store}
                     onSelectStoreCallback={onSelectStoreCallback}
+                    onToggleStoreCallback={onToggleStoreCallback}
                 />
             ))}
         </div>

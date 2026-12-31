@@ -46,7 +46,6 @@ export const PaymentListItem: FC<PaymentListItemProps> = ({
         <TransportAndPaymentItemLabel
             description={payment.description}
             image={payment.mainImage}
-            isActive={isActive}
             isImageOnWhiteBackground
             name={payment.name}
             price={payment.price}

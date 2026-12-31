@@ -54,15 +54,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                         {/* Contacts skeleton with data for crawlers */}
                         <div className="flex flex-col gap-4">
                             <div className="bg-footer-surface relative flex gap-4 rounded-lg p-4">
-                                <a
-                                    aria-label={t('Call us at {{ phone }}. {{ openingHours }}', {
-                                        ns: 'accessibility',
-                                        phone,
-                                        openingHours,
-                                    })}
-                                    className="sr-only"
-                                    href={`tel:${cleanPhone}`}
-                                >
+                                <a className="sr-only" href={`tel:${cleanPhone}`}>
                                     {phone} - {openingHours}
                                 </a>
                                 <Skeleton className="size-6" />
@@ -73,15 +65,7 @@ export const FooterPlaceholder: FC<FooterProps> = ({ simpleFooter, footerArticle
                             </div>
 
                             <div className="bg-footer-surface relative flex gap-4 rounded-lg p-4">
-                                <a
-                                    aria-label={t('Write to us at {{ email }}. {{ emailSubtitle }}', {
-                                        ns: 'accessibility',
-                                        email,
-                                        emailSubtitle,
-                                    })}
-                                    className="sr-only"
-                                    href={`mailto:${email}`}
-                                >
+                                <a className="sr-only" href={`mailto:${email}`}>
                                     {email} - {emailSubtitle}
                                 </a>
                                 <Skeleton className="size-6" />

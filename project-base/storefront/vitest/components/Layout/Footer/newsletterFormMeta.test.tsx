@@ -57,7 +57,7 @@ describe('useNewsletterSubscriptionAgreement', () => {
 
         render(<NewsletterAgreement />);
 
-        const agreementLink = screen.getByRole('link', { name: 'Go to privacy policy article' });
+        const agreementLink = screen.getByRole('link', { name: 'Personal data processing' });
         expect(agreementLink).toHaveAttribute('href', '/privacy-policy');
     });
 });
