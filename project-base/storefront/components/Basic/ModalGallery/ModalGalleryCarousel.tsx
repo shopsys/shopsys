@@ -53,8 +53,11 @@ export const ModalGalleryCarousel: FC<ModalGalleryCarouselProps> = ({
                                 aria-selected={index === selectedIndex}
                                 data-focus-style="ring"
                                 className={twJoin(
-                                    'rounded-control bg-background-more hover:border-border-default flex size-20 snap-center items-center justify-center border-2 border-transparent p-1 transition-[border-color,opacity] hover:opacity-100',
-                                    index === selectedIndex ? 'border-border-active' : 'cursor-pointer opacity-60',
+                                    'rounded-control bg-background-more flex size-20 snap-center items-center justify-center border-2 p-1 transition-[border-color,opacity]',
+                                    // the selected thumbnail is the current image, so it does not react to hover
+                                    index === selectedIndex
+                                        ? 'border-border-active'
+                                        : 'hover:border-border-default cursor-pointer border-transparent opacity-60 hover:opacity-100',
                                 )}
                                 role="tab"
                                 tabIndex={0}

@@ -27,9 +27,9 @@ export const BlogArticlesList: FC<BlogArticlesListProps> = ({ blogArticles, isLo
                         href={blogArticle.link}
                         type="blogArticle"
                         className={twJoin(
-                            'group rounded-card border-background-more flex w-full flex-col gap-y-6 border p-5 transition-colors md:flex-row md:gap-x-6 md:gap-y-0',
+                            'group rounded-card border-background-more flex w-full flex-col gap-y-6 border p-5 transition-[box-shadow,border-color,background-color,color] duration-200 ease-out motion-reduce:duration-0 md:flex-row md:gap-x-6 md:gap-y-0',
                             'bg-background-more no-underline',
-                            'hover:border-border-less hover:bg-background-default hover:no-underline',
+                            'hover:border-border-less hover:bg-background-default pointer-fine:hover:shadow-card-hovered hover:no-underline',
                         )}
                     >
                         <div className="rounded-card w-full overflow-hidden text-center md:w-62.5 lg:w-80">

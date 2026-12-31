@@ -32,7 +32,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
             <li
                 className={twMergeCustom(
                     'group rounded-card border-background-more bg-background-more relative grid gap-4 border p-3 text-left transition select-none',
-                    'hover:border-border-less hover:bg-background-default',
+                    'hover:border-border-less hover:bg-background-default pointer-fine:hover:shadow-card-hovered',
                     'sm:p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center',
                     className,
                 )}
@@ -106,7 +106,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
             className={twMergeCustom(
                 'group rounded-product-card border-background-more bg-background-more relative flex flex-col gap-2.5 border p-2.5 text-left transition select-none sm:p-5',
                 size === 'small' && 'p-5',
-                'hover:border-border-less hover:bg-background-default',
+                'hover:border-border-less hover:bg-background-default pointer-fine:hover:shadow-card-hovered',
                 className,
             )}
         >

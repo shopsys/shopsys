@@ -66,7 +66,7 @@ export const ProductReviewPhotos: FC<ProductReviewPhotosProps> = ({
                                 data-focus-style="ring"
                                 type="button"
                                 className={twJoin(
-                                    'rounded-control hover:border-border-less flex size-16 cursor-pointer items-center justify-center border border-transparent p-2 transition-all',
+                                    'rounded-control hover:border-border-less flex size-16 cursor-pointer items-center justify-center border border-transparent p-2 transition-colors',
                                     isOnGreyBackground
                                         ? 'bg-background-default'
                                         : 'bg-background-more hover:bg-background-default',

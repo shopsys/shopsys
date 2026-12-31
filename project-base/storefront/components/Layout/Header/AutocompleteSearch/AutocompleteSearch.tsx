@@ -139,10 +139,7 @@ export const AutocompleteSearch: FC<AutocompleteSearchProps> = ({
             <search
                 aria-label={t('Site search section', { ns: 'accessibility' })}
                 ref={searchSectionRef}
-                className={twJoin(
-                    'relative flex w-full transition-all',
-                    isSearchResultsPopupVisible && 'z-aboveOverlay',
-                )}
+                className={twJoin('relative flex w-full', isSearchResultsPopupVisible && 'z-aboveOverlay')}
             >
                 <SearchInput
                     aria-haspopup="listbox"

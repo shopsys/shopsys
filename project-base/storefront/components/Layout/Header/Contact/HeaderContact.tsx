@@ -23,10 +23,10 @@ export const HeaderContact: FC = () => {
                         })}
                         className={twMergeCustom(
                             getLinkClassName({ variant: 'navigation' }),
-                            'rounded-detail text-header-foreground hover:text-header-foreground active:text-header-foreground font-semibold',
+                            'text-header-foreground hover:text-header-hovered active:text-header-hovered font-semibold hover:no-underline',
                         )}
+                        data-tid={TIDs.simple_header_contact}
                         href={`tel:${cleanPhone}`}
-                        tid={TIDs.simple_header_contact}
                     >
                         <PhoneIcon className="size-6" />
                         {phone}

@@ -88,7 +88,10 @@ export const openHeaderCartByMouseover = () => {
 
 export const removeProductFromHeaderCartWithSpinbox = (catnum: string, quantity: number) => {
     for (let i = 0; i < quantity; i++) {
-        cy.getByTID([[TIDs.header_cart_list_item_, catnum], TIDs.forms_spinbox_decrease]).should('be.visible').click();
+        // scrolling to the control would swap the header for the fixed one and make this cart inert
+        cy.getByTID([[TIDs.header_cart_list_item_, catnum], TIDs.forms_spinbox_decrease])
+            .should('be.visible')
+            .click({ scrollBehavior: false });
         cy.waitForStableAndInteractiveDOM();
     }
 };

@@ -17,6 +17,7 @@ import { StyleguideCode, StyleguideSection } from './StyleguideElements';
 import { StyleguideEmptyStates } from './StyleguideEmptyStates';
 import { StyleguideForms } from './StyleguideForms';
 import { StyleguideHeaderFooterThemes } from './StyleguideHeaderFooterThemes';
+import { StyleguideHover } from './StyleguideHover';
 import { StyleguideIconButtons } from './StyleguideIconButtons';
 import { StyleguideIcons } from './StyleguideIcons.generated';
 import { StyleguideInfobox } from './StyleguideInfobox';
@@ -31,6 +32,7 @@ import { StyleguideRadiogroup } from './StyleguideRadiogroup';
 import { StyleguideRadius } from './StyleguideRadius';
 import { StyleguideRangeSlider } from './StyleguideRangeSlider';
 import { StyleguideSelects } from './StyleguideSelects';
+import { StyleguideShowcase } from './StyleguideShowcase';
 import { StyleguideSpinboxes } from './StyleguideSpinboxes';
 import { StyleguideTables } from './StyleguideTables';
 import { StyleguideTabs } from './StyleguideTabs';
@@ -102,6 +104,13 @@ const getStyleguideSections = (
         title: 'Radius',
         description: 'Corner radius scale and the component tokens that use it.',
         content: <StyleguideRadius />,
+    },
+    {
+        id: 'hover',
+        group: 'Foundations',
+        title: 'Hover',
+        description: 'How an element answers the pointer. The answer follows what the element is, not where it stands.',
+        content: <StyleguideHover />,
     },
     {
         id: 'icons',
@@ -357,21 +366,27 @@ export const StyleguideContent: FC<StyleguideContentProps> = ({ themeColorBlocks
         <StyleguideLayout
             navigation={<StyleguideNavigation activeSectionId={activeSection} groups={navigationGroups} />}
         >
-            <header className="flex max-w-3xl flex-col items-start gap-5">
-                <h1 className="vl:text-5xl text-3xl leading-tight">The parts every Shopsys storefront is built from</h1>
-                <p className="text-text-less text-lg">
-                    Foundations, components and the rules for using them, rendered from the same code as the shop.
-                    Compare them side by side and check them on every breakpoint before you use them on a page.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                    <LinkButton href="#buttons" size="small">
-                        Browse components
-                    </LinkButton>
-                    <LinkButton href="#typography" size="small" variant="secondary">
-                        Foundations
-                    </LinkButton>
-                </div>
-            </header>
+            <div className="flex flex-col gap-10">
+                <header className="flex max-w-3xl flex-col items-start gap-5">
+                    <h1 className="vl:text-5xl text-3xl leading-tight">
+                        The parts every Shopsys storefront is built from
+                    </h1>
+                    <p className="text-text-less text-lg">
+                        Foundations, components and the rules for using them, rendered from the same code as the shop.
+                        Compare them side by side and check them on every breakpoint before you use them on a page.
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                        <LinkButton href="#buttons" size="small">
+                            Browse components
+                        </LinkButton>
+                        <LinkButton href="#typography" size="small" variant="secondary">
+                            Foundations
+                        </LinkButton>
+                    </div>
+                </header>
+
+                <StyleguideShowcase />
+            </div>
 
             <div className="flex flex-col gap-28">
                 {sections.map((section) => (

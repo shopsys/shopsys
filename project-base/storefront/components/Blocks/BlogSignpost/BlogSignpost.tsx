@@ -81,7 +81,10 @@ export const BlogSignpost: FC<BlogSignpostProps> = ({ blogCategoryItems, activeI
                     >
                         {t('Browse articles by topic')}
                         <ArrowIcon
-                            className={twJoin('size-6 transition-all xl:hidden', isBlogSignpostOpen && 'rotate-180')}
+                            className={twJoin(
+                                'size-6 transition-transform xl:hidden',
+                                isBlogSignpostOpen && 'rotate-180',
+                            )}
                         />
                     </Button>
                 </div>

@@ -2,6 +2,7 @@ import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNext
 import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { DragHandleIcon } from 'components/Basic/Icon/DragHandleIcon';
 import { Image } from 'components/Basic/Image/Image';
+import { PRODUCT_ROW_LINK_CLASS_NAME, PRODUCT_ROW_LINK_NAME_CLASS_NAME } from 'components/Basic/Link/linkUtils';
 import { SelectableCode } from 'components/Basic/SelectableCode/SelectableCode';
 import { ProductWishlistButton } from 'components/Blocks/Product/ButtonsAction/ProductWishlistButton';
 import { ProductAction } from 'components/Blocks/Product/ProductAction';
@@ -18,6 +19,7 @@ import { TypeProductInProductListFragment } from 'graphql/requests/productLists/
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
 import { onGtmProductClickEventHandler } from 'gtm/handlers/onGtmProductClickEventHandler';
+import { twJoin } from 'tailwind-merge';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { generateProductImageAlt } from 'utils/productAltText';
 import { useWishlist } from 'utils/productLists/wishlist/useWishlist';
@@ -144,7 +146,10 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
             <ExtendedNextLink
                 preventRedirectOnTextSelection
                 data-focus-color="preserve"
-                className="group/product-link text-text-default hover:text-text-default col-start-1 row-start-2 row-end-7 -mx-3 grid grid-rows-subgrid px-3 no-underline hover:no-underline focus-visible:outline-hidden md:-mx-5 md:px-5"
+                className={twJoin(
+                    PRODUCT_ROW_LINK_CLASS_NAME,
+                    'col-start-1 row-start-2 row-end-7 -mx-3 grid grid-rows-subgrid px-3 md:-mx-5 md:px-5',
+                )}
                 draggable={false}
                 href={product.slug}
                 type={product.isMainVariant ? 'productMainVariant' : 'product'}
@@ -174,9 +179,7 @@ export const ProductComparisonHeadItem: FC<ProductComparisonItemProps> = ({
                     className="font-product-name row-start-3 mb-3 line-clamp-3 text-sm leading-6 md:line-clamp-2"
                     id={stickyTriggerId}
                 >
-                    <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1">
-                        {product.fullName}
-                    </span>
+                    <span className={PRODUCT_ROW_LINK_NAME_CLASS_NAME}>{product.fullName}</span>
                 </span>
                 <ProductPrice
                     className="row-start-4"
