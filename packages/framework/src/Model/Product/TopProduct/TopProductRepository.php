@@ -32,6 +32,21 @@ class TopProductRepository
     }
 
     /**
+     * @return int[]
+     */
+    public function getOrderedProductIdsForDomain(int $domainId): array
+    {
+        return $this->em->createQueryBuilder()
+            ->select('IDENTITY(tp.product)')
+            ->from(TopProduct::class, 'tp')
+            ->where('tp.domainId = :domainId')
+            ->setParameter('domainId', $domainId)
+            ->orderBy('tp.position', SortDirection::Ascending)
+            ->getQuery()
+            ->getSingleColumnResult();
+    }
+
+    /**
      * @param int[] $productIds
      */
     public function hasAnyProduct(array $productIds): bool

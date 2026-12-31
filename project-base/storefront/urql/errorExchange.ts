@@ -178,8 +178,14 @@ const handleErrorMessagesForMutation = (error: CombinedError, t: Translate, oper
         (error.response?.status ?? 200) < 500 &&
         error.graphQLErrors.length > 0 &&
         error.graphQLErrors.every(({ extensions }) => extensions.userCode === 'invalid-credentials');
+    const isUnavailableProductError =
+        mutationName === 'AddToCartMutation' && parsedErrors.applicationError?.type === 'cart-item-invalid';
 
-    if (!isNoLogError(parsedErrors.applicationError?.type ?? '') && !isExpectedLoginError) {
+    if (
+        !isNoLogError(parsedErrors.applicationError?.type ?? '') &&
+        !isExpectedLoginError &&
+        !isUnavailableProductError
+    ) {
         logException(error, {
             graphQLErrors: JSON.stringify(error.graphQLErrors),
             networkError: error.networkError,
@@ -226,6 +232,17 @@ const handleErrorMessagesForMutation = (error: CombinedError, t: Translate, oper
         if (hasValidationError) {
             return;
         }
+    }
+
+    if (isUnavailableProductError) {
+        showErrorMessage(
+            t('Sorry, this product is no longer available and cannot be added to your cart.'),
+            config.gtmOrigin,
+            {
+                errorType: config.errorType,
+            },
+        );
+        return;
     }
 
     const codeApplicationRateLimitError =

@@ -56,6 +56,16 @@ const PER_PRICING_GROUP_CACHE_REGEXP = `@redisCachePerPricingGroup\\(`;
 const QUERY_NAME_REGEXP = `query\\s+([_A-Za-z][_0-9A-Za-z]*)\\b[\\s\\S]*?@redisCache`;
 const getRedisPrefixPattern = () => `${process.env.REDIS_PREFIX}:fe:queryCache:`;
 
+const getQueryCacheVersionSegment = async (redisClient: AppRedisClient, queryName: string, domainId: string | null) => {
+    if (queryName !== 'PromotedProductsQuery') {
+        return '';
+    }
+
+    const version = await redisClient.get(`${process.env.REDIS_PREFIX}:fe:promotedProducts:version:${domainId}`);
+
+    return `${version ?? '0'}:`;
+};
+
 const getQueryName = (requestBody: string): string | undefined => {
     try {
         const parsedBody = JSON.parse(requestBody) as { operationName?: unknown };
@@ -211,7 +221,8 @@ export const fetcher =
                 });
             }
 
-            const key = `${getRedisPrefixPattern()}${queryName}:${host}:${domainId ? `${domainId}:` : ''}${authBucket}`;
+            const version = await getQueryCacheVersionSegment(redisClient, queryName, domainId);
+            const key = `${getRedisPrefixPattern()}${queryName}:${host}:${domainId ? `${domainId}:` : ''}${authBucket}${version}`;
             const hash = `${key}${await getHash(body)}`;
             const cacheStartedAt = performance.now();
             const fromCache = await redisClient.get(hash);

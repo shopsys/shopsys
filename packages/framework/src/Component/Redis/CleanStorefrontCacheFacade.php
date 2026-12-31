@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Component\Redis;
 
 use Redis;
+use Shopsys\FrameworkBundle\Model\Product\TopProduct\PromotedProductsChangedMessage;
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 class CleanStorefrontCacheFacade
 {
@@ -44,6 +46,14 @@ class CleanStorefrontCacheFacade
     protected function bumpStorefrontTranslationVersion(): void
     {
         $this->storefrontGraphqlQueryClient->set(self::TRANSLATION_VERSION_KEY, (string)microtime(true));
+    }
+
+    #[AsMessageHandler]
+    public function invalidatePromotedProducts(PromotedProductsChangedMessage $message): void
+    {
+        // In-flight storefront requests can only repopulate the previous version after the admin transaction commits.
+        $this->storefrontGraphqlQueryClient->incr('promotedProducts:version:' . $message->domainId);
+        $this->cleanStorefrontGraphqlQueryCache(static::PROMOTED_PRODUCTS_QUERY_KEY_PART);
     }
 
     public function cleanStorefrontGraphqlQueryCache(string $queryKey = ''): void
