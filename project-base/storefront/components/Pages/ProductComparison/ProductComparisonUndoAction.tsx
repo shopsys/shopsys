@@ -70,7 +70,7 @@ export const ProductComparisonUndoAction: FC<{ onUndo: () => Promise<boolean> }>
                 onClick={handleUndo}
             >
                 {pending ? (
-                    <SpinnerIcon aria-hidden="true" className="size-4 animate-spin" />
+                    <SpinnerIcon aria-hidden="true" className="size-4" />
                 ) : (
                     <UndoIcon aria-hidden="true" className="size-4" />
                 )}

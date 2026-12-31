@@ -1,6 +1,7 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { StoreIcon } from 'components/Basic/Icon/StoreIcon';
 import { SkeletonModuleStoreList } from 'components/Blocks/Skeleton/SkeletonModuleStoreList';
 import { StoreList } from 'components/Blocks/StoreList/StoreList';
-import { StoreListEmpty } from 'components/Blocks/StoreList/StoreListEmpty';
 import { StoreListError } from 'components/Blocks/StoreList/StoreListError';
 import { StoreListLoader } from 'components/Blocks/StoreList/StoreListLoader';
 import { SearchInput } from 'components/Forms/TextInput/SearchInput';
@@ -72,7 +73,13 @@ export const StoreSearchList: FC<StoreSearchListProps> = ({
             {shouldShowStoreListSkeleton && <SkeletonModuleStoreList />}
 
             {isStoreListEmpty && (
-                <StoreListEmpty description={t('Try changing the city or postcode.')} message={t('No stores found')} />
+                <EmptyState
+                    className="mt-2.5"
+                    description={t('Try changing the city or postcode.')}
+                    icon={StoreIcon}
+                    size="compact"
+                    title={t('No stores found')}
+                />
             )}
 
             {shouldShowStores && (

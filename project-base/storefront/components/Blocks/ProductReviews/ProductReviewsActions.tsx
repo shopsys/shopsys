@@ -37,7 +37,13 @@ export const ProductReviewsActions: FC<ProductReviewsActionsProps> = ({
             {isLoading && <Skeleton className="rounded-button h-10 w-full sm:w-48" />}
 
             {!isLoading && canWriteReview && (
-                <Button aria-haspopup="dialog" className="w-full lg:w-auto" size="medium" onClick={onWriteReview}>
+                <Button
+                    aria-haspopup="dialog"
+                    className="w-full lg:w-auto"
+                    size="medium"
+                    variant="outline"
+                    onClick={onWriteReview}
+                >
                     <WriteIcon aria-hidden className={getButtonIconClassName('medium')} />
                     {t('Write a review')}
                 </Button>

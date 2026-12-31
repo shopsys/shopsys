@@ -63,7 +63,9 @@ export const ComplaintsFilter: FC<ComplaintsFilterProps> = ({ complaintStatusCou
             ...values,
             search: debouncedSearch,
         });
-    }, [debouncedSearch, router, values]);
+        // the router is left out on purpose: when the URL changes elsewhere (the button of the empty list, going back),
+        // this effect would return the old search to the URL before the effect above takes the new one from it
+    }, [debouncedSearch, values]);
 
     const updateValue = (name: keyof ComplaintsFilterFormValues, value: string) => {
         const nextValues = {
@@ -86,7 +88,7 @@ export const ComplaintsFilter: FC<ComplaintsFilterProps> = ({ complaintStatusCou
 
     const clearFilters = () => {
         setValues(emptyComplaintsFilterFormValues);
-        pushFilterValues(router, emptyComplaintsFilterFormValues, true);
+        clearComplaintListFilters(router);
     };
 
     return (
@@ -146,6 +148,13 @@ const getComplaintsFilterFormValuesFromUrlQuery = (query: UrlQueries): Complaint
     createdAfter: getStringFromUrlQuery(query[COMPLAINT_CREATED_AFTER_QUERY_PARAMETER_NAME]),
     createdBefore: getStringFromUrlQuery(query[COMPLAINT_CREATED_BEFORE_QUERY_PARAMETER_NAME]),
 });
+
+/**
+ * Removes the search, the dates and the status from the URL, so the complaint list shows all complaints again.
+ */
+export const clearComplaintListFilters = (router: ReturnType<typeof useRouter>) => {
+    pushFilterValues(router, emptyComplaintsFilterFormValues, true);
+};
 
 const pushFilterValues = (
     router: ReturnType<typeof useRouter>,

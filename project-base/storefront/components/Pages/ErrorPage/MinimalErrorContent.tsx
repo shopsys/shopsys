@@ -1,5 +1,7 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { SignpostIcon } from 'components/Basic/Icon/SignpostIcon';
+import { WarningIcon } from 'components/Basic/Icon/WarningIcon';
 import { getButtonClassName } from 'components/Forms/Button/buttonUtils';
-import { ErrorPageBody } from 'components/Pages/ErrorPage/ErrorPageBody';
 import Head from 'next/head';
 import { twMergeCustom } from 'utils/twMerge';
 
@@ -38,40 +40,34 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
             </Head>
 
             <div className="bg-background-default flex min-h-screen items-center justify-center">
-                <div className="mx-auto w-full max-w-5xl px-5 py-10 text-center lg:py-20">
-                    <ErrorPageBody
-                        heading={is404 ? 'This page got lost.' : 'Something went wrong.'}
-                        statusCode={statusCode}
-                        text={
-                            is404
-                                ? 'The address may be wrong, but there is still plenty to discover.'
-                                : 'Please try again later or contact us.'
+                <div className="mx-auto w-full max-w-5xl px-5">
+                    <EmptyState
+                        description={
+                            is404 ? 'The address may be wrong or the page has moved.' : 'Please try again in a moment.'
                         }
+                        icon={is404 ? SignpostIcon : WarningIcon}
+                        size="page"
+                        title={is404 ? 'Page not found' : 'Something went wrong'}
                     >
-                        <div className="flex flex-col items-center gap-4 lg:gap-8">
-                            <a
-                                href="/"
+                        <a
+                            href="/"
+                            className={twMergeCustom(getButtonClassName('primary', 'medium', false), 'no-underline')}
+                        >
+                            Go to the home page
+                        </a>
+
+                        {shouldShowDebugInfo && formattedError && (
+                            <div
                                 className={twMergeCustom(
-                                    getButtonClassName('primary', 'medium', false),
-                                    'no-underline',
+                                    'rounded-card border-border-default bg-background-more w-full border p-4 text-left',
+                                    'text-text-less font-mono text-xs break-all whitespace-pre-wrap',
                                 )}
                             >
-                                Back to Shop
-                            </a>
-
-                            {shouldShowDebugInfo && formattedError && (
-                                <div
-                                    className={twMergeCustom(
-                                        'rounded-card border-border-default bg-background-more mx-auto w-full max-w-2xl border p-4 text-left',
-                                        'text-text-less font-mono text-xs break-all whitespace-pre-wrap',
-                                    )}
-                                >
-                                    <p className="text-text-less mb-2 text-xs font-semibold">Debug information</p>
-                                    {formattedError}
-                                </div>
-                            )}
-                        </div>
-                    </ErrorPageBody>
+                                <p className="text-text-less mb-2 text-xs font-semibold">Debug information</p>
+                                {formattedError}
+                            </div>
+                        )}
+                    </EmptyState>
                 </div>
             </div>
         </>

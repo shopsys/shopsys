@@ -216,7 +216,6 @@
     --color-text-default: var(--color-base-black);
     --color-text-less: var(--color-neutral-600);
     --color-text-accent: var(--color-primary-600);
-    --color-text-primary: var(--color-primary-600);
     --color-text-disabled: var(--color-neutral-400);
     --color-text-success: var(--color-green-600);
     --color-text-warning: var(--color-orange-800);
@@ -457,7 +456,7 @@
     --color-skeleton-less: var(--color-neutral-100);
 
     --color-overlay-default: #25283d80;
-    --color-overlay-image: #c9c9c980;
+    --color-overlay-loading: #ffffffb3;
 
     /* Domain */
     --color-availability-in-stock: var(--color-green-600);

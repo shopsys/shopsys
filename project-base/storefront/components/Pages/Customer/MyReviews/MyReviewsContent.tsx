@@ -1,9 +1,12 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { StarIcon } from 'components/Basic/Icon/StarIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { getEndCursor } from 'components/Blocks/Product/Filter/utils/getEndCursor';
 import { getProductReviewHtmlId } from 'components/Blocks/ProductReviews/productReviewUtils';
 import { SkeletonModuleCustomerComplaints } from 'components/Blocks/Skeleton/SkeletonModuleCustomerComplaints';
-import { CustomerEmptyContent } from 'components/Pages/Customer/CustomerEmptyContent';
+import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { MyReviewItem } from 'components/Pages/Customer/MyReviews/MyReviewItem';
+import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { DEFAULT_ORDERS_SIZE } from 'config/constants';
 import { useCurrentCustomerUserProductReviewsQuery } from 'graphql/requests/productReviews/queries/CurrentCustomerUserProductReviewsQuery.generated';
 import { useSettingsQuery } from 'graphql/requests/settings/queries/SettingsQuery.generated';
@@ -11,6 +14,7 @@ import { type RefObject, useEffect, useRef } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { mapConnectionEdges } from 'utils/mappers/connection';
 import { useCurrentPageQuery } from 'utils/queryParams/useCurrentPageQuery';
+import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { useMediaMin } from 'utils/ui/useMediaMin';
 
 type MyReviewsContentProps = {
@@ -24,6 +28,8 @@ export const MyReviewsContent: FC<MyReviewsContentProps> = ({ paginationScrollTa
     const currentPage = useCurrentPageQuery();
     const scrolledReviewUuidRef = useRef<string | null>(null);
     const isDesktop = useMediaMin('vl');
+    const { url } = useDomainConfig();
+    const [ordersUrl] = getInternationalizedStaticUrls(['/customer/orders'], url);
 
     const [{ data: settingsData }] = useSettingsQuery({ requestPolicy: 'cache-only' });
     const areProductReviewsEnabled = settingsData?.settings?.productReviewsEnabled === true;
@@ -83,10 +89,15 @@ export const MyReviewsContent: FC<MyReviewsContentProps> = ({ paginationScrollTa
 
     if (!areMyReviewsFetching && myReviews?.length === 0) {
         return (
-            <CustomerEmptyContent
+            <EmptyState
+                icon={StarIcon}
                 description={t('You can write a review from a product detail or from your order detail.')}
                 title={t('You have not written any reviews yet')}
-            />
+            >
+                <LinkButton href={ordersUrl} type="orderList">
+                    {t('My orders')}
+                </LinkButton>
+            </EmptyState>
         );
     }
 

@@ -1,12 +1,19 @@
+import { EmptyState } from 'components/Basic/EmptyState/EmptyState';
+import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
 import { Pagination } from 'components/Blocks/Pagination/Pagination';
 import { SkeletonModuleCustomerComplaints } from 'components/Blocks/Skeleton/SkeletonModuleCustomerComplaints';
+import { Button } from 'components/Forms/Button/Button';
+import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
-import { CustomerEmptyContent } from 'components/Pages/Customer/CustomerEmptyContent';
+import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { DEFAULT_ORDERS_SIZE } from 'config/constants';
 import { TIDs } from 'cypress/tids';
 import { TypeComplaintListItemFragment } from 'graphql/requests/complaints/fragments/ComplaintListItemFragment.generated';
+import { useRouter } from 'next/router';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { ComplaintItem } from './ComplaintItem';
+import { clearComplaintListFilters } from './ComplaintsFilter';
 
 type ComplaintsContentProps = {
     areComplaintsFetching: boolean;
@@ -26,11 +33,26 @@ export const ComplaintsContent: FC<ComplaintsContentProps> = ({
     hasActiveStatus,
 }) => {
     const { t } = useTranslation();
+    const router = useRouter();
+    const { url } = useDomainConfig();
+    const [ordersUrl] = getInternationalizedStaticUrls(['/customer/orders'], url);
 
     if (!areComplaintsFetching && items?.length === 0) {
         const emptyContent = getEmptyContent(t, hasActiveFilters, hasActiveStatus);
 
-        return <CustomerEmptyContent title={emptyContent.title} description={emptyContent.description} />;
+        const isFiltered = hasActiveFilters || hasActiveStatus;
+
+        return (
+            <EmptyState description={emptyContent.description} icon={DocumentIcon} title={emptyContent.title}>
+                {isFiltered ? (
+                    <Button onClick={() => clearComplaintListFilters(router)}>{t('Clear filters')}</Button>
+                ) : (
+                    <LinkButton href={ordersUrl} type="orderList">
+                        {t('My orders')}
+                    </LinkButton>
+                )}
+            </EmptyState>
+        );
     }
 
     return (
@@ -73,6 +95,6 @@ const getEmptyContent = (
 
     return {
         title: t('You have no complaints'),
-        description: t('Your complaints will appear here after you create your first complaint.'),
+        description: t('You can file a complaint from your order detail.'),
     };
 };

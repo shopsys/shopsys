@@ -7,6 +7,7 @@ type LoaderWithOverlayProps = {
     overlayClassName?: string;
 };
 
+// the content under the overlay only fades, so the page stays calm while a part of it is loading
 export const LoaderWithOverlay: FC<LoaderWithOverlayProps> = ({
     className,
     overlayClassName,
@@ -15,7 +16,7 @@ export const LoaderWithOverlay: FC<LoaderWithOverlayProps> = ({
     <div
         tid={TIDs.loader_overlay}
         className={twMergeCustom(
-            'z-overlay bg-overlay-image flex w-full items-center justify-center backdrop-blur-xs',
+            'z-overlay bg-overlay-loading motion-safe:animate-fade-in flex w-full items-center justify-center',
             isFullScreen ? 'fixed inset-0 h-screen' : 'absolute inset-0 h-max min-h-full',
             overlayClassName,
         )}
