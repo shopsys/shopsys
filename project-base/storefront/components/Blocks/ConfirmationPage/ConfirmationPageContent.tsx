@@ -9,6 +9,7 @@ import { CombinedError } from 'urql';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { getUserFriendlyErrors } from 'utils/errors/friendlyErrorMessageParser';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { getHtmlWithResponsiveImages } from 'utils/parsing/getHtmlWithResponsiveImages';
 
 type ConfirmationPageContentProps = {
     content?: string;
@@ -79,7 +80,9 @@ export const ConfirmationPageContent: FC<ConfirmationPageContentProps> = ({
             {!!content && (
                 <>
                     <div
-                        dangerouslySetInnerHTML={{ __html: content }}
+                        dangerouslySetInnerHTML={{
+                            __html: getHtmlWithResponsiveImages(content, { isPageWideContent: true }),
+                        }}
                         data-tid={TIDs.order_confirmation_page_text_wrapper}
                         className="text-center"
                     />

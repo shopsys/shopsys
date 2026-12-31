@@ -12,6 +12,7 @@ import { getAccessTokenFromCookies } from 'utils/auth/getTokensFromCookies';
 import { useLogout } from 'utils/auth/useLogout';
 import { getYIQContrastTextColor } from 'utils/colors/colors';
 import { getImageAlt } from 'utils/imageAltText';
+import { getHtmlWithResponsiveImages } from 'utils/parsing/getHtmlWithResponsiveImages';
 import { useNotificationBarsWithRevalidation } from 'utils/useNotificationBarRevalidation';
 
 export const NotificationBars: FC = () => {
@@ -56,7 +57,11 @@ export const NotificationBars: FC = () => {
                                 </div>
                             )}
                             {typeof item.text === 'string' ? (
-                                <div dangerouslySetInnerHTML={{ __html: item.text }} />
+                                <div
+                                    dangerouslySetInnerHTML={{
+                                        __html: getHtmlWithResponsiveImages(item.text, { isPageWideContent: true }),
+                                    }}
+                                />
                             ) : (
                                 item.text
                             )}

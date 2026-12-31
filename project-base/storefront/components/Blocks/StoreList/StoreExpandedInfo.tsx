@@ -6,6 +6,7 @@ import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { TIDs } from 'cypress/tids';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
+import { getHtmlWithResponsiveImages } from 'utils/parsing/getHtmlWithResponsiveImages';
 import { StoreContact } from './StoreContact';
 
 type StoreExpandedInfoProps = {
@@ -30,7 +31,12 @@ export const StoreExpandedInfo: FC<StoreExpandedInfoProps> = ({
             <div className="flex flex-col items-start gap-5">
                 {!!store.specialMessage && <Infobox message={store.specialMessage} />}
 
-                {store.description && <p className="text-sm" dangerouslySetInnerHTML={{ __html: store.description }} />}
+                {store.description && (
+                    <p
+                        className="text-sm"
+                        dangerouslySetInnerHTML={{ __html: getHtmlWithResponsiveImages(store.description) }}
+                    />
+                )}
 
                 {store.phone || store.email ? <StoreContact email={store.email} phone={store.phone} /> : null}
 

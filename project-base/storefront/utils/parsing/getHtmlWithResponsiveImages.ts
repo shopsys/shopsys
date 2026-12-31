@@ -3,6 +3,7 @@ import { getImageProps } from 'next/image';
 
 type HtmlWithResponsiveImagesOptions = {
     areImagesLazy?: boolean;
+    isPageWideContent?: boolean;
 };
 
 // matches all tags, so that a text looking like an image in an attribute of another tag is not changed
@@ -20,6 +21,8 @@ const CONTENT_MAX_WIDTH = 840;
 const FULL_WIDTH_CONTENT_MEDIA = '(max-width: 1239px)';
 const SMALL_IMAGE_MAX_WIDTH = 480;
 const SINGLE_VARIANT_MAX_WIDTH = 1440;
+// a text as wide as the page is wider than the variant above on large screens
+const PAGE_WIDE_SINGLE_VARIANT_MAX_WIDTH = 1920;
 
 // skips the values in quotes as a whole, so that an attribute is not read from a text in the value of another one
 const getAttribute = (imageTag: string, name: string): string | undefined => {
@@ -75,12 +78,12 @@ const isResizableImage = (src: string): boolean => {
 };
 
 // up to `SMALL_IMAGE_MAX_WIDTH` the candidates differ in pixel density, `sizes` would offer only the larger ones
-const getSizes = (width: number): string | undefined => {
+const getSizes = (width: number, isPageWideContent: boolean): string | undefined => {
     if (width <= SMALL_IMAGE_MAX_WIDTH) {
         return undefined;
     }
 
-    return width > CONTENT_MAX_WIDTH
+    return width > CONTENT_MAX_WIDTH && !isPageWideContent
         ? `${FULL_WIDTH_CONTENT_MEDIA} 100vw, ${CONTENT_MAX_WIDTH}px`
         : `(max-width: ${width}px) 100vw, ${width}px`;
 };
@@ -89,6 +92,7 @@ const getResponsiveAttributes = (
     src: string,
     width: number | undefined,
     isNaturalSizeUsed: boolean,
+    isPageWideContent: boolean,
 ): Record<string, string | undefined> => {
     const encodedSrc = src.trim().replaceAll(' ', '%20');
     const getResizedImageUrl = (resizedWidth: number) => `${encodedSrc}?width=${resizedWidth}`;
@@ -96,12 +100,13 @@ const getResponsiveAttributes = (
     // `srcset` with several candidates changes the natural size of an image, so an image displayed by its natural size
     // gets a single one, sharp also on screens with the double density
     if (!width || isNaturalSizeUsed) {
-        const doubleWidth = width ? width * 2 : SINGLE_VARIANT_MAX_WIDTH;
+        const maxWidth = isPageWideContent ? PAGE_WIDE_SINGLE_VARIANT_MAX_WIDTH : SINGLE_VARIANT_MAX_WIDTH;
+        const doubleWidth = width ? width * 2 : maxWidth;
 
-        return { srcset: getResizedImageUrl(Math.min(doubleWidth, SINGLE_VARIANT_MAX_WIDTH)) };
+        return { srcset: getResizedImageUrl(Math.min(doubleWidth, maxWidth)) };
     }
 
-    const sizes = getSizes(width);
+    const sizes = getSizes(width, isPageWideContent);
     const { srcSet } = getImageProps({
         alt: '',
         // only the width affects the generated `srcset`
@@ -130,7 +135,7 @@ const addMissingAttributes = (imageTag: string, attributes: Record<string, strin
  */
 export const getHtmlWithResponsiveImages = (
     html: string,
-    { areImagesLazy = false }: HtmlWithResponsiveImagesOptions = {},
+    { areImagesLazy = false, isPageWideContent = false }: HtmlWithResponsiveImagesOptions = {},
 ): string => {
     const isNaturalSizeUsed = NATURAL_SIZE_LAYOUT_REGEX.test(html);
 
@@ -144,7 +149,7 @@ export const getHtmlWithResponsiveImages = (
 
         return addMissingAttributes(imageTag, {
             ...lazyAttributes,
-            ...getResponsiveAttributes(src, getDisplayedWidth(imageTag), isNaturalSizeUsed),
+            ...getResponsiveAttributes(src, getDisplayedWidth(imageTag), isNaturalSizeUsed, isPageWideContent),
             ...getDimensionAttributes(imageTag),
         });
     };

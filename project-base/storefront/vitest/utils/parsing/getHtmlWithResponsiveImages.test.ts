@@ -46,6 +46,18 @@ describe('getHtmlWithResponsiveImages', () => {
         expect(image).toHaveAttribute('height', '1406');
     });
 
+    test('does not limit an image in a text as wide as the page to the width of an article', () => {
+        const image = getImage(`<img width="1200" height="600" src="${IMAGE_URL}">`, { isPageWideContent: true });
+
+        expect(image).toHaveAttribute('sizes', '(max-width: 1200px) 100vw, 1200px');
+    });
+
+    test('offers a wider single variant in a text as wide as the page', () => {
+        const html = `<div style="display: flex"><img src="${IMAGE_URL}" style="width: 1000px"></div>`;
+
+        expect(getImage(html, { isPageWideContent: true })).toHaveAttribute('srcset', `${IMAGE_URL}?width=1920`);
+    });
+
     test('offers only the normal and the double density for a small image', () => {
         const image = getImage(`<img src="${IMAGE_URL}" style="width: 100px; height: auto" width="100">`);
 
