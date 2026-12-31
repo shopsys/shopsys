@@ -4,7 +4,7 @@ Paths use the standalone project layout; apply the monorepo delta when applicabl
 
 ## Placement and existing patterns
 
-- Application tests are colocated under `app/assets/`, discovered by the `tests:unit` script in `app/package.json` (`jest assets`). That package config selects `jsdom`.
+- Application tests live alongside the code in `app/assets/` and use `jsdom` by default. Run `npm run tests:unit` from `app/` so Jest can load Babel 8 ES modules with `--experimental-vm-modules`.
 - Translation parsing example: `app/assets/js/commands/translations/parseFile.test.js`; use its fixture layout, but assert that error paths really throw rather than using a catch-only assertion that can pass without an exception.
 - Framework reference: `vendor/shopsys/framework/assets/js/admin/components/SinglePicker.test.js` tests modal opening and duplicate-handler prevention. In a downstream project vendor is read-only; in the monorepo this is editable `packages/framework/` source.
 - Read the owning package configuration and per-file environment annotation. Do not assume all admin packages have a working test script or the same DOM environment.
