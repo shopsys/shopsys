@@ -6,10 +6,12 @@ import { useSessionStore } from 'store/useSessionStore';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const isUserLoggedIn = vi.hoisted(() => vi.fn(() => false));
+const preloadLoginForm = vi.hoisted(() => vi.fn());
 
 beforeEach(() => {
     isUserLoggedIn.mockReturnValue(false);
     useSessionStore.setState({ portalContent: null });
+    preloadLoginForm.mockClear();
 });
 
 afterEach(() => {
@@ -38,6 +40,8 @@ vi.mock('utils/cart/useCurrentCart', () => ({
 vi.mock('utils/auth/useIsUserLoggedIn', () => ({
     useIsUserLoggedIn: isUserLoggedIn,
 }));
+
+vi.mock('components/Blocks/Login/LazyLoginForm', () => ({ preloadLoginForm }));
 
 vi.mock('components/Blocks/Popup/AccountLoginPopup', () => ({
     AccountLoginPopup: ({ loginFormName }: { loginFormName: string }) => (
@@ -122,6 +126,28 @@ describe('MobileBottomNavigation', () => {
         expect(accountButton).toHaveAttribute('aria-haspopup', 'dialog');
         await user.click(screen.getByRole('button', { name: 'Close login' }));
         expect(accountButton).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    test('starts loading the login form when a guest touches or focuses the account button', () => {
+        render(<MobileBottomNavigation />);
+        const accountButton = screen.getByRole('button', { name: 'Account' });
+
+        fireEvent.pointerEnter(accountButton);
+        expect(preloadLoginForm).toHaveBeenCalledOnce();
+
+        act(() => accountButton.focus());
+        expect(preloadLoginForm).toHaveBeenCalledTimes(2);
+    });
+
+    test('does not load the login form for a logged-in customer', () => {
+        isUserLoggedIn.mockReturnValue(true);
+        render(<MobileBottomNavigation />);
+        const accountButton = screen.getByRole('button', { name: 'Account' });
+
+        fireEvent.pointerEnter(accountButton);
+        act(() => accountButton.focus());
+
+        expect(preloadLoginForm).not.toHaveBeenCalled();
     });
 
     test('mounts panel implementations only after their actions are used', async () => {

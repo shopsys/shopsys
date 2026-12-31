@@ -3,11 +3,20 @@ import { UndoIcon } from 'components/Basic/Icon/UndoIcon';
 import { Button } from 'components/Forms/Button/Button';
 import { TIDs } from 'cypress/tids';
 import { useEffect, useRef, useState } from 'react';
-import { toast } from 'react-toastify';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { dismissToast, runWithToast } from 'utils/toasts/deferredToast';
 import { showErrorMessage } from 'utils/toasts/showErrorMessage';
 
 export const COMPARISON_UNDO_TOAST_ID = 'comparison-undo';
+
+const keepUndoToastOpen = () =>
+    runWithToast((toast) => toast.update(COMPARISON_UNDO_TOAST_ID, { autoClose: false }), COMPARISON_UNDO_TOAST_ID);
+
+const pauseUndoToast = () =>
+    runWithToast((toast) => toast.pause({ id: COMPARISON_UNDO_TOAST_ID }), COMPARISON_UNDO_TOAST_ID);
+
+const resumeUndoToast = () =>
+    runWithToast((toast) => toast.play({ id: COMPARISON_UNDO_TOAST_ID }), COMPARISON_UNDO_TOAST_ID);
 
 export const ProductComparisonUndoAction: FC<{ onUndo: () => Promise<boolean> }> = ({ onUndo }) => {
     const { t } = useTranslation();
@@ -28,12 +37,12 @@ export const ProductComparisonUndoAction: FC<{ onUndo: () => Promise<boolean> }>
         if (buttonRef.current?.contains(document.activeElement)) {
             requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-tid="page_title"]')?.focus());
         }
-        toast.dismiss(COMPARISON_UNDO_TOAST_ID);
+        dismissToast(COMPARISON_UNDO_TOAST_ID);
     };
 
     const handleUndo = async () => {
         setPending(true);
-        toast.update(COMPARISON_UNDO_TOAST_ID, { autoClose: false });
+        keepUndoToastOpen();
         let success = false;
         try {
             success = await onUndo();
@@ -52,14 +61,14 @@ export const ProductComparisonUndoAction: FC<{ onUndo: () => Promise<boolean> }>
 
     const handleBlur = (event: React.FocusEvent<HTMLButtonElement>) => {
         if (!pending && !event.currentTarget.contains(event.relatedTarget)) {
-            toast.play({ id: COMPARISON_UNDO_TOAST_ID });
+            resumeUndoToast();
         }
     };
 
     return (
         <div className="shrink-0" ref={buttonRef}>
             <Button
-                onFocus={() => toast.pause({ id: COMPARISON_UNDO_TOAST_ID })}
+                onFocus={pauseUndoToast}
                 onBlur={handleBlur}
                 aria-busy={pending}
                 className="text-text-default hover:text-text-default active:text-text-default"

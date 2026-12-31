@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import { useLogoutStore } from 'store/useLogoutStore';
 import { CombinedError } from 'urql';
 import { useLogout } from 'utils/auth/useLogout';
+import { registerLoadedToast } from 'utils/toasts/deferredToast';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const {
@@ -71,6 +72,7 @@ vi.mock('utils/toasts/showErrorMessage', () => ({
 describe('useLogout', () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        registerLoadedToast(toast);
         useLogoutStore.setState({ logoutDeadlineByDomain: {} });
         logoutMutationMock.mockResolvedValue({ data: { Logout: true } });
     });

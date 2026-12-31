@@ -3,7 +3,7 @@ import { ClockIcon } from 'components/Basic/Icon/ClockIcon';
 import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
 import { OrderIcon } from 'components/Basic/Icon/OrderIcon';
 import { Image } from 'components/Basic/Image/Image';
-import { LoginForm } from 'components/Blocks/Login/LoginForm';
+import { LazyLoginForm } from 'components/Blocks/Login/LazyLoginForm';
 import { LinkButton } from 'components/Forms/Button/LinkButton';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { TIDs } from 'cypress/tids';
@@ -94,7 +94,7 @@ export const MenuIconicItemUserUnauthenticatedContent: FC<MenuIconicItemUserUnau
                     {t('Login')}
                 </h3>
 
-                <LoginForm
+                <LazyLoginForm
                     defaultEmail={loginFormEmail}
                     formName={loginFormName}
                     formContentWrapperClassName="gap-4"

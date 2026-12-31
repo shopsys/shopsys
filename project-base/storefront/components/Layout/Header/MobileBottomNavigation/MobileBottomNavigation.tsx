@@ -3,6 +3,7 @@ import { HomeIcon } from 'components/Basic/Icon/HomeIcon';
 import { MenuIcon } from 'components/Basic/Icon/MenuIcon';
 import { SearchIcon } from 'components/Basic/Icon/SearchIcon';
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
+import { preloadLoginForm } from 'components/Blocks/Login/LazyLoginForm';
 import { AccountLoginPopup } from 'components/Blocks/Popup/AccountLoginPopup';
 import { CartCount } from 'components/Layout/Header/Cart/CartCount';
 import {
@@ -43,6 +44,7 @@ export const MobileBottomNavigation: FC = () => {
     const { url } = useDomainConfig();
     const { cart } = useCurrentCart();
     const isUserLoggedIn = useIsUserLoggedIn();
+    const preloadGuestLoginForm = isUserLoggedIn ? undefined : preloadLoginForm;
     const updatePortalContent = useSessionStore((store) => store.updatePortalContent);
     const isLoginPopupOpen = useSessionStore((store) => store.portalContent?.type === AccountLoginPopup);
     const searchInputRef = useRef<HTMLInputElement>(null);
@@ -110,6 +112,8 @@ export const MobileBottomNavigation: FC = () => {
                                 <AccountLoginPopup loginFormName="mobile-bottom-navigation-login-form" />,
                             );
                         }}
+                        onFocus={preloadGuestLoginForm}
+                        onPointerEnter={preloadGuestLoginForm}
                     >
                         {isUserLoggedIn && (
                             <span

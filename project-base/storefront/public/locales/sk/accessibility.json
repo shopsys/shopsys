@@ -113,6 +113,7 @@
     "Increase quantity of {{ productName }}": "Zvýšiť množstvo produktu {{ productName }}",
     "Item total with VAT: {{ price }}.": "Spolu za položku s DPH: {{ price }}.",
     "Item total without VAT: {{ price }}.": "Spolu za položku bez DPH: {{ price }}.",
+    "Loading login form": "Načítava sa prihlasovací formulár",
     "Loading options": "Načítavajú sa možnosti",
     "Loading search results": "Načítanie výsledkov hľadania",
     "Mail to {{email}}": "Poslať e-mail na {{email}}",

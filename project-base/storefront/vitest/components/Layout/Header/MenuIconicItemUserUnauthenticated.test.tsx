@@ -14,6 +14,9 @@ const useTestStore = create<PortalSlice & FocusManagementSlice>()((...args) => (
     ...createFocusManagementSlice(...args),
 }));
 
+const preloadLoginForm = vi.hoisted(() => vi.fn());
+
+vi.mock('components/Blocks/Login/LazyLoginForm', () => ({ preloadLoginForm }));
 vi.mock('store/useSessionStore', () => ({
     useSessionStore: (selector: (state: PortalSlice & FocusManagementSlice) => unknown) => useTestStore(selector),
 }));
@@ -98,6 +101,7 @@ describe('Header account dialog', () => {
             },
         );
         useTestStore.setState({ portalContent: null, storedFocusElement: null, storedFocusFallbackSelector: null });
+        preloadLoginForm.mockClear();
     });
     afterEach(() => {
         cleanup();
@@ -119,6 +123,21 @@ describe('Header account dialog', () => {
         fireEvent.mouseLeave(screen.getByRole('dialog'));
         expect(screen.getByLabelText('Email')).toHaveValue('customer@example.com');
         expect(screen.getByRole('dialog')).toBeInTheDocument();
+    });
+
+    test('starts loading the login form as soon as the pointer or the keyboard reaches the trigger', async () => {
+        const user = userEvent.setup();
+        render(<TestPage />);
+        const [headerTrigger, fixedHeaderTrigger] = screen.getAllByRole('button', {
+            name: 'Show registration and login popup',
+        });
+
+        await user.hover(headerTrigger);
+        expect(preloadLoginForm).toHaveBeenCalledOnce();
+
+        fixedHeaderTrigger.focus();
+        expect(preloadLoginForm).toHaveBeenCalledTimes(2);
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     test.each(['Close popup', 'Backdrop', 'Escape'])(

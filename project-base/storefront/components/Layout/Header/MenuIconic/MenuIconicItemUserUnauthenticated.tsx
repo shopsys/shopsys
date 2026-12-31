@@ -1,4 +1,5 @@
 import { UserIcon } from 'components/Basic/Icon/UserIcon';
+import { preloadLoginForm } from 'components/Blocks/Login/LazyLoginForm';
 import { AccountLoginPopup } from 'components/Blocks/Popup/AccountLoginPopup';
 import { TIDs } from 'cypress/tids';
 import { useSessionStore } from 'store/useSessionStore';
@@ -32,6 +33,8 @@ export const MenuIconicItemUserUnauthenticated: FC<MenuIconicItemUserUnauthentic
                 event.currentTarget.focus({ preventScroll: true });
                 updatePortalContent(<AccountLoginPopup loginFormName={loginFormName} />);
             }}
+            onFocus={preloadLoginForm}
+            onPointerEnter={preloadLoginForm}
         >
             <span
                 className="flex flex-col items-center gap-1"

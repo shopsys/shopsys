@@ -4,13 +4,17 @@ import {
     ProductComparisonUndoAction,
 } from 'components/Pages/ProductComparison/ProductComparisonUndoAction';
 import { toast } from 'react-toastify';
+import { registerLoadedToast } from 'utils/toasts/deferredToast';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 vi.mock('utils/i18n/useTranslationWrapper', () => ({ default: () => ({ t: (key: string) => key }) }));
 vi.mock('react-toastify', () => ({ toast: { dismiss: vi.fn(), pause: vi.fn(), play: vi.fn(), update: vi.fn() } }));
 
 describe('comparison Undo action', () => {
-    beforeEach(() => vi.clearAllMocks());
+    beforeEach(() => {
+        vi.clearAllMocks();
+        registerLoadedToast(toast);
+    });
 
     test('keeps Undo available after failure and closes only after a successful retry', async () => {
         let finish: (success: boolean) => void = () => {};

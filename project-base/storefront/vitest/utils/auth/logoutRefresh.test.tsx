@@ -10,8 +10,9 @@ import { getAuthExchangeOptions } from 'urql/authExchange';
 import { storeAuthNotification } from 'utils/auth/authNotificationStorage';
 import { performAuthHardNavigation } from 'utils/auth/performAuthHardNavigation';
 import { useLogout } from 'utils/auth/useLogout';
+import { registerLoadedToast } from 'utils/toasts/deferredToast';
 import { showErrorMessage } from 'utils/toasts/showErrorMessage';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 vi.mock('components/providers/DomainConfigProvider', () => ({
     useDomainConfig: () => ({ domainId: 1 }),
@@ -36,6 +37,10 @@ vi.mock('utils/toasts/showErrorMessage', () => ({ showErrorMessage: vi.fn() }));
 vi.mock('react-toastify', () => ({ toast: { loading: vi.fn(), update: vi.fn(), dismiss: vi.fn() } }));
 
 describe('logout during token refresh', () => {
+    beforeEach(() => {
+        registerLoadedToast(toast);
+    });
+
     afterEach(() => {
         cleanup();
         useLogoutStore.setState({ logoutDeadlineByDomain: {} });
