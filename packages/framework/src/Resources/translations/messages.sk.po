@@ -3011,7 +3011,7 @@ msgid "Registration confirmation"
 msgstr "Potvrdenie registrácie"
 
 msgid "Rejected"
-msgstr "Zamietnuto"
+msgstr "Zamietnuté"
 
 msgid "Related products"
 msgstr "Súvisiace produkty"

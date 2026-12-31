@@ -38,7 +38,7 @@ msgid "Fix"
 msgstr "Oprava"
 
 msgid "Free"
-msgstr "Zdarma"
+msgstr "Zadarmo"
 
 msgid "Gift"
 msgstr "Darček"
@@ -53,7 +53,7 @@ msgid "Instructions"
 msgstr "Pokyny"
 
 msgid "Money return"
-msgstr "Vrátenie penáz"
+msgstr "Vrátenie peňazí"
 
 msgid "Note"
 msgstr "Poznámka"

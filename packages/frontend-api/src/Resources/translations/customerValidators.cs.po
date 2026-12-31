@@ -206,10 +206,10 @@ msgid "Promo code is already applied in the current cart."
 msgstr "Promo kód je již použit v aktuálním košíku."
 
 msgid "Promo code is available for registered customers only."
-msgstr "Promo kód je dostupný pouze přihlášeným uživatelům."
+msgstr "Promo kód je dostupný pouze registrovaným uživatelům."
 
 msgid "Promo code is not available for your pricing group. Maybe you forgot to log in."
-msgstr "Promo kód není dostupný pro vaši cenovou skupinu. Možná jste se zapomněl přihlásit."
+msgstr "Promo kód není dostupný pro vaši cenovou skupinu. Možná jste se zapomněli přihlásit."
 
 msgid "Quantity must be an integer"
 msgstr "Množství musí být celé číslo"
@@ -323,7 +323,7 @@ msgid "You cannot change the role group of this customer user to this role group
 msgstr "Skupinu rolí tohoto zákazníka nemůžete změnit na tuto skupinu."
 
 msgid "You must be logged in if you want to provide the delivery address UUID in the order input"
-msgstr "Musíte být přihlášen, pokud chcete poskytnout UUID dodací adresy jako vstup pro vytvoření objednávky"
+msgstr "Musíte být přihlášeni, pokud chcete poskytnout UUID dodací adresy jako vstup pro vytvoření objednávky"
 
 msgid "Zip code cannot be longer than {{ limit }} characters"
 msgstr "PSČ nesmí být delší než {{ limit }} znaků"

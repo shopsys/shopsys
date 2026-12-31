@@ -176,22 +176,22 @@ msgid "Please enter valid phone prefix"
 msgstr "Prosím, zadajte platnú telefónnu predvoľbu"
 
 msgid "Please enter your city"
-msgstr "Prosím, zadajte vaše mesto"
+msgstr "Prosím, zadajte svoje mesto"
 
 msgid "Please enter your email address"
-msgstr "Prosím, zadajte vašu e-mailovú adresu"
+msgstr "Prosím, zadajte svoju e-mailovú adresu"
 
 msgid "Please enter your name"
-msgstr "Prosím, zadajte vaše meno"
+msgstr "Prosím, zadajte svoje meno"
 
 msgid "Please enter your postal code"
-msgstr "Prosím, zadajte vaše PSČ"
+msgstr "Prosím, zadajte svoje PSČ"
 
 msgid "Please enter your question"
 msgstr "Prosím, zadajte svoju otázku"
 
 msgid "Please enter your street"
-msgstr "Prosím, zadajte vašu ulicu"
+msgstr "Prosím, zadajte svoju ulicu"
 
 msgid "Please enter zip code"
 msgstr "Prosím, zadajte PSČ"
@@ -209,7 +209,7 @@ msgid "Promo code is available for registered customers only."
 msgstr "Zľavový kupón je dostupný iba pre registrovaných zákazníkov."
 
 msgid "Promo code is not available for your pricing group. Maybe you forgot to log in."
-msgstr "Zľavový kupón nie je dostupný pre vašu cenovú skupinu. Možno ste zabudli sa prihlásiť."
+msgstr "Zľavový kupón nie je dostupný pre vašu cenovú skupinu. Možno ste sa zabudli prihlásiť."
 
 msgid "Quantity must be an integer"
 msgstr "Množstvo musí byť celé číslo"
@@ -242,10 +242,10 @@ msgid "Selected transport weight limit has been exceeded"
 msgstr "Hmotnostný limit vybranej dopravy bol prekročený"
 
 msgid "Street and house number must contain a number"
-msgstr "Ulica a číslo domu musí obsahovať číslo"
+msgstr "Ulica a číslo domu musia obsahovať číslo"
 
 msgid "Street and house number must contain letters"
-msgstr "Ulica a číslo domu musí obsahovať písmená"
+msgstr "Ulica a číslo domu musia obsahovať písmená"
 
 msgid "Street cannot be longer than {{ limit }} characters"
 msgstr "Ulica nemôže byť dlhšia ako {{ limit }} znakov"
