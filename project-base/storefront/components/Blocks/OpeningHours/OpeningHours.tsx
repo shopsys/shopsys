@@ -48,7 +48,9 @@ export const OpeningHours: FC<{
             return dayName;
         }
 
-        switch (requestedDayOfWeek - currentDayOfWeek) {
+        const daysFromToday = (requestedDayOfWeek - currentDayOfWeek + 7) % 7;
+
+        switch (daysFromToday) {
             case 0:
                 return t('Today');
             case 1:

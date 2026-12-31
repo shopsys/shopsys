@@ -1,5 +1,5 @@
-import { TypeOpeningHoursFragment } from 'graphql/requests/stores/fragments/OpeningHoursFragment.generated';
-import { TypeStoreOpeningStatusEnum } from 'graphql/types';
+import { getCurrentPickupPlaceOpeningHours } from './getCurrentPickupPlaceOpeningHours';
+import { PickupPlaceOpeningHours } from './pickupPlaceOpeningTimes';
 import { PacketeryExtendedPoint, PacketeryPickFunction, StoreOrPacketeryPoint } from './types';
 
 /**
@@ -20,7 +20,10 @@ export const packeteryPick: PacketeryPickFunction = (apiKey, callback, opts, inE
     window.Packeta?.Widget?.pick?.(apiKey, callback, opts, inElement);
 };
 
-export const mapPacketeryExtendedPoint = (packeteryExtendedPoint: PacketeryExtendedPoint): StoreOrPacketeryPoint => ({
+export const mapPacketeryExtendedPoint = (
+    packeteryExtendedPoint: PacketeryExtendedPoint,
+    timezone: string,
+): StoreOrPacketeryPoint => ({
     __typename: 'Store',
     slug: '',
     latitude: null,
@@ -36,7 +39,7 @@ export const mapPacketeryExtendedPoint = (packeteryExtendedPoint: PacketeryExten
         name: packeteryExtendedPoint.country.toUpperCase(),
     },
     postcode: packeteryExtendedPoint.zip.replaceAll(' ', ''),
-    openingHours: mapPacketeryOpeningHoursToInternalOpeningHours(packeteryExtendedPoint),
+    openingHours: mapPacketeryOpeningHoursToInternalOpeningHours(packeteryExtendedPoint, timezone),
     distance: null,
     specialMessage: null,
     phone: null,
@@ -45,6 +48,7 @@ export const mapPacketeryExtendedPoint = (packeteryExtendedPoint: PacketeryExten
 
 const mapPacketeryOpeningHoursToInternalOpeningHours = (
     packeteryExtendedPoint: PacketeryExtendedPoint,
+    timezone: string,
 ): StoreOrPacketeryPoint['openingHours'] => {
     const daysMap = {
         monday: 1,
@@ -56,11 +60,7 @@ const mapPacketeryOpeningHoursToInternalOpeningHours = (
         sunday: 7,
     };
 
-    const internalOpeningHours: TypeOpeningHoursFragment = {
-        status: TypeStoreOpeningStatusEnum.Closed,
-        dayOfWeek: new Date().getDay(),
-        openingHoursOfDays: [],
-    };
+    const openingHoursOfDays: PickupPlaceOpeningHours['openingHoursOfDays'] = [];
 
     const parseTimeRange = (range: string) => {
         const [openingTime, closingTime] = range.split('–');
@@ -84,27 +84,18 @@ const mapPacketeryOpeningHoursToInternalOpeningHours = (
         return hours.split(', ').map(parseTimeRange);
     };
 
-    // Process regular hours and fill internalOpeningHours
+    // Process regular hours and fill openingHoursOfDays
     for (const [day, hours] of Object.entries(packeteryExtendedPoint.openingHours.regular)) {
         const openingHoursRanges = parseOpeningHours(hours as string);
-        const date = new Date();
-        date.setDate(date.getDate() + ((daysMap[day as keyof typeof daysMap] - date.getDay() + 7) % 7));
-        // the local midnight, a fixed offset would shift the date to the previous day outside the summer time
-        date.setHours(0, 0, 0, 0);
+        const dayOfWeek = daysMap[day as keyof typeof daysMap];
 
-        internalOpeningHours.openingHoursOfDays.push({
-            date: date.toISOString(),
-            dayOfWeek: daysMap[day as keyof typeof daysMap],
-            openingHoursRanges,
-        });
+        openingHoursOfDays.push({ dayOfWeek, openingHoursRanges });
     }
 
-    // Sort the days so that the current day is first and the rest follow sequentially
-    const currentDayOfWeek = new Date().getDay();
-    internalOpeningHours.openingHoursOfDays.sort((a, b) => {
-        return ((a.dayOfWeek - currentDayOfWeek + 7) % 7) - ((b.dayOfWeek - currentDayOfWeek + 7) % 7);
-    });
-
-    return { ...internalOpeningHours, exceptionDays: packeteryExtendedPoint.exceptionDays };
+    return getCurrentPickupPlaceOpeningHours(
+        { openingHoursOfDays, exceptionDays: packeteryExtendedPoint.exceptionDays },
+        new Date(),
+        timezone,
+    );
 };
 export const isEmailTransport = (transportTypeCode: string | undefined) => transportTypeCode === 'email';

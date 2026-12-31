@@ -48,9 +48,10 @@ export type PacketeryExtendedPoint = {
     carrierPickupPointId: string;
 };
 
-type PacketeryExceptionDay = {
+export type PacketeryExceptionDay = {
     from: string;
-    to: string | null;
+    // the widget leaves it out for a one-day exception
+    to?: string | null;
     times: PacketeryTime[];
 };
 
@@ -77,9 +78,16 @@ export type PacketeryPickFunction = (
     inElement?: HTMLElement,
 ) => void;
 
+export type RegularOpeningHoursOfDay = Pick<
+    TypeListedStoreFragment['openingHours']['openingHoursOfDays'][number],
+    'dayOfWeek' | 'openingHoursRanges'
+>;
+
 export type StoreOrPacketeryPoint = TypeListedStoreFragment & {
     expectedDeliveryDate?: string | null;
     openingHours: TypeListedStoreFragment['openingHours'] & {
         exceptionDays?: PacketeryExceptionDay[];
+        // the hours of a Packeta point without the exception days, they apply again once an exception is over
+        regularOpeningHoursOfDays?: RegularOpeningHoursOfDay[];
     };
 };
