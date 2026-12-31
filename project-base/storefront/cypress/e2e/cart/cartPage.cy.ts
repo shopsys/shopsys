@@ -180,6 +180,8 @@ describe('Cart Page Tests', () => {
         cy.getByTID([TIDs.pages_cart_list_item_name]).should('not.exist');
         takeSnapshotAndCompare(getSnapshotFullIndexAsString(5), 'empty cart after second removal', {
             blackout: [
+                { tid: TIDs.simple_navigation_image },
+                { tid: TIDs.product_list_item_image },
                 { tid: TIDs.footer_social_links },
                 { tid: TIDs.footer_payment_images },
                 { tid: TIDs.footer_copyright },

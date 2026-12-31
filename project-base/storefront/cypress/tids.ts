@@ -97,6 +97,8 @@ export enum TIDs {
     simple_navigation_image = 'simple_navigation_image',
     category_bestseller_image = 'category_bestseller_image',
     last_visited_products = 'last_visited_products',
+    empty_page_suggestions_categories = 'empty_page_suggestions_categories',
+    empty_page_suggestions_our_tips = 'empty_page_suggestions_our_tips',
 
     // Cart
     pages_cart_list_item_ = 'pages_cart_list_item_',
@@ -107,6 +109,7 @@ export enum TIDs {
     pages_cart_cartpreview_discount = 'pages_cart_cartpreview_discount',
     pages_cart_cart_preview_total = 'pages_cart_cart_preview_total',
     cart_page_empty_cart_text = 'cart_page_empty_cart_text',
+    cart_page_saved_in_wishlist = 'cart_page_saved_in_wishlist',
     cart_list_item_image = 'cart_list_item_image',
     spinbox_input = 'spinbox_input',
     forms_spinbox_increase = 'forms_spinbox_increase',

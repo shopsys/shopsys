@@ -19,5 +19,6 @@ export enum GtmProductListNameType {
     other = 'other',
     bestsellers = 'bestsellers',
     last_visited_products = 'last visited products',
+    our_tips = 'our tips',
     luigis_box_recommended_products = 'luigis_box_recommended_products',
 }
