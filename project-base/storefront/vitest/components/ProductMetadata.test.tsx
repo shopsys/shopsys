@@ -10,6 +10,7 @@ vi.mock('next/router', () => ({ useRouter: () => ({ asPath: '/product' }) }));
 vi.mock('components/providers/DomainConfigProvider', () => ({
     useDomainConfig: () => ({ currencyCode: 'CZK', url: 'https://example.com/' }),
 }));
+vi.mock('utils/formatting/useDisplayTimezone', () => ({ useDisplayTimezone: () => 'Europe/Prague' }));
 vi.mock('utils/i18n/useTranslationWrapper', () => ({ default: () => ({ t: (key: string) => key }) }));
 vi.mock('graphql/requests/productReviews/queries/ProductReviewsQuery.generated', () => ({
     useProductReviewsQuery: () => {
@@ -50,6 +51,7 @@ type MetadataProduct = Pick<
     | 'isInquiryType'
     | 'isSellingDenied'
     | 'images'
+    | 'breadcrumb'
     | 'description'
     | 'catalogNumber'
     | 'ean'
@@ -66,6 +68,7 @@ const metadataProduct: MetadataProduct = {
     isInquiryType: false,
     isSellingDenied: false,
     images: [],
+    breadcrumb: [{ __typename: 'Link', name: 'Product', slug: '/product' }],
     description: 'Description',
     catalogNumber: '123',
     ean: null,

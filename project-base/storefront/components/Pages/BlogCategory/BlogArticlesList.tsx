@@ -20,7 +20,7 @@ export const BlogArticlesList: FC<BlogArticlesListProps> = ({ blogArticles, isLo
     const listRef = usePaginatedListRef();
     return (
         <ul ref={listRef} className="flex w-full flex-col gap-y-5">
-            {blogArticles.map((blogArticle) => (
+            {blogArticles.map((blogArticle, index) => (
                 <li key={blogArticle.uuid} className="w-full">
                     <ExtendedNextLink
                         data-pagination-item-link
@@ -36,7 +36,9 @@ export const BlogArticlesList: FC<BlogArticlesListProps> = ({ blogArticles, isLo
                             <Image
                                 alt={getImageAlt(blogArticle.mainImage?.name, blogArticle.name)}
                                 className="transition-transform duration-300 ease-out group-hover:scale-105"
+                                fetchPriority={index === 0 ? 'high' : undefined}
                                 height={351}
+                                priority={index === 0}
                                 sizes="(max-width: 599px) 85vw, (max-width: 768px) 250px, 320px"
                                 src={blogArticle.mainImage?.url}
                                 width={510}

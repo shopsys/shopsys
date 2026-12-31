@@ -11,12 +11,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { serializeJsonForScriptTag } from 'utils/serialization/serializeJsonForScriptTag';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
+const organizationName = vi.hoisted(() => ({ value: 'Example' as string | null }));
 const organizationTaxIds = vi.hoisted(() => ({
     companyTaxNumber: '2120123456' as string | null,
     companyVatNumber: 'SK2120123456' as string | null,
 }));
 
 beforeEach(() => {
+    organizationName.value = 'Example';
     organizationTaxIds.companyTaxNumber = '2120123456';
     organizationTaxIds.companyVatNumber = 'SK2120123456';
 });
@@ -28,7 +30,7 @@ vi.mock('graphql/requests/productReviews/queries/ProductReviewsQuery.generated',
 vi.mock('next/head', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 vi.mock('next/router', () => ({ useRouter: () => ({ asPath: '/product/' }) }));
 vi.mock('components/providers/DomainConfigProvider', () => ({
-    useDomainConfig: () => ({ url: 'https://shop.example/', currencyCode: 'CZK' }),
+    useDomainConfig: () => ({ url: 'https://shop.example/', currencyCode: 'CZK', fallbackTimezone: 'Europe/Prague' }),
 }));
 vi.mock('utils/i18n/useTranslationWrapper', () => ({ default: () => ({ t: (key: string) => key }) }));
 vi.mock('utils/staticUrls/getInternationalizedStaticUrls', () => ({
@@ -41,7 +43,7 @@ vi.mock('graphql/requests/settings/queries/SettingsQuery.generated', () => ({
                 settings: {
                     seo: {
                         organization: {
-                            name: 'Example',
+                            name: organizationName.value,
                             ...organizationTaxIds,
                             companyNumber: '123',
                             description: 'Company',
@@ -59,11 +61,13 @@ vi.mock('graphql/requests/settings/queries/SettingsQuery.generated', () => ({
     ],
 }));
 
-const readMetadata = (element: ReactElement) => {
+const renderMetadataScript = (element: ReactElement) => {
     const container = document.createElement('div');
     container.innerHTML = renderToStaticMarkup(element);
-    return JSON.parse(container.querySelector('script')!.textContent!);
+    return container.querySelector('script');
 };
+
+const readMetadata = (element: ReactElement) => JSON.parse(renderMetadataScript(element)!.textContent!);
 
 const product = {
     __typename: 'RegularProduct',
@@ -73,6 +77,11 @@ const product = {
     catalogNumber: 'SKU',
     ean: '1234567890123',
     price: { priceWithVat: '120' },
+    breadcrumb: [
+        { __typename: 'Link', name: 'Small appliances', slug: '/small-appliances' },
+        { __typename: 'Link', name: 'Coffee', slug: '/coffee' },
+        { __typename: 'Link', name: 'Product', slug: '/product' },
+    ],
     availability: { status: TypeAvailabilityStatusEnum.InStock },
     isInquiryType: false,
     isSellingDenied: false,
@@ -116,8 +125,50 @@ describe('server-rendered JSON-LD', () => {
         });
     });
 
-    test.each([{ isInquiryType: true }, { isSellingDenied: true }])('omits non-purchasable offers: %o', (flags) => {
-        expect(readMetadata(<ProductMetadata product={{ ...product, ...flags }} />)).not.toHaveProperty('offers');
+    test.each([{ isInquiryType: true }, { isSellingDenied: true }])(
+        'outputs a non-purchasable product only with its reviews: %o',
+        (flags) => {
+            const productWithoutOffer = { ...product, ...flags };
+            const reviewsSummary = {
+                __typename: 'ProductReviewsSummary' as const,
+                totalCount: 2,
+                averageRating: 4.5,
+                ratingCounts: [],
+            };
+
+            expect(renderMetadataScript(<ProductMetadata product={productWithoutOffer} />)).toBeNull();
+
+            const metadata = readMetadata(<ProductMetadata product={{ ...productWithoutOffer, reviewsSummary }} />);
+            expect(metadata).not.toHaveProperty('offers');
+            expect(metadata.aggregateRating).toMatchObject({ ratingValue: 4.5, reviewCount: 2 });
+        },
+    );
+
+    test('outputs the path of the main category without the product', () => {
+        const [, , productBreadcrumb] = product.breadcrumb;
+
+        expect(readMetadata(<ProductMetadata product={product} />).category).toBe('Small appliances > Coffee');
+        expect(
+            readMetadata(<ProductMetadata product={{ ...product, breadcrumb: [productBreadcrumb] }} />),
+        ).not.toHaveProperty('category');
+    });
+
+    test('limits the price validity only by the end of an active special price', () => {
+        const nextPriceChange = '2027-01-10T22:59:59+00:00';
+        const readOffer = (percentageDiscount: number | null, priceChange: string | null) =>
+            readMetadata(
+                <ProductMetadata
+                    product={{
+                        ...product,
+                        price: { ...product.price, percentageDiscount, nextPriceChange: priceChange },
+                    }}
+                />,
+            ).offers;
+
+        expect(readOffer(20, nextPriceChange).priceValidUntil).toBe('2027-01-10');
+        expect(readOffer(20, '2027-01-10T23:00:00+00:00').priceValidUntil).toBe('2027-01-11');
+        expect(readOffer(null, nextPriceChange)).not.toHaveProperty('priceValidUntil');
+        expect(readOffer(null, null)).not.toHaveProperty('priceValidUntil');
     });
 
     test('aggregates only purchasable variant prices', () => {
@@ -134,9 +185,7 @@ describe('server-rendered JSON-LD', () => {
         const offer = readMetadata(<ProductMetadata product={mainVariant} />).offers;
         expect(offer).toMatchObject({ '@type': 'AggregateOffer', lowPrice: 90, highPrice: 150 });
         expect(offer).not.toHaveProperty('price');
-        expect(readMetadata(<ProductMetadata product={{ ...mainVariant, variants: [] }} />)).not.toHaveProperty(
-            'offers',
-        );
+        expect(renderMetadataScript(<ProductMetadata product={{ ...mainVariant, variants: [] }} />)).toBeNull();
     });
 
     test('shares organization details with the article publisher and enriches blog authors', () => {
@@ -195,6 +244,20 @@ describe('server-rendered JSON-LD', () => {
                 expect(metadata).not.toHaveProperty('vatID');
             }
         }
+    });
+
+    test('uses the shop operator as the author of an article without its own author', () => {
+        expect(readMetadata(<ArticleMetadata headline="Article" type="BlogPosting" />).author).toEqual({
+            '@type': 'Organization',
+            name: 'Example',
+            url: 'https://shop.example/',
+        });
+    });
+
+    test('omits the author when neither the author nor the shop operator has a name', () => {
+        organizationName.value = null;
+
+        expect(readMetadata(<ArticleMetadata headline="Article" type="BlogPosting" />)).not.toHaveProperty('author');
     });
 
     test('keeps regular articles and unknown historical dates unmodified', () => {
