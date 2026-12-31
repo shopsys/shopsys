@@ -3,22 +3,15 @@ import { UspFirstIcon } from 'components/Basic/Icon/UspFirstIcon';
 import { UspFourthIcon } from 'components/Basic/Icon/UspFourthIcon';
 import { UspSecondIcon } from 'components/Basic/Icon/UspSecondIcon';
 import { UspThirdIcon } from 'components/Basic/Icon/UspThirdIcon';
-import { Webline } from 'components/Layout/Webline/Webline';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { twMergeCustom } from 'utils/twMerge';
 import { UspListItem } from './UspListItem';
+import { UspListTrack } from './UspListTrack';
 
 export const UspList: FC = () => {
     const { t } = useTranslation();
 
     return (
-        <Webline
-            className={twMergeCustom([
-                'hide-scrollbar grid snap-x snap-mandatory grid-flow-col gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain',
-                'auto-cols-[60%] sm:auto-cols-[37%] md:auto-cols-[26%] lg:auto-cols-[20%]',
-                'vl:flex vl:justify-around',
-            ])}
-        >
+        <UspListTrack>
             <UspListItem>
                 <UspFirstIcon className="text-icon-accent size-14" />
                 <div className="flex flex-col items-center gap-0.5">
@@ -66,6 +59,6 @@ export const UspList: FC = () => {
                     </span>
                 </div>
             </UspListItem>
-        </Webline>
+        </UspListTrack>
     );
 };
