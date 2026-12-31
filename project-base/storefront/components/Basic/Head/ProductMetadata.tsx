@@ -1,9 +1,13 @@
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
+import { TypeBreadcrumbFragment } from 'graphql/requests/breadcrumbs/fragments/BreadcrumbFragment.generated';
 import { TypeMainVariantDetailFragment } from 'graphql/requests/products/fragments/MainVariantDetailFragment.generated';
 import { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
+import { TypeProductPriceFragment } from 'graphql/requests/products/fragments/ProductPriceFragment.generated';
 import { TypeAvailabilityStatusEnum } from 'graphql/types';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import { getIsoDate } from 'utils/formaters/getIsoDate';
+import { useDisplayTimezone } from 'utils/formatting/useDisplayTimezone';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { mapConnectionEdges } from 'utils/mappers/connection';
 import { getStringWithoutTrailingSlash } from 'utils/parsing/stringWIthoutSlash';
@@ -15,11 +19,12 @@ type ProductMetadataProps = {
 
 export const ProductMetadata: FC<ProductMetadataProps> = ({ product }) => {
     const { currencyCode, url } = useDomainConfig();
+    const displayTimezone = useDisplayTimezone();
     const router = useRouter();
     const { t } = useTranslation();
 
     const reviewsSummary = product.reviewsSummary;
-    const hasReviews = !!reviewsSummary && reviewsSummary.totalCount > 0;
+    const hasRating = !!reviewsSummary && reviewsSummary.totalCount > 0 && reviewsSummary.averageRating !== null;
 
     const reviews = (mapConnectionEdges(product.reviews?.edges) ?? []).map((productReview) => ({
         '@type': 'Review',
@@ -49,12 +54,21 @@ export const ProductMetadata: FC<ProductMetadataProps> = ({ product }) => {
         availability: getSchemaOrgAvailability(product.availability.status),
         ...(product.__typename === 'MainVariant'
             ? { '@type': 'AggregateOffer', lowPrice: Math.min(...variantPrices), highPrice: Math.max(...variantPrices) }
-            : { '@type': 'Offer', price: product.price.priceWithVat }),
+            : {
+                  '@type': 'Offer',
+                  price: product.price.priceWithVat,
+                  priceValidUntil: getPriceValidUntil(product.price, displayTimezone),
+              }),
     };
     const hasOffers =
         !product.isInquiryType &&
         !product.isSellingDenied &&
         (product.__typename !== 'MainVariant' || variants.length > 0);
+
+    // search engines report a product without an offer, a rating and a review as invalid
+    if (!hasOffers && !hasRating && reviews.length === 0) {
+        return null;
+    }
 
     return (
         <Head>
@@ -78,17 +92,17 @@ export const ProductMetadata: FC<ProductMetadataProps> = ({ product }) => {
                             '@type': 'Brand',
                             name: product.brand?.name,
                         },
+                        category: getCategoryPath(product.breadcrumb),
                         offers: hasOffers ? offer : undefined,
-                        ...(hasReviews &&
-                            reviewsSummary.averageRating !== null && {
-                                aggregateRating: {
-                                    '@type': 'AggregateRating',
-                                    ratingValue: reviewsSummary.averageRating,
-                                    reviewCount: reviewsSummary.totalCount,
-                                    bestRating: 5,
-                                    worstRating: 1,
-                                },
-                            }),
+                        ...(hasRating && {
+                            aggregateRating: {
+                                '@type': 'AggregateRating',
+                                ratingValue: reviewsSummary.averageRating,
+                                reviewCount: reviewsSummary.totalCount,
+                                bestRating: 5,
+                                worstRating: 1,
+                            },
+                        }),
                         ...(reviews.length > 0 && { review: reviews }),
                     }),
                 }}
@@ -106,3 +120,20 @@ const schemaOrgAvailabilityByStatus: Record<TypeAvailabilityStatusEnum, string> 
 
 const getSchemaOrgAvailability = (availabilityStatus: TypeAvailabilityStatusEnum): string =>
     schemaOrgAvailabilityByStatus[availabilityStatus];
+
+// the last breadcrumb is the product itself
+const getCategoryPath = (breadcrumb: TypeBreadcrumbFragment[]): string | undefined =>
+    breadcrumb
+        .slice(0, -1)
+        .map(({ name }) => name)
+        .join(' > ') || undefined;
+
+const getPriceValidUntil = (
+    { nextPriceChange, percentageDiscount }: TypeProductPriceFragment,
+    timezone: string,
+): string | undefined => {
+    // without a discount, the next price change is the start of a future special price, not the end of the current one
+    const isSpecialPriceActive = !!percentageDiscount;
+
+    return isSpecialPriceActive && nextPriceChange ? getIsoDate(nextPriceChange, timezone) : undefined;
+};
