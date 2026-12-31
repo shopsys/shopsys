@@ -54,6 +54,7 @@ fragment OrderDetailItemFragment on OrderItem {
     }
     payment {
         name
+        type
         mainImage {
             ...ImageFragment
         }

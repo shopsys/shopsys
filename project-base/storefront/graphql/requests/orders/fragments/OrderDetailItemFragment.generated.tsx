@@ -15,6 +15,13 @@ export type TypeOrderItemTypeEnum =
   | 'rounding'
   | 'transport';
 
+/** One of the possible methods of the payment type */
+export type TypePaymentTypeEnum =
+  | 'bankTransfer'
+  | 'basic'
+  | 'giftVoucher'
+  | 'goPay';
+
 /** One of possible product types */
 export type TypeProductTypeEnum =
   /** Basic product */
@@ -33,7 +40,7 @@ export type TypeTransportTypeEnum =
   | 'packetery'
   | 'personal_pickup';
 
-export type TypeOrderDetailItemFragment = { __typename: 'OrderItem', uuid: string, name: string, catnum: string | null, vatRate: string, quantity: number, remainingComplaintQuantity: number, unit: string | null, type: Types.TypeOrderItemTypeEnum, unitPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, totalPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, relatedItems: Array<{ __typename: 'OrderItem', deliveryDaysExtension: number | null, uuid: string, name: string, catnum: string | null, quantity: number, unit: string | null, type: Types.TypeOrderItemTypeEnum, mainImage: { __typename: 'Image', name: string | null, url: string } | null, unitPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, totalPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string } }>, order: { uuid: string, number: string, creationDate: string, customerUser: { uuid: string } | null, withdrawalRequest: { __typename: 'OrderWithdrawalRequest' } | null }, product: { fullName: string, uuid: string, slug: string, isVisible: boolean, isSellingDenied: boolean, isInquiryType: boolean, productType: Types.TypeProductTypeEnum, isCurrentlyOutOfStock: boolean, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null } | null, transport: { name: string, transportTypeCode: Types.TypeTransportTypeEnum, mainImage: { __typename: 'Image', name: string | null, url: string } | null } | null, payment: { name: string, mainImage: { __typename: 'Image', name: string | null, url: string } | null } | null };
+export type TypeOrderDetailItemFragment = { __typename: 'OrderItem', uuid: string, name: string, catnum: string | null, vatRate: string, quantity: number, remainingComplaintQuantity: number, unit: string | null, type: Types.TypeOrderItemTypeEnum, unitPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, totalPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, relatedItems: Array<{ __typename: 'OrderItem', deliveryDaysExtension: number | null, uuid: string, name: string, catnum: string | null, quantity: number, unit: string | null, type: Types.TypeOrderItemTypeEnum, mainImage: { __typename: 'Image', name: string | null, url: string } | null, unitPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string }, totalPrice: { __typename: 'Price', priceWithVat: string, priceWithoutVat: string, vatAmount: string } }>, order: { uuid: string, number: string, creationDate: string, customerUser: { uuid: string } | null, withdrawalRequest: { __typename: 'OrderWithdrawalRequest' } | null }, product: { fullName: string, uuid: string, slug: string, isVisible: boolean, isSellingDenied: boolean, isInquiryType: boolean, productType: Types.TypeProductTypeEnum, isCurrentlyOutOfStock: boolean, mainCategory: { name: string } | null, mainImage: { __typename: 'Image', name: string | null, url: string } | null } | null, transport: { name: string, transportTypeCode: Types.TypeTransportTypeEnum, mainImage: { __typename: 'Image', name: string | null, url: string } | null } | null, payment: { name: string, type: Types.TypePaymentTypeEnum, mainImage: { __typename: 'Image', name: string | null, url: string } | null } | null };
 
 export const OrderDetailItemFragment = gql`
     fragment OrderDetailItemFragment on OrderItem {
@@ -92,6 +99,7 @@ export const OrderDetailItemFragment = gql`
   }
   payment {
     name
+    type
     mainImage {
       ...ImageFragment
     }
