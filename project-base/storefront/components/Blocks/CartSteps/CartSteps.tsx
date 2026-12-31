@@ -1,4 +1,5 @@
 import { useCartStepNavigation } from 'utils/cart/useCartStepNavigation';
+import { useSelectablePayments } from 'utils/cart/useSelectablePayments';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { CartStep } from './CartStep';
@@ -12,6 +13,7 @@ type CartStepsProps = {
 export const CartSteps: FC<CartStepsProps> = ({ activeStep, domainUrl }) => {
     const { t } = useTranslation();
     const { handleStepClick, isSecondStepFilled } = useCartStepNavigation();
+    const { hasNoAvailablePayment } = useSelectablePayments();
     const [cartUrl, transportAndPaymentUrl, contactInformationUrl] = getInternationalizedStaticUrls(
         ['/cart', '/order/transport-and-payment', '/order/contact-information'],
         domainUrl,
@@ -45,6 +47,7 @@ export const CartSteps: FC<CartStepsProps> = ({ activeStep, domainUrl }) => {
                 <CartStep
                     activeStep={activeStep}
                     isClickable={isSecondStepFilled}
+                    isUnavailable={hasNoAvailablePayment}
                     label={t('Contact information')}
                     pageType="contact-information"
                     step={3}

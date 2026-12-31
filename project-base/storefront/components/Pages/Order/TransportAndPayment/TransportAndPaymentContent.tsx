@@ -10,6 +10,7 @@ import { getTransportAndPaymentValidationMessages } from 'utils/cart/getTranspor
 import { useChangePaymentInCart } from 'utils/cart/useChangePaymentInCart';
 import { useChangeTransportInCart } from 'utils/cart/useChangeTransportInCart';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
+import { useSelectablePayments } from 'utils/cart/useSelectablePayments';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { isEmailTransport } from 'utils/packetery';
 import { TransportAndPaymentSelect } from './TransportAndPaymentSelect/TransportAndPaymentSelect';
@@ -22,6 +23,7 @@ export const TransportAndPaymentContent: FC = () => {
     const { t } = useTranslation();
     const cartUuid = usePersistStore((store) => store.cartUuid);
     const { cart, transport, pickupPlace, payment } = useCurrentCart();
+    const { hasNoAvailablePayment } = useSelectablePayments();
 
     const { changeTransportInCart, isChangingTransportInCart } = useChangeTransportInCart();
     const { changePaymentInCart, isChangingPaymentInCart } = useChangePaymentInCart();
@@ -78,9 +80,11 @@ export const TransportAndPaymentContent: FC = () => {
     const { goToPreviousStepFromTransportAndPaymentPage, goToNextStepFromTransportAndPaymentPage } =
         useTransportAndPaymentPageNavigation(validationMessages);
 
-    // An incomplete selection keeps the button enabled; its click shows what is missing.
     const isCartUpdating = isChangingTransportInCart || isChangingPaymentInCart;
     const shouldShowNextStepSpinner = isCartUpdating && !!transport && !!payment;
+    // An incomplete selection keeps the button enabled and its click shows what is missing. Without any available
+    // payment there is nothing to complete, the page explains it instead.
+    const isNextStepDisabled = isCartUpdating || hasNoAvailablePayment;
 
     return (
         <OrderLayout
@@ -112,7 +116,7 @@ export const TransportAndPaymentContent: FC = () => {
                     backStepClickHandler={goToPreviousStepFromTransportAndPaymentPage}
                     buttonBack={t('Back')}
                     buttonNext={t('Contact information')}
-                    isDisabled={isCartUpdating}
+                    isDisabled={isNextStepDisabled}
                     nextStepClickHandler={goToNextStepFromTransportAndPaymentPage}
                     ariaLabelNextStep={t('Continue with order to {{ step }}', {
                         ns: 'accessibility',
