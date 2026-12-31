@@ -68,9 +68,9 @@ export type GtmAddToCartEventType = GtmEventInterface<
     ecommerce: {
       listName: GtmProductListNameType; // the name of the product list from which the product was added
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number; // the value of the added products without VAT (value of the event)
-      valueWithVat: number; // the value of the added products with VAT (value of the event)
-      products: GtmCartItemType[] | undefined; // information about the products added to the cart, if available
+      valueWithoutVat: number | null; // the value of the added products without VAT (value of the event), null when prices are hidden for the user
+      valueWithVat: number | null; // the value of the added products with VAT (value of the event), null when prices are hidden for the user
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services added to the cart, if available
     };
     cart?: GtmCartInfoType | null; // information about the user's cart, if available
   }
@@ -88,9 +88,9 @@ export type GtmRemoveFromCartEventType = GtmEventInterface<
     ecommerce: {
       listName: GtmProductListNameType; // the name of the product list from which the product was removed
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number; // the value of the removed products without VAT (value of the event)
-      valueWithVat: number; // the value of the removed products with VAT (value of the event)
-      products: GtmCartItemType[] | undefined; // information about the products removed from the cart, if available
+      valueWithoutVat: number | null; // the value of the removed products without VAT (value of the event), null when prices are hidden for the user
+      valueWithVat: number | null; // the value of the removed products with VAT (value of the event), null when prices are hidden for the user
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services removed from the cart, if available
     };
     cart?: GtmCartInfoType | null; // information about the user's cart, if available
   }
@@ -129,8 +129,8 @@ export type GtmAddToWishlistEventType = GtmEventInterface<
     ecommerce: {
       listName: GtmProductListNameType; // the name of the product list from which the product was added
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number | null; // the value of the added product without VAT
-      valueWithVat: number | null; // the value of the added product with VAT
+      valueWithoutVat: number | null; // the value of the added product without VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
+      valueWithVat: number | null; // the value of the added product with VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
       products: GtmCartItemType[] | undefined; // information about the product added to the wishlist
       arePricesHidden: boolean; // indicates if prices are hidden for the current user
     };
@@ -149,8 +149,8 @@ export type GtmRemoveFromWishlistEventType = GtmEventInterface<
     ecommerce: {
       listName: GtmProductListNameType; // the name of the product list from which the product was removed
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number | null; // the value of the removed product without VAT
-      valueWithVat: number | null; // the value of the removed product with VAT
+      valueWithoutVat: number | null; // the value of the removed product without VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
+      valueWithVat: number | null; // the value of the removed product with VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
       products: GtmCartItemType[] | undefined; // information about the product removed from the wishlist
       arePricesHidden: boolean; // indicates if prices are hidden for the current user
     };
@@ -169,8 +169,8 @@ export type GtmAddToComparisonEventType = GtmEventInterface<
     ecommerce: {
       listName: GtmProductListNameType; // the name of the product list from which the product was added
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number | null; // the value of the added product without VAT
-      valueWithVat: number | null; // the value of the added product with VAT
+      valueWithoutVat: number | null; // the value of the added product without VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
+      valueWithVat: number | null; // the value of the added product with VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
       products: GtmCartItemType[] | undefined; // information about the product added to comparison
       arePricesHidden: boolean; // indicates if prices are hidden for the current user
     };
@@ -189,8 +189,8 @@ export type GtmRemoveFromComparisonEventType = GtmEventInterface<
     ecommerce: {
       listName: GtmProductListNameType; // the name of the product list from which the product was removed
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number | null; // the value of the removed product without VAT
-      valueWithVat: number | null; // the value of the removed product with VAT
+      valueWithoutVat: number | null; // the value of the removed product without VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
+      valueWithVat: number | null; // the value of the removed product with VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
       products: GtmCartItemType[] | undefined; // information about the product removed from comparison
       arePricesHidden: boolean; // indicates if prices are hidden for the current user
     };
@@ -208,9 +208,9 @@ export type GtmCartViewEventType = GtmEventInterface<
   {
     ecommerce: {
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number; // the value of the products in the cart without VAT
-      valueWithVat: number; // the value of the products in the cart with VAT
-      products: GtmCartItemType[] | undefined; // information about the products in the cart, if available
+      valueWithoutVat: number | null; // the value of the products in the cart without VAT, null when prices are hidden for the user
+      valueWithVat: number | null; // the value of the products in the cart with VAT, null when prices are hidden for the user
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services in the cart, if available
     };
   }
 >;
@@ -227,6 +227,7 @@ export type GtmProductListViewEventType = GtmEventInterface<
     ecommerce: {
       listName: GtmProductListNameType; // the name of the product list
       products: GtmListedProductType[] | undefined; // an array of product information objects for the listed products, if available
+      LuigiListName: string | undefined; // 'user_click_based' for Luigi's Box recommendation sliders, undefined otherwise
     };
   }
 >;
@@ -258,8 +259,8 @@ export type GtmProductDetailViewEventType = GtmEventInterface<
   {
     ecommerce: {
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number; // the price of the viewed product without VAT (value of the event)
-      valueWithVat: number; // the price of the viewed product with VAT (value of the event)
+      valueWithoutVat: number | null; // the price of the viewed product without VAT (value of the event), null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
+      valueWithVat: number | null; // the price of the viewed product with VAT (value of the event), null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
       products: GtmProductInterface[] | undefined; // an array containing a single object of product information object for the viewed product, if available
     };
   }
@@ -276,9 +277,9 @@ export type GtmPaymentAndTransportViewEventType = GtmEventInterface<
   {
     ecommerce: {
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number; // the total value of the products in the cart without VAT
-      valueWithVat: number; // the total value of the products in the cart with VAT
-      products: GtmCartItemType[] | undefined; // an array of product information objects for the products in the cart, if available
+      valueWithoutVat: number | null; // the total value of the products in the cart without VAT, null when prices are hidden for the user
+      valueWithVat: number | null; // the total value of the products in the cart with VAT, null when prices are hidden for the user
+      products: GtmCartProductOrServiceType[] | undefined; // an array of product information objects for the products and additional services in the cart, if available
     };
   }
 >;
@@ -328,16 +329,16 @@ export type GtmTransportChangeEventType = GtmEventInterface<
   {
     ecommerce: {
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number; // the value of the products in the cart without VAT
-      valueWithVat: number; // the value of the products in the cart with VAT
+      valueWithoutVat: number | null; // the value of the products in the cart without VAT, null when prices are hidden for the user
+      valueWithVat: number | null; // the value of the products in the cart with VAT, null when prices are hidden for the user
       promoCodes: string[] | undefined; // an array of promo codes applied to the order, if any
       paymentType: string | undefined; // the payment type selected by the user, if any
-      transportPriceWithoutVat: number; // the price of the transport without VAT
-      transportPriceWithVat: number; // the price of the transport with VAT
+      transportPriceWithoutVat: number | null; // the price of the transport without VAT, null when prices are hidden for the user
+      transportPriceWithVat: number | null; // the price of the transport with VAT, null when prices are hidden for the user
       transportType: string; // the type of transport selected by the user
-      transportDetail: string; // any additional details about the transport selected by the user
+      transportDetail: string | undefined; // the name and address of the selected pickup place with the country code (e.g. CZ), undefined for a transport without a pickup place
       transportExtra: string[]; // an array of any extra transport-related information provided by the user
-      products: GtmCartItemType[]; // information about the products in the cart
+      products: GtmCartProductOrServiceType[]; // information about the products and additional services in the cart
     };
   }
 >;
@@ -353,10 +354,10 @@ export type GtmContactInformationViewEventType = GtmEventInterface<
   {
     ecommerce: {
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number; // the value of the products in the cart without VAT
-      valueWithVat: number; // the value of the products in the cart with VAT
+      valueWithoutVat: number | null; // the value of the products in the cart without VAT, null when prices are hidden for the user
+      valueWithVat: number | null; // the value of the products in the cart with VAT, null when prices are hidden for the user
       promoCodes: string[] | undefined; // an array of promo codes applied to the order, if any
-      products: GtmCartItemType[] | undefined; // information about the products in the cart, if available
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services in the cart, if available
     };
   }
 >;
@@ -372,13 +373,13 @@ export type GtmPaymentChangeEventType = GtmEventInterface<
   {
     ecommerce: {
       currencyCode: string; // the code of the currency used on the domain
-      valueWithoutVat: number; // the value of the products in the cart without VAT
-      valueWithVat: number; // the value of the products in the cart with VAT
+      valueWithoutVat: number | null; // the value of the products in the cart without VAT, null when prices are hidden for the user
+      valueWithVat: number | null; // the value of the products in the cart with VAT, null when prices are hidden for the user
       promoCodes: string[] | undefined; // an array of promo codes applied to the order, if any
       paymentType: string; // the payment type selected by the user
-      paymentPriceWithoutVat: number; // the price of the payment without VAT
-      paymentPriceWithVat: number; // the price of the payment with VAT
-      products: GtmCartItemType[] | undefined; // information about the products in the cart, if available
+      paymentPriceWithoutVat: number | null; // the price of the payment without VAT, null when prices are hidden for the user
+      paymentPriceWithVat: number | null; // the price of the payment with VAT, null when prices are hidden for the user
+      products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services in the cart, if available
     };
   }
 >;
@@ -401,7 +402,7 @@ export type GtmPaymentFailEventType = GtmEventInterface<
 
 ## GtmWithdrawalEventType
 
-This type is used for tracking when a user submits an order withdrawal request.
+This type is used for tracking order withdrawal requests.
 
 ```ts
 export type GtmWithdrawalEventType = GtmEventInterface<
@@ -409,10 +410,17 @@ export type GtmWithdrawalEventType = GtmEventInterface<
   {
     ecommerce: {
       id: string; // the number of the order for which the withdrawal was requested
+      type: GtmWithdrawalType; // 'withLogin', 'withoutLogin' or 'confirm', see below
     };
   }
 >;
 ```
+
+- `withLogin` is sent when a signed-in customer submits the withdrawal form of their order.
+- `withoutLogin` is sent when the withdrawal form of an order created without registration is submitted. The withdrawal request still waits for the confirmation link sent by email.
+- `confirm` is sent when the customer opens the confirmation link from the email and the withdrawal request is confirmed.
+
+An order created without registration therefore sends two events with the same `id`, first with the `withoutLogin` type and then with the `confirm` type. Count completed withdrawals by the `withLogin` and `confirm` types to avoid counting one withdrawal twice. The confirmation link contains the `utm_nooverride=true` parameter, so the return from the email does not replace the original traffic source of the visit.
 
 ## GtmCreateOrderEventOrderPartType
 
@@ -420,28 +428,36 @@ This type represents the order part of the GtmCreateOrderEventType. It is stored
 
 ```ts
 export type GtmCreateOrderEventOrderPartType = {
-  currency: string; // the code of the currency used on the domain
+  currencyCode: string; // the code of the currency used on the domain
   id: string; // the ID of the order
-  value: number | null; // the value of the order without VAT, null when prices are hidden for the user
-  valueWithTax: number | null; // the value of the order with VAT, null when prices are hidden for the user
-  valueTax: number; // the total amount of VAT paid for the order
+  valueWithoutVat: number | null; // the value of the products and additional services in the order without VAT, see below, null when prices are hidden for the user
+  valueWithVat: number | null; // the value of the products and additional services in the order with VAT, see below, null when prices are hidden for the user
+  vatAmount: number | null; // the VAT of the order value, the difference between `valueWithVat` and `valueWithoutVat`, null when prices are hidden for the user
   paymentPriceWithoutVat: number | null; // the price of the payment without VAT, null when prices are hidden for the user
   paymentPriceWithVat: number | null; // the price of the payment with VAT, null when prices are hidden for the user
   transportPriceWithoutVat: number | null; // the price of the transport without VAT, null when no transport is selected or prices are hidden for the user
   transportPriceWithVat: number | null; // the price of the transport with VAT, null when no transport is selected or prices are hidden for the user
-  transportType: string; // the name of the transport used for the order
+  transportType: string | undefined; // the name of the transport used for the order, undefined for an order without transport
+  transportDetail: string | undefined; // the name and address of the selected pickup place with the country code (e.g. CZ), undefined for a transport without a pickup place
+  transportExtra: string[]; // an array of extra transport details
   promoCodes?: string[]; // any promo codes used for the order, if available
   coupons?: string[]; // the same promo codes as in `promoCodes`, provided under the name expected by GA4
-  voucherAmount: number; // the total value of the gift vouchers applied to the order without VAT
-  voucherAmountWithTax: number; // the total value of the gift vouchers applied to the order with VAT
+  voucherAmountWithoutVat: number | null; // the total value of the gift vouchers applied to the order without VAT, 0 without an applied voucher, null when a voucher is applied and prices are hidden for the user
+  voucherAmountWithVat: number | null; // the total value of the gift vouchers applied to the order with VAT, 0 without an applied voucher, null when a voucher is applied and prices are hidden for the user
   voucherName: string[]; // names of the purchased gift voucher products the applied vouchers were generated from, the voucher code is used as a fallback
-  discountAmount: number | null; // the total amount of discounts applied to the order without VAT, null when prices are hidden for the user
-  discountAmountWithTax: number | null; // the total amount of discounts applied to the order with VAT, null when prices are hidden for the user
+  discountAmountWithoutVat: number | null; // the total amount of discounts applied to the order without VAT, null when prices are hidden for the user
+  discountAmountWithVat: number | null; // the total amount of discounts applied to the order with VAT, null when prices are hidden for the user
   paymentType: string; // the type of payment used for the order
   reviewConsents?: GtmReviewConsentsType; // user's review consents, if available
-  products: GtmCartItemType[] | undefined; // information about the products in the order, if available
+  products: GtmCartProductOrServiceType[] | undefined; // information about the products and additional services in the order, if available
 };
 ```
+
+The order value (`valueWithoutVat`, `valueWithVat` and `vatAmount`) is calculated the same way as the cart value in the other events, so it can be compared with them:
+
+- It does not contain the price of the transport and payment, which have their own fields, nor the rounding of a cash payment.
+- It is already reduced by the discounts reported in `discountAmountWithoutVat` and `discountAmountWithVat`.
+- It is not reduced by the applied gift vouchers, because they are a way to pay for the order. Their value is reported in `voucherAmountWithoutVat` and `voucherAmountWithVat` and it can be higher than the order value, because the vouchers also pay for the transport and payment.
 
 ## GtmPurchaseEventPaymentPartType
 
@@ -496,6 +512,19 @@ export type GtmSendFormEventType = GtmEventInterface<
     eventParameters: {
       form: GtmFormType; // information about the form submitted by the user
     };
+  }
+>;
+```
+
+## GtmUserEntryEventType
+
+This type is used for tracking when the user registers (`ec.registration`) or logs in (`ec.login`).
+
+```ts
+export type GtmUserEntryEventType = GtmEventInterface<
+  GtmEventType.login | GtmEventType.registration, // the type of the event
+  {
+    user: GtmUserEntryInfoType | null | undefined; // information about the registered or logged-in user
   }
 >;
 ```

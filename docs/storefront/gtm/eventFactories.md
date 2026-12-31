@@ -7,9 +7,10 @@ These factories are responsible for creating and preparing GTM event objects. Th
 ```ts
 export const getGtmCartViewEvent = (
     currencyCode: string, // the code of the currency used on the domain
-    valueWithoutVat: number, // the value of the cart without VAT
-    valueWithVat: number, // the value of the cart with VAT
-    products: GtmCartItemType[] | undefined, // products in cart, if available
+    valueWithoutVat: number | null, // the value of the cart without VAT, null when prices are hidden for the user
+    valueWithVat: number | null, // the value of the cart with VAT, null when prices are hidden for the user
+    products: GtmCartProductOrServiceType[] | undefined, // products and additional services in cart, if available
+    arePricesHidden: boolean, // indicates if prices are hidden for the current user
 ): GtmCartViewEventType => {
     // function body not included in this code block
 }
@@ -64,10 +65,11 @@ export const getGtmCreateOrderEvent = (
 export const getGtmCreateOrderEventOrderPart = (
   cart: CartFragment, // the cart of the current user in the shape of basic CartFragment object
   payment: SimplePaymentFragment, // the payment method chosen by the user that will be used to pay for the order
-  promoCode: string | null, // promo code used for the order, if applicable
+  promoCodes: PromoCodeFragment[], // promo codes used for the order, an empty array if there are none
   orderNumber: string, // identifying number of the order
-  reviewConsents: GtmReviewConsentsType, // information about consents previously given by the user
-  domainConfig: DomainConfigType // configuration for the current domain
+  reviewConsents: GtmReviewConsentsType | undefined, // information about consents previously given by the user, undefined if they are not available on the domain
+  domainConfig: DomainConfigType, // configuration for the current domain
+  pickupPlace: StoreOrPacketeryPoint | null // pickup place selected for the order, if any
 ): GtmCreateOrderEventOrderPartType => {
   // function body not included in this code block
 };
@@ -187,10 +189,12 @@ export const getGtmChangeCartItemEvent = (
     listIndex: number | undefined, // list index from which the item was removed/added, it can be index within cart (for removing) or index within any other list (for adding)
     quantity: number, // how much was removed/added, absolute value of the delta of the previous and current quantity
     currencyCode: string, // the code of the currency used on the domain
-    eventValueWithoutVat: number, // value of the event without VAT, calculated as product price without VAT * quantity
-    eventValueWithVat: number, // value of the event with VAT, calculated as product price with VAT * quantity
+    eventValueWithoutVat: number | null, // value of the event without VAT, calculated as (product price + prices of its additional services) without VAT * quantity, null when prices are hidden for the user
+    eventValueWithVat: number | null, // value of the event with VAT, calculated as (product price + prices of its additional services) with VAT * quantity, null when prices are hidden for the user
     gtmProductListName: GtmProductListNameType, // name of the list from which the product was removed/added
     domainUrl: string, // URL of the current domain
+    arePricesHidden: boolean, // indicates if prices are hidden for the current user
+    additionalServiceCartItems: GtmServiceCartItemType[] = [], // additional services of the removed (or added) cart item
     gtmCartInfo?: GtmCartInfoType | null, // the cart of the current user in the shape of GTM cart information, if available
 ): GtmChangeCartItemEventType => {
     // function body not included in this code block

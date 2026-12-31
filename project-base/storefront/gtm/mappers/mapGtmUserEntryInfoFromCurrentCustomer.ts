@@ -9,6 +9,7 @@ export const mapGtmUserEntryInfoFromCurrentCustomer = ({
     companyName,
     companyNumber,
     companyTaxNumber,
+    newsletterSubscription,
     loginInfo: { loginType, externalId },
 }: CurrentCustomerType): GtmUserEntryInfoType => ({
     id: uuid,
@@ -17,7 +18,8 @@ export const mapGtmUserEntryInfoFromCurrentCustomer = ({
     lastName,
     loginType,
     externalId,
-    companyName,
-    companyNumber,
-    companyVatNumber: companyTaxNumber,
+    companyName: companyName || undefined,
+    companyNumber: companyNumber || undefined,
+    companyVatNumber: companyTaxNumber || undefined,
+    newsletterSubscription,
 });

@@ -14,6 +14,16 @@ export type GtmReviewConsentsType = {
 };
 ```
 
+## GtmBreadcrumbType
+
+The object represents one item of the breadcrumb navigation.
+
+```ts
+export type GtmBreadcrumbType = Omit<BreadcrumbFragment, 'slug'> & {
+  slug: string | undefined; // address of the page, undefined for the current page if its breadcrumb has no address (e.g. stores or order detail)
+};
+```
+
 ## GtmPageInfoInterface
 
 Interface representing basic information about a web page.
@@ -25,7 +35,7 @@ export type GtmPageInfoInterface<
 > = ExtendedPageProperties & {
   type: PageType; // type of the page, can be GtmPageType.category_detail or GtmPageType.seo_category_detail, GtmPageType.blog_article_detail or GtmPageType.brand_detail
   pageId: string; // unique identifier of the page
-  breadcrumbs: BreadcrumbFragment[]; // breadcrumbs to the current page
+  breadcrumbs: GtmBreadcrumbType[]; // breadcrumbs to the current page
 };
 ```
 
@@ -114,9 +124,9 @@ Object representing information about a user's cart.
 export type GtmCartInfoType = {
   abandonedCartUrl: string | undefined; // URL of the cart which can be used for recovery of an abandoned cart, optional
   currencyCode: string; // the code of the currency used on the domain
-  valueWithoutVat: number; // total value of the cart without VAT
-  valueWithVat: number; // total value of the cart with VAT
-  products: GtmCartItemType[] | undefined; // array of products in the cart, if available
+  valueWithoutVat: number | null; // total value of the cart without VAT, null when prices are hidden for the user
+  valueWithVat: number | null; // total value of the cart with VAT, null when prices are hidden for the user
+  products: GtmCartProductOrServiceType[] | undefined; // array of products and additional services in the cart, if available
   promoCodes?: string[]; // array of promo codes applied to the cart, optional
 };
 ```
@@ -143,6 +153,25 @@ export type GtmUserInfoType = {
 };
 ```
 
+## GtmUserEntryInfoType
+
+The object represents information about the user in registration and login events.
+
+```ts
+export type GtmUserEntryInfoType = {
+  id?: string; // ID of the user, optional
+  email?: string; // email of the user, optional
+  firstName?: string; // first name of the user, optional
+  lastName?: string; // last name of the user, optional
+  loginType?: TypeLoginTypeEnum; // the way the user logged in (e.g. web or a social network), optional
+  externalId?: string | null; // ID of the user in the social network used for the login, optional
+  companyName: string | undefined; // company name of the user, undefined for a user without a company
+  companyNumber: string | undefined; // company number of the user, undefined for a user without a company
+  companyVatNumber: string | undefined; // company VAT number of the user, undefined for a user without a company
+  newsletterSubscription: boolean; // whether the user is subscribed to the newsletter
+};
+```
+
 ## GtmConsentInfoType
 
 The object represents a user's consent for tracking in different categories.
@@ -165,12 +194,12 @@ export type GtmProductInterface = {
   name: string; // product name
   availability: string; // product availability status
   flags: string[]; // array of product flags
-  priceWithoutVat: number; // product price without VAT
-  priceWithVat: number; // product price with VAT
-  vatAmount: number; // VAT amount
+  priceWithoutVat: number | null; // product price without VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
+  priceWithVat: number | null; // product price with VAT, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
+  vatAmount: number | null; // VAT amount, null when the price is hidden (the user cannot see prices or the product is sold upon inquiry)
   sku: string; // product catalog number
   url: string; // product URL
-  brand: string; // product brand name
+  brand: string | undefined; // product brand name, undefined for a product without a brand
   categories: string[]; // array of product categories
   productType: GtmProductType; // type of the product, gift vouchers are reported as "voucher"
   imageUrl?: string; // optional product image URL
@@ -202,7 +231,33 @@ Type that extends GtmListedProductType and adds a required quantity property, re
 ```ts
 export type GtmCartItemType = GtmListedProductType & {
   quantity: number; // product quantity in the cart
+  variant?: string; // parameters of the variant (e.g. Color: red; Size: 60 cm), not filled for other products
 };
+```
+
+## GtmServiceCartItemType
+
+Type that represents an additional service of the products in the cart. It does not extend GtmProductInterface, so it contains only the properties below.
+
+```ts
+export type GtmServiceCartItemType = {
+  id: number; // ID of the additional service
+  sku: string; // catalog number of the additional service
+  productType: 'service'; // distinguishes the additional service from the products
+  name: string; // name of the additional service
+  sourceProductIds: number[]; // IDs of the products the additional service was ordered with
+  priceWithoutVat: number | null; // price of the additional service without VAT, null when prices are hidden for the user
+  priceWithVat: number | null; // price of the additional service with VAT, null when prices are hidden for the user
+  quantity: number; // quantity of the additional service
+};
+```
+
+## GtmCartProductOrServiceType
+
+One item of the `products` array in the events related to the cart and order, either a product or an additional service.
+
+```ts
+export type GtmCartProductOrServiceType = GtmCartItemType | GtmServiceCartItemType;
 ```
 
 ## GtmShippingInfoType
@@ -211,7 +266,7 @@ Type that represents extra transport details.
 
 ```ts
 export type GtmShippingInfoType = {
-  transportDetail: string; // transport method details
+  transportDetail: string | undefined; // the name and address of the selected pickup place with the country code (e.g. CZ), undefined for a transport without a pickup place
   transportExtra: string[]; // array of extra transport details
 };
 ```

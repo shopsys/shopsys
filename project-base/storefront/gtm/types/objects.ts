@@ -18,10 +18,14 @@ export type GtmReviewConsentsType = {
     heureka: boolean;
 };
 
+export type GtmBreadcrumbType = Omit<TypeBreadcrumbFragment, 'slug'> & {
+    slug: string | undefined;
+};
+
 export type GtmPageInfoInterface<PageType = GtmPageType, ExtendedPageProperties = object> = ExtendedPageProperties & {
     type: PageType;
     pageId: string;
-    breadcrumbs: TypeBreadcrumbFragment[];
+    breadcrumbs: GtmBreadcrumbType[];
 };
 
 export type GtmCategoryDetailPageInfoType = GtmPageInfoInterface<
@@ -118,10 +122,10 @@ export type GtmProductInterface = {
     flags: string[];
     priceWithoutVat: number | null;
     priceWithVat: number | null;
-    vatAmount: number;
+    vatAmount: number | null;
     sku: string;
     url: string;
-    brand: string;
+    brand: string | undefined;
     categories: string[];
     productType: GtmProductType;
     zboziCategory?: string;
@@ -153,7 +157,7 @@ export type GtmServiceCartItemType = {
 export type GtmCartProductOrServiceType = GtmCartItemType | GtmServiceCartItemType;
 
 export type GtmShippingInfoType = {
-    transportDetail: string;
+    transportDetail: string | undefined;
     transportExtra: string[];
 };
 
@@ -164,7 +168,8 @@ export type GtmUserEntryInfoType = {
     lastName?: string;
     loginType?: TypeLoginTypeEnum;
     externalId?: string | null;
-    companyName?: string;
-    companyNumber?: string;
-    companyVatNumber?: string;
+    companyName: string | undefined;
+    companyNumber: string | undefined;
+    companyVatNumber: string | undefined;
+    newsletterSubscription: boolean;
 };

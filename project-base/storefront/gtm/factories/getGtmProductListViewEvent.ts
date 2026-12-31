@@ -16,7 +16,7 @@ export const getGtmProductListViewEvent = (
     event: GtmEventType.product_list_view,
     ecommerce: {
         listName: gtmProductListName,
-        LuigiListName: isLuigisSlider ? 'user_click_based' : '',
+        LuigiListName: isLuigisSlider ? 'user_click_based' : undefined,
         products: products.map((product, index) => {
             const listedProductIndex = (currentPageWithLoadMore - 1) * pageSize + index;
 

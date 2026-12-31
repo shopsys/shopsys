@@ -19,6 +19,11 @@ const payment = {
 
 const cart = {
     totalPrice: {
+        priceWithoutVat: '114.00',
+        priceWithVat: '137.94',
+        vatAmount: '23.94',
+    },
+    totalItemsPrice: {
         priceWithoutVat: '100.00',
         priceWithVat: '121.00',
         vatAmount: '21.00',
@@ -66,6 +71,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
             '202600001',
             undefined,
             domainConfig,
+            null,
         );
 
         expect(result.products).toEqual([
@@ -121,6 +127,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
             '202600001',
             undefined,
             domainConfig,
+            null,
         );
 
         expect(result.products).toEqual([
@@ -130,7 +137,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
         ]);
     });
 
-    test('should include payment, transport and discount order values', () => {
+    test('should report transport and payment prices separately from the order value', () => {
         const result = getGtmCreateOrderEventOrderPart(
             cart,
             payment,
@@ -138,21 +145,24 @@ describe('getGtmCreateOrderEventOrderPart', () => {
             '202600001',
             getGtmReviewConsents(true),
             domainConfig,
+            null,
         );
 
         expect(result).toMatchObject({
-            currency: 'EUR',
+            currencyCode: 'EUR',
             id: '202600001',
-            value: 100,
-            valueWithTax: 121,
-            valueTax: 21,
+            valueWithoutVat: 100,
+            valueWithVat: 121,
+            vatAmount: 21,
             paymentPriceWithoutVat: 10,
             paymentPriceWithVat: 12.1,
             transportPriceWithoutVat: 4,
             transportPriceWithVat: 4.84,
             transportType: 'Packetery',
-            discountAmount: 5,
-            discountAmountWithTax: 5,
+            transportDetail: undefined,
+            transportExtra: [],
+            discountAmountWithoutVat: 5,
+            discountAmountWithVat: 5,
             promoCodes: ['PROMO'],
             coupons: ['PROMO'],
             paymentType: 'Credit card',
@@ -168,10 +178,10 @@ describe('getGtmCreateOrderEventOrderPart', () => {
         const result = getGtmCreateOrderEventOrderPart(
             {
                 ...cart,
-                totalPrice: {
+                totalItemsPrice: {
                     priceWithoutVat: '***',
                     priceWithVat: '***',
-                    vatAmount: '0',
+                    vatAmount: '***',
                 },
                 totalDiscountPrice: {
                     priceWithoutVat: '***',
@@ -184,6 +194,7 @@ describe('getGtmCreateOrderEventOrderPart', () => {
                         priceWithVat: '***',
                     },
                 },
+                giftVouchers: [{ code: 'VOUCHER-1', valueWithoutVat: '***', valueWithVat: '***', productName: null }],
             },
             {
                 ...payment,
@@ -196,16 +207,20 @@ describe('getGtmCreateOrderEventOrderPart', () => {
             '202600001',
             getGtmReviewConsents(false),
             domainConfig,
+            null,
         );
 
-        expect(result.value).toBeNull();
-        expect(result.valueWithTax).toBeNull();
+        expect(result.valueWithoutVat).toBeNull();
+        expect(result.valueWithVat).toBeNull();
+        expect(result.vatAmount).toBeNull();
         expect(result.paymentPriceWithoutVat).toBeNull();
         expect(result.paymentPriceWithVat).toBeNull();
         expect(result.transportPriceWithoutVat).toBeNull();
         expect(result.transportPriceWithVat).toBeNull();
-        expect(result.discountAmount).toBeNull();
-        expect(result.discountAmountWithTax).toBeNull();
+        expect(result.discountAmountWithoutVat).toBeNull();
+        expect(result.discountAmountWithVat).toBeNull();
+        expect(result.voucherAmountWithoutVat).toBeNull();
+        expect(result.voucherAmountWithVat).toBeNull();
         expect(result.reviewConsents).toEqual({
             google: false,
             seznam: false,
@@ -214,16 +229,16 @@ describe('getGtmCreateOrderEventOrderPart', () => {
     });
 
     test('should omit review consents when they are not available on the current domain', () => {
-        const result = getGtmCreateOrderEventOrderPart(cart, payment, [], '202600001', undefined, domainConfig);
+        const result = getGtmCreateOrderEventOrderPart(cart, payment, [], '202600001', undefined, domainConfig, null);
 
         expect(result).not.toHaveProperty('reviewConsents');
     });
 
     test('should report zero voucher values and no voucher names without applied vouchers', () => {
-        const result = getGtmCreateOrderEventOrderPart(cart, payment, [], '202600001', undefined, domainConfig);
+        const result = getGtmCreateOrderEventOrderPart(cart, payment, [], '202600001', undefined, domainConfig, null);
 
-        expect(result.voucherAmount).toBe(0);
-        expect(result.voucherAmountWithTax).toBe(0);
+        expect(result.voucherAmountWithoutVat).toBe(0);
+        expect(result.voucherAmountWithVat).toBe(0);
         expect(result.voucherName).toEqual([]);
     });
 
@@ -253,10 +268,49 @@ describe('getGtmCreateOrderEventOrderPart', () => {
             '202600001',
             undefined,
             domainConfig,
+            null,
         );
 
-        expect(result.voucherAmount).toBe(50.5);
-        expect(result.voucherAmountWithTax).toBe(56.8);
+        expect(result.voucherAmountWithoutVat).toBe(50.5);
+        expect(result.voucherAmountWithVat).toBe(56.8);
         expect(result.voucherName).toEqual(['Electronic gift voucher 1000 CZK', 'VOUCHER-2']);
+    });
+
+    test('should describe the selected pickup place as the transport detail', () => {
+        const pickupPlace = {
+            name: 'Store Ostrava',
+            street: 'Hlavni 1',
+            city: 'Ostrava',
+            postcode: '70200',
+            country: { name: 'Czech Republic', code: 'CZ' },
+        } as any;
+
+        const result = getGtmCreateOrderEventOrderPart(
+            cart,
+            payment,
+            [],
+            '202600001',
+            undefined,
+            domainConfig,
+            pickupPlace,
+        );
+
+        expect(result.transportDetail).toBe('Store Ostrava, Hlavni 1, Ostrava, CZ, 70200');
+        expect(result.transportExtra).toEqual([]);
+    });
+
+    test('should send undefined transport values for an order without transport', () => {
+        const result = getGtmCreateOrderEventOrderPart(
+            { ...cart, transport: null },
+            payment,
+            [],
+            '202600001',
+            undefined,
+            domainConfig,
+            null,
+        );
+
+        expect(result).toHaveProperty('transportType', undefined);
+        expect(result).toHaveProperty('transportDetail', undefined);
     });
 });
