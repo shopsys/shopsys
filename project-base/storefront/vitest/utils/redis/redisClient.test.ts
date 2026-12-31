@@ -1,3 +1,5 @@
+import { setImmediate } from 'node:timers/promises';
+import { withScope } from '@sentry/nextjs';
 import { IncomingMessage, ServerResponse } from 'http';
 import { Socket } from 'net';
 import { createClient } from 'redis';
@@ -7,6 +9,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 vi.mock('redis', () => ({ createClient: vi.fn() }));
 vi.mock('utils/errors/logException', () => ({ logException: vi.fn() }));
+const sentryScope = vi.hoisted(() => ({ setLevel: vi.fn(), setFingerprint: vi.fn() }));
+vi.mock('@sentry/nextjs', () => ({ withScope: vi.fn((callback) => callback(sentryScope)) }));
 
 describe('shared Redis connection', () => {
     let finishConnecting: () => void;
@@ -47,6 +51,14 @@ describe('shared Redis connection', () => {
         vi.unstubAllGlobals();
         vi.unstubAllEnvs();
     });
+
+    const emitClientEvent = (event: string, ...args: unknown[]) => {
+        for (const [name, handler] of client.on.mock.calls) {
+            if (name === event) {
+                handler(...args);
+            }
+        }
+    };
 
     const connectInBackground = async () => {
         expect(await getRedisClient()).toBeUndefined();
@@ -245,5 +257,50 @@ describe('shared Redis connection', () => {
         expect(reconnectStrategy(0, error)).toBe(100);
         expect(reconnectStrategy(10, error)).toBe(1100);
         expect(reconnectStrategy(11, error)).toBe(false);
+    });
+
+    test('reports an unavailable Redis once until a connection becomes ready again', async () => {
+        const refused = new Error('connect ECONNREFUSED');
+        const timedOut = new Error('Connection timeout');
+        await getRedisClient();
+        await vi.waitFor(() => expect(client.connect).toHaveBeenCalledTimes(1));
+        failConnecting(refused);
+        await vi.waitFor(() => expect(logException).toHaveBeenCalledWith(refused));
+
+        now += 3000;
+        await getRedisClient();
+        await vi.waitFor(() => expect(client.connect).toHaveBeenCalledTimes(2));
+        failConnecting(timedOut);
+        // Let the failed attempt start its cooldown before the clock moves past it.
+        await setImmediate();
+        now += 3000;
+        await getRedisClient();
+        await vi.waitFor(() => expect(client.connect).toHaveBeenCalledTimes(3));
+        emitClientEvent('ready');
+        finishConnecting();
+        await vi.waitFor(async () => expect(await getRedisClient()).toBe(client));
+
+        expect(logException).toHaveBeenCalledOnce();
+        expect(withScope).toHaveBeenCalledOnce();
+        expect(sentryScope.setLevel).toHaveBeenCalledWith('warning');
+        expect(sentryScope.setFingerprint).toHaveBeenCalledWith(['redis-connection']);
+    });
+
+    test('reports a lost connection once across reconnect attempts and again after a recovery', async () => {
+        const closed = new Error('Socket closed unexpectedly');
+        const refused = new Error('connect ECONNREFUSED');
+        const timedOut = new Error('Connection timeout');
+        await connectInBackground();
+
+        emitClientEvent('error', closed);
+        emitClientEvent('error', refused);
+        emitClientEvent('error', refused);
+        expect(logException).toHaveBeenCalledOnce();
+        expect(logException).toHaveBeenCalledWith(closed);
+
+        emitClientEvent('ready');
+        emitClientEvent('error', timedOut);
+        expect(logException).toHaveBeenCalledTimes(2);
+        expect(logException).toHaveBeenLastCalledWith(timedOut);
     });
 });

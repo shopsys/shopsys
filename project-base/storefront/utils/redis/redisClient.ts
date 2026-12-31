@@ -1,3 +1,4 @@
+import { withScope } from '@sentry/nextjs';
 import type { ServerResponse } from 'http';
 import { logException } from 'utils/errors/logException';
 import { isServerTimingEnabled, recordServerTiming } from 'utils/serverSide/serverTiming';
@@ -17,11 +18,27 @@ type RedisState = {
     connectionWait?: Promise<AppRedisClient | undefined>;
     retryAfter: number;
     connectionTimings?: RedisConnectionTimings;
+    isOutageReported?: boolean;
 };
 
 type GlobalRedis = typeof globalThis & { __shopsysRedis?: RedisState };
 
-const createAndConnectRedisClient = async (timings?: RedisConnectionTimings) => {
+// An outage emits many connection errors with varying messages, so it is reported once as a single Sentry issue.
+const reportConnectionError = (state: RedisState, error: unknown) => {
+    if (state.isOutageReported) {
+        return;
+    }
+
+    state.isOutageReported = true;
+    withScope((scope) => {
+        // Requests fall back to the backend during an outage, so only caching is degraded.
+        scope.setLevel('warning');
+        scope.setFingerprint(['redis-connection']);
+        logException(error);
+    });
+};
+
+const createAndConnectRedisClient = async (state: RedisState, timings?: RedisConnectionTimings) => {
     const importStartedAt = timings ? performance.now() : 0;
     const { createClient } = await import('redis');
     if (timings) {
@@ -44,10 +61,15 @@ const createAndConnectRedisClient = async (timings?: RedisConnectionTimings) => 
     });
 
     client.on('error', (error) => {
-        // Initial connection failures are logged by the caller handling connect()'s rejection.
+        // Initial connection failures are reported by the caller handling connect()'s rejection.
         if (allowReconnect) {
-            logException(error);
+            reportConnectionError(state, error);
         }
+    });
+
+    // Fires after the initial connection and after every automatic reconnect.
+    client.on('ready', () => {
+        state.isOutageReported = false;
     });
 
     if (timings) {
@@ -98,13 +120,13 @@ export const getRedisClient = async (
             // A busy event loop can delay the timeout; a slow connection still finishes in the background.
             const timings: RedisConnectionTimings | undefined = isServerTimingEnabled() ? {} : undefined;
             state.connectionTimings = timings;
-            state.connecting = createAndConnectRedisClient(timings)
+            state.connecting = createAndConnectRedisClient(state, timings)
                 .then((client) => {
                     state.client = client;
                 })
                 .catch((error) => {
                     state.retryAfter = Date.now() + REDIS_RETRY_COOLDOWN_MS;
-                    logException(error);
+                    reportConnectionError(state, error);
                 })
                 .finally(() => {
                     state.connecting = undefined;
