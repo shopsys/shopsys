@@ -8,11 +8,10 @@ import { useGtmPromotionListViewEvent } from 'gtm/utils/pageReadyEvents/useGtmPr
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
 import { AdvertImage } from './AdvertImage';
-
-type PositionNameType = 'footer' | 'header' | 'cartPreview' | 'productListSecondRow';
+import { AdvertPositionNameType, getAdvertsQueryVariables } from './getAdvertsQueryVariables';
 
 type AdvertsProps = {
-    positionName: PositionNameType;
+    positionName: AdvertPositionNameType;
     withWebline?: boolean;
     currentCategory?: TypeCategoryDetailFragment;
     isSingle?: boolean;
@@ -55,10 +54,7 @@ export const Adverts: FC<AdvertsProps> = ({ positionName, withWebline, currentCa
     const [randomSeed] = useState(() => Math.random());
 
     const [{ data: advertsData }] = useAdvertsQuery({
-        variables: {
-            categoryUuid: currentCategory?.uuid || null,
-            positionNames: getPositionNames(positionName),
-        },
+        variables: getAdvertsQueryVariables(positionName, currentCategory?.uuid),
     });
 
     const displayedAdverts = useMemo(() => {
@@ -105,16 +101,4 @@ export const Adverts: FC<AdvertsProps> = ({ positionName, withWebline, currentCa
     }
 
     return content;
-};
-
-const getPositionNames = (positionName: PositionNameType) => {
-    if (positionName === 'header' || positionName === 'footer') {
-        return ['header', 'footer'];
-    }
-
-    if (positionName === 'productListSecondRow') {
-        return ['productListSecondRow'];
-    }
-
-    return ['cartPreview'];
 };

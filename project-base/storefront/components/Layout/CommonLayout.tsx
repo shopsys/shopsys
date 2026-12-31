@@ -2,7 +2,7 @@ import { BreadcrumbsMetadata } from 'components/Basic/Head/BreadcrumbsMetadata';
 import { SeoMeta } from 'components/Basic/Head/SeoMeta';
 import { Adverts } from 'components/Blocks/Adverts/Adverts';
 import { SkeletonManager } from 'components/Blocks/Skeleton/SkeletonManager';
-import { FOOTER_THEME, HEADER_THEME } from 'config/theme';
+import { HEADER_THEME } from 'config/theme';
 import { TIDs } from 'cypress/tids';
 import { TypeBreadcrumbFragment } from 'graphql/requests/breadcrumbs/fragments/BreadcrumbFragment.generated';
 import { TypeHreflangLinksFragment } from 'graphql/requests/hreflangLinks/fragments/HreflangLinksFragment.generated';
@@ -21,7 +21,6 @@ import { CanonicalQueryParameters } from 'utils/seo/generateCanonicalUrl';
 import { useSeo } from 'utils/seo/useSeo';
 import { Breadcrumbs } from './Breadcrumbs/Breadcrumbs';
 import { DeferredFooter } from './Footer/DeferredFooter';
-import { DeferredNewsletterForm } from './Footer/NewsletterForm/DeferredNewsletterForm';
 import { AccessibilityNavigation } from './Header/AccessibilityNavigation/AccessibilityNavigation';
 import { Header } from './Header/Header';
 import { DeferredNavigation } from './Header/Navigation/DeferredNavigation';
@@ -175,7 +174,7 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                 </header>
 
                 <main
-                    className="scroll-mt-fixed-header mt-4 mb-10 flex flex-col focus-visible:outline-hidden"
+                    className="scroll-mt-fixed-header mt-4 mb-10 flex flex-col focus-visible:outline-hidden [&:has([data-hide-footer])+footer]:invisible"
                     id="main-content"
                     tabIndex={-1}
                     aria-label={
@@ -202,16 +201,7 @@ export const CommonLayout: FC<CommonLayoutProps> = ({
                     )}
                 </main>
 
-                <footer
-                    data-footer-theme={FOOTER_THEME}
-                    data-tid={TIDs.site_footer}
-                    aria-label={t('Site information and navigation', { ns: 'accessibility' })}
-                    className="bg-footer-background text-footer-foreground mt-auto h-fit"
-                >
-                    <DeferredNewsletterForm />
-
-                    <DeferredFooter />
-                </footer>
+                <DeferredFooter />
             </div>
 
             <MobileBottomLayer>{!isPageLoading && !isFetchingData && bottomContent}</MobileBottomLayer>

@@ -6,6 +6,7 @@ import { NavigationQueryDocument } from 'graphql/requests/navigation/queries/Nav
 import { NotificationBarsDocument } from 'graphql/requests/notificationBars/queries/NotificationBarsQuery.generated';
 import { SeoPageQueryDocument } from 'graphql/requests/seoPage/queries/SeoPageQuery.generated';
 import { SettingsQueryDocument } from 'graphql/requests/settings/queries/SettingsQuery.generated';
+import { TransportsImageDocument } from 'graphql/requests/transports/queries/TransportsImage.generated';
 import { TypeArticlePlacementTypeEnum } from 'graphql/types';
 import { Client } from 'urql';
 import { prefetchLayoutQueries } from 'utils/serverSide/prefetchLayoutQueries';
@@ -87,9 +88,10 @@ describe('prefetchLayoutQueries', () => {
                 },
             },
             { query: AdvertsQueryDocument, variables: { positionNames: ['header', 'footer'], categoryUuid: null } },
+            { query: TransportsImageDocument, variables: undefined },
             { query: SettingsQueryDocument, variables: undefined },
         ]);
-        expect(result.resolvedQueries).toHaveLength(6);
+        expect(result.resolvedQueries).toHaveLength(7);
         expect(result.seoPageSlug).toBeNull();
     });
 
@@ -108,7 +110,7 @@ describe('prefetchLayoutQueries', () => {
             query: CurrentCustomerUserQueryDocument,
             variables: undefined,
         });
-        expect(result.resolvedQueries).toHaveLength(6);
+        expect(result.resolvedQueries).toHaveLength(7);
     });
 
     test('fetches only customer and additional queries on client-side data request', async () => {
@@ -145,7 +147,7 @@ describe('prefetchLayoutQueries', () => {
             query: SeoPageQueryDocument,
             variables: { pageSlug: 'seo-slug' },
         });
-        expect(result.resolvedQueries).toHaveLength(7);
+        expect(result.resolvedQueries).toHaveLength(8);
         expect(result.seoPageSlug).toBe('seo-slug');
     });
 });

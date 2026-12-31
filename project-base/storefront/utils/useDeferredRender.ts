@@ -35,7 +35,14 @@ export const useDeferredRender = (place: DeferPlace) => {
     const router = useRouter();
     const page = getDeferPage(router);
     const isDeferredPage = page !== 'non_deferred';
-    const [shouldRender, setShouldRender] = useState(!shouldUseDefer || !isDeferredPage || hadClientSideNavigation);
+    return useDelayedRender(
+        !shouldUseDefer || !isDeferredPage || hadClientSideNavigation,
+        isDeferredPage ? getDeferByPageAndPlace(page, place) : 0,
+    );
+};
+
+export const useDelayedRender = (initiallyReady: boolean, delay: number) => {
+    const [shouldRender, setShouldRender] = useState(initiallyReady);
 
     useEffect(() => {
         if (shouldRender) {
@@ -58,26 +65,22 @@ export const useDeferredRender = (place: DeferPlace) => {
     }, [shouldRender]);
 
     useEffect(() => {
-        let timer: NodeJS.Timeout | undefined;
-
-        if (!shouldRender) {
-            if (page === 'non_deferred') {
-                setShouldRender(true);
-            } else {
-                const defer = getDeferByPageAndPlace(page, place);
-
-                timer = setTimeout(() => {
-                    startTransition(() => {
-                        setShouldRender(true);
-                    });
-                }, defer);
-            }
+        if (shouldRender) {
+            return;
         }
 
-        return () => {
-            clearTimeout(timer);
-        };
-    }, [page, place, shouldRender]);
+        if (!delay) {
+            setShouldRender(true);
+
+            return;
+        }
+
+        const timer = setTimeout(() => {
+            startTransition(() => setShouldRender(true));
+        }, delay);
+
+        return () => clearTimeout(timer);
+    }, [delay, shouldRender]);
 
     return shouldRender;
 };
