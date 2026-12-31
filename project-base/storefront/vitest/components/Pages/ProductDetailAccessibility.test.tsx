@@ -3,6 +3,7 @@ import { ProductDetailFilesSection } from 'components/Pages/ProductDetail/Produc
 import { ProductDetailParametersSection } from 'components/Pages/ProductDetail/ProductDetailSections/ProductDetailParametersSection';
 import { ProductDetailStickyAction } from 'components/Pages/ProductDetail/ProductDetailSections/ProductDetailStickyAction';
 import { TypeFileFragment } from 'graphql/requests/files/fragments/FileFragment.generated';
+import { TypeMainVariantDetailFragment } from 'graphql/requests/products/fragments/MainVariantDetailFragment.generated';
 import { TypeProductDetailFragment } from 'graphql/requests/products/fragments/ProductDetailFragment.generated';
 import { TypeParameterTypeEnum } from 'graphql/types';
 import { createRef } from 'react';
@@ -22,7 +23,9 @@ vi.mock('components/Blocks/Product/ProductAvailability', () => ({
 }));
 
 vi.mock('components/Blocks/Product/ProductPrice', () => ({
-    ProductPrice: () => <span>€139.96</span>,
+    ProductPrice: ({ isPriceFromVisible }: { isPriceFromVisible?: boolean }) => (
+        <span>{isPriceFromVisible ? 'From €139.96' : '€139.96'}</span>
+    ),
 }));
 
 vi.mock('components/Pages/ProductDetail/ProductDetailAddToCart/DeferredProductDetailAddToCart', () => ({
@@ -166,5 +169,29 @@ describe('Product detail accessibility', () => {
 
         expect(screen.getAllByText('In stock')).toHaveLength(2);
         expect(screen.queryByText(/Ready to ship/)).not.toBeInTheDocument();
+    });
+
+    test('keeps the hidden floating sticky action rendered for its slide-out but unreachable', () => {
+        const { container, rerender } = render(
+            <ProductDetailStickyAction isVisible={false} placement="floating" product={product} />,
+        );
+        const stickyAction = container.firstElementChild;
+
+        expect(stickyAction).toHaveAttribute('inert');
+        expect(stickyAction).not.toHaveClass('hidden');
+
+        rerender(<ProductDetailStickyAction isVisible placement="floating" product={product} />);
+
+        expect(stickyAction).not.toHaveAttribute('inert');
+    });
+
+    test('offers the variant choice with a starting price instead of adding a main variant to the cart', () => {
+        const mainVariant = { ...product, __typename: 'MainVariant' } as unknown as TypeMainVariantDetailFragment;
+
+        render(<ProductDetailStickyAction isVisible placement="floating" product={mainVariant} />);
+
+        expect(screen.getByText('From €139.96')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Choose a variant' })).toHaveAttribute('href', '#product-variants');
+        expect(screen.queryByRole('button', { name: 'Add to cart' })).not.toBeInTheDocument();
     });
 });
