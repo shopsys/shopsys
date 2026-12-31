@@ -1,5 +1,4 @@
 {% extends '@ShopsysAdministration/content/customer/user/detail.html.twig' %}
-{% import '@ShopsysAdministration/content/customer/loginAsUserLinkMacro.html.twig' as loginAsUserLinkMacro %}
 
 {% block title %}- {{ 'Editing customer'|trans }} - {{ customerUser.customerUserfullName }}{% endblock %}
 
@@ -7,7 +6,7 @@
 {% block h1 %}{{ customerUser.customerUserfullName }}{% endblock %}
 
 {% block btn %}
-    {{ loginAsUserLinkMacro.loginAsUserLink(customerUser) }}
+    {% include '@ShopsysAdministration/content/customer/_userActions.html.twig' with {customerUser: customerUser} only %}
 {% endblock %}
 
 {% block main_content %}

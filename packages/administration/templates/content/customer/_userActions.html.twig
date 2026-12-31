@@ -1,0 +1,13 @@
+{% import '@ShopsysAdministration/content/customer/loginAsUserLinkMacro.html.twig' as loginAsUserLinkMacro %}
+
+{{ loginAsUserLinkMacro.loginAsUserLink(customerUser) }}
+{% if can_edit(constant('Shopsys\\FrameworkBundle\\Component\\Security\\Role\\AdminRoleConstant::ROLE_CUSTOMER')) %}
+    <a class="btn btn-light"
+       href="{{ protectedUrl('admin_customer_send_reset_password', {id: customerUser.id}) }}"
+       data-confirm-window
+       data-confirm-message="{{ 'This will send an email to customer user for resetting password. Do you really want to send it ?'|trans }}"
+    >
+        {{ ux_icon('letter') }}
+        <span>{{ 'Reset password'|trans }}</span>
+    </a>
+{% endif %}
