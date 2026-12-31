@@ -78,6 +78,22 @@ describe('client instrumentation', () => {
         }
     });
 
+    test('ignores only failed loads of on-demand Google Maps modules', async () => {
+        await import('instrumentation-client');
+        const ignoreErrors = vi.mocked(Sentry.init).mock.calls[0][0]?.ignoreErrors ?? [];
+        const isIgnored = (message: string) => {
+            const matchesMessage = (pattern: string | RegExp) =>
+                pattern instanceof RegExp ? pattern.test(message) : message.includes(pattern);
+
+            return ignoreErrors.some(matchesMessage);
+        };
+
+        expect(isIgnored('Could not load "util".')).toBe(true);
+        expect(isIgnored('Could not load "map".')).toBe(true);
+        expect(isIgnored('The Google Maps JavaScript API could not load.')).toBe(false);
+        expect(isIgnored('Could not load "util". Retry failed in StoreMap')).toBe(false);
+    });
+
     test('does not initialize integrations without a DSN', async () => {
         config.sentryDsn = '';
         config.sentryFeedbackEnable = true;

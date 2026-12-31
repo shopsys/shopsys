@@ -272,8 +272,8 @@ describe('getErrorExchange', () => {
     });
 
     test('preserves the network error details when a mutation fails', async () => {
-        const networkError = new TypeError('Failed to fetch');
-        const error = new CombinedError({ networkError });
+        const networkError = new Error('Bad Gateway');
+        const error = new CombinedError({ networkError, response: new Response(null, { status: 502 }) });
         const operation = {
             key: 1,
             kind: 'mutation',
@@ -295,6 +295,91 @@ describe('getErrorExchange', () => {
             location: 'getErrorExchange.handleErrorMessagesForMutation.AddToCartMutation',
         });
     });
+
+    test.each([
+        {
+            scenario: 'the browser cannot reach the API',
+            query: parse('mutation AddToCartMutation { __typename }'),
+            error: new CombinedError({ networkError: new TypeError('Failed to fetch') }),
+        },
+        {
+            scenario: 'the submitted form is invalid',
+            query: parse('mutation CreateProductReviewMutation { __typename }'),
+            error: new CombinedError({
+                response: new Response(null, { status: 200 }),
+                graphQLErrors: [
+                    {
+                        message: 'validation',
+                        path: ['CreateProductReview'],
+                        extensions: {
+                            validation: { 'input.images[0]': [{ message: 'Type of file is unsupported.', code: 'x' }] },
+                            userCode: null,
+                            code: 500,
+                        },
+                    },
+                ],
+            }),
+        },
+    ])('does not report a mutation to Sentry when $scenario', async ({ query, error }) => {
+        const operation = {
+            key: 1,
+            kind: 'mutation',
+            query,
+            variables: {},
+            context: {},
+        } as Operation;
+        const exchange = getErrorExchange(
+            ((value: string) => value) as never,
+            { url: 'http://example.com' } as never,
+        )({ forward: () => fromValue({ operation, error } as never) } as never);
+
+        const result = await toPromise(exchange(fromValue(operation)));
+
+        expect(result.error).toBe(error);
+        expect(logExceptionMock).not.toHaveBeenCalled();
+    });
+
+    test('still reports a mutation when the server cannot reach the API', async () => {
+        runtime.isClient = false;
+        const operation = {
+            key: 1,
+            kind: 'mutation',
+            query: parse('mutation AddToCartMutation { __typename }'),
+            variables: {},
+            context: {},
+        } as Operation;
+        const error = new CombinedError({ networkError: new TypeError('fetch failed') });
+        const exchange = getErrorExchange(
+            ((value: string) => value) as never,
+            { url: 'http://example.com' } as never,
+        )({ forward: () => fromValue({ operation, error } as never) } as never);
+
+        await toPromise(exchange(fromValue(operation)));
+
+        expect(logExceptionMock).toHaveBeenCalledOnce();
+    });
+
+    test('still shows the user a toast when the browser cannot reach the API', async () => {
+        const operation = {
+            key: 1,
+            kind: 'mutation',
+            query: parse('mutation AddToCartMutation { __typename }'),
+            variables: {},
+            context: {},
+        } as Operation;
+        const error = new CombinedError({ networkError: new TypeError('Failed to fetch') });
+        const exchange = getErrorExchange(
+            ((value: string) => value) as never,
+            { url: 'http://example.com' } as never,
+        )({ forward: () => fromValue({ operation, error } as never) } as never);
+
+        await toPromise(exchange(fromValue(operation)));
+
+        expect(showErrorMessageMock).toHaveBeenCalledWith(expect.any(String), 'product detail page', {
+            errorType: 'add-to-cart-error',
+        });
+    });
+
     test('returns invalid login credentials to the caller without reporting them to Sentry', async () => {
         const operation = {
             key: 1,
@@ -347,7 +432,8 @@ describe('getErrorExchange', () => {
             scenario: 'a network error accompanying invalid credentials',
             query: LoginMutationDocument,
             error: new CombinedError({
-                networkError: new TypeError('Failed to fetch'),
+                networkError: new Error('Bad Gateway'),
+                response: new Response(null, { status: 502 }),
                 graphQLErrors: [
                     { message: 'Log in failed.', extensions: { userCode: 'invalid-credentials', code: 404 } },
                 ],
@@ -362,6 +448,24 @@ describe('getErrorExchange', () => {
                     { message: 'Log in failed.', extensions: { userCode: 'invalid-credentials', code: 404 } },
                 ],
             }),
+        },
+        {
+            scenario: 'an unexpected GraphQL error mixed with a validation error',
+            query: parse('mutation CreateProductReviewMutation { __typename }'),
+            error: new CombinedError({
+                graphQLErrors: [
+                    { message: 'Internal Server Error', extensions: { code: 500 } },
+                    {
+                        message: 'validation',
+                        extensions: { validation: { rating: [{ message: 'Required.', code: 'x' }] } },
+                    },
+                ],
+            }),
+        },
+        {
+            scenario: 'a failure of our own request code without an HTTP response',
+            query: parse('mutation AddToCartMutation { __typename }'),
+            error: new CombinedError({ networkError: new Error('Unable to refresh the access token') }),
         },
         {
             scenario: 'invalid credentials from another mutation',
