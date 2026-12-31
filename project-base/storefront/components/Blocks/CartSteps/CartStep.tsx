@@ -11,6 +11,7 @@ type CartStepProps = {
     label: string;
     onClickHandler: ReturnType<typeof useCartStepNavigation>['handleStepClick'];
     isClickable?: boolean;
+    isUnavailable?: boolean;
 };
 
 export const CartStep: FC<CartStepProps> = ({
@@ -21,9 +22,10 @@ export const CartStep: FC<CartStepProps> = ({
     label,
     onClickHandler,
     isClickable,
+    isUnavailable = false,
 }) => {
     const { t } = useTranslation();
-    const isDisabled = (activeStep === 1 && step === 3 && !isClickable) || activeStep === step;
+    const isDisabled = isUnavailable || (activeStep === 1 && step === 3 && !isClickable) || activeStep === step;
 
     return (
         <li>
@@ -33,7 +35,7 @@ export const CartStep: FC<CartStepProps> = ({
                 tabIndex={0}
                 className={twJoin(
                     'group flex max-w-17.5 flex-col items-center gap-2.5 outline-hidden md:max-w-none lg:flex-row lg:gap-5',
-                    'rounded-md',
+                    'rounded-control',
                     isDisabled ? 'cursor-default' : 'cursor-pointer',
                 )}
                 onClick={() => onClickHandler(step, url, pageType)(activeStep)}

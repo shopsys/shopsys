@@ -75,7 +75,7 @@ const SubMenuItem: FC<SubMenuItemProps> = ({ count, href, icon: Icon, label, onN
         <ExtendedNextLink
             passHref
             aria-label={count ? `${label} (${count})` : label}
-            className="bg-background-more font-secondary text-text-default hover:bg-background-most hover:text-text-default active:bg-background-most flex min-h-12 items-center gap-3 rounded-md px-3 py-3 text-left text-base font-semibold no-underline transition-colors hover:no-underline"
+            className="rounded-control bg-background-more font-secondary text-text-default hover:bg-background-most hover:text-text-default active:bg-background-most flex min-h-12 items-center gap-3 px-3 py-3 text-left text-base font-semibold no-underline transition-colors hover:no-underline"
             href={href}
             type={type}
             onNavigate={onNavigate}

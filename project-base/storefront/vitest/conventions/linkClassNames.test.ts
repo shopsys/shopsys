@@ -1,6 +1,5 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
 import { describe, expect, test } from 'vitest';
+import { findClassNames, getUtility } from './classNames';
 
 /**
  * Text links and text actions get their look from `Link`, `TextButton` (or `getLinkClassName`), so the underline
@@ -8,17 +7,9 @@ import { describe, expect, test } from 'vitest';
  * text or uses a link color outside the shared components has to go through them instead.
  * Cards are not text links and never get an underline. `no-underline` resets stay allowed.
  */
-const STOREFRONT_ROOT = join(__dirname, '..', '..');
-const COMPONENTS_DIRECTORY = join(STOREFRONT_ROOT, 'components');
-
-// Checked on the utility after all variants (`lg:hover:`, `group-hover/name:`, `[&>a]:`) and without the `!` modifier.
 const HAND_WRITTEN_LINK_UTILITY = /^(?:underline|text-link-[a-z-]+)$/;
 
-const isHandWrittenLinkClass = (token: string) => {
-    const utility = token.split(':').at(-1)?.replace(/^!|!$/g, '') ?? '';
-
-    return HAND_WRITTEN_LINK_UTILITY.test(utility);
-};
+const isHandWrittenLinkClass = (token: string) => HAND_WRITTEN_LINK_UTILITY.test(getUtility(token));
 
 const SHARED_LINK_COMPONENT_PATHS = [
     'components/Basic/Link/',
@@ -39,8 +30,9 @@ const OWN_LINK_STYLE_PATHS = new Set([
     // own interactive families with a selected state: sorting tabs, blog category pills, calendar days, accordions
     'components/Blocks/BlogSignpost/BlogSignpostCategoryLink.tsx',
     'components/Blocks/CartSteps/CartStep.tsx',
+    'components/Blocks/Product/ProductsList/ProductListViewModeToggle.tsx',
     'components/Blocks/PromoCode/PromoCode.tsx',
-    'components/Blocks/SortingBar/SortingBarItem.tsx',
+    'components/Blocks/SortingBar/SortingBarTabs.tsx',
     'components/Forms/DatePicker/datePickerUtils.ts',
     'components/Pages/ProductDetail/ProductDetailGallery/ProductDetailGalleryThumbnails.tsx',
 
@@ -62,30 +54,11 @@ const OWN_LINK_STYLE_PATHS = new Set([
     'components/Blocks/IgnoredErrorsManager/IgnoredErrorsManager.tsx',
 ]);
 
-const getTsxFiles = (directory: string): string[] =>
-    readdirSync(directory).flatMap((entry) => {
-        const path = join(directory, entry);
-
-        if (statSync(path).isDirectory()) {
-            return getTsxFiles(path);
-        }
-
-        return path.endsWith('.tsx') || path.endsWith('.ts') ? [path] : [];
-    });
-
-const countHandWrittenLinkClasses = (source: string) =>
-    source.split(/[\s'"`{}(),]+/).filter(isHandWrittenLinkClass).length;
-
 const getHandWrittenLinkClassCounts = (): Record<string, number> =>
     Object.fromEntries(
-        getTsxFiles(COMPONENTS_DIRECTORY)
-            .map((path) => relative(STOREFRONT_ROOT, path))
-            .filter((path) => !SHARED_LINK_COMPONENT_PATHS.some((sharedPath) => path.startsWith(sharedPath)))
-            .map((path): [string, number] => [
-                path,
-                countHandWrittenLinkClasses(readFileSync(join(STOREFRONT_ROOT, path), 'utf8')),
-            ])
-            .filter(([, count]) => count > 0),
+        Object.entries(findClassNames('components', isHandWrittenLinkClass))
+            .filter(([path]) => !SHARED_LINK_COMPONENT_PATHS.some((sharedPath) => path.startsWith(sharedPath)))
+            .map(([path, classNames]) => [path, classNames.length]),
     );
 
 describe('link class names', () => {

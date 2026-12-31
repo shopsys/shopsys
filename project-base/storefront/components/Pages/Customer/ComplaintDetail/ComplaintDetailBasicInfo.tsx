@@ -72,9 +72,7 @@ export const ComplaintDetailBasicInfo: FC<ComplaintDetailBasicInfoProps> = ({ co
                         tid={TIDs.complaint_detail_bank_account_number}
                         title={t('Bank account number')}
                         valueClassName={twMergeCustom(
-                            'xxs:max-w-64 max-w-52 overflow-x-auto overflow-y-hidden whitespace-nowrap sm:max-w-fit',
-                            '[&::-webkit-scrollbar-thumb]:bg-background-most [&::-webkit-scrollbar-thumb]:rounded-full',
-                            '[&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-transparent',
+                            'thin-scrollbar xxs:max-w-64 max-w-52 overflow-x-auto overflow-y-hidden whitespace-nowrap sm:max-w-fit',
                         )}
                     >
                         {complaint.bankAccountNumber}
@@ -82,7 +80,7 @@ export const ComplaintDetailBasicInfo: FC<ComplaintDetailBasicInfoProps> = ({ co
                 )}
             </CustomerRecordCard>
 
-            <div className="bg-background-more flex flex-col gap-4 rounded-xl p-5">
+            <div className="rounded-card bg-background-more flex flex-col gap-4 p-5">
                 <h2 className="h4">{t('Products')}</h2>
 
                 {complaint.items.map((complaintItem) => (

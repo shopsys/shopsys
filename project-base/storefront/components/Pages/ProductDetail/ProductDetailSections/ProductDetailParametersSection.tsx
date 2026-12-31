@@ -8,7 +8,7 @@ import { TypeParameterTypeEnum } from 'graphql/types';
 import { Fragment, RefObject } from 'react';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { ProductDetailSectionHeading } from './ProductDetailSectionHeading';
-import { PRODUCT_DETAIL_SECTIONS_IDS } from './productDetailSectionsConstants';
+import { PRODUCT_DETAIL_SECTION_WIDTH_CLASS_NAME, PRODUCT_DETAIL_SECTIONS_IDS } from './productDetailSectionsConstants';
 
 type ProductDetailParametersSectionProps = {
     parameters: TypeProductDetailFragment['parameters'];
@@ -42,7 +42,7 @@ type ParameterTableProps = {
 
 const ParameterTable = ({ parameters }: ParameterTableProps) => (
     <Table
-        className="border-border-less bg-background-more overflow-hidden rounded-xl border"
+        className="rounded-card border-border-less bg-background-more overflow-hidden border"
         tableClassName="md:table-fixed"
     >
         {parameters.map((parameter) => (
@@ -101,7 +101,7 @@ export const ProductDetailParametersSection = ({ parameters, sectionRef }: Produ
             ref={sectionRef}
             tabIndex={-1}
         >
-            <Webline width="vl">
+            <Webline className={PRODUCT_DETAIL_SECTION_WIDTH_CLASS_NAME} width="vl">
                 <ProductDetailSectionHeading>{t('Parameters')}</ProductDetailSectionHeading>
 
                 {groupParameters.map(({ groupName, groupParameters }) => (

@@ -6,7 +6,7 @@ export const SkeletonModuleCustomerComplaints: FC = () => {
     return (
         <VerticalStack gap="sm">
             {createEmptyArray(3).map((_, index) => (
-                <Skeleton key={index} className="vl:h-40 h-64 rounded-xl sm:h-52" />
+                <Skeleton key={index} className="vl:h-40 rounded-card h-64 sm:h-52" />
             ))}
         </VerticalStack>
     );

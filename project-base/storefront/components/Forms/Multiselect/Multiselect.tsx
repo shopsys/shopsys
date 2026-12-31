@@ -3,6 +3,14 @@ import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { Tag } from 'components/Basic/Tag/Tag';
 import { IconButton } from 'components/Forms/Button/IconButton';
+import { FieldFloatingLabel } from 'components/Forms/Lib/FieldFloatingLabel';
+import {
+    FIELD_HEIGHT_CLASS_NAME,
+    FIELD_KEYBOARD_FOCUS_WITHIN_CLASS_NAME,
+    FIELD_OPEN_CLASS_NAME,
+    FIELD_VALUE_PADDING_CLASS_NAME,
+    getFieldStateClassName,
+} from 'components/Forms/Lib/fieldUtils';
 import { SelectList } from 'components/Forms/Select/SelectList';
 import { ReactNode, useRef, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
@@ -106,17 +114,22 @@ export function MultiSelect<T extends string | number = string>({
         }
     };
 
+    const isLabelRaised =
+        isOpen || !!comboBoxConfig?.searchValue || !!comboBoxConfig?.placeholder || selectedOptions.length > 0;
+
     return (
         <div className={twMergeCustom('flex w-full flex-col gap-4', className)}>
             {!comboBoxConfig && tooltip && <div className="lg:text-md mr-4 flex items-center text-sm">{tooltip}</div>}
             <div className={twMergeCustom('relative w-full', inputWrapperClassName)} ref={ref}>
                 <div
                     className={twMergeCustom(
-                        'group border-input-border-default bg-input-bg-default text-input-text-default hover:border-input-border-hovered flex h-14 justify-between rounded-md border-2',
-                        isOpen && 'border-input-border-active justify-between rounded-b-none',
+                        'group rounded-input flex justify-between',
+                        getFieldStateClassName({ hasError }),
+                        FIELD_HEIGHT_CLASS_NAME,
+                        FIELD_KEYBOARD_FOCUS_WITHIN_CLASS_NAME,
+                        isOpen && FIELD_OPEN_CLASS_NAME,
                         (isDisabled || isLoading) &&
                             'border-input-border-disabled bg-input-bg-disabled text-input-text-disabled pointer-events-none cursor-no-drop',
-                        hasError && 'border-input-border-error hover:border-input-border-error',
                         inputClassName,
                     )}
                 >
@@ -130,44 +143,32 @@ export function MultiSelect<T extends string | number = string>({
                                 value={comboBoxConfig.searchValue}
                                 className={twJoin(
                                     'text-md! size-full bg-transparent px-3 outline-hidden',
-                                    'placeholder:text-input-placeholder-default placeholder:hover:text-input-placeholder-hovered placeholder:focus:text-input-placeholder-active placeholder:disabled:text-input-placeholder-disabled',
+                                    label && FIELD_VALUE_PADDING_CLASS_NAME,
+                                    'placeholder:text-input-placeholder-default placeholder:hover:text-input-placeholder-hovered placeholder:focus:text-input-placeholder-active disabled:placeholder:text-input-placeholder-disabled',
                                     comboBoxConfig.searchInputClassName,
                                 )}
                                 onChange={(e) => handleSearchValueChange(e)}
                                 onClick={handleSearchInputClick}
                             />
-                            <span
-                                className={twJoin(
-                                    'font-secondary text-input-placeholder-default group-hover:text-input-placeholder-hovered pointer-events-none absolute transition-all',
-                                    isOpen || comboBoxConfig.searchValue || selectedOptions.length > 0
-                                        ? 'top-2.25 text-sm'
-                                        : 'text-md top-1/2 left-3 -translate-y-1/2 font-semibold',
-                                )}
-                            >
+                            <FieldFloatingLabel isRaised={isLabelRaised} isRequired={isRequired}>
                                 {label}
-                                {isRequired && <span className="text-input-required-star ml-1">*</span>}
-                            </span>
+                            </FieldFloatingLabel>
                         </>
                     ) : (
                         <button
-                            className="w-full cursor-pointer px-3 pt-5 text-left outline-hidden"
+                            className={twJoin(
+                                'w-full cursor-pointer px-3 text-left outline-hidden',
+                                FIELD_VALUE_PADDING_CLASS_NAME,
+                            )}
                             data-tid={tid}
                             disabled={isDisabled}
                             tabIndex={-1}
                             type="button"
                             onClick={() => setIsOpen((prev) => !prev)}
                         >
-                            <span
-                                className={twJoin(
-                                    'font-secondary text-input-placeholder-default group-hover:text-input-placeholder-hovered absolute transition-all',
-                                    isOpen || selectedOptions.length > 0
-                                        ? 'top-2.25 text-sm'
-                                        : 'text-md top-1/2 -translate-y-1/2 font-semibold',
-                                )}
-                            >
+                            <FieldFloatingLabel isRaised={isOpen || selectedOptions.length > 0} isRequired={isRequired}>
                                 {label}
-                                {isRequired && <span className="text-input-required-star ml-1">*</span>}
-                            </span>
+                            </FieldFloatingLabel>
 
                             {selectedOptions.length > 0 && (
                                 <span className="font-secondary text-input-text-default font-semibold whitespace-nowrap">
@@ -185,9 +186,10 @@ export function MultiSelect<T extends string | number = string>({
 
                     <IconButton
                         Icon={ArrowIcon}
+                        className="self-center"
                         disabled={isDisabled}
                         iconClassName={isOpen ? 'rotate-180' : 'rotate-0'}
-                        shape="rounded"
+                        shape="inset"
                         title={isOpen ? t('Close') : t('Open')}
                         variant="ghost"
                         onClick={handleArrowIconClick}

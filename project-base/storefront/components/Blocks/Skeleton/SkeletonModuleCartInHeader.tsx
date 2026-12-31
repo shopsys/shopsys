@@ -6,7 +6,7 @@ export const SkeletonModuleCartInHeader: FC = () => {
     const { t } = useTranslation();
     return (
         <div className="vl:order-4 order-3 flex">
-            <div className="vl:flex border-header-foreground text-header-foreground hidden h-11 min-w-37 cursor-pointer items-center justify-center gap-x-3 rounded-lg border px-3 no-underline transition-all group-hover:shadow-lg hover:no-underline">
+            <div className="vl:flex rounded-control border-header-foreground text-header-foreground hidden h-11 min-w-37 cursor-pointer items-center justify-center gap-x-3 border px-3 no-underline transition-all group-hover:shadow-lg hover:no-underline">
                 <span className="relative flex text-lg">
                     <CartIcon className="size-6" />
                 </span>
@@ -15,7 +15,7 @@ export const SkeletonModuleCartInHeader: FC = () => {
             <div className="vl:hidden relative">
                 <div
                     className={twJoin(
-                        'flex h-full w-full cursor-pointer items-center justify-center rounded-md border p-3 text-lg no-underline transition-colors hover:no-underline',
+                        'rounded-control flex h-full w-full cursor-pointer items-center justify-center border p-3 text-lg no-underline transition-colors hover:no-underline',
                         'border-button-primary-border-default bg-button-primary-bg-default text-button-primary-text-default',
                     )}
                 >

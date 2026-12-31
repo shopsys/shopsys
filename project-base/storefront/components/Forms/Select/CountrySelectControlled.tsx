@@ -1,4 +1,3 @@
-import { FormColumn } from 'components/Forms/Lib/FormColumn';
 import { FormLine } from 'components/Forms/Lib/FormLine';
 import { FormLineError } from 'components/Forms/Lib/FormLineError';
 import { Select } from 'components/Forms/Select/Select';
@@ -34,6 +33,9 @@ export const CountrySelectControlled: FC<CountrySelectControlledProps> = ({
         fieldState: { error },
     } = useController({ name, control: formProviderMethods.control });
 
+    const selectId = `${formName}-${name}`;
+    const errorId = `${selectId}-error`;
+
     const activeOption = field.value && countriesAsSelectOptions.find((option) => option.value === field.value.value);
 
     const onSelectOption = useCallback(
@@ -65,20 +67,20 @@ export const CountrySelectControlled: FC<CountrySelectControlledProps> = ({
     }, [countriesAsSelectOptions, field.value?.label, field.value?.value, formProviderMethods, name]);
 
     return (
-        <FormColumn>
-            <FormLine width="wide">
-                <Select
-                    activeOption={activeOption}
-                    ariaLabel={t('Select country', { ns: 'accessibility' })}
-                    isDisabled={isDisabled}
-                    isRequired={isRequired}
-                    label={label}
-                    options={countriesAsSelectOptions}
-                    tid={`${formName}-${name}`}
-                    onSelectOption={onSelectOption}
-                />
-                <FormLineError error={error} inputType="select" />
-            </FormLine>
-        </FormColumn>
+        <FormLine>
+            <Select
+                activeOption={activeOption}
+                ariaDescribedBy={error ? errorId : undefined}
+                ariaInvalid={!!error}
+                ariaLabel={t('Select country', { ns: 'accessibility' })}
+                isDisabled={isDisabled}
+                isRequired={isRequired}
+                label={label}
+                options={countriesAsSelectOptions}
+                tid={selectId}
+                onSelectOption={onSelectOption}
+            />
+            <FormLineError error={error} id={errorId} inputType="select" />
+        </FormLine>
     );
 };

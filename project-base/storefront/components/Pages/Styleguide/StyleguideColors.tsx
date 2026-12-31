@@ -133,7 +133,7 @@ const StyleguideTokenBlock: FC<StyleguideTokenBlockProps> = ({ block, children }
 
     return (
         <details className="group">
-            <summary className="bg-background-more hover:bg-background-most flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 transition-colors [&::-webkit-details-marker]:hidden">
+            <summary className="rounded-card bg-background-more hover:bg-background-most flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors [&::-webkit-details-marker]:hidden">
                 <div className="flex flex-wrap items-baseline gap-x-3">
                     <h3 className="text-xl">{block.title}</h3>
                     <span className="text-text-less text-sm">
@@ -209,7 +209,7 @@ const StyleguidePaletteScale: FC<StyleguidePaletteScaleProps> = ({ colorValues, 
 
             <div
                 className={twJoin(
-                    'flex h-14 overflow-hidden rounded-lg',
+                    'rounded-control flex h-14 overflow-hidden',
                     SWATCH_OUTLINE_CLASS_NAME,
                     isTranslucentScale && 'bg-background-dark',
                 )}
@@ -286,7 +286,7 @@ type StyleguidePaletteSwatchProps = { name: string; value: string };
 const StyleguidePaletteSwatch: FC<StyleguidePaletteSwatchProps> = ({ name, value }) => (
     <figure className="flex min-w-0 flex-col gap-1.5 sm:w-40">
         <span
-            className={twJoin('block h-14 overflow-hidden rounded-lg', SWATCH_OUTLINE_CLASS_NAME)}
+            className={twJoin('rounded-control block h-14 overflow-hidden', SWATCH_OUTLINE_CLASS_NAME)}
             style={isTranslucentColor(value) ? TRANSPARENCY_CHECKERBOARD_STYLE : undefined}
         >
             <span className="block size-full" style={{ backgroundColor: value }} />
@@ -331,9 +331,9 @@ const StyleguideColorSwatch: FC<StyleguideColorSwatchProps> = ({ isUnused, name,
     const swatchBackdrop = isTranslucentColor(resolvedValue) ? TRANSLUCENT_SWATCH_BACKDROP : undefined;
 
     return (
-        <div className="border-border-less flex items-center gap-3 rounded-lg border p-2">
+        <div className="rounded-control border-border-less flex items-center gap-3 border p-2">
             <span
-                className="border-border-less size-10 shrink-0 overflow-hidden rounded-md border"
+                className="rounded-detail border-border-less size-10 shrink-0 overflow-hidden border"
                 style={{ backgroundImage: swatchBackdrop }}
             >
                 <span className="block size-full" style={{ backgroundColor: resolvedValue }} />
@@ -345,7 +345,7 @@ const StyleguideColorSwatch: FC<StyleguideColorSwatchProps> = ({ isUnused, name,
                         {name}
                     </code>
                     {isUnused && (
-                        <span className="bg-background-warning shrink-0 rounded-sm px-1 text-[10px] font-semibold uppercase">
+                        <span className="rounded-detail bg-background-warning shrink-0 px-1 text-[10px] font-semibold uppercase">
                             unused
                         </span>
                     )}

@@ -23,6 +23,7 @@ import { StyleguideRadius } from './StyleguideRadius';
 import { StyleguideSelects } from './StyleguideSelects';
 import { StyleguideSpinboxes } from './StyleguideSpinboxes';
 import { StyleguideTables } from './StyleguideTables';
+import { StyleguideTabs } from './StyleguideTabs';
 import { StyleguideToasts } from './StyleguideToasts';
 import { StyleguideTooltips } from './StyleguideTooltips';
 import { StyleguideTypography } from './StyleguideTypography';
@@ -31,6 +32,7 @@ import { ThemeColorBlock } from './themeColors';
 const STYLEGUIDE_GROUPS = [
     'Foundations',
     'Actions',
+    'Navigation',
     'Forms',
     'Feedback and overlays',
     'Data display',
@@ -125,6 +127,14 @@ const getStyleguideSections = (
         description:
             'Text that navigates (Link) or runs an action (TextButton, ShowMoreButton). Placement and tone set the look.',
         content: <StyleguideLinks />,
+    },
+    {
+        id: 'tabs',
+        group: 'Navigation',
+        title: 'Tabs',
+        description:
+            'Tabs switch the order or the visible part of the content on the same page: the product list and review sorting and the product detail sections.',
+        content: <StyleguideTabs />,
     },
     {
         id: 'forms',

@@ -95,7 +95,7 @@ export const MyReviewsContent: FC<MyReviewsContentProps> = ({ paginationScrollTa
             {areMyReviewsFetching || myReviews === undefined ? (
                 <SkeletonModuleCustomerComplaints />
             ) : (
-                <ul className="m-0 flex list-none flex-col p-0">
+                <ul className="m-0 flex list-none flex-col gap-5 p-0">
                     {myReviews.map((productReview) => (
                         <MyReviewItem key={productReview.uuid} productReview={productReview} />
                     ))}

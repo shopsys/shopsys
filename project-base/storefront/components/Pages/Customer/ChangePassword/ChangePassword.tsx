@@ -82,11 +82,12 @@ export const ChangePassword: FC<ChangePasswordProps> = ({ currentCustomerUser })
 
             <FormProvider {...formProviderMethods}>
                 <Form
+                    className="mx-auto w-full max-w-xl"
                     formName={formMeta.formName}
                     onSubmit={formProviderMethods.handleSubmit(onSubmitChangePasswordFormHandler)}
                 >
                     <FormContentWrapper>
-                        <FormBlockWrapper className="border-b-0">
+                        <FormBlockWrapper>
                             <PasswordInputControlled
                                 control={formProviderMethods.control}
                                 formName={formMeta.formName}

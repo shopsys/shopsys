@@ -1,7 +1,7 @@
 import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
 import { CheckmarkIcon } from 'components/Basic/Icon/CheckmarkIcon';
 import { LoaderWithOverlay } from 'components/Basic/Loader/LoaderWithOverlay';
-import { TextButton } from 'components/Basic/TextButton/TextButton';
+import { Button } from 'components/Forms/Button/Button';
 import { GiftVouchersExceedPayableAmountWarning } from 'components/Pages/Order/GiftVouchersExceedPayableAmountWarning';
 import { PacketeryContainer } from 'components/Pages/Order/TransportAndPayment/PacketeryContainer';
 import {
@@ -11,7 +11,6 @@ import {
     usePaymentChangeInSelect,
     useTransportChangeInSelect,
 } from 'components/Pages/Order/TransportAndPayment/transportAndPaymentUtils';
-import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { TIDs } from 'cypress/tids';
 import { AnimatePresence } from 'framer-motion';
 import { TypeTransportWithAvailablePaymentsFragment } from 'graphql/requests/transports/fragments/TransportWithAvailablePaymentsFragment.generated';
@@ -20,8 +19,8 @@ import { KeyboardEvent, MouseEvent, useEffect, useEffectEvent, useMemo, useRef, 
 import { ChangePaymentInCart } from 'utils/cart/useChangePaymentInCart';
 import { ChangeTransportInCart } from 'utils/cart/useChangeTransportInCart';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
+import { useSelectablePayments } from 'utils/cart/useSelectablePayments';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
-import { getIsPaymentWithPaymentGate } from 'utils/mappers/payment';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
 import { isPickupPlaceTransport } from 'utils/transport';
 import { EmailGiftVoucherInfo } from './EmailGiftVoucherInfo';
@@ -63,8 +62,8 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
     cartContainsGiftVoucherProducts,
 }) => {
     const { t } = useTranslation();
-    const { canSeePrices } = useAuthorization();
     const { transport, pickupPlace, payment } = useCurrentCart();
+    const { selectablePayments, giftVoucherPayment, hasNoAvailablePayment } = useSelectablePayments();
     const [selectedTransportGroupUuid, setSelectedTransportGroupUuid] = useState<string | null>(null);
     const [shouldFocusPaymentAfterTransportChange, setShouldFocusPaymentAfterTransportChange] = useState(false);
     const { changePayment, resetPaymentAndGoPayBankSwift } = usePaymentChangeInSelect(changePaymentInCart);
@@ -78,25 +77,12 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
     const shouldDisplayTransportGroups = getShouldDisplayTransportGroups(transportGroupChoices);
     const transportsWithoutGroup = useMemo(() => getTransportsWithoutGroup(transports), [transports]);
     const transportsToDisplay = shouldDisplayTransportGroups ? transportsWithoutGroup : transports;
-    // the gift voucher payment is never selected by the customer, it is preselected automatically once there is nothing left to pay
-    // customers who cannot see prices cannot authorize an online payment, so gateway payments are not offered to them
-    const selectablePayments = useMemo(
-        () =>
-            transport?.payments.filter(
-                (paymentItem) =>
-                    paymentItem.type !== TypePaymentTypeEnum.GiftVoucher &&
-                    (canSeePrices || !getIsPaymentWithPaymentGate(paymentItem.type)),
-            ) ?? [],
-        [transport, canSeePrices],
-    );
-    const giftVoucherPayment = transport?.payments.find(
-        (paymentItem) => paymentItem.type === TypePaymentTypeEnum.GiftVoucher,
-    );
     const onlySelectablePayment = selectablePayments.length === 1 ? selectablePayments[0] : undefined;
     const paymentToAutoSelect = isNothingLeftToPay ? giftVoucherPayment : onlySelectablePayment;
     const automaticPaymentSelectionAttemptRef = useRef<string | null>(null);
     const paymentHeadingRef = useRef<HTMLHeadingElement>(null);
-    const isPaidByGiftVoucher = isNothingLeftToPay && payment?.type === TypePaymentTypeEnum.GiftVoucher;
+    const isPaidByGiftVoucher =
+        isNothingLeftToPay && !hasNoAvailablePayment && payment?.type === TypePaymentTypeEnum.GiftVoucher;
     const shouldShowGiftVoucherWarning =
         transport !== null && !isChangingTransportInCart && giftVouchersExceedPayableAmount;
     const shouldShowPaidByGiftVoucherInfo = transport !== null && !isTransportSelectionLoading && isPaidByGiftVoucher;
@@ -104,7 +90,7 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
     const shouldShowTransportList = !transport;
     const shouldShowSelectedPayment = !!payment;
     const shouldShowPaymentList = !payment;
-    const hasNoSelectablePayment = transport !== null && !isNothingLeftToPay && selectablePayments.length === 0;
+    const shouldShowPaymentSection = transport !== null && (!isNothingLeftToPay || hasNoAvailablePayment);
     const isTransportSelected =
         !isChangingTransportInCart &&
         !!transport &&
@@ -238,12 +224,15 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
                             <AnimatePresence initial={false}>
                                 {!!transport && transports.length > 1 && (
                                     <AnimateCollapseDiv className="relative flex! flex-col" keyName="transport-reset">
-                                        <ResetButton
+                                        <Button
                                             disabled={isTransportSelectionLoading}
-                                            text={t('Change transport type')}
+                                            size="small"
                                             tid={TIDs.reset_transport_button}
+                                            variant="outline"
                                             onClick={resetSelectedTransportGroupAndPayment}
-                                        />
+                                        >
+                                            {t('Change transport type')}
+                                        </Button>
                                     </AnimateCollapseDiv>
                                 )}
                             </AnimatePresence>
@@ -336,19 +325,19 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
             </AnimatePresence>
 
             <AnimatePresence initial={false}>
-                {transport !== null && !isNothingLeftToPay && (
+                {shouldShowPaymentSection && (
                     <AnimateCollapseDiv
                         className="relative mt-12 flex! flex-col"
                         keyName="payments-list"
                         tid={TIDs.pages_order_payment}
                     >
                         {isTransportSelectionLoading && (
-                            <LoaderWithOverlay className="w-8" overlayClassName="rounded-xl" />
+                            <LoaderWithOverlay className="w-8" overlayClassName="rounded-card" />
                         )}
 
-                        {hasNoSelectablePayment && <NoAvailablePaymentInfo />}
+                        {hasNoAvailablePayment && <NoAvailablePaymentInfo />}
 
-                        {!hasNoSelectablePayment && (
+                        {!hasNoAvailablePayment && (
                             <>
                                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                                     <h2 ref={paymentHeadingRef} className="h4 flex items-center gap-2" tabIndex={-1}>
@@ -367,12 +356,15 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
                                                 className="relative flex! flex-col"
                                                 keyName="payment-reset"
                                             >
-                                                <ResetButton
+                                                <Button
                                                     disabled={isTransportSelectionLoading}
-                                                    text={t('Change payment type')}
+                                                    size="small"
                                                     tid={TIDs.reset_payment_button}
+                                                    variant="outline"
                                                     onClick={resetPaymentAndGoPayBankSwift}
-                                                />
+                                                >
+                                                    {t('Change payment type')}
+                                                </Button>
                                             </AnimateCollapseDiv>
                                         )}
                                     </AnimatePresence>
@@ -428,11 +420,3 @@ export const TransportAndPaymentSelect: FC<TransportAndPaymentSelectProps> = ({
         </>
     );
 };
-
-type ResetButtonProps = { text: string; onClick: () => void; tid: string; disabled?: boolean };
-
-const ResetButton: FC<ResetButtonProps> = ({ text, onClick, tid, disabled }) => (
-    <TextButton disabled={disabled} tid={tid} onClick={onClick}>
-        {text}
-    </TextButton>
-);

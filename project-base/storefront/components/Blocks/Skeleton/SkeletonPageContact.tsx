@@ -1,18 +1,21 @@
-import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { Webline } from 'components/Layout/Webline/Webline';
+import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { SkeletonModuleForm } from './SkeletonModuleForm';
+import { SkeletonModulePageHero } from './SkeletonModulePageHero';
 
-export const SkeletonPageContact: FC = () => (
-    <Webline width="lg">
-        <VerticalStack gap="sm">
-            <Skeleton className="h-8 w-72 lg:h-10" />
+export const SkeletonPageContact: FC = () => {
+    const { t } = useTranslation();
 
-            <div className="flex flex-col gap-1">
-                <Skeleton className="h-6" />
-                <Skeleton className="h-6 w-2/3" />
-            </div>
-
-            <Skeleton className="h-110 rounded-xl" />
-        </VerticalStack>
-    </Webline>
-);
+    return (
+        <Webline width="lg">
+            <VerticalStack gap="sm">
+                <SkeletonModulePageHero />
+                <SkeletonModuleForm
+                    sections={[{ rows: ['field', 'field', 'textarea', 'checkbox'] }]}
+                    submitLabel={t('Send message')}
+                />
+            </VerticalStack>
+        </Webline>
+    );
+};

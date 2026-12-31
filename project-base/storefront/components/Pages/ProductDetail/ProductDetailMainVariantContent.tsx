@@ -108,7 +108,7 @@ export const ProductDetailMainVariantContent: FC<ProductDetailMainVariantContent
                         />
 
                         {product.variants.length > 0 && (
-                            <div className="bg-background-more flex flex-col gap-4 rounded-xl p-4 sm:p-5">
+                            <div className="bg-background-more rounded-surface flex flex-col gap-4 p-4 sm:p-5">
                                 <a
                                     href={`#${PRODUCT_VARIANTS_ID}`}
                                     className={twMergeCustom(

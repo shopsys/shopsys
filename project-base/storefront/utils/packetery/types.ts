@@ -48,7 +48,7 @@ export type PacketeryExtendedPoint = {
     carrierPickupPointId: string;
 };
 
-type PacketeryExceptionDay = {
+export type PacketeryExceptionDay = {
     from: string;
     to: string | null;
     times: PacketeryTime[];

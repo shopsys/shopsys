@@ -14,7 +14,7 @@ type StyleguideNavigationProps = {
 export const StyleguideNavigation: FC<StyleguideNavigationProps> = ({ activeSectionId, groups }) => (
     <nav
         aria-label="Styleguide sections"
-        className="vl:sticky vl:top-14 vl:h-[calc(100vh-3.5rem)] vl:overflow-y-auto vl:overscroll-contain border-border-less vl:border-r vl:border-b-0 vl:px-4 vl:py-10 border-b px-5 py-6"
+        className="thin-scrollbar vl:sticky vl:top-14 vl:h-[calc(100vh-3.5rem)] vl:overflow-y-auto vl:overscroll-contain border-border-less vl:border-r vl:border-b-0 vl:px-4 vl:py-10 border-b px-5 py-6"
     >
         <div className="vl:grid-cols-1 grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
             {groups.map((group) => (
@@ -50,7 +50,7 @@ const StyleguideNavigationLink: FC<StyleguideNavigationLinkProps> = ({ id, isAct
             href={`#${id}`}
             className={twJoin(
                 // the section in view gets a quiet fill, so the list reads as an outline of the page without lines
-                'hover:bg-background-more block rounded-md px-3 py-1.5 text-sm no-underline transition-colors hover:no-underline',
+                'rounded-detail hover:bg-background-more block px-3 py-1.5 text-sm no-underline transition-colors hover:no-underline',
                 isActive
                     ? 'bg-background-more text-text-accent hover:text-text-accent font-semibold'
                     : 'text-text-less hover:text-text-default',

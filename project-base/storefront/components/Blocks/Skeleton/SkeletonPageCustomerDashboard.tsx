@@ -8,8 +8,8 @@ export const SkeletonPageCustomerDashboard: FC = () => (
         <SkeletonModuleCustomer>
             <Skeleton className="h-10 w-48" />
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] gap-4">
-                <Skeleton className="h-64 rounded-xl" />
-                <Skeleton className="h-64 rounded-xl" />
+                <Skeleton className="rounded-card h-64" />
+                <Skeleton className="rounded-card h-64" />
             </div>
         </SkeletonModuleCustomer>
     </>

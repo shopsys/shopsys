@@ -13,7 +13,7 @@ import { useFormatPrice } from 'utils/formatting/useFormatPrice';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { useCurrentFilterQuery } from 'utils/queryParams/useCurrentFilterQuery';
 import { useUpdateFilterQuery } from 'utils/queryParams/useUpdateFilterQuery';
-import { SelectedParametersList, SelectedParametersListItem, SelectedParametersName } from './FilterElements';
+import { SelectedParametersList, SelectedParametersListItem } from './FilterElements';
 
 export type FilterSelectedParametersProps = {
     filterOptions: TypeProductFilterOptionsFragment;
@@ -52,9 +52,13 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                         <div className="flex flex-wrap items-center gap-y-2">
                             <AnimatePresence initial={false}>
                                 {!!currentFilter?.onlyInStock && (
-                                    <SelectedParametersList key="filter-only-in-stock" keyName="filter-only-in-stock">
-                                        <SelectedParametersName>{t('Availability')}</SelectedParametersName>
+                                    <SelectedParametersList
+                                        key="filter-only-in-stock"
+                                        keyName="filter-only-in-stock"
+                                        name={t('Availability')}
+                                    >
                                         <SelectedParametersListItem
+                                            key="only-in-stock"
                                             ariaLabel={t('Remove filter Availability only goods in stock', {
                                                 ns: 'accessibility',
                                             })}
@@ -68,9 +72,13 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
 
                                 {(currentFilter?.minimalPrice !== undefined ||
                                     currentFilter?.maximalPrice !== undefined) && (
-                                    <SelectedParametersList key="filter-minmax-price" keyName="filter-minmax-price">
-                                        <SelectedParametersName>{t('Price')}</SelectedParametersName>
+                                    <SelectedParametersList
+                                        key="filter-minmax-price"
+                                        keyName="filter-minmax-price"
+                                        name={t('Price')}
+                                    >
                                         <SelectedParametersListItem
+                                            key="minmax-price"
                                             ariaLabel={t(
                                                 'Remove filter Price from {{ minimalPrice }} to {{ maximalPrice }}',
                                                 {
@@ -105,8 +113,11 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                                 )}
 
                                 {!!checkedBrands?.length && (
-                                    <SelectedParametersList key="selected-brands" keyName="selected-brands">
-                                        <SelectedParametersName>{t('Brands')}</SelectedParametersName>
+                                    <SelectedParametersList
+                                        key="selected-brands"
+                                        keyName="selected-brands"
+                                        name={t('Brands')}
+                                    >
                                         {checkedBrands.map(
                                             (checkedBrand) =>
                                                 !!checkedBrand && (
@@ -127,8 +138,11 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                                 )}
 
                                 {!!checkedFlags.length && (
-                                    <SelectedParametersList key="selected-flags" keyName="selected-flags">
-                                        <SelectedParametersName>{t('Flags')}</SelectedParametersName>
+                                    <SelectedParametersList
+                                        key="selected-flags"
+                                        keyName="selected-flags"
+                                        name={t('Flags')}
+                                    >
                                         {checkedFlags.map((checkedFlag) => (
                                             <SelectedParametersListItem
                                                 key={checkedFlag.flag.uuid}
@@ -190,10 +204,8 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                                         <SelectedParametersList
                                             key={selectedParameterOptions.uuid}
                                             keyName={selectedParameterOptions.uuid}
+                                            name={selectedParameterOptions.name}
                                         >
-                                            <SelectedParametersName>
-                                                {selectedParameterOptions.name}
-                                            </SelectedParametersName>
                                             {isSliderParameter && (
                                                 <SelectedParametersListItem
                                                     key={selectedParameterOptions.uuid}

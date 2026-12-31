@@ -8,8 +8,8 @@
 }
 
 /*
- * Hover of a checkbox/radio indicator: its own label (`group`), or any label of a choice
- * split into more labels for one input (e.g. image and name), marked by `data-choice-hover-scope`.
+ * Hover of a checkbox/radio indicator: its own label (`group`), or a label outside the indicator
+ * (e.g. a stretched name label), within the element marked by `data-choice-hover-scope`.
  */
 @custom-variant choice-hover {
     @media (hover: hover) {
@@ -25,8 +25,34 @@
  */
 @custom-variant choice-focus-visible (.peer:focus-visible ~ label &);
 
+/* Short feedback animations, used with `motion-safe:`: an icon pops when it is switched on and a dropdown fades in
+ * with a small slide. */
+@keyframes iconPop {
+    40% {
+        transform: scale(1.25);
+    }
+}
+
+@keyframes dropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-0.25rem);
+    }
+}
+
+/* A value changed elsewhere (e.g. in a popup) gets the info highlight, which holds while the popup closes and then fades
+ * out, so the eye finds it; only the colour changes, so it runs without `motion-safe:` too. */
+@keyframes highlightFade {
+    0%,
+    30% {
+        background-color: var(--color-status-badge-bg-info);
+    }
+}
+
 @theme {
-    --radius-sm: 0.1875rem;
+    --animate-icon-pop: iconPop 300ms ease-out;
+    --animate-dropdown-in: dropdownIn 150ms ease-out;
+    --animate-highlight-fade: highlightFade 2s ease-out;
     --text-zero: [0, 0];
     --keyframes-fadeIn: fadeIn 0.2s ease-in-out;
     --animation-fadeIn: fadeIn 0.2s ease-in-out;

@@ -41,7 +41,7 @@ export const OrderItemProductCard: FC<OrderItemProductCardProps> = ({
     areAdditionalServicePricesHighlighted,
 }) => {
     return (
-        <li className="bg-background-more font-secondary flex flex-col gap-1 rounded-xl p-4">
+        <li className="rounded-card bg-background-more font-secondary flex flex-col gap-1 p-4">
             <div className="flex items-center gap-2.5">
                 <div
                     className="flex size-20 shrink-0 items-center justify-center"

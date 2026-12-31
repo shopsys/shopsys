@@ -23,7 +23,7 @@ export const FooterExtras = () => {
         <FooterContainer>
             <div className="flex flex-col items-center justify-between gap-5 lg:flex-row">
                 {shouldShowTransportsImagesSkeleton ? (
-                    <Skeleton className="h-16 w-64 rounded-lg" />
+                    <Skeleton className="rounded-card h-16 w-64" />
                 ) : (
                     transportsWithImages.length > 0 && (
                         <div
@@ -32,7 +32,7 @@ export const FooterExtras = () => {
                         >
                             {transportsWithImages.map((transport, index) => (
                                 <Tooltip key={transport.mainImage?.name || index} label={transport.name}>
-                                    <div className="bg-footer-logo flex items-center rounded-sm">
+                                    <div className="bg-footer-logo rounded-detail flex items-center">
                                         <Image
                                             alt={getImageAlt(transport.mainImage?.name, transport.name)}
                                             className="h-8 w-16 object-contain object-center"

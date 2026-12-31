@@ -1,4 +1,5 @@
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
+import { TabIndicator } from 'components/Basic/TabIndicator/TabIndicator';
 import { TIDs } from 'cypress/tids';
 import { TypeSliderItemFragment } from 'graphql/requests/sliderItems/fragments/SliderItemFragment.generated';
 import { onGtmPromotionClickEventHandler } from 'gtm/handlers/onGtmPromotionClickEventHandler';
@@ -35,6 +36,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
 
     const slideAnimations = useRef<Animation[]>([]);
     const trackRef = useRef<HTMLDivElement>(null);
+    const tabsRef = useRef<HTMLDivElement>(null);
     const focusActiveBanner = () => {
         trackRef.current?.querySelector<HTMLAnchorElement>('a[tabindex="0"]')?.focus({ preventScroll: true });
     };
@@ -156,7 +158,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
         >
             <div
                 {...handlers}
-                className="vl:hover:shadow-lg vl:motion-safe:transition-shadow vl:motion-safe:duration-300 overflow-clip rounded-xl"
+                className="rounded-surface vl:hover:shadow-lg vl:motion-safe:transition-shadow vl:motion-safe:duration-300 overflow-clip"
             >
                 <div
                     ref={trackRef}
@@ -176,7 +178,7 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                                 key={item.uuid}
                                 preventRedirectOnTextSelection
                                 aria-hidden={!isActive || undefined}
-                                className="group focus-visible:outline-focus-ring grid min-w-0 flex-[0_0_100%] snap-start rounded-xl no-underline! select-none focus-visible:outline-2 focus-visible:-outline-offset-2"
+                                className="group rounded-surface focus-visible:outline-focus-ring grid min-w-0 flex-[0_0_100%] snap-start no-underline! select-none focus-visible:outline-2 focus-visible:-outline-offset-2"
                                 data-focus-color="preserve"
                                 draggable={false}
                                 href={item.link}
@@ -208,7 +210,10 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                 </div>
             </div>
             {numItems > 1 && (
-                <div className="mt-1 flex flex-wrap items-center justify-center lg:gap-x-5">
+                <div
+                    className="relative mt-1 flex flex-wrap items-center justify-center lg:items-stretch lg:gap-x-5"
+                    ref={tabsRef}
+                >
                     {sliderItems.map((sliderItem, index) => (
                         <BannersDot
                             key={sliderItem.uuid}
@@ -218,6 +223,13 @@ export const BannersSlider: FC<BannersSliderProps> = ({ sliderItems }) => {
                             sliderItem={sliderItem}
                         />
                     ))}
+
+                    {/* the dots below lg mark the current slide themselves */}
+                    <TabIndicator
+                        activeKey={sliderItems[activeIndex]?.uuid ?? null}
+                        className="hidden lg:block"
+                        containerRef={tabsRef}
+                    />
                 </div>
             )}
         </div>

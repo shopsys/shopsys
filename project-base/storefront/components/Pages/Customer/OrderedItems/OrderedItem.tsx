@@ -44,7 +44,7 @@ export const OrderedItem: FC<OrderedItemProps> = ({ orderedItem }) => {
     };
 
     return (
-        <div className="bg-background-more vl:p-6 flex flex-col gap-5 rounded-md p-4">
+        <div className="rounded-card bg-background-more vl:p-6 flex flex-col gap-5 p-4">
             <div className="vl:flex-row vl:items-start flex flex-col gap-4">
                 <Image
                     priority

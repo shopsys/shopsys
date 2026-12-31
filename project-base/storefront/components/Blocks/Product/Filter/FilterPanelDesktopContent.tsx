@@ -93,7 +93,7 @@ export const FilterPanelDesktopContent: FC<{ groups: FilterPanelGroup[] }> = ({ 
                             tabIndex={isSelected ? 0 : -1}
                             type="button"
                             className={twMergeCustom(
-                                'font-secondary flex min-h-10 shrink-0 items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm font-semibold transition-colors',
+                                'rounded-control font-secondary flex min-h-10 shrink-0 items-center justify-between gap-3 px-3 py-2.5 text-left text-sm font-semibold transition-colors',
                                 isAvailable
                                     ? 'hover:bg-background-more'
                                     : 'text-input-text-disabled cursor-not-allowed opacity-50',

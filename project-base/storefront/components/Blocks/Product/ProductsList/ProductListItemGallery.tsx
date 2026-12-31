@@ -184,7 +184,7 @@ export const ProductListItemGallery = forwardRef<ProductListItemGalleryHandle, P
                                 width={imageSize}
                             />
                         ) : (
-                            <span className="bg-skeleton-default size-full rounded-lg motion-safe:animate-pulse" />
+                            <span className="rounded-detail bg-skeleton-default size-full motion-safe:animate-pulse" />
                         )
                     }
                 />

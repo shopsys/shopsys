@@ -11,7 +11,7 @@ export const GiftBadge: FC<GiftBadgeProps> = ({ className }) => {
     return (
         <div
             className={twMergeCustom(
-                'absolute top-0 left-0 z-10 rounded-tl-xl rounded-br-md bg-linear-to-r from-purple-600 to-pink-600 px-2 py-0.5 text-xs font-semibold text-white shadow-md',
+                'rounded-tl-card rounded-br-detail absolute top-0 left-0 z-10 bg-linear-to-r from-purple-600 to-pink-600 px-2 py-0.5 text-xs font-semibold text-white shadow-md',
                 className,
             )}
         >

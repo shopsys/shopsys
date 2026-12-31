@@ -28,6 +28,6 @@ export const SkeletonButton: FC<SkeletonButtonProps> = ({ size = 'medium', child
             {children}
         </div>
 
-        <Skeleton className="absolute inset-0" />
+        <Skeleton className="rounded-button absolute inset-0" />
     </div>
 );

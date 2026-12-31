@@ -74,11 +74,11 @@ export const CartInHeaderList: FC<CartInHeaderListProps> = ({ hideFocusTrap, isD
 
     return (
         <div className={twJoin(isDrawer && 'flex min-h-0 flex-1 flex-col')} ref={contentRef}>
-            {isRemovingFromCart && <LoaderWithOverlay className="w-16" overlayClassName="rounded-xl" />}
+            {isRemovingFromCart && <LoaderWithOverlay className="w-16" overlayClassName="rounded-card" />}
             <div
                 ref={scrollContainerRef}
                 className={twJoin(
-                    'w-full overflow-x-hidden overflow-y-auto',
+                    'thin-scrollbar w-full overflow-x-hidden overflow-y-auto',
                     isDrawer ? 'min-h-0 flex-1' : 'max-h-[50dvh] md:w-127',
                     hasScrollableItems && 'pr-2',
                 )}

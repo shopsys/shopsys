@@ -51,7 +51,7 @@ export const UserConsentForm: FC<UserConsentFormProps> = ({ layout = 'default', 
     return (
         <FormProvider {...formProviderMethods}>
             <div className={twMergeCustom('flex flex-col gap-5', isCompact ? 'gap-4' : 'mx-auto w-full max-w-2xl')}>
-                <div className="divide-border-less border-border-less bg-background-more divide-y overflow-hidden rounded-xl border">
+                <div className="divide-border-less rounded-card border-border-less bg-background-more divide-y overflow-hidden border">
                     <ToggleSwitchControlled
                         ariaLabel={t('Toggle marketing consent', { ns: 'accessibility' })}
                         control={formProviderMethods.control}

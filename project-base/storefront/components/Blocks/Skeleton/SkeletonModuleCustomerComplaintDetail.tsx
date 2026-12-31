@@ -6,12 +6,12 @@ export const SkeletonModuleCustomerComplaintDetail: FC = () => (
     <SkeletonModuleCustomer>
         <SkeletonModulePageHero simple />
 
-        <Skeleton className="h-20 rounded-xl" />
-        <Skeleton className="h-56 rounded-xl" />
+        <Skeleton className="rounded-card h-20" />
+        <Skeleton className="rounded-card h-56" />
 
-        <div className="vl:grid-cols-3 bg-skeleton-less grid grid-cols-1 gap-2.5 rounded-xl p-5 lg:grid-cols-2">
-            <Skeleton className="h-44 rounded-xl" />
-            <Skeleton className="h-44 rounded-xl" />
+        <div className="vl:grid-cols-3 rounded-card bg-skeleton-less grid grid-cols-1 gap-2.5 p-5 lg:grid-cols-2">
+            <Skeleton className="rounded-card h-44" />
+            <Skeleton className="rounded-card h-44" />
         </div>
     </SkeletonModuleCustomer>
 );

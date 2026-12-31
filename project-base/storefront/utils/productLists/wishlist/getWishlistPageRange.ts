@@ -1,4 +1,5 @@
 import { DEFAULT_PAGE_SIZE } from 'config/constants';
+import { getValidLoadMore } from 'utils/loadMore/getValidLoadMore';
 
 export const getWishlistPageRange = (requestedPage: number, requestedLoadMore: number, totalCount?: number) => {
     const validPage = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
@@ -6,7 +7,7 @@ export const getWishlistPageRange = (requestedPage: number, requestedLoadMore: n
         totalCount === undefined
             ? validPage
             : Math.min(validPage, Math.max(1, Math.ceil(totalCount / DEFAULT_PAGE_SIZE)));
-    const loadMore = Number.isSafeInteger(requestedLoadMore) && requestedLoadMore >= 0 ? requestedLoadMore : 0;
+    const loadMore = getValidLoadMore(requestedLoadMore);
     return {
         page,
         loadMore,

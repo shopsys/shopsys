@@ -24,7 +24,7 @@ export const OrderCustomerInfo: FC<OrderCustomerInfoProps> = ({ order }) => {
     const isEmailDeliveryOrder = isEmailTransport(orderTransport?.transport?.transportTypeCode);
 
     return (
-        <div className="vl:grid-cols-3 bg-background-more grid grid-cols-1 gap-2.5 rounded-xl p-5 lg:grid-cols-2">
+        <div className="vl:grid-cols-3 rounded-card bg-background-more grid grid-cols-1 gap-2.5 p-5 lg:grid-cols-2">
             <InformationCard heading={t('Contact information')} icon={<ContactInformationsIcon className="size-8" />}>
                 <span>
                     {order.firstName} {order.lastName}
@@ -32,11 +32,7 @@ export const OrderCustomerInfo: FC<OrderCustomerInfoProps> = ({ order }) => {
                 <ExtendedNextLink
                     aria-label={t('Send email to {{ email }}', { ns: 'accessibility', email: order.email })}
                     href={`mailto:${order.email}`}
-                    className={twJoin(
-                        getLinkClassName(),
-                        'overflow-x-auto whitespace-nowrap',
-                        '[&::-webkit-scrollbar-thumb]:bg-background-most [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent',
-                    )}
+                    className={twJoin(getLinkClassName(), 'thin-scrollbar overflow-x-auto whitespace-nowrap')}
                 >
                     {order.email}
                 </ExtendedNextLink>

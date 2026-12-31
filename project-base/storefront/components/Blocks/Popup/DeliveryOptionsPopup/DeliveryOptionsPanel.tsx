@@ -39,7 +39,7 @@ export const DeliveryOptionsPanel: FC<DeliveryOptionsPanelProps> = ({
             >
                 <span
                     className={twJoin(
-                        'text-icon-accent flex h-10 w-14 min-w-14 items-center justify-center rounded-xl',
+                        'rounded-control text-icon-accent flex h-12 w-20 min-w-20 items-center justify-center',
                         isOpen ? 'bg-background-more' : 'bg-background-default',
                     )}
                 >
@@ -76,7 +76,7 @@ export const DeliveryOptionsPanel: FC<DeliveryOptionsPanelProps> = ({
                     inert={!isDesktop && !isOpen ? true : undefined}
                 >
                     <div
-                        className="border-border-less max-lg:border-t max-lg:px-4 max-lg:py-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1"
+                        className="thin-scrollbar border-border-less max-lg:border-t max-lg:px-4 max-lg:py-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1"
                         id={scrollableContentId}
                     >
                         {children}

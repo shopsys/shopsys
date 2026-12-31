@@ -2,6 +2,14 @@ import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { CloseIcon } from 'components/Basic/Icon/CloseIcon';
 import { SpinnerIcon } from 'components/Basic/Icon/SpinnerIcon';
 import { IconButton } from 'components/Forms/Button/IconButton';
+import { FieldFloatingLabel } from 'components/Forms/Lib/FieldFloatingLabel';
+import {
+    FIELD_HEIGHT_CLASS_NAME,
+    FIELD_KEYBOARD_FOCUS_WITHIN_CLASS_NAME,
+    FIELD_OPEN_CLASS_NAME,
+    FIELD_VALUE_PADDING_CLASS_NAME,
+    getFieldStateClassName,
+} from 'components/Forms/Lib/fieldUtils';
 import { AnimatePresence } from 'framer-motion';
 import { KeyboardEvent, ReactElement, ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { twJoin } from 'tailwind-merge';
@@ -130,13 +138,18 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
               )
         : options;
 
+    const isLabelRaised = isOpen || !!comboBoxConfig?.searchValue || !!activeOption || !!placeholder;
+
     return (
         <>
             <div className={twMergeCustom('relative w-full', className)} ref={wrapperRef}>
                 <div
                     className={twMergeCustom(
-                        'group border-input-border-default bg-input-bg-default text-input-text-default hover:border-input-border-hovered flex h-14 rounded-md border-2 pr-1',
-                        isOpen && 'border-input-border-active rounded-b-none',
+                        'group rounded-input flex pr-1',
+                        getFieldStateClassName({ hasError: ariaInvalid }),
+                        FIELD_HEIGHT_CLASS_NAME,
+                        FIELD_KEYBOARD_FOCUS_WITHIN_CLASS_NAME,
+                        isOpen && FIELD_OPEN_CLASS_NAME,
                         (isDisabled || isLoading) &&
                             'border-input-border-disabled bg-input-bg-disabled text-input-text-disabled pointer-events-none cursor-no-drop',
                         selectClassName,
@@ -167,8 +180,8 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                 value={comboBoxConfig.searchValue}
                                 className={twMergeCustom(
                                     'font-secondary text-md! h-full w-full min-w-0 bg-transparent px-3 font-semibold outline-hidden',
-                                    label && 'pt-5',
-                                    'placeholder:text-input-placeholder-default placeholder:hover:text-input-placeholder-hovered placeholder:focus:text-input-placeholder-active placeholder:disabled:text-input-placeholder-disabled',
+                                    label && FIELD_VALUE_PADDING_CLASS_NAME,
+                                    'placeholder:text-input-placeholder-default placeholder:hover:text-input-placeholder-hovered placeholder:focus:text-input-placeholder-active disabled:placeholder:text-input-placeholder-disabled',
                                     comboBoxConfig.searchInputClassName,
                                 )}
                                 onChange={(e) => handleSearchValueChange(e)}
@@ -176,18 +189,9 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                             />
 
                             {label && (
-                                <span
-                                    className={twJoin(
-                                        'font-secondary text-input-placeholder-default group-hover:text-input-placeholder-hovered pointer-events-none absolute transition-all',
-                                        isOpen || comboBoxConfig.searchValue || activeOption || placeholder
-                                            ? 'top-2.25 left-3 text-sm'
-                                            : 'text-md top-1/2 left-3 -translate-y-1/2 font-semibold',
-                                    )}
-                                >
+                                <FieldFloatingLabel isRaised={isLabelRaised} isRequired={isRequired}>
                                     {label}
-
-                                    {isRequired && <span className="text-input-required-star ml-1">*</span>}
-                                </span>
+                                </FieldFloatingLabel>
                             )}
 
                             {activeOption?.count !== undefined && (
@@ -210,7 +214,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                             type="button"
                             className={twJoin(
                                 'w-full min-w-0 cursor-pointer px-3 text-left outline-hidden',
-                                renderValue ? 'py-1' : 'pt-5',
+                                renderValue ? 'py-1' : FIELD_VALUE_PADDING_CLASS_NAME,
                             )}
                             onClick={() => onSelectToggleOpenHandler(!isOpen)}
                             onKeyDown={toggleButtonKeyDownHandler}
@@ -223,23 +227,14 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                 )
                             ) : (
                                 <>
-                                    <span
-                                        className={twJoin(
-                                            'font-secondary text-input-placeholder-default group-hover:text-input-placeholder-hovered absolute transition-all',
-                                            isOpen || activeOption
-                                                ? 'top-2.25 text-sm'
-                                                : 'text-md top-1/2 -translate-y-1/2 font-semibold',
-                                        )}
-                                    >
+                                    <FieldFloatingLabel isRaised={isOpen || !!activeOption} isRequired={isRequired}>
                                         {label}
-
-                                        {isRequired && <span className="text-input-required-star ml-1">*</span>}
-                                    </span>
+                                    </FieldFloatingLabel>
 
                                     {activeOption?.label && (
                                         <span
                                             className={twJoin(
-                                                'font-secondary block truncate font-semibold',
+                                                'font-secondary block truncate font-medium',
                                                 isDisabled ? 'text-input-text-disabled' : 'text-input-text-default',
                                             )}
                                         >
@@ -265,7 +260,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                             Icon={CloseIcon}
                             ariaLabel={t('Clear selected option', { ns: 'accessibility' })}
                             className="self-center"
-                            shape="rounded"
+                            shape="inset"
                             size="xsmall"
                             title={t('Clear selected option', { ns: 'accessibility' })}
                             tooltipLabel={t('Clear selected option', { ns: 'accessibility' })}
@@ -286,7 +281,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                         className="self-center"
                         disabled={isDisabled}
                         iconClassName={twJoin('transition-transform', isOpen ? 'rotate-180' : 'rotate-0')}
-                        shape="rounded"
+                        shape="inset"
                         title={ariaLabel}
                         variant="ghost"
                         onClick={() => onSelectToggleOpenHandler(!isOpen)}

@@ -60,7 +60,7 @@ export const OrderItemGiftCard: FC<OrderItemGiftCardProps> = ({
         <li
             data-tid={tid}
             className={twMergeCustom(
-                'bg-background-more font-secondary flex min-w-0 flex-col gap-3 rounded-xl p-4',
+                'rounded-card bg-background-more font-secondary flex min-w-0 flex-col gap-3 p-4',
                 isNested && 'bg-transparent p-0',
                 className,
             )}

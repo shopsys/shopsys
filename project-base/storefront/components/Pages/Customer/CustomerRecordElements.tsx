@@ -14,7 +14,7 @@ type CustomerRecordCardProps = {
 export const CustomerRecordCard: FC<CustomerRecordCardProps> = ({ children, className }) => (
     <div
         className={twMergeCustom(
-            'vl:flex-row bg-background-more flex flex-col flex-wrap justify-between gap-4 rounded-xl p-5',
+            'vl:flex-row rounded-card bg-background-more flex flex-col flex-wrap justify-between gap-4 p-5',
             className,
         )}
     >
@@ -37,7 +37,7 @@ export const CustomerRecordElementWithImage: FC<CustomerRecordElementWithImagePr
 }) => (
     <div className="font-secondary flex items-center gap-4 font-semibold">
         <div
-            className="bg-background-default flex h-12 w-20 shrink-0 items-center justify-center rounded-xl"
+            className="rounded-control bg-background-default flex h-12 w-20 shrink-0 items-center justify-center"
             data-tid={tid}
         >
             <Image
@@ -134,7 +134,7 @@ export const CustomerRecordProductImage: FC<CustomerRecordProductImageProps> = (
     const productImage = (
         <div
             className={twJoin(
-                'bg-background-default relative size-16 shrink-0 rounded-xl border border-transparent p-2 transition-all',
+                'rounded-control bg-background-default relative size-16 shrink-0 border border-transparent p-2 transition-all',
                 isVisible && 'hover:border-border-less',
             )}
             data-tid={tid}

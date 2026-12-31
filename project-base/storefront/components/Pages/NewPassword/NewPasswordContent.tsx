@@ -89,7 +89,7 @@ export const NewPasswordContent: FC<NewPasswordContentProps> = ({ email, hash })
                 />
                 <FormProvider {...formProviderMethods}>
                     <Form
-                        className="flex w-full justify-center"
+                        className="mx-auto flex w-full max-w-xl justify-center"
                         formName={formMeta.formName}
                         onSubmit={formProviderMethods.handleSubmit(onNewPasswordHandler)}
                     >

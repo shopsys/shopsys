@@ -19,7 +19,7 @@ export const Logo: FC<LogoProps> = ({ imageClassName }) => {
     return (
         <ExtendedNextLink
             aria-label={t('Go to homepage', { ns: 'accessibility' })}
-            className="group vl:order-1 vl:flex-none vl:px-0 order-2 flex-1 rounded-md"
+            className="group vl:order-1 vl:flex-none rounded-detail vl:px-0 order-2 flex-1"
             href="/"
             tid={TIDs.header_homepage_link}
             title={t('Homepage')}

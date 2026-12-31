@@ -3,6 +3,7 @@ import { ProductsList } from 'components/Blocks/Product/ProductsList/ProductsLis
 import type { TypeListedProductFragment } from 'graphql/requests/products/fragments/ListedProductFragment.generated';
 import { GtmMessageOriginType } from 'gtm/enums/GtmMessageOriginType';
 import { GtmProductListNameType } from 'gtm/enums/GtmProductListNameType';
+import type { ComponentProps } from 'react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const query = vi.hoisted(() => ({ page: 1, loadMore: 0 }));
@@ -23,6 +24,15 @@ vi.mock('components/Blocks/Skeleton/SkeletonModuleProductListItem', () => ({
 
 const products = (count: number) =>
     Array.from({ length: count }, (_, i) => ({ uuid: `product-${i}` })) as TypeListedProductFragment[];
+
+const renderProductsList = (props: Pick<ComponentProps<typeof ProductsList>, 'products' | 'areProductsFetching'>) =>
+    render(
+        <ProductsList
+            gtmMessageOrigin={GtmMessageOriginType.other}
+            gtmProductListName={GtmProductListNameType.wishlist}
+            {...props}
+        />,
+    );
 
 const renderLoadingMore = (productCount: number, totalCount?: number) =>
     render(
@@ -68,5 +78,23 @@ describe('ProductsList', () => {
         renderLoadingMore(60, 65);
 
         expect(screen.queryByTestId('skeleton')).not.toBeInTheDocument();
+    });
+
+    describe('with a load more that is not a number in the URL', () => {
+        beforeEach(() => {
+            query.loadMore = Number.NaN;
+        });
+
+        test('renders the loaded products without a skeleton', () => {
+            renderProductsList({ products: products(30) });
+
+            expect(screen.queryByTestId('skeleton')).not.toBeInTheDocument();
+        });
+
+        test('shows a page of skeletons while the products load', () => {
+            renderProductsList({ products: undefined, areProductsFetching: true });
+
+            expect(screen.getAllByTestId('skeleton')).toHaveLength(30);
+        });
     });
 });

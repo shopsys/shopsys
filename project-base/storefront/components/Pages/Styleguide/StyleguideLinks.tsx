@@ -148,7 +148,7 @@ export const StyleguideLinks: FC = () => (
             <StyleguidePreview className="flex flex-wrap items-start gap-x-12 gap-y-8">
                 <StyleguideSpecimen hint="group/card-link +" label="<ExtendedNextLink>">
                     <ExtendedNextLink
-                        className="group/card-link bg-background-more text-text-default hover:bg-background-most hover:text-text-default block rounded-lg p-4 no-underline transition-colors hover:no-underline"
+                        className="group/card-link bg-background-more text-text-default hover:bg-background-most hover:text-text-default rounded-card block p-4 no-underline transition-colors hover:no-underline"
                         href="/styleguide"
                         tid={TIDs.styleguide_card_link}
                     >
@@ -174,7 +174,7 @@ export const StyleguideLinks: FC = () => (
                     hint="group/product-link + underline on the name"
                     label="<ExtendedNextLink>"
                 >
-                    <div className="bg-background-more flex items-center justify-between gap-4 rounded-xl p-4">
+                    <div className="rounded-card bg-background-more flex items-center justify-between gap-4 p-4">
                         <ExtendedNextLink
                             className="group/product-link text-text-default hover:text-text-default flex min-w-0 items-center gap-3 no-underline hover:no-underline"
                             href="/styleguide"

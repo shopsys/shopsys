@@ -74,13 +74,13 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
             hideCloseButton={!onChooseAnotherVariant}
             ariaDescription={ariaDescription}
             className="vl:max-h-[85vh] max-h-[calc(100dvh-2rem)] overflow-hidden"
-            contentClassName="-mx-5 -mb-5 min-h-0 overflow-y-auto px-5 vl:m-0 vl:px-0 vl:pb-2"
+            contentClassName="-mx-6 -mb-6 min-h-0 overflow-y-auto px-6 vl:m-0 vl:px-0 vl:pb-2"
             title={t('Great choice! We have added your item to the cart')}
         >
             <VerticalStack gap={'xs'}>
                 <section
                     aria-labelledby={`added-product-${product.uuid}-name`}
-                    className="bg-background-more vl:p-5 relative rounded-xl p-4"
+                    className="rounded-card bg-background-more vl:p-5 relative p-4"
                 >
                     <div className="flex flex-row flex-wrap items-center gap-4 lg:flex-nowrap">
                         <div className="vl:flex-1 vl:basis-auto grid min-w-0 basis-full grid-cols-[80px_minmax(0,1fr)] grid-rows-[auto_auto] gap-x-2.5 gap-y-2">
@@ -116,7 +116,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                                     data-tid={TIDs.blocks_product_addtocartpopup_product_name}
                                     id={`added-product-${product.uuid}-name`}
                                 >
-                                    <span className="group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-hover/product-link:underline">
+                                    <span className="rounded-detail group-focus-visible/product-link:bg-focus-background group-focus-visible/product-link:text-text-default! -mx-1 box-decoration-clone px-1 group-hover/product-link:underline">
                                         {product.fullName}
                                     </span>
                                 </h3>
@@ -194,7 +194,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                     />
                 </section>
 
-                <div className="vl:static vl:order-0 vl:mx-0 bg-background-default vl:px-0 vl:py-0 vl:shadow-none sticky bottom-0 z-10 order-last -mx-5 flex flex-col gap-3 px-5 pt-3 pb-5 shadow-[0_-4px_16px_rgba(0,0,0,0.1)] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="vl:static vl:order-0 vl:mx-0 bg-background-default vl:px-0 vl:py-0 vl:shadow-none sticky bottom-0 z-10 order-last -mx-6 flex flex-col gap-3 px-6 pt-3 pb-6 shadow-[0_-4px_16px_rgba(0,0,0,0.1)] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     {onChooseAnotherVariant ? (
                         <Button
                             className="w-full sm:w-auto"
