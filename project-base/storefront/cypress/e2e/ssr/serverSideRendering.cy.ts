@@ -145,6 +145,13 @@ describe('Server-side rendering tests', () => {
         });
     });
 
+    it('[Error 404] should be server-rendered as noindex without canonical and hreflang links', () => {
+        requestSsrPage('/this-page-does-not-exist').then((response) => {
+            expect(response.status).to.eq(404);
+            assertNoindexPage(response.body, 'noindex, nofollow');
+        });
+    });
+
     it('[Blog Article Detail] should return server-rendered HTML', () => {
         fetchEntitySlug('blogArticle', staticData.smokeTestRoutesUuids.blogArticle)
             .then((slug) => requestSsrPage(slug))
