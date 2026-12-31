@@ -41,8 +41,8 @@ export const AutocompleteSearchArticlesResult: FC<AutocompleteSearchArticlesResu
                                     GtmSectionType.article,
                                     article.name,
                                 );
-                                onClosePopupCallback();
                             }}
+                            onNavigate={onClosePopupCallback}
                         >
                             {article.name}
                         </SearchResultLink>

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SubMenu } from 'components/Layout/Header/MobileMenu/MobileMenuSubItems';
 import { TypeProductListTypeEnum } from 'graphql/types';
-import { type MouseEventHandler, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
 vi.mock('next-translate/useTranslation', () => ({
@@ -25,21 +25,29 @@ vi.mock('utils/productLists/useProductListCount', () => ({
 }));
 
 vi.mock('components/Basic/ExtendedNextLink/ExtendedNextLink', () => ({
+    // Next.js calls onNavigate only for a client-side navigation, never for a click that opens a new tab.
     ExtendedNextLink: ({
         children,
         href,
-        onClick,
+        onNavigate,
         passHref: _passHref,
         type: _type,
         ...props
     }: {
         children: ReactNode;
         href: string;
-        onClick: MouseEventHandler<HTMLAnchorElement>;
+        onNavigate: () => void;
         passHref?: boolean;
         type?: string;
     }) => (
-        <a href={href} onClick={onClick} {...props}>
+        <a
+            href={href}
+            onClick={(event) => {
+                event.preventDefault();
+                onNavigate();
+            }}
+            {...props}
+        >
             {children}
         </a>
     ),

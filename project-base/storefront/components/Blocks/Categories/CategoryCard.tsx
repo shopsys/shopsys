@@ -2,6 +2,7 @@ import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNext
 import { ArrowSecondaryIcon } from 'components/Basic/Icon/ArrowSecondaryIcon';
 import { ChevronEmptyDotIcon } from 'components/Basic/Icon/ChevronEmptyDotIcon';
 import { Image } from 'components/Basic/Image/Image';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { getLinkType } from 'components/Blocks/SimpleNavigation/simpleNavigationUtils';
 import { TIDs } from 'cypress/tids';
 import { TypeImageFragment } from 'graphql/requests/images/fragments/ImageFragment.generated';
@@ -153,7 +154,10 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                     <li key={child.slug}>
                         {index > 0 && <ChevronEmptyDotIcon className="text-icon-accent mr-2 size-1" />}
                         <ExtendedNextLink
-                            className="font-secondary text-text-default hover:text-text-default rounded-sm text-xs font-semibold no-underline hover:underline"
+                            className={twJoin(
+                                getLinkClassName({ variant: 'navigation' }),
+                                'font-secondary text-xs font-semibold',
+                            )}
                             href={`${getStringWithoutTrailingSlash(child.slug)}/`}
                             type={getLinkType(child.__typename)}
                         >
@@ -165,7 +169,10 @@ export const CategoryCard: FC<CategoryCardProps> = ({
                     <li className="inline">
                         <ChevronEmptyDotIcon className="text-icon-accent mr-2 size-1" />
                         <ExtendedNextLink
-                            className="font-secondary text-text-default hover:text-text-default inline-flex items-center gap-1 rounded-sm text-xs font-semibold no-underline hover:underline"
+                            className={twJoin(
+                                getLinkClassName({ variant: 'navigation' }),
+                                'font-secondary inline-flex items-center gap-1 text-xs font-semibold',
+                            )}
                             href={href}
                             type={linkType}
                         >

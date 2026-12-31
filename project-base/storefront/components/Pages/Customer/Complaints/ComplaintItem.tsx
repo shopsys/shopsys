@@ -34,7 +34,6 @@ export const ComplaintItem: FC<ComplaintItemProps> = ({ complaintItem }) => {
                 <div className="vl:flex-row flex flex-col gap-x-8 gap-y-2">
                     <CustomerRecordColumnInfo tid={TIDs.complaint_list_item_number} title={t('Complaint number')}>
                         <ExtendedNextLink
-                            className="text-sm font-semibold"
                             type="complaintDetail"
                             aria-label={t('Go to complaint number {{complaintNumber}}', {
                                 ns: 'accessibility',

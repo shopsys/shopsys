@@ -15,7 +15,8 @@ type ToggleSwitchProps = NativeProps & {
 
 export const ToggleSwitch = forwardRef<HTMLInputElement, ToggleSwitchProps>(
     ({ id, name, onChange, value, onBlur, ariaLabel }, toggleSwitchForwardedRef) => (
-        <div className="relative flex h-6 w-11 shrink-0 items-center justify-center">
+        // `group` lets the switch react to its own hover; a label wrapping it can be a `group` too, so its text counts
+        <div className="group relative flex h-6 w-11 shrink-0 items-center justify-center">
             <input
                 aria-label={ariaLabel}
                 aria-checked={!!value}
@@ -34,8 +35,10 @@ export const ToggleSwitch = forwardRef<HTMLInputElement, ToggleSwitchProps>(
                 className={twJoin(
                     'bg-input-border-default pointer-events-none absolute inset-0 rounded-full transition-colors duration-200 ease-out',
                     "after:bg-icon-inverted after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:shadow-sm after:transition-transform after:duration-200 after:ease-out after:content-['']",
-                    'peer-checked:bg-input-fill peer-hover:bg-input-border-hovered peer-checked:after:translate-x-5 peer-active:after:scale-95',
-                    'peer-focus-visible:outline-input-border-active peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2',
+                    'peer-checked:bg-input-fill peer-checked:after:translate-x-5 peer-active:after:scale-95',
+                    // hover keeps the on/off color and adds the shared choice halo, so an off switch never looks on
+                    'choice-hover:ring-4 choice-hover:ring-input-glow-active peer-checked:choice-hover:bg-input-fill-hovered',
+                    'peer-focus-visible:bg-focus-background! peer-focus-visible:after:bg-focus-inner-ring',
                 )}
             />
         </div>

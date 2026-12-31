@@ -112,11 +112,11 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                                 </div>
 
                                 <h3
-                                    className="font-secondary col-start-2 row-start-1 self-end text-sm font-semibold tracking-wide group-hover/product-link:underline lg:text-sm"
+                                    className="font-secondary col-start-2 row-start-1 self-end text-sm font-semibold tracking-wide lg:text-sm"
                                     data-tid={TIDs.blocks_product_addtocartpopup_product_name}
                                     id={`added-product-${product.uuid}-name`}
                                 >
-                                    <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
+                                    <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-hover/product-link:underline group-focus-visible/product-link:bg-orange-500">
                                         {product.fullName}
                                     </span>
                                 </h3>
@@ -194,14 +194,21 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
                     />
                 </section>
 
-                <div className="vl:static vl:order-0 vl:mx-0 bg-background-default vl:px-0 vl:py-0 vl:shadow-none sticky bottom-0 z-10 order-last -mx-5 flex items-center justify-between gap-4 px-5 pt-3 pb-5 shadow-[0_-4px_16px_rgba(0,0,0,0.1)]">
+                <div className="vl:static vl:order-0 vl:mx-0 bg-background-default vl:px-0 vl:py-0 vl:shadow-none sticky bottom-0 z-10 order-last -mx-5 flex flex-col gap-3 px-5 pt-3 pb-5 shadow-[0_-4px_16px_rgba(0,0,0,0.1)] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     {onChooseAnotherVariant ? (
-                        <Button variant="tertiary" onClick={onChooseAnotherVariant}>
+                        <Button
+                            className="w-full sm:w-auto"
+                            size="large"
+                            variant="tertiary"
+                            onClick={onChooseAnotherVariant}
+                        >
                             {t('Choose another variant')}
                         </Button>
                     ) : (
                         <Button
                             aria-label={t('Go back to shop', { ns: 'accessibility' })}
+                            className="w-full sm:w-auto"
+                            size="large"
                             variant="tertiary"
                             onClick={handleClosePopup}
                         >
@@ -211,6 +218,7 @@ export const AddToCartPopup: FC<AddToCartPopupProps> = ({
 
                     <LinkButton
                         aria-label={t('Go to cart', { ns: 'accessibility' })}
+                        className="w-full sm:w-auto"
                         href={cartUrl}
                         skeletonType="cart"
                         tid={TIDs.popup_go_to_cart_button}

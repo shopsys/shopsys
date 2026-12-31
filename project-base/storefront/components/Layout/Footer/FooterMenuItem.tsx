@@ -1,6 +1,7 @@
 import { AnimateCollapseDiv } from 'components/Basic/Animations/AnimateCollapseDiv';
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { AnimatePresence } from 'framer-motion';
 import { TypeSimpleNotBlogArticleFragment } from 'graphql/requests/articlesInterface/articles/fragments/SimpleNotBlogArticleFragment.generated';
 import { useState } from 'react';
@@ -86,7 +87,10 @@ const FooterMenuItemLink: FC<{ item: TypeSimpleNotBlogArticleFragment }> = ({ it
 
     return (
         <ExtendedNextLink
-            className="font-secondary text-footer-foreground hover:text-footer-foreground block text-sm font-semibold tracking-wider no-underline hover:underline"
+            className={twMergeCustom(
+                getLinkClassName({ variant: 'navigation' }),
+                'font-secondary text-footer-foreground hover:text-footer-foreground active:text-footer-foreground block text-sm font-semibold tracking-wider',
+            )}
             href={isArticleSite ? item.slug : item.url}
             rel={item.external ? 'nofollow noreferrer noopener' : undefined}
             skeletonType={isArticleSite ? 'article' : undefined}

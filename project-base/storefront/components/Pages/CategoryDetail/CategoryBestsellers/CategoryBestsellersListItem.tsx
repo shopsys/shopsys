@@ -65,7 +65,7 @@ export const CategoryBestsellersListItem: FC<CategoryBestsellersListItemProps> =
                     />
                 </div>
 
-                <h3 className="font-secondary group-hover:text-text-default col-start-2 row-start-3 mt-1.5 overflow-hidden text-sm font-semibold wrap-break-word group-hover:underline xl:max-w-80">
+                <h3 className="font-secondary group-hover/product-link:text-text-default col-start-2 row-start-3 mt-1.5 overflow-hidden text-sm font-semibold wrap-break-word xl:max-w-80">
                     <span className="group-focus-visible/product-link:text-text-default! -mx-1 rounded-sm box-decoration-clone px-1 group-focus-visible/product-link:bg-orange-500">
                         {product.fullName}
                     </span>

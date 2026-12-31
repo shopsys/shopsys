@@ -63,9 +63,7 @@ export const BlogArticlesList: FC<BlogArticlesListProps> = ({ blogArticles, isLo
                                 </div>
                             </div>
 
-                            <h2 className="h5 text-text-default max-md:text-md mb-0 font-bold! group-hover:underline">
-                                {blogArticle.name}
-                            </h2>
+                            <h2 className="h5 text-text-default max-md:text-md mb-0 font-bold!">{blogArticle.name}</h2>
 
                             {!!blogArticle.perex && (
                                 <p className="font-secondary text-md mb-0 max-md:text-sm">{blogArticle.perex}</p>

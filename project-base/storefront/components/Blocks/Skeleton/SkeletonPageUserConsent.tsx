@@ -1,6 +1,8 @@
 import { Skeleton } from 'components/Basic/Skeleton/Skeleton';
+import { getButtonHeightClassName } from 'components/Forms/Button/buttonUtils';
 import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
 import { Webline } from 'components/Layout/Webline/Webline';
+import { twJoin } from 'tailwind-merge';
 import { SkeletonModuleBreadcrumbs } from './SkeletonModuleBreadcrumbs';
 import { SkeletonModulePageHero } from './SkeletonModulePageHero';
 
@@ -24,9 +26,9 @@ export const SkeletonPageUserConsent: FC = () => (
                     </div>
 
                     <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
-                        <Skeleton className="h-9 w-full sm:w-24" />
-                        <Skeleton className="h-9 w-full sm:w-24" />
-                        <Skeleton className="h-9 w-full sm:w-24" />
+                        <Skeleton className={twJoin('w-full sm:w-24', getButtonHeightClassName('medium'))} />
+                        <Skeleton className={twJoin('w-full sm:w-24', getButtonHeightClassName('medium'))} />
+                        <Skeleton className={twJoin('w-full sm:w-24', getButtonHeightClassName('medium'))} />
                     </div>
                 </div>
             </VerticalStack>

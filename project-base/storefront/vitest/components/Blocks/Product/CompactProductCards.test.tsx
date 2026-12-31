@@ -47,13 +47,16 @@ vi.mock('components/Basic/ExtendedNextLink/ExtendedNextLink', () => ({
         href,
         tabIndex,
         onMouseUp,
+        onNavigate,
     }: {
         children: ReactNode;
         href: string;
         tabIndex?: number;
         onMouseUp?: () => void;
+        onNavigate?: () => void;
     }) => (
-        <a href={href} tabIndex={tabIndex} onMouseUp={onMouseUp}>
+        // A plain click stands in for a navigation in this tab, which is when Next.js calls onNavigate.
+        <a href={href} tabIndex={tabIndex} onClick={onNavigate} onMouseUp={onMouseUp}>
             {children}
         </a>
     ),
@@ -125,11 +128,12 @@ const listProps = {
 describe('product card data boundaries', () => {
     test('compact cards render and track clicks without initializing shopping hooks', () => {
         const onClick = vi.fn();
+        const onNavigate = vi.fn();
         render(
             <CompactProductsListContent
                 {...listProps}
                 products={[compactProduct]}
-                productItemProps={{ visibleItemsConfig: { price: true }, onClick }}
+                productItemProps={{ visibleItemsConfig: { price: true }, onClick, onNavigate }}
             />,
         );
 
@@ -152,6 +156,11 @@ describe('product card data boundaries', () => {
             false,
         );
         expect(onClick).toHaveBeenCalledWith(compactProduct, 0);
+        expect(onNavigate).not.toHaveBeenCalled();
+
+        fireEvent.click(screen.getByRole('link'));
+
+        expect(onNavigate).toHaveBeenCalledWith(compactProduct, 0);
     });
 
     test('full cards keep shopping controls and the same product link', () => {

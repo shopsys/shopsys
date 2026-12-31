@@ -1,8 +1,10 @@
 import { MailIcon } from 'components/Basic/Icon/MailIcon';
 import { PhoneIcon } from 'components/Basic/Icon/PhoneIcon';
 import { Image } from 'components/Basic/Image/Image';
+import { getLinkClassName } from 'components/Basic/Link/linkUtils';
 import { useCurrentCustomerData } from 'connectors/customer/CurrentCustomer';
 import { TypeSalesRepresentativeFragment } from 'graphql/requests/customer/fragments/SalesRepresentativeFragment.generated';
+import { twJoin } from 'tailwind-merge';
 import { formatPhoneNumber } from 'utils/formaters/formatPhoneNumber';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getImageAlt } from 'utils/imageAltText';
@@ -49,7 +51,7 @@ export const SalesRepresentative: FC<SalesRepresentativeProps> = ({ onContactCli
                     <PhoneIcon className="size-6" />
                     <a
                         aria-label={t('Call sales representative', { ns: 'accessibility' })}
-                        className="text-text-default rounded-md text-sm font-semibold no-underline"
+                        className={twJoin(getLinkClassName({ variant: 'navigation' }), 'text-sm font-semibold')}
                         href={`tel:${telephone}`}
                         tabIndex={0}
                         onClick={onContactClick}
@@ -64,7 +66,10 @@ export const SalesRepresentative: FC<SalesRepresentativeProps> = ({ onContactCli
                     <MailIcon className="size-6" />
                     <a
                         aria-label={t('Send email to sales representative', { ns: 'accessibility' })}
-                        className="thin-scrollbar text-text-default max-w-64 overflow-x-auto rounded-md text-sm font-semibold whitespace-nowrap no-underline"
+                        className={twJoin(
+                            getLinkClassName({ variant: 'navigation' }),
+                            'thin-scrollbar max-w-64 overflow-x-auto text-sm font-semibold whitespace-nowrap',
+                        )}
                         href={`mailto:${email}`}
                         tabIndex={0}
                         onClick={onContactClick}

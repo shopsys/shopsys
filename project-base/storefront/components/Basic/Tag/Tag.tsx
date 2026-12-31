@@ -17,10 +17,13 @@ type TagProps = {
           href: string;
           type: PageType | undefined;
           render?: never;
+          /** Runs only when the link navigates in this tab, not when it opens elsewhere (new tab, window). */
+          onNavigate?: () => void;
       }
     | ({
           href?: never;
           type?: never;
+          onNavigate?: never;
       } & (
           | {
                 render: (input: ReactElement) => ReactElement<any, any> | null;
@@ -40,6 +43,7 @@ export const Tag: FC<TagProps> = ({
     className,
     render,
     onClick,
+    onNavigate,
     ariaLabel,
     ariaPressed,
     ariaSelected,
@@ -58,7 +62,13 @@ export const Tag: FC<TagProps> = ({
 
     if (href) {
         return (
-            <ExtendedNextLink className={TagTwClassName} href={href} type={type} onClick={onClick}>
+            <ExtendedNextLink
+                className={TagTwClassName}
+                href={href}
+                type={type}
+                onClick={onClick}
+                onNavigate={onNavigate}
+            >
                 {children}
             </ExtendedNextLink>
         );

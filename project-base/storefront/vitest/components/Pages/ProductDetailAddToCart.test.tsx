@@ -87,4 +87,17 @@ describe('ProductDetailAddToCart', () => {
         expect(screen.getByRole('button', { name: /Add to cart A4tech mouse/ })).toBeInTheDocument();
         expect(screen.queryByText('Quantity controls')).not.toBeInTheDocument();
     });
+
+    test('stays the main action of a product that is expected back in stock and can be ordered now', () => {
+        const expectedRestockProduct = {
+            ...product,
+            availability: { status: TypeAvailabilityStatusEnum.ExpectedRestock },
+        } as TypeProductDetailFragment;
+
+        render(<ProductDetailAddToCart product={expectedRestockProduct} />);
+
+        expect(screen.getByRole('button', { name: /Add to cart A4tech mouse/ })).toHaveClass(
+            'bg-button-primary-bg-default',
+        );
+    });
 });

@@ -28,6 +28,8 @@ export type CompactProductItemProps = Pick<
         productListButtons?: never;
     };
     onClick?: (product: TypeCompactProductFragment, index: number) => void;
+    /** Runs only when the product opens in this tab, unlike `onClick`, which also runs for a new tab. */
+    onNavigate?: (product: TypeCompactProductFragment, index: number) => void;
 };
 
 export const CompactProductListItem = forwardRef<HTMLLIElement, CompactProductItemProps>(
@@ -38,6 +40,7 @@ export const CompactProductListItem = forwardRef<HTMLLIElement, CompactProductIt
             gtmProductListName,
             gtmMessageOrigin: _gtmMessageOrigin,
             onClick,
+            onNavigate,
             visibleItemsConfig = {},
             allowKeyboardFocus = true,
             ...props
@@ -58,6 +61,7 @@ export const CompactProductListItem = forwardRef<HTMLLIElement, CompactProductIt
                     onGtmProductClickEventHandler(product, gtmProductListName, listIndex, url, !canSeePrices);
                     onClick?.(product, listIndex);
                 }}
+                onProductNavigate={() => onNavigate?.(product, listIndex)}
             />
         );
     },
