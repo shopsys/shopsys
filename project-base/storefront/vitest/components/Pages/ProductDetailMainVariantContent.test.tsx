@@ -59,6 +59,7 @@ vi.mock('utils/i18n/useTranslationWrapper', () => ({ default: () => ({ t: (key: 
 
 const product: TypeMainVariantDetailFragment = {
     ...createProduct('main-product'),
+    categories: [],
     __typename: 'MainVariant',
     name: 'Main product',
     namePrefix: null,
