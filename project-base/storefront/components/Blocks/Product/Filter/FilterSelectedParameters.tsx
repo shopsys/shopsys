@@ -33,13 +33,17 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
         resetAllFilterQueries,
     } = useUpdateFilterQuery();
 
-    const checkedBrands = currentFilter?.brands?.map((checkedBrandUuid) =>
-        filterOptions.brands?.find((brandOption) => brandOption.brand.uuid === checkedBrandUuid),
+    const checkedBrands = filterOptions.brands?.filter((brandOption) =>
+        currentFilter?.brands?.includes(brandOption.brand.uuid),
     );
 
     const checkedFlags = getCheckedFlags(defaultProductFiltersMap, filterOptions.flags, currentFilter?.flags);
 
-    const selectedParameters = getSelectedParameters(defaultProductFiltersMap, currentFilter?.parameters);
+    const selectedParameters = getSelectedParameters(
+        defaultProductFiltersMap,
+        filterOptions.parameters,
+        currentFilter?.parameters,
+    );
 
     return (
         <AnimatePresence initial={false}>
@@ -106,22 +110,19 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                                 {!!checkedBrands?.length && (
                                     <SelectedParametersList key="selected-brands" keyName="selected-brands">
                                         <SelectedParametersName>{t('Brands')}</SelectedParametersName>
-                                        {checkedBrands.map(
-                                            (checkedBrand) =>
-                                                !!checkedBrand && (
-                                                    <SelectedParametersListItem
-                                                        key={checkedBrand.brand.uuid}
-                                                        ariaLabel={t('Remove filter Brand {{ filterName }}', {
-                                                            ns: 'accessibility',
-                                                            filterName: checkedBrand.brand.name,
-                                                        })}
-                                                        onClick={() => updateFilterBrandsQuery(checkedBrand.brand.uuid)}
-                                                    >
-                                                        {checkedBrand.brand.name}
-                                                        <SelectedParametersIcon />
-                                                    </SelectedParametersListItem>
-                                                ),
-                                        )}
+                                        {checkedBrands.map((checkedBrand) => (
+                                            <SelectedParametersListItem
+                                                key={checkedBrand.brand.uuid}
+                                                ariaLabel={t('Remove filter Brand {{ filterName }}', {
+                                                    ns: 'accessibility',
+                                                    filterName: checkedBrand.brand.name,
+                                                })}
+                                                onClick={() => updateFilterBrandsQuery(checkedBrand.brand.uuid)}
+                                            >
+                                                {checkedBrand.brand.name}
+                                                <SelectedParametersIcon />
+                                            </SelectedParametersListItem>
+                                        ))}
                                     </SelectedParametersList>
                                 )}
 
@@ -146,17 +147,13 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                                     </SelectedParametersList>
                                 )}
 
-                                {selectedParameters.map((selectedParameter) => {
-                                    const selectedParameterOptions = filterOptions.parameters?.find(
-                                        (parameterOption) => parameterOption.uuid === selectedParameter.parameter,
-                                    );
-
+                                {selectedParameters.map(({ selectedParameter, selectedParameterOptions }) => {
                                     const isSliderParameter =
-                                        selectedParameterOptions?.__typename === 'ParameterSliderFilterOption';
+                                        selectedParameterOptions.__typename === 'ParameterSliderFilterOption';
                                     const isColorParameter =
-                                        selectedParameterOptions?.__typename === 'ParameterColorFilterOption';
+                                        selectedParameterOptions.__typename === 'ParameterColorFilterOption';
                                     const isCheckBoxParameter =
-                                        selectedParameterOptions?.__typename === 'ParameterCheckboxFilterOption';
+                                        selectedParameterOptions.__typename === 'ParameterCheckboxFilterOption';
 
                                     const selectedParameterValues =
                                         // hack typescript because it is confused about filtering shared types
@@ -180,10 +177,6 @@ export const FilterSelectedParameters: FC<FilterSelectedParametersProps> = ({ fi
                                                   );
                                               })
                                             : undefined;
-
-                                    if (!selectedParameterOptions) {
-                                        return null;
-                                    }
 
                                     return (
                                         <SelectedParametersList
@@ -296,6 +289,7 @@ const getCheckedFlags = (
 
 const getSelectedParameters = (
     defaultProductFiltersMap: DefaultProductFiltersMapType,
+    parameterFilterOptions: TypeProductFilterOptionsFragment['parameters'],
     parameters: FilterOptionsParameterUrlQueryType[] | undefined = [],
 ) => {
     const parametersMap = new Map(parameters.map((parameter) => [parameter.parameter, parameter]));
@@ -308,7 +302,11 @@ const getSelectedParameters = (
         });
     }
 
-    return Array.from(parametersMap.values());
+    return (parameterFilterOptions ?? []).flatMap((selectedParameterOptions) => {
+        const selectedParameter = parametersMap.get(selectedParameterOptions.uuid);
+
+        return selectedParameter ? [{ selectedParameter, selectedParameterOptions }] : [];
+    });
 };
 
 const getHasDefaultFilters = (defaultProductFiltersMap: DefaultProductFiltersMapType) =>

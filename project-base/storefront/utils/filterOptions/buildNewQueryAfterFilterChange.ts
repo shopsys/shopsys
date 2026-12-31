@@ -7,6 +7,7 @@ import {
     PAGE_QUERY_PARAMETER_NAME,
     SORT_QUERY_PARAMETER_NAME,
 } from 'utils/queryParamNames';
+import { getFilterInStableOrder } from './getFilterInStableOrder';
 
 export const buildNewQueryAfterFilterChange = (
     currentQuery: UrlQueries,
@@ -26,7 +27,9 @@ export const buildNewQueryAfterFilterChange = (
         ...currentQuery,
         [PAGE_QUERY_PARAMETER_NAME]: undefined,
         [LOAD_MORE_QUERY_PARAMETER_NAME]: undefined,
-        [FILTER_QUERY_PARAMETER_NAME]: isWithFilterParams ? JSON.stringify(newFilter) : undefined,
+        [FILTER_QUERY_PARAMETER_NAME]: isWithFilterParams
+            ? JSON.stringify(getFilterInStableOrder(newFilter))
+            : undefined,
     } as const;
 
     if (newSort && newSort !== DEFAULT_SORT) {
