@@ -40,7 +40,10 @@ export default class SelectAdminDomains {
             return;
         }
 
-        this.$selectDomainsDropdown.find('.js-domains-select-all-checkbox').prop('indeterminate', true);
+        this.$selectDomainsDropdown
+            .find('.js-domains-select-all-checkbox')
+            .prop('checked', false)
+            .prop('indeterminate', true);
     }
 
     selectAll() {

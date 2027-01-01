@@ -1,0 +1,13 @@
+{% block domains_widget %}
+    {% if form|length > 1 and not disabled %}
+        <div class="js-domains-select">
+            <label class="form-check mb-3">
+                <input type="checkbox" class="form-check-input js-domains-select-all-checkbox">
+                <span class="form-check-label fw-semibold">{{ 'All'|trans }}</span>
+            </label>
+            {{ block('form_widget_compound') }}
+        </div>
+    {% else %}
+        {{ block('form_widget_compound') }}
+    {% endif %}
+{% endblock %}
