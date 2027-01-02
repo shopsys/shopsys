@@ -13,6 +13,13 @@ type StubbedButtonProps = {
 };
 
 let canCreateOrder = true;
+let watchedProductUuids: string[] | undefined;
+
+vi.mock('components/providers/CurrentCustomerUserProvider', () => ({
+    useCurrentCustomerUserQueryData: () => ({
+        currentCustomerUser: watchedProductUuids ? { watchedProductUuids } : null,
+    }),
+}));
 
 vi.mock('components/providers/AuthorizationProvider', () => ({
     useAuthorization: () => ({ canCreateOrder }),
@@ -142,6 +149,7 @@ const getWatchdogButtons = () => screen.queryAllByRole('button', { name: /^Notif
 describe('ProductAction', () => {
     beforeEach(() => {
         canCreateOrder = true;
+        watchedProductUuids = undefined;
     });
 
     test('opens the variant selector with the listing context without navigating', () => {
@@ -179,6 +187,23 @@ describe('ProductAction', () => {
 
         expect(getWatchdogButtons()).toHaveLength(0);
         expect(screen.getByTestId('add-to-cart')).toHaveAttribute('data-variant', 'primary');
+    });
+
+    test('shows an active notification only for the watched product and still opens the form', () => {
+        watchedProductUuids = [outOfStockProduct.uuid];
+        renderProductAction(outOfStockProduct);
+
+        const button = screen.getByRole('button', { name: `Notification active: ${outOfStockProduct.fullName}` });
+        expect(button).toHaveTextContent('Notification active');
+        fireEvent.click(button);
+        expect(updatePortalContent).toHaveBeenCalled();
+    });
+
+    test('keeps the original label when the customer watches a different product', () => {
+        watchedProductUuids = ['another-product'];
+        renderProductAction(outOfStockProduct);
+
+        expect(getWatchdogButtons()).toHaveLength(1);
     });
 
     test('offers a single watchdog button and nothing else for a product out of stock', () => {

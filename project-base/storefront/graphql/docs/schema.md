@@ -5590,6 +5590,15 @@ UUID
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentcompanycustomeruser.watchedproductuuids">watchedProductUuids</strong></td>
+<td valign="top">[<a href="#uuid">Uuid</a>!]!</td>
+<td>
+
+UUIDs of products with active availability notifications for the current customer's email on this domain
+
+</td>
+</tr>
 </tbody>
 </table>
 
@@ -5789,6 +5798,15 @@ Phone number data
 <td>
 
 UUID
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentregularcustomeruser.watchedproductuuids">watchedProductUuids</strong></td>
+<td valign="top">[<a href="#uuid">Uuid</a>!]!</td>
+<td>
+
+UUIDs of products with active availability notifications for the current customer's email on this domain
 
 </td>
 </tr>
@@ -17364,6 +17382,15 @@ Phone number data
 <td>
 
 UUID
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentcustomeruser.watchedproductuuids">watchedProductUuids</strong></td>
+<td valign="top">[<a href="#uuid">Uuid</a>!]!</td>
+<td>
+
+UUIDs of products with active availability notifications for the current customer's email on this domain
 
 </td>
 </tr>

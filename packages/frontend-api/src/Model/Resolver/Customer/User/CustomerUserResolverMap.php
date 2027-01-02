@@ -10,6 +10,7 @@ use Shopsys\FrameworkBundle\Model\Customer\User\CustomerUser;
 use Shopsys\FrameworkBundle\Model\Customer\User\Role\CurrentCustomerUserRoleResolver;
 use Shopsys\FrameworkBundle\Model\Customer\User\Role\CustomerUserRoleResolver;
 use Shopsys\FrameworkBundle\Model\Newsletter\NewsletterFacade;
+use Shopsys\FrameworkBundle\Model\Watchdog\WatchdogFacade;
 use Shopsys\FrontendApiBundle\Model\Customer\User\LoginInfoFactory;
 use Shopsys\FrontendApiBundle\Model\Customer\User\LoginType\CustomerUserLoginTypeFacade;
 use Shopsys\FrontendApiBundle\Model\Customer\User\LoginType\Exception\MissingCustomerUserLoginTypeException;
@@ -22,6 +23,7 @@ class CustomerUserResolverMap extends ResolverMap
         protected readonly CustomerUserRoleResolver $customerUserRoleResolver,
         protected readonly NewsletterFacade $newsletterFacade,
         protected readonly CurrentCustomerUserRoleResolver $currentCustomerUserRoleResolver,
+        protected readonly WatchdogFacade $watchdogFacade,
     ) {
     }
 
@@ -65,6 +67,9 @@ class CustomerUserResolverMap extends ResolverMap
         ];
 
         $loggedCustomerUserFields = [
+            'watchedProductUuids' => function (CustomerUser $customerUser) {
+                return $this->watchdogFacade->getWatchedProductUuidsByEmailAndDomainId($customerUser->getEmail(), $customerUser->getDomainId());
+            },
             'loginInfo' => function (CustomerUser $customerUser) {
                 $mostRecentLoginType = $this->customerUserLoginTypeFacade->findMostRecentLoginType($customerUser);
 

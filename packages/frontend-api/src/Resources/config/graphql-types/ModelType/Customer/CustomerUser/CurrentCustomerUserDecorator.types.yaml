@@ -6,6 +6,9 @@ CurrentCustomerUserDecorator:
     config:
         description: "Represents a common interface for a currently logged customer user (both company and regular)"
         fields:
+            watchedProductUuids:
+                type: "[Uuid!]!"
+                description: "UUIDs of products with active availability notifications for the current customer's email on this domain"
             loginInfo:
                 type: "LoginInfo!"
                 description: "Current login information"

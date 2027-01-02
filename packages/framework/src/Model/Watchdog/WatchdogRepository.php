@@ -20,6 +20,7 @@ use Shopsys\FrameworkBundle\Model\Stock\Stock;
 use Shopsys\FrameworkBundle\Model\Stock\StockDomain;
 use Shopsys\FrameworkBundle\Model\Watchdog\Exception\WatchdogNotFoundException;
 use SortDirection;
+use Symfony\Component\Clock\DatePoint;
 
 class WatchdogRepository
 {
@@ -53,6 +54,24 @@ class WatchdogRepository
         return $this->em->createQueryBuilder()
             ->select('w')
             ->from(Watchdog::class, 'w');
+    }
+
+    /**
+     * @return string[]
+     */
+    public function getWatchedProductUuidsByEmailAndDomainId(string $email, int $domainId): array
+    {
+        return $this->getQueryBuilder()
+            ->select('DISTINCT p.uuid')
+            ->join('w.product', 'p')
+            ->where('LOWER(w.email) = LOWER(:email)')
+            ->andWhere('w.domainId = :domainId')
+            ->andWhere('w.validUntil > :now')
+            ->setParameter('email', $email)
+            ->setParameter('domainId', $domainId)
+            ->setParameter('now', new DatePoint())
+            ->getQuery()
+            ->getSingleColumnResult();
     }
 
     public function findByProductEmailAndDomainId(Product $product, string $email, int $domainId): ?Watchdog
