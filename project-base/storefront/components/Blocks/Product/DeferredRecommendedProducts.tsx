@@ -46,12 +46,6 @@ export const DeferredRecommendedProducts: FC<DeferredRecommendedProductsProps> =
     const isBasketPopup = recommendationType === TypeRecommendationType.BasketPopup;
     const sliderVariant = isBasketPopup ? ('basketPopup' as const) : undefined;
     const visibleSliderItems = isBasketPopup ? VISIBLE_SLIDER_ITEMS_BASKET_POPUP : undefined;
-    const productItemStyleProps = {
-        size: isBasketPopup ? ('medium' as const) : ('large' as const),
-        visibleItemsConfig: isBasketPopup
-            ? { price: true, addToCart: true, flags: true, storeAvailability: true }
-            : undefined,
-    };
 
     useEffect(() => {
         setIsClientMounted(true);
@@ -61,7 +55,6 @@ export const DeferredRecommendedProducts: FC<DeferredRecommendedProductsProps> =
         return render(
             <SkeletonModuleProductSlider
                 isHeadingHidden
-                productItemProps={productItemStyleProps}
                 variant={sliderVariant}
                 visibleSliderItems={visibleSliderItems}
             />,
@@ -80,7 +73,6 @@ export const DeferredRecommendedProducts: FC<DeferredRecommendedProductsProps> =
                           isLuigisEnabled
                           ariaAnchorName="product-slider-recommended"
                           gtmProductListName={GtmProductListNameType.luigis_box_recommended_products}
-                          productItemProps={productItemStyleProps}
                           products={recommendedProductsData.recommendedProducts}
                           variant={sliderVariant}
                           visibleSliderItems={visibleSliderItems}
@@ -89,9 +81,7 @@ export const DeferredRecommendedProducts: FC<DeferredRecommendedProductsProps> =
                 : render(
                       <ProductsSliderPlaceholder
                           products={recommendedProductsData.recommendedProducts}
-                          size={productItemStyleProps.size}
                           variant={sliderVariant}
-                          visibleItemsConfig={productItemStyleProps.visibleItemsConfig}
                           visibleSliderItems={visibleSliderItems}
                       />,
                   )}

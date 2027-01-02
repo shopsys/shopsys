@@ -55,14 +55,7 @@ describe('ProductFlags', () => {
     test('combines SEO and URL flags without duplicates before the discount', () => {
         sessionStore.defaultProductFiltersMap.flags = new Set(['active-flag', 'sixth-flag']);
 
-        render(
-            <ProductFlags
-                flags={flags}
-                percentageDiscount={25}
-                variant="gridHeader"
-                visibleItemsConfig={{ flags: true, discount: true }}
-            />,
-        );
+        render(<ProductFlags isDiscountVisible flags={flags} percentageDiscount={25} variant="gridHeader" />);
 
         expect(screen.getAllByTestId('product-flag').map((flag) => flag.textContent)).toEqual([
             'Active',
@@ -74,14 +67,7 @@ describe('ProductFlags', () => {
     });
 
     test('shows the active filter, discount and remaining flags in this order', () => {
-        render(
-            <ProductFlags
-                flags={flags}
-                percentageDiscount={25}
-                variant="gridHeader"
-                visibleItemsConfig={{ flags: true, discount: true }}
-            />,
-        );
+        render(<ProductFlags isDiscountVisible flags={flags} percentageDiscount={25} variant="gridHeader" />);
 
         expect(screen.getAllByTestId('product-flag').map((flag) => flag.textContent)).toEqual([
             'Active',
@@ -95,14 +81,7 @@ describe('ProductFlags', () => {
 
     test('keeps bestseller flags in administration order after the discount despite an active filter', () => {
         sessionStore.defaultProductFiltersMap.flags.add('sixth-flag');
-        render(
-            <ProductFlags
-                flags={flags}
-                percentageDiscount={25}
-                variant="bestsellers"
-                visibleItemsConfig={{ flags: true, discount: true }}
-            />,
-        );
+        render(<ProductFlags isDiscountVisible flags={flags} percentageDiscount={25} variant="bestsellers" />);
 
         expect(screen.getAllByTestId('product-flag').map((flag) => flag.textContent)).toEqual([
             '-25% disount',
@@ -114,14 +93,7 @@ describe('ProductFlags', () => {
     });
 
     test('positions grid header flags absolutely over the reserved card space', () => {
-        render(
-            <ProductFlags
-                flags={flags}
-                percentageDiscount={null}
-                variant="gridHeader"
-                visibleItemsConfig={{ flags: true, discount: false }}
-            />,
-        );
+        render(<ProductFlags flags={flags} percentageDiscount={null} variant="gridHeader" />);
 
         expect(screen.getAllByTestId('product-flag')[0].parentElement).toHaveClass('absolute', 'top-0', 'left-0');
         expect(screen.getAllByTestId('product-flag')).toHaveLength(5);

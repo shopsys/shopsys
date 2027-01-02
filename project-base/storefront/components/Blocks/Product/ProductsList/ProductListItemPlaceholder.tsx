@@ -9,21 +9,16 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { twMergeCustom } from 'utils/twMerge';
 import { ProductItemProps } from './ProductListItem';
 import { ProductListItemImage } from './ProductListItemImage';
-import { PREDEFINED_VISIBLE_ITEMS_CONFIGS } from './productListItemConstants';
 
 type ProductListItemPlaceholderProps = {
     product: TypeListedProductFragment;
-    size?: ProductItemProps['size'];
-    visibleItemsConfig?: ProductItemProps['visibleItemsConfig'];
     productListViewMode?: ProductItemProps['productListViewMode'];
 } & FunctionComponentProps;
 
 export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = ({
     product,
     className,
-    visibleItemsConfig = PREDEFINED_VISIBLE_ITEMS_CONFIGS.largeItem,
     productListViewMode = 'grid',
-    size = 'large',
 }) => {
     const { t } = useTranslation();
 
@@ -44,11 +39,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                     type={product.isMainVariant ? 'productMainVariant' : 'product'}
                 >
                     <div className="flex justify-center">
-                        <ProductListItemImage
-                            product={product}
-                            size="extraSmall"
-                            visibleItemsConfig={{ ...visibleItemsConfig, discount: false, flags: false }}
-                        />
+                        <ProductListItemImage isProductFlagsVisible={false} product={product} size="extraSmall" />
                     </div>
 
                     <div className="flex min-w-0 flex-col justify-center gap-1 xl:max-w-70">
@@ -56,7 +47,6 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                             flags={product.flags}
                             percentageDiscount={product.price.percentageDiscount}
                             variant="list"
-                            visibleItemsConfig={visibleItemsConfig}
                         />
 
                         <div className="font-secondary group-hover:text-text-default overflow-hidden text-sm font-semibold wrap-break-word group-hover:underline xl:max-w-70">
@@ -68,7 +58,7 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                         </div>
                     </div>
 
-                    {visibleItemsConfig.storeAvailability && !product.isSellingDenied && (
+                    {!product.isSellingDenied && (
                         <ProductAvailability
                             availability={product.availability}
                             availableStoresCount={product.availableStoresCount}
@@ -80,22 +70,20 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                 </ExtendedNextLink>
 
                 <div className="flex min-w-0 flex-col items-end justify-center gap-2">
-                    {visibleItemsConfig.price && !(product.isMainVariant && product.isSellingDenied) && (
+                    {!(product.isMainVariant && product.isSellingDenied) && (
                         <ProductPrice
+                            isPriceFromVisible
                             className="justify-end text-right"
-                            isPriceFromVisible={visibleItemsConfig.priceFromWord}
                             productPrice={product.price}
                             textPriceSize="lg"
                         />
                     )}
 
-                    {visibleItemsConfig.addToCart && (
-                        <ProductActionSkeleton
-                            className="h-9 w-40 shrink-0 sm:w-44"
-                            isWithAddToCart
-                            isWithProductListButtons={false}
-                        />
-                    )}
+                    <ProductActionSkeleton
+                        className="h-9 w-40 shrink-0 sm:w-44"
+                        isWithAddToCart
+                        isWithProductListButtons={false}
+                    />
                 </div>
             </li>
         );
@@ -105,7 +93,6 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
         <li
             className={twMergeCustom(
                 'group border-background-more bg-background-more relative flex flex-col gap-2.5 rounded-xl border px-2.5 py-5 text-left transition select-none sm:px-5',
-                size === 'small' && 'p-5',
                 'hover:border-border-less hover:bg-background',
                 className,
             )}
@@ -116,32 +103,26 @@ export const ProductListItemPlaceholder: FC<ProductListItemPlaceholderProps> = (
                 href={product.slug}
                 type={product.isMainVariant ? 'productMainVariant' : 'product'}
             >
-                <ProductListItemImage product={product} size={size} visibleItemsConfig={visibleItemsConfig} />
+                <ProductListItemImage product={product} size="large" />
 
                 <div className="font-secondary group-hover:text-text-default line-clamp-3 min-h-15 text-sm font-semibold group-hover:underline">
                     {product.fullName}
                 </div>
 
-                {visibleItemsConfig.price && !(product.isMainVariant && product.isSellingDenied) && (
-                    <ProductPrice
-                        className="min-h-6 sm:min-h-7"
-                        isPriceFromVisible={visibleItemsConfig.priceFromWord}
-                        productPrice={product.price}
-                    />
+                {!(product.isMainVariant && product.isSellingDenied) && (
+                    <ProductPrice isPriceFromVisible className="min-h-6 sm:min-h-7" productPrice={product.price} />
                 )}
 
-                {visibleItemsConfig.storeAvailability && (
-                    <ProductAvailability
-                        availability={product.availability}
-                        availableStoresCount={product.availableStoresCount}
-                        isPersonalPickupOnly={product.isPersonalPickupOnly}
-                        className="xs:min-h-15 min-h-10 sm:min-h-10"
-                        isInquiryType={product.isInquiryType}
-                    />
-                )}
+                <ProductAvailability
+                    availability={product.availability}
+                    availableStoresCount={product.availableStoresCount}
+                    isPersonalPickupOnly={product.isPersonalPickupOnly}
+                    className="xs:min-h-15 min-h-10 sm:min-h-10"
+                    isInquiryType={product.isInquiryType}
+                />
             </ExtendedNextLink>
 
-            {visibleItemsConfig.addToCart && <ProductActionSkeleton isWithAddToCart isWithProductListButtons={false} />}
+            <ProductActionSkeleton isWithAddToCart isWithProductListButtons={false} />
         </li>
     );
 };

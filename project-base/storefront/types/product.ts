@@ -17,3 +17,10 @@ export type WatchDogProductType =
     | TypeListedProductFragment;
 
 export type ProductListViewModeType = 'grid' | 'list';
+
+/**
+ * How much a product card in a grid holds: `default` is the full card of listings and sliders,
+ * `compact` is the small card of narrow sliders with the name, one price line and the wishlist
+ * and comparison buttons.
+ */
+export type ProductListItemDensityType = 'default' | 'compact';

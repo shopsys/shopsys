@@ -41,10 +41,7 @@ export const AutocompleteFavoritesResult: FC<AutocompleteFavoritesResultProps> =
                         variant="autocomplete"
                         visibleSliderItems={VISIBLE_SLIDER_ITEMS_AUTOCOMPLETE}
                         productItemProps={{
-                            size: 'small',
-                            textSize: 'xs',
-                            textSizePrice: 'base',
-                            visibleItemsConfig: { price: true, priceFromWord: true },
+                            density: 'compact',
                             onClick: () => {
                                 onClosePopupCallback();
                             },

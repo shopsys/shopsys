@@ -3,7 +3,6 @@ import { ArrowSecondaryIcon } from 'components/Basic/Icon/ArrowSecondaryIcon';
 import { TypeListedProductFragment } from 'graphql/requests/products/fragments/ListedProductFragment.generated';
 import { twJoin } from 'tailwind-merge';
 import { ProductPrice } from './ProductPrice';
-import { ProductItemProps } from './ProductsList/ProductListItem';
 import { ProductListItemPlaceholder } from './ProductsList/ProductListItemPlaceholder';
 import { type ProductsSliderProps } from './ProductsSlider';
 import { VISIBLE_SLIDER_ITEMS } from './productsSliderConstants';
@@ -11,14 +10,10 @@ import { getProductsSliderTwClass } from './productsSliderUtils';
 
 type ProductsSliderPlaceholderProps = {
     products: TypeListedProductFragment[];
-    size?: ProductItemProps['size'];
-    visibleItemsConfig?: ProductItemProps['visibleItemsConfig'];
 } & Pick<ProductsSliderProps, 'variant' | 'visibleSliderItems'>;
 
 export const ProductsSliderPlaceholder: FC<ProductsSliderPlaceholderProps> = ({
     products,
-    visibleItemsConfig,
-    size,
     variant = 'default',
     visibleSliderItems = VISIBLE_SLIDER_ITEMS,
 }) => {
@@ -43,8 +38,6 @@ export const ProductsSliderPlaceholder: FC<ProductsSliderPlaceholderProps> = ({
                             key={product.uuid}
                             className="mx-1.5 first:ml-0 last:mr-0"
                             product={product}
-                            size={size}
-                            visibleItemsConfig={visibleItemsConfig}
                         />
                     ) : (
                         <li key={product.uuid} className="mx-1.5">
