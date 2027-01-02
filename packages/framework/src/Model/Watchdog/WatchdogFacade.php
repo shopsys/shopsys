@@ -44,6 +44,14 @@ class WatchdogFacade
         return $this->watchdogRepository->getById($id);
     }
 
+    /**
+     * @return string[]
+     */
+    public function getWatchedProductUuidsByEmailAndDomainId(string $email, int $domainId): array
+    {
+        return $this->watchdogRepository->getWatchedProductUuidsByEmailAndDomainId($email, $domainId);
+    }
+
     public function findByProductEmailAndDomainId(Product $product, string $email, int $domainId): ?Watchdog
     {
         return $this->watchdogRepository->findByProductEmailAndDomainId($product, $email, $domainId);

@@ -1,6 +1,7 @@
 import { BellIcon } from 'components/Basic/Icon/BellIcon';
 import { Button } from 'components/Forms/Button/Button';
 import { getButtonIconClassName } from 'components/Forms/Button/buttonUtils';
+import { useCurrentCustomerUserQueryData } from 'components/providers/CurrentCustomerUserProvider';
 import { TIDs } from 'cypress/tids';
 import dynamic from 'next/dynamic';
 import { useSessionStore } from 'store/useSessionStore';
@@ -26,7 +27,9 @@ type WatchDogButtonProps = {
 
 export const WatchDogButton: FC<WatchDogButtonProps> = ({ product, listIndex, size = 'xlarge', className, label }) => {
     const { t } = useTranslation();
-    const buttonLabel = label ?? t('Notify me when available');
+    const customer = useCurrentCustomerUserQueryData()?.currentCustomerUser;
+    const isWatched = customer?.watchedProductUuids.includes(product.uuid);
+    const buttonLabel = isWatched ? t('Notification active') : (label ?? t('Notify me when available'));
     const updatePortalContent = useSessionStore((s) => s.updatePortalContent);
 
     if (!showWatchdogButton(product)) {

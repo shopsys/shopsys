@@ -1033,6 +1033,8 @@ type CurrentCompanyCustomerUser implements BaseCustomerUser & CurrentCustomerUse
   telephoneData: PhoneData
   "UUID"
   uuid: Uuid!
+  "UUIDs of products with active availability notifications for the current customer's email on this domain"
+  watchedProductUuids: [Uuid!]!
 }
 
 "Represents a common interface for a currently logged customer user (both company and regular)"
@@ -1078,6 +1080,8 @@ interface CurrentCustomerUser {
   telephoneData: PhoneData
   "UUID"
   uuid: Uuid!
+  "UUIDs of products with active availability notifications for the current customer's email on this domain"
+  watchedProductUuids: [Uuid!]!
 }
 
 "Represents a currently logged regular customer user"
@@ -1123,6 +1127,8 @@ type CurrentRegularCustomerUser implements BaseCustomerUser & CurrentCustomerUse
   telephoneData: PhoneData
   "UUID"
   uuid: Uuid!
+  "UUIDs of products with active availability notifications for the current customer's email on this domain"
+  watchedProductUuids: [Uuid!]!
 }
 
 "A connection to a list of items."

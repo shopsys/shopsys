@@ -124,6 +124,9 @@ export const cacheUpdates: UpdatesConfig = {
         ) {
             manuallyUpdateCurrentCustomerUserDeliveryAddresses(cache, result.DeleteDeliveryAddress);
         },
+        CreateWatchdog(_result, _args, cache) {
+            invalidateFields(cache, ['currentCustomerUser']);
+        },
         CreateOrder(_result: TypeCreateOrderMutation, _args: TypeCreateOrderMutationVariables, cache) {
             invalidateFields(cache, ['currentCustomerUser']);
         },
