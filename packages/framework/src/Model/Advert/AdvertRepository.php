@@ -72,8 +72,6 @@ class AdvertRepository
 
     public function getVisibleAdvertsQueryBuilder(int $domainId): QueryBuilder
     {
-        $dateToday = $this->clock->now()->format('Y-m-d 00:00:00');
-
         return $this->em->createQueryBuilder()
             ->select('a')
             ->from(Advert::class, 'a')
@@ -82,7 +80,7 @@ class AdvertRepository
             ->andWhere('a.datetimeVisibleTo is NULL or a.datetimeVisibleTo >= :now')
             ->andWhere('a.domainId = :domainId')
             ->setParameter('domainId', $domainId)
-            ->setParameter('now', $dateToday);
+            ->setParameter('now', $this->clock->now());
     }
 
     public function getById(int $advertId): Advert

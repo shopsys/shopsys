@@ -23,7 +23,7 @@ export type TypeAdvertsQuery = { adverts: Array<
 
 
 export const AdvertsQueryDocument = gql`
-    query AdvertsQuery($categoryUuid: Uuid, $positionNames: [String!]) @redisCache(ttl: 3600) {
+    query AdvertsQuery($categoryUuid: Uuid, $positionNames: [String!]) @redisCache(ttl: 300) {
   adverts(categoryUuid: $categoryUuid, positionNames: $positionNames) {
     ...AdvertsFragment
   }

@@ -50,8 +50,6 @@ class SliderItemRepository
      */
     public function getAllVisibleByDomainId(int $domainId): array
     {
-        $dateToday = $this->clock->now()->format('Y-m-d 00:00:00');
-
         $queryBuilder = $this->getSliderItemQueryBuilder()
             ->where('si.domainId = :domainId')
             ->andWhere('si.hidden = :hidden')
@@ -62,7 +60,7 @@ class SliderItemRepository
 
         $queryBuilder->setParameter('domainId', $domainId)
             ->setParameter('hidden', false)
-            ->setParameter('now', $dateToday);
+            ->setParameter('now', $this->clock->now());
 
         return $queryBuilder->getQuery()->getResult();
     }
