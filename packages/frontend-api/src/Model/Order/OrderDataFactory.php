@@ -37,6 +37,12 @@ class OrderDataFactory
 
         $orderData = $this->withResolvedFields($input, $orderData);
 
+        if (!$orderData->isCompanyCustomer) {
+            $orderData->companyName = null;
+            $orderData->companyNumber = null;
+            $orderData->companyTaxNumber = null;
+        }
+
         return $orderData;
     }
 
